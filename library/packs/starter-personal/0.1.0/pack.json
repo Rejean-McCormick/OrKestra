@@ -1,0 +1,131 @@
+{
+  "format": "orkestra.library-pack/1.0",
+  "pack_id": "starter-personal",
+  "version": "0.1.0",
+  "status": "candidate_design_only",
+  "title": "Personal follow-up starter",
+  "description": "A fictional personal reading and organization seed.",
+  "upstream_sha256": "b5185c6e79050a05210c9f7508c788d7708b186d7a8decb2b765a561a3228a8f",
+  "source_refs": [
+    "workflow:W001",
+    "world:koali-scenario-mosaic/ksm-credentials"
+  ],
+  "source_records": [],
+  "models": [
+    {
+      "id": "personal-followup",
+      "title": "Personal follow-up",
+      "summary": "Personal view of a chosen fictional responsibility.",
+      "facets": {
+        "spheres": [
+          "personal",
+          "family",
+          "civic"
+        ],
+        "scales": [
+          "individual"
+        ],
+        "domains": [
+          "information",
+          "coordination"
+        ],
+        "capabilities": [
+          "follow",
+          "verify",
+          "learn"
+        ]
+      },
+      "roles": [
+        {
+          "id": "resident",
+          "title": "Resident",
+          "workflow_refs": [
+            "workflow:W001"
+          ]
+        },
+        {
+          "id": "parent",
+          "title": "Parent or guardian",
+          "workflow_refs": [
+            "workflow:W002"
+          ]
+        }
+      ],
+      "source_refs": [
+        "workflow:W001",
+        "workflow:W002",
+        "world:koali-scenario-mosaic/ksm-credentials"
+      ],
+      "dossiers": [
+        {
+          "id": "my-access",
+          "title": "Personal access planning",
+          "classification": "fictional",
+          "scope": "Fictional resident",
+          "question": "Which approved notice concerns my route?",
+          "source_refs": [],
+          "freshness": "not_applicable",
+          "review_on": null
+        }
+      ],
+      "scenarios": [
+        {
+          "id": "review-notice",
+          "title": "Review a scoped notice",
+          "classification": "fictional_simulation",
+          "trigger": "A fictional notice changed.",
+          "outcome": "Source review and next action are recorded without editing source.",
+          "steps": [
+            {
+              "id": "read",
+              "role": "resident",
+              "pattern_ref": "pattern:M38",
+              "needs": [],
+              "action": "Read the selected notice and check scope/date.",
+              "proof": "Source identity and version recorded.",
+              "scope": "selected notice"
+            },
+            {
+              "id": "decide",
+              "role": "resident",
+              "pattern_ref": "pattern:M03",
+              "needs": [
+                "read"
+              ],
+              "action": "Record whether the notice is relevant to a personal plan.",
+              "proof": "Personal note with exact source ref.",
+              "scope": "personal context"
+            }
+          ],
+          "interruption": {
+            "before": "decide",
+            "owner": "resident",
+            "condition": "The publication is withdrawn or access is denied.",
+            "recovery": "Remove access from the personal view and request a new permitted source reference.",
+            "proof": "No withdrawn or denied content retained in the simulated view."
+          }
+        }
+      ]
+    }
+  ],
+  "recipes": [
+    {
+      "id": "personal-hub",
+      "title": "Personal hub",
+      "summary": "Organize personal follow-up without aggregating all source data.",
+      "worlds": [
+        {
+          "key": "followup",
+          "model": "personal-followup"
+        }
+      ],
+      "default_world": "followup",
+      "relations": [],
+      "parameters": [
+        "organization",
+        "territory",
+        "language"
+      ]
+    }
+  ]
+}
