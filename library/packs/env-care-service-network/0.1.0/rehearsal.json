@@ -1,0 +1,156 @@
+{
+  "format": "orkestra.environment-rehearsal-fixture/proposed-0.1",
+  "assignment": "E038",
+  "classification": "fictional_simulation",
+  "mandatory_rehearsal": "A fictional referral or visit time changes; consent and accepted handoffs preserve confidentiality; no clinical diagnosis or treatment.",
+  "model_order": [
+    "access-and-reception",
+    "team-handoff",
+    "accessibility-and-interpreter",
+    "community-support"
+  ],
+  "inputs": {
+    "primary_scope": "care-demo-a",
+    "independent_scope": "fictional-other-scope",
+    "baseline_revision": "r1",
+    "candidate_revision": "r2",
+    "change": "visit moves from slot A to B; referral requires explicit consent and handoff acceptance",
+    "exception": "old slot and unaccepted handoff held; no clinical action",
+    "private_field_categories": "patient contact and household note",
+    "candidate_projection": "nonclinical confirmed time and accepted scope only",
+    "owner_contract_adopted": false,
+    "authorization_granted": false
+  },
+  "checkpoints": [
+    {
+      "model": "access-and-reception",
+      "record_id": "appointment access",
+      "scope": "care-demo-a/access-and-reception",
+      "prior_revision": "r1",
+      "candidate_revision": "r2",
+      "reviewer_role": "w007",
+      "accepting_role": "w026",
+      "visibility": "owner_local",
+      "review_requirement": "old slot and unaccepted handoff held; no clinical action",
+      "proposed_export": {
+        "reference_id": "access-and-reception/receipt-r2",
+        "scope": "care-demo-a/access-and-reception",
+        "revision": "r2",
+        "simulated": true,
+        "native_effect": false,
+        "authorization_granted": false
+      }
+    },
+    {
+      "model": "team-handoff",
+      "record_id": "accepted handoff",
+      "scope": "care-demo-a/team-handoff",
+      "prior_revision": "r1",
+      "candidate_revision": "r2",
+      "reviewer_role": "w025",
+      "accepting_role": "w021",
+      "visibility": "owner_local",
+      "review_requirement": "old slot and unaccepted handoff held; no clinical action",
+      "proposed_export": {
+        "reference_id": "team-handoff/receipt-r2",
+        "scope": "care-demo-a/team-handoff",
+        "revision": "r2",
+        "simulated": true,
+        "native_effect": false,
+        "authorization_granted": false
+      }
+    },
+    {
+      "model": "accessibility-and-interpreter",
+      "record_id": "interpretation scope",
+      "scope": "care-demo-a/accessibility-and-interpreter",
+      "prior_revision": "r1",
+      "candidate_revision": "r2",
+      "reviewer_role": "w028",
+      "accepting_role": "w030",
+      "visibility": "owner_local",
+      "review_requirement": "old slot and unaccepted handoff held; no clinical action",
+      "proposed_export": {
+        "reference_id": "accessibility-and-interpreter/receipt-r2",
+        "scope": "care-demo-a/accessibility-and-interpreter",
+        "revision": "r2",
+        "simulated": true,
+        "native_effect": false,
+        "authorization_granted": false
+      }
+    },
+    {
+      "model": "community-support",
+      "record_id": "community support record",
+      "scope": "care-demo-a/community-support",
+      "prior_revision": "r1",
+      "candidate_revision": "r2",
+      "reviewer_role": "w029",
+      "accepting_role": "w003",
+      "visibility": "owner_local",
+      "review_requirement": "old slot and unaccepted handoff held; no clinical action",
+      "proposed_export": {
+        "reference_id": "community-support/receipt-r2",
+        "scope": "care-demo-a/community-support",
+        "revision": "r2",
+        "simulated": true,
+        "native_effect": false,
+        "authorization_granted": false
+      }
+    }
+  ],
+  "proposed_inter_model_handoffs": [
+    {
+      "source": "access-and-reception",
+      "target": "team-handoff",
+      "receipt_ref": "access-and-reception/receipt-r2",
+      "acceptance": "proposed separate owner acceptance; no private payload and no native effect"
+    },
+    {
+      "source": "team-handoff",
+      "target": "accessibility-and-interpreter",
+      "receipt_ref": "team-handoff/receipt-r2",
+      "acceptance": "proposed separate owner acceptance; no private payload and no native effect"
+    },
+    {
+      "source": "accessibility-and-interpreter",
+      "target": "community-support",
+      "receipt_ref": "accessibility-and-interpreter/receipt-r2",
+      "acceptance": "proposed separate owner acceptance; no private payload and no native effect"
+    }
+  ],
+  "expected_cases": [
+    {
+      "id": "happy-scope",
+      "condition": "matching scoped r2 evidence and simulated accepting-role approval",
+      "expected": "nonclinical confirmed time and accepted scope only",
+      "history": "r1 retained only as historical",
+      "native_effect": false
+    },
+    {
+      "id": "permission-denied",
+      "condition": "requester role label without local owner permission",
+      "expected": "no private record, title, count, existence hint or native receipt",
+      "native_effect": false
+    },
+    {
+      "id": "wrong-scope",
+      "condition": "r2 reference presented by fictional-other-scope",
+      "expected": "no visibility or authority inherited; reference unavailable",
+      "native_effect": false
+    },
+    {
+      "id": "stale-source",
+      "condition": "r1 withdrawn/superseded and r2 requested",
+      "expected": "reject stale reference; retain historical version only in permitted scope, hold until exact version accepted",
+      "native_effect": false
+    },
+    {
+      "id": "correction",
+      "condition": "old slot and unaccepted handoff held; no clinical action",
+      "expected": "hold affected receipt, retain unrelated evidence; require candidate r3 and owner acceptance before projection",
+      "native_effect": false
+    }
+  ],
+  "unresolved_owner_contracts": "All handoffs and publication policies candidate-only; no actual external acceptance."
+}

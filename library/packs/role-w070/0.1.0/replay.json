@@ -1,0 +1,408 @@
+{
+  "classification": "fictional_simulation",
+  "assignment": "R070",
+  "workflow_ref": "workflow:W070",
+  "workflow_sha256": "58f3f2b88ee19623bf5c13b21f27d04856a51282b4a506ed0afc869adf630ba4",
+  "source_frame": {
+    "id": "carte-incomplete",
+    "evidence_locator": "docs/banque-worlds/INDEX_TRAMES_EXISTANTES.md",
+    "relationship": "candidate analogy only"
+  },
+  "decision_mapping": [
+    {
+      "native_decision": "D01",
+      "local_step": "step-01",
+      "pattern": "M40",
+      "actor": "Architect",
+      "scope_place_reference": "Orgo · Issue queue → Room conflict",
+      "source_guard": true,
+      "needs": []
+    },
+    {
+      "native_decision": "D02",
+      "local_step": "step-02",
+      "pattern": "M38",
+      "actor": "Document coordinator",
+      "scope_place_reference": "Kristal · Project register → Room names",
+      "source_guard": true,
+      "needs": [
+        "step-01"
+      ]
+    },
+    {
+      "native_decision": "D03",
+      "local_step": "step-03",
+      "pattern": "M23",
+      "actor": "Architect",
+      "scope_place_reference": "Orgo · Sheet index → Archive",
+      "source_guard": false,
+      "needs": [
+        "step-01"
+      ]
+    },
+    {
+      "native_decision": "D04",
+      "local_step": "step-04",
+      "pattern": "M42",
+      "actor": "Architect",
+      "scope_place_reference": "Orgo · Archive query → Revised set",
+      "source_guard": false,
+      "needs": [
+        "step-02",
+        "step-03"
+      ]
+    },
+    {
+      "native_decision": "D05",
+      "local_step": "step-05",
+      "pattern": "M35",
+      "actor": "Review architect",
+      "scope_place_reference": "Orgo · Issue approvals → Archive",
+      "source_guard": true,
+      "needs": [
+        "step-04"
+      ]
+    },
+    {
+      "native_decision": "D06",
+      "local_step": "step-06",
+      "pattern": "M48",
+      "actor": "Architect",
+      "scope_place_reference": "Kristal · Issued drawings → Project team",
+      "source_guard": true,
+      "needs": [
+        "step-05"
+      ]
+    }
+  ],
+  "source_exception": {
+    "before": "step-06",
+    "native_before": "D06",
+    "pattern": "M33",
+    "owner": "review-architect",
+    "condition": "Another edit arrives after sign-off",
+    "recovery": "Remove the late draft from the issue queue and send it through a separate review.",
+    "proof": "Release signature covers the exact files in the queue"
+  },
+  "success_measure": "Number of conflicting room references per issued set during the final cross-check.",
+  "privacy_boundary": "Use approved project records for this document exercise. Issuing a drawing set requires the designated reviewer’s sign-off.",
+  "initial": {
+    "scope": "fiction-a",
+    "completed": [],
+    "native_effect": false
+  },
+  "projection": {
+    "private": {
+      "source_note": "SYNTHETIC-PRIVATE-W070",
+      "restricted_receipt": "SYNTHETIC-OWNER-REVIEW-ONLY"
+    },
+    "allowed_candidate_fields": [
+      "case_ref",
+      "review_status"
+    ],
+    "candidate": {
+      "case_ref": "FICTION-W070",
+      "review_status": "candidate only"
+    },
+    "public_release_authorized": false
+  },
+  "scenarios": [
+    {
+      "scenario": "original",
+      "trigger": "Fictional source-pattern rehearsal: The floor plan calls the archive room 204. The door schedule calls it 204A, and both sheets are in the issue queue.",
+      "outcome": "Expected fictional finish: The project team opens one approved drawing set with the same room number on the plan and the door schedule. Measurement: Number of conflicting room references per issued set during the final cross-check.",
+      "evidence": {
+        "step-01": {
+          "token": "FIXTURE-W070-original-step-01",
+          "scope": "fiction-a",
+          "version": "fixture-v1",
+          "claim": "Candidate evidence: Issue record with both sheet IDs and room labels",
+          "guard_reviewed": true,
+          "fictional": true
+        },
+        "step-02": {
+          "token": "FIXTURE-W070-original-step-02",
+          "scope": "fiction-a",
+          "version": "fixture-v1",
+          "claim": "Candidate evidence: Dated room list identifies the archive as 204A",
+          "guard_reviewed": true,
+          "fictional": true
+        },
+        "step-03": {
+          "token": "FIXTURE-W070-original-step-03",
+          "scope": "fiction-a",
+          "version": "fixture-v1",
+          "claim": "Candidate evidence: Cross-reference showing the affected sheets and rows",
+          "guard_reviewed": true,
+          "fictional": true
+        },
+        "step-04": {
+          "token": "FIXTURE-W070-original-step-04",
+          "scope": "fiction-a",
+          "version": "fixture-v1",
+          "claim": "Candidate evidence: Revised set with 204A on the plan and schedule",
+          "guard_reviewed": true,
+          "fictional": true
+        },
+        "step-05": {
+          "token": "FIXTURE-W070-original-step-05",
+          "scope": "fiction-a",
+          "version": "fixture-v1",
+          "claim": "Candidate evidence: Signed approval naming the revised set and sheets",
+          "guard_reviewed": true,
+          "fictional": true
+        },
+        "step-06": {
+          "token": "FIXTURE-W070-original-step-06",
+          "scope": "fiction-a",
+          "version": "fixture-v1",
+          "claim": "Candidate evidence: Team link opens both approved sheets showing 204A",
+          "guard_reviewed": true,
+          "fictional": true
+        }
+      },
+      "interruption": {
+        "before": "step-06",
+        "owner": "review-architect",
+        "condition": "Another edit arrives after sign-off",
+        "recovery": "Remove the late draft from the issue queue and send it through a separate review.",
+        "proof": "Release signature covers the exact files in the queue",
+        "recovery_evidence": {
+          "token": "FIXTURE-W070-original-RECOVERY",
+          "scope": "fiction-a",
+          "version": "fixture-v2",
+          "claim": "Release signature covers the exact files in the queue",
+          "reviewed": true,
+          "fictional": true
+        }
+      },
+      "expected_before_recovery": {
+        "blocked": [
+          "step-06"
+        ],
+        "retained": [
+          "step-01",
+          "step-02",
+          "step-03",
+          "step-04",
+          "step-05"
+        ]
+      },
+      "expected_after_recovery": {
+        "completed": [
+          "step-01",
+          "step-02",
+          "step-03",
+          "step-04",
+          "step-05",
+          "step-06"
+        ],
+        "native_effect": false
+      },
+      "expected_negative_cases": [
+        "wrong_scope",
+        "missing_guard_evidence",
+        "missing_recovery",
+        "stale_version"
+      ]
+    },
+    {
+      "scenario": "transfer",
+      "trigger": "Two room labels identify one doorway in revised drawings; reconcile versioned references.",
+      "outcome": "A reviewed local candidate addresses this trigger with an equivalent evidence route. Measurement: elapsed minutes from alternative report to reviewed candidate; original measure remains Number of conflicting room references per issued set during the final cross-check.",
+      "evidence": {
+        "step-01": {
+          "token": "FIXTURE-W070-transfer-step-01",
+          "scope": "fiction-a",
+          "version": "fixture-v1",
+          "claim": "Candidate evidence: Issue record with both sheet IDs and room labels",
+          "guard_reviewed": true,
+          "fictional": true
+        },
+        "step-02": {
+          "token": "FIXTURE-W070-transfer-step-02",
+          "scope": "fiction-a",
+          "version": "fixture-v1",
+          "claim": "Candidate evidence: Dated room list identifies the archive as 204A",
+          "guard_reviewed": true,
+          "fictional": true
+        },
+        "step-03": {
+          "token": "FIXTURE-W070-transfer-step-03",
+          "scope": "fiction-a",
+          "version": "fixture-v1",
+          "claim": "Candidate evidence: Cross-reference showing the affected sheets and rows",
+          "guard_reviewed": true,
+          "fictional": true
+        },
+        "step-04": {
+          "token": "FIXTURE-W070-transfer-step-04",
+          "scope": "fiction-a",
+          "version": "fixture-v1",
+          "claim": "Candidate evidence: Revised set with 204A on the plan and schedule",
+          "guard_reviewed": true,
+          "fictional": true
+        },
+        "step-05": {
+          "token": "FIXTURE-W070-transfer-step-05",
+          "scope": "fiction-a",
+          "version": "fixture-v1",
+          "claim": "Candidate evidence: Signed approval naming the revised set and sheets",
+          "guard_reviewed": true,
+          "fictional": true
+        },
+        "step-06": {
+          "token": "FIXTURE-W070-transfer-step-06",
+          "scope": "fiction-a",
+          "version": "fixture-v1",
+          "claim": "Candidate evidence: Team link opens both approved sheets showing 204A; explicit item and revision match required.",
+          "guard_reviewed": true,
+          "fictional": true
+        }
+      },
+      "interruption": {
+        "before": "step-06",
+        "owner": "review-architect",
+        "condition": "The alternative record is not yet attributable to the correct item and revision. Two room labels identify one doorway in revised drawings; reconcile versioned references.",
+        "recovery": "Adapt the source exception review to the alternate item: Remove the late draft from the issue queue and send it through a separate review. Require a locally reviewed evidence reference, never an actual owner approval.",
+        "proof": "Alternate context review note identifying item, scope and version; Release signature covers the exact files in the queue is the source analogy.",
+        "recovery_evidence": {
+          "token": "FIXTURE-W070-transfer-RECOVERY",
+          "scope": "fiction-a",
+          "version": "fixture-v2",
+          "claim": "Alternate context review note identifying item, scope and version; Release signature covers the exact files in the queue is the source analogy.",
+          "reviewed": true,
+          "fictional": true
+        }
+      },
+      "expected_before_recovery": {
+        "blocked": [
+          "step-06"
+        ],
+        "retained": [
+          "step-01",
+          "step-02",
+          "step-03",
+          "step-04",
+          "step-05"
+        ]
+      },
+      "expected_after_recovery": {
+        "completed": [
+          "step-01",
+          "step-02",
+          "step-03",
+          "step-04",
+          "step-05",
+          "step-06"
+        ],
+        "native_effect": false
+      },
+      "expected_negative_cases": [
+        "wrong_scope",
+        "missing_guard_evidence",
+        "missing_recovery",
+        "stale_version"
+      ]
+    },
+    {
+      "scenario": "correction",
+      "trigger": "A new edit appears after review; preserve the approved revision and require a fresh decision on the new one.",
+      "outcome": "Affected candidate remains held until the revised evidence is verified. Unaffected completed checkpoints are retained. Measure: blocked decisions before/after review and time to revised evidence; source: Number of conflicting room references per issued set during the final cross-check.",
+      "evidence": {
+        "step-01": {
+          "token": "FIXTURE-W070-correction-step-01",
+          "scope": "fiction-a",
+          "version": "fixture-v1",
+          "claim": "Candidate evidence: Issue record with both sheet IDs and room labels",
+          "guard_reviewed": true,
+          "fictional": true
+        },
+        "step-02": {
+          "token": "FIXTURE-W070-correction-step-02",
+          "scope": "fiction-a",
+          "version": "fixture-v1",
+          "claim": "Candidate evidence: Dated room list identifies the archive as 204A",
+          "guard_reviewed": true,
+          "fictional": true
+        },
+        "step-03": {
+          "token": "FIXTURE-W070-correction-step-03",
+          "scope": "fiction-a",
+          "version": "fixture-v1",
+          "claim": "Candidate evidence: Cross-reference showing the affected sheets and rows",
+          "guard_reviewed": true,
+          "fictional": true
+        },
+        "step-04": {
+          "token": "FIXTURE-W070-correction-step-04",
+          "scope": "fiction-a",
+          "version": "fixture-v1",
+          "claim": "Candidate evidence: Revised set with 204A on the plan and schedule",
+          "guard_reviewed": true,
+          "fictional": true
+        },
+        "step-05": {
+          "token": "FIXTURE-W070-correction-step-05",
+          "scope": "fiction-a",
+          "version": "fixture-v1",
+          "claim": "Candidate evidence: Signed approval naming the revised set and sheets",
+          "guard_reviewed": true,
+          "fictional": true
+        },
+        "step-06": {
+          "token": "FIXTURE-W070-correction-step-06",
+          "scope": "fiction-a",
+          "version": "fixture-v1",
+          "claim": "Candidate evidence: Team link opens both approved sheets showing 204A; explicit item and revision match required.",
+          "guard_reviewed": true,
+          "fictional": true
+        }
+      },
+      "interruption": {
+        "before": "step-06",
+        "owner": "review-architect",
+        "condition": "A new edit appears after review; preserve the approved revision and require a fresh decision on the new one.",
+        "recovery": "Do not use withdrawn or ambiguous material; preserve permitted history and seek a current, correctly scoped owner-review proposal. Source analogue: Remove the late draft from the issue queue and send it through a separate review.",
+        "proof": "Fictional replacement evidence token, source version and review note; original evidence type: Release signature covers the exact files in the queue",
+        "recovery_evidence": {
+          "token": "FIXTURE-W070-correction-RECOVERY",
+          "scope": "fiction-a",
+          "version": "fixture-v2",
+          "claim": "Fictional replacement evidence token, source version and review note; original evidence type: Release signature covers the exact files in the queue",
+          "reviewed": true,
+          "fictional": true
+        }
+      },
+      "expected_before_recovery": {
+        "blocked": [
+          "step-06"
+        ],
+        "retained": [
+          "step-01",
+          "step-02",
+          "step-03",
+          "step-04",
+          "step-05"
+        ]
+      },
+      "expected_after_recovery": {
+        "completed": [
+          "step-01",
+          "step-02",
+          "step-03",
+          "step-04",
+          "step-05",
+          "step-06"
+        ],
+        "native_effect": false
+      },
+      "expected_negative_cases": [
+        "wrong_scope",
+        "missing_guard_evidence",
+        "missing_recovery",
+        "stale_version"
+      ]
+    }
+  ]
+}

@@ -1,0 +1,408 @@
+{
+  "format": "orkestra.library-pack/1.0",
+  "pack_id": "role-w098",
+  "version": "0.1.0",
+  "status": "candidate_design_only",
+  "title": "Bank customer adviser — One branch visit, two reminders",
+  "description": "Role laboratory for workflow:W098. Design-time candidate only; original roles, decision evidence, patterns and authority remain with their owners. The adviser can check the customer’s intent before a clerk releases a slot someone still needs.",
+  "upstream_sha256": "b5185c6e79050a05210c9f7508c788d7708b186d7a8decb2b765a561a3228a8f",
+  "source_refs": [
+    "workflow:W098",
+    "pattern:M01",
+    "pattern:M04",
+    "pattern:M07",
+    "pattern:M19",
+    "pattern:M32",
+    "pattern:M26",
+    "pattern:M45"
+  ],
+  "source_records": [],
+  "models": [
+    {
+      "id": "capability",
+      "title": "Bank customer adviser capability: One branch visit, two reminders",
+      "summary": "Candidate local rehearsal boundary. The adviser can check the customer’s intent before a clerk releases a slot someone still needs. Simulate scheduling only. Use appointment references and times. Leave account details and financial decisions outside the exercise.",
+      "facets": {
+        "spheres": [
+          "professional",
+          "knowledge"
+        ],
+        "scales": [
+          "organization",
+          "team"
+        ],
+        "domains": [
+          "specialist-services"
+        ],
+        "capabilities": [
+          "coordinate",
+          "verify",
+          "correct",
+          "follow"
+        ]
+      },
+      "roles": [
+        {
+          "id": "bank-customer-adviser",
+          "title": "Bank customer adviser",
+          "workflow_refs": [
+            "workflow:W098"
+          ]
+        },
+        {
+          "id": "booking-clerk",
+          "title": "Booking clerk",
+          "workflow_refs": [
+            "workflow:W098"
+          ]
+        },
+        {
+          "id": "customer",
+          "title": "Customer",
+          "workflow_refs": [
+            "workflow:W098"
+          ]
+        }
+      ],
+      "source_refs": [
+        "workflow:W098",
+        "pattern:M01",
+        "pattern:M04",
+        "pattern:M07",
+        "pattern:M19",
+        "pattern:M32",
+        "pattern:M26",
+        "pattern:M45"
+      ],
+      "dossiers": [
+        {
+          "id": "intake",
+          "title": "Intake and context",
+          "classification": "fictional",
+          "scope": "Original scenario only",
+          "question": "A customer receives reminders for Tuesday morning and Thursday afternoon after moving a single branch appointment.",
+          "source_refs": [
+            "workflow:W098"
+          ],
+          "freshness": "not_applicable",
+          "review_on": null
+        },
+        {
+          "id": "review",
+          "title": "Exception evidence",
+          "classification": "fictional",
+          "scope": "Affected checkpoint only",
+          "question": "The booking desk goes offline — which reviewed evidence resolves this?",
+          "source_refs": [
+            "workflow:W098"
+          ],
+          "freshness": "not_applicable",
+          "review_on": null
+        },
+        {
+          "id": "revision",
+          "title": "Correction candidate",
+          "classification": "fictional",
+          "scope": "Separate correction scenario",
+          "question": "The booking desk is unavailable; suspend rematching until an authoritative appointment receipt returns.",
+          "source_refs": [
+            "workflow:W098"
+          ],
+          "freshness": "not_applicable",
+          "review_on": null
+        }
+      ],
+      "scenarios": [
+        {
+          "id": "original",
+          "title": "One branch visit, two reminders",
+          "classification": "fictional_simulation",
+          "trigger": "Fictional source-pattern rehearsal: A customer receives reminders for Tuesday morning and Thursday afternoon after moving a single branch appointment.",
+          "outcome": "Expected fictional finish: The customer sees only Thursday’s visit and the branch has released Tuesday’s slot. Measurement: Count unwanted reminders still queued after the customer confirms the appointment.",
+          "steps": [
+            {
+              "id": "step-01",
+              "role": "bank-customer-adviser",
+              "pattern_ref": "pattern:M01",
+              "needs": [],
+              "action": "Fictional checkpoint: Record the two booking references and ask how many visits the customer intended.",
+              "proof": "Candidate evidence: One requested visit with two reminder references",
+              "scope": "original-private-context"
+            },
+            {
+              "id": "step-02",
+              "role": "booking-clerk",
+              "pattern_ref": "pattern:M04",
+              "needs": [
+                "step-01"
+              ],
+              "action": "Fictional checkpoint: Trace the Tuesday and Thursday references to the same rescheduling request.",
+              "proof": "Candidate evidence: One change record connecting the two visits",
+              "scope": "original-private-context"
+            },
+            {
+              "id": "step-03",
+              "role": "bank-customer-adviser",
+              "pattern_ref": "pattern:M07",
+              "needs": [
+                "step-02"
+              ],
+              "action": "Fictional checkpoint: Ask the customer to confirm keeping Thursday and releasing Tuesday.",
+              "proof": "Candidate evidence: Private reply naming the visit to keep and the slot to release",
+              "scope": "original-private-context"
+            },
+            {
+              "id": "step-04",
+              "role": "booking-clerk",
+              "pattern_ref": "pattern:M19",
+              "needs": [
+                "step-03"
+              ],
+              "action": "Fictional checkpoint: Release Tuesday’s slot under the confirmed request and retain its change history.",
+              "proof": "Candidate evidence: Tuesday available again with Thursday still reserved",
+              "scope": "original-private-context"
+            },
+            {
+              "id": "step-05",
+              "role": "bank-customer-adviser",
+              "pattern_ref": "pattern:M32",
+              "needs": [
+                "step-04"
+              ],
+              "action": "Fictional checkpoint: Remove the Tuesday reminder and verify one active notice against the Thursday booking.",
+              "proof": "Candidate evidence: Single queued notice with the correct branch, day and time",
+              "scope": "original-private-context"
+            },
+            {
+              "id": "step-06",
+              "role": "customer",
+              "pattern_ref": "pattern:M26",
+              "needs": [
+                "step-05"
+              ],
+              "action": "Fictional checkpoint: Open the updated schedule and confirm that only the Thursday visit appears.",
+              "proof": "Candidate evidence: Customer acknowledgement tied to the Thursday reference",
+              "scope": "original-private-context"
+            }
+          ],
+          "interruption": {
+            "before": "step-04",
+            "owner": "booking-clerk",
+            "condition": "The booking desk goes offline",
+            "recovery": "Set aside any conflicting entry and have the adviser reconfirm the latest choice before releasing a slot.",
+            "proof": "One pending release for Tuesday and no later change to Thursday"
+          }
+        },
+        {
+          "id": "transfer",
+          "title": "Transfer to fictional appointment desk",
+          "classification": "fictional_simulation",
+          "trigger": "One mock branch appointment produces duplicate administrative reminders; reconcile the booking only.",
+          "outcome": "A reviewed local candidate addresses this trigger with an equivalent evidence route. Measurement: elapsed minutes from alternative report to reviewed candidate; original measure remains Count unwanted reminders still queued after the customer confirms the appointment.",
+          "steps": [
+            {
+              "id": "step-01",
+              "role": "bank-customer-adviser",
+              "pattern_ref": "pattern:M01",
+              "needs": [],
+              "action": "Apply the analogous checkpoint in fictional appointment desk: Record the two booking references and ask how many visits the customer intended.",
+              "proof": "Candidate evidence: One requested visit with two reminder references",
+              "scope": "alternate-private-context"
+            },
+            {
+              "id": "step-02",
+              "role": "booking-clerk",
+              "pattern_ref": "pattern:M04",
+              "needs": [
+                "step-01"
+              ],
+              "action": "Apply the analogous checkpoint in fictional appointment desk: Trace the Tuesday and Thursday references to the same rescheduling request.",
+              "proof": "Candidate evidence: One change record connecting the two visits",
+              "scope": "alternate-private-context"
+            },
+            {
+              "id": "step-03",
+              "role": "bank-customer-adviser",
+              "pattern_ref": "pattern:M07",
+              "needs": [
+                "step-02"
+              ],
+              "action": "Apply the analogous checkpoint in fictional appointment desk: Ask the customer to confirm keeping Thursday and releasing Tuesday.",
+              "proof": "Candidate evidence: Private reply naming the visit to keep and the slot to release",
+              "scope": "alternate-private-context"
+            },
+            {
+              "id": "step-04",
+              "role": "booking-clerk",
+              "pattern_ref": "pattern:M19",
+              "needs": [
+                "step-03"
+              ],
+              "action": "Apply the analogous checkpoint in fictional appointment desk: Release Tuesday’s slot under the confirmed request and retain its change history. Adapt the source item to the alternative trigger.",
+              "proof": "Candidate evidence: Tuesday available again with Thursday still reserved; explicit item and revision match required.",
+              "scope": "alternate-private-context"
+            },
+            {
+              "id": "step-05",
+              "role": "bank-customer-adviser",
+              "pattern_ref": "pattern:M32",
+              "needs": [
+                "step-04"
+              ],
+              "action": "Apply the analogous checkpoint in fictional appointment desk: Remove the Tuesday reminder and verify one active notice against the Thursday booking.",
+              "proof": "Candidate evidence: Single queued notice with the correct branch, day and time",
+              "scope": "alternate-private-context"
+            },
+            {
+              "id": "step-06",
+              "role": "customer",
+              "pattern_ref": "pattern:M26",
+              "needs": [
+                "step-05"
+              ],
+              "action": "Apply the analogous checkpoint in fictional appointment desk: Open the updated schedule and confirm that only the Thursday visit appears.",
+              "proof": "Candidate evidence: Customer acknowledgement tied to the Thursday reference",
+              "scope": "alternate-private-context"
+            }
+          ],
+          "interruption": {
+            "before": "step-04",
+            "owner": "booking-clerk",
+            "condition": "The alternative record is not yet attributable to the correct item and revision. One mock branch appointment produces duplicate administrative reminders; reconcile the booking only.",
+            "recovery": "Adapt the source exception review to the alternate item: Set aside any conflicting entry and have the adviser reconfirm the latest choice before releasing a slot. Require a locally reviewed evidence reference, never an actual owner approval.",
+            "proof": "Alternate context review note identifying item, scope and version; One pending release for Tuesday and no later change to Thursday is the source analogy."
+          }
+        },
+        {
+          "id": "correction",
+          "title": "Correction and evidence withdrawal",
+          "classification": "fictional_simulation",
+          "trigger": "The booking desk is unavailable; suspend rematching until an authoritative appointment receipt returns.",
+          "outcome": "Affected candidate remains held until the revised evidence is verified. Unaffected completed checkpoints are retained. Measure: blocked decisions before/after review and time to revised evidence; source: Count unwanted reminders still queued after the customer confirms the appointment.",
+          "steps": [
+            {
+              "id": "step-01",
+              "role": "bank-customer-adviser",
+              "pattern_ref": "pattern:M01",
+              "needs": [],
+              "action": "Re-review only the affected checkpoint: Record the two booking references and ask how many visits the customer intended.",
+              "proof": "Candidate evidence: One requested visit with two reminder references",
+              "scope": "correction-private-context"
+            },
+            {
+              "id": "step-02",
+              "role": "booking-clerk",
+              "pattern_ref": "pattern:M04",
+              "needs": [
+                "step-01"
+              ],
+              "action": "Re-review only the affected checkpoint: Trace the Tuesday and Thursday references to the same rescheduling request.",
+              "proof": "Candidate evidence: One change record connecting the two visits",
+              "scope": "correction-private-context"
+            },
+            {
+              "id": "step-03",
+              "role": "bank-customer-adviser",
+              "pattern_ref": "pattern:M07",
+              "needs": [
+                "step-02"
+              ],
+              "action": "Re-review only the affected checkpoint: Ask the customer to confirm keeping Thursday and releasing Tuesday.",
+              "proof": "Candidate evidence: Private reply naming the visit to keep and the slot to release",
+              "scope": "correction-private-context"
+            },
+            {
+              "id": "step-04",
+              "role": "booking-clerk",
+              "pattern_ref": "pattern:M19",
+              "needs": [
+                "step-03"
+              ],
+              "action": "Re-review only the affected checkpoint: Release Tuesday’s slot under the confirmed request and retain its change history. Verify revised evidence before proposing the next action.",
+              "proof": "Candidate evidence: Tuesday available again with Thursday still reserved; explicit item and revision match required.",
+              "scope": "correction-private-context"
+            },
+            {
+              "id": "step-05",
+              "role": "bank-customer-adviser",
+              "pattern_ref": "pattern:M32",
+              "needs": [
+                "step-04"
+              ],
+              "action": "Re-review only the affected checkpoint: Remove the Tuesday reminder and verify one active notice against the Thursday booking.",
+              "proof": "Candidate evidence: Single queued notice with the correct branch, day and time",
+              "scope": "correction-private-context"
+            },
+            {
+              "id": "step-06",
+              "role": "customer",
+              "pattern_ref": "pattern:M26",
+              "needs": [
+                "step-05"
+              ],
+              "action": "Re-review only the affected checkpoint: Open the updated schedule and confirm that only the Thursday visit appears.",
+              "proof": "Candidate evidence: Customer acknowledgement tied to the Thursday reference",
+              "scope": "correction-private-context"
+            }
+          ],
+          "interruption": {
+            "before": "step-04",
+            "owner": "booking-clerk",
+            "condition": "The booking desk is unavailable; suspend rematching until an authoritative appointment receipt returns.",
+            "recovery": "Do not use withdrawn or ambiguous material; preserve permitted history and seek a current, correctly scoped owner-review proposal. Source analogue: Set aside any conflicting entry and have the adviser reconfirm the latest choice before releasing a slot.",
+            "proof": "Fictional replacement evidence token, source version and review note; original evidence type: One pending release for Tuesday and no later change to Thursday"
+          }
+        }
+      ]
+    }
+  ],
+  "recipes": [
+    {
+      "id": "focused",
+      "title": "Focused role laboratory",
+      "summary": "Focused multi-actor laboratory in one bounded candidate model.",
+      "worlds": [
+        {
+          "key": "lab",
+          "model": "capability"
+        }
+      ],
+      "default_world": "lab",
+      "relations": [],
+      "parameters": [
+        "organization",
+        "territory",
+        "language"
+      ]
+    },
+    {
+      "id": "review-context",
+      "title": "Laboratory and separate review context",
+      "summary": "Independent local contexts with no native grant or shared private state.",
+      "worlds": [
+        {
+          "key": "lab",
+          "model": "capability"
+        },
+        {
+          "key": "review",
+          "model": "capability"
+        }
+      ],
+      "default_world": "lab",
+      "relations": [
+        {
+          "from": "review",
+          "to": "lab",
+          "type": "references",
+          "purpose": "Review may consume an owner-authorized publication receipt only; no private source access."
+        }
+      ],
+      "parameters": [
+        "organization",
+        "territory",
+        "language"
+      ]
+    }
+  ]
+}

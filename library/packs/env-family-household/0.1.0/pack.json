@@ -1,0 +1,676 @@
+{
+  "format": "orkestra.library-pack/1.0",
+  "pack_id": "env-family-household",
+  "version": "0.1.0",
+  "status": "candidate_design_only",
+  "title": "Family and household",
+  "description": "Shared decisions, calendar, chores, meals, support and protected personal notes. Fictional environment design with independent local owners and versioned evidence boundaries.",
+  "upstream_sha256": "b5185c6e79050a05210c9f7508c788d7708b186d7a8decb2b765a561a3228a8f",
+  "source_refs": [
+    "world:koali-scenario-mosaic/ksm-recipes",
+    "world:koali-scenario-mosaic/ksm-ekole",
+    "workflow:W003",
+    "workflow:W005",
+    "workflow:W002",
+    "workflow:W004",
+    "workflow:W047",
+    "pattern:M03",
+    "pattern:M22",
+    "pattern:M38",
+    "pattern:M33",
+    "pattern:M26",
+    "pattern:M42",
+    "pattern:M39",
+    "pattern:M14",
+    "pattern:M58"
+  ],
+  "source_records": [],
+  "models": [
+    {
+      "id": "household-coordination",
+      "title": "Household coordination",
+      "summary": "Independent work boundary for household calendar. Review a fictional scoped change; private source content stays with its owner. Caregiver remains unassigned until another member accepts.",
+      "facets": {
+        "spheres": [
+          "family",
+          "personal"
+        ],
+        "scales": [
+          "team"
+        ],
+        "domains": [
+          "household-coordination",
+          "family-household"
+        ],
+        "capabilities": [
+          "coordinate",
+          "verify",
+          "correct",
+          "follow"
+        ]
+      },
+      "roles": [
+        {
+          "id": "w003",
+          "title": "Family caregiver",
+          "workflow_refs": [
+            "workflow:W003"
+          ]
+        },
+        {
+          "id": "w005",
+          "title": "Homeowner",
+          "workflow_refs": [
+            "workflow:W005"
+          ]
+        }
+      ],
+      "source_refs": [
+        "world:koali-scenario-mosaic/ksm-recipes",
+        "world:koali-scenario-mosaic/ksm-ekole",
+        "workflow:W003",
+        "workflow:W005",
+        "pattern:M03",
+        "pattern:M22",
+        "pattern:M38",
+        "pattern:M33",
+        "pattern:M26",
+        "pattern:M42",
+        "pattern:M39",
+        "pattern:M14",
+        "pattern:M58"
+      ],
+      "dossiers": [
+        {
+          "id": "work-record",
+          "title": "Household calendar",
+          "classification": "fictional",
+          "scope": "household-circle/household-coordination",
+          "question": "What does the revision change in the household calendar, who may accept its scoped outcome, and what remains private?",
+          "source_refs": [],
+          "freshness": "not_applicable",
+          "review_on": null
+        }
+      ],
+      "scenarios": [
+        {
+          "id": "revision-rehearsal",
+          "title": "Review and revise household calendar",
+          "classification": "fictional_simulation",
+          "trigger": "Fictional revision notification: shared event moves from Day A to Day B; caregiver declines Day B.",
+          "outcome": "One candidate receipt for household calendar revision r2 is accepted within household-circle/household-coordination after review or remains explicitly held. Revision r1 is historical; no native effect.",
+          "steps": [
+            {
+              "id": "scope-record",
+              "role": "w003",
+              "pattern_ref": "pattern:M03",
+              "needs": [],
+              "action": "Specify the household calendar for household-circle, baseline revision r1, audience and accepting role. Require local owner mandate check.",
+              "proof": "household-coordination/scope-r1: artifact=household calendar, owner-role=w003, audience=household-circle, revision=r1",
+              "scope": "household-circle/household-coordination"
+            },
+            {
+              "id": "review-source",
+              "role": "w005",
+              "pattern_ref": "pattern:M38",
+              "needs": [
+                "scope-record"
+              ],
+              "action": "Compare candidate revision r2 (shared event moves from Day A to Day B; caregiver declines Day B) with the r1 scope and source identity; preserve unresolved uncertainties.",
+              "proof": "household-coordination/source-check-r2: scope match or hold; source version r2; reviewer=w005",
+              "scope": "household-circle/household-coordination"
+            },
+            {
+              "id": "record-impact",
+              "role": "w003",
+              "pattern_ref": "pattern:M22",
+              "needs": [
+                "scope-record"
+              ],
+              "action": "Record what changes in household calendar and which other records it affects. Restrict confidential personal note to the local record owner.",
+              "proof": "household-coordination/impact-r2: change, dependency impact, r1 history, restricted fields excluded from transfer",
+              "scope": "household-circle/household-coordination"
+            },
+            {
+              "id": "review-decision",
+              "role": "w005",
+              "pattern_ref": "pattern:M33",
+              "needs": [
+                "review-source",
+                "record-impact"
+              ],
+              "action": "Review the combined household calendar evidence. If uncertainty persists, record the hold: caregiver remains unassigned until another member accepts. Do not silently authorize.",
+              "proof": "household-coordination/review-r2: candidate accepted for scoped planning or held; reviewer role and reason",
+              "scope": "household-circle/household-coordination"
+            },
+            {
+              "id": "accept-receipt",
+              "role": "w003",
+              "pattern_ref": "pattern:M26",
+              "needs": [
+                "review-decision"
+              ],
+              "action": "If locally accepted, acknowledge exact household calendar revision r2. Proposed handoff excludes confidential personal note. Otherwise leave pending until correction and explicit acceptance.",
+              "proof": "household-coordination/receipt-r2: simulation scope, revision, review and status; not native approval",
+              "scope": "household-circle/household-coordination"
+            }
+          ],
+          "interruption": {
+            "before": "review-decision",
+            "owner": "w005",
+            "condition": "caregiver remains unassigned until another member accepts",
+            "recovery": "Hold household calendar in the affected scope; request the owner check, correct with a successor version if needed, and require new review and acceptance. Other scopes remain unchanged.",
+            "proof": "household-coordination/exception: scope, prior/revised version, discrepancy, correction evidence and review status"
+          }
+        }
+      ]
+    },
+    {
+      "id": "parent-and-guardian-communication",
+      "title": "Parent and guardian communication",
+      "summary": "Independent work boundary for guardian availability note. Review a fictional scoped change; private source content stays with its owner. Caregiver remains unassigned until another member accepts.",
+      "facets": {
+        "spheres": [
+          "family",
+          "personal"
+        ],
+        "scales": [
+          "team"
+        ],
+        "domains": [
+          "parent-and-guardian-communication",
+          "family-household"
+        ],
+        "capabilities": [
+          "coordinate",
+          "verify",
+          "correct",
+          "follow"
+        ]
+      },
+      "roles": [
+        {
+          "id": "w002",
+          "title": "Parent or guardian",
+          "workflow_refs": [
+            "workflow:W002"
+          ]
+        },
+        {
+          "id": "w003",
+          "title": "Family caregiver",
+          "workflow_refs": [
+            "workflow:W003"
+          ]
+        }
+      ],
+      "source_refs": [
+        "world:koali-scenario-mosaic/ksm-recipes",
+        "world:koali-scenario-mosaic/ksm-ekole",
+        "workflow:W002",
+        "workflow:W003",
+        "pattern:M03",
+        "pattern:M22",
+        "pattern:M38",
+        "pattern:M33",
+        "pattern:M26",
+        "pattern:M42",
+        "pattern:M39",
+        "pattern:M14",
+        "pattern:M58"
+      ],
+      "dossiers": [
+        {
+          "id": "work-record",
+          "title": "Guardian availability note",
+          "classification": "fictional",
+          "scope": "household-circle/parent-and-guardian-communication",
+          "question": "What does the revision change in the guardian availability note, who may accept its scoped outcome, and what remains private?",
+          "source_refs": [],
+          "freshness": "not_applicable",
+          "review_on": null
+        }
+      ],
+      "scenarios": [
+        {
+          "id": "revision-rehearsal",
+          "title": "Review and revise guardian availability note",
+          "classification": "fictional_simulation",
+          "trigger": "Fictional revision notification: shared event moves from Day A to Day B; caregiver declines Day B.",
+          "outcome": "One candidate receipt for guardian availability note revision r2 is accepted within household-circle/parent-and-guardian-communication after review or remains explicitly held. Revision r1 is historical; no native effect.",
+          "steps": [
+            {
+              "id": "scope-record",
+              "role": "w002",
+              "pattern_ref": "pattern:M03",
+              "needs": [],
+              "action": "Specify the guardian availability note for household-circle, baseline revision r1, audience and accepting role. Require local owner mandate check.",
+              "proof": "parent-and-guardian-communication/scope-r1: artifact=guardian availability note, owner-role=w002, audience=household-circle, revision=r1",
+              "scope": "household-circle/parent-and-guardian-communication"
+            },
+            {
+              "id": "review-source",
+              "role": "w003",
+              "pattern_ref": "pattern:M38",
+              "needs": [
+                "scope-record"
+              ],
+              "action": "Compare candidate revision r2 (shared event moves from Day A to Day B; caregiver declines Day B) with the r1 scope and source identity; preserve unresolved uncertainties.",
+              "proof": "parent-and-guardian-communication/source-check-r2: scope match or hold; source version r2; reviewer=w003",
+              "scope": "household-circle/parent-and-guardian-communication"
+            },
+            {
+              "id": "record-impact",
+              "role": "w002",
+              "pattern_ref": "pattern:M22",
+              "needs": [
+                "scope-record"
+              ],
+              "action": "Record what changes in guardian availability note and which other records it affects. Restrict confidential personal note to the local record owner.",
+              "proof": "parent-and-guardian-communication/impact-r2: change, dependency impact, r1 history, restricted fields excluded from transfer",
+              "scope": "household-circle/parent-and-guardian-communication"
+            },
+            {
+              "id": "review-decision",
+              "role": "w003",
+              "pattern_ref": "pattern:M33",
+              "needs": [
+                "review-source",
+                "record-impact"
+              ],
+              "action": "Review the combined guardian availability note evidence. If uncertainty persists, record the hold: caregiver remains unassigned until another member accepts. Do not silently authorize.",
+              "proof": "parent-and-guardian-communication/review-r2: candidate accepted for scoped planning or held; reviewer role and reason",
+              "scope": "household-circle/parent-and-guardian-communication"
+            },
+            {
+              "id": "accept-receipt",
+              "role": "w002",
+              "pattern_ref": "pattern:M26",
+              "needs": [
+                "review-decision"
+              ],
+              "action": "If locally accepted, acknowledge exact guardian availability note revision r2. Proposed handoff excludes confidential personal note. Otherwise leave pending until correction and explicit acceptance.",
+              "proof": "parent-and-guardian-communication/receipt-r2: simulation scope, revision, review and status; not native approval",
+              "scope": "household-circle/parent-and-guardian-communication"
+            }
+          ],
+          "interruption": {
+            "before": "review-decision",
+            "owner": "w003",
+            "condition": "caregiver remains unassigned until another member accepts",
+            "recovery": "Hold guardian availability note in the affected scope; request the owner check, correct with a successor version if needed, and require new review and acceptance. Other scopes remain unchanged.",
+            "proof": "parent-and-guardian-communication/exception: scope, prior/revised version, discrepancy, correction evidence and review status"
+          }
+        }
+      ]
+    },
+    {
+      "id": "home-projects",
+      "title": "Home projects",
+      "summary": "Independent work boundary for home improvement quote. Review a fictional scoped change; private source content stays with its owner. Caregiver remains unassigned until another member accepts.",
+      "facets": {
+        "spheres": [
+          "family",
+          "personal"
+        ],
+        "scales": [
+          "team"
+        ],
+        "domains": [
+          "home-projects",
+          "family-household"
+        ],
+        "capabilities": [
+          "coordinate",
+          "verify",
+          "correct",
+          "follow"
+        ]
+      },
+      "roles": [
+        {
+          "id": "w004",
+          "title": "Tenant",
+          "workflow_refs": [
+            "workflow:W004"
+          ]
+        },
+        {
+          "id": "w005",
+          "title": "Homeowner",
+          "workflow_refs": [
+            "workflow:W005"
+          ]
+        }
+      ],
+      "source_refs": [
+        "world:koali-scenario-mosaic/ksm-recipes",
+        "world:koali-scenario-mosaic/ksm-ekole",
+        "workflow:W004",
+        "workflow:W005",
+        "pattern:M03",
+        "pattern:M22",
+        "pattern:M38",
+        "pattern:M33",
+        "pattern:M26",
+        "pattern:M42",
+        "pattern:M39",
+        "pattern:M14",
+        "pattern:M58"
+      ],
+      "dossiers": [
+        {
+          "id": "work-record",
+          "title": "Home improvement quote",
+          "classification": "fictional",
+          "scope": "household-circle/home-projects",
+          "question": "What does the revision change in the home improvement quote, who may accept its scoped outcome, and what remains private?",
+          "source_refs": [],
+          "freshness": "not_applicable",
+          "review_on": null
+        }
+      ],
+      "scenarios": [
+        {
+          "id": "revision-rehearsal",
+          "title": "Review and revise home improvement quote",
+          "classification": "fictional_simulation",
+          "trigger": "Fictional revision notification: shared event moves from Day A to Day B; caregiver declines Day B.",
+          "outcome": "One candidate receipt for home improvement quote revision r2 is accepted within household-circle/home-projects after review or remains explicitly held. Revision r1 is historical; no native effect.",
+          "steps": [
+            {
+              "id": "scope-record",
+              "role": "w004",
+              "pattern_ref": "pattern:M03",
+              "needs": [],
+              "action": "Specify the home improvement quote for household-circle, baseline revision r1, audience and accepting role. Require local owner mandate check.",
+              "proof": "home-projects/scope-r1: artifact=home improvement quote, owner-role=w004, audience=household-circle, revision=r1",
+              "scope": "household-circle/home-projects"
+            },
+            {
+              "id": "review-source",
+              "role": "w005",
+              "pattern_ref": "pattern:M38",
+              "needs": [
+                "scope-record"
+              ],
+              "action": "Compare candidate revision r2 (shared event moves from Day A to Day B; caregiver declines Day B) with the r1 scope and source identity; preserve unresolved uncertainties.",
+              "proof": "home-projects/source-check-r2: scope match or hold; source version r2; reviewer=w005",
+              "scope": "household-circle/home-projects"
+            },
+            {
+              "id": "record-impact",
+              "role": "w004",
+              "pattern_ref": "pattern:M22",
+              "needs": [
+                "scope-record"
+              ],
+              "action": "Record what changes in home improvement quote and which other records it affects. Restrict confidential personal note to the local record owner.",
+              "proof": "home-projects/impact-r2: change, dependency impact, r1 history, restricted fields excluded from transfer",
+              "scope": "household-circle/home-projects"
+            },
+            {
+              "id": "review-decision",
+              "role": "w005",
+              "pattern_ref": "pattern:M33",
+              "needs": [
+                "review-source",
+                "record-impact"
+              ],
+              "action": "Review the combined home improvement quote evidence. If uncertainty persists, record the hold: caregiver remains unassigned until another member accepts. Do not silently authorize.",
+              "proof": "home-projects/review-r2: candidate accepted for scoped planning or held; reviewer role and reason",
+              "scope": "household-circle/home-projects"
+            },
+            {
+              "id": "accept-receipt",
+              "role": "w004",
+              "pattern_ref": "pattern:M26",
+              "needs": [
+                "review-decision"
+              ],
+              "action": "If locally accepted, acknowledge exact home improvement quote revision r2. Proposed handoff excludes confidential personal note. Otherwise leave pending until correction and explicit acceptance.",
+              "proof": "home-projects/receipt-r2: simulation scope, revision, review and status; not native approval",
+              "scope": "household-circle/home-projects"
+            }
+          ],
+          "interruption": {
+            "before": "review-decision",
+            "owner": "w005",
+            "condition": "caregiver remains unassigned until another member accepts",
+            "recovery": "Hold home improvement quote in the affected scope; request the owner check, correct with a successor version if needed, and require new review and acceptance. Other scopes remain unchanged.",
+            "proof": "home-projects/exception: scope, prior/revised version, discrepancy, correction evidence and review status"
+          }
+        }
+      ]
+    },
+    {
+      "id": "meal-planning",
+      "title": "Meal planning",
+      "summary": "Independent work boundary for meal roster. Review a fictional scoped change; private source content stays with its owner. Caregiver remains unassigned until another member accepts.",
+      "facets": {
+        "spheres": [
+          "family",
+          "personal"
+        ],
+        "scales": [
+          "team"
+        ],
+        "domains": [
+          "meal-planning",
+          "family-household"
+        ],
+        "capabilities": [
+          "coordinate",
+          "verify",
+          "correct",
+          "follow"
+        ]
+      },
+      "roles": [
+        {
+          "id": "w047",
+          "title": "Cook",
+          "workflow_refs": [
+            "workflow:W047"
+          ]
+        },
+        {
+          "id": "w003",
+          "title": "Family caregiver",
+          "workflow_refs": [
+            "workflow:W003"
+          ]
+        }
+      ],
+      "source_refs": [
+        "world:koali-scenario-mosaic/ksm-recipes",
+        "world:koali-scenario-mosaic/ksm-ekole",
+        "workflow:W047",
+        "workflow:W003",
+        "pattern:M03",
+        "pattern:M22",
+        "pattern:M38",
+        "pattern:M33",
+        "pattern:M26",
+        "pattern:M42",
+        "pattern:M39",
+        "pattern:M14",
+        "pattern:M58"
+      ],
+      "dossiers": [
+        {
+          "id": "work-record",
+          "title": "Meal roster",
+          "classification": "fictional",
+          "scope": "household-circle/meal-planning",
+          "question": "What does the revision change in the meal roster, who may accept its scoped outcome, and what remains private?",
+          "source_refs": [],
+          "freshness": "not_applicable",
+          "review_on": null
+        },
+        {
+          "id": "exception-review",
+          "title": "Meal planning: correction and exception record",
+          "classification": "fictional",
+          "scope": "household-circle/meal-planning",
+          "question": "What evidence permits recovery from this hold: caregiver remains unassigned until another member accepts? Which prior version stays historical?",
+          "source_refs": [],
+          "freshness": "not_applicable",
+          "review_on": null
+        }
+      ],
+      "scenarios": [
+        {
+          "id": "revision-rehearsal",
+          "title": "Review and revise meal roster",
+          "classification": "fictional_simulation",
+          "trigger": "Fictional revision notification: shared event moves from Day A to Day B; caregiver declines Day B.",
+          "outcome": "One candidate receipt for meal roster revision r2 is accepted within household-circle/meal-planning after review or remains explicitly held. Revision r1 is historical; no native effect.",
+          "steps": [
+            {
+              "id": "scope-record",
+              "role": "w047",
+              "pattern_ref": "pattern:M03",
+              "needs": [],
+              "action": "Specify the meal roster for household-circle, baseline revision r1, audience and accepting role. Require local owner mandate check.",
+              "proof": "meal-planning/scope-r1: artifact=meal roster, owner-role=w047, audience=household-circle, revision=r1",
+              "scope": "household-circle/meal-planning"
+            },
+            {
+              "id": "review-source",
+              "role": "w003",
+              "pattern_ref": "pattern:M38",
+              "needs": [
+                "scope-record"
+              ],
+              "action": "Compare candidate revision r2 (shared event moves from Day A to Day B; caregiver declines Day B) with the r1 scope and source identity; preserve unresolved uncertainties.",
+              "proof": "meal-planning/source-check-r2: scope match or hold; source version r2; reviewer=w003",
+              "scope": "household-circle/meal-planning"
+            },
+            {
+              "id": "record-impact",
+              "role": "w047",
+              "pattern_ref": "pattern:M22",
+              "needs": [
+                "scope-record"
+              ],
+              "action": "Record what changes in meal roster and which other records it affects. Restrict confidential personal note to the local record owner.",
+              "proof": "meal-planning/impact-r2: change, dependency impact, r1 history, restricted fields excluded from transfer",
+              "scope": "household-circle/meal-planning"
+            },
+            {
+              "id": "review-decision",
+              "role": "w003",
+              "pattern_ref": "pattern:M33",
+              "needs": [
+                "review-source",
+                "record-impact"
+              ],
+              "action": "Review the combined meal roster evidence. If uncertainty persists, record the hold: caregiver remains unassigned until another member accepts. Do not silently authorize.",
+              "proof": "meal-planning/review-r2: candidate accepted for scoped planning or held; reviewer role and reason",
+              "scope": "household-circle/meal-planning"
+            },
+            {
+              "id": "accept-receipt",
+              "role": "w047",
+              "pattern_ref": "pattern:M26",
+              "needs": [
+                "review-decision"
+              ],
+              "action": "If locally accepted, acknowledge exact meal roster revision r2. Proposed handoff excludes confidential personal note. Otherwise leave pending until correction and explicit acceptance.",
+              "proof": "meal-planning/receipt-r2: simulation scope, revision, review and status; not native approval",
+              "scope": "household-circle/meal-planning"
+            }
+          ],
+          "interruption": {
+            "before": "review-decision",
+            "owner": "w003",
+            "condition": "caregiver remains unassigned until another member accepts",
+            "recovery": "Hold meal roster in the affected scope; request the owner check, correct with a successor version if needed, and require new review and acceptance. Other scopes remain unchanged.",
+            "proof": "meal-planning/exception: scope, prior/revised version, discrepancy, correction evidence and review status"
+          }
+        }
+      ]
+    }
+  ],
+  "recipes": [
+    {
+      "id": "lean-starter",
+      "title": "Lean starter — entry and review",
+      "summary": "Fictional local work composition; roles, owners and scope remain distinct; no access granted.",
+      "worlds": [
+        {
+          "key": "household-coordination",
+          "model": "household-coordination"
+        },
+        {
+          "key": "parent-and-guardian-communication",
+          "model": "parent-and-guardian-communication"
+        }
+      ],
+      "default_world": "household-coordination",
+      "relations": [
+        {
+          "from": "parent-and-guardian-communication",
+          "to": "household-coordination",
+          "type": "references",
+          "purpose": "Parent and guardian communication refers to a proposed version-pinned Household coordination output after separate owner review; not a read grant."
+        }
+      ],
+      "parameters": [
+        "organization",
+        "territory",
+        "language"
+      ]
+    },
+    {
+      "id": "full-environment",
+      "title": "Full multi-role environment",
+      "summary": "Fictional local work composition; roles, owners and scope remain distinct; no access granted.",
+      "worlds": [
+        {
+          "key": "household-coordination",
+          "model": "household-coordination"
+        },
+        {
+          "key": "parent-and-guardian-communication",
+          "model": "parent-and-guardian-communication"
+        },
+        {
+          "key": "home-projects",
+          "model": "home-projects"
+        },
+        {
+          "key": "meal-planning",
+          "model": "meal-planning"
+        }
+      ],
+      "default_world": "household-coordination",
+      "relations": [
+        {
+          "from": "parent-and-guardian-communication",
+          "to": "household-coordination",
+          "type": "references",
+          "purpose": "Parent and guardian communication refers to a proposed version-pinned Household coordination output after separate owner review; not a read grant."
+        },
+        {
+          "from": "home-projects",
+          "to": "parent-and-guardian-communication",
+          "type": "references",
+          "purpose": "Home projects refers to a proposed version-pinned Parent and guardian communication output after separate owner review; not a read grant."
+        },
+        {
+          "from": "meal-planning",
+          "to": "home-projects",
+          "type": "references",
+          "purpose": "Meal planning refers to a proposed version-pinned Home projects output after separate owner review; not a read grant."
+        }
+      ],
+      "parameters": [
+        "organization",
+        "territory",
+        "language"
+      ]
+    }
+  ]
+}

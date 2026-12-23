@@ -1,0 +1,408 @@
+{
+  "classification": "fictional_simulation",
+  "assignment": "R027",
+  "workflow_ref": "workflow:W027",
+  "workflow_sha256": "9bca99b987c7f4164426f6e29f1318a60c9dc0cd6ef6e91256fb549b59faa90b",
+  "source_frame": {
+    "id": "colis-egare",
+    "evidence_locator": "docs/banque-worlds/INDEX_TRAMES_EXISTANTES.md",
+    "relationship": "candidate analogy only"
+  },
+  "decision_mapping": [
+    {
+      "native_decision": "D01",
+      "local_step": "step-01",
+      "pattern": "M01",
+      "actor": "Pharmacist",
+      "scope_place_reference": "Orgo · Pharmacy counter → Alert review",
+      "source_guard": false,
+      "needs": []
+    },
+    {
+      "native_decision": "D02",
+      "local_step": "step-02",
+      "pattern": "M38",
+      "actor": "Counter clerk",
+      "scope_place_reference": "Orgo · Collection log → P83",
+      "source_guard": false,
+      "needs": [
+        "step-01"
+      ]
+    },
+    {
+      "native_decision": "D03",
+      "local_step": "step-03",
+      "pattern": "M23",
+      "actor": "Notification coordinator",
+      "scope_place_reference": "Orgo · Reminder queue → Delivery log",
+      "source_guard": false,
+      "needs": [
+        "step-01"
+      ]
+    },
+    {
+      "native_decision": "D04",
+      "local_step": "step-04",
+      "pattern": "M41",
+      "actor": "Pharmacist",
+      "scope_place_reference": "Orgo · Alert review → Duplicate hold",
+      "source_guard": true,
+      "needs": [
+        "step-02",
+        "step-03"
+      ]
+    },
+    {
+      "native_decision": "D05",
+      "local_step": "step-05",
+      "pattern": "M52",
+      "actor": "Pharmacist",
+      "scope_place_reference": "Orgo · P83 → Private reply",
+      "source_guard": false,
+      "needs": [
+        "step-04"
+      ]
+    },
+    {
+      "native_decision": "D06",
+      "local_step": "step-06",
+      "pattern": "M26",
+      "actor": "Customer",
+      "scope_place_reference": "Kor · My messages → P83",
+      "source_guard": true,
+      "needs": [
+        "step-05"
+      ]
+    }
+  ],
+  "source_exception": {
+    "before": "step-04",
+    "native_before": "D04",
+    "pattern": "M14",
+    "owner": "notification-coordinator",
+    "condition": "Another collection shares the reminder batch",
+    "recovery": "Remove the batch selection and rebuild the hold from the individual alert ID.",
+    "proof": "Only the repeated alert for P83 is selected"
+  },
+  "success_measure": "Count additional alerts for the same collection after the reminder queue is corrected.",
+  "privacy_boundary": "This exercise concerns notification records only. Keep product names and personal details out of the reminder log.",
+  "initial": {
+    "scope": "fiction-a",
+    "completed": [],
+    "native_effect": false
+  },
+  "projection": {
+    "private": {
+      "source_note": "SYNTHETIC-PRIVATE-W027",
+      "restricted_receipt": "SYNTHETIC-OWNER-REVIEW-ONLY"
+    },
+    "allowed_candidate_fields": [
+      "case_ref",
+      "review_status"
+    ],
+    "candidate": {
+      "case_ref": "FICTION-W027",
+      "review_status": "candidate only"
+    },
+    "public_release_authorized": false
+  },
+  "scenarios": [
+    {
+      "scenario": "original",
+      "trigger": "Fictional source-pattern rehearsal: A customer shows two pickup alerts for one collection already signed out at the pharmacy counter.",
+      "outcome": "Expected fictional finish: The customer receives one clarification. The duplicate reminder is suppressed and the original collection receipt remains available. Measurement: Count additional alerts for the same collection after the reminder queue is corrected.",
+      "evidence": {
+        "step-01": {
+          "token": "FIXTURE-W027-original-step-01",
+          "scope": "fiction-a",
+          "version": "fixture-v1",
+          "claim": "Candidate evidence: Review ticket containing two alerts and receipt P83",
+          "guard_reviewed": true,
+          "fictional": true
+        },
+        "step-02": {
+          "token": "FIXTURE-W027-original-step-02",
+          "scope": "fiction-a",
+          "version": "fixture-v1",
+          "claim": "Candidate evidence: One dated collection with a receipt reference",
+          "guard_reviewed": true,
+          "fictional": true
+        },
+        "step-03": {
+          "token": "FIXTURE-W027-original-step-03",
+          "scope": "fiction-a",
+          "version": "fixture-v1",
+          "claim": "Candidate evidence: Two alert identifiers linked to the same event",
+          "guard_reviewed": true,
+          "fictional": true
+        },
+        "step-04": {
+          "token": "FIXTURE-W027-original-step-04",
+          "scope": "fiction-a",
+          "version": "fixture-v1",
+          "claim": "Candidate evidence: Duplicate stopped and original receipt retained",
+          "guard_reviewed": true,
+          "fictional": true
+        },
+        "step-05": {
+          "token": "FIXTURE-W027-original-step-05",
+          "scope": "fiction-a",
+          "version": "fixture-v1",
+          "claim": "Candidate evidence: One private clarification citing the collection receipt",
+          "guard_reviewed": true,
+          "fictional": true
+        },
+        "step-06": {
+          "token": "FIXTURE-W027-original-step-06",
+          "scope": "fiction-a",
+          "version": "fixture-v1",
+          "claim": "Candidate evidence: Customer acknowledgement with no repeat alert outstanding",
+          "guard_reviewed": true,
+          "fictional": true
+        }
+      },
+      "interruption": {
+        "before": "step-04",
+        "owner": "notification-coordinator",
+        "condition": "Another collection shares the reminder batch",
+        "recovery": "Remove the batch selection and rebuild the hold from the individual alert ID.",
+        "proof": "Only the repeated alert for P83 is selected",
+        "recovery_evidence": {
+          "token": "FIXTURE-W027-original-RECOVERY",
+          "scope": "fiction-a",
+          "version": "fixture-v2",
+          "claim": "Only the repeated alert for P83 is selected",
+          "reviewed": true,
+          "fictional": true
+        }
+      },
+      "expected_before_recovery": {
+        "blocked": [
+          "step-04",
+          "step-05",
+          "step-06"
+        ],
+        "retained": [
+          "step-01",
+          "step-02",
+          "step-03"
+        ]
+      },
+      "expected_after_recovery": {
+        "completed": [
+          "step-01",
+          "step-02",
+          "step-03",
+          "step-04",
+          "step-05",
+          "step-06"
+        ],
+        "native_effect": false
+      },
+      "expected_negative_cases": [
+        "wrong_scope",
+        "missing_guard_evidence",
+        "missing_recovery",
+        "stale_version"
+      ]
+    },
+    {
+      "scenario": "transfer",
+      "trigger": "One anonymous parcel collection generates two reminders; reconcile administrative notifications only.",
+      "outcome": "A reviewed local candidate addresses this trigger with an equivalent evidence route. Measurement: elapsed minutes from alternative report to reviewed candidate; original measure remains Count additional alerts for the same collection after the reminder queue is corrected.",
+      "evidence": {
+        "step-01": {
+          "token": "FIXTURE-W027-transfer-step-01",
+          "scope": "fiction-a",
+          "version": "fixture-v1",
+          "claim": "Candidate evidence: Review ticket containing two alerts and receipt P83",
+          "guard_reviewed": true,
+          "fictional": true
+        },
+        "step-02": {
+          "token": "FIXTURE-W027-transfer-step-02",
+          "scope": "fiction-a",
+          "version": "fixture-v1",
+          "claim": "Candidate evidence: One dated collection with a receipt reference",
+          "guard_reviewed": true,
+          "fictional": true
+        },
+        "step-03": {
+          "token": "FIXTURE-W027-transfer-step-03",
+          "scope": "fiction-a",
+          "version": "fixture-v1",
+          "claim": "Candidate evidence: Two alert identifiers linked to the same event",
+          "guard_reviewed": true,
+          "fictional": true
+        },
+        "step-04": {
+          "token": "FIXTURE-W027-transfer-step-04",
+          "scope": "fiction-a",
+          "version": "fixture-v1",
+          "claim": "Candidate evidence: Duplicate stopped and original receipt retained; explicit item and revision match required.",
+          "guard_reviewed": true,
+          "fictional": true
+        },
+        "step-05": {
+          "token": "FIXTURE-W027-transfer-step-05",
+          "scope": "fiction-a",
+          "version": "fixture-v1",
+          "claim": "Candidate evidence: One private clarification citing the collection receipt",
+          "guard_reviewed": true,
+          "fictional": true
+        },
+        "step-06": {
+          "token": "FIXTURE-W027-transfer-step-06",
+          "scope": "fiction-a",
+          "version": "fixture-v1",
+          "claim": "Candidate evidence: Customer acknowledgement with no repeat alert outstanding",
+          "guard_reviewed": true,
+          "fictional": true
+        }
+      },
+      "interruption": {
+        "before": "step-04",
+        "owner": "notification-coordinator",
+        "condition": "The alternative record is not yet attributable to the correct item and revision. One anonymous parcel collection generates two reminders; reconcile administrative notifications only.",
+        "recovery": "Adapt the source exception review to the alternate item: Remove the batch selection and rebuild the hold from the individual alert ID. Require a locally reviewed evidence reference, never an actual owner approval.",
+        "proof": "Alternate context review note identifying item, scope and version; Only the repeated alert for P83 is selected is the source analogy.",
+        "recovery_evidence": {
+          "token": "FIXTURE-W027-transfer-RECOVERY",
+          "scope": "fiction-a",
+          "version": "fixture-v2",
+          "claim": "Alternate context review note identifying item, scope and version; Only the repeated alert for P83 is selected is the source analogy.",
+          "reviewed": true,
+          "fictional": true
+        }
+      },
+      "expected_before_recovery": {
+        "blocked": [
+          "step-04",
+          "step-05",
+          "step-06"
+        ],
+        "retained": [
+          "step-01",
+          "step-02",
+          "step-03"
+        ]
+      },
+      "expected_after_recovery": {
+        "completed": [
+          "step-01",
+          "step-02",
+          "step-03",
+          "step-04",
+          "step-05",
+          "step-06"
+        ],
+        "native_effect": false
+      },
+      "expected_negative_cases": [
+        "wrong_scope",
+        "missing_guard_evidence",
+        "missing_recovery",
+        "stale_version"
+      ]
+    },
+    {
+      "scenario": "correction",
+      "trigger": "A reminder bundle contains an unrelated collection; suspend the affected bundle and preserve the other receipt.",
+      "outcome": "Affected candidate remains held until the revised evidence is verified. Unaffected completed checkpoints are retained. Measure: blocked decisions before/after review and time to revised evidence; source: Count additional alerts for the same collection after the reminder queue is corrected.",
+      "evidence": {
+        "step-01": {
+          "token": "FIXTURE-W027-correction-step-01",
+          "scope": "fiction-a",
+          "version": "fixture-v1",
+          "claim": "Candidate evidence: Review ticket containing two alerts and receipt P83",
+          "guard_reviewed": true,
+          "fictional": true
+        },
+        "step-02": {
+          "token": "FIXTURE-W027-correction-step-02",
+          "scope": "fiction-a",
+          "version": "fixture-v1",
+          "claim": "Candidate evidence: One dated collection with a receipt reference",
+          "guard_reviewed": true,
+          "fictional": true
+        },
+        "step-03": {
+          "token": "FIXTURE-W027-correction-step-03",
+          "scope": "fiction-a",
+          "version": "fixture-v1",
+          "claim": "Candidate evidence: Two alert identifiers linked to the same event",
+          "guard_reviewed": true,
+          "fictional": true
+        },
+        "step-04": {
+          "token": "FIXTURE-W027-correction-step-04",
+          "scope": "fiction-a",
+          "version": "fixture-v1",
+          "claim": "Candidate evidence: Duplicate stopped and original receipt retained; explicit item and revision match required.",
+          "guard_reviewed": true,
+          "fictional": true
+        },
+        "step-05": {
+          "token": "FIXTURE-W027-correction-step-05",
+          "scope": "fiction-a",
+          "version": "fixture-v1",
+          "claim": "Candidate evidence: One private clarification citing the collection receipt",
+          "guard_reviewed": true,
+          "fictional": true
+        },
+        "step-06": {
+          "token": "FIXTURE-W027-correction-step-06",
+          "scope": "fiction-a",
+          "version": "fixture-v1",
+          "claim": "Candidate evidence: Customer acknowledgement with no repeat alert outstanding",
+          "guard_reviewed": true,
+          "fictional": true
+        }
+      },
+      "interruption": {
+        "before": "step-04",
+        "owner": "notification-coordinator",
+        "condition": "A reminder bundle contains an unrelated collection; suspend the affected bundle and preserve the other receipt.",
+        "recovery": "Do not use withdrawn or ambiguous material; preserve permitted history and seek a current, correctly scoped owner-review proposal. Source analogue: Remove the batch selection and rebuild the hold from the individual alert ID.",
+        "proof": "Fictional replacement evidence token, source version and review note; original evidence type: Only the repeated alert for P83 is selected",
+        "recovery_evidence": {
+          "token": "FIXTURE-W027-correction-RECOVERY",
+          "scope": "fiction-a",
+          "version": "fixture-v2",
+          "claim": "Fictional replacement evidence token, source version and review note; original evidence type: Only the repeated alert for P83 is selected",
+          "reviewed": true,
+          "fictional": true
+        }
+      },
+      "expected_before_recovery": {
+        "blocked": [
+          "step-04",
+          "step-05",
+          "step-06"
+        ],
+        "retained": [
+          "step-01",
+          "step-02",
+          "step-03"
+        ]
+      },
+      "expected_after_recovery": {
+        "completed": [
+          "step-01",
+          "step-02",
+          "step-03",
+          "step-04",
+          "step-05",
+          "step-06"
+        ],
+        "native_effect": false
+      },
+      "expected_negative_cases": [
+        "wrong_scope",
+        "missing_guard_evidence",
+        "missing_recovery",
+        "stale_version"
+      ]
+    }
+  ]
+}

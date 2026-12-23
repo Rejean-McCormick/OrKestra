@@ -1,0 +1,418 @@
+{
+  "dependency_ports": [
+    "P015",
+    "P009"
+  ],
+  "failure_cases": [
+    "invalid-payload",
+    "reference-unavailable",
+    "port-unavailable",
+    "port-denied-or-unqualified",
+    "controlled-error"
+  ],
+  "fixtures": [
+    "fixtures/request-append_audit.json",
+    "fixtures/result-append_audit.json",
+    "fixtures/result-append_audit-blocked.json",
+    "fixtures/request-derive_health.json",
+    "fixtures/result-derive_health.json",
+    "fixtures/result-derive_health-blocked.json",
+    "fixtures/request-report_validation.json",
+    "fixtures/result-report_validation.json",
+    "fixtures/result-report_validation-blocked.json"
+  ],
+  "operations": {
+    "append_audit": {
+      "expected_key": "event",
+      "request_schema": {
+        "additionalProperties": false,
+        "properties": {
+          "event": {
+            "additionalProperties": false,
+            "properties": {
+              "digest": {
+                "maxLength": 4096,
+                "minLength": 1,
+                "type": "string"
+              },
+              "id": {
+                "maxLength": 4096,
+                "minLength": 1,
+                "type": "string"
+              },
+              "kind": {
+                "maxLength": 4096,
+                "minLength": 1,
+                "type": "string"
+              },
+              "scope": {
+                "maxLength": 4096,
+                "minLength": 1,
+                "type": "string"
+              }
+            },
+            "required": [
+              "id",
+              "scope",
+              "kind",
+              "digest"
+            ],
+            "type": "object"
+          },
+          "scope": {
+            "maxLength": 4096,
+            "minLength": 1,
+            "type": "string"
+          }
+        },
+        "required": [
+          "scope",
+          "event"
+        ],
+        "type": "object"
+      },
+      "result_schema": {
+        "additionalProperties": false,
+        "properties": {
+          "event": {
+            "type": "object"
+          },
+          "event_digest": {
+            "type": "string"
+          },
+          "private": {
+            "type": "boolean"
+          }
+        },
+        "required": [
+          "event",
+          "event_digest",
+          "private"
+        ],
+        "type": "object"
+      }
+    },
+    "derive_health": {
+      "expected_key": "evidence_status",
+      "request_schema": {
+        "additionalProperties": false,
+        "properties": {
+          "as_of": {
+            "maxLength": 4096,
+            "minLength": 1,
+            "type": "string"
+          },
+          "expected_digest": {
+            "maxLength": 4096,
+            "minLength": 1,
+            "type": "string"
+          },
+          "expected_version": {
+            "maxLength": 4096,
+            "minLength": 1,
+            "type": "string"
+          },
+          "receipts": {
+            "items": {
+              "additionalProperties": false,
+              "properties": {
+                "digest": {
+                  "maxLength": 4096,
+                  "minLength": 1,
+                  "type": "string"
+                },
+                "expires": {
+                  "maxLength": 4096,
+                  "minLength": 1,
+                  "type": "string"
+                },
+                "owner": {
+                  "maxLength": 4096,
+                  "minLength": 1,
+                  "type": "string"
+                },
+                "scope": {
+                  "maxLength": 4096,
+                  "minLength": 1,
+                  "type": "string"
+                },
+                "status": {
+                  "maxLength": 4096,
+                  "minLength": 1,
+                  "type": "string"
+                },
+                "version": {
+                  "maxLength": 4096,
+                  "minLength": 1,
+                  "type": "string"
+                }
+              },
+              "required": [
+                "owner",
+                "scope",
+                "version",
+                "digest",
+                "expires",
+                "status"
+              ],
+              "type": "object"
+            },
+            "maxItems": 1000,
+            "type": "array"
+          },
+          "scope": {
+            "maxLength": 4096,
+            "minLength": 1,
+            "type": "string"
+          }
+        },
+        "required": [
+          "scope",
+          "receipts",
+          "expected_version",
+          "expected_digest",
+          "as_of"
+        ],
+        "type": "object"
+      },
+      "result_schema": {
+        "additionalProperties": false,
+        "properties": {
+          "evidence_status": {
+            "type": "string"
+          },
+          "live_health": {
+            "type": [
+              "null",
+              "string"
+            ]
+          }
+        },
+        "required": [
+          "evidence_status",
+          "live_health"
+        ],
+        "type": "object"
+      }
+    },
+    "report_validation": {
+      "expected_key": "events",
+      "request_schema": {
+        "additionalProperties": false,
+        "properties": {
+          "events": {
+            "items": {
+              "additionalProperties": false,
+              "properties": {
+                "digest": {
+                  "maxLength": 4096,
+                  "minLength": 1,
+                  "type": "string"
+                },
+                "id": {
+                  "maxLength": 4096,
+                  "minLength": 1,
+                  "type": "string"
+                },
+                "kind": {
+                  "maxLength": 4096,
+                  "minLength": 1,
+                  "type": "string"
+                },
+                "scope": {
+                  "maxLength": 4096,
+                  "minLength": 1,
+                  "type": "string"
+                }
+              },
+              "required": [
+                "id",
+                "scope",
+                "kind",
+                "digest"
+              ],
+              "type": "object"
+            },
+            "maxItems": 1000,
+            "type": "array"
+          },
+          "scope": {
+            "maxLength": 4096,
+            "minLength": 1,
+            "type": "string"
+          }
+        },
+        "required": [
+          "scope",
+          "events"
+        ],
+        "type": "object"
+      },
+      "result_schema": {
+        "additionalProperties": false,
+        "properties": {
+          "events": {
+            "type": "array"
+          },
+          "qualification": {
+            "type": "string"
+          }
+        },
+        "required": [
+          "events",
+          "qualification"
+        ],
+        "type": "object"
+      }
+    }
+  },
+  "owner_dependencies": [
+    {
+      "capability_id": "koa-audit.private-audit",
+      "evidence": [
+        {
+          "locator": "README.md",
+          "sha256": "6b1dbeb8bb1d3a7b5bb160a09a36e4361e48ea3140909f25417b950603de5a99"
+        }
+      ],
+      "evidence_level": "pinned-source-reference",
+      "mode": "injected-fixture-only",
+      "native_contract_digest": null,
+      "native_contract_version": null,
+      "owner_boundary": "Private audit evidence not public portfolio or qualification.",
+      "permission_prerequisite": "Separate owner adoption and exact scoped grant",
+      "review": "Owner review pending"
+    },
+    {
+      "capability_id": "koa-graph.architecture-view",
+      "evidence": [
+        {
+          "locator": "README.md",
+          "sha256": "e7f98b2d0018a7a8b555132816659eabbea68a0b858db8a3b637343d4f5376a6"
+        }
+      ],
+      "evidence_level": "pinned-source-reference",
+      "mode": "injected-fixture-only",
+      "native_contract_digest": null,
+      "native_contract_version": null,
+      "owner_boundary": "Read-only public C0 projection not runtime registry.",
+      "permission_prerequisite": "Separate owner adoption and exact scoped grant",
+      "review": "Owner review pending"
+    },
+    {
+      "capability_id": "konnaxiondiag.capsule-qualification",
+      "evidence": [
+        {
+          "locator": "docs/GO_LIVE_V6116_CONTINUATION.md",
+          "sha256": "6e3efa3007dcf91e35a72ae56a71b71abcdecaec42e9460a5e1a3f63566fa6ba"
+        }
+      ],
+      "evidence_level": "pinned-source-reference",
+      "mode": "injected-fixture-only",
+      "native_contract_digest": null,
+      "native_contract_version": null,
+      "owner_boundary": "Independent version-scoped diagnostic; not self-qualification.",
+      "permission_prerequisite": "Separate owner adoption and exact scoped grant",
+      "review": "Owner review pending"
+    },
+    {
+      "capability_id": "levelupdiag-orgo.orgo-qualification",
+      "evidence": [
+        {
+          "locator": "README.md",
+          "sha256": "d259af72a26a5ef5d84691475f7e10a545c42e53fa88de9860a3bc7a9b3befe4"
+        }
+      ],
+      "evidence_level": "pinned-source-reference",
+      "mode": "injected-fixture-only",
+      "native_contract_digest": null,
+      "native_contract_version": null,
+      "owner_boundary": "Independent scoped diagnostic evidence.",
+      "permission_prerequisite": "Separate owner adoption and exact scoped grant",
+      "review": "Owner review pending"
+    },
+    {
+      "capability_id": "kordiag.kor-qualification",
+      "evidence": [
+        {
+          "locator": "README.md",
+          "sha256": "3db2d50df44b1c4670c1d6fe09c0d8b89299207fdf098d85124e3a2b46ec3e35"
+        }
+      ],
+      "evidence_level": "pinned-source-reference",
+      "mode": "injected-fixture-only",
+      "native_contract_digest": null,
+      "native_contract_version": null,
+      "owner_boundary": "Kor-specific diagnostics, no permission grant.",
+      "permission_prerequisite": "Separate owner adoption and exact scoped grant",
+      "review": "Owner review pending"
+    },
+    {
+      "capability_id": "koa-linux-koali.platform-admission",
+      "evidence": [
+        {
+          "locator": "README.md",
+          "sha256": "7503165e679c4ac19b31cc033115119c4aa880d694f5982342b0d1590f580179"
+        }
+      ],
+      "evidence_level": "pinned-source-reference",
+      "mode": "injected-fixture-only",
+      "native_contract_digest": null,
+      "native_contract_version": null,
+      "owner_boundary": "Platform owner release admission; privileged agent effects only by owner.",
+      "permission_prerequisite": "Separate owner adoption and exact scoped grant",
+      "review": "Owner review pending"
+    }
+  ],
+  "ports": {
+    "P009": {
+      "request": {
+        "operation": "string",
+        "scope": "string",
+        "simulation_only": true,
+        "version": "0.1.0"
+      },
+      "response": {
+        "allowed": "boolean",
+        "scope": "exact scope",
+        "simulation_only": true,
+        "version": "0.1.0"
+      }
+    },
+    "P015": {
+      "request": {
+        "operation": "string",
+        "scope": "string",
+        "simulation_only": true,
+        "version": "0.1.0"
+      },
+      "response": {
+        "allowed": "boolean",
+        "scope": "exact scope",
+        "simulation_only": true,
+        "version": "0.1.0"
+      }
+    },
+    "fixture-authority": {
+      "request": {
+        "operation": "string",
+        "payload_digest": "SHA-256 fingerprint of exact local JSON payload",
+        "scope": "string",
+        "simulation_only": true,
+        "version": "0.1.0"
+      },
+      "response": {
+        "allowed": "boolean",
+        "payload_digest": "Same digest, scoped fixture acknowledgement only",
+        "scope": "exact scope",
+        "simulation_only": true,
+        "version": "0.1.0"
+      }
+    }
+  },
+  "security_boundary": "Fictional scope, explicit injected fixture port only, no network or native effects",
+  "state_ownership": "Caller-provided data-only candidate state; no owner records persisted",
+  "task_id": "P022",
+  "version": "0.1.0",
+  "workstream": "observability"
+}

@@ -1,0 +1,407 @@
+{
+  "classification": "fictional_simulation",
+  "assignment": "R060",
+  "workflow_ref": "workflow:W060",
+  "workflow_sha256": "3c8ada6fb111c202781969a6603d2aa6befcdd6cacb7b0f218f3ff9fd720b763",
+  "source_frame": {
+    "id": "stock-et-commande",
+    "evidence_locator": "docs/banque-worlds/INDEX_TRAMES_EXISTANTES.md",
+    "relationship": "candidate analogy only"
+  },
+  "decision_mapping": [
+    {
+      "native_decision": "D01",
+      "local_step": "step-01",
+      "pattern": "M16",
+      "actor": "Procurement officer",
+      "scope_place_reference": "Orgo · Folder request → Original responses",
+      "source_guard": false,
+      "needs": []
+    },
+    {
+      "native_decision": "D02",
+      "local_step": "step-02",
+      "pattern": "M38",
+      "actor": "Procurement officer",
+      "scope_place_reference": "Orgo · Supplier messages → Late note",
+      "source_guard": true,
+      "needs": [
+        "step-01"
+      ]
+    },
+    {
+      "native_decision": "D03",
+      "local_step": "step-03",
+      "pattern": "M35",
+      "actor": "Panel chair",
+      "scope_place_reference": "Orgo · Panel review → Clarification",
+      "source_guard": true,
+      "needs": [
+        "step-02"
+      ]
+    },
+    {
+      "native_decision": "D04",
+      "local_step": "step-04",
+      "pattern": "M06",
+      "actor": "Procurement officer",
+      "scope_place_reference": "Orgo · Comparison → Pack quantities",
+      "source_guard": false,
+      "needs": [
+        "step-03"
+      ]
+    },
+    {
+      "native_decision": "D05",
+      "local_step": "step-05",
+      "pattern": "M33",
+      "actor": "Panel reviewer",
+      "scope_place_reference": "Orgo · Comparison → Independent check",
+      "source_guard": true,
+      "needs": [
+        "step-04"
+      ]
+    },
+    {
+      "native_decision": "D06",
+      "local_step": "step-06",
+      "pattern": "M25",
+      "actor": "Procurement officer",
+      "scope_place_reference": "Orgo · Panel packet → Version history",
+      "source_guard": true,
+      "needs": [
+        "step-05"
+      ]
+    }
+  ],
+  "source_exception": {
+    "before": "step-05",
+    "native_before": "D05",
+    "pattern": "M32",
+    "owner": "procurement-officer",
+    "condition": "A supplier uses packs inside cartons",
+    "recovery": "Rebuild the carton quantity from both recorded factors or mark it unresolved and return the row for review.",
+    "proof": "Source for both factors or an explicit unknown"
+  },
+  "success_measure": "Number of comparison rows the panel cannot trace to an accepted source.",
+  "privacy_boundary": "This simulation ends at panel review. Keep submissions separate and refer decisions about late material to the authorized chair.",
+  "initial": {
+    "scope": "fiction-a",
+    "completed": [],
+    "native_effect": false
+  },
+  "projection": {
+    "private": {
+      "source_note": "SYNTHETIC-PRIVATE-W060",
+      "restricted_receipt": "SYNTHETIC-OWNER-REVIEW-ONLY"
+    },
+    "allowed_candidate_fields": [
+      "case_ref",
+      "review_status"
+    ],
+    "candidate": {
+      "case_ref": "FICTION-W060",
+      "review_status": "candidate only"
+    },
+    "public_release_authorized": false
+  },
+  "scenarios": [
+    {
+      "scenario": "original",
+      "trigger": "Fictional source-pattern rehearsal: A supplier clarifies its carton size after the comparison sheet for library folders has gone to the review panel.",
+      "outcome": "Expected fictional finish: The panel receives a traceable comparison showing the original submissions and how the late note was handled. Measurement: Number of comparison rows the panel cannot trace to an accepted source.",
+      "evidence": {
+        "step-01": {
+          "token": "FIXTURE-W060-original-step-01",
+          "scope": "fiction-a",
+          "version": "fixture-v1",
+          "claim": "Candidate evidence: Dated baseline with a reference for each supplier",
+          "guard_reviewed": true,
+          "fictional": true
+        },
+        "step-02": {
+          "token": "FIXTURE-W060-original-step-02",
+          "scope": "fiction-a",
+          "version": "fixture-v1",
+          "claim": "Candidate evidence: Timestamped note linked to one original line",
+          "guard_reviewed": true,
+          "fictional": true
+        },
+        "step-03": {
+          "token": "FIXTURE-W060-original-step-03",
+          "scope": "fiction-a",
+          "version": "fixture-v1",
+          "claim": "Candidate evidence: Written direction on use of the late note",
+          "guard_reviewed": true,
+          "fictional": true
+        },
+        "step-04": {
+          "token": "FIXTURE-W060-original-step-04",
+          "scope": "fiction-a",
+          "version": "fixture-v1",
+          "claim": "Candidate evidence: Source-linked quantities with unresolved cells marked",
+          "guard_reviewed": true,
+          "fictional": true
+        },
+        "step-05": {
+          "token": "FIXTURE-W060-original-step-05",
+          "scope": "fiction-a",
+          "version": "fixture-v1",
+          "claim": "Candidate evidence: Checked rows and documented treatment of the late note",
+          "guard_reviewed": true,
+          "fictional": true
+        },
+        "step-06": {
+          "token": "FIXTURE-W060-original-step-06",
+          "scope": "fiction-a",
+          "version": "fixture-v1",
+          "claim": "Candidate evidence: Panel acknowledgement of the linked versions",
+          "guard_reviewed": true,
+          "fictional": true
+        }
+      },
+      "interruption": {
+        "before": "step-05",
+        "owner": "procurement-officer",
+        "condition": "A supplier uses packs inside cartons",
+        "recovery": "Rebuild the carton quantity from both recorded factors or mark it unresolved and return the row for review.",
+        "proof": "Source for both factors or an explicit unknown",
+        "recovery_evidence": {
+          "token": "FIXTURE-W060-original-RECOVERY",
+          "scope": "fiction-a",
+          "version": "fixture-v2",
+          "claim": "Source for both factors or an explicit unknown",
+          "reviewed": true,
+          "fictional": true
+        }
+      },
+      "expected_before_recovery": {
+        "blocked": [
+          "step-05",
+          "step-06"
+        ],
+        "retained": [
+          "step-01",
+          "step-02",
+          "step-03",
+          "step-04"
+        ]
+      },
+      "expected_after_recovery": {
+        "completed": [
+          "step-01",
+          "step-02",
+          "step-03",
+          "step-04",
+          "step-05",
+          "step-06"
+        ],
+        "native_effect": false
+      },
+      "expected_negative_cases": [
+        "wrong_scope",
+        "missing_guard_evidence",
+        "missing_recovery",
+        "stale_version"
+      ]
+    },
+    {
+      "scenario": "transfer",
+      "trigger": "Ask providers the same package-size clarification for a fictional supply request.",
+      "outcome": "A reviewed local candidate addresses this trigger with an equivalent evidence route. Measurement: elapsed minutes from alternative report to reviewed candidate; original measure remains Number of comparison rows the panel cannot trace to an accepted source.",
+      "evidence": {
+        "step-01": {
+          "token": "FIXTURE-W060-transfer-step-01",
+          "scope": "fiction-a",
+          "version": "fixture-v1",
+          "claim": "Candidate evidence: Dated baseline with a reference for each supplier",
+          "guard_reviewed": true,
+          "fictional": true
+        },
+        "step-02": {
+          "token": "FIXTURE-W060-transfer-step-02",
+          "scope": "fiction-a",
+          "version": "fixture-v1",
+          "claim": "Candidate evidence: Timestamped note linked to one original line",
+          "guard_reviewed": true,
+          "fictional": true
+        },
+        "step-03": {
+          "token": "FIXTURE-W060-transfer-step-03",
+          "scope": "fiction-a",
+          "version": "fixture-v1",
+          "claim": "Candidate evidence: Written direction on use of the late note",
+          "guard_reviewed": true,
+          "fictional": true
+        },
+        "step-04": {
+          "token": "FIXTURE-W060-transfer-step-04",
+          "scope": "fiction-a",
+          "version": "fixture-v1",
+          "claim": "Candidate evidence: Source-linked quantities with unresolved cells marked",
+          "guard_reviewed": true,
+          "fictional": true
+        },
+        "step-05": {
+          "token": "FIXTURE-W060-transfer-step-05",
+          "scope": "fiction-a",
+          "version": "fixture-v1",
+          "claim": "Candidate evidence: Checked rows and documented treatment of the late note; explicit item and revision match required.",
+          "guard_reviewed": true,
+          "fictional": true
+        },
+        "step-06": {
+          "token": "FIXTURE-W060-transfer-step-06",
+          "scope": "fiction-a",
+          "version": "fixture-v1",
+          "claim": "Candidate evidence: Panel acknowledgement of the linked versions",
+          "guard_reviewed": true,
+          "fictional": true
+        }
+      },
+      "interruption": {
+        "before": "step-05",
+        "owner": "procurement-officer",
+        "condition": "The alternative record is not yet attributable to the correct item and revision. Ask providers the same package-size clarification for a fictional supply request.",
+        "recovery": "Adapt the source exception review to the alternate item: Rebuild the carton quantity from both recorded factors or mark it unresolved and return the row for review. Require a locally reviewed evidence reference, never an actual owner approval.",
+        "proof": "Alternate context review note identifying item, scope and version; Source for both factors or an explicit unknown is the source analogy.",
+        "recovery_evidence": {
+          "token": "FIXTURE-W060-transfer-RECOVERY",
+          "scope": "fiction-a",
+          "version": "fixture-v2",
+          "claim": "Alternate context review note identifying item, scope and version; Source for both factors or an explicit unknown is the source analogy.",
+          "reviewed": true,
+          "fictional": true
+        }
+      },
+      "expected_before_recovery": {
+        "blocked": [
+          "step-05",
+          "step-06"
+        ],
+        "retained": [
+          "step-01",
+          "step-02",
+          "step-03",
+          "step-04"
+        ]
+      },
+      "expected_after_recovery": {
+        "completed": [
+          "step-01",
+          "step-02",
+          "step-03",
+          "step-04",
+          "step-05",
+          "step-06"
+        ],
+        "native_effect": false
+      },
+      "expected_negative_cases": [
+        "wrong_scope",
+        "missing_guard_evidence",
+        "missing_recovery",
+        "stale_version"
+      ]
+    },
+    {
+      "scenario": "correction",
+      "trigger": "One answer uses inner pack measures rather than carton measures; mark comparison unresolved until units align.",
+      "outcome": "Affected candidate remains held until the revised evidence is verified. Unaffected completed checkpoints are retained. Measure: blocked decisions before/after review and time to revised evidence; source: Number of comparison rows the panel cannot trace to an accepted source.",
+      "evidence": {
+        "step-01": {
+          "token": "FIXTURE-W060-correction-step-01",
+          "scope": "fiction-a",
+          "version": "fixture-v1",
+          "claim": "Candidate evidence: Dated baseline with a reference for each supplier",
+          "guard_reviewed": true,
+          "fictional": true
+        },
+        "step-02": {
+          "token": "FIXTURE-W060-correction-step-02",
+          "scope": "fiction-a",
+          "version": "fixture-v1",
+          "claim": "Candidate evidence: Timestamped note linked to one original line",
+          "guard_reviewed": true,
+          "fictional": true
+        },
+        "step-03": {
+          "token": "FIXTURE-W060-correction-step-03",
+          "scope": "fiction-a",
+          "version": "fixture-v1",
+          "claim": "Candidate evidence: Written direction on use of the late note",
+          "guard_reviewed": true,
+          "fictional": true
+        },
+        "step-04": {
+          "token": "FIXTURE-W060-correction-step-04",
+          "scope": "fiction-a",
+          "version": "fixture-v1",
+          "claim": "Candidate evidence: Source-linked quantities with unresolved cells marked",
+          "guard_reviewed": true,
+          "fictional": true
+        },
+        "step-05": {
+          "token": "FIXTURE-W060-correction-step-05",
+          "scope": "fiction-a",
+          "version": "fixture-v1",
+          "claim": "Candidate evidence: Checked rows and documented treatment of the late note; explicit item and revision match required.",
+          "guard_reviewed": true,
+          "fictional": true
+        },
+        "step-06": {
+          "token": "FIXTURE-W060-correction-step-06",
+          "scope": "fiction-a",
+          "version": "fixture-v1",
+          "claim": "Candidate evidence: Panel acknowledgement of the linked versions",
+          "guard_reviewed": true,
+          "fictional": true
+        }
+      },
+      "interruption": {
+        "before": "step-05",
+        "owner": "procurement-officer",
+        "condition": "One answer uses inner pack measures rather than carton measures; mark comparison unresolved until units align.",
+        "recovery": "Do not use withdrawn or ambiguous material; preserve permitted history and seek a current, correctly scoped owner-review proposal. Source analogue: Rebuild the carton quantity from both recorded factors or mark it unresolved and return the row for review.",
+        "proof": "Fictional replacement evidence token, source version and review note; original evidence type: Source for both factors or an explicit unknown",
+        "recovery_evidence": {
+          "token": "FIXTURE-W060-correction-RECOVERY",
+          "scope": "fiction-a",
+          "version": "fixture-v2",
+          "claim": "Fictional replacement evidence token, source version and review note; original evidence type: Source for both factors or an explicit unknown",
+          "reviewed": true,
+          "fictional": true
+        }
+      },
+      "expected_before_recovery": {
+        "blocked": [
+          "step-05",
+          "step-06"
+        ],
+        "retained": [
+          "step-01",
+          "step-02",
+          "step-03",
+          "step-04"
+        ]
+      },
+      "expected_after_recovery": {
+        "completed": [
+          "step-01",
+          "step-02",
+          "step-03",
+          "step-04",
+          "step-05",
+          "step-06"
+        ],
+        "native_effect": false
+      },
+      "expected_negative_cases": [
+        "wrong_scope",
+        "missing_guard_evidence",
+        "missing_recovery",
+        "stale_version"
+      ]
+    }
+  ]
+}

@@ -1,0 +1,679 @@
+{
+  "format": "orkestra.library-pack/1.0",
+  "pack_id": "env-enterprise-transport",
+  "version": "0.1.0",
+  "status": "candidate_design_only",
+  "title": "Transport, warehouse and logistics",
+  "description": "Dispatch, order fulfillment, shipment, loading, receipt and exception handling. Fictional environment design with independent local owners and versioned evidence boundaries.",
+  "upstream_sha256": "b5185c6e79050a05210c9f7508c788d7708b186d7a8decb2b765a561a3228a8f",
+  "source_refs": [
+    "world:levis/levis-mobilite",
+    "example:furniture-plan",
+    "world:fakeplant/fp-electromecanique-informatique",
+    "workflow:W073",
+    "workflow:W074",
+    "workflow:W075",
+    "workflow:W076",
+    "workflow:W071",
+    "workflow:W072",
+    "workflow:W080",
+    "pattern:M03",
+    "pattern:M22",
+    "pattern:M38",
+    "pattern:M33",
+    "pattern:M26",
+    "pattern:M42",
+    "pattern:M39",
+    "pattern:M14",
+    "pattern:M58"
+  ],
+  "source_records": [],
+  "models": [
+    {
+      "id": "dispatch",
+      "title": "Dispatch",
+      "summary": "Independent work boundary for dispatch transfer. Review a fictional scoped change; private source content stays with its owner. Do not mark 10 accepted.",
+      "facets": {
+        "spheres": [
+          "professional"
+        ],
+        "scales": [
+          "organization"
+        ],
+        "domains": [
+          "dispatch",
+          "enterprise-transport"
+        ],
+        "capabilities": [
+          "coordinate",
+          "verify",
+          "correct",
+          "follow"
+        ]
+      },
+      "roles": [
+        {
+          "id": "w073",
+          "title": "Bus driver",
+          "workflow_refs": [
+            "workflow:W073"
+          ]
+        },
+        {
+          "id": "w074",
+          "title": "Transport dispatcher",
+          "workflow_refs": [
+            "workflow:W074"
+          ]
+        }
+      ],
+      "source_refs": [
+        "world:levis/levis-mobilite",
+        "example:furniture-plan",
+        "world:fakeplant/fp-electromecanique-informatique",
+        "workflow:W073",
+        "workflow:W074",
+        "pattern:M03",
+        "pattern:M22",
+        "pattern:M38",
+        "pattern:M33",
+        "pattern:M26",
+        "pattern:M42",
+        "pattern:M39",
+        "pattern:M14",
+        "pattern:M58"
+      ],
+      "dossiers": [
+        {
+          "id": "work-record",
+          "title": "Dispatch transfer",
+          "classification": "fictional",
+          "scope": "shipment-a/dispatch",
+          "question": "What does the revision change in the dispatch transfer, who may accept its scoped outcome, and what remains private?",
+          "source_refs": [],
+          "freshness": "not_applicable",
+          "review_on": null
+        }
+      ],
+      "scenarios": [
+        {
+          "id": "revision-rehearsal",
+          "title": "Review and revise dispatch transfer",
+          "classification": "fictional_simulation",
+          "trigger": "Fictional revision notification: 10 requested; 8 received; 2 outstanding after delayed transfer.",
+          "outcome": "One candidate receipt for dispatch transfer revision r2 is accepted within shipment-a/dispatch after review or remains explicitly held. Revision r1 is historical; no native effect.",
+          "steps": [
+            {
+              "id": "scope-record",
+              "role": "w073",
+              "pattern_ref": "pattern:M03",
+              "needs": [],
+              "action": "Specify the dispatch transfer for shipment-a, baseline revision r1, audience and accepting role. Require local owner mandate check.",
+              "proof": "dispatch/scope-r1: artifact=dispatch transfer, owner-role=w073, audience=shipment-a, revision=r1",
+              "scope": "shipment-a/dispatch"
+            },
+            {
+              "id": "review-source",
+              "role": "w074",
+              "pattern_ref": "pattern:M38",
+              "needs": [
+                "scope-record"
+              ],
+              "action": "Compare candidate revision r2 (10 requested; 8 received; 2 outstanding after delayed transfer) with the r1 scope and source identity; preserve unresolved uncertainties.",
+              "proof": "dispatch/source-check-r2: scope match or hold; source version r2; reviewer=w074",
+              "scope": "shipment-a/dispatch"
+            },
+            {
+              "id": "record-impact",
+              "role": "w073",
+              "pattern_ref": "pattern:M22",
+              "needs": [
+                "scope-record"
+              ],
+              "action": "Record what changes in dispatch transfer and which other records it affects. Restrict private consignee contact to the local record owner.",
+              "proof": "dispatch/impact-r2: change, dependency impact, r1 history, restricted fields excluded from transfer",
+              "scope": "shipment-a/dispatch"
+            },
+            {
+              "id": "review-decision",
+              "role": "w074",
+              "pattern_ref": "pattern:M33",
+              "needs": [
+                "review-source",
+                "record-impact"
+              ],
+              "action": "Review the combined dispatch transfer evidence. If uncertainty persists, record the hold: do not mark 10 accepted. Do not silently authorize.",
+              "proof": "dispatch/review-r2: candidate accepted for scoped planning or held; reviewer role and reason",
+              "scope": "shipment-a/dispatch"
+            },
+            {
+              "id": "accept-receipt",
+              "role": "w073",
+              "pattern_ref": "pattern:M26",
+              "needs": [
+                "review-decision"
+              ],
+              "action": "If locally accepted, acknowledge exact dispatch transfer revision r2. Proposed handoff excludes private consignee contact. Otherwise leave pending until correction and explicit acceptance.",
+              "proof": "dispatch/receipt-r2: simulation scope, revision, review and status; not native approval",
+              "scope": "shipment-a/dispatch"
+            }
+          ],
+          "interruption": {
+            "before": "review-decision",
+            "owner": "w074",
+            "condition": "do not mark 10 accepted",
+            "recovery": "Hold dispatch transfer in the affected scope; request the owner check, correct with a successor version if needed, and require new review and acceptance. Other scopes remain unchanged.",
+            "proof": "dispatch/exception: scope, prior/revised version, discrepancy, correction evidence and review status"
+          }
+        }
+      ]
+    },
+    {
+      "id": "warehouse-operations",
+      "title": "Warehouse operations",
+      "summary": "Independent work boundary for warehouse count. Review a fictional scoped change; private source content stays with its owner. Do not mark 10 accepted.",
+      "facets": {
+        "spheres": [
+          "professional"
+        ],
+        "scales": [
+          "organization"
+        ],
+        "domains": [
+          "warehouse-operations",
+          "enterprise-transport"
+        ],
+        "capabilities": [
+          "coordinate",
+          "verify",
+          "correct",
+          "follow"
+        ]
+      },
+      "roles": [
+        {
+          "id": "w075",
+          "title": "Warehouse material handler",
+          "workflow_refs": [
+            "workflow:W075"
+          ]
+        },
+        {
+          "id": "w076",
+          "title": "Shipping and receiving clerk",
+          "workflow_refs": [
+            "workflow:W076"
+          ]
+        }
+      ],
+      "source_refs": [
+        "world:levis/levis-mobilite",
+        "example:furniture-plan",
+        "world:fakeplant/fp-electromecanique-informatique",
+        "workflow:W075",
+        "workflow:W076",
+        "pattern:M03",
+        "pattern:M22",
+        "pattern:M38",
+        "pattern:M33",
+        "pattern:M26",
+        "pattern:M42",
+        "pattern:M39",
+        "pattern:M14",
+        "pattern:M58"
+      ],
+      "dossiers": [
+        {
+          "id": "work-record",
+          "title": "Warehouse count",
+          "classification": "fictional",
+          "scope": "shipment-a/warehouse-operations",
+          "question": "What does the revision change in the warehouse count, who may accept its scoped outcome, and what remains private?",
+          "source_refs": [],
+          "freshness": "not_applicable",
+          "review_on": null
+        }
+      ],
+      "scenarios": [
+        {
+          "id": "revision-rehearsal",
+          "title": "Review and revise warehouse count",
+          "classification": "fictional_simulation",
+          "trigger": "Fictional revision notification: 10 requested; 8 received; 2 outstanding after delayed transfer.",
+          "outcome": "One candidate receipt for warehouse count revision r2 is accepted within shipment-a/warehouse-operations after review or remains explicitly held. Revision r1 is historical; no native effect.",
+          "steps": [
+            {
+              "id": "scope-record",
+              "role": "w075",
+              "pattern_ref": "pattern:M03",
+              "needs": [],
+              "action": "Specify the warehouse count for shipment-a, baseline revision r1, audience and accepting role. Require local owner mandate check.",
+              "proof": "warehouse-operations/scope-r1: artifact=warehouse count, owner-role=w075, audience=shipment-a, revision=r1",
+              "scope": "shipment-a/warehouse-operations"
+            },
+            {
+              "id": "review-source",
+              "role": "w076",
+              "pattern_ref": "pattern:M38",
+              "needs": [
+                "scope-record"
+              ],
+              "action": "Compare candidate revision r2 (10 requested; 8 received; 2 outstanding after delayed transfer) with the r1 scope and source identity; preserve unresolved uncertainties.",
+              "proof": "warehouse-operations/source-check-r2: scope match or hold; source version r2; reviewer=w076",
+              "scope": "shipment-a/warehouse-operations"
+            },
+            {
+              "id": "record-impact",
+              "role": "w075",
+              "pattern_ref": "pattern:M22",
+              "needs": [
+                "scope-record"
+              ],
+              "action": "Record what changes in warehouse count and which other records it affects. Restrict private consignee contact to the local record owner.",
+              "proof": "warehouse-operations/impact-r2: change, dependency impact, r1 history, restricted fields excluded from transfer",
+              "scope": "shipment-a/warehouse-operations"
+            },
+            {
+              "id": "review-decision",
+              "role": "w076",
+              "pattern_ref": "pattern:M33",
+              "needs": [
+                "review-source",
+                "record-impact"
+              ],
+              "action": "Review the combined warehouse count evidence. If uncertainty persists, record the hold: do not mark 10 accepted. Do not silently authorize.",
+              "proof": "warehouse-operations/review-r2: candidate accepted for scoped planning or held; reviewer role and reason",
+              "scope": "shipment-a/warehouse-operations"
+            },
+            {
+              "id": "accept-receipt",
+              "role": "w075",
+              "pattern_ref": "pattern:M26",
+              "needs": [
+                "review-decision"
+              ],
+              "action": "If locally accepted, acknowledge exact warehouse count revision r2. Proposed handoff excludes private consignee contact. Otherwise leave pending until correction and explicit acceptance.",
+              "proof": "warehouse-operations/receipt-r2: simulation scope, revision, review and status; not native approval",
+              "scope": "shipment-a/warehouse-operations"
+            }
+          ],
+          "interruption": {
+            "before": "review-decision",
+            "owner": "w076",
+            "condition": "do not mark 10 accepted",
+            "recovery": "Hold warehouse count in the affected scope; request the owner check, correct with a successor version if needed, and require new review and acceptance. Other scopes remain unchanged.",
+            "proof": "warehouse-operations/exception: scope, prior/revised version, discrepancy, correction evidence and review status"
+          }
+        }
+      ]
+    },
+    {
+      "id": "shipping-receiving",
+      "title": "Shipping/receiving",
+      "summary": "Independent work boundary for shipping slip. Review a fictional scoped change; private source content stays with its owner. Do not mark 10 accepted.",
+      "facets": {
+        "spheres": [
+          "professional"
+        ],
+        "scales": [
+          "organization"
+        ],
+        "domains": [
+          "shipping-receiving",
+          "enterprise-transport"
+        ],
+        "capabilities": [
+          "coordinate",
+          "verify",
+          "correct",
+          "follow"
+        ]
+      },
+      "roles": [
+        {
+          "id": "w071",
+          "title": "Truck driver",
+          "workflow_refs": [
+            "workflow:W071"
+          ]
+        },
+        {
+          "id": "w072",
+          "title": "Delivery courier",
+          "workflow_refs": [
+            "workflow:W072"
+          ]
+        }
+      ],
+      "source_refs": [
+        "world:levis/levis-mobilite",
+        "example:furniture-plan",
+        "world:fakeplant/fp-electromecanique-informatique",
+        "workflow:W071",
+        "workflow:W072",
+        "pattern:M03",
+        "pattern:M22",
+        "pattern:M38",
+        "pattern:M33",
+        "pattern:M26",
+        "pattern:M42",
+        "pattern:M39",
+        "pattern:M14",
+        "pattern:M58"
+      ],
+      "dossiers": [
+        {
+          "id": "work-record",
+          "title": "Shipping slip",
+          "classification": "fictional",
+          "scope": "shipment-a/shipping-receiving",
+          "question": "What does the revision change in the shipping slip, who may accept its scoped outcome, and what remains private?",
+          "source_refs": [],
+          "freshness": "not_applicable",
+          "review_on": null
+        }
+      ],
+      "scenarios": [
+        {
+          "id": "revision-rehearsal",
+          "title": "Review and revise shipping slip",
+          "classification": "fictional_simulation",
+          "trigger": "Fictional revision notification: 10 requested; 8 received; 2 outstanding after delayed transfer.",
+          "outcome": "One candidate receipt for shipping slip revision r2 is accepted within shipment-a/shipping-receiving after review or remains explicitly held. Revision r1 is historical; no native effect.",
+          "steps": [
+            {
+              "id": "scope-record",
+              "role": "w071",
+              "pattern_ref": "pattern:M03",
+              "needs": [],
+              "action": "Specify the shipping slip for shipment-a, baseline revision r1, audience and accepting role. Require local owner mandate check.",
+              "proof": "shipping-receiving/scope-r1: artifact=shipping slip, owner-role=w071, audience=shipment-a, revision=r1",
+              "scope": "shipment-a/shipping-receiving"
+            },
+            {
+              "id": "review-source",
+              "role": "w072",
+              "pattern_ref": "pattern:M38",
+              "needs": [
+                "scope-record"
+              ],
+              "action": "Compare candidate revision r2 (10 requested; 8 received; 2 outstanding after delayed transfer) with the r1 scope and source identity; preserve unresolved uncertainties.",
+              "proof": "shipping-receiving/source-check-r2: scope match or hold; source version r2; reviewer=w072",
+              "scope": "shipment-a/shipping-receiving"
+            },
+            {
+              "id": "record-impact",
+              "role": "w071",
+              "pattern_ref": "pattern:M22",
+              "needs": [
+                "scope-record"
+              ],
+              "action": "Record what changes in shipping slip and which other records it affects. Restrict private consignee contact to the local record owner.",
+              "proof": "shipping-receiving/impact-r2: change, dependency impact, r1 history, restricted fields excluded from transfer",
+              "scope": "shipment-a/shipping-receiving"
+            },
+            {
+              "id": "review-decision",
+              "role": "w072",
+              "pattern_ref": "pattern:M33",
+              "needs": [
+                "review-source",
+                "record-impact"
+              ],
+              "action": "Review the combined shipping slip evidence. If uncertainty persists, record the hold: do not mark 10 accepted. Do not silently authorize.",
+              "proof": "shipping-receiving/review-r2: candidate accepted for scoped planning or held; reviewer role and reason",
+              "scope": "shipment-a/shipping-receiving"
+            },
+            {
+              "id": "accept-receipt",
+              "role": "w071",
+              "pattern_ref": "pattern:M26",
+              "needs": [
+                "review-decision"
+              ],
+              "action": "If locally accepted, acknowledge exact shipping slip revision r2. Proposed handoff excludes private consignee contact. Otherwise leave pending until correction and explicit acceptance.",
+              "proof": "shipping-receiving/receipt-r2: simulation scope, revision, review and status; not native approval",
+              "scope": "shipment-a/shipping-receiving"
+            }
+          ],
+          "interruption": {
+            "before": "review-decision",
+            "owner": "w072",
+            "condition": "do not mark 10 accepted",
+            "recovery": "Hold shipping slip in the affected scope; request the owner check, correct with a successor version if needed, and require new review and acceptance. Other scopes remain unchanged.",
+            "proof": "shipping-receiving/exception: scope, prior/revised version, discrepancy, correction evidence and review status"
+          }
+        }
+      ]
+    },
+    {
+      "id": "delivery-acceptance",
+      "title": "Delivery acceptance",
+      "summary": "Independent work boundary for delivery acceptance. Review a fictional scoped change; private source content stays with its owner. Do not mark 10 accepted.",
+      "facets": {
+        "spheres": [
+          "professional"
+        ],
+        "scales": [
+          "organization"
+        ],
+        "domains": [
+          "delivery-acceptance",
+          "enterprise-transport"
+        ],
+        "capabilities": [
+          "coordinate",
+          "verify",
+          "correct",
+          "follow"
+        ]
+      },
+      "roles": [
+        {
+          "id": "w080",
+          "title": "Quality inspector",
+          "workflow_refs": [
+            "workflow:W080"
+          ]
+        },
+        {
+          "id": "w076",
+          "title": "Shipping and receiving clerk",
+          "workflow_refs": [
+            "workflow:W076"
+          ]
+        }
+      ],
+      "source_refs": [
+        "world:levis/levis-mobilite",
+        "example:furniture-plan",
+        "world:fakeplant/fp-electromecanique-informatique",
+        "workflow:W080",
+        "workflow:W076",
+        "pattern:M03",
+        "pattern:M22",
+        "pattern:M38",
+        "pattern:M33",
+        "pattern:M26",
+        "pattern:M42",
+        "pattern:M39",
+        "pattern:M14",
+        "pattern:M58"
+      ],
+      "dossiers": [
+        {
+          "id": "work-record",
+          "title": "Delivery acceptance",
+          "classification": "fictional",
+          "scope": "shipment-a/delivery-acceptance",
+          "question": "What does the revision change in the delivery acceptance, who may accept its scoped outcome, and what remains private?",
+          "source_refs": [],
+          "freshness": "not_applicable",
+          "review_on": null
+        },
+        {
+          "id": "exception-review",
+          "title": "Delivery acceptance: correction and exception record",
+          "classification": "fictional",
+          "scope": "shipment-a/delivery-acceptance",
+          "question": "What evidence permits recovery from this hold: do not mark 10 accepted? Which prior version stays historical?",
+          "source_refs": [],
+          "freshness": "not_applicable",
+          "review_on": null
+        }
+      ],
+      "scenarios": [
+        {
+          "id": "revision-rehearsal",
+          "title": "Review and revise delivery acceptance",
+          "classification": "fictional_simulation",
+          "trigger": "Fictional revision notification: 10 requested; 8 received; 2 outstanding after delayed transfer.",
+          "outcome": "One candidate receipt for delivery acceptance revision r2 is accepted within shipment-a/delivery-acceptance after review or remains explicitly held. Revision r1 is historical; no native effect.",
+          "steps": [
+            {
+              "id": "scope-record",
+              "role": "w080",
+              "pattern_ref": "pattern:M03",
+              "needs": [],
+              "action": "Specify the delivery acceptance for shipment-a, baseline revision r1, audience and accepting role. Require local owner mandate check.",
+              "proof": "delivery-acceptance/scope-r1: artifact=delivery acceptance, owner-role=w080, audience=shipment-a, revision=r1",
+              "scope": "shipment-a/delivery-acceptance"
+            },
+            {
+              "id": "review-source",
+              "role": "w076",
+              "pattern_ref": "pattern:M38",
+              "needs": [
+                "scope-record"
+              ],
+              "action": "Compare candidate revision r2 (10 requested; 8 received; 2 outstanding after delayed transfer) with the r1 scope and source identity; preserve unresolved uncertainties.",
+              "proof": "delivery-acceptance/source-check-r2: scope match or hold; source version r2; reviewer=w076",
+              "scope": "shipment-a/delivery-acceptance"
+            },
+            {
+              "id": "record-impact",
+              "role": "w080",
+              "pattern_ref": "pattern:M22",
+              "needs": [
+                "scope-record"
+              ],
+              "action": "Record what changes in delivery acceptance and which other records it affects. Restrict private consignee contact to the local record owner.",
+              "proof": "delivery-acceptance/impact-r2: change, dependency impact, r1 history, restricted fields excluded from transfer",
+              "scope": "shipment-a/delivery-acceptance"
+            },
+            {
+              "id": "review-decision",
+              "role": "w076",
+              "pattern_ref": "pattern:M33",
+              "needs": [
+                "review-source",
+                "record-impact"
+              ],
+              "action": "Review the combined delivery acceptance evidence. If uncertainty persists, record the hold: do not mark 10 accepted. Do not silently authorize.",
+              "proof": "delivery-acceptance/review-r2: candidate accepted for scoped planning or held; reviewer role and reason",
+              "scope": "shipment-a/delivery-acceptance"
+            },
+            {
+              "id": "accept-receipt",
+              "role": "w080",
+              "pattern_ref": "pattern:M26",
+              "needs": [
+                "review-decision"
+              ],
+              "action": "If locally accepted, acknowledge exact delivery acceptance revision r2. Proposed handoff excludes private consignee contact. Otherwise leave pending until correction and explicit acceptance.",
+              "proof": "delivery-acceptance/receipt-r2: simulation scope, revision, review and status; not native approval",
+              "scope": "shipment-a/delivery-acceptance"
+            }
+          ],
+          "interruption": {
+            "before": "review-decision",
+            "owner": "w076",
+            "condition": "do not mark 10 accepted",
+            "recovery": "Hold delivery acceptance in the affected scope; request the owner check, correct with a successor version if needed, and require new review and acceptance. Other scopes remain unchanged.",
+            "proof": "delivery-acceptance/exception: scope, prior/revised version, discrepancy, correction evidence and review status"
+          }
+        }
+      ]
+    }
+  ],
+  "recipes": [
+    {
+      "id": "lean-starter",
+      "title": "Lean starter — entry and review",
+      "summary": "Fictional local work composition; roles, owners and scope remain distinct; no access granted.",
+      "worlds": [
+        {
+          "key": "dispatch",
+          "model": "dispatch"
+        },
+        {
+          "key": "warehouse-operations",
+          "model": "warehouse-operations"
+        }
+      ],
+      "default_world": "dispatch",
+      "relations": [
+        {
+          "from": "warehouse-operations",
+          "to": "dispatch",
+          "type": "references",
+          "purpose": "Warehouse operations refers to a proposed version-pinned Dispatch output after separate owner review; not a read grant."
+        }
+      ],
+      "parameters": [
+        "organization",
+        "territory",
+        "language"
+      ]
+    },
+    {
+      "id": "full-environment",
+      "title": "Full multi-role environment",
+      "summary": "Fictional local work composition; roles, owners and scope remain distinct; no access granted.",
+      "worlds": [
+        {
+          "key": "dispatch",
+          "model": "dispatch"
+        },
+        {
+          "key": "warehouse-operations",
+          "model": "warehouse-operations"
+        },
+        {
+          "key": "shipping-receiving",
+          "model": "shipping-receiving"
+        },
+        {
+          "key": "delivery-acceptance",
+          "model": "delivery-acceptance"
+        }
+      ],
+      "default_world": "dispatch",
+      "relations": [
+        {
+          "from": "warehouse-operations",
+          "to": "dispatch",
+          "type": "references",
+          "purpose": "Warehouse operations refers to a proposed version-pinned Dispatch output after separate owner review; not a read grant."
+        },
+        {
+          "from": "shipping-receiving",
+          "to": "warehouse-operations",
+          "type": "references",
+          "purpose": "Shipping/receiving refers to a proposed version-pinned Warehouse operations output after separate owner review; not a read grant."
+        },
+        {
+          "from": "delivery-acceptance",
+          "to": "shipping-receiving",
+          "type": "references",
+          "purpose": "Delivery acceptance refers to a proposed version-pinned Shipping/receiving output after separate owner review; not a read grant."
+        }
+      ],
+      "parameters": [
+        "organization",
+        "territory",
+        "language"
+      ]
+    }
+  ]
+}

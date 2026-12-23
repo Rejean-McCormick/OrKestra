@@ -1,3 +1,25 @@
+# Master implementation checkpoint — merged local validation
+
+Date: 2026-12-23. Python 3.12.16, jsonschema 4.26.0, Node 24.24.0. The original baseline record follows for comparison.
+
+| Check | Observed merged result |
+|---|---|
+| Offline schema/semantic validation | PASS — 143 packs and 143 binding overlays, 401 upstream references, 55 ecosystem components |
+| Source reference verifier | PASS — 196 unique source members, 401 records, zero mismatches |
+| Ecosystem verifier | PASS — 55 snapshot archives and 62 exact evidence member hashes |
+| Baseline Python regression suite | PASS — 42 tests with one documented count-independent test update |
+| Launchpad fixture suite | PASS — 5 tests |
+| 100 R candidates | All local schema, pinned preview and two-scope assembly checks pass; 595 decision mappings, 300 scenarios, 2,775 replay checks |
+| 40 E candidates | All local schema, pinned preview, two-scope assembly and determinism checks pass; 80 recipes, 162 models and 202 fictional dossiers; native rehearsals not run |
+| 24 P candidates | 84 local test methods pass and 130 envelope result pairs reviewed; operation-specific and port-level gaps remain |
+| Integration | 12 I003 integration tests passed (including multi-recipe extension); 7 I005 local staging tests passed; full port matrix not reconciled; owner-qualified gates blocked |
+
+Raw logs: `workstreams/program/logs/`. Per-candidate evidence and limitations: `workstreams/program/ledger.json` and the six gate namespaces. See ADR 0001 for the only baseline test update: starter identities and full overlay coverage instead of a fixed count of three.
+
+No independent domain approval, actual owner service access, production readiness, real authorization, publication, or deployment is claimed. The raw SmartDump is deliberately excluded from distribution.
+
+---
+
 # Ecosystem edition 0.3.0 — local validation
 
 Date: 2026-12-23. Python 3.12.16, jsonschema 4.26.0, Node 24.24.0. All validation is offline; no remote connectors, live permissions, native imports, publication, provider charges, activation or operational effects. The expanded capture is PARTIAL.

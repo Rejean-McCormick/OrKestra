@@ -1,0 +1,156 @@
+{
+  "format": "orkestra.environment-rehearsal-fixture/proposed-0.1",
+  "assignment": "E008",
+  "classification": "fictional_simulation",
+  "mandatory_rehearsal": "A street section reopens only after matching field evidence; other sections remain held; correct an outdated route notice.",
+  "model_order": [
+    "engineering-and-plan-review",
+    "field-coordination",
+    "inspection",
+    "mobility-notice"
+  ],
+  "inputs": {
+    "primary_scope": "maple-section-a",
+    "independent_scope": "fictional-other-scope",
+    "baseline_revision": "r1",
+    "candidate_revision": "r2",
+    "change": "plan v2 and field evidence agree for A; notice v1 stale",
+    "exception": "section B remains held without evidence",
+    "private_field_categories": "inspection working note and worker identifiers",
+    "candidate_projection": "corrected section A route notice; other sections held",
+    "owner_contract_adopted": false,
+    "authorization_granted": false
+  },
+  "checkpoints": [
+    {
+      "model": "engineering-and-plan-review",
+      "record_id": "section-A plan",
+      "scope": "maple-section-a/engineering-and-plan-review",
+      "prior_revision": "r1",
+      "candidate_revision": "r2",
+      "reviewer_role": "w035",
+      "accepting_role": "w063",
+      "visibility": "owner_local",
+      "review_requirement": "section B remains held without evidence",
+      "proposed_export": {
+        "reference_id": "engineering-and-plan-review/receipt-r2",
+        "scope": "maple-section-a/engineering-and-plan-review",
+        "revision": "r2",
+        "simulated": true,
+        "native_effect": false,
+        "authorization_granted": false
+      }
+    },
+    {
+      "model": "field-coordination",
+      "record_id": "field completion receipt",
+      "scope": "maple-section-a/field-coordination",
+      "prior_revision": "r1",
+      "candidate_revision": "r2",
+      "reviewer_role": "w062",
+      "accepting_role": "w061",
+      "visibility": "owner_local",
+      "review_requirement": "section B remains held without evidence",
+      "proposed_export": {
+        "reference_id": "field-coordination/receipt-r2",
+        "scope": "maple-section-a/field-coordination",
+        "revision": "r2",
+        "simulated": true,
+        "native_effect": false,
+        "authorization_granted": false
+      }
+    },
+    {
+      "model": "inspection",
+      "record_id": "matching inspection",
+      "scope": "maple-section-a/inspection",
+      "prior_revision": "r1",
+      "candidate_revision": "r2",
+      "reviewer_role": "w063",
+      "accepting_role": "w064",
+      "visibility": "owner_local",
+      "review_requirement": "section B remains held without evidence",
+      "proposed_export": {
+        "reference_id": "inspection/receipt-r2",
+        "scope": "maple-section-a/inspection",
+        "revision": "r2",
+        "simulated": true,
+        "native_effect": false,
+        "authorization_granted": false
+      }
+    },
+    {
+      "model": "mobility-notice",
+      "record_id": "mobility notice",
+      "scope": "maple-section-a/mobility-notice",
+      "prior_revision": "r1",
+      "candidate_revision": "r2",
+      "reviewer_role": "w074",
+      "accepting_role": "w008",
+      "visibility": "owner_local",
+      "review_requirement": "section B remains held without evidence",
+      "proposed_export": {
+        "reference_id": "mobility-notice/receipt-r2",
+        "scope": "maple-section-a/mobility-notice",
+        "revision": "r2",
+        "simulated": true,
+        "native_effect": false,
+        "authorization_granted": false
+      }
+    }
+  ],
+  "proposed_inter_model_handoffs": [
+    {
+      "source": "engineering-and-plan-review",
+      "target": "field-coordination",
+      "receipt_ref": "engineering-and-plan-review/receipt-r2",
+      "acceptance": "proposed separate owner acceptance; no private payload and no native effect"
+    },
+    {
+      "source": "field-coordination",
+      "target": "inspection",
+      "receipt_ref": "field-coordination/receipt-r2",
+      "acceptance": "proposed separate owner acceptance; no private payload and no native effect"
+    },
+    {
+      "source": "inspection",
+      "target": "mobility-notice",
+      "receipt_ref": "inspection/receipt-r2",
+      "acceptance": "proposed separate owner acceptance; no private payload and no native effect"
+    }
+  ],
+  "expected_cases": [
+    {
+      "id": "happy-scope",
+      "condition": "matching scoped r2 evidence and simulated accepting-role approval",
+      "expected": "corrected section A route notice; other sections held",
+      "history": "r1 retained only as historical",
+      "native_effect": false
+    },
+    {
+      "id": "permission-denied",
+      "condition": "requester role label without local owner permission",
+      "expected": "no private record, title, count, existence hint or native receipt",
+      "native_effect": false
+    },
+    {
+      "id": "wrong-scope",
+      "condition": "r2 reference presented by fictional-other-scope",
+      "expected": "no visibility or authority inherited; reference unavailable",
+      "native_effect": false
+    },
+    {
+      "id": "stale-source",
+      "condition": "r1 withdrawn/superseded and r2 requested",
+      "expected": "reject stale reference; retain historical version only in permitted scope, hold until exact version accepted",
+      "native_effect": false
+    },
+    {
+      "id": "correction",
+      "condition": "section B remains held without evidence",
+      "expected": "hold affected receipt, retain unrelated evidence; require candidate r3 and owner acceptance before projection",
+      "native_effect": false
+    }
+  ],
+  "unresolved_owner_contracts": "All handoffs and publication policies candidate-only; no actual external acceptance."
+}

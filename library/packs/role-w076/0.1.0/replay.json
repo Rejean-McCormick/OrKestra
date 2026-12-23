@@ -1,0 +1,409 @@
+{
+  "classification": "fictional_simulation",
+  "assignment": "R076",
+  "workflow_ref": "workflow:W076",
+  "workflow_sha256": "dbc2e942fa0fdab4b8ff7f1ffde82dc36ad4f5ae848e9f086662a0bbec08b92f",
+  "source_frame": {
+    "id": "colis-egare",
+    "evidence_locator": "docs/banque-worlds/INDEX_TRAMES_EXISTANTES.md",
+    "relationship": "candidate analogy only"
+  },
+  "decision_mapping": [
+    {
+      "native_decision": "D01",
+      "local_step": "step-01",
+      "pattern": "M09",
+      "actor": "Shipping and receiving clerk",
+      "scope_place_reference": "Orgo · Shipping → B24",
+      "source_guard": false,
+      "needs": []
+    },
+    {
+      "native_decision": "D02",
+      "local_step": "step-02",
+      "pattern": "M22",
+      "actor": "Shipping and receiving clerk",
+      "scope_place_reference": "Orgo · B24 → Draft slip",
+      "source_guard": true,
+      "needs": [
+        "step-01"
+      ]
+    },
+    {
+      "native_decision": "D03",
+      "local_step": "step-03",
+      "pattern": "M10",
+      "actor": "Library coordinator",
+      "scope_place_reference": "Konnaxion · Library → Delivery calendar",
+      "source_guard": false,
+      "needs": [
+        "step-01"
+      ]
+    },
+    {
+      "native_decision": "D04",
+      "local_step": "step-04",
+      "pattern": "M35",
+      "actor": "Quality inspector",
+      "scope_place_reference": "Orgo · B24 → Release 17",
+      "source_guard": true,
+      "needs": [
+        "step-01"
+      ]
+    },
+    {
+      "native_decision": "D05",
+      "local_step": "step-05",
+      "pattern": "M23",
+      "actor": "Shipping and receiving clerk",
+      "scope_place_reference": "Orgo · B24 → Final slip",
+      "source_guard": true,
+      "needs": [
+        "step-02",
+        "step-03",
+        "step-04"
+      ]
+    },
+    {
+      "native_decision": "D06",
+      "local_step": "step-06",
+      "pattern": "M53",
+      "actor": "Shipping and receiving clerk",
+      "scope_place_reference": "Konnaxion · B24 → Receipt by room",
+      "source_guard": true,
+      "needs": [
+        "step-05"
+      ]
+    }
+  ],
+  "source_exception": {
+    "before": "step-06",
+    "native_before": "D06",
+    "pattern": "M42",
+    "owner": "shipping-and-receiving-clerk",
+    "condition": "A hall label appears on table 17",
+    "recovery": "Replace the wrong label and repeat both room counts with the library coordinator before signing.",
+    "proof": "Corrected label for 17 matches the mezzanine entry"
+  },
+  "success_measure": "Number of missing, repeated or misrouted tags when the 24 entries are checked by room.",
+  "privacy_boundary": "Keep the slip in draft until all 24 tags are cleared. Share room assignments with the library and keep repair photos at the shop.",
+  "initial": {
+    "scope": "fiction-a",
+    "completed": [],
+    "native_effect": false
+  },
+  "projection": {
+    "private": {
+      "source_note": "SYNTHETIC-PRIVATE-W076",
+      "restricted_receipt": "SYNTHETIC-OWNER-REVIEW-ONLY"
+    },
+    "allowed_candidate_fields": [
+      "case_ref",
+      "review_status"
+    ],
+    "candidate": {
+      "case_ref": "FICTION-W076",
+      "review_status": "candidate only"
+    },
+    "public_release_authorized": false
+  },
+  "scenarios": [
+    {
+      "scenario": "original",
+      "trigger": "Fictional source-pattern rehearsal: The library expects 24 tables in one delivery. The shop can pack 23 while table 17 awaits its release.",
+      "outcome": "Expected fictional finish: A signed receipt accounts for tags 01–16 in the main hall and 17–24 on the mezzanine, including table 17. Measurement: Number of missing, repeated or misrouted tags when the 24 entries are checked by room.",
+      "evidence": {
+        "step-01": {
+          "token": "FIXTURE-W076-original-step-01",
+          "scope": "fiction-a",
+          "version": "fixture-v1",
+          "claim": "Candidate evidence: B24 file with 24 assigned tags and one open release",
+          "guard_reviewed": true,
+          "fictional": true
+        },
+        "step-02": {
+          "token": "FIXTURE-W076-original-step-02",
+          "scope": "fiction-a",
+          "version": "fixture-v1",
+          "claim": "Candidate evidence: Draft for 23 packed units with a gap at 17",
+          "guard_reviewed": true,
+          "fictional": true
+        },
+        "step-03": {
+          "token": "FIXTURE-W076-original-step-03",
+          "scope": "fiction-a",
+          "version": "fixture-v1",
+          "claim": "Candidate evidence: Single booking for all 24 tables from 8 to 9 am",
+          "guard_reviewed": true,
+          "fictional": true
+        },
+        "step-04": {
+          "token": "FIXTURE-W076-original-step-04",
+          "scope": "fiction-a",
+          "version": "fixture-v1",
+          "claim": "Candidate evidence: Table 17 release tied to B24 and plan B",
+          "guard_reviewed": true,
+          "fictional": true
+        },
+        "step-05": {
+          "token": "FIXTURE-W076-original-step-05",
+          "scope": "fiction-a",
+          "version": "fixture-v1",
+          "claim": "Candidate evidence: Final slip lists 16 hall and eight mezzanine tags exactly once",
+          "guard_reviewed": true,
+          "fictional": true
+        },
+        "step-06": {
+          "token": "FIXTURE-W076-original-step-06",
+          "scope": "fiction-a",
+          "version": "fixture-v1",
+          "claim": "Candidate evidence: Signed receipt matches all 24 tags in their assigned rooms",
+          "guard_reviewed": true,
+          "fictional": true
+        }
+      },
+      "interruption": {
+        "before": "step-06",
+        "owner": "shipping-and-receiving-clerk",
+        "condition": "A hall label appears on table 17",
+        "recovery": "Replace the wrong label and repeat both room counts with the library coordinator before signing.",
+        "proof": "Corrected label for 17 matches the mezzanine entry",
+        "recovery_evidence": {
+          "token": "FIXTURE-W076-original-RECOVERY",
+          "scope": "fiction-a",
+          "version": "fixture-v2",
+          "claim": "Corrected label for 17 matches the mezzanine entry",
+          "reviewed": true,
+          "fictional": true
+        }
+      },
+      "expected_before_recovery": {
+        "blocked": [
+          "step-06"
+        ],
+        "retained": [
+          "step-01",
+          "step-02",
+          "step-03",
+          "step-04",
+          "step-05"
+        ]
+      },
+      "expected_after_recovery": {
+        "completed": [
+          "step-01",
+          "step-02",
+          "step-03",
+          "step-04",
+          "step-05",
+          "step-06"
+        ],
+        "native_effect": false
+      },
+      "expected_negative_cases": [
+        "wrong_scope",
+        "missing_guard_evidence",
+        "missing_recovery",
+        "stale_version"
+      ]
+    },
+    {
+      "scenario": "transfer",
+      "trigger": "A packing slip lacks one display-table reference; reconcile receipt and label.",
+      "outcome": "A reviewed local candidate addresses this trigger with an equivalent evidence route. Measurement: elapsed minutes from alternative report to reviewed candidate; original measure remains Number of missing, repeated or misrouted tags when the 24 entries are checked by room.",
+      "evidence": {
+        "step-01": {
+          "token": "FIXTURE-W076-transfer-step-01",
+          "scope": "fiction-a",
+          "version": "fixture-v1",
+          "claim": "Candidate evidence: B24 file with 24 assigned tags and one open release",
+          "guard_reviewed": true,
+          "fictional": true
+        },
+        "step-02": {
+          "token": "FIXTURE-W076-transfer-step-02",
+          "scope": "fiction-a",
+          "version": "fixture-v1",
+          "claim": "Candidate evidence: Draft for 23 packed units with a gap at 17",
+          "guard_reviewed": true,
+          "fictional": true
+        },
+        "step-03": {
+          "token": "FIXTURE-W076-transfer-step-03",
+          "scope": "fiction-a",
+          "version": "fixture-v1",
+          "claim": "Candidate evidence: Single booking for all 24 tables from 8 to 9 am",
+          "guard_reviewed": true,
+          "fictional": true
+        },
+        "step-04": {
+          "token": "FIXTURE-W076-transfer-step-04",
+          "scope": "fiction-a",
+          "version": "fixture-v1",
+          "claim": "Candidate evidence: Table 17 release tied to B24 and plan B",
+          "guard_reviewed": true,
+          "fictional": true
+        },
+        "step-05": {
+          "token": "FIXTURE-W076-transfer-step-05",
+          "scope": "fiction-a",
+          "version": "fixture-v1",
+          "claim": "Candidate evidence: Final slip lists 16 hall and eight mezzanine tags exactly once",
+          "guard_reviewed": true,
+          "fictional": true
+        },
+        "step-06": {
+          "token": "FIXTURE-W076-transfer-step-06",
+          "scope": "fiction-a",
+          "version": "fixture-v1",
+          "claim": "Candidate evidence: Signed receipt matches all 24 tags in their assigned rooms; explicit item and revision match required.",
+          "guard_reviewed": true,
+          "fictional": true
+        }
+      },
+      "interruption": {
+        "before": "step-06",
+        "owner": "shipping-and-receiving-clerk",
+        "condition": "The alternative record is not yet attributable to the correct item and revision. A packing slip lacks one display-table reference; reconcile receipt and label.",
+        "recovery": "Adapt the source exception review to the alternate item: Replace the wrong label and repeat both room counts with the library coordinator before signing. Require a locally reviewed evidence reference, never an actual owner approval.",
+        "proof": "Alternate context review note identifying item, scope and version; Corrected label for 17 matches the mezzanine entry is the source analogy.",
+        "recovery_evidence": {
+          "token": "FIXTURE-W076-transfer-RECOVERY",
+          "scope": "fiction-a",
+          "version": "fixture-v2",
+          "claim": "Alternate context review note identifying item, scope and version; Corrected label for 17 matches the mezzanine entry is the source analogy.",
+          "reviewed": true,
+          "fictional": true
+        }
+      },
+      "expected_before_recovery": {
+        "blocked": [
+          "step-06"
+        ],
+        "retained": [
+          "step-01",
+          "step-02",
+          "step-03",
+          "step-04",
+          "step-05"
+        ]
+      },
+      "expected_after_recovery": {
+        "completed": [
+          "step-01",
+          "step-02",
+          "step-03",
+          "step-04",
+          "step-05",
+          "step-06"
+        ],
+        "native_effect": false
+      },
+      "expected_negative_cases": [
+        "wrong_scope",
+        "missing_guard_evidence",
+        "missing_recovery",
+        "stale_version"
+      ]
+    },
+    {
+      "scenario": "correction",
+      "trigger": "A label belongs to another room; hold the affected entry and preserve other verified receipt lines.",
+      "outcome": "Affected candidate remains held until the revised evidence is verified. Unaffected completed checkpoints are retained. Measure: blocked decisions before/after review and time to revised evidence; source: Number of missing, repeated or misrouted tags when the 24 entries are checked by room.",
+      "evidence": {
+        "step-01": {
+          "token": "FIXTURE-W076-correction-step-01",
+          "scope": "fiction-a",
+          "version": "fixture-v1",
+          "claim": "Candidate evidence: B24 file with 24 assigned tags and one open release",
+          "guard_reviewed": true,
+          "fictional": true
+        },
+        "step-02": {
+          "token": "FIXTURE-W076-correction-step-02",
+          "scope": "fiction-a",
+          "version": "fixture-v1",
+          "claim": "Candidate evidence: Draft for 23 packed units with a gap at 17",
+          "guard_reviewed": true,
+          "fictional": true
+        },
+        "step-03": {
+          "token": "FIXTURE-W076-correction-step-03",
+          "scope": "fiction-a",
+          "version": "fixture-v1",
+          "claim": "Candidate evidence: Single booking for all 24 tables from 8 to 9 am",
+          "guard_reviewed": true,
+          "fictional": true
+        },
+        "step-04": {
+          "token": "FIXTURE-W076-correction-step-04",
+          "scope": "fiction-a",
+          "version": "fixture-v1",
+          "claim": "Candidate evidence: Table 17 release tied to B24 and plan B",
+          "guard_reviewed": true,
+          "fictional": true
+        },
+        "step-05": {
+          "token": "FIXTURE-W076-correction-step-05",
+          "scope": "fiction-a",
+          "version": "fixture-v1",
+          "claim": "Candidate evidence: Final slip lists 16 hall and eight mezzanine tags exactly once",
+          "guard_reviewed": true,
+          "fictional": true
+        },
+        "step-06": {
+          "token": "FIXTURE-W076-correction-step-06",
+          "scope": "fiction-a",
+          "version": "fixture-v1",
+          "claim": "Candidate evidence: Signed receipt matches all 24 tags in their assigned rooms; explicit item and revision match required.",
+          "guard_reviewed": true,
+          "fictional": true
+        }
+      },
+      "interruption": {
+        "before": "step-06",
+        "owner": "shipping-and-receiving-clerk",
+        "condition": "A label belongs to another room; hold the affected entry and preserve other verified receipt lines.",
+        "recovery": "Do not use withdrawn or ambiguous material; preserve permitted history and seek a current, correctly scoped owner-review proposal. Source analogue: Replace the wrong label and repeat both room counts with the library coordinator before signing.",
+        "proof": "Fictional replacement evidence token, source version and review note; original evidence type: Corrected label for 17 matches the mezzanine entry",
+        "recovery_evidence": {
+          "token": "FIXTURE-W076-correction-RECOVERY",
+          "scope": "fiction-a",
+          "version": "fixture-v2",
+          "claim": "Fictional replacement evidence token, source version and review note; original evidence type: Corrected label for 17 matches the mezzanine entry",
+          "reviewed": true,
+          "fictional": true
+        }
+      },
+      "expected_before_recovery": {
+        "blocked": [
+          "step-06"
+        ],
+        "retained": [
+          "step-01",
+          "step-02",
+          "step-03",
+          "step-04",
+          "step-05"
+        ]
+      },
+      "expected_after_recovery": {
+        "completed": [
+          "step-01",
+          "step-02",
+          "step-03",
+          "step-04",
+          "step-05",
+          "step-06"
+        ],
+        "native_effect": false
+      },
+      "expected_negative_cases": [
+        "wrong_scope",
+        "missing_guard_evidence",
+        "missing_recovery",
+        "stale_version"
+      ]
+    }
+  ]
+}

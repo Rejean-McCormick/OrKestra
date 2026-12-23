@@ -1,0 +1,156 @@
+{
+  "format": "orkestra.environment-rehearsal-fixture/proposed-0.1",
+  "assignment": "E004",
+  "classification": "fictional_simulation",
+  "mandatory_rehearsal": "An event booking conflicts with a volunteer shift; an authorized coordinator reassigns only after acceptance; publish a non-sensitive summary.",
+  "model_order": [
+    "association-governance",
+    "volunteer-desk",
+    "event-operations",
+    "public-accountability"
+  ],
+  "inputs": {
+    "primary_scope": "association-hall",
+    "independent_scope": "fictional-other-scope",
+    "baseline_revision": "r1",
+    "candidate_revision": "r2",
+    "change": "booking conflicts with shift A; alternative shift B proposed",
+    "exception": "unaccepted reassignment remains pending",
+    "private_field_categories": "volunteer reasons and contact details",
+    "candidate_projection": "event booking and accepted replacement shift",
+    "owner_contract_adopted": false,
+    "authorization_granted": false
+  },
+  "checkpoints": [
+    {
+      "model": "association-governance",
+      "record_id": "association decision log",
+      "scope": "association-hall/association-governance",
+      "prior_revision": "r1",
+      "candidate_revision": "r2",
+      "reviewer_role": "w058",
+      "accepting_role": "w034",
+      "visibility": "owner_local",
+      "review_requirement": "unaccepted reassignment remains pending",
+      "proposed_export": {
+        "reference_id": "association-governance/receipt-r2",
+        "scope": "association-hall/association-governance",
+        "revision": "r2",
+        "simulated": true,
+        "native_effect": false,
+        "authorization_granted": false
+      }
+    },
+    {
+      "model": "volunteer-desk",
+      "record_id": "volunteer availability",
+      "scope": "association-hall/volunteer-desk",
+      "prior_revision": "r1",
+      "candidate_revision": "r2",
+      "reviewer_role": "w085",
+      "accepting_role": "w010",
+      "visibility": "owner_local",
+      "review_requirement": "unaccepted reassignment remains pending",
+      "proposed_export": {
+        "reference_id": "volunteer-desk/receipt-r2",
+        "scope": "association-hall/volunteer-desk",
+        "revision": "r2",
+        "simulated": true,
+        "native_effect": false,
+        "authorization_granted": false
+      }
+    },
+    {
+      "model": "event-operations",
+      "record_id": "event booking",
+      "scope": "association-hall/event-operations",
+      "prior_revision": "r1",
+      "candidate_revision": "r2",
+      "reviewer_role": "w089",
+      "accepting_role": "w085",
+      "visibility": "owner_local",
+      "review_requirement": "unaccepted reassignment remains pending",
+      "proposed_export": {
+        "reference_id": "event-operations/receipt-r2",
+        "scope": "association-hall/event-operations",
+        "revision": "r2",
+        "simulated": true,
+        "native_effect": false,
+        "authorization_granted": false
+      }
+    },
+    {
+      "model": "public-accountability",
+      "record_id": "non-sensitive accountability report",
+      "scope": "association-hall/public-accountability",
+      "prior_revision": "r1",
+      "candidate_revision": "r2",
+      "reviewer_role": "w034",
+      "accepting_role": "w087",
+      "visibility": "owner_local",
+      "review_requirement": "unaccepted reassignment remains pending",
+      "proposed_export": {
+        "reference_id": "public-accountability/receipt-r2",
+        "scope": "association-hall/public-accountability",
+        "revision": "r2",
+        "simulated": true,
+        "native_effect": false,
+        "authorization_granted": false
+      }
+    }
+  ],
+  "proposed_inter_model_handoffs": [
+    {
+      "source": "association-governance",
+      "target": "volunteer-desk",
+      "receipt_ref": "association-governance/receipt-r2",
+      "acceptance": "proposed separate owner acceptance; no private payload and no native effect"
+    },
+    {
+      "source": "volunteer-desk",
+      "target": "event-operations",
+      "receipt_ref": "volunteer-desk/receipt-r2",
+      "acceptance": "proposed separate owner acceptance; no private payload and no native effect"
+    },
+    {
+      "source": "event-operations",
+      "target": "public-accountability",
+      "receipt_ref": "event-operations/receipt-r2",
+      "acceptance": "proposed separate owner acceptance; no private payload and no native effect"
+    }
+  ],
+  "expected_cases": [
+    {
+      "id": "happy-scope",
+      "condition": "matching scoped r2 evidence and simulated accepting-role approval",
+      "expected": "event booking and accepted replacement shift",
+      "history": "r1 retained only as historical",
+      "native_effect": false
+    },
+    {
+      "id": "permission-denied",
+      "condition": "requester role label without local owner permission",
+      "expected": "no private record, title, count, existence hint or native receipt",
+      "native_effect": false
+    },
+    {
+      "id": "wrong-scope",
+      "condition": "r2 reference presented by fictional-other-scope",
+      "expected": "no visibility or authority inherited; reference unavailable",
+      "native_effect": false
+    },
+    {
+      "id": "stale-source",
+      "condition": "r1 withdrawn/superseded and r2 requested",
+      "expected": "reject stale reference; retain historical version only in permitted scope, hold until exact version accepted",
+      "native_effect": false
+    },
+    {
+      "id": "correction",
+      "condition": "unaccepted reassignment remains pending",
+      "expected": "hold affected receipt, retain unrelated evidence; require candidate r3 and owner acceptance before projection",
+      "native_effect": false
+    }
+  ],
+  "unresolved_owner_contracts": "All handoffs and publication policies candidate-only; no actual external acceptance."
+}

@@ -1,0 +1,408 @@
+{
+  "classification": "fictional_simulation",
+  "assignment": "R043",
+  "workflow_ref": "workflow:W043",
+  "workflow_sha256": "c3cd780fa945dd814dd635e4125dd50ba285ce285e2a847fbf4320d34a5b0686",
+  "source_frame": {
+    "id": "stock-et-commande",
+    "evidence_locator": "docs/banque-worlds/INDEX_TRAMES_EXISTANTES.md",
+    "relationship": "candidate analogy only"
+  },
+  "decision_mapping": [
+    {
+      "native_decision": "D01",
+      "local_step": "step-01",
+      "pattern": "M40",
+      "actor": "Cashier",
+      "scope_place_reference": "Orgo · Checkout → Item query",
+      "source_guard": false,
+      "needs": []
+    },
+    {
+      "native_decision": "D02",
+      "local_step": "step-02",
+      "pattern": "M38",
+      "actor": "Floor associate",
+      "scope_place_reference": "Orgo · Item query → Shelf label",
+      "source_guard": true,
+      "needs": [
+        "step-01"
+      ]
+    },
+    {
+      "native_decision": "D03",
+      "local_step": "step-03",
+      "pattern": "M35",
+      "actor": "Shift lead",
+      "scope_place_reference": "Orgo · Item query → Review",
+      "source_guard": true,
+      "needs": [
+        "step-02"
+      ]
+    },
+    {
+      "native_decision": "D04",
+      "local_step": "step-04",
+      "pattern": "M42",
+      "actor": "Cashier",
+      "scope_place_reference": "Orgo · Checkout → Suspended line",
+      "source_guard": false,
+      "needs": [
+        "step-03"
+      ]
+    },
+    {
+      "native_decision": "D05",
+      "local_step": "step-05",
+      "pattern": "M22",
+      "actor": "Shift lead",
+      "scope_place_reference": "Orgo · Price file → Change log",
+      "source_guard": false,
+      "needs": [
+        "step-03"
+      ]
+    },
+    {
+      "native_decision": "D06",
+      "local_step": "step-06",
+      "pattern": "M54",
+      "actor": "Cashier",
+      "scope_place_reference": "Orgo · Test scan → Item query",
+      "source_guard": true,
+      "needs": [
+        "step-04",
+        "step-05"
+      ]
+    }
+  ],
+  "source_exception": {
+    "before": "step-03",
+    "native_before": "D03",
+    "pattern": "M04",
+    "owner": "floor-associate",
+    "condition": "Two editions share the cover",
+    "recovery": "Replace the mismatched image and submit the matching label for review.",
+    "proof": "Photo of the correct edition and its label"
+  },
+  "success_measure": "Minutes from the customer’s question to a successful test scan.",
+  "privacy_boundary": "Use the store’s designated reviewer for the price decision. Keep the customer’s payment details out of the shelf report.",
+  "initial": {
+    "scope": "fiction-a",
+    "completed": [],
+    "native_effect": false
+  },
+  "projection": {
+    "private": {
+      "source_note": "SYNTHETIC-PRIVATE-W043",
+      "restricted_receipt": "SYNTHETIC-OWNER-REVIEW-ONLY"
+    },
+    "allowed_candidate_fields": [
+      "case_ref",
+      "review_status"
+    ],
+    "candidate": {
+      "case_ref": "FICTION-W043",
+      "review_status": "candidate only"
+    },
+    "public_release_authorized": false
+  },
+  "scenarios": [
+    {
+      "scenario": "original",
+      "trigger": "Fictional source-pattern rehearsal: A customer points out that a striped notebook rings up at a different price from the shelf label.",
+      "outcome": "Expected fictional finish: The corrected receipt shows the approved amount for one notebook and the next scan agrees. Measurement: Minutes from the customer’s question to a successful test scan.",
+      "evidence": {
+        "step-01": {
+          "token": "FIXTURE-W043-original-step-01",
+          "scope": "fiction-a",
+          "version": "fixture-v1",
+          "claim": "Candidate evidence: Open query linked to one receipt line",
+          "guard_reviewed": true,
+          "fictional": true
+        },
+        "step-02": {
+          "token": "FIXTURE-W043-original-step-02",
+          "scope": "fiction-a",
+          "version": "fixture-v1",
+          "claim": "Candidate evidence: Dated label image for the same barcode",
+          "guard_reviewed": true,
+          "fictional": true
+        },
+        "step-03": {
+          "token": "FIXTURE-W043-original-step-03",
+          "scope": "fiction-a",
+          "version": "fixture-v1",
+          "claim": "Candidate evidence: Price decision with reviewer and barcode",
+          "guard_reviewed": true,
+          "fictional": true
+        },
+        "step-04": {
+          "token": "FIXTURE-W043-original-step-04",
+          "scope": "fiction-a",
+          "version": "fixture-v1",
+          "claim": "Candidate evidence: Receipt showing one notebook at the approved price",
+          "guard_reviewed": true,
+          "fictional": true
+        },
+        "step-05": {
+          "token": "FIXTURE-W043-original-step-05",
+          "scope": "fiction-a",
+          "version": "fixture-v1",
+          "claim": "Candidate evidence: Change entry for the striped notebook",
+          "guard_reviewed": true,
+          "fictional": true
+        },
+        "step-06": {
+          "token": "FIXTURE-W043-original-step-06",
+          "scope": "fiction-a",
+          "version": "fixture-v1",
+          "claim": "Candidate evidence: Matching amounts on test scan and receipt",
+          "guard_reviewed": true,
+          "fictional": true
+        }
+      },
+      "interruption": {
+        "before": "step-03",
+        "owner": "floor-associate",
+        "condition": "Two editions share the cover",
+        "recovery": "Replace the mismatched image and submit the matching label for review.",
+        "proof": "Photo of the correct edition and its label",
+        "recovery_evidence": {
+          "token": "FIXTURE-W043-original-RECOVERY",
+          "scope": "fiction-a",
+          "version": "fixture-v2",
+          "claim": "Photo of the correct edition and its label",
+          "reviewed": true,
+          "fictional": true
+        }
+      },
+      "expected_before_recovery": {
+        "blocked": [
+          "step-03",
+          "step-04",
+          "step-05",
+          "step-06"
+        ],
+        "retained": [
+          "step-01",
+          "step-02"
+        ]
+      },
+      "expected_after_recovery": {
+        "completed": [
+          "step-01",
+          "step-02",
+          "step-03",
+          "step-04",
+          "step-05",
+          "step-06"
+        ],
+        "native_effect": false
+      },
+      "expected_negative_cases": [
+        "wrong_scope",
+        "missing_guard_evidence",
+        "missing_recovery",
+        "stale_version"
+      ]
+    },
+    {
+      "scenario": "transfer",
+      "trigger": "A souvenir book's shelf tag and checkout mock price differ; identify the edition.",
+      "outcome": "A reviewed local candidate addresses this trigger with an equivalent evidence route. Measurement: elapsed minutes from alternative report to reviewed candidate; original measure remains Minutes from the customer’s question to a successful test scan.",
+      "evidence": {
+        "step-01": {
+          "token": "FIXTURE-W043-transfer-step-01",
+          "scope": "fiction-a",
+          "version": "fixture-v1",
+          "claim": "Candidate evidence: Open query linked to one receipt line",
+          "guard_reviewed": true,
+          "fictional": true
+        },
+        "step-02": {
+          "token": "FIXTURE-W043-transfer-step-02",
+          "scope": "fiction-a",
+          "version": "fixture-v1",
+          "claim": "Candidate evidence: Dated label image for the same barcode",
+          "guard_reviewed": true,
+          "fictional": true
+        },
+        "step-03": {
+          "token": "FIXTURE-W043-transfer-step-03",
+          "scope": "fiction-a",
+          "version": "fixture-v1",
+          "claim": "Candidate evidence: Price decision with reviewer and barcode; explicit item and revision match required.",
+          "guard_reviewed": true,
+          "fictional": true
+        },
+        "step-04": {
+          "token": "FIXTURE-W043-transfer-step-04",
+          "scope": "fiction-a",
+          "version": "fixture-v1",
+          "claim": "Candidate evidence: Receipt showing one notebook at the approved price",
+          "guard_reviewed": true,
+          "fictional": true
+        },
+        "step-05": {
+          "token": "FIXTURE-W043-transfer-step-05",
+          "scope": "fiction-a",
+          "version": "fixture-v1",
+          "claim": "Candidate evidence: Change entry for the striped notebook",
+          "guard_reviewed": true,
+          "fictional": true
+        },
+        "step-06": {
+          "token": "FIXTURE-W043-transfer-step-06",
+          "scope": "fiction-a",
+          "version": "fixture-v1",
+          "claim": "Candidate evidence: Matching amounts on test scan and receipt",
+          "guard_reviewed": true,
+          "fictional": true
+        }
+      },
+      "interruption": {
+        "before": "step-03",
+        "owner": "floor-associate",
+        "condition": "The alternative record is not yet attributable to the correct item and revision. A souvenir book's shelf tag and checkout mock price differ; identify the edition.",
+        "recovery": "Adapt the source exception review to the alternate item: Replace the mismatched image and submit the matching label for review. Require a locally reviewed evidence reference, never an actual owner approval.",
+        "proof": "Alternate context review note identifying item, scope and version; Photo of the correct edition and its label is the source analogy.",
+        "recovery_evidence": {
+          "token": "FIXTURE-W043-transfer-RECOVERY",
+          "scope": "fiction-a",
+          "version": "fixture-v2",
+          "claim": "Alternate context review note identifying item, scope and version; Photo of the correct edition and its label is the source analogy.",
+          "reviewed": true,
+          "fictional": true
+        }
+      },
+      "expected_before_recovery": {
+        "blocked": [
+          "step-03",
+          "step-04",
+          "step-05",
+          "step-06"
+        ],
+        "retained": [
+          "step-01",
+          "step-02"
+        ]
+      },
+      "expected_after_recovery": {
+        "completed": [
+          "step-01",
+          "step-02",
+          "step-03",
+          "step-04",
+          "step-05",
+          "step-06"
+        ],
+        "native_effect": false
+      },
+      "expected_negative_cases": [
+        "wrong_scope",
+        "missing_guard_evidence",
+        "missing_recovery",
+        "stale_version"
+      ]
+    },
+    {
+      "scenario": "correction",
+      "trigger": "Two book editions have an identical cover; withhold price correction until edition codes match.",
+      "outcome": "Affected candidate remains held until the revised evidence is verified. Unaffected completed checkpoints are retained. Measure: blocked decisions before/after review and time to revised evidence; source: Minutes from the customer’s question to a successful test scan.",
+      "evidence": {
+        "step-01": {
+          "token": "FIXTURE-W043-correction-step-01",
+          "scope": "fiction-a",
+          "version": "fixture-v1",
+          "claim": "Candidate evidence: Open query linked to one receipt line",
+          "guard_reviewed": true,
+          "fictional": true
+        },
+        "step-02": {
+          "token": "FIXTURE-W043-correction-step-02",
+          "scope": "fiction-a",
+          "version": "fixture-v1",
+          "claim": "Candidate evidence: Dated label image for the same barcode",
+          "guard_reviewed": true,
+          "fictional": true
+        },
+        "step-03": {
+          "token": "FIXTURE-W043-correction-step-03",
+          "scope": "fiction-a",
+          "version": "fixture-v1",
+          "claim": "Candidate evidence: Price decision with reviewer and barcode; explicit item and revision match required.",
+          "guard_reviewed": true,
+          "fictional": true
+        },
+        "step-04": {
+          "token": "FIXTURE-W043-correction-step-04",
+          "scope": "fiction-a",
+          "version": "fixture-v1",
+          "claim": "Candidate evidence: Receipt showing one notebook at the approved price",
+          "guard_reviewed": true,
+          "fictional": true
+        },
+        "step-05": {
+          "token": "FIXTURE-W043-correction-step-05",
+          "scope": "fiction-a",
+          "version": "fixture-v1",
+          "claim": "Candidate evidence: Change entry for the striped notebook",
+          "guard_reviewed": true,
+          "fictional": true
+        },
+        "step-06": {
+          "token": "FIXTURE-W043-correction-step-06",
+          "scope": "fiction-a",
+          "version": "fixture-v1",
+          "claim": "Candidate evidence: Matching amounts on test scan and receipt",
+          "guard_reviewed": true,
+          "fictional": true
+        }
+      },
+      "interruption": {
+        "before": "step-03",
+        "owner": "floor-associate",
+        "condition": "Two book editions have an identical cover; withhold price correction until edition codes match.",
+        "recovery": "Do not use withdrawn or ambiguous material; preserve permitted history and seek a current, correctly scoped owner-review proposal. Source analogue: Replace the mismatched image and submit the matching label for review.",
+        "proof": "Fictional replacement evidence token, source version and review note; original evidence type: Photo of the correct edition and its label",
+        "recovery_evidence": {
+          "token": "FIXTURE-W043-correction-RECOVERY",
+          "scope": "fiction-a",
+          "version": "fixture-v2",
+          "claim": "Fictional replacement evidence token, source version and review note; original evidence type: Photo of the correct edition and its label",
+          "reviewed": true,
+          "fictional": true
+        }
+      },
+      "expected_before_recovery": {
+        "blocked": [
+          "step-03",
+          "step-04",
+          "step-05",
+          "step-06"
+        ],
+        "retained": [
+          "step-01",
+          "step-02"
+        ]
+      },
+      "expected_after_recovery": {
+        "completed": [
+          "step-01",
+          "step-02",
+          "step-03",
+          "step-04",
+          "step-05",
+          "step-06"
+        ],
+        "native_effect": false
+      },
+      "expected_negative_cases": [
+        "wrong_scope",
+        "missing_guard_evidence",
+        "missing_recovery",
+        "stale_version"
+      ]
+    }
+  ]
+}

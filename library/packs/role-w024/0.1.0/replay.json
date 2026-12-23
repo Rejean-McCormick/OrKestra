@@ -1,0 +1,408 @@
+{
+  "classification": "fictional_simulation",
+  "assignment": "R024",
+  "workflow_ref": "workflow:W024",
+  "workflow_sha256": "3edf156c4a0a953fcf0f855d8367ab9de93a6f8aaa8077db57e2b555edd13ba4",
+  "source_frame": {
+    "id": "itineraire-sur",
+    "evidence_locator": "docs/banque-worlds/INDEX_TRAMES_EXISTANTES.md",
+    "relationship": "candidate analogy only"
+  },
+  "decision_mapping": [
+    {
+      "native_decision": "D01",
+      "local_step": "step-01",
+      "pattern": "M39",
+      "actor": "Orderly",
+      "scope_place_reference": "HospitalOps · Trip E19 → Pause",
+      "source_guard": false,
+      "needs": []
+    },
+    {
+      "native_decision": "D02",
+      "local_step": "step-02",
+      "pattern": "M26",
+      "actor": "Receiving clerk",
+      "scope_place_reference": "HospitalOps · Interview desk → E19",
+      "source_guard": true,
+      "needs": [
+        "step-01"
+      ]
+    },
+    {
+      "native_decision": "D03",
+      "local_step": "step-03",
+      "pattern": "M11",
+      "actor": "Shift coordinator",
+      "scope_place_reference": "Orgo · Escort roster → Next shift",
+      "source_guard": false,
+      "needs": [
+        "step-01"
+      ]
+    },
+    {
+      "native_decision": "D04",
+      "local_step": "step-04",
+      "pattern": "M27",
+      "actor": "Orderly",
+      "scope_place_reference": "Orgo · E19 → Shift handoff",
+      "source_guard": true,
+      "needs": [
+        "step-02",
+        "step-03"
+      ]
+    },
+    {
+      "native_decision": "D05",
+      "local_step": "step-05",
+      "pattern": "M31",
+      "actor": "Incoming orderly",
+      "scope_place_reference": "HospitalOps · Paused trips → E19",
+      "source_guard": false,
+      "needs": [
+        "step-04"
+      ]
+    },
+    {
+      "native_decision": "D06",
+      "local_step": "step-06",
+      "pattern": "M53",
+      "actor": "Receiving clerk",
+      "scope_place_reference": "HospitalOps · Room G6 → Arrival",
+      "source_guard": true,
+      "needs": [
+        "step-05"
+      ]
+    }
+  ],
+  "source_exception": {
+    "before": "step-05",
+    "native_before": "D05",
+    "pattern": "M41",
+    "owner": "shift-coordinator",
+    "condition": "The trip list opens a duplicate",
+    "recovery": "Reopen the original handoff receipt and restore its link on the incoming shift.",
+    "proof": "Duplicate linked to E19 and removed from the active list"
+  },
+  "success_measure": "Count duplicate escort requests created when a destination changes during a shift handoff.",
+  "privacy_boundary": "Rehearse the handoff in a fictional building. Limit the transport board to the trip reference, location and status.",
+  "initial": {
+    "scope": "fiction-a",
+    "completed": [],
+    "native_effect": false
+  },
+  "projection": {
+    "private": {
+      "source_note": "SYNTHETIC-PRIVATE-W024",
+      "restricted_receipt": "SYNTHETIC-OWNER-REVIEW-ONLY"
+    },
+    "allowed_candidate_fields": [
+      "case_ref",
+      "review_status"
+    ],
+    "candidate": {
+      "case_ref": "FICTION-W024",
+      "review_status": "candidate only"
+    },
+    "public_release_authorized": false
+  },
+  "scenarios": [
+    {
+      "scenario": "original",
+      "trigger": "Fictional source-pattern rehearsal: An escort to the hospital interview desk pauses at the atrium when the desk changes rooms. The shift is ending.",
+      "outcome": "Expected fictional finish: The receiving clerk confirms arrival at the new room under the original escort request. The shift list has one completed trip. Measurement: Count duplicate escort requests created when a destination changes during a shift handoff.",
+      "evidence": {
+        "step-01": {
+          "token": "FIXTURE-W024-original-step-01",
+          "scope": "fiction-a",
+          "version": "fixture-v1",
+          "claim": "Candidate evidence: E19 paused at the atrium pending a room confirmation",
+          "guard_reviewed": true,
+          "fictional": true
+        },
+        "step-02": {
+          "token": "FIXTURE-W024-original-step-02",
+          "scope": "fiction-a",
+          "version": "fixture-v1",
+          "claim": "Candidate evidence: Room G6 confirmation linked to E19",
+          "guard_reviewed": true,
+          "fictional": true
+        },
+        "step-03": {
+          "token": "FIXTURE-W024-original-step-03",
+          "scope": "fiction-a",
+          "version": "fixture-v1",
+          "claim": "Candidate evidence: Accepted cover assignment for E19 at the atrium",
+          "guard_reviewed": true,
+          "fictional": true
+        },
+        "step-04": {
+          "token": "FIXTURE-W024-original-step-04",
+          "scope": "fiction-a",
+          "version": "fixture-v1",
+          "claim": "Candidate evidence: Handoff receipt naming G6 and the atrium",
+          "guard_reviewed": true,
+          "fictional": true
+        },
+        "step-05": {
+          "token": "FIXTURE-W024-original-step-05",
+          "scope": "fiction-a",
+          "version": "fixture-v1",
+          "claim": "Candidate evidence: Continuation entry on the original trip",
+          "guard_reviewed": true,
+          "fictional": true
+        },
+        "step-06": {
+          "token": "FIXTURE-W024-original-step-06",
+          "scope": "fiction-a",
+          "version": "fixture-v1",
+          "claim": "Candidate evidence: One completed trip and a dated G6 receipt",
+          "guard_reviewed": true,
+          "fictional": true
+        }
+      },
+      "interruption": {
+        "before": "step-05",
+        "owner": "shift-coordinator",
+        "condition": "The trip list opens a duplicate",
+        "recovery": "Reopen the original handoff receipt and restore its link on the incoming shift.",
+        "proof": "Duplicate linked to E19 and removed from the active list",
+        "recovery_evidence": {
+          "token": "FIXTURE-W024-original-RECOVERY",
+          "scope": "fiction-a",
+          "version": "fixture-v2",
+          "claim": "Duplicate linked to E19 and removed from the active list",
+          "reviewed": true,
+          "fictional": true
+        }
+      },
+      "expected_before_recovery": {
+        "blocked": [
+          "step-05",
+          "step-06"
+        ],
+        "retained": [
+          "step-01",
+          "step-02",
+          "step-03",
+          "step-04"
+        ]
+      },
+      "expected_after_recovery": {
+        "completed": [
+          "step-01",
+          "step-02",
+          "step-03",
+          "step-04",
+          "step-05",
+          "step-06"
+        ],
+        "native_effect": false
+      },
+      "expected_negative_cases": [
+        "wrong_scope",
+        "missing_guard_evidence",
+        "missing_recovery",
+        "stale_version"
+      ]
+    },
+    {
+      "scenario": "transfer",
+      "trigger": "An escorted administrative interview destination changes rooms; pause and reconcile the route sheet.",
+      "outcome": "A reviewed local candidate addresses this trigger with an equivalent evidence route. Measurement: elapsed minutes from alternative report to reviewed candidate; original measure remains Count duplicate escort requests created when a destination changes during a shift handoff.",
+      "evidence": {
+        "step-01": {
+          "token": "FIXTURE-W024-transfer-step-01",
+          "scope": "fiction-a",
+          "version": "fixture-v1",
+          "claim": "Candidate evidence: E19 paused at the atrium pending a room confirmation",
+          "guard_reviewed": true,
+          "fictional": true
+        },
+        "step-02": {
+          "token": "FIXTURE-W024-transfer-step-02",
+          "scope": "fiction-a",
+          "version": "fixture-v1",
+          "claim": "Candidate evidence: Room G6 confirmation linked to E19",
+          "guard_reviewed": true,
+          "fictional": true
+        },
+        "step-03": {
+          "token": "FIXTURE-W024-transfer-step-03",
+          "scope": "fiction-a",
+          "version": "fixture-v1",
+          "claim": "Candidate evidence: Accepted cover assignment for E19 at the atrium",
+          "guard_reviewed": true,
+          "fictional": true
+        },
+        "step-04": {
+          "token": "FIXTURE-W024-transfer-step-04",
+          "scope": "fiction-a",
+          "version": "fixture-v1",
+          "claim": "Candidate evidence: Handoff receipt naming G6 and the atrium",
+          "guard_reviewed": true,
+          "fictional": true
+        },
+        "step-05": {
+          "token": "FIXTURE-W024-transfer-step-05",
+          "scope": "fiction-a",
+          "version": "fixture-v1",
+          "claim": "Candidate evidence: Continuation entry on the original trip; explicit item and revision match required.",
+          "guard_reviewed": true,
+          "fictional": true
+        },
+        "step-06": {
+          "token": "FIXTURE-W024-transfer-step-06",
+          "scope": "fiction-a",
+          "version": "fixture-v1",
+          "claim": "Candidate evidence: One completed trip and a dated G6 receipt",
+          "guard_reviewed": true,
+          "fictional": true
+        }
+      },
+      "interruption": {
+        "before": "step-05",
+        "owner": "shift-coordinator",
+        "condition": "The alternative record is not yet attributable to the correct item and revision. An escorted administrative interview destination changes rooms; pause and reconcile the route sheet.",
+        "recovery": "Adapt the source exception review to the alternate item: Reopen the original handoff receipt and restore its link on the incoming shift. Require a locally reviewed evidence reference, never an actual owner approval.",
+        "proof": "Alternate context review note identifying item, scope and version; Duplicate linked to E19 and removed from the active list is the source analogy.",
+        "recovery_evidence": {
+          "token": "FIXTURE-W024-transfer-RECOVERY",
+          "scope": "fiction-a",
+          "version": "fixture-v2",
+          "claim": "Alternate context review note identifying item, scope and version; Duplicate linked to E19 and removed from the active list is the source analogy.",
+          "reviewed": true,
+          "fictional": true
+        }
+      },
+      "expected_before_recovery": {
+        "blocked": [
+          "step-05",
+          "step-06"
+        ],
+        "retained": [
+          "step-01",
+          "step-02",
+          "step-03",
+          "step-04"
+        ]
+      },
+      "expected_after_recovery": {
+        "completed": [
+          "step-01",
+          "step-02",
+          "step-03",
+          "step-04",
+          "step-05",
+          "step-06"
+        ],
+        "native_effect": false
+      },
+      "expected_negative_cases": [
+        "wrong_scope",
+        "missing_guard_evidence",
+        "missing_recovery",
+        "stale_version"
+      ]
+    },
+    {
+      "scenario": "correction",
+      "trigger": "A duplicate destination entry exists; confirm the booking reference before any resumption proposal.",
+      "outcome": "Affected candidate remains held until the revised evidence is verified. Unaffected completed checkpoints are retained. Measure: blocked decisions before/after review and time to revised evidence; source: Count duplicate escort requests created when a destination changes during a shift handoff.",
+      "evidence": {
+        "step-01": {
+          "token": "FIXTURE-W024-correction-step-01",
+          "scope": "fiction-a",
+          "version": "fixture-v1",
+          "claim": "Candidate evidence: E19 paused at the atrium pending a room confirmation",
+          "guard_reviewed": true,
+          "fictional": true
+        },
+        "step-02": {
+          "token": "FIXTURE-W024-correction-step-02",
+          "scope": "fiction-a",
+          "version": "fixture-v1",
+          "claim": "Candidate evidence: Room G6 confirmation linked to E19",
+          "guard_reviewed": true,
+          "fictional": true
+        },
+        "step-03": {
+          "token": "FIXTURE-W024-correction-step-03",
+          "scope": "fiction-a",
+          "version": "fixture-v1",
+          "claim": "Candidate evidence: Accepted cover assignment for E19 at the atrium",
+          "guard_reviewed": true,
+          "fictional": true
+        },
+        "step-04": {
+          "token": "FIXTURE-W024-correction-step-04",
+          "scope": "fiction-a",
+          "version": "fixture-v1",
+          "claim": "Candidate evidence: Handoff receipt naming G6 and the atrium",
+          "guard_reviewed": true,
+          "fictional": true
+        },
+        "step-05": {
+          "token": "FIXTURE-W024-correction-step-05",
+          "scope": "fiction-a",
+          "version": "fixture-v1",
+          "claim": "Candidate evidence: Continuation entry on the original trip; explicit item and revision match required.",
+          "guard_reviewed": true,
+          "fictional": true
+        },
+        "step-06": {
+          "token": "FIXTURE-W024-correction-step-06",
+          "scope": "fiction-a",
+          "version": "fixture-v1",
+          "claim": "Candidate evidence: One completed trip and a dated G6 receipt",
+          "guard_reviewed": true,
+          "fictional": true
+        }
+      },
+      "interruption": {
+        "before": "step-05",
+        "owner": "shift-coordinator",
+        "condition": "A duplicate destination entry exists; confirm the booking reference before any resumption proposal.",
+        "recovery": "Do not use withdrawn or ambiguous material; preserve permitted history and seek a current, correctly scoped owner-review proposal. Source analogue: Reopen the original handoff receipt and restore its link on the incoming shift.",
+        "proof": "Fictional replacement evidence token, source version and review note; original evidence type: Duplicate linked to E19 and removed from the active list",
+        "recovery_evidence": {
+          "token": "FIXTURE-W024-correction-RECOVERY",
+          "scope": "fiction-a",
+          "version": "fixture-v2",
+          "claim": "Fictional replacement evidence token, source version and review note; original evidence type: Duplicate linked to E19 and removed from the active list",
+          "reviewed": true,
+          "fictional": true
+        }
+      },
+      "expected_before_recovery": {
+        "blocked": [
+          "step-05",
+          "step-06"
+        ],
+        "retained": [
+          "step-01",
+          "step-02",
+          "step-03",
+          "step-04"
+        ]
+      },
+      "expected_after_recovery": {
+        "completed": [
+          "step-01",
+          "step-02",
+          "step-03",
+          "step-04",
+          "step-05",
+          "step-06"
+        ],
+        "native_effect": false
+      },
+      "expected_negative_cases": [
+        "wrong_scope",
+        "missing_guard_evidence",
+        "missing_recovery",
+        "stale_version"
+      ]
+    }
+  ]
+}

@@ -1,0 +1,366 @@
+{
+  "classification": "fictional_simulation",
+  "assignment": "R048",
+  "workflow_ref": "workflow:W048",
+  "workflow_sha256": "d0e5efee8b7d4000f41012a2a2acad4c4a7694d1c2254cb67652d1587e04394e",
+  "source_frame": {
+    "id": "maquette-accessible",
+    "evidence_locator": "docs/banque-worlds/INDEX_TRAMES_EXISTANTES.md",
+    "relationship": "candidate analogy only"
+  },
+  "decision_mapping": [
+    {
+      "native_decision": "D01",
+      "local_step": "step-01",
+      "pattern": "M01",
+      "actor": "Hotel front desk clerk",
+      "scope_place_reference": "Orgo · Arrivals → Room features",
+      "source_guard": false,
+      "needs": []
+    },
+    {
+      "native_decision": "D02",
+      "local_step": "step-02",
+      "pattern": "M06",
+      "actor": "Hotel front desk clerk",
+      "scope_place_reference": "Orgo · Room inventory → Alternatives",
+      "source_guard": false,
+      "needs": [
+        "step-01"
+      ]
+    },
+    {
+      "native_decision": "D03",
+      "local_step": "step-03",
+      "pattern": "M17",
+      "actor": "Housekeeping lead",
+      "scope_place_reference": "Orgo · Room check → Bedside space",
+      "source_guard": true,
+      "needs": [
+        "step-02"
+      ]
+    },
+    {
+      "native_decision": "D04",
+      "local_step": "step-04",
+      "pattern": "M07",
+      "actor": "Hotel front desk clerk",
+      "scope_place_reference": "Orgo · Arrival desk → Room offer",
+      "source_guard": true,
+      "needs": [
+        "step-03"
+      ]
+    },
+    {
+      "native_decision": "D05",
+      "local_step": "step-05",
+      "pattern": "M49",
+      "actor": "Hotel front desk clerk",
+      "scope_place_reference": "Orgo · Room assignment → Key desk",
+      "source_guard": true,
+      "needs": [
+        "step-04"
+      ]
+    }
+  ],
+  "source_exception": {
+    "before": "step-04",
+    "native_before": "D04",
+    "pattern": "M42",
+    "owner": "housekeeping-lead",
+    "condition": "A rollaway changes the measured space",
+    "recovery": "Remove the unused rollaway if authorized and measure again, or request another room inspection.",
+    "proof": "Updated room layout with verified clearance"
+  },
+  "success_measure": "Minutes from arrival to the guest’s acceptance of a suitable room.",
+  "privacy_boundary": "Ask which features matter for this stay. Keep the guest’s explanation in a private conversation and share only the requested features.",
+  "initial": {
+    "scope": "fiction-a",
+    "completed": [],
+    "native_effect": false
+  },
+  "projection": {
+    "private": {
+      "source_note": "SYNTHETIC-PRIVATE-W048",
+      "restricted_receipt": "SYNTHETIC-OWNER-REVIEW-ONLY"
+    },
+    "allowed_candidate_fields": [
+      "case_ref",
+      "review_status"
+    ],
+    "candidate": {
+      "case_ref": "FICTION-W048",
+      "review_status": "candidate only"
+    },
+    "public_release_authorized": false
+  },
+  "scenarios": [
+    {
+      "scenario": "original",
+      "trigger": "Fictional source-pattern rehearsal: The booked room is unavailable on arrival. The guest needs room for a mobility device beside the bed.",
+      "outcome": "Expected fictional finish: The guest checks the replacement room, accepts it and receives a key for that room alone. Measurement: Minutes from arrival to the guest’s acceptance of a suitable room.",
+      "evidence": {
+        "step-01": {
+          "token": "FIXTURE-W048-original-step-01",
+          "scope": "fiction-a",
+          "version": "fixture-v1",
+          "claim": "Candidate evidence: Guest-confirmed clearance request",
+          "guard_reviewed": true,
+          "fictional": true
+        },
+        "step-02": {
+          "token": "FIXTURE-W048-original-step-02",
+          "scope": "fiction-a",
+          "version": "fixture-v1",
+          "claim": "Candidate evidence: Candidate room and available dates",
+          "guard_reviewed": true,
+          "fictional": true
+        },
+        "step-03": {
+          "token": "FIXTURE-W048-original-step-03",
+          "scope": "fiction-a",
+          "version": "fixture-v1",
+          "claim": "Candidate evidence: Dated measurement and a room-ready note",
+          "guard_reviewed": true,
+          "fictional": true
+        },
+        "step-04": {
+          "token": "FIXTURE-W048-original-step-04",
+          "scope": "fiction-a",
+          "version": "fixture-v1",
+          "claim": "Candidate evidence: Guest approval of the inspected replacement",
+          "guard_reviewed": true,
+          "fictional": true
+        },
+        "step-05": {
+          "token": "FIXTURE-W048-original-step-05",
+          "scope": "fiction-a",
+          "version": "fixture-v1",
+          "claim": "Candidate evidence: One active assignment and matching key receipt",
+          "guard_reviewed": true,
+          "fictional": true
+        }
+      },
+      "interruption": {
+        "before": "step-04",
+        "owner": "housekeeping-lead",
+        "condition": "A rollaway changes the measured space",
+        "recovery": "Remove the unused rollaway if authorized and measure again, or request another room inspection.",
+        "proof": "Updated room layout with verified clearance",
+        "recovery_evidence": {
+          "token": "FIXTURE-W048-original-RECOVERY",
+          "scope": "fiction-a",
+          "version": "fixture-v2",
+          "claim": "Updated room layout with verified clearance",
+          "reviewed": true,
+          "fictional": true
+        }
+      },
+      "expected_before_recovery": {
+        "blocked": [
+          "step-04",
+          "step-05"
+        ],
+        "retained": [
+          "step-01",
+          "step-02",
+          "step-03"
+        ]
+      },
+      "expected_after_recovery": {
+        "completed": [
+          "step-01",
+          "step-02",
+          "step-03",
+          "step-04",
+          "step-05"
+        ],
+        "native_effect": false
+      },
+      "expected_negative_cases": [
+        "wrong_scope",
+        "missing_guard_evidence",
+        "missing_recovery",
+        "stale_version"
+      ]
+    },
+    {
+      "scenario": "transfer",
+      "trigger": "A room layout must match a guest's fictional accessibility preferences before a booking proposal.",
+      "outcome": "A reviewed local candidate addresses this trigger with an equivalent evidence route. Measurement: elapsed minutes from alternative report to reviewed candidate; original measure remains Minutes from arrival to the guest’s acceptance of a suitable room.",
+      "evidence": {
+        "step-01": {
+          "token": "FIXTURE-W048-transfer-step-01",
+          "scope": "fiction-a",
+          "version": "fixture-v1",
+          "claim": "Candidate evidence: Guest-confirmed clearance request",
+          "guard_reviewed": true,
+          "fictional": true
+        },
+        "step-02": {
+          "token": "FIXTURE-W048-transfer-step-02",
+          "scope": "fiction-a",
+          "version": "fixture-v1",
+          "claim": "Candidate evidence: Candidate room and available dates",
+          "guard_reviewed": true,
+          "fictional": true
+        },
+        "step-03": {
+          "token": "FIXTURE-W048-transfer-step-03",
+          "scope": "fiction-a",
+          "version": "fixture-v1",
+          "claim": "Candidate evidence: Dated measurement and a room-ready note",
+          "guard_reviewed": true,
+          "fictional": true
+        },
+        "step-04": {
+          "token": "FIXTURE-W048-transfer-step-04",
+          "scope": "fiction-a",
+          "version": "fixture-v1",
+          "claim": "Candidate evidence: Guest approval of the inspected replacement; explicit item and revision match required.",
+          "guard_reviewed": true,
+          "fictional": true
+        },
+        "step-05": {
+          "token": "FIXTURE-W048-transfer-step-05",
+          "scope": "fiction-a",
+          "version": "fixture-v1",
+          "claim": "Candidate evidence: One active assignment and matching key receipt",
+          "guard_reviewed": true,
+          "fictional": true
+        }
+      },
+      "interruption": {
+        "before": "step-04",
+        "owner": "housekeeping-lead",
+        "condition": "The alternative record is not yet attributable to the correct item and revision. A room layout must match a guest's fictional accessibility preferences before a booking proposal.",
+        "recovery": "Adapt the source exception review to the alternate item: Remove the unused rollaway if authorized and measure again, or request another room inspection. Require a locally reviewed evidence reference, never an actual owner approval.",
+        "proof": "Alternate context review note identifying item, scope and version; Updated room layout with verified clearance is the source analogy.",
+        "recovery_evidence": {
+          "token": "FIXTURE-W048-transfer-RECOVERY",
+          "scope": "fiction-a",
+          "version": "fixture-v2",
+          "claim": "Alternate context review note identifying item, scope and version; Updated room layout with verified clearance is the source analogy.",
+          "reviewed": true,
+          "fictional": true
+        }
+      },
+      "expected_before_recovery": {
+        "blocked": [
+          "step-04",
+          "step-05"
+        ],
+        "retained": [
+          "step-01",
+          "step-02",
+          "step-03"
+        ]
+      },
+      "expected_after_recovery": {
+        "completed": [
+          "step-01",
+          "step-02",
+          "step-03",
+          "step-04",
+          "step-05"
+        ],
+        "native_effect": false
+      },
+      "expected_negative_cases": [
+        "wrong_scope",
+        "missing_guard_evidence",
+        "missing_recovery",
+        "stale_version"
+      ]
+    },
+    {
+      "scenario": "correction",
+      "trigger": "A changed furniture arrangement invalidates prior measurement; hold the room proposal pending updated evidence.",
+      "outcome": "Affected candidate remains held until the revised evidence is verified. Unaffected completed checkpoints are retained. Measure: blocked decisions before/after review and time to revised evidence; source: Minutes from arrival to the guest’s acceptance of a suitable room.",
+      "evidence": {
+        "step-01": {
+          "token": "FIXTURE-W048-correction-step-01",
+          "scope": "fiction-a",
+          "version": "fixture-v1",
+          "claim": "Candidate evidence: Guest-confirmed clearance request",
+          "guard_reviewed": true,
+          "fictional": true
+        },
+        "step-02": {
+          "token": "FIXTURE-W048-correction-step-02",
+          "scope": "fiction-a",
+          "version": "fixture-v1",
+          "claim": "Candidate evidence: Candidate room and available dates",
+          "guard_reviewed": true,
+          "fictional": true
+        },
+        "step-03": {
+          "token": "FIXTURE-W048-correction-step-03",
+          "scope": "fiction-a",
+          "version": "fixture-v1",
+          "claim": "Candidate evidence: Dated measurement and a room-ready note",
+          "guard_reviewed": true,
+          "fictional": true
+        },
+        "step-04": {
+          "token": "FIXTURE-W048-correction-step-04",
+          "scope": "fiction-a",
+          "version": "fixture-v1",
+          "claim": "Candidate evidence: Guest approval of the inspected replacement; explicit item and revision match required.",
+          "guard_reviewed": true,
+          "fictional": true
+        },
+        "step-05": {
+          "token": "FIXTURE-W048-correction-step-05",
+          "scope": "fiction-a",
+          "version": "fixture-v1",
+          "claim": "Candidate evidence: One active assignment and matching key receipt",
+          "guard_reviewed": true,
+          "fictional": true
+        }
+      },
+      "interruption": {
+        "before": "step-04",
+        "owner": "housekeeping-lead",
+        "condition": "A changed furniture arrangement invalidates prior measurement; hold the room proposal pending updated evidence.",
+        "recovery": "Do not use withdrawn or ambiguous material; preserve permitted history and seek a current, correctly scoped owner-review proposal. Source analogue: Remove the unused rollaway if authorized and measure again, or request another room inspection.",
+        "proof": "Fictional replacement evidence token, source version and review note; original evidence type: Updated room layout with verified clearance",
+        "recovery_evidence": {
+          "token": "FIXTURE-W048-correction-RECOVERY",
+          "scope": "fiction-a",
+          "version": "fixture-v2",
+          "claim": "Fictional replacement evidence token, source version and review note; original evidence type: Updated room layout with verified clearance",
+          "reviewed": true,
+          "fictional": true
+        }
+      },
+      "expected_before_recovery": {
+        "blocked": [
+          "step-04",
+          "step-05"
+        ],
+        "retained": [
+          "step-01",
+          "step-02",
+          "step-03"
+        ]
+      },
+      "expected_after_recovery": {
+        "completed": [
+          "step-01",
+          "step-02",
+          "step-03",
+          "step-04",
+          "step-05"
+        ],
+        "native_effect": false
+      },
+      "expected_negative_cases": [
+        "wrong_scope",
+        "missing_guard_evidence",
+        "missing_recovery",
+        "stale_version"
+      ]
+    }
+  ]
+}

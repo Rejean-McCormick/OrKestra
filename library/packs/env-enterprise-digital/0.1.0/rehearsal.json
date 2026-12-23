@@ -1,0 +1,156 @@
+{
+  "format": "orkestra.environment-rehearsal-fixture/proposed-0.1",
+  "assignment": "E035",
+  "classification": "fictional_simulation",
+  "mandatory_rehearsal": "A release finding is withdrawn and private log details stay restricted; only dependent review is reopened.",
+  "model_order": [
+    "service-desk",
+    "software-projects",
+    "data-evidence-stewardship",
+    "service-operations"
+  ],
+  "inputs": {
+    "primary_scope": "release-candidate-a",
+    "independent_scope": "fictional-other-scope",
+    "baseline_revision": "r1",
+    "candidate_revision": "r2",
+    "change": "finding f1 withdrawn; release review depending on f1 reopened",
+    "exception": "unrelated completed test remains closed",
+    "private_field_categories": "private diagnostic logs and tenant IDs",
+    "candidate_projection": "finding withdrawn and dependent review reopened only",
+    "owner_contract_adopted": false,
+    "authorization_granted": false
+  },
+  "checkpoints": [
+    {
+      "model": "service-desk",
+      "record_id": "support ticket",
+      "scope": "release-candidate-a/service-desk",
+      "prior_revision": "r1",
+      "candidate_revision": "r2",
+      "reviewer_role": "w058",
+      "accepting_role": "w095",
+      "visibility": "owner_local",
+      "review_requirement": "unrelated completed test remains closed",
+      "proposed_export": {
+        "reference_id": "service-desk/receipt-r2",
+        "scope": "release-candidate-a/service-desk",
+        "revision": "r2",
+        "simulated": true,
+        "native_effect": false,
+        "authorization_granted": false
+      }
+    },
+    {
+      "model": "software-projects",
+      "record_id": "release review",
+      "scope": "release-candidate-a/software-projects",
+      "prior_revision": "r1",
+      "candidate_revision": "r2",
+      "reviewer_role": "w059",
+      "accepting_role": "w094",
+      "visibility": "owner_local",
+      "review_requirement": "unrelated completed test remains closed",
+      "proposed_export": {
+        "reference_id": "software-projects/receipt-r2",
+        "scope": "release-candidate-a/software-projects",
+        "revision": "r2",
+        "simulated": true,
+        "native_effect": false,
+        "authorization_granted": false
+      }
+    },
+    {
+      "model": "data-evidence-stewardship",
+      "record_id": "source log evidence",
+      "scope": "release-candidate-a/data-evidence-stewardship",
+      "prior_revision": "r1",
+      "candidate_revision": "r2",
+      "reviewer_role": "w097",
+      "accepting_role": "w096",
+      "visibility": "owner_local",
+      "review_requirement": "unrelated completed test remains closed",
+      "proposed_export": {
+        "reference_id": "data-evidence-stewardship/receipt-r2",
+        "scope": "release-candidate-a/data-evidence-stewardship",
+        "revision": "r2",
+        "simulated": true,
+        "native_effect": false,
+        "authorization_granted": false
+      }
+    },
+    {
+      "model": "service-operations",
+      "record_id": "service review",
+      "scope": "release-candidate-a/service-operations",
+      "prior_revision": "r1",
+      "candidate_revision": "r2",
+      "reviewer_role": "w095",
+      "accepting_role": "w094",
+      "visibility": "owner_local",
+      "review_requirement": "unrelated completed test remains closed",
+      "proposed_export": {
+        "reference_id": "service-operations/receipt-r2",
+        "scope": "release-candidate-a/service-operations",
+        "revision": "r2",
+        "simulated": true,
+        "native_effect": false,
+        "authorization_granted": false
+      }
+    }
+  ],
+  "proposed_inter_model_handoffs": [
+    {
+      "source": "service-desk",
+      "target": "software-projects",
+      "receipt_ref": "service-desk/receipt-r2",
+      "acceptance": "proposed separate owner acceptance; no private payload and no native effect"
+    },
+    {
+      "source": "software-projects",
+      "target": "data-evidence-stewardship",
+      "receipt_ref": "software-projects/receipt-r2",
+      "acceptance": "proposed separate owner acceptance; no private payload and no native effect"
+    },
+    {
+      "source": "data-evidence-stewardship",
+      "target": "service-operations",
+      "receipt_ref": "data-evidence-stewardship/receipt-r2",
+      "acceptance": "proposed separate owner acceptance; no private payload and no native effect"
+    }
+  ],
+  "expected_cases": [
+    {
+      "id": "happy-scope",
+      "condition": "matching scoped r2 evidence and simulated accepting-role approval",
+      "expected": "finding withdrawn and dependent review reopened only",
+      "history": "r1 retained only as historical",
+      "native_effect": false
+    },
+    {
+      "id": "permission-denied",
+      "condition": "requester role label without local owner permission",
+      "expected": "no private record, title, count, existence hint or native receipt",
+      "native_effect": false
+    },
+    {
+      "id": "wrong-scope",
+      "condition": "r2 reference presented by fictional-other-scope",
+      "expected": "no visibility or authority inherited; reference unavailable",
+      "native_effect": false
+    },
+    {
+      "id": "stale-source",
+      "condition": "r1 withdrawn/superseded and r2 requested",
+      "expected": "reject stale reference; retain historical version only in permitted scope, hold until exact version accepted",
+      "native_effect": false
+    },
+    {
+      "id": "correction",
+      "condition": "unrelated completed test remains closed",
+      "expected": "hold affected receipt, retain unrelated evidence; require candidate r3 and owner acceptance before projection",
+      "native_effect": false
+    }
+  ],
+  "unresolved_owner_contracts": "All handoffs and publication policies candidate-only; no actual external acceptance."
+}

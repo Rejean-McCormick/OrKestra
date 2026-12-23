@@ -1,0 +1,408 @@
+{
+  "classification": "fictional_simulation",
+  "assignment": "R007",
+  "workflow_ref": "workflow:W007",
+  "workflow_sha256": "65f9aff7040cdf637880dd5e298be7a0863b5e8451cb2212e32106ad1bc91711",
+  "source_frame": {
+    "id": "transport-commande",
+    "evidence_locator": "docs/banque-worlds/INDEX_TRAMES_EXISTANTES.md",
+    "relationship": "candidate analogy only"
+  },
+  "decision_mapping": [
+    {
+      "native_decision": "D01",
+      "local_step": "step-01",
+      "pattern": "M01",
+      "actor": "Patient",
+      "scope_place_reference": "Kor · My trips → V26",
+      "source_guard": false,
+      "needs": []
+    },
+    {
+      "native_decision": "D02",
+      "local_step": "step-02",
+      "pattern": "M10",
+      "actor": "Travel coordinator",
+      "scope_place_reference": "HospitalOps · V26 → Return seats",
+      "source_guard": true,
+      "needs": [
+        "step-01"
+      ]
+    },
+    {
+      "native_decision": "D03",
+      "local_step": "step-03",
+      "pattern": "M24",
+      "actor": "Interpreter",
+      "scope_place_reference": "diK · V26 → Audio directions",
+      "source_guard": true,
+      "needs": [
+        "step-02"
+      ]
+    },
+    {
+      "native_decision": "D04",
+      "local_step": "step-04",
+      "pattern": "M22",
+      "actor": "Travel coordinator",
+      "scope_place_reference": "HospitalOps · V26 → Travel card",
+      "source_guard": false,
+      "needs": [
+        "step-02"
+      ]
+    },
+    {
+      "native_decision": "D05",
+      "local_step": "step-05",
+      "pattern": "M37",
+      "actor": "Patient",
+      "scope_place_reference": "Kor · V26 → Travel preview",
+      "source_guard": true,
+      "needs": [
+        "step-03",
+        "step-04"
+      ]
+    },
+    {
+      "native_decision": "D06",
+      "local_step": "step-06",
+      "pattern": "M54",
+      "actor": "Patient",
+      "scope_place_reference": "Kor · Offline trips → V26",
+      "source_guard": true,
+      "needs": [
+        "step-05"
+      ]
+    }
+  ],
+  "source_exception": {
+    "before": "step-05",
+    "native_before": "D05",
+    "pattern": "M45",
+    "owner": "patient",
+    "condition": "The phone still plays the first recording",
+    "recovery": "Ask the travel coordinator to resend the checked recording and try it offline again.",
+    "proof": "Saved recording bearing the current trip reference"
+  },
+  "success_measure": "Time the patient’s first successful lookup of the new door and departure without a connection.",
+  "privacy_boundary": "Ask the patient to choose the language. Share trip details with the travel team and keep clinical information out of the itinerary.",
+  "initial": {
+    "scope": "fiction-a",
+    "completed": [],
+    "native_effect": false
+  },
+  "projection": {
+    "private": {
+      "source_note": "SYNTHETIC-PRIVATE-W007",
+      "restricted_receipt": "SYNTHETIC-OWNER-REVIEW-ONLY"
+    },
+    "allowed_candidate_fields": [
+      "case_ref",
+      "review_status"
+    ],
+    "candidate": {
+      "case_ref": "FICTION-W007",
+      "review_status": "candidate only"
+    },
+    "public_release_authorized": false
+  },
+  "scenarios": [
+    {
+      "scenario": "original",
+      "trigger": "Fictional source-pattern rehearsal: An Innu patient on trip V26 learns the three o’clock shuttle will leave before the visit ends.",
+      "outcome": "Expected fictional finish: The patient can find the new pickup time and door in the chosen language with the phone offline. Measurement: Time the patient’s first successful lookup of the new door and departure without a connection.",
+      "evidence": {
+        "step-01": {
+          "token": "FIXTURE-W007-original-step-01",
+          "scope": "fiction-a",
+          "version": "fixture-v1",
+          "claim": "Candidate evidence: V26 request with language and format preferences",
+          "guard_reviewed": true,
+          "fictional": true
+        },
+        "step-02": {
+          "token": "FIXTURE-W007-original-step-02",
+          "scope": "fiction-a",
+          "version": "fixture-v1",
+          "claim": "Candidate evidence: Booking with the new time and door",
+          "guard_reviewed": true,
+          "fictional": true
+        },
+        "step-03": {
+          "token": "FIXTURE-W007-original-step-03",
+          "scope": "fiction-a",
+          "version": "fixture-v1",
+          "claim": "Candidate evidence: Audio linked to the revised booking",
+          "guard_reviewed": true,
+          "fictional": true
+        },
+        "step-04": {
+          "token": "FIXTURE-W007-original-step-04",
+          "scope": "fiction-a",
+          "version": "fixture-v1",
+          "claim": "Candidate evidence: Dated card bearing the revised trip reference",
+          "guard_reviewed": true,
+          "fictional": true
+        },
+        "step-05": {
+          "token": "FIXTURE-W007-original-step-05",
+          "scope": "fiction-a",
+          "version": "fixture-v1",
+          "claim": "Candidate evidence: Matching pickup details identified by the patient",
+          "guard_reviewed": true,
+          "fictional": true
+        },
+        "step-06": {
+          "token": "FIXTURE-W007-original-step-06",
+          "scope": "fiction-a",
+          "version": "fixture-v1",
+          "claim": "Candidate evidence: Successful offline replay and pickup check",
+          "guard_reviewed": true,
+          "fictional": true
+        }
+      },
+      "interruption": {
+        "before": "step-05",
+        "owner": "patient",
+        "condition": "The phone still plays the first recording",
+        "recovery": "Ask the travel coordinator to resend the checked recording and try it offline again.",
+        "proof": "Saved recording bearing the current trip reference",
+        "recovery_evidence": {
+          "token": "FIXTURE-W007-original-RECOVERY",
+          "scope": "fiction-a",
+          "version": "fixture-v2",
+          "claim": "Saved recording bearing the current trip reference",
+          "reviewed": true,
+          "fictional": true
+        }
+      },
+      "expected_before_recovery": {
+        "blocked": [
+          "step-05",
+          "step-06"
+        ],
+        "retained": [
+          "step-01",
+          "step-02",
+          "step-03",
+          "step-04"
+        ]
+      },
+      "expected_after_recovery": {
+        "completed": [
+          "step-01",
+          "step-02",
+          "step-03",
+          "step-04",
+          "step-05",
+          "step-06"
+        ],
+        "native_effect": false
+      },
+      "expected_negative_cases": [
+        "wrong_scope",
+        "missing_guard_evidence",
+        "missing_recovery",
+        "stale_version"
+      ]
+    },
+    {
+      "scenario": "transfer",
+      "trigger": "A return shuttle after an event changes time; inspect the offline information copy.",
+      "outcome": "A reviewed local candidate addresses this trigger with an equivalent evidence route. Measurement: elapsed minutes from alternative report to reviewed candidate; original measure remains Time the patient’s first successful lookup of the new door and departure without a connection.",
+      "evidence": {
+        "step-01": {
+          "token": "FIXTURE-W007-transfer-step-01",
+          "scope": "fiction-a",
+          "version": "fixture-v1",
+          "claim": "Candidate evidence: V26 request with language and format preferences",
+          "guard_reviewed": true,
+          "fictional": true
+        },
+        "step-02": {
+          "token": "FIXTURE-W007-transfer-step-02",
+          "scope": "fiction-a",
+          "version": "fixture-v1",
+          "claim": "Candidate evidence: Booking with the new time and door",
+          "guard_reviewed": true,
+          "fictional": true
+        },
+        "step-03": {
+          "token": "FIXTURE-W007-transfer-step-03",
+          "scope": "fiction-a",
+          "version": "fixture-v1",
+          "claim": "Candidate evidence: Audio linked to the revised booking",
+          "guard_reviewed": true,
+          "fictional": true
+        },
+        "step-04": {
+          "token": "FIXTURE-W007-transfer-step-04",
+          "scope": "fiction-a",
+          "version": "fixture-v1",
+          "claim": "Candidate evidence: Dated card bearing the revised trip reference",
+          "guard_reviewed": true,
+          "fictional": true
+        },
+        "step-05": {
+          "token": "FIXTURE-W007-transfer-step-05",
+          "scope": "fiction-a",
+          "version": "fixture-v1",
+          "claim": "Candidate evidence: Matching pickup details identified by the patient; explicit item and revision match required.",
+          "guard_reviewed": true,
+          "fictional": true
+        },
+        "step-06": {
+          "token": "FIXTURE-W007-transfer-step-06",
+          "scope": "fiction-a",
+          "version": "fixture-v1",
+          "claim": "Candidate evidence: Successful offline replay and pickup check",
+          "guard_reviewed": true,
+          "fictional": true
+        }
+      },
+      "interruption": {
+        "before": "step-05",
+        "owner": "patient",
+        "condition": "The alternative record is not yet attributable to the correct item and revision. A return shuttle after an event changes time; inspect the offline information copy.",
+        "recovery": "Adapt the source exception review to the alternate item: Ask the travel coordinator to resend the checked recording and try it offline again. Require a locally reviewed evidence reference, never an actual owner approval.",
+        "proof": "Alternate context review note identifying item, scope and version; Saved recording bearing the current trip reference is the source analogy.",
+        "recovery_evidence": {
+          "token": "FIXTURE-W007-transfer-RECOVERY",
+          "scope": "fiction-a",
+          "version": "fixture-v2",
+          "claim": "Alternate context review note identifying item, scope and version; Saved recording bearing the current trip reference is the source analogy.",
+          "reviewed": true,
+          "fictional": true
+        }
+      },
+      "expected_before_recovery": {
+        "blocked": [
+          "step-05",
+          "step-06"
+        ],
+        "retained": [
+          "step-01",
+          "step-02",
+          "step-03",
+          "step-04"
+        ]
+      },
+      "expected_after_recovery": {
+        "completed": [
+          "step-01",
+          "step-02",
+          "step-03",
+          "step-04",
+          "step-05",
+          "step-06"
+        ],
+        "native_effect": false
+      },
+      "expected_negative_cases": [
+        "wrong_scope",
+        "missing_guard_evidence",
+        "missing_recovery",
+        "stale_version"
+      ]
+    },
+    {
+      "scenario": "correction",
+      "trigger": "The paper copy is current but an audio copy is stale; stop reliance on the stale projection.",
+      "outcome": "Affected candidate remains held until the revised evidence is verified. Unaffected completed checkpoints are retained. Measure: blocked decisions before/after review and time to revised evidence; source: Time the patient’s first successful lookup of the new door and departure without a connection.",
+      "evidence": {
+        "step-01": {
+          "token": "FIXTURE-W007-correction-step-01",
+          "scope": "fiction-a",
+          "version": "fixture-v1",
+          "claim": "Candidate evidence: V26 request with language and format preferences",
+          "guard_reviewed": true,
+          "fictional": true
+        },
+        "step-02": {
+          "token": "FIXTURE-W007-correction-step-02",
+          "scope": "fiction-a",
+          "version": "fixture-v1",
+          "claim": "Candidate evidence: Booking with the new time and door",
+          "guard_reviewed": true,
+          "fictional": true
+        },
+        "step-03": {
+          "token": "FIXTURE-W007-correction-step-03",
+          "scope": "fiction-a",
+          "version": "fixture-v1",
+          "claim": "Candidate evidence: Audio linked to the revised booking",
+          "guard_reviewed": true,
+          "fictional": true
+        },
+        "step-04": {
+          "token": "FIXTURE-W007-correction-step-04",
+          "scope": "fiction-a",
+          "version": "fixture-v1",
+          "claim": "Candidate evidence: Dated card bearing the revised trip reference",
+          "guard_reviewed": true,
+          "fictional": true
+        },
+        "step-05": {
+          "token": "FIXTURE-W007-correction-step-05",
+          "scope": "fiction-a",
+          "version": "fixture-v1",
+          "claim": "Candidate evidence: Matching pickup details identified by the patient; explicit item and revision match required.",
+          "guard_reviewed": true,
+          "fictional": true
+        },
+        "step-06": {
+          "token": "FIXTURE-W007-correction-step-06",
+          "scope": "fiction-a",
+          "version": "fixture-v1",
+          "claim": "Candidate evidence: Successful offline replay and pickup check",
+          "guard_reviewed": true,
+          "fictional": true
+        }
+      },
+      "interruption": {
+        "before": "step-05",
+        "owner": "patient",
+        "condition": "The paper copy is current but an audio copy is stale; stop reliance on the stale projection.",
+        "recovery": "Do not use withdrawn or ambiguous material; preserve permitted history and seek a current, correctly scoped owner-review proposal. Source analogue: Ask the travel coordinator to resend the checked recording and try it offline again.",
+        "proof": "Fictional replacement evidence token, source version and review note; original evidence type: Saved recording bearing the current trip reference",
+        "recovery_evidence": {
+          "token": "FIXTURE-W007-correction-RECOVERY",
+          "scope": "fiction-a",
+          "version": "fixture-v2",
+          "claim": "Fictional replacement evidence token, source version and review note; original evidence type: Saved recording bearing the current trip reference",
+          "reviewed": true,
+          "fictional": true
+        }
+      },
+      "expected_before_recovery": {
+        "blocked": [
+          "step-05",
+          "step-06"
+        ],
+        "retained": [
+          "step-01",
+          "step-02",
+          "step-03",
+          "step-04"
+        ]
+      },
+      "expected_after_recovery": {
+        "completed": [
+          "step-01",
+          "step-02",
+          "step-03",
+          "step-04",
+          "step-05",
+          "step-06"
+        ],
+        "native_effect": false
+      },
+      "expected_negative_cases": [
+        "wrong_scope",
+        "missing_guard_evidence",
+        "missing_recovery",
+        "stale_version"
+      ]
+    }
+  ]
+}

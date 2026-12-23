@@ -1,0 +1,408 @@
+{
+  "classification": "fictional_simulation",
+  "assignment": "R069",
+  "workflow_ref": "workflow:W069",
+  "workflow_sha256": "e14605a837040c4f8cdeb14ee6292d63cbe8cc79c18070614df3f242a2a6e7cc",
+  "source_frame": {
+    "id": "salle-a-configurer",
+    "evidence_locator": "docs/banque-worlds/INDEX_TRAMES_EXISTANTES.md",
+    "relationship": "candidate analogy only"
+  },
+  "decision_mapping": [
+    {
+      "native_decision": "D01",
+      "local_step": "step-01",
+      "pattern": "M01",
+      "actor": "Building superintendent",
+      "scope_place_reference": "Orgo · Building desk → Access requests",
+      "source_guard": false,
+      "needs": []
+    },
+    {
+      "native_decision": "D02",
+      "local_step": "step-02",
+      "pattern": "M38",
+      "actor": "Building manager",
+      "scope_place_reference": "Orgo · Service calendar → Elevator",
+      "source_guard": true,
+      "needs": [
+        "step-01"
+      ]
+    },
+    {
+      "native_decision": "D03",
+      "local_step": "step-03",
+      "pattern": "M10",
+      "actor": "Club organizer",
+      "scope_place_reference": "Orgo · Room bookings → Ground floor",
+      "source_guard": false,
+      "needs": [
+        "step-01"
+      ]
+    },
+    {
+      "native_decision": "D04",
+      "local_step": "step-04",
+      "pattern": "M13",
+      "actor": "Building superintendent",
+      "scope_place_reference": "Orgo · Access review → Room G2",
+      "source_guard": true,
+      "needs": [
+        "step-02",
+        "step-03"
+      ]
+    },
+    {
+      "native_decision": "D05",
+      "local_step": "step-05",
+      "pattern": "M48",
+      "actor": "Building superintendent",
+      "scope_place_reference": "Konnaxion · Building notices → Book club",
+      "source_guard": true,
+      "needs": [
+        "step-04"
+      ]
+    },
+    {
+      "native_decision": "D06",
+      "local_step": "step-06",
+      "pattern": "M47",
+      "actor": "Building superintendent",
+      "scope_place_reference": "Orgo · Access requests → Replies",
+      "source_guard": true,
+      "needs": [
+        "step-05"
+      ]
+    }
+  ],
+  "source_exception": {
+    "before": "step-04",
+    "native_before": "D04",
+    "pattern": "M44",
+    "owner": "building-manager",
+    "condition": "The room calendar shows another event",
+    "recovery": "Resolve the conflict with the organizer or book another suitable room and repeat the access check.",
+    "proof": "A confirmed room reservation with no overlap"
+  },
+  "success_measure": "Minutes from the first access request to confirmation of an accessible meeting location.",
+  "privacy_boundary": "Publish the location and outage period only. Keep individual requests and replies in private tenant records.",
+  "initial": {
+    "scope": "fiction-a",
+    "completed": [],
+    "native_effect": false
+  },
+  "projection": {
+    "private": {
+      "source_note": "SYNTHETIC-PRIVATE-W069",
+      "restricted_receipt": "SYNTHETIC-OWNER-REVIEW-ONLY"
+    },
+    "allowed_candidate_fields": [
+      "case_ref",
+      "review_status"
+    ],
+    "candidate": {
+      "case_ref": "FICTION-W069",
+      "review_status": "candidate only"
+    },
+    "public_release_authorized": false
+  },
+  "scenarios": [
+    {
+      "scenario": "original",
+      "trigger": "Fictional source-pattern rehearsal: An elevator outage overlaps a book club meeting upstairs. Two tenants privately ask for a step-free way to attend.",
+      "outcome": "Expected fictional finish: The club confirms a ground-floor room and both tenants acknowledge the revised meeting details privately. Measurement: Minutes from the first access request to confirmation of an accessible meeting location.",
+      "evidence": {
+        "step-01": {
+          "token": "FIXTURE-W069-original-step-01",
+          "scope": "fiction-a",
+          "version": "fixture-v1",
+          "claim": "Candidate evidence: Two restricted requests linked to one event",
+          "guard_reviewed": true,
+          "fictional": true
+        },
+        "step-02": {
+          "token": "FIXTURE-W069-original-step-02",
+          "scope": "fiction-a",
+          "version": "fixture-v1",
+          "claim": "Candidate evidence: Verified overlap between the outage and club booking",
+          "guard_reviewed": true,
+          "fictional": true
+        },
+        "step-03": {
+          "token": "FIXTURE-W069-original-step-03",
+          "scope": "fiction-a",
+          "version": "fixture-v1",
+          "claim": "Candidate evidence: Room G2 held for the original meeting time",
+          "guard_reviewed": true,
+          "fictional": true
+        },
+        "step-04": {
+          "token": "FIXTURE-W069-original-step-04",
+          "scope": "fiction-a",
+          "version": "fixture-v1",
+          "claim": "Candidate evidence: Access check and confirmed booking for G2",
+          "guard_reviewed": true,
+          "fictional": true
+        },
+        "step-05": {
+          "token": "FIXTURE-W069-original-step-05",
+          "scope": "fiction-a",
+          "version": "fixture-v1",
+          "claim": "Candidate evidence: Tenant notice shows G2 and no private requests",
+          "guard_reviewed": true,
+          "fictional": true
+        },
+        "step-06": {
+          "token": "FIXTURE-W069-original-step-06",
+          "scope": "fiction-a",
+          "version": "fixture-v1",
+          "claim": "Candidate evidence: Two private acknowledgements of the G2 meeting",
+          "guard_reviewed": true,
+          "fictional": true
+        }
+      },
+      "interruption": {
+        "before": "step-04",
+        "owner": "building-manager",
+        "condition": "The room calendar shows another event",
+        "recovery": "Resolve the conflict with the organizer or book another suitable room and repeat the access check.",
+        "proof": "A confirmed room reservation with no overlap",
+        "recovery_evidence": {
+          "token": "FIXTURE-W069-original-RECOVERY",
+          "scope": "fiction-a",
+          "version": "fixture-v2",
+          "claim": "A confirmed room reservation with no overlap",
+          "reviewed": true,
+          "fictional": true
+        }
+      },
+      "expected_before_recovery": {
+        "blocked": [
+          "step-04",
+          "step-05",
+          "step-06"
+        ],
+        "retained": [
+          "step-01",
+          "step-02",
+          "step-03"
+        ]
+      },
+      "expected_after_recovery": {
+        "completed": [
+          "step-01",
+          "step-02",
+          "step-03",
+          "step-04",
+          "step-05",
+          "step-06"
+        ],
+        "native_effect": false
+      },
+      "expected_negative_cases": [
+        "wrong_scope",
+        "missing_guard_evidence",
+        "missing_recovery",
+        "stale_version"
+      ]
+    },
+    {
+      "scenario": "transfer",
+      "trigger": "A temporary facilities notice affects a separate room booking; align notices and calendar candidates.",
+      "outcome": "A reviewed local candidate addresses this trigger with an equivalent evidence route. Measurement: elapsed minutes from alternative report to reviewed candidate; original measure remains Minutes from the first access request to confirmation of an accessible meeting location.",
+      "evidence": {
+        "step-01": {
+          "token": "FIXTURE-W069-transfer-step-01",
+          "scope": "fiction-a",
+          "version": "fixture-v1",
+          "claim": "Candidate evidence: Two restricted requests linked to one event",
+          "guard_reviewed": true,
+          "fictional": true
+        },
+        "step-02": {
+          "token": "FIXTURE-W069-transfer-step-02",
+          "scope": "fiction-a",
+          "version": "fixture-v1",
+          "claim": "Candidate evidence: Verified overlap between the outage and club booking",
+          "guard_reviewed": true,
+          "fictional": true
+        },
+        "step-03": {
+          "token": "FIXTURE-W069-transfer-step-03",
+          "scope": "fiction-a",
+          "version": "fixture-v1",
+          "claim": "Candidate evidence: Room G2 held for the original meeting time",
+          "guard_reviewed": true,
+          "fictional": true
+        },
+        "step-04": {
+          "token": "FIXTURE-W069-transfer-step-04",
+          "scope": "fiction-a",
+          "version": "fixture-v1",
+          "claim": "Candidate evidence: Access check and confirmed booking for G2; explicit item and revision match required.",
+          "guard_reviewed": true,
+          "fictional": true
+        },
+        "step-05": {
+          "token": "FIXTURE-W069-transfer-step-05",
+          "scope": "fiction-a",
+          "version": "fixture-v1",
+          "claim": "Candidate evidence: Tenant notice shows G2 and no private requests",
+          "guard_reviewed": true,
+          "fictional": true
+        },
+        "step-06": {
+          "token": "FIXTURE-W069-transfer-step-06",
+          "scope": "fiction-a",
+          "version": "fixture-v1",
+          "claim": "Candidate evidence: Two private acknowledgements of the G2 meeting",
+          "guard_reviewed": true,
+          "fictional": true
+        }
+      },
+      "interruption": {
+        "before": "step-04",
+        "owner": "building-manager",
+        "condition": "The alternative record is not yet attributable to the correct item and revision. A temporary facilities notice affects a separate room booking; align notices and calendar candidates.",
+        "recovery": "Adapt the source exception review to the alternate item: Resolve the conflict with the organizer or book another suitable room and repeat the access check. Require a locally reviewed evidence reference, never an actual owner approval.",
+        "proof": "Alternate context review note identifying item, scope and version; A confirmed room reservation with no overlap is the source analogy.",
+        "recovery_evidence": {
+          "token": "FIXTURE-W069-transfer-RECOVERY",
+          "scope": "fiction-a",
+          "version": "fixture-v2",
+          "claim": "Alternate context review note identifying item, scope and version; A confirmed room reservation with no overlap is the source analogy.",
+          "reviewed": true,
+          "fictional": true
+        }
+      },
+      "expected_before_recovery": {
+        "blocked": [
+          "step-04",
+          "step-05",
+          "step-06"
+        ],
+        "retained": [
+          "step-01",
+          "step-02",
+          "step-03"
+        ]
+      },
+      "expected_after_recovery": {
+        "completed": [
+          "step-01",
+          "step-02",
+          "step-03",
+          "step-04",
+          "step-05",
+          "step-06"
+        ],
+        "native_effect": false
+      },
+      "expected_negative_cases": [
+        "wrong_scope",
+        "missing_guard_evidence",
+        "missing_recovery",
+        "stale_version"
+      ]
+    },
+    {
+      "scenario": "correction",
+      "trigger": "The calendar entry identifies another activity; retain that booking privately and verify the correct affected reservation.",
+      "outcome": "Affected candidate remains held until the revised evidence is verified. Unaffected completed checkpoints are retained. Measure: blocked decisions before/after review and time to revised evidence; source: Minutes from the first access request to confirmation of an accessible meeting location.",
+      "evidence": {
+        "step-01": {
+          "token": "FIXTURE-W069-correction-step-01",
+          "scope": "fiction-a",
+          "version": "fixture-v1",
+          "claim": "Candidate evidence: Two restricted requests linked to one event",
+          "guard_reviewed": true,
+          "fictional": true
+        },
+        "step-02": {
+          "token": "FIXTURE-W069-correction-step-02",
+          "scope": "fiction-a",
+          "version": "fixture-v1",
+          "claim": "Candidate evidence: Verified overlap between the outage and club booking",
+          "guard_reviewed": true,
+          "fictional": true
+        },
+        "step-03": {
+          "token": "FIXTURE-W069-correction-step-03",
+          "scope": "fiction-a",
+          "version": "fixture-v1",
+          "claim": "Candidate evidence: Room G2 held for the original meeting time",
+          "guard_reviewed": true,
+          "fictional": true
+        },
+        "step-04": {
+          "token": "FIXTURE-W069-correction-step-04",
+          "scope": "fiction-a",
+          "version": "fixture-v1",
+          "claim": "Candidate evidence: Access check and confirmed booking for G2; explicit item and revision match required.",
+          "guard_reviewed": true,
+          "fictional": true
+        },
+        "step-05": {
+          "token": "FIXTURE-W069-correction-step-05",
+          "scope": "fiction-a",
+          "version": "fixture-v1",
+          "claim": "Candidate evidence: Tenant notice shows G2 and no private requests",
+          "guard_reviewed": true,
+          "fictional": true
+        },
+        "step-06": {
+          "token": "FIXTURE-W069-correction-step-06",
+          "scope": "fiction-a",
+          "version": "fixture-v1",
+          "claim": "Candidate evidence: Two private acknowledgements of the G2 meeting",
+          "guard_reviewed": true,
+          "fictional": true
+        }
+      },
+      "interruption": {
+        "before": "step-04",
+        "owner": "building-manager",
+        "condition": "The calendar entry identifies another activity; retain that booking privately and verify the correct affected reservation.",
+        "recovery": "Do not use withdrawn or ambiguous material; preserve permitted history and seek a current, correctly scoped owner-review proposal. Source analogue: Resolve the conflict with the organizer or book another suitable room and repeat the access check.",
+        "proof": "Fictional replacement evidence token, source version and review note; original evidence type: A confirmed room reservation with no overlap",
+        "recovery_evidence": {
+          "token": "FIXTURE-W069-correction-RECOVERY",
+          "scope": "fiction-a",
+          "version": "fixture-v2",
+          "claim": "Fictional replacement evidence token, source version and review note; original evidence type: A confirmed room reservation with no overlap",
+          "reviewed": true,
+          "fictional": true
+        }
+      },
+      "expected_before_recovery": {
+        "blocked": [
+          "step-04",
+          "step-05",
+          "step-06"
+        ],
+        "retained": [
+          "step-01",
+          "step-02",
+          "step-03"
+        ]
+      },
+      "expected_after_recovery": {
+        "completed": [
+          "step-01",
+          "step-02",
+          "step-03",
+          "step-04",
+          "step-05",
+          "step-06"
+        ],
+        "native_effect": false
+      },
+      "expected_negative_cases": [
+        "wrong_scope",
+        "missing_guard_evidence",
+        "missing_recovery",
+        "stale_version"
+      ]
+    }
+  ]
+}

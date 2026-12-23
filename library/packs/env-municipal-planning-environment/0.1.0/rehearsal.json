@@ -1,0 +1,156 @@
+{
+  "format": "orkestra.environment-rehearsal-fixture/proposed-0.1",
+  "assignment": "E009",
+  "classification": "fictional_simulation",
+  "mandatory_rehearsal": "Two environmental reports have different geographic scope; do not merge; record an unresolved review question.",
+  "model_order": [
+    "planning-review",
+    "environment-evidence",
+    "consultation",
+    "scoped-programme-follow-up"
+  ],
+  "inputs": {
+    "primary_scope": "study-area-a",
+    "independent_scope": "fictional-other-scope",
+    "baseline_revision": "r1",
+    "candidate_revision": "r2",
+    "change": "report v1 covers zone A; report v2 covers zone B",
+    "exception": "unresolved comparability question; no merge",
+    "private_field_categories": "attributed private consultation notes",
+    "candidate_projection": "two distinct scope-labelled cards and unresolved question",
+    "owner_contract_adopted": false,
+    "authorization_granted": false
+  },
+  "checkpoints": [
+    {
+      "model": "planning-review",
+      "record_id": "planning study",
+      "scope": "study-area-a/planning-review",
+      "prior_revision": "r1",
+      "candidate_revision": "r2",
+      "reviewer_role": "w063",
+      "accepting_role": "w070",
+      "visibility": "owner_local",
+      "review_requirement": "unresolved comparability question; no merge",
+      "proposed_export": {
+        "reference_id": "planning-review/receipt-r2",
+        "scope": "study-area-a/planning-review",
+        "revision": "r2",
+        "simulated": true,
+        "native_effect": false,
+        "authorization_granted": false
+      }
+    },
+    {
+      "model": "environment-evidence",
+      "record_id": "two geographic evidence cards",
+      "scope": "study-area-a/environment-evidence",
+      "prior_revision": "r1",
+      "candidate_revision": "r2",
+      "reviewer_role": "w035",
+      "accepting_role": "w096",
+      "visibility": "owner_local",
+      "review_requirement": "unresolved comparability question; no merge",
+      "proposed_export": {
+        "reference_id": "environment-evidence/receipt-r2",
+        "scope": "study-area-a/environment-evidence",
+        "revision": "r2",
+        "simulated": true,
+        "native_effect": false,
+        "authorization_granted": false
+      }
+    },
+    {
+      "model": "consultation",
+      "record_id": "consultation feedback",
+      "scope": "study-area-a/consultation",
+      "prior_revision": "r1",
+      "candidate_revision": "r2",
+      "reviewer_role": "w034",
+      "accepting_role": "w033",
+      "visibility": "owner_local",
+      "review_requirement": "unresolved comparability question; no merge",
+      "proposed_export": {
+        "reference_id": "consultation/receipt-r2",
+        "scope": "study-area-a/consultation",
+        "revision": "r2",
+        "simulated": true,
+        "native_effect": false,
+        "authorization_granted": false
+      }
+    },
+    {
+      "model": "scoped-programme-follow-up",
+      "record_id": "programme follow-up",
+      "scope": "study-area-a/scoped-programme-follow-up",
+      "prior_revision": "r1",
+      "candidate_revision": "r2",
+      "reviewer_role": "w097",
+      "accepting_role": "w035",
+      "visibility": "owner_local",
+      "review_requirement": "unresolved comparability question; no merge",
+      "proposed_export": {
+        "reference_id": "scoped-programme-follow-up/receipt-r2",
+        "scope": "study-area-a/scoped-programme-follow-up",
+        "revision": "r2",
+        "simulated": true,
+        "native_effect": false,
+        "authorization_granted": false
+      }
+    }
+  ],
+  "proposed_inter_model_handoffs": [
+    {
+      "source": "planning-review",
+      "target": "environment-evidence",
+      "receipt_ref": "planning-review/receipt-r2",
+      "acceptance": "proposed separate owner acceptance; no private payload and no native effect"
+    },
+    {
+      "source": "environment-evidence",
+      "target": "consultation",
+      "receipt_ref": "environment-evidence/receipt-r2",
+      "acceptance": "proposed separate owner acceptance; no private payload and no native effect"
+    },
+    {
+      "source": "consultation",
+      "target": "scoped-programme-follow-up",
+      "receipt_ref": "consultation/receipt-r2",
+      "acceptance": "proposed separate owner acceptance; no private payload and no native effect"
+    }
+  ],
+  "expected_cases": [
+    {
+      "id": "happy-scope",
+      "condition": "matching scoped r2 evidence and simulated accepting-role approval",
+      "expected": "two distinct scope-labelled cards and unresolved question",
+      "history": "r1 retained only as historical",
+      "native_effect": false
+    },
+    {
+      "id": "permission-denied",
+      "condition": "requester role label without local owner permission",
+      "expected": "no private record, title, count, existence hint or native receipt",
+      "native_effect": false
+    },
+    {
+      "id": "wrong-scope",
+      "condition": "r2 reference presented by fictional-other-scope",
+      "expected": "no visibility or authority inherited; reference unavailable",
+      "native_effect": false
+    },
+    {
+      "id": "stale-source",
+      "condition": "r1 withdrawn/superseded and r2 requested",
+      "expected": "reject stale reference; retain historical version only in permitted scope, hold until exact version accepted",
+      "native_effect": false
+    },
+    {
+      "id": "correction",
+      "condition": "unresolved comparability question; no merge",
+      "expected": "hold affected receipt, retain unrelated evidence; require candidate r3 and owner acceptance before projection",
+      "native_effect": false
+    }
+  ],
+  "unresolved_owner_contracts": "All handoffs and publication policies candidate-only; no actual external acceptance."
+}

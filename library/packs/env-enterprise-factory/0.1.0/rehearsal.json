@@ -1,0 +1,182 @@
+{
+  "format": "orkestra.environment-rehearsal-fixture/proposed-0.1",
+  "assignment": "E030",
+  "classification": "fictional_simulation",
+  "mandatory_rehearsal": "One batch fails review and holds only affected shipment; an alternate shift must accept before reassignment.",
+  "model_order": [
+    "production-operations",
+    "maintenance-coordination",
+    "quality-review",
+    "sales-and-administration",
+    "people-and-coverage"
+  ],
+  "inputs": {
+    "primary_scope": "batch-a",
+    "independent_scope": "fictional-other-scope",
+    "baseline_revision": "r1",
+    "candidate_revision": "r2",
+    "change": "batch A fails review; replacement coverage candidate B",
+    "exception": "batch A held; batch B independent; shift not reassigned before acceptance",
+    "private_field_categories": "personnel and maintenance diagnostics",
+    "candidate_projection": "affected shipment status and accepted shift coverage",
+    "owner_contract_adopted": false,
+    "authorization_granted": false
+  },
+  "checkpoints": [
+    {
+      "model": "production-operations",
+      "record_id": "batch production record",
+      "scope": "batch-a/production-operations",
+      "prior_revision": "r1",
+      "candidate_revision": "r2",
+      "reviewer_role": "w075",
+      "accepting_role": "w079",
+      "visibility": "owner_local",
+      "review_requirement": "batch A held; batch B independent; shift not reassigned before acceptance",
+      "proposed_export": {
+        "reference_id": "production-operations/receipt-r2",
+        "scope": "batch-a/production-operations",
+        "revision": "r2",
+        "simulated": true,
+        "native_effect": false,
+        "authorization_granted": false
+      }
+    },
+    {
+      "model": "maintenance-coordination",
+      "record_id": "maintenance request",
+      "scope": "batch-a/maintenance-coordination",
+      "prior_revision": "r1",
+      "candidate_revision": "r2",
+      "reviewer_role": "w076",
+      "accepting_role": "w077",
+      "visibility": "owner_local",
+      "review_requirement": "batch A held; batch B independent; shift not reassigned before acceptance",
+      "proposed_export": {
+        "reference_id": "maintenance-coordination/receipt-r2",
+        "scope": "batch-a/maintenance-coordination",
+        "revision": "r2",
+        "simulated": true,
+        "native_effect": false,
+        "authorization_granted": false
+      }
+    },
+    {
+      "model": "quality-review",
+      "record_id": "quality disposition",
+      "scope": "batch-a/quality-review",
+      "prior_revision": "r1",
+      "candidate_revision": "r2",
+      "reviewer_role": "w059",
+      "accepting_role": "w080",
+      "visibility": "owner_local",
+      "review_requirement": "batch A held; batch B independent; shift not reassigned before acceptance",
+      "proposed_export": {
+        "reference_id": "quality-review/receipt-r2",
+        "scope": "batch-a/quality-review",
+        "revision": "r2",
+        "simulated": true,
+        "native_effect": false,
+        "authorization_granted": false
+      }
+    },
+    {
+      "model": "sales-and-administration",
+      "record_id": "shipment scope",
+      "scope": "batch-a/sales-and-administration",
+      "prior_revision": "r1",
+      "candidate_revision": "r2",
+      "reviewer_role": "w060",
+      "accepting_role": "w050",
+      "visibility": "owner_local",
+      "review_requirement": "batch A held; batch B independent; shift not reassigned before acceptance",
+      "proposed_export": {
+        "reference_id": "sales-and-administration/receipt-r2",
+        "scope": "batch-a/sales-and-administration",
+        "revision": "r2",
+        "simulated": true,
+        "native_effect": false,
+        "authorization_granted": false
+      }
+    },
+    {
+      "model": "people-and-coverage",
+      "record_id": "coverage acceptance",
+      "scope": "batch-a/people-and-coverage",
+      "prior_revision": "r1",
+      "candidate_revision": "r2",
+      "reviewer_role": "w058",
+      "accepting_role": "w055",
+      "visibility": "owner_local",
+      "review_requirement": "batch A held; batch B independent; shift not reassigned before acceptance",
+      "proposed_export": {
+        "reference_id": "people-and-coverage/receipt-r2",
+        "scope": "batch-a/people-and-coverage",
+        "revision": "r2",
+        "simulated": true,
+        "native_effect": false,
+        "authorization_granted": false
+      }
+    }
+  ],
+  "proposed_inter_model_handoffs": [
+    {
+      "source": "production-operations",
+      "target": "maintenance-coordination",
+      "receipt_ref": "production-operations/receipt-r2",
+      "acceptance": "proposed separate owner acceptance; no private payload and no native effect"
+    },
+    {
+      "source": "maintenance-coordination",
+      "target": "quality-review",
+      "receipt_ref": "maintenance-coordination/receipt-r2",
+      "acceptance": "proposed separate owner acceptance; no private payload and no native effect"
+    },
+    {
+      "source": "quality-review",
+      "target": "sales-and-administration",
+      "receipt_ref": "quality-review/receipt-r2",
+      "acceptance": "proposed separate owner acceptance; no private payload and no native effect"
+    },
+    {
+      "source": "sales-and-administration",
+      "target": "people-and-coverage",
+      "receipt_ref": "sales-and-administration/receipt-r2",
+      "acceptance": "proposed separate owner acceptance; no private payload and no native effect"
+    }
+  ],
+  "expected_cases": [
+    {
+      "id": "happy-scope",
+      "condition": "matching scoped r2 evidence and simulated accepting-role approval",
+      "expected": "affected shipment status and accepted shift coverage",
+      "history": "r1 retained only as historical",
+      "native_effect": false
+    },
+    {
+      "id": "permission-denied",
+      "condition": "requester role label without local owner permission",
+      "expected": "no private record, title, count, existence hint or native receipt",
+      "native_effect": false
+    },
+    {
+      "id": "wrong-scope",
+      "condition": "r2 reference presented by fictional-other-scope",
+      "expected": "no visibility or authority inherited; reference unavailable",
+      "native_effect": false
+    },
+    {
+      "id": "stale-source",
+      "condition": "r1 withdrawn/superseded and r2 requested",
+      "expected": "reject stale reference; retain historical version only in permitted scope, hold until exact version accepted",
+      "native_effect": false
+    },
+    {
+      "id": "correction",
+      "condition": "batch A held; batch B independent; shift not reassigned before acceptance",
+      "expected": "hold affected receipt, retain unrelated evidence; require candidate r3 and owner acceptance before projection",
+      "native_effect": false
+    }
+  ],
+  "unresolved_owner_contracts": "All handoffs and publication policies candidate-only; no actual external acceptance."
+}

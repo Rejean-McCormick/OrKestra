@@ -1,0 +1,449 @@
+{
+  "classification": "fictional_simulation",
+  "assignment": "R092",
+  "workflow_ref": "workflow:W092",
+  "workflow_sha256": "e494265982ee55ec6ac63bf1ffaa17c8ae425620dd2cc5dbe18913825e58d806",
+  "source_frame": {
+    "id": "stock-et-commande",
+    "evidence_locator": "docs/banque-worlds/INDEX_TRAMES_EXISTANTES.md",
+    "relationship": "candidate analogy only"
+  },
+  "decision_mapping": [
+    {
+      "native_decision": "D01",
+      "local_step": "step-01",
+      "pattern": "M40",
+      "actor": "Food processing worker",
+      "scope_place_reference": "Orgo · Packing station → Discrepancy",
+      "source_guard": false,
+      "needs": []
+    },
+    {
+      "native_decision": "D02",
+      "local_step": "step-02",
+      "pattern": "M39",
+      "actor": "Shift lead",
+      "scope_place_reference": "Orgo · Transfer list → Hold",
+      "source_guard": true,
+      "needs": [
+        "step-01"
+      ]
+    },
+    {
+      "native_decision": "D03",
+      "local_step": "step-03",
+      "pattern": "M17",
+      "actor": "Food processing worker",
+      "scope_place_reference": "Orgo · Cart record → Observations",
+      "source_guard": false,
+      "needs": [
+        "step-02"
+      ]
+    },
+    {
+      "native_decision": "D04",
+      "local_step": "step-04",
+      "pattern": "M38",
+      "actor": "Order clerk",
+      "scope_place_reference": "Kristal · Packing orders → Issued copy",
+      "source_guard": true,
+      "needs": [
+        "step-02"
+      ]
+    },
+    {
+      "native_decision": "D05",
+      "local_step": "step-05",
+      "pattern": "M09",
+      "actor": "Food processing worker",
+      "scope_place_reference": "Orgo · Hold → Review packet",
+      "source_guard": false,
+      "needs": [
+        "step-03",
+        "step-04"
+      ]
+    },
+    {
+      "native_decision": "D06",
+      "local_step": "step-06",
+      "pattern": "M26",
+      "actor": "Quality reviewer",
+      "scope_place_reference": "Orgo · Review queue → Cart hold",
+      "source_guard": true,
+      "needs": [
+        "step-05"
+      ]
+    },
+    {
+      "native_decision": "D07",
+      "local_step": "step-07",
+      "pattern": "M25",
+      "actor": "Food processing worker",
+      "scope_place_reference": "Orgo · Shift notes → Open holds",
+      "source_guard": true,
+      "needs": [
+        "step-06"
+      ]
+    }
+  ],
+  "source_exception": {
+    "before": "step-06",
+    "native_before": "D06",
+    "pattern": "M44",
+    "owner": "shift-lead",
+    "condition": "The quality queue has no assignee",
+    "recovery": "Keep the hold active and request an assigned reviewer from the site lead before handoff.",
+    "proof": "A duty contact confirms who will receive the packet"
+  },
+  "success_measure": "Minutes from the first mismatch to a named quality reviewer accepting the hold record.",
+  "privacy_boundary": "Simulate records and handoffs only. Quality staff decide the scope and disposition under site procedures. This exercise grants no release.",
+  "initial": {
+    "scope": "fiction-a",
+    "completed": [],
+    "native_effect": false
+  },
+  "projection": {
+    "private": {
+      "source_note": "SYNTHETIC-PRIVATE-W092",
+      "restricted_receipt": "SYNTHETIC-OWNER-REVIEW-ONLY"
+    },
+    "allowed_candidate_fields": [
+      "case_ref",
+      "review_status"
+    ],
+    "candidate": {
+      "case_ref": "FICTION-W092",
+      "review_status": "candidate only"
+    },
+    "public_release_authorized": false
+  },
+  "scenarios": [
+    {
+      "scenario": "original",
+      "trigger": "Fictional source-pattern rehearsal: At a simulated packing station, a carton reads P8 while the work order shows P9. Several cartons are already on the transfer cart.",
+      "outcome": "Expected fictional finish: The affected cartons remain on hold. Quality staff acknowledge the discrepancy and the next shift can locate the review record. Measurement: Minutes from the first mismatch to a named quality reviewer accepting the hold record.",
+      "evidence": {
+        "step-01": {
+          "token": "FIXTURE-W092-original-step-01",
+          "scope": "fiction-a",
+          "version": "fixture-v1",
+          "claim": "Candidate evidence: A dated mismatch report identifies both references and the cart",
+          "guard_reviewed": true,
+          "fictional": true
+        },
+        "step-02": {
+          "token": "FIXTURE-W092-original-step-02",
+          "scope": "fiction-a",
+          "version": "fixture-v1",
+          "claim": "Candidate evidence: The hold reference appears on the cart record and transfer list",
+          "guard_reviewed": true,
+          "fictional": true
+        },
+        "step-03": {
+          "token": "FIXTURE-W092-original-step-03",
+          "scope": "fiction-a",
+          "version": "fixture-v1",
+          "claim": "Candidate evidence: An observation sheet links the marked cartons to the cart",
+          "guard_reviewed": true,
+          "fictional": true
+        },
+        "step-04": {
+          "token": "FIXTURE-W092-original-step-04",
+          "scope": "fiction-a",
+          "version": "fixture-v1",
+          "claim": "Candidate evidence: The dated work order and label example share a run reference",
+          "guard_reviewed": true,
+          "fictional": true
+        },
+        "step-05": {
+          "token": "FIXTURE-W092-original-step-05",
+          "scope": "fiction-a",
+          "version": "fixture-v1",
+          "claim": "Candidate evidence: The packet preserves P8 on the carton and P9 on the order",
+          "guard_reviewed": true,
+          "fictional": true
+        },
+        "step-06": {
+          "token": "FIXTURE-W092-original-step-06",
+          "scope": "fiction-a",
+          "version": "fixture-v1",
+          "claim": "Candidate evidence: A named reviewer acknowledges the packet with no release recorded",
+          "guard_reviewed": true,
+          "fictional": true
+        },
+        "step-07": {
+          "token": "FIXTURE-W092-original-step-07",
+          "scope": "fiction-a",
+          "version": "fixture-v1",
+          "claim": "Candidate evidence: Incoming shift confirms the cart, active hold and review owner",
+          "guard_reviewed": true,
+          "fictional": true
+        }
+      },
+      "interruption": {
+        "before": "step-06",
+        "owner": "shift-lead",
+        "condition": "The quality queue has no assignee",
+        "recovery": "Keep the hold active and request an assigned reviewer from the site lead before handoff.",
+        "proof": "A duty contact confirms who will receive the packet",
+        "recovery_evidence": {
+          "token": "FIXTURE-W092-original-RECOVERY",
+          "scope": "fiction-a",
+          "version": "fixture-v2",
+          "claim": "A duty contact confirms who will receive the packet",
+          "reviewed": true,
+          "fictional": true
+        }
+      },
+      "expected_before_recovery": {
+        "blocked": [
+          "step-06",
+          "step-07"
+        ],
+        "retained": [
+          "step-01",
+          "step-02",
+          "step-03",
+          "step-04",
+          "step-05"
+        ]
+      },
+      "expected_after_recovery": {
+        "completed": [
+          "step-01",
+          "step-02",
+          "step-03",
+          "step-04",
+          "step-05",
+          "step-06",
+          "step-07"
+        ],
+        "native_effect": false
+      },
+      "expected_negative_cases": [
+        "wrong_scope",
+        "missing_guard_evidence",
+        "missing_recovery",
+        "stale_version"
+      ]
+    },
+    {
+      "scenario": "transfer",
+      "trigger": "A carton carries a wrong mock production-run label; reconcile lot IDs without production procedures.",
+      "outcome": "A reviewed local candidate addresses this trigger with an equivalent evidence route. Measurement: elapsed minutes from alternative report to reviewed candidate; original measure remains Minutes from the first mismatch to a named quality reviewer accepting the hold record.",
+      "evidence": {
+        "step-01": {
+          "token": "FIXTURE-W092-transfer-step-01",
+          "scope": "fiction-a",
+          "version": "fixture-v1",
+          "claim": "Candidate evidence: A dated mismatch report identifies both references and the cart",
+          "guard_reviewed": true,
+          "fictional": true
+        },
+        "step-02": {
+          "token": "FIXTURE-W092-transfer-step-02",
+          "scope": "fiction-a",
+          "version": "fixture-v1",
+          "claim": "Candidate evidence: The hold reference appears on the cart record and transfer list",
+          "guard_reviewed": true,
+          "fictional": true
+        },
+        "step-03": {
+          "token": "FIXTURE-W092-transfer-step-03",
+          "scope": "fiction-a",
+          "version": "fixture-v1",
+          "claim": "Candidate evidence: An observation sheet links the marked cartons to the cart",
+          "guard_reviewed": true,
+          "fictional": true
+        },
+        "step-04": {
+          "token": "FIXTURE-W092-transfer-step-04",
+          "scope": "fiction-a",
+          "version": "fixture-v1",
+          "claim": "Candidate evidence: The dated work order and label example share a run reference",
+          "guard_reviewed": true,
+          "fictional": true
+        },
+        "step-05": {
+          "token": "FIXTURE-W092-transfer-step-05",
+          "scope": "fiction-a",
+          "version": "fixture-v1",
+          "claim": "Candidate evidence: The packet preserves P8 on the carton and P9 on the order",
+          "guard_reviewed": true,
+          "fictional": true
+        },
+        "step-06": {
+          "token": "FIXTURE-W092-transfer-step-06",
+          "scope": "fiction-a",
+          "version": "fixture-v1",
+          "claim": "Candidate evidence: A named reviewer acknowledges the packet with no release recorded; explicit item and revision match required.",
+          "guard_reviewed": true,
+          "fictional": true
+        },
+        "step-07": {
+          "token": "FIXTURE-W092-transfer-step-07",
+          "scope": "fiction-a",
+          "version": "fixture-v1",
+          "claim": "Candidate evidence: Incoming shift confirms the cart, active hold and review owner",
+          "guard_reviewed": true,
+          "fictional": true
+        }
+      },
+      "interruption": {
+        "before": "step-06",
+        "owner": "shift-lead",
+        "condition": "The alternative record is not yet attributable to the correct item and revision. A carton carries a wrong mock production-run label; reconcile lot IDs without production procedures.",
+        "recovery": "Adapt the source exception review to the alternate item: Keep the hold active and request an assigned reviewer from the site lead before handoff. Require a locally reviewed evidence reference, never an actual owner approval.",
+        "proof": "Alternate context review note identifying item, scope and version; A duty contact confirms who will receive the packet is the source analogy.",
+        "recovery_evidence": {
+          "token": "FIXTURE-W092-transfer-RECOVERY",
+          "scope": "fiction-a",
+          "version": "fixture-v2",
+          "claim": "Alternate context review note identifying item, scope and version; A duty contact confirms who will receive the packet is the source analogy.",
+          "reviewed": true,
+          "fictional": true
+        }
+      },
+      "expected_before_recovery": {
+        "blocked": [
+          "step-06",
+          "step-07"
+        ],
+        "retained": [
+          "step-01",
+          "step-02",
+          "step-03",
+          "step-04",
+          "step-05"
+        ]
+      },
+      "expected_after_recovery": {
+        "completed": [
+          "step-01",
+          "step-02",
+          "step-03",
+          "step-04",
+          "step-05",
+          "step-06",
+          "step-07"
+        ],
+        "native_effect": false
+      },
+      "expected_negative_cases": [
+        "wrong_scope",
+        "missing_guard_evidence",
+        "missing_recovery",
+        "stale_version"
+      ]
+    },
+    {
+      "scenario": "correction",
+      "trigger": "The review queue lacks a responsible owner; block disposition until it is explicitly assigned.",
+      "outcome": "Affected candidate remains held until the revised evidence is verified. Unaffected completed checkpoints are retained. Measure: blocked decisions before/after review and time to revised evidence; source: Minutes from the first mismatch to a named quality reviewer accepting the hold record.",
+      "evidence": {
+        "step-01": {
+          "token": "FIXTURE-W092-correction-step-01",
+          "scope": "fiction-a",
+          "version": "fixture-v1",
+          "claim": "Candidate evidence: A dated mismatch report identifies both references and the cart",
+          "guard_reviewed": true,
+          "fictional": true
+        },
+        "step-02": {
+          "token": "FIXTURE-W092-correction-step-02",
+          "scope": "fiction-a",
+          "version": "fixture-v1",
+          "claim": "Candidate evidence: The hold reference appears on the cart record and transfer list",
+          "guard_reviewed": true,
+          "fictional": true
+        },
+        "step-03": {
+          "token": "FIXTURE-W092-correction-step-03",
+          "scope": "fiction-a",
+          "version": "fixture-v1",
+          "claim": "Candidate evidence: An observation sheet links the marked cartons to the cart",
+          "guard_reviewed": true,
+          "fictional": true
+        },
+        "step-04": {
+          "token": "FIXTURE-W092-correction-step-04",
+          "scope": "fiction-a",
+          "version": "fixture-v1",
+          "claim": "Candidate evidence: The dated work order and label example share a run reference",
+          "guard_reviewed": true,
+          "fictional": true
+        },
+        "step-05": {
+          "token": "FIXTURE-W092-correction-step-05",
+          "scope": "fiction-a",
+          "version": "fixture-v1",
+          "claim": "Candidate evidence: The packet preserves P8 on the carton and P9 on the order",
+          "guard_reviewed": true,
+          "fictional": true
+        },
+        "step-06": {
+          "token": "FIXTURE-W092-correction-step-06",
+          "scope": "fiction-a",
+          "version": "fixture-v1",
+          "claim": "Candidate evidence: A named reviewer acknowledges the packet with no release recorded; explicit item and revision match required.",
+          "guard_reviewed": true,
+          "fictional": true
+        },
+        "step-07": {
+          "token": "FIXTURE-W092-correction-step-07",
+          "scope": "fiction-a",
+          "version": "fixture-v1",
+          "claim": "Candidate evidence: Incoming shift confirms the cart, active hold and review owner",
+          "guard_reviewed": true,
+          "fictional": true
+        }
+      },
+      "interruption": {
+        "before": "step-06",
+        "owner": "shift-lead",
+        "condition": "The review queue lacks a responsible owner; block disposition until it is explicitly assigned.",
+        "recovery": "Do not use withdrawn or ambiguous material; preserve permitted history and seek a current, correctly scoped owner-review proposal. Source analogue: Keep the hold active and request an assigned reviewer from the site lead before handoff.",
+        "proof": "Fictional replacement evidence token, source version and review note; original evidence type: A duty contact confirms who will receive the packet",
+        "recovery_evidence": {
+          "token": "FIXTURE-W092-correction-RECOVERY",
+          "scope": "fiction-a",
+          "version": "fixture-v2",
+          "claim": "Fictional replacement evidence token, source version and review note; original evidence type: A duty contact confirms who will receive the packet",
+          "reviewed": true,
+          "fictional": true
+        }
+      },
+      "expected_before_recovery": {
+        "blocked": [
+          "step-06",
+          "step-07"
+        ],
+        "retained": [
+          "step-01",
+          "step-02",
+          "step-03",
+          "step-04",
+          "step-05"
+        ]
+      },
+      "expected_after_recovery": {
+        "completed": [
+          "step-01",
+          "step-02",
+          "step-03",
+          "step-04",
+          "step-05",
+          "step-06",
+          "step-07"
+        ],
+        "native_effect": false
+      },
+      "expected_negative_cases": [
+        "wrong_scope",
+        "missing_guard_evidence",
+        "missing_recovery",
+        "stale_version"
+      ]
+    }
+  ]
+}

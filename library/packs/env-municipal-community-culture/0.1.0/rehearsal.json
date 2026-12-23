@@ -1,0 +1,156 @@
+{
+  "format": "orkestra.environment-rehearsal-fixture/proposed-0.1",
+  "assignment": "E011",
+  "classification": "fictional_simulation",
+  "mandatory_rehearsal": "A fictional community event moves to another venue; compare confirmed capacity and accessibility; correct stale notices.",
+  "model_order": [
+    "library-services",
+    "community-events",
+    "recreation-scheduling",
+    "public-feedback"
+  ],
+  "inputs": {
+    "primary_scope": "event-hall-a",
+    "independent_scope": "fictional-other-scope",
+    "baseline_revision": "r1",
+    "candidate_revision": "r2",
+    "change": "venue A unavailable; venue B proposed with capacity and access verified",
+    "exception": "stale venue notice withdrawn",
+    "private_field_categories": "volunteer contact and accessibility request",
+    "candidate_projection": "venue B notice version and verified access summary",
+    "owner_contract_adopted": false,
+    "authorization_granted": false
+  },
+  "checkpoints": [
+    {
+      "model": "library-services",
+      "record_id": "library availability",
+      "scope": "event-hall-a/library-services",
+      "prior_revision": "r1",
+      "candidate_revision": "r2",
+      "reviewer_role": "w010",
+      "accepting_role": "w087",
+      "visibility": "owner_local",
+      "review_requirement": "stale venue notice withdrawn",
+      "proposed_export": {
+        "reference_id": "library-services/receipt-r2",
+        "scope": "event-hall-a/library-services",
+        "revision": "r2",
+        "simulated": true,
+        "native_effect": false,
+        "authorization_granted": false
+      }
+    },
+    {
+      "model": "community-events",
+      "record_id": "community booking",
+      "scope": "event-hall-a/community-events",
+      "prior_revision": "r1",
+      "candidate_revision": "r2",
+      "reviewer_role": "w084",
+      "accepting_role": "w085",
+      "visibility": "owner_local",
+      "review_requirement": "stale venue notice withdrawn",
+      "proposed_export": {
+        "reference_id": "community-events/receipt-r2",
+        "scope": "event-hall-a/community-events",
+        "revision": "r2",
+        "simulated": true,
+        "native_effect": false,
+        "authorization_granted": false
+      }
+    },
+    {
+      "model": "recreation-scheduling",
+      "record_id": "activity schedule",
+      "scope": "event-hall-a/recreation-scheduling",
+      "prior_revision": "r1",
+      "candidate_revision": "r2",
+      "reviewer_role": "w089",
+      "accepting_role": "w090",
+      "visibility": "owner_local",
+      "review_requirement": "stale venue notice withdrawn",
+      "proposed_export": {
+        "reference_id": "recreation-scheduling/receipt-r2",
+        "scope": "event-hall-a/recreation-scheduling",
+        "revision": "r2",
+        "simulated": true,
+        "native_effect": false,
+        "authorization_granted": false
+      }
+    },
+    {
+      "model": "public-feedback",
+      "record_id": "feedback and notice",
+      "scope": "event-hall-a/public-feedback",
+      "prior_revision": "r1",
+      "candidate_revision": "r2",
+      "reviewer_role": "w087",
+      "accepting_role": "w086",
+      "visibility": "owner_local",
+      "review_requirement": "stale venue notice withdrawn",
+      "proposed_export": {
+        "reference_id": "public-feedback/receipt-r2",
+        "scope": "event-hall-a/public-feedback",
+        "revision": "r2",
+        "simulated": true,
+        "native_effect": false,
+        "authorization_granted": false
+      }
+    }
+  ],
+  "proposed_inter_model_handoffs": [
+    {
+      "source": "library-services",
+      "target": "community-events",
+      "receipt_ref": "library-services/receipt-r2",
+      "acceptance": "proposed separate owner acceptance; no private payload and no native effect"
+    },
+    {
+      "source": "community-events",
+      "target": "recreation-scheduling",
+      "receipt_ref": "community-events/receipt-r2",
+      "acceptance": "proposed separate owner acceptance; no private payload and no native effect"
+    },
+    {
+      "source": "recreation-scheduling",
+      "target": "public-feedback",
+      "receipt_ref": "recreation-scheduling/receipt-r2",
+      "acceptance": "proposed separate owner acceptance; no private payload and no native effect"
+    }
+  ],
+  "expected_cases": [
+    {
+      "id": "happy-scope",
+      "condition": "matching scoped r2 evidence and simulated accepting-role approval",
+      "expected": "venue B notice version and verified access summary",
+      "history": "r1 retained only as historical",
+      "native_effect": false
+    },
+    {
+      "id": "permission-denied",
+      "condition": "requester role label without local owner permission",
+      "expected": "no private record, title, count, existence hint or native receipt",
+      "native_effect": false
+    },
+    {
+      "id": "wrong-scope",
+      "condition": "r2 reference presented by fictional-other-scope",
+      "expected": "no visibility or authority inherited; reference unavailable",
+      "native_effect": false
+    },
+    {
+      "id": "stale-source",
+      "condition": "r1 withdrawn/superseded and r2 requested",
+      "expected": "reject stale reference; retain historical version only in permitted scope, hold until exact version accepted",
+      "native_effect": false
+    },
+    {
+      "id": "correction",
+      "condition": "stale venue notice withdrawn",
+      "expected": "hold affected receipt, retain unrelated evidence; require candidate r3 and owner acceptance before projection",
+      "native_effect": false
+    }
+  ],
+  "unresolved_owner_contracts": "All handoffs and publication policies candidate-only; no actual external acceptance."
+}

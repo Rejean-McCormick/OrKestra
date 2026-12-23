@@ -1,0 +1,743 @@
+{
+  "format": "orkestra.library-pack/1.0",
+  "pack_id": "env-enterprise-project-design",
+  "version": "0.1.0",
+  "status": "candidate_design_only",
+  "title": "Engineering, construction and design firms",
+  "description": "Project management, design review, bid scope, field coordination and inspections. Fictional environment design with independent local owners and versioned evidence boundaries.",
+  "upstream_sha256": "b5185c6e79050a05210c9f7508c788d7708b186d7a8decb2b765a561a3228a8f",
+  "source_refs": [
+    "world:koali-scenario-mosaic/ksm-roadworks",
+    "world:levis/levis-genie",
+    "example:street-composition-input",
+    "workflow:W059",
+    "workflow:W060",
+    "workflow:W066",
+    "workflow:W063",
+    "workflow:W070",
+    "workflow:W067",
+    "workflow:W061",
+    "workflow:W062",
+    "workflow:W068",
+    "workflow:W064",
+    "workflow:W065",
+    "pattern:M03",
+    "pattern:M22",
+    "pattern:M38",
+    "pattern:M33",
+    "pattern:M26",
+    "pattern:M42",
+    "pattern:M39",
+    "pattern:M14",
+    "pattern:M58"
+  ],
+  "source_records": [],
+  "models": [
+    {
+      "id": "project-coordination",
+      "title": "Project coordination",
+      "summary": "Independent work boundary for project plan. Review a fictional scoped change; private source content stays with its owner. Package b completion retained; a review held.",
+      "facets": {
+        "spheres": [
+          "professional"
+        ],
+        "scales": [
+          "organization"
+        ],
+        "domains": [
+          "project-coordination",
+          "enterprise-project-design"
+        ],
+        "capabilities": [
+          "coordinate",
+          "verify",
+          "correct",
+          "follow"
+        ]
+      },
+      "roles": [
+        {
+          "id": "w059",
+          "title": "Project manager",
+          "workflow_refs": [
+            "workflow:W059"
+          ]
+        },
+        {
+          "id": "w060",
+          "title": "Procurement officer",
+          "workflow_refs": [
+            "workflow:W060"
+          ]
+        },
+        {
+          "id": "w066",
+          "title": "Carpenter",
+          "workflow_refs": [
+            "workflow:W066"
+          ]
+        }
+      ],
+      "source_refs": [
+        "world:koali-scenario-mosaic/ksm-roadworks",
+        "world:levis/levis-genie",
+        "example:street-composition-input",
+        "workflow:W059",
+        "workflow:W060",
+        "workflow:W066",
+        "pattern:M03",
+        "pattern:M22",
+        "pattern:M38",
+        "pattern:M33",
+        "pattern:M26",
+        "pattern:M42",
+        "pattern:M39",
+        "pattern:M14",
+        "pattern:M58"
+      ],
+      "dossiers": [
+        {
+          "id": "work-record",
+          "title": "Project plan",
+          "classification": "fictional",
+          "scope": "work-package-a/project-coordination",
+          "question": "What does the revision change in the project plan, who may accept its scoped outcome, and what remains private?",
+          "source_refs": [],
+          "freshness": "not_applicable",
+          "review_on": null
+        }
+      ],
+      "scenarios": [
+        {
+          "id": "revision-rehearsal",
+          "title": "Review and revise project plan",
+          "classification": "fictional_simulation",
+          "trigger": "Fictional revision notification: design v2 changes package A only.",
+          "outcome": "One candidate receipt for project plan revision r2 is accepted within work-package-a/project-coordination after review or remains explicitly held. Revision r1 is historical; no native effect.",
+          "steps": [
+            {
+              "id": "scope-record",
+              "role": "w059",
+              "pattern_ref": "pattern:M03",
+              "needs": [],
+              "action": "Specify the project plan for work-package-a, baseline revision r1, audience and accepting role. Require local owner mandate check.",
+              "proof": "project-coordination/scope-r1: artifact=project plan, owner-role=w059, audience=work-package-a, revision=r1",
+              "scope": "work-package-a/project-coordination"
+            },
+            {
+              "id": "review-source",
+              "role": "w060",
+              "pattern_ref": "pattern:M38",
+              "needs": [
+                "scope-record"
+              ],
+              "action": "Compare candidate revision r2 (design v2 changes package A only) with the r1 scope and source identity; preserve unresolved uncertainties.",
+              "proof": "project-coordination/source-check-r2: scope match or hold; source version r2; reviewer=w060",
+              "scope": "work-package-a/project-coordination"
+            },
+            {
+              "id": "record-impact",
+              "role": "w059",
+              "pattern_ref": "pattern:M22",
+              "needs": [
+                "scope-record"
+              ],
+              "action": "Record what changes in project plan and which other records it affects. Restrict private draft bid and site working notes to the local record owner.",
+              "proof": "project-coordination/impact-r2: change, dependency impact, r1 history, restricted fields excluded from transfer",
+              "scope": "work-package-a/project-coordination"
+            },
+            {
+              "id": "input-w066",
+              "role": "w066",
+              "pattern_ref": "pattern:M22",
+              "needs": [
+                "scope-record"
+              ],
+              "action": "Contribute an independent carpenter-perspective note on the project plan; no role grants inferred.",
+              "proof": "project-coordination/input-w066-r2: attributed scoped contribution or not-applicable response",
+              "scope": "work-package-a/project-coordination"
+            },
+            {
+              "id": "review-decision",
+              "role": "w060",
+              "pattern_ref": "pattern:M33",
+              "needs": [
+                "review-source",
+                "record-impact",
+                "input-w066"
+              ],
+              "action": "Review the combined project plan evidence. If uncertainty persists, record the hold: package B completion retained; A review held. Do not silently authorize.",
+              "proof": "project-coordination/review-r2: candidate accepted for scoped planning or held; reviewer role and reason",
+              "scope": "work-package-a/project-coordination"
+            },
+            {
+              "id": "accept-receipt",
+              "role": "w059",
+              "pattern_ref": "pattern:M26",
+              "needs": [
+                "review-decision"
+              ],
+              "action": "If locally accepted, acknowledge exact project plan revision r2. Proposed handoff excludes private draft bid and site working notes. Otherwise leave pending until correction and explicit acceptance.",
+              "proof": "project-coordination/receipt-r2: simulation scope, revision, review and status; not native approval",
+              "scope": "work-package-a/project-coordination"
+            }
+          ],
+          "interruption": {
+            "before": "review-decision",
+            "owner": "w060",
+            "condition": "package B completion retained; A review held",
+            "recovery": "Hold project plan in the affected scope; request the owner check, correct with a successor version if needed, and require new review and acceptance. Other scopes remain unchanged.",
+            "proof": "project-coordination/exception: scope, prior/revised version, discrepancy, correction evidence and review status"
+          }
+        }
+      ]
+    },
+    {
+      "id": "design-and-engineering-review",
+      "title": "Design and engineering review",
+      "summary": "Independent work boundary for design package revision. Review a fictional scoped change; private source content stays with its owner. Package b completion retained; a review held.",
+      "facets": {
+        "spheres": [
+          "professional"
+        ],
+        "scales": [
+          "organization"
+        ],
+        "domains": [
+          "design-and-engineering-review",
+          "enterprise-project-design"
+        ],
+        "capabilities": [
+          "coordinate",
+          "verify",
+          "correct",
+          "follow"
+        ]
+      },
+      "roles": [
+        {
+          "id": "w063",
+          "title": "Civil engineer",
+          "workflow_refs": [
+            "workflow:W063"
+          ]
+        },
+        {
+          "id": "w070",
+          "title": "Architect",
+          "workflow_refs": [
+            "workflow:W070"
+          ]
+        },
+        {
+          "id": "w067",
+          "title": "Electrician",
+          "workflow_refs": [
+            "workflow:W067"
+          ]
+        }
+      ],
+      "source_refs": [
+        "world:koali-scenario-mosaic/ksm-roadworks",
+        "world:levis/levis-genie",
+        "example:street-composition-input",
+        "workflow:W063",
+        "workflow:W070",
+        "workflow:W067",
+        "pattern:M03",
+        "pattern:M22",
+        "pattern:M38",
+        "pattern:M33",
+        "pattern:M26",
+        "pattern:M42",
+        "pattern:M39",
+        "pattern:M14",
+        "pattern:M58"
+      ],
+      "dossiers": [
+        {
+          "id": "work-record",
+          "title": "Design package revision",
+          "classification": "fictional",
+          "scope": "work-package-a/design-and-engineering-review",
+          "question": "What does the revision change in the design package revision, who may accept its scoped outcome, and what remains private?",
+          "source_refs": [],
+          "freshness": "not_applicable",
+          "review_on": null
+        }
+      ],
+      "scenarios": [
+        {
+          "id": "revision-rehearsal",
+          "title": "Review and revise design package revision",
+          "classification": "fictional_simulation",
+          "trigger": "Fictional revision notification: design v2 changes package A only.",
+          "outcome": "One candidate receipt for design package revision revision r2 is accepted within work-package-a/design-and-engineering-review after review or remains explicitly held. Revision r1 is historical; no native effect.",
+          "steps": [
+            {
+              "id": "scope-record",
+              "role": "w063",
+              "pattern_ref": "pattern:M03",
+              "needs": [],
+              "action": "Specify the design package revision for work-package-a, baseline revision r1, audience and accepting role. Require local owner mandate check.",
+              "proof": "design-and-engineering-review/scope-r1: artifact=design package revision, owner-role=w063, audience=work-package-a, revision=r1",
+              "scope": "work-package-a/design-and-engineering-review"
+            },
+            {
+              "id": "review-source",
+              "role": "w070",
+              "pattern_ref": "pattern:M38",
+              "needs": [
+                "scope-record"
+              ],
+              "action": "Compare candidate revision r2 (design v2 changes package A only) with the r1 scope and source identity; preserve unresolved uncertainties.",
+              "proof": "design-and-engineering-review/source-check-r2: scope match or hold; source version r2; reviewer=w070",
+              "scope": "work-package-a/design-and-engineering-review"
+            },
+            {
+              "id": "record-impact",
+              "role": "w063",
+              "pattern_ref": "pattern:M22",
+              "needs": [
+                "scope-record"
+              ],
+              "action": "Record what changes in design package revision and which other records it affects. Restrict private draft bid and site working notes to the local record owner.",
+              "proof": "design-and-engineering-review/impact-r2: change, dependency impact, r1 history, restricted fields excluded from transfer",
+              "scope": "work-package-a/design-and-engineering-review"
+            },
+            {
+              "id": "input-w067",
+              "role": "w067",
+              "pattern_ref": "pattern:M22",
+              "needs": [
+                "scope-record"
+              ],
+              "action": "Contribute an independent electrician-perspective note on the design package revision; no role grants inferred.",
+              "proof": "design-and-engineering-review/input-w067-r2: attributed scoped contribution or not-applicable response",
+              "scope": "work-package-a/design-and-engineering-review"
+            },
+            {
+              "id": "review-decision",
+              "role": "w070",
+              "pattern_ref": "pattern:M33",
+              "needs": [
+                "review-source",
+                "record-impact",
+                "input-w067"
+              ],
+              "action": "Review the combined design package revision evidence. If uncertainty persists, record the hold: package B completion retained; A review held. Do not silently authorize.",
+              "proof": "design-and-engineering-review/review-r2: candidate accepted for scoped planning or held; reviewer role and reason",
+              "scope": "work-package-a/design-and-engineering-review"
+            },
+            {
+              "id": "accept-receipt",
+              "role": "w063",
+              "pattern_ref": "pattern:M26",
+              "needs": [
+                "review-decision"
+              ],
+              "action": "If locally accepted, acknowledge exact design package revision revision r2. Proposed handoff excludes private draft bid and site working notes. Otherwise leave pending until correction and explicit acceptance.",
+              "proof": "design-and-engineering-review/receipt-r2: simulation scope, revision, review and status; not native approval",
+              "scope": "work-package-a/design-and-engineering-review"
+            }
+          ],
+          "interruption": {
+            "before": "review-decision",
+            "owner": "w070",
+            "condition": "package B completion retained; A review held",
+            "recovery": "Hold design package revision in the affected scope; request the owner check, correct with a successor version if needed, and require new review and acceptance. Other scopes remain unchanged.",
+            "proof": "design-and-engineering-review/exception: scope, prior/revised version, discrepancy, correction evidence and review status"
+          }
+        }
+      ]
+    },
+    {
+      "id": "site-work-and-handoff",
+      "title": "Site work and handoff",
+      "summary": "Independent work boundary for site work handoff. Review a fictional scoped change; private source content stays with its owner. Package b completion retained; a review held.",
+      "facets": {
+        "spheres": [
+          "professional"
+        ],
+        "scales": [
+          "organization"
+        ],
+        "domains": [
+          "site-work-and-handoff",
+          "enterprise-project-design"
+        ],
+        "capabilities": [
+          "coordinate",
+          "verify",
+          "correct",
+          "follow"
+        ]
+      },
+      "roles": [
+        {
+          "id": "w061",
+          "title": "Road construction worker",
+          "workflow_refs": [
+            "workflow:W061"
+          ]
+        },
+        {
+          "id": "w062",
+          "title": "Construction foreperson",
+          "workflow_refs": [
+            "workflow:W062"
+          ]
+        },
+        {
+          "id": "w068",
+          "title": "Plumber",
+          "workflow_refs": [
+            "workflow:W068"
+          ]
+        }
+      ],
+      "source_refs": [
+        "world:koali-scenario-mosaic/ksm-roadworks",
+        "world:levis/levis-genie",
+        "example:street-composition-input",
+        "workflow:W061",
+        "workflow:W062",
+        "workflow:W068",
+        "pattern:M03",
+        "pattern:M22",
+        "pattern:M38",
+        "pattern:M33",
+        "pattern:M26",
+        "pattern:M42",
+        "pattern:M39",
+        "pattern:M14",
+        "pattern:M58"
+      ],
+      "dossiers": [
+        {
+          "id": "work-record",
+          "title": "Site work handoff",
+          "classification": "fictional",
+          "scope": "work-package-a/site-work-and-handoff",
+          "question": "What does the revision change in the site work handoff, who may accept its scoped outcome, and what remains private?",
+          "source_refs": [],
+          "freshness": "not_applicable",
+          "review_on": null
+        }
+      ],
+      "scenarios": [
+        {
+          "id": "revision-rehearsal",
+          "title": "Review and revise site work handoff",
+          "classification": "fictional_simulation",
+          "trigger": "Fictional revision notification: design v2 changes package A only.",
+          "outcome": "One candidate receipt for site work handoff revision r2 is accepted within work-package-a/site-work-and-handoff after review or remains explicitly held. Revision r1 is historical; no native effect.",
+          "steps": [
+            {
+              "id": "scope-record",
+              "role": "w061",
+              "pattern_ref": "pattern:M03",
+              "needs": [],
+              "action": "Specify the site work handoff for work-package-a, baseline revision r1, audience and accepting role. Require local owner mandate check.",
+              "proof": "site-work-and-handoff/scope-r1: artifact=site work handoff, owner-role=w061, audience=work-package-a, revision=r1",
+              "scope": "work-package-a/site-work-and-handoff"
+            },
+            {
+              "id": "review-source",
+              "role": "w062",
+              "pattern_ref": "pattern:M38",
+              "needs": [
+                "scope-record"
+              ],
+              "action": "Compare candidate revision r2 (design v2 changes package A only) with the r1 scope and source identity; preserve unresolved uncertainties.",
+              "proof": "site-work-and-handoff/source-check-r2: scope match or hold; source version r2; reviewer=w062",
+              "scope": "work-package-a/site-work-and-handoff"
+            },
+            {
+              "id": "record-impact",
+              "role": "w061",
+              "pattern_ref": "pattern:M22",
+              "needs": [
+                "scope-record"
+              ],
+              "action": "Record what changes in site work handoff and which other records it affects. Restrict private draft bid and site working notes to the local record owner.",
+              "proof": "site-work-and-handoff/impact-r2: change, dependency impact, r1 history, restricted fields excluded from transfer",
+              "scope": "work-package-a/site-work-and-handoff"
+            },
+            {
+              "id": "input-w068",
+              "role": "w068",
+              "pattern_ref": "pattern:M22",
+              "needs": [
+                "scope-record"
+              ],
+              "action": "Contribute an independent plumber-perspective note on the site work handoff; no role grants inferred.",
+              "proof": "site-work-and-handoff/input-w068-r2: attributed scoped contribution or not-applicable response",
+              "scope": "work-package-a/site-work-and-handoff"
+            },
+            {
+              "id": "review-decision",
+              "role": "w062",
+              "pattern_ref": "pattern:M33",
+              "needs": [
+                "review-source",
+                "record-impact",
+                "input-w068"
+              ],
+              "action": "Review the combined site work handoff evidence. If uncertainty persists, record the hold: package B completion retained; A review held. Do not silently authorize.",
+              "proof": "site-work-and-handoff/review-r2: candidate accepted for scoped planning or held; reviewer role and reason",
+              "scope": "work-package-a/site-work-and-handoff"
+            },
+            {
+              "id": "accept-receipt",
+              "role": "w061",
+              "pattern_ref": "pattern:M26",
+              "needs": [
+                "review-decision"
+              ],
+              "action": "If locally accepted, acknowledge exact site work handoff revision r2. Proposed handoff excludes private draft bid and site working notes. Otherwise leave pending until correction and explicit acceptance.",
+              "proof": "site-work-and-handoff/receipt-r2: simulation scope, revision, review and status; not native approval",
+              "scope": "work-package-a/site-work-and-handoff"
+            }
+          ],
+          "interruption": {
+            "before": "review-decision",
+            "owner": "w062",
+            "condition": "package B completion retained; A review held",
+            "recovery": "Hold site work handoff in the affected scope; request the owner check, correct with a successor version if needed, and require new review and acceptance. Other scopes remain unchanged.",
+            "proof": "site-work-and-handoff/exception: scope, prior/revised version, discrepancy, correction evidence and review status"
+          }
+        }
+      ]
+    },
+    {
+      "id": "quality-evidence",
+      "title": "Quality/evidence",
+      "summary": "Independent work boundary for inspection evidence. Review a fictional scoped change; private source content stays with its owner. Package b completion retained; a review held.",
+      "facets": {
+        "spheres": [
+          "professional"
+        ],
+        "scales": [
+          "organization"
+        ],
+        "domains": [
+          "quality-evidence",
+          "enterprise-project-design"
+        ],
+        "capabilities": [
+          "coordinate",
+          "verify",
+          "correct",
+          "follow"
+        ]
+      },
+      "roles": [
+        {
+          "id": "w064",
+          "title": "Site inspector",
+          "workflow_refs": [
+            "workflow:W064"
+          ]
+        },
+        {
+          "id": "w065",
+          "title": "Construction labourer",
+          "workflow_refs": [
+            "workflow:W065"
+          ]
+        }
+      ],
+      "source_refs": [
+        "world:koali-scenario-mosaic/ksm-roadworks",
+        "world:levis/levis-genie",
+        "example:street-composition-input",
+        "workflow:W064",
+        "workflow:W065",
+        "pattern:M03",
+        "pattern:M22",
+        "pattern:M38",
+        "pattern:M33",
+        "pattern:M26",
+        "pattern:M42",
+        "pattern:M39",
+        "pattern:M14",
+        "pattern:M58"
+      ],
+      "dossiers": [
+        {
+          "id": "work-record",
+          "title": "Inspection evidence",
+          "classification": "fictional",
+          "scope": "work-package-a/quality-evidence",
+          "question": "What does the revision change in the inspection evidence, who may accept its scoped outcome, and what remains private?",
+          "source_refs": [],
+          "freshness": "not_applicable",
+          "review_on": null
+        },
+        {
+          "id": "exception-review",
+          "title": "Quality/evidence: correction and exception record",
+          "classification": "fictional",
+          "scope": "work-package-a/quality-evidence",
+          "question": "What evidence permits recovery from this hold: package B completion retained; A review held? Which prior version stays historical?",
+          "source_refs": [],
+          "freshness": "not_applicable",
+          "review_on": null
+        }
+      ],
+      "scenarios": [
+        {
+          "id": "revision-rehearsal",
+          "title": "Review and revise inspection evidence",
+          "classification": "fictional_simulation",
+          "trigger": "Fictional revision notification: design v2 changes package A only.",
+          "outcome": "One candidate receipt for inspection evidence revision r2 is accepted within work-package-a/quality-evidence after review or remains explicitly held. Revision r1 is historical; no native effect.",
+          "steps": [
+            {
+              "id": "scope-record",
+              "role": "w064",
+              "pattern_ref": "pattern:M03",
+              "needs": [],
+              "action": "Specify the inspection evidence for work-package-a, baseline revision r1, audience and accepting role. Require local owner mandate check.",
+              "proof": "quality-evidence/scope-r1: artifact=inspection evidence, owner-role=w064, audience=work-package-a, revision=r1",
+              "scope": "work-package-a/quality-evidence"
+            },
+            {
+              "id": "review-source",
+              "role": "w065",
+              "pattern_ref": "pattern:M38",
+              "needs": [
+                "scope-record"
+              ],
+              "action": "Compare candidate revision r2 (design v2 changes package A only) with the r1 scope and source identity; preserve unresolved uncertainties.",
+              "proof": "quality-evidence/source-check-r2: scope match or hold; source version r2; reviewer=w065",
+              "scope": "work-package-a/quality-evidence"
+            },
+            {
+              "id": "record-impact",
+              "role": "w064",
+              "pattern_ref": "pattern:M22",
+              "needs": [
+                "scope-record"
+              ],
+              "action": "Record what changes in inspection evidence and which other records it affects. Restrict private draft bid and site working notes to the local record owner.",
+              "proof": "quality-evidence/impact-r2: change, dependency impact, r1 history, restricted fields excluded from transfer",
+              "scope": "work-package-a/quality-evidence"
+            },
+            {
+              "id": "review-decision",
+              "role": "w065",
+              "pattern_ref": "pattern:M33",
+              "needs": [
+                "review-source",
+                "record-impact"
+              ],
+              "action": "Review the combined inspection evidence evidence. If uncertainty persists, record the hold: package B completion retained; A review held. Do not silently authorize.",
+              "proof": "quality-evidence/review-r2: candidate accepted for scoped planning or held; reviewer role and reason",
+              "scope": "work-package-a/quality-evidence"
+            },
+            {
+              "id": "accept-receipt",
+              "role": "w064",
+              "pattern_ref": "pattern:M26",
+              "needs": [
+                "review-decision"
+              ],
+              "action": "If locally accepted, acknowledge exact inspection evidence revision r2. Proposed handoff excludes private draft bid and site working notes. Otherwise leave pending until correction and explicit acceptance.",
+              "proof": "quality-evidence/receipt-r2: simulation scope, revision, review and status; not native approval",
+              "scope": "work-package-a/quality-evidence"
+            }
+          ],
+          "interruption": {
+            "before": "review-decision",
+            "owner": "w065",
+            "condition": "package B completion retained; A review held",
+            "recovery": "Hold inspection evidence in the affected scope; request the owner check, correct with a successor version if needed, and require new review and acceptance. Other scopes remain unchanged.",
+            "proof": "quality-evidence/exception: scope, prior/revised version, discrepancy, correction evidence and review status"
+          }
+        }
+      ]
+    }
+  ],
+  "recipes": [
+    {
+      "id": "lean-starter",
+      "title": "Lean starter — entry and review",
+      "summary": "Fictional local work composition; roles, owners and scope remain distinct; no access granted.",
+      "worlds": [
+        {
+          "key": "project-coordination",
+          "model": "project-coordination"
+        },
+        {
+          "key": "design-and-engineering-review",
+          "model": "design-and-engineering-review"
+        }
+      ],
+      "default_world": "project-coordination",
+      "relations": [
+        {
+          "from": "design-and-engineering-review",
+          "to": "project-coordination",
+          "type": "references",
+          "purpose": "Design and engineering review refers to a proposed version-pinned Project coordination output after separate owner review; not a read grant."
+        }
+      ],
+      "parameters": [
+        "organization",
+        "territory",
+        "language"
+      ]
+    },
+    {
+      "id": "full-environment",
+      "title": "Full multi-role environment",
+      "summary": "Fictional local work composition; roles, owners and scope remain distinct; no access granted.",
+      "worlds": [
+        {
+          "key": "project-coordination",
+          "model": "project-coordination"
+        },
+        {
+          "key": "design-and-engineering-review",
+          "model": "design-and-engineering-review"
+        },
+        {
+          "key": "site-work-and-handoff",
+          "model": "site-work-and-handoff"
+        },
+        {
+          "key": "quality-evidence",
+          "model": "quality-evidence"
+        }
+      ],
+      "default_world": "project-coordination",
+      "relations": [
+        {
+          "from": "design-and-engineering-review",
+          "to": "project-coordination",
+          "type": "references",
+          "purpose": "Design and engineering review refers to a proposed version-pinned Project coordination output after separate owner review; not a read grant."
+        },
+        {
+          "from": "site-work-and-handoff",
+          "to": "design-and-engineering-review",
+          "type": "references",
+          "purpose": "Site work and handoff refers to a proposed version-pinned Design and engineering review output after separate owner review; not a read grant."
+        },
+        {
+          "from": "quality-evidence",
+          "to": "site-work-and-handoff",
+          "type": "references",
+          "purpose": "Quality/evidence refers to a proposed version-pinned Site work and handoff output after separate owner review; not a read grant."
+        }
+      ],
+      "parameters": [
+        "organization",
+        "territory",
+        "language"
+      ]
+    }
+  ]
+}

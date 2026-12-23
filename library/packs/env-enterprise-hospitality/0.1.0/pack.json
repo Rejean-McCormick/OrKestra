@@ -1,0 +1,696 @@
+{
+  "format": "orkestra.library-pack/1.0",
+  "pack_id": "env-enterprise-hospitality",
+  "version": "0.1.0",
+  "status": "candidate_design_only",
+  "title": "Retail, restaurant and hospitality",
+  "description": "Guest/client reception, food and retail services, stock operations, booking and service recovery. Fictional environment design with independent local owners and versioned evidence boundaries.",
+  "upstream_sha256": "b5185c6e79050a05210c9f7508c788d7708b186d7a8decb2b765a561a3228a8f",
+  "source_refs": [
+    "world:fakeplant/fp-vente-pr-marketing",
+    "world:koali-scenario-mosaic/ksm-recipes",
+    "workflow:W045",
+    "workflow:W048",
+    "workflow:W043",
+    "workflow:W041",
+    "workflow:W044",
+    "workflow:W046",
+    "workflow:W047",
+    "workflow:W042",
+    "workflow:W049",
+    "pattern:M03",
+    "pattern:M22",
+    "pattern:M38",
+    "pattern:M33",
+    "pattern:M26",
+    "pattern:M42",
+    "pattern:M39",
+    "pattern:M14",
+    "pattern:M58"
+  ],
+  "source_records": [],
+  "models": [
+    {
+      "id": "customer-reception",
+      "title": "Customer reception",
+      "summary": "Independent work boundary for reservation. Review a fictional scoped change; private source content stays with its owner. No replacement before customer confirmation.",
+      "facets": {
+        "spheres": [
+          "professional"
+        ],
+        "scales": [
+          "organization"
+        ],
+        "domains": [
+          "customer-reception",
+          "enterprise-hospitality"
+        ],
+        "capabilities": [
+          "coordinate",
+          "verify",
+          "correct",
+          "follow"
+        ]
+      },
+      "roles": [
+        {
+          "id": "w045",
+          "title": "Customer service representative",
+          "workflow_refs": [
+            "workflow:W045"
+          ]
+        },
+        {
+          "id": "w048",
+          "title": "Hotel front desk clerk",
+          "workflow_refs": [
+            "workflow:W048"
+          ]
+        },
+        {
+          "id": "w043",
+          "title": "Cashier",
+          "workflow_refs": [
+            "workflow:W043"
+          ]
+        }
+      ],
+      "source_refs": [
+        "world:fakeplant/fp-vente-pr-marketing",
+        "world:koali-scenario-mosaic/ksm-recipes",
+        "workflow:W045",
+        "workflow:W048",
+        "workflow:W043",
+        "pattern:M03",
+        "pattern:M22",
+        "pattern:M38",
+        "pattern:M33",
+        "pattern:M26",
+        "pattern:M42",
+        "pattern:M39",
+        "pattern:M14",
+        "pattern:M58"
+      ],
+      "dossiers": [
+        {
+          "id": "work-record",
+          "title": "Reservation",
+          "classification": "fictional",
+          "scope": "reservation-a/customer-reception",
+          "question": "What does the revision change in the reservation, who may accept its scoped outcome, and what remains private?",
+          "source_refs": [],
+          "freshness": "not_applicable",
+          "review_on": null
+        }
+      ],
+      "scenarios": [
+        {
+          "id": "revision-rehearsal",
+          "title": "Review and revise reservation",
+          "classification": "fictional_simulation",
+          "trigger": "Fictional revision notification: room time changes; item A replaced with B after stock check and acceptance.",
+          "outcome": "One candidate receipt for reservation revision r2 is accepted within reservation-a/customer-reception after review or remains explicitly held. Revision r1 is historical; no native effect.",
+          "steps": [
+            {
+              "id": "scope-record",
+              "role": "w045",
+              "pattern_ref": "pattern:M03",
+              "needs": [],
+              "action": "Specify the reservation for reservation-a, baseline revision r1, audience and accepting role. Require local owner mandate check.",
+              "proof": "customer-reception/scope-r1: artifact=reservation, owner-role=w045, audience=reservation-a, revision=r1",
+              "scope": "reservation-a/customer-reception"
+            },
+            {
+              "id": "review-source",
+              "role": "w048",
+              "pattern_ref": "pattern:M38",
+              "needs": [
+                "scope-record"
+              ],
+              "action": "Compare candidate revision r2 (room time changes; item A replaced with B after stock check and acceptance) with the r1 scope and source identity; preserve unresolved uncertainties.",
+              "proof": "customer-reception/source-check-r2: scope match or hold; source version r2; reviewer=w048",
+              "scope": "reservation-a/customer-reception"
+            },
+            {
+              "id": "record-impact",
+              "role": "w045",
+              "pattern_ref": "pattern:M22",
+              "needs": [
+                "scope-record"
+              ],
+              "action": "Record what changes in reservation and which other records it affects. Restrict guest contact and preference details to the local record owner.",
+              "proof": "customer-reception/impact-r2: change, dependency impact, r1 history, restricted fields excluded from transfer",
+              "scope": "reservation-a/customer-reception"
+            },
+            {
+              "id": "input-w043",
+              "role": "w043",
+              "pattern_ref": "pattern:M22",
+              "needs": [
+                "scope-record"
+              ],
+              "action": "Contribute an independent cashier-perspective note on the reservation; no role grants inferred.",
+              "proof": "customer-reception/input-w043-r2: attributed scoped contribution or not-applicable response",
+              "scope": "reservation-a/customer-reception"
+            },
+            {
+              "id": "review-decision",
+              "role": "w048",
+              "pattern_ref": "pattern:M33",
+              "needs": [
+                "review-source",
+                "record-impact",
+                "input-w043"
+              ],
+              "action": "Review the combined reservation evidence. If uncertainty persists, record the hold: no replacement before customer confirmation. Do not silently authorize.",
+              "proof": "customer-reception/review-r2: candidate accepted for scoped planning or held; reviewer role and reason",
+              "scope": "reservation-a/customer-reception"
+            },
+            {
+              "id": "accept-receipt",
+              "role": "w045",
+              "pattern_ref": "pattern:M26",
+              "needs": [
+                "review-decision"
+              ],
+              "action": "If locally accepted, acknowledge exact reservation revision r2. Proposed handoff excludes guest contact and preference details. Otherwise leave pending until correction and explicit acceptance.",
+              "proof": "customer-reception/receipt-r2: simulation scope, revision, review and status; not native approval",
+              "scope": "reservation-a/customer-reception"
+            }
+          ],
+          "interruption": {
+            "before": "review-decision",
+            "owner": "w048",
+            "condition": "no replacement before customer confirmation",
+            "recovery": "Hold reservation in the affected scope; request the owner check, correct with a successor version if needed, and require new review and acceptance. Other scopes remain unchanged.",
+            "proof": "customer-reception/exception: scope, prior/revised version, discrepancy, correction evidence and review status"
+          }
+        }
+      ]
+    },
+    {
+      "id": "order-and-inventory",
+      "title": "Order and inventory",
+      "summary": "Independent work boundary for stock replacement. Review a fictional scoped change; private source content stays with its owner. No replacement before customer confirmation.",
+      "facets": {
+        "spheres": [
+          "professional"
+        ],
+        "scales": [
+          "organization"
+        ],
+        "domains": [
+          "order-and-inventory",
+          "enterprise-hospitality"
+        ],
+        "capabilities": [
+          "coordinate",
+          "verify",
+          "correct",
+          "follow"
+        ]
+      },
+      "roles": [
+        {
+          "id": "w041",
+          "title": "Shopkeeper",
+          "workflow_refs": [
+            "workflow:W041"
+          ]
+        },
+        {
+          "id": "w044",
+          "title": "Shelf stocker",
+          "workflow_refs": [
+            "workflow:W044"
+          ]
+        }
+      ],
+      "source_refs": [
+        "world:fakeplant/fp-vente-pr-marketing",
+        "world:koali-scenario-mosaic/ksm-recipes",
+        "workflow:W041",
+        "workflow:W044",
+        "pattern:M03",
+        "pattern:M22",
+        "pattern:M38",
+        "pattern:M33",
+        "pattern:M26",
+        "pattern:M42",
+        "pattern:M39",
+        "pattern:M14",
+        "pattern:M58"
+      ],
+      "dossiers": [
+        {
+          "id": "work-record",
+          "title": "Stock replacement",
+          "classification": "fictional",
+          "scope": "reservation-a/order-and-inventory",
+          "question": "What does the revision change in the stock replacement, who may accept its scoped outcome, and what remains private?",
+          "source_refs": [],
+          "freshness": "not_applicable",
+          "review_on": null
+        }
+      ],
+      "scenarios": [
+        {
+          "id": "revision-rehearsal",
+          "title": "Review and revise stock replacement",
+          "classification": "fictional_simulation",
+          "trigger": "Fictional revision notification: room time changes; item A replaced with B after stock check and acceptance.",
+          "outcome": "One candidate receipt for stock replacement revision r2 is accepted within reservation-a/order-and-inventory after review or remains explicitly held. Revision r1 is historical; no native effect.",
+          "steps": [
+            {
+              "id": "scope-record",
+              "role": "w041",
+              "pattern_ref": "pattern:M03",
+              "needs": [],
+              "action": "Specify the stock replacement for reservation-a, baseline revision r1, audience and accepting role. Require local owner mandate check.",
+              "proof": "order-and-inventory/scope-r1: artifact=stock replacement, owner-role=w041, audience=reservation-a, revision=r1",
+              "scope": "reservation-a/order-and-inventory"
+            },
+            {
+              "id": "review-source",
+              "role": "w044",
+              "pattern_ref": "pattern:M38",
+              "needs": [
+                "scope-record"
+              ],
+              "action": "Compare candidate revision r2 (room time changes; item A replaced with B after stock check and acceptance) with the r1 scope and source identity; preserve unresolved uncertainties.",
+              "proof": "order-and-inventory/source-check-r2: scope match or hold; source version r2; reviewer=w044",
+              "scope": "reservation-a/order-and-inventory"
+            },
+            {
+              "id": "record-impact",
+              "role": "w041",
+              "pattern_ref": "pattern:M22",
+              "needs": [
+                "scope-record"
+              ],
+              "action": "Record what changes in stock replacement and which other records it affects. Restrict guest contact and preference details to the local record owner.",
+              "proof": "order-and-inventory/impact-r2: change, dependency impact, r1 history, restricted fields excluded from transfer",
+              "scope": "reservation-a/order-and-inventory"
+            },
+            {
+              "id": "review-decision",
+              "role": "w044",
+              "pattern_ref": "pattern:M33",
+              "needs": [
+                "review-source",
+                "record-impact"
+              ],
+              "action": "Review the combined stock replacement evidence. If uncertainty persists, record the hold: no replacement before customer confirmation. Do not silently authorize.",
+              "proof": "order-and-inventory/review-r2: candidate accepted for scoped planning or held; reviewer role and reason",
+              "scope": "reservation-a/order-and-inventory"
+            },
+            {
+              "id": "accept-receipt",
+              "role": "w041",
+              "pattern_ref": "pattern:M26",
+              "needs": [
+                "review-decision"
+              ],
+              "action": "If locally accepted, acknowledge exact stock replacement revision r2. Proposed handoff excludes guest contact and preference details. Otherwise leave pending until correction and explicit acceptance.",
+              "proof": "order-and-inventory/receipt-r2: simulation scope, revision, review and status; not native approval",
+              "scope": "reservation-a/order-and-inventory"
+            }
+          ],
+          "interruption": {
+            "before": "review-decision",
+            "owner": "w044",
+            "condition": "no replacement before customer confirmation",
+            "recovery": "Hold stock replacement in the affected scope; request the owner check, correct with a successor version if needed, and require new review and acceptance. Other scopes remain unchanged.",
+            "proof": "order-and-inventory/exception: scope, prior/revised version, discrepancy, correction evidence and review status"
+          }
+        }
+      ]
+    },
+    {
+      "id": "hospitality-scheduling",
+      "title": "Hospitality scheduling",
+      "summary": "Independent work boundary for service roster. Review a fictional scoped change; private source content stays with its owner. No replacement before customer confirmation.",
+      "facets": {
+        "spheres": [
+          "professional"
+        ],
+        "scales": [
+          "organization"
+        ],
+        "domains": [
+          "hospitality-scheduling",
+          "enterprise-hospitality"
+        ],
+        "capabilities": [
+          "coordinate",
+          "verify",
+          "correct",
+          "follow"
+        ]
+      },
+      "roles": [
+        {
+          "id": "w046",
+          "title": "Restaurant server",
+          "workflow_refs": [
+            "workflow:W046"
+          ]
+        },
+        {
+          "id": "w047",
+          "title": "Cook",
+          "workflow_refs": [
+            "workflow:W047"
+          ]
+        }
+      ],
+      "source_refs": [
+        "world:fakeplant/fp-vente-pr-marketing",
+        "world:koali-scenario-mosaic/ksm-recipes",
+        "workflow:W046",
+        "workflow:W047",
+        "pattern:M03",
+        "pattern:M22",
+        "pattern:M38",
+        "pattern:M33",
+        "pattern:M26",
+        "pattern:M42",
+        "pattern:M39",
+        "pattern:M14",
+        "pattern:M58"
+      ],
+      "dossiers": [
+        {
+          "id": "work-record",
+          "title": "Service roster",
+          "classification": "fictional",
+          "scope": "reservation-a/hospitality-scheduling",
+          "question": "What does the revision change in the service roster, who may accept its scoped outcome, and what remains private?",
+          "source_refs": [],
+          "freshness": "not_applicable",
+          "review_on": null
+        }
+      ],
+      "scenarios": [
+        {
+          "id": "revision-rehearsal",
+          "title": "Review and revise service roster",
+          "classification": "fictional_simulation",
+          "trigger": "Fictional revision notification: room time changes; item A replaced with B after stock check and acceptance.",
+          "outcome": "One candidate receipt for service roster revision r2 is accepted within reservation-a/hospitality-scheduling after review or remains explicitly held. Revision r1 is historical; no native effect.",
+          "steps": [
+            {
+              "id": "scope-record",
+              "role": "w046",
+              "pattern_ref": "pattern:M03",
+              "needs": [],
+              "action": "Specify the service roster for reservation-a, baseline revision r1, audience and accepting role. Require local owner mandate check.",
+              "proof": "hospitality-scheduling/scope-r1: artifact=service roster, owner-role=w046, audience=reservation-a, revision=r1",
+              "scope": "reservation-a/hospitality-scheduling"
+            },
+            {
+              "id": "review-source",
+              "role": "w047",
+              "pattern_ref": "pattern:M38",
+              "needs": [
+                "scope-record"
+              ],
+              "action": "Compare candidate revision r2 (room time changes; item A replaced with B after stock check and acceptance) with the r1 scope and source identity; preserve unresolved uncertainties.",
+              "proof": "hospitality-scheduling/source-check-r2: scope match or hold; source version r2; reviewer=w047",
+              "scope": "reservation-a/hospitality-scheduling"
+            },
+            {
+              "id": "record-impact",
+              "role": "w046",
+              "pattern_ref": "pattern:M22",
+              "needs": [
+                "scope-record"
+              ],
+              "action": "Record what changes in service roster and which other records it affects. Restrict guest contact and preference details to the local record owner.",
+              "proof": "hospitality-scheduling/impact-r2: change, dependency impact, r1 history, restricted fields excluded from transfer",
+              "scope": "reservation-a/hospitality-scheduling"
+            },
+            {
+              "id": "review-decision",
+              "role": "w047",
+              "pattern_ref": "pattern:M33",
+              "needs": [
+                "review-source",
+                "record-impact"
+              ],
+              "action": "Review the combined service roster evidence. If uncertainty persists, record the hold: no replacement before customer confirmation. Do not silently authorize.",
+              "proof": "hospitality-scheduling/review-r2: candidate accepted for scoped planning or held; reviewer role and reason",
+              "scope": "reservation-a/hospitality-scheduling"
+            },
+            {
+              "id": "accept-receipt",
+              "role": "w046",
+              "pattern_ref": "pattern:M26",
+              "needs": [
+                "review-decision"
+              ],
+              "action": "If locally accepted, acknowledge exact service roster revision r2. Proposed handoff excludes guest contact and preference details. Otherwise leave pending until correction and explicit acceptance.",
+              "proof": "hospitality-scheduling/receipt-r2: simulation scope, revision, review and status; not native approval",
+              "scope": "reservation-a/hospitality-scheduling"
+            }
+          ],
+          "interruption": {
+            "before": "review-decision",
+            "owner": "w047",
+            "condition": "no replacement before customer confirmation",
+            "recovery": "Hold service roster in the affected scope; request the owner check, correct with a successor version if needed, and require new review and acceptance. Other scopes remain unchanged.",
+            "proof": "hospitality-scheduling/exception: scope, prior/revised version, discrepancy, correction evidence and review status"
+          }
+        }
+      ]
+    },
+    {
+      "id": "service-recovery",
+      "title": "Service recovery",
+      "summary": "Independent work boundary for customer confirmation. Review a fictional scoped change; private source content stays with its owner. No replacement before customer confirmation.",
+      "facets": {
+        "spheres": [
+          "professional"
+        ],
+        "scales": [
+          "organization"
+        ],
+        "domains": [
+          "service-recovery",
+          "enterprise-hospitality"
+        ],
+        "capabilities": [
+          "coordinate",
+          "verify",
+          "correct",
+          "follow"
+        ]
+      },
+      "roles": [
+        {
+          "id": "w042",
+          "title": "Retail salesperson",
+          "workflow_refs": [
+            "workflow:W042"
+          ]
+        },
+        {
+          "id": "w049",
+          "title": "Cleaner",
+          "workflow_refs": [
+            "workflow:W049"
+          ]
+        }
+      ],
+      "source_refs": [
+        "world:fakeplant/fp-vente-pr-marketing",
+        "world:koali-scenario-mosaic/ksm-recipes",
+        "workflow:W042",
+        "workflow:W049",
+        "pattern:M03",
+        "pattern:M22",
+        "pattern:M38",
+        "pattern:M33",
+        "pattern:M26",
+        "pattern:M42",
+        "pattern:M39",
+        "pattern:M14",
+        "pattern:M58"
+      ],
+      "dossiers": [
+        {
+          "id": "work-record",
+          "title": "Customer confirmation",
+          "classification": "fictional",
+          "scope": "reservation-a/service-recovery",
+          "question": "What does the revision change in the customer confirmation, who may accept its scoped outcome, and what remains private?",
+          "source_refs": [],
+          "freshness": "not_applicable",
+          "review_on": null
+        },
+        {
+          "id": "exception-review",
+          "title": "Service recovery: correction and exception record",
+          "classification": "fictional",
+          "scope": "reservation-a/service-recovery",
+          "question": "What evidence permits recovery from this hold: no replacement before customer confirmation? Which prior version stays historical?",
+          "source_refs": [],
+          "freshness": "not_applicable",
+          "review_on": null
+        }
+      ],
+      "scenarios": [
+        {
+          "id": "revision-rehearsal",
+          "title": "Review and revise customer confirmation",
+          "classification": "fictional_simulation",
+          "trigger": "Fictional revision notification: room time changes; item A replaced with B after stock check and acceptance.",
+          "outcome": "One candidate receipt for customer confirmation revision r2 is accepted within reservation-a/service-recovery after review or remains explicitly held. Revision r1 is historical; no native effect.",
+          "steps": [
+            {
+              "id": "scope-record",
+              "role": "w042",
+              "pattern_ref": "pattern:M03",
+              "needs": [],
+              "action": "Specify the customer confirmation for reservation-a, baseline revision r1, audience and accepting role. Require local owner mandate check.",
+              "proof": "service-recovery/scope-r1: artifact=customer confirmation, owner-role=w042, audience=reservation-a, revision=r1",
+              "scope": "reservation-a/service-recovery"
+            },
+            {
+              "id": "review-source",
+              "role": "w049",
+              "pattern_ref": "pattern:M38",
+              "needs": [
+                "scope-record"
+              ],
+              "action": "Compare candidate revision r2 (room time changes; item A replaced with B after stock check and acceptance) with the r1 scope and source identity; preserve unresolved uncertainties.",
+              "proof": "service-recovery/source-check-r2: scope match or hold; source version r2; reviewer=w049",
+              "scope": "reservation-a/service-recovery"
+            },
+            {
+              "id": "record-impact",
+              "role": "w042",
+              "pattern_ref": "pattern:M22",
+              "needs": [
+                "scope-record"
+              ],
+              "action": "Record what changes in customer confirmation and which other records it affects. Restrict guest contact and preference details to the local record owner.",
+              "proof": "service-recovery/impact-r2: change, dependency impact, r1 history, restricted fields excluded from transfer",
+              "scope": "reservation-a/service-recovery"
+            },
+            {
+              "id": "review-decision",
+              "role": "w049",
+              "pattern_ref": "pattern:M33",
+              "needs": [
+                "review-source",
+                "record-impact"
+              ],
+              "action": "Review the combined customer confirmation evidence. If uncertainty persists, record the hold: no replacement before customer confirmation. Do not silently authorize.",
+              "proof": "service-recovery/review-r2: candidate accepted for scoped planning or held; reviewer role and reason",
+              "scope": "reservation-a/service-recovery"
+            },
+            {
+              "id": "accept-receipt",
+              "role": "w042",
+              "pattern_ref": "pattern:M26",
+              "needs": [
+                "review-decision"
+              ],
+              "action": "If locally accepted, acknowledge exact customer confirmation revision r2. Proposed handoff excludes guest contact and preference details. Otherwise leave pending until correction and explicit acceptance.",
+              "proof": "service-recovery/receipt-r2: simulation scope, revision, review and status; not native approval",
+              "scope": "reservation-a/service-recovery"
+            }
+          ],
+          "interruption": {
+            "before": "review-decision",
+            "owner": "w049",
+            "condition": "no replacement before customer confirmation",
+            "recovery": "Hold customer confirmation in the affected scope; request the owner check, correct with a successor version if needed, and require new review and acceptance. Other scopes remain unchanged.",
+            "proof": "service-recovery/exception: scope, prior/revised version, discrepancy, correction evidence and review status"
+          }
+        }
+      ]
+    }
+  ],
+  "recipes": [
+    {
+      "id": "lean-starter",
+      "title": "Lean starter — entry and review",
+      "summary": "Fictional local work composition; roles, owners and scope remain distinct; no access granted.",
+      "worlds": [
+        {
+          "key": "customer-reception",
+          "model": "customer-reception"
+        },
+        {
+          "key": "order-and-inventory",
+          "model": "order-and-inventory"
+        }
+      ],
+      "default_world": "customer-reception",
+      "relations": [
+        {
+          "from": "order-and-inventory",
+          "to": "customer-reception",
+          "type": "references",
+          "purpose": "Order and inventory refers to a proposed version-pinned Customer reception output after separate owner review; not a read grant."
+        }
+      ],
+      "parameters": [
+        "organization",
+        "territory",
+        "language"
+      ]
+    },
+    {
+      "id": "full-environment",
+      "title": "Full multi-role environment",
+      "summary": "Fictional local work composition; roles, owners and scope remain distinct; no access granted.",
+      "worlds": [
+        {
+          "key": "customer-reception",
+          "model": "customer-reception"
+        },
+        {
+          "key": "order-and-inventory",
+          "model": "order-and-inventory"
+        },
+        {
+          "key": "hospitality-scheduling",
+          "model": "hospitality-scheduling"
+        },
+        {
+          "key": "service-recovery",
+          "model": "service-recovery"
+        }
+      ],
+      "default_world": "customer-reception",
+      "relations": [
+        {
+          "from": "order-and-inventory",
+          "to": "customer-reception",
+          "type": "references",
+          "purpose": "Order and inventory refers to a proposed version-pinned Customer reception output after separate owner review; not a read grant."
+        },
+        {
+          "from": "hospitality-scheduling",
+          "to": "order-and-inventory",
+          "type": "references",
+          "purpose": "Hospitality scheduling refers to a proposed version-pinned Order and inventory output after separate owner review; not a read grant."
+        },
+        {
+          "from": "service-recovery",
+          "to": "hospitality-scheduling",
+          "type": "references",
+          "purpose": "Service recovery refers to a proposed version-pinned Hospitality scheduling output after separate owner review; not a read grant."
+        }
+      ],
+      "parameters": [
+        "organization",
+        "territory",
+        "language"
+      ]
+    }
+  ]
+}

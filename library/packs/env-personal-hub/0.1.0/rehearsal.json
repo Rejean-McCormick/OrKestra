@@ -1,0 +1,156 @@
+{
+  "format": "orkestra.environment-rehearsal-fixture/proposed-0.1",
+  "assignment": "E001",
+  "classification": "fictional_simulation",
+  "mandatory_rehearsal": "A person follows a changed public notice and a private course plan; the private plan never becomes visible to a municipality; a withdrawn source falls out of the view.",
+  "model_order": [
+    "personal-planning",
+    "learning-journal",
+    "knowledge-follow-up",
+    "contribution-portfolio"
+  ],
+  "inputs": {
+    "primary_scope": "personal-reader",
+    "independent_scope": "fictional-other-scope",
+    "baseline_revision": "r1",
+    "candidate_revision": "r2",
+    "change": "municipal notice n2 supersedes n1; course plan remains private; notice n2 withdrawn",
+    "exception": "remove notice n2 from public projection",
+    "private_field_categories": "course plan and study notes",
+    "candidate_projection": "no withdrawn notices; private plan visible only in personal scope",
+    "owner_contract_adopted": false,
+    "authorization_granted": false
+  },
+  "checkpoints": [
+    {
+      "model": "personal-planning",
+      "record_id": "weekly commitments",
+      "scope": "personal-reader/personal-planning",
+      "prior_revision": "r1",
+      "candidate_revision": "r2",
+      "reviewer_role": "w009",
+      "accepting_role": "w001",
+      "visibility": "owner_local",
+      "review_requirement": "remove notice n2 from public projection",
+      "proposed_export": {
+        "reference_id": "personal-planning/receipt-r2",
+        "scope": "personal-reader/personal-planning",
+        "revision": "r2",
+        "simulated": true,
+        "native_effect": false,
+        "authorization_granted": false
+      }
+    },
+    {
+      "model": "learning-journal",
+      "record_id": "private study journal",
+      "scope": "personal-reader/learning-journal",
+      "prior_revision": "r1",
+      "candidate_revision": "r2",
+      "reviewer_role": "w087",
+      "accepting_role": "w014",
+      "visibility": "owner_local",
+      "review_requirement": "remove notice n2 from public projection",
+      "proposed_export": {
+        "reference_id": "learning-journal/receipt-r2",
+        "scope": "personal-reader/learning-journal",
+        "revision": "r2",
+        "simulated": true,
+        "native_effect": false,
+        "authorization_granted": false
+      }
+    },
+    {
+      "model": "knowledge-follow-up",
+      "record_id": "followed notices",
+      "scope": "personal-reader/knowledge-follow-up",
+      "prior_revision": "r1",
+      "candidate_revision": "r2",
+      "reviewer_role": "w096",
+      "accepting_role": "w083",
+      "visibility": "owner_local",
+      "review_requirement": "remove notice n2 from public projection",
+      "proposed_export": {
+        "reference_id": "knowledge-follow-up/receipt-r2",
+        "scope": "personal-reader/knowledge-follow-up",
+        "revision": "r2",
+        "simulated": true,
+        "native_effect": false,
+        "authorization_granted": false
+      }
+    },
+    {
+      "model": "contribution-portfolio",
+      "record_id": "portfolio contribution receipt",
+      "scope": "personal-reader/contribution-portfolio",
+      "prior_revision": "r1",
+      "candidate_revision": "r2",
+      "reviewer_role": "w014",
+      "accepting_role": "w009",
+      "visibility": "owner_local",
+      "review_requirement": "remove notice n2 from public projection",
+      "proposed_export": {
+        "reference_id": "contribution-portfolio/receipt-r2",
+        "scope": "personal-reader/contribution-portfolio",
+        "revision": "r2",
+        "simulated": true,
+        "native_effect": false,
+        "authorization_granted": false
+      }
+    }
+  ],
+  "proposed_inter_model_handoffs": [
+    {
+      "source": "personal-planning",
+      "target": "learning-journal",
+      "receipt_ref": "personal-planning/receipt-r2",
+      "acceptance": "proposed separate owner acceptance; no private payload and no native effect"
+    },
+    {
+      "source": "learning-journal",
+      "target": "knowledge-follow-up",
+      "receipt_ref": "learning-journal/receipt-r2",
+      "acceptance": "proposed separate owner acceptance; no private payload and no native effect"
+    },
+    {
+      "source": "knowledge-follow-up",
+      "target": "contribution-portfolio",
+      "receipt_ref": "knowledge-follow-up/receipt-r2",
+      "acceptance": "proposed separate owner acceptance; no private payload and no native effect"
+    }
+  ],
+  "expected_cases": [
+    {
+      "id": "happy-scope",
+      "condition": "matching scoped r2 evidence and simulated accepting-role approval",
+      "expected": "no withdrawn notices; private plan visible only in personal scope",
+      "history": "r1 retained only as historical",
+      "native_effect": false
+    },
+    {
+      "id": "permission-denied",
+      "condition": "requester role label without local owner permission",
+      "expected": "no private record, title, count, existence hint or native receipt",
+      "native_effect": false
+    },
+    {
+      "id": "wrong-scope",
+      "condition": "r2 reference presented by fictional-other-scope",
+      "expected": "no visibility or authority inherited; reference unavailable",
+      "native_effect": false
+    },
+    {
+      "id": "stale-source",
+      "condition": "r1 withdrawn/superseded and r2 requested",
+      "expected": "reject stale reference; retain historical version only in permitted scope, hold until exact version accepted",
+      "native_effect": false
+    },
+    {
+      "id": "correction",
+      "condition": "remove notice n2 from public projection",
+      "expected": "hold affected receipt, retain unrelated evidence; require candidate r3 and owner acceptance before projection",
+      "native_effect": false
+    }
+  ],
+  "unresolved_owner_contracts": "All handoffs and publication policies candidate-only; no actual external acceptance."
+}

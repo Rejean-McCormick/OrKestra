@@ -1,0 +1,407 @@
+{
+  "format": "orkestra.library-pack/1.0",
+  "pack_id": "role-w026",
+  "version": "0.1.0",
+  "status": "candidate_design_only",
+  "title": "Medical receptionist — Two bookings under the same surname",
+  "description": "Role laboratory for workflow:W026. Design-time candidate only; original roles, decision evidence, patterns and authority remain with their owners. The receptionist can keep a rescheduling request attached to one appointment through every calendar change.",
+  "upstream_sha256": "b5185c6e79050a05210c9f7508c788d7708b186d7a8decb2b765a561a3228a8f",
+  "source_refs": [
+    "workflow:W026",
+    "pattern:M01",
+    "pattern:M04",
+    "pattern:M10",
+    "pattern:M07",
+    "pattern:M42",
+    "pattern:M32",
+    "pattern:M13"
+  ],
+  "source_records": [],
+  "models": [
+    {
+      "id": "capability",
+      "title": "Medical receptionist capability: Two bookings under the same surname",
+      "summary": "Candidate local rehearsal boundary. The receptionist can keep a rescheduling request attached to one appointment through every calendar change. Use invented booking codes and dates. Keep the other person’s name and time out of the caller’s view.",
+      "facets": {
+        "spheres": [
+          "institutional",
+          "personal"
+        ],
+        "scales": [
+          "team"
+        ],
+        "domains": [
+          "health-support-administration"
+        ],
+        "capabilities": [
+          "coordinate",
+          "verify",
+          "correct",
+          "follow"
+        ]
+      },
+      "roles": [
+        {
+          "id": "medical-receptionist",
+          "title": "Medical receptionist",
+          "workflow_refs": [
+            "workflow:W026"
+          ]
+        },
+        {
+          "id": "scheduling-clerk",
+          "title": "Scheduling clerk",
+          "workflow_refs": [
+            "workflow:W026"
+          ]
+        },
+        {
+          "id": "caller",
+          "title": "Caller",
+          "workflow_refs": [
+            "workflow:W026"
+          ]
+        }
+      ],
+      "source_refs": [
+        "workflow:W026",
+        "pattern:M01",
+        "pattern:M04",
+        "pattern:M10",
+        "pattern:M07",
+        "pattern:M42",
+        "pattern:M32",
+        "pattern:M13"
+      ],
+      "dossiers": [
+        {
+          "id": "intake",
+          "title": "Intake and context",
+          "classification": "fictional",
+          "scope": "Original scenario only",
+          "question": "A caller wants to move a morning appointment. Two people with the same surname have bookings ten minutes apart.",
+          "source_refs": [
+            "workflow:W026"
+          ],
+          "freshness": "not_applicable",
+          "review_on": null
+        },
+        {
+          "id": "review",
+          "title": "Exception evidence",
+          "classification": "fictional",
+          "scope": "Affected checkpoint only",
+          "question": "The afternoon spans two sites — which reviewed evidence resolves this?",
+          "source_refs": [
+            "workflow:W026"
+          ],
+          "freshness": "not_applicable",
+          "review_on": null
+        },
+        {
+          "id": "revision",
+          "title": "Correction candidate",
+          "classification": "fictional",
+          "scope": "Separate correction scenario",
+          "question": "The same booking token appears in both locations; stop changes and ask the owner for a resolved ID.",
+          "source_refs": [
+            "workflow:W026"
+          ],
+          "freshness": "not_applicable",
+          "review_on": null
+        }
+      ],
+      "scenarios": [
+        {
+          "id": "original",
+          "title": "Two bookings under the same surname",
+          "classification": "fictional_simulation",
+          "trigger": "Fictional source-pattern rehearsal: A caller wants to move a morning appointment. Two people with the same surname have bookings ten minutes apart.",
+          "outcome": "Expected fictional finish: The caller confirms the new appointment and a second check shows the neighbouring booking is unchanged. Measurement: Count returns to the full appointment list after the clerk identifies the right booking.",
+          "steps": [
+            {
+              "id": "step-01",
+              "role": "medical-receptionist",
+              "pattern_ref": "pattern:M01",
+              "needs": [],
+              "action": "Fictional checkpoint: Record the preferred afternoon and the booking reference supplied by the caller.",
+              "proof": "Candidate evidence: One change request quoting booking A46",
+              "scope": "original-private-context"
+            },
+            {
+              "id": "step-02",
+              "role": "medical-receptionist",
+              "pattern_ref": "pattern:M04",
+              "needs": [
+                "step-01"
+              ],
+              "action": "Fictional checkpoint: Match the booking code and original date before selecting a calendar entry.",
+              "proof": "Candidate evidence: One matching appointment with its original slot",
+              "scope": "original-private-context"
+            },
+            {
+              "id": "step-03",
+              "role": "scheduling-clerk",
+              "pattern_ref": "pattern:M10",
+              "needs": [
+                "step-02"
+              ],
+              "action": "Fictional checkpoint: Hold an afternoon opening while keeping the original booking reserved.",
+              "proof": "Candidate evidence: Temporary hold linked only to A46",
+              "scope": "original-private-context"
+            },
+            {
+              "id": "step-04",
+              "role": "caller",
+              "pattern_ref": "pattern:M07",
+              "needs": [
+                "step-03"
+              ],
+              "action": "Fictional checkpoint: Check the proposed time and agree to move the appointment.",
+              "proof": "Candidate evidence: Accepted afternoon offer for A46",
+              "scope": "original-private-context"
+            },
+            {
+              "id": "step-05",
+              "role": "medical-receptionist",
+              "pattern_ref": "pattern:M42",
+              "needs": [
+                "step-04"
+              ],
+              "action": "Fictional checkpoint: Apply the move and ask the scheduling desk to check the adjacent entry.",
+              "proof": "Candidate evidence: Updated A46 receipt with the former slot released",
+              "scope": "original-private-context"
+            },
+            {
+              "id": "step-06",
+              "role": "scheduling-clerk",
+              "pattern_ref": "pattern:M32",
+              "needs": [
+                "step-05"
+              ],
+              "action": "Fictional checkpoint: Compare both calendar entries and verify the caller’s receipt against the new time.",
+              "proof": "Candidate evidence: Only A46 changed and its receipt matches the agreed slot",
+              "scope": "original-private-context"
+            }
+          ],
+          "interruption": {
+            "before": "step-03",
+            "owner": "scheduling-clerk",
+            "condition": "The afternoon spans two sites",
+            "recovery": "Release the wrong-site hold and find an opening at the requested site.",
+            "proof": "Proposed slot and original booking share a site code"
+          }
+        },
+        {
+          "id": "transfer",
+          "title": "Transfer to fictional wellness reception",
+          "classification": "fictional_simulation",
+          "trigger": "Two placeholder bookings share a surname; match a booking token before proposing a move.",
+          "outcome": "A reviewed local candidate addresses this trigger with an equivalent evidence route. Measurement: elapsed minutes from alternative report to reviewed candidate; original measure remains Count returns to the full appointment list after the clerk identifies the right booking.",
+          "steps": [
+            {
+              "id": "step-01",
+              "role": "medical-receptionist",
+              "pattern_ref": "pattern:M01",
+              "needs": [],
+              "action": "Apply the analogous checkpoint in fictional wellness reception: Record the preferred afternoon and the booking reference supplied by the caller.",
+              "proof": "Candidate evidence: One change request quoting booking A46",
+              "scope": "alternate-private-context"
+            },
+            {
+              "id": "step-02",
+              "role": "medical-receptionist",
+              "pattern_ref": "pattern:M04",
+              "needs": [
+                "step-01"
+              ],
+              "action": "Apply the analogous checkpoint in fictional wellness reception: Match the booking code and original date before selecting a calendar entry.",
+              "proof": "Candidate evidence: One matching appointment with its original slot",
+              "scope": "alternate-private-context"
+            },
+            {
+              "id": "step-03",
+              "role": "scheduling-clerk",
+              "pattern_ref": "pattern:M10",
+              "needs": [
+                "step-02"
+              ],
+              "action": "Apply the analogous checkpoint in fictional wellness reception: Hold an afternoon opening while keeping the original booking reserved. Adapt the source item to the alternative trigger.",
+              "proof": "Candidate evidence: Temporary hold linked only to A46; explicit item and revision match required.",
+              "scope": "alternate-private-context"
+            },
+            {
+              "id": "step-04",
+              "role": "caller",
+              "pattern_ref": "pattern:M07",
+              "needs": [
+                "step-03"
+              ],
+              "action": "Apply the analogous checkpoint in fictional wellness reception: Check the proposed time and agree to move the appointment.",
+              "proof": "Candidate evidence: Accepted afternoon offer for A46",
+              "scope": "alternate-private-context"
+            },
+            {
+              "id": "step-05",
+              "role": "medical-receptionist",
+              "pattern_ref": "pattern:M42",
+              "needs": [
+                "step-04"
+              ],
+              "action": "Apply the analogous checkpoint in fictional wellness reception: Apply the move and ask the scheduling desk to check the adjacent entry.",
+              "proof": "Candidate evidence: Updated A46 receipt with the former slot released",
+              "scope": "alternate-private-context"
+            },
+            {
+              "id": "step-06",
+              "role": "scheduling-clerk",
+              "pattern_ref": "pattern:M32",
+              "needs": [
+                "step-05"
+              ],
+              "action": "Apply the analogous checkpoint in fictional wellness reception: Compare both calendar entries and verify the caller’s receipt against the new time.",
+              "proof": "Candidate evidence: Only A46 changed and its receipt matches the agreed slot",
+              "scope": "alternate-private-context"
+            }
+          ],
+          "interruption": {
+            "before": "step-03",
+            "owner": "scheduling-clerk",
+            "condition": "The alternative record is not yet attributable to the correct item and revision. Two placeholder bookings share a surname; match a booking token before proposing a move.",
+            "recovery": "Adapt the source exception review to the alternate item: Release the wrong-site hold and find an opening at the requested site. Require a locally reviewed evidence reference, never an actual owner approval.",
+            "proof": "Alternate context review note identifying item, scope and version; Proposed slot and original booking share a site code is the source analogy."
+          }
+        },
+        {
+          "id": "correction",
+          "title": "Correction and evidence withdrawal",
+          "classification": "fictional_simulation",
+          "trigger": "The same booking token appears in both locations; stop changes and ask the owner for a resolved ID.",
+          "outcome": "Affected candidate remains held until the revised evidence is verified. Unaffected completed checkpoints are retained. Measure: blocked decisions before/after review and time to revised evidence; source: Count returns to the full appointment list after the clerk identifies the right booking.",
+          "steps": [
+            {
+              "id": "step-01",
+              "role": "medical-receptionist",
+              "pattern_ref": "pattern:M01",
+              "needs": [],
+              "action": "Re-review only the affected checkpoint: Record the preferred afternoon and the booking reference supplied by the caller.",
+              "proof": "Candidate evidence: One change request quoting booking A46",
+              "scope": "correction-private-context"
+            },
+            {
+              "id": "step-02",
+              "role": "medical-receptionist",
+              "pattern_ref": "pattern:M04",
+              "needs": [
+                "step-01"
+              ],
+              "action": "Re-review only the affected checkpoint: Match the booking code and original date before selecting a calendar entry.",
+              "proof": "Candidate evidence: One matching appointment with its original slot",
+              "scope": "correction-private-context"
+            },
+            {
+              "id": "step-03",
+              "role": "scheduling-clerk",
+              "pattern_ref": "pattern:M10",
+              "needs": [
+                "step-02"
+              ],
+              "action": "Re-review only the affected checkpoint: Hold an afternoon opening while keeping the original booking reserved. Verify revised evidence before proposing the next action.",
+              "proof": "Candidate evidence: Temporary hold linked only to A46; explicit item and revision match required.",
+              "scope": "correction-private-context"
+            },
+            {
+              "id": "step-04",
+              "role": "caller",
+              "pattern_ref": "pattern:M07",
+              "needs": [
+                "step-03"
+              ],
+              "action": "Re-review only the affected checkpoint: Check the proposed time and agree to move the appointment.",
+              "proof": "Candidate evidence: Accepted afternoon offer for A46",
+              "scope": "correction-private-context"
+            },
+            {
+              "id": "step-05",
+              "role": "medical-receptionist",
+              "pattern_ref": "pattern:M42",
+              "needs": [
+                "step-04"
+              ],
+              "action": "Re-review only the affected checkpoint: Apply the move and ask the scheduling desk to check the adjacent entry.",
+              "proof": "Candidate evidence: Updated A46 receipt with the former slot released",
+              "scope": "correction-private-context"
+            },
+            {
+              "id": "step-06",
+              "role": "scheduling-clerk",
+              "pattern_ref": "pattern:M32",
+              "needs": [
+                "step-05"
+              ],
+              "action": "Re-review only the affected checkpoint: Compare both calendar entries and verify the caller’s receipt against the new time.",
+              "proof": "Candidate evidence: Only A46 changed and its receipt matches the agreed slot",
+              "scope": "correction-private-context"
+            }
+          ],
+          "interruption": {
+            "before": "step-03",
+            "owner": "scheduling-clerk",
+            "condition": "The same booking token appears in both locations; stop changes and ask the owner for a resolved ID.",
+            "recovery": "Do not use withdrawn or ambiguous material; preserve permitted history and seek a current, correctly scoped owner-review proposal. Source analogue: Release the wrong-site hold and find an opening at the requested site.",
+            "proof": "Fictional replacement evidence token, source version and review note; original evidence type: Proposed slot and original booking share a site code"
+          }
+        }
+      ]
+    }
+  ],
+  "recipes": [
+    {
+      "id": "focused",
+      "title": "Focused role laboratory",
+      "summary": "Focused multi-actor laboratory in one bounded candidate model.",
+      "worlds": [
+        {
+          "key": "lab",
+          "model": "capability"
+        }
+      ],
+      "default_world": "lab",
+      "relations": [],
+      "parameters": [
+        "organization",
+        "territory",
+        "language"
+      ]
+    },
+    {
+      "id": "review-context",
+      "title": "Laboratory and separate review context",
+      "summary": "Independent local contexts with no native grant or shared private state.",
+      "worlds": [
+        {
+          "key": "lab",
+          "model": "capability"
+        },
+        {
+          "key": "review",
+          "model": "capability"
+        }
+      ],
+      "default_world": "lab",
+      "relations": [
+        {
+          "from": "review",
+          "to": "lab",
+          "type": "references",
+          "purpose": "Review may consume an owner-authorized publication receipt only; no private source access."
+        }
+      ],
+      "parameters": [
+        "organization",
+        "territory",
+        "language"
+      ]
+    }
+  ]
+}

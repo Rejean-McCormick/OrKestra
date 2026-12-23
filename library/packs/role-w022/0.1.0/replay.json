@@ -1,0 +1,367 @@
+{
+  "classification": "fictional_simulation",
+  "assignment": "R022",
+  "workflow_ref": "workflow:W022",
+  "workflow_sha256": "c93f2178e5ebf5ad103bdf58837dc5006859e67038eeabccca448d923ea1e4e4",
+  "source_frame": {
+    "id": "messagers-en-mouvement",
+    "evidence_locator": "docs/banque-worlds/INDEX_TRAMES_EXISTANTES.md",
+    "relationship": "candidate analogy only"
+  },
+  "decision_mapping": [
+    {
+      "native_decision": "D01",
+      "local_step": "step-01",
+      "pattern": "M04",
+      "actor": "Family physician",
+      "scope_place_reference": "Klinik · Referrals → H62",
+      "source_guard": false,
+      "needs": []
+    },
+    {
+      "native_decision": "D02",
+      "local_step": "step-02",
+      "pattern": "M26",
+      "actor": "Intake coordinator",
+      "scope_place_reference": "Orgo · Hearing clinic → Intake",
+      "source_guard": false,
+      "needs": [
+        "step-01"
+      ]
+    },
+    {
+      "native_decision": "D03",
+      "local_step": "step-03",
+      "pattern": "M07",
+      "actor": "Patient",
+      "scope_place_reference": "Kor · H62 → Contact options",
+      "source_guard": true,
+      "needs": [
+        "step-01"
+      ]
+    },
+    {
+      "native_decision": "D04",
+      "local_step": "step-04",
+      "pattern": "M29",
+      "actor": "Family physician",
+      "scope_place_reference": "Klinik · H62 → Follow-up",
+      "source_guard": false,
+      "needs": [
+        "step-02",
+        "step-03"
+      ]
+    },
+    {
+      "native_decision": "D05",
+      "local_step": "step-05",
+      "pattern": "M37",
+      "actor": "Patient",
+      "scope_place_reference": "Kor · My referrals → H62",
+      "source_guard": true,
+      "needs": [
+        "step-04"
+      ]
+    }
+  ],
+  "source_exception": {
+    "before": "step-04",
+    "native_before": "D04",
+    "pattern": "M38",
+    "owner": "intake-coordinator",
+    "condition": "The booking desk moved",
+    "recovery": "Request the desk’s current extension and replace the old one on the call plan.",
+    "proof": "Working extension verified by the booking desk"
+  },
+  "success_measure": "Days from the referral receipt to the patient confirming who will call and when.",
+  "privacy_boundary": "Use the referral number for scheduling. Keep the reason for referral in the restricted record.",
+  "initial": {
+    "scope": "fiction-a",
+    "completed": [],
+    "native_effect": false
+  },
+  "projection": {
+    "private": {
+      "source_note": "SYNTHETIC-PRIVATE-W022",
+      "restricted_receipt": "SYNTHETIC-OWNER-REVIEW-ONLY"
+    },
+    "allowed_candidate_fields": [
+      "case_ref",
+      "review_status"
+    ],
+    "candidate": {
+      "case_ref": "FICTION-W022",
+      "review_status": "candidate only"
+    },
+    "public_release_authorized": false
+  },
+  "scenarios": [
+    {
+      "scenario": "original",
+      "trigger": "Fictional source-pattern rehearsal: A patient has a referral receipt for the hearing clinic but cannot tell which office will call about a booking.",
+      "outcome": "Expected fictional finish: The patient identifies the booking contact and date for the next call. The family practice has a named follow-up owner. Measurement: Days from the referral receipt to the patient confirming who will call and when.",
+      "evidence": {
+        "step-01": {
+          "token": "FIXTURE-W022-original-step-01",
+          "scope": "fiction-a",
+          "version": "fixture-v1",
+          "claim": "Candidate evidence: H62 linked to the hearing clinic receipt",
+          "guard_reviewed": true,
+          "fictional": true
+        },
+        "step-02": {
+          "token": "FIXTURE-W022-original-step-02",
+          "scope": "fiction-a",
+          "version": "fixture-v1",
+          "claim": "Candidate evidence: Intake acknowledgement with booking desk and call date",
+          "guard_reviewed": true,
+          "fictional": true
+        },
+        "step-03": {
+          "token": "FIXTURE-W022-original-step-03",
+          "scope": "fiction-a",
+          "version": "fixture-v1",
+          "claim": "Candidate evidence: Callback choice and permission recorded for H62",
+          "guard_reviewed": true,
+          "fictional": true
+        },
+        "step-04": {
+          "token": "FIXTURE-W022-original-step-04",
+          "scope": "fiction-a",
+          "version": "fixture-v1",
+          "claim": "Candidate evidence: Call plan with a practice contact and permitted channel",
+          "guard_reviewed": true,
+          "fictional": true
+        },
+        "step-05": {
+          "token": "FIXTURE-W022-original-step-05",
+          "scope": "fiction-a",
+          "version": "fixture-v1",
+          "claim": "Candidate evidence: Patient confirmation of both contacts and the expected date",
+          "guard_reviewed": true,
+          "fictional": true
+        }
+      },
+      "interruption": {
+        "before": "step-04",
+        "owner": "intake-coordinator",
+        "condition": "The booking desk moved",
+        "recovery": "Request the desk’s current extension and replace the old one on the call plan.",
+        "proof": "Working extension verified by the booking desk",
+        "recovery_evidence": {
+          "token": "FIXTURE-W022-original-RECOVERY",
+          "scope": "fiction-a",
+          "version": "fixture-v2",
+          "claim": "Working extension verified by the booking desk",
+          "reviewed": true,
+          "fictional": true
+        }
+      },
+      "expected_before_recovery": {
+        "blocked": [
+          "step-04",
+          "step-05"
+        ],
+        "retained": [
+          "step-01",
+          "step-02",
+          "step-03"
+        ]
+      },
+      "expected_after_recovery": {
+        "completed": [
+          "step-01",
+          "step-02",
+          "step-03",
+          "step-04",
+          "step-05"
+        ],
+        "native_effect": false
+      },
+      "expected_negative_cases": [
+        "wrong_scope",
+        "missing_guard_evidence",
+        "missing_recovery",
+        "stale_version"
+      ]
+    },
+    {
+      "scenario": "transfer",
+      "trigger": "An administrative callback request lacks a receipt after a transfer between desks.",
+      "outcome": "A reviewed local candidate addresses this trigger with an equivalent evidence route. Measurement: elapsed minutes from alternative report to reviewed candidate; original measure remains Days from the referral receipt to the patient confirming who will call and when.",
+      "evidence": {
+        "step-01": {
+          "token": "FIXTURE-W022-transfer-step-01",
+          "scope": "fiction-a",
+          "version": "fixture-v1",
+          "claim": "Candidate evidence: H62 linked to the hearing clinic receipt",
+          "guard_reviewed": true,
+          "fictional": true
+        },
+        "step-02": {
+          "token": "FIXTURE-W022-transfer-step-02",
+          "scope": "fiction-a",
+          "version": "fixture-v1",
+          "claim": "Candidate evidence: Intake acknowledgement with booking desk and call date",
+          "guard_reviewed": true,
+          "fictional": true
+        },
+        "step-03": {
+          "token": "FIXTURE-W022-transfer-step-03",
+          "scope": "fiction-a",
+          "version": "fixture-v1",
+          "claim": "Candidate evidence: Callback choice and permission recorded for H62",
+          "guard_reviewed": true,
+          "fictional": true
+        },
+        "step-04": {
+          "token": "FIXTURE-W022-transfer-step-04",
+          "scope": "fiction-a",
+          "version": "fixture-v1",
+          "claim": "Candidate evidence: Call plan with a practice contact and permitted channel; explicit item and revision match required.",
+          "guard_reviewed": true,
+          "fictional": true
+        },
+        "step-05": {
+          "token": "FIXTURE-W022-transfer-step-05",
+          "scope": "fiction-a",
+          "version": "fixture-v1",
+          "claim": "Candidate evidence: Patient confirmation of both contacts and the expected date",
+          "guard_reviewed": true,
+          "fictional": true
+        }
+      },
+      "interruption": {
+        "before": "step-04",
+        "owner": "intake-coordinator",
+        "condition": "The alternative record is not yet attributable to the correct item and revision. An administrative callback request lacks a receipt after a transfer between desks.",
+        "recovery": "Adapt the source exception review to the alternate item: Request the desk’s current extension and replace the old one on the call plan. Require a locally reviewed evidence reference, never an actual owner approval.",
+        "proof": "Alternate context review note identifying item, scope and version; Working extension verified by the booking desk is the source analogy.",
+        "recovery_evidence": {
+          "token": "FIXTURE-W022-transfer-RECOVERY",
+          "scope": "fiction-a",
+          "version": "fixture-v2",
+          "claim": "Alternate context review note identifying item, scope and version; Working extension verified by the booking desk is the source analogy.",
+          "reviewed": true,
+          "fictional": true
+        }
+      },
+      "expected_before_recovery": {
+        "blocked": [
+          "step-04",
+          "step-05"
+        ],
+        "retained": [
+          "step-01",
+          "step-02",
+          "step-03"
+        ]
+      },
+      "expected_after_recovery": {
+        "completed": [
+          "step-01",
+          "step-02",
+          "step-03",
+          "step-04",
+          "step-05"
+        ],
+        "native_effect": false
+      },
+      "expected_negative_cases": [
+        "wrong_scope",
+        "missing_guard_evidence",
+        "missing_recovery",
+        "stale_version"
+      ]
+    },
+    {
+      "scenario": "correction",
+      "trigger": "The receiving desk's contact route is withdrawn; hold closure and request a current owner acknowledgement.",
+      "outcome": "Affected candidate remains held until the revised evidence is verified. Unaffected completed checkpoints are retained. Measure: blocked decisions before/after review and time to revised evidence; source: Days from the referral receipt to the patient confirming who will call and when.",
+      "evidence": {
+        "step-01": {
+          "token": "FIXTURE-W022-correction-step-01",
+          "scope": "fiction-a",
+          "version": "fixture-v1",
+          "claim": "Candidate evidence: H62 linked to the hearing clinic receipt",
+          "guard_reviewed": true,
+          "fictional": true
+        },
+        "step-02": {
+          "token": "FIXTURE-W022-correction-step-02",
+          "scope": "fiction-a",
+          "version": "fixture-v1",
+          "claim": "Candidate evidence: Intake acknowledgement with booking desk and call date",
+          "guard_reviewed": true,
+          "fictional": true
+        },
+        "step-03": {
+          "token": "FIXTURE-W022-correction-step-03",
+          "scope": "fiction-a",
+          "version": "fixture-v1",
+          "claim": "Candidate evidence: Callback choice and permission recorded for H62",
+          "guard_reviewed": true,
+          "fictional": true
+        },
+        "step-04": {
+          "token": "FIXTURE-W022-correction-step-04",
+          "scope": "fiction-a",
+          "version": "fixture-v1",
+          "claim": "Candidate evidence: Call plan with a practice contact and permitted channel; explicit item and revision match required.",
+          "guard_reviewed": true,
+          "fictional": true
+        },
+        "step-05": {
+          "token": "FIXTURE-W022-correction-step-05",
+          "scope": "fiction-a",
+          "version": "fixture-v1",
+          "claim": "Candidate evidence: Patient confirmation of both contacts and the expected date",
+          "guard_reviewed": true,
+          "fictional": true
+        }
+      },
+      "interruption": {
+        "before": "step-04",
+        "owner": "intake-coordinator",
+        "condition": "The receiving desk's contact route is withdrawn; hold closure and request a current owner acknowledgement.",
+        "recovery": "Do not use withdrawn or ambiguous material; preserve permitted history and seek a current, correctly scoped owner-review proposal. Source analogue: Request the desk’s current extension and replace the old one on the call plan.",
+        "proof": "Fictional replacement evidence token, source version and review note; original evidence type: Working extension verified by the booking desk",
+        "recovery_evidence": {
+          "token": "FIXTURE-W022-correction-RECOVERY",
+          "scope": "fiction-a",
+          "version": "fixture-v2",
+          "claim": "Fictional replacement evidence token, source version and review note; original evidence type: Working extension verified by the booking desk",
+          "reviewed": true,
+          "fictional": true
+        }
+      },
+      "expected_before_recovery": {
+        "blocked": [
+          "step-04",
+          "step-05"
+        ],
+        "retained": [
+          "step-01",
+          "step-02",
+          "step-03"
+        ]
+      },
+      "expected_after_recovery": {
+        "completed": [
+          "step-01",
+          "step-02",
+          "step-03",
+          "step-04",
+          "step-05"
+        ],
+        "native_effect": false
+      },
+      "expected_negative_cases": [
+        "wrong_scope",
+        "missing_guard_evidence",
+        "missing_recovery",
+        "stale_version"
+      ]
+    }
+  ]
+}

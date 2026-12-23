@@ -1,0 +1,156 @@
+{
+  "format": "orkestra.environment-rehearsal-fixture/proposed-0.1",
+  "assignment": "E006",
+  "classification": "fictional_simulation",
+  "mandatory_rehearsal": "Conflicting departmental dates circulate; a council decision is not equivalent to implementation; track approved scope and subsequent observations.",
+  "model_order": [
+    "council-workflow",
+    "general-coordination",
+    "dossier-oversight",
+    "decision-communication"
+  ],
+  "inputs": {
+    "primary_scope": "district-a",
+    "independent_scope": "fictional-other-scope",
+    "baseline_revision": "r1",
+    "candidate_revision": "r2",
+    "change": "department A says Day 4 and department B says Day 6; candidate decision D2 sets reviewed scope",
+    "exception": "implementation unsupported until observed evidence",
+    "private_field_categories": "restricted budget working notes",
+    "candidate_projection": "decision D2 label; implementation status pending",
+    "owner_contract_adopted": false,
+    "authorization_granted": false
+  },
+  "checkpoints": [
+    {
+      "model": "council-workflow",
+      "record_id": "council proposal",
+      "scope": "district-a/council-workflow",
+      "prior_revision": "r1",
+      "candidate_revision": "r2",
+      "reviewer_role": "w034",
+      "accepting_role": "w033",
+      "visibility": "owner_local",
+      "review_requirement": "implementation unsupported until observed evidence",
+      "proposed_export": {
+        "reference_id": "council-workflow/receipt-r2",
+        "scope": "district-a/council-workflow",
+        "revision": "r2",
+        "simulated": true,
+        "native_effect": false,
+        "authorization_granted": false
+      }
+    },
+    {
+      "model": "general-coordination",
+      "record_id": "department schedule",
+      "scope": "district-a/general-coordination",
+      "prior_revision": "r1",
+      "candidate_revision": "r2",
+      "reviewer_role": "w059",
+      "accepting_role": "w035",
+      "visibility": "owner_local",
+      "review_requirement": "implementation unsupported until observed evidence",
+      "proposed_export": {
+        "reference_id": "general-coordination/receipt-r2",
+        "scope": "district-a/general-coordination",
+        "revision": "r2",
+        "simulated": true,
+        "native_effect": false,
+        "authorization_granted": false
+      }
+    },
+    {
+      "model": "dossier-oversight",
+      "record_id": "budget-linked dossier",
+      "scope": "district-a/dossier-oversight",
+      "prior_revision": "r1",
+      "candidate_revision": "r2",
+      "reviewer_role": "w035",
+      "accepting_role": "w054",
+      "visibility": "owner_local",
+      "review_requirement": "implementation unsupported until observed evidence",
+      "proposed_export": {
+        "reference_id": "dossier-oversight/receipt-r2",
+        "scope": "district-a/dossier-oversight",
+        "revision": "r2",
+        "simulated": true,
+        "native_effect": false,
+        "authorization_granted": false
+      }
+    },
+    {
+      "model": "decision-communication",
+      "record_id": "decision communication",
+      "scope": "district-a/decision-communication",
+      "prior_revision": "r1",
+      "candidate_revision": "r2",
+      "reviewer_role": "w034",
+      "accepting_role": "w036",
+      "visibility": "owner_local",
+      "review_requirement": "implementation unsupported until observed evidence",
+      "proposed_export": {
+        "reference_id": "decision-communication/receipt-r2",
+        "scope": "district-a/decision-communication",
+        "revision": "r2",
+        "simulated": true,
+        "native_effect": false,
+        "authorization_granted": false
+      }
+    }
+  ],
+  "proposed_inter_model_handoffs": [
+    {
+      "source": "council-workflow",
+      "target": "general-coordination",
+      "receipt_ref": "council-workflow/receipt-r2",
+      "acceptance": "proposed separate owner acceptance; no private payload and no native effect"
+    },
+    {
+      "source": "general-coordination",
+      "target": "dossier-oversight",
+      "receipt_ref": "general-coordination/receipt-r2",
+      "acceptance": "proposed separate owner acceptance; no private payload and no native effect"
+    },
+    {
+      "source": "dossier-oversight",
+      "target": "decision-communication",
+      "receipt_ref": "dossier-oversight/receipt-r2",
+      "acceptance": "proposed separate owner acceptance; no private payload and no native effect"
+    }
+  ],
+  "expected_cases": [
+    {
+      "id": "happy-scope",
+      "condition": "matching scoped r2 evidence and simulated accepting-role approval",
+      "expected": "decision D2 label; implementation status pending",
+      "history": "r1 retained only as historical",
+      "native_effect": false
+    },
+    {
+      "id": "permission-denied",
+      "condition": "requester role label without local owner permission",
+      "expected": "no private record, title, count, existence hint or native receipt",
+      "native_effect": false
+    },
+    {
+      "id": "wrong-scope",
+      "condition": "r2 reference presented by fictional-other-scope",
+      "expected": "no visibility or authority inherited; reference unavailable",
+      "native_effect": false
+    },
+    {
+      "id": "stale-source",
+      "condition": "r1 withdrawn/superseded and r2 requested",
+      "expected": "reject stale reference; retain historical version only in permitted scope, hold until exact version accepted",
+      "native_effect": false
+    },
+    {
+      "id": "correction",
+      "condition": "implementation unsupported until observed evidence",
+      "expected": "hold affected receipt, retain unrelated evidence; require candidate r3 and owner acceptance before projection",
+      "native_effect": false
+    }
+  ],
+  "unresolved_owner_contracts": "All handoffs and publication policies candidate-only; no actual external acceptance."
+}

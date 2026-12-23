@@ -1,0 +1,156 @@
+{
+  "format": "orkestra.environment-rehearsal-fixture/proposed-0.1",
+  "assignment": "E003",
+  "classification": "fictional_simulation",
+  "mandatory_rehearsal": "Multiple people plan a fictional outing; one opts out and another proposes a different date; no membership inference from following public interests.",
+  "model_order": [
+    "circle-coordination",
+    "interest-collections",
+    "small-events",
+    "contribution-follow-up"
+  ],
+  "inputs": {
+    "primary_scope": "outing-circle",
+    "independent_scope": "fictional-other-scope",
+    "baseline_revision": "r1",
+    "candidate_revision": "r2",
+    "change": "two outing dates proposed; member C opts out",
+    "exception": "date is not confirmed until remaining participants accept",
+    "private_field_categories": "personal reasons for opting out",
+    "candidate_projection": "confirmed date and opted-in roles only; no membership from follows",
+    "owner_contract_adopted": false,
+    "authorization_granted": false
+  },
+  "checkpoints": [
+    {
+      "model": "circle-coordination",
+      "record_id": "voluntary circle invitations",
+      "scope": "outing-circle/circle-coordination",
+      "prior_revision": "r1",
+      "candidate_revision": "r2",
+      "reviewer_role": "w085",
+      "accepting_role": "w010",
+      "visibility": "owner_local",
+      "review_requirement": "date is not confirmed until remaining participants accept",
+      "proposed_export": {
+        "reference_id": "circle-coordination/receipt-r2",
+        "scope": "outing-circle/circle-coordination",
+        "revision": "r2",
+        "simulated": true,
+        "native_effect": false,
+        "authorization_granted": false
+      }
+    },
+    {
+      "model": "interest-collections",
+      "record_id": "reading and art interests",
+      "scope": "outing-circle/interest-collections",
+      "prior_revision": "r1",
+      "candidate_revision": "r2",
+      "reviewer_role": "w084",
+      "accepting_role": "w014",
+      "visibility": "owner_local",
+      "review_requirement": "date is not confirmed until remaining participants accept",
+      "proposed_export": {
+        "reference_id": "interest-collections/receipt-r2",
+        "scope": "outing-circle/interest-collections",
+        "revision": "r2",
+        "simulated": true,
+        "native_effect": false,
+        "authorization_granted": false
+      }
+    },
+    {
+      "model": "small-events",
+      "record_id": "outing booking",
+      "scope": "outing-circle/small-events",
+      "prior_revision": "r1",
+      "candidate_revision": "r2",
+      "reviewer_role": "w090",
+      "accepting_role": "w085",
+      "visibility": "owner_local",
+      "review_requirement": "date is not confirmed until remaining participants accept",
+      "proposed_export": {
+        "reference_id": "small-events/receipt-r2",
+        "scope": "outing-circle/small-events",
+        "revision": "r2",
+        "simulated": true,
+        "native_effect": false,
+        "authorization_granted": false
+      }
+    },
+    {
+      "model": "contribution-follow-up",
+      "record_id": "contribution receipt",
+      "scope": "outing-circle/contribution-follow-up",
+      "prior_revision": "r1",
+      "candidate_revision": "r2",
+      "reviewer_role": "w010",
+      "accepting_role": "w086",
+      "visibility": "owner_local",
+      "review_requirement": "date is not confirmed until remaining participants accept",
+      "proposed_export": {
+        "reference_id": "contribution-follow-up/receipt-r2",
+        "scope": "outing-circle/contribution-follow-up",
+        "revision": "r2",
+        "simulated": true,
+        "native_effect": false,
+        "authorization_granted": false
+      }
+    }
+  ],
+  "proposed_inter_model_handoffs": [
+    {
+      "source": "circle-coordination",
+      "target": "interest-collections",
+      "receipt_ref": "circle-coordination/receipt-r2",
+      "acceptance": "proposed separate owner acceptance; no private payload and no native effect"
+    },
+    {
+      "source": "interest-collections",
+      "target": "small-events",
+      "receipt_ref": "interest-collections/receipt-r2",
+      "acceptance": "proposed separate owner acceptance; no private payload and no native effect"
+    },
+    {
+      "source": "small-events",
+      "target": "contribution-follow-up",
+      "receipt_ref": "small-events/receipt-r2",
+      "acceptance": "proposed separate owner acceptance; no private payload and no native effect"
+    }
+  ],
+  "expected_cases": [
+    {
+      "id": "happy-scope",
+      "condition": "matching scoped r2 evidence and simulated accepting-role approval",
+      "expected": "confirmed date and opted-in roles only; no membership from follows",
+      "history": "r1 retained only as historical",
+      "native_effect": false
+    },
+    {
+      "id": "permission-denied",
+      "condition": "requester role label without local owner permission",
+      "expected": "no private record, title, count, existence hint or native receipt",
+      "native_effect": false
+    },
+    {
+      "id": "wrong-scope",
+      "condition": "r2 reference presented by fictional-other-scope",
+      "expected": "no visibility or authority inherited; reference unavailable",
+      "native_effect": false
+    },
+    {
+      "id": "stale-source",
+      "condition": "r1 withdrawn/superseded and r2 requested",
+      "expected": "reject stale reference; retain historical version only in permitted scope, hold until exact version accepted",
+      "native_effect": false
+    },
+    {
+      "id": "correction",
+      "condition": "date is not confirmed until remaining participants accept",
+      "expected": "hold affected receipt, retain unrelated evidence; require candidate r3 and owner acceptance before projection",
+      "native_effect": false
+    }
+  ],
+  "unresolved_owner_contracts": "All handoffs and publication policies candidate-only; no actual external acceptance."
+}

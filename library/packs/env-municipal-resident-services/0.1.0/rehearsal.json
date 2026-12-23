@@ -1,0 +1,156 @@
+{
+  "format": "orkestra.environment-rehearsal-fixture/proposed-0.1",
+  "assignment": "E007",
+  "classification": "fictional_simulation",
+  "mandatory_rehearsal": "A service request is acknowledged, corrected and routed; contact details stay private; public response includes only approved scope.",
+  "model_order": [
+    "request-intake",
+    "service-eligibility-review",
+    "resident-accessibility",
+    "public-notices"
+  ],
+  "inputs": {
+    "primary_scope": "counter-queue-a",
+    "independent_scope": "fictional-other-scope",
+    "baseline_revision": "r1",
+    "candidate_revision": "r2",
+    "change": "two attachments replaced by three confirmed; wrong route corrected",
+    "exception": "unverified contact information held from publication",
+    "private_field_categories": "resident contact and eligibility note",
+    "candidate_projection": "corrected acknowledged receipt and approved scope only",
+    "owner_contract_adopted": false,
+    "authorization_granted": false
+  },
+  "checkpoints": [
+    {
+      "model": "request-intake",
+      "record_id": "resident ticket",
+      "scope": "counter-queue-a/request-intake",
+      "prior_revision": "r1",
+      "candidate_revision": "r2",
+      "reviewer_role": "w001",
+      "accepting_role": "w036",
+      "visibility": "owner_local",
+      "review_requirement": "unverified contact information held from publication",
+      "proposed_export": {
+        "reference_id": "request-intake/receipt-r2",
+        "scope": "counter-queue-a/request-intake",
+        "revision": "r2",
+        "simulated": true,
+        "native_effect": false,
+        "authorization_granted": false
+      }
+    },
+    {
+      "model": "service-eligibility-review",
+      "record_id": "service criteria record",
+      "scope": "counter-queue-a/service-eligibility-review",
+      "prior_revision": "r1",
+      "candidate_revision": "r2",
+      "reviewer_role": "w045",
+      "accepting_role": "w036",
+      "visibility": "owner_local",
+      "review_requirement": "unverified contact information held from publication",
+      "proposed_export": {
+        "reference_id": "service-eligibility-review/receipt-r2",
+        "scope": "counter-queue-a/service-eligibility-review",
+        "revision": "r2",
+        "simulated": true,
+        "native_effect": false,
+        "authorization_granted": false
+      }
+    },
+    {
+      "model": "resident-accessibility",
+      "record_id": "accessible service route",
+      "scope": "counter-queue-a/resident-accessibility",
+      "prior_revision": "r1",
+      "candidate_revision": "r2",
+      "reviewer_role": "w095",
+      "accepting_role": "w008",
+      "visibility": "owner_local",
+      "review_requirement": "unverified contact information held from publication",
+      "proposed_export": {
+        "reference_id": "resident-accessibility/receipt-r2",
+        "scope": "counter-queue-a/resident-accessibility",
+        "revision": "r2",
+        "simulated": true,
+        "native_effect": false,
+        "authorization_granted": false
+      }
+    },
+    {
+      "model": "public-notices",
+      "record_id": "approved response",
+      "scope": "counter-queue-a/public-notices",
+      "prior_revision": "r1",
+      "candidate_revision": "r2",
+      "reviewer_role": "w097",
+      "accepting_role": "w036",
+      "visibility": "owner_local",
+      "review_requirement": "unverified contact information held from publication",
+      "proposed_export": {
+        "reference_id": "public-notices/receipt-r2",
+        "scope": "counter-queue-a/public-notices",
+        "revision": "r2",
+        "simulated": true,
+        "native_effect": false,
+        "authorization_granted": false
+      }
+    }
+  ],
+  "proposed_inter_model_handoffs": [
+    {
+      "source": "request-intake",
+      "target": "service-eligibility-review",
+      "receipt_ref": "request-intake/receipt-r2",
+      "acceptance": "proposed separate owner acceptance; no private payload and no native effect"
+    },
+    {
+      "source": "service-eligibility-review",
+      "target": "resident-accessibility",
+      "receipt_ref": "service-eligibility-review/receipt-r2",
+      "acceptance": "proposed separate owner acceptance; no private payload and no native effect"
+    },
+    {
+      "source": "resident-accessibility",
+      "target": "public-notices",
+      "receipt_ref": "resident-accessibility/receipt-r2",
+      "acceptance": "proposed separate owner acceptance; no private payload and no native effect"
+    }
+  ],
+  "expected_cases": [
+    {
+      "id": "happy-scope",
+      "condition": "matching scoped r2 evidence and simulated accepting-role approval",
+      "expected": "corrected acknowledged receipt and approved scope only",
+      "history": "r1 retained only as historical",
+      "native_effect": false
+    },
+    {
+      "id": "permission-denied",
+      "condition": "requester role label without local owner permission",
+      "expected": "no private record, title, count, existence hint or native receipt",
+      "native_effect": false
+    },
+    {
+      "id": "wrong-scope",
+      "condition": "r2 reference presented by fictional-other-scope",
+      "expected": "no visibility or authority inherited; reference unavailable",
+      "native_effect": false
+    },
+    {
+      "id": "stale-source",
+      "condition": "r1 withdrawn/superseded and r2 requested",
+      "expected": "reject stale reference; retain historical version only in permitted scope, hold until exact version accepted",
+      "native_effect": false
+    },
+    {
+      "id": "correction",
+      "condition": "unverified contact information held from publication",
+      "expected": "hold affected receipt, retain unrelated evidence; require candidate r3 and owner acceptance before projection",
+      "native_effect": false
+    }
+  ],
+  "unresolved_owner_contracts": "All handoffs and publication policies candidate-only; no actual external acceptance."
+}

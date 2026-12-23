@@ -1,0 +1,677 @@
+{
+  "format": "orkestra.library-pack/1.0",
+  "pack_id": "env-municipal-resident-services",
+  "version": "0.1.0",
+  "status": "candidate_design_only",
+  "title": "Municipal resident services",
+  "description": "Resident requests, services front counter, accessible communication, correction and feedback. Fictional environment design with independent local owners and versioned evidence boundaries.",
+  "upstream_sha256": "b5185c6e79050a05210c9f7508c788d7708b186d7a8decb2b765a561a3228a8f",
+  "source_refs": [
+    "world:levis/levis-communications-citoyens",
+    "world:levis/levis-direction-generale",
+    "workflow:W036",
+    "workflow:W001",
+    "workflow:W045",
+    "workflow:W008",
+    "workflow:W095",
+    "workflow:W097",
+    "pattern:M03",
+    "pattern:M22",
+    "pattern:M38",
+    "pattern:M33",
+    "pattern:M26",
+    "pattern:M42",
+    "pattern:M39",
+    "pattern:M14",
+    "pattern:M58"
+  ],
+  "source_records": [],
+  "models": [
+    {
+      "id": "request-intake",
+      "title": "Request intake",
+      "summary": "Independent work boundary for resident ticket. Review a fictional scoped change; private source content stays with its owner. Unverified contact information held from publication.",
+      "facets": {
+        "spheres": [
+          "civic",
+          "institutional"
+        ],
+        "scales": [
+          "municipality"
+        ],
+        "domains": [
+          "request-intake",
+          "municipal-resident-services"
+        ],
+        "capabilities": [
+          "coordinate",
+          "verify",
+          "correct",
+          "follow"
+        ]
+      },
+      "roles": [
+        {
+          "id": "w036",
+          "title": "Public service counter clerk",
+          "workflow_refs": [
+            "workflow:W036"
+          ]
+        },
+        {
+          "id": "w001",
+          "title": "Resident",
+          "workflow_refs": [
+            "workflow:W001"
+          ]
+        }
+      ],
+      "source_refs": [
+        "world:levis/levis-communications-citoyens",
+        "world:levis/levis-direction-generale",
+        "workflow:W036",
+        "workflow:W001",
+        "pattern:M03",
+        "pattern:M22",
+        "pattern:M38",
+        "pattern:M33",
+        "pattern:M26",
+        "pattern:M42",
+        "pattern:M39",
+        "pattern:M14",
+        "pattern:M58"
+      ],
+      "dossiers": [
+        {
+          "id": "work-record",
+          "title": "Resident ticket",
+          "classification": "fictional",
+          "scope": "counter-queue-a/request-intake",
+          "question": "What does the revision change in the resident ticket, who may accept its scoped outcome, and what remains private?",
+          "source_refs": [],
+          "freshness": "not_applicable",
+          "review_on": null
+        }
+      ],
+      "scenarios": [
+        {
+          "id": "revision-rehearsal",
+          "title": "Review and revise resident ticket",
+          "classification": "fictional_simulation",
+          "trigger": "Fictional revision notification: two attachments replaced by three confirmed; wrong route corrected.",
+          "outcome": "One candidate receipt for resident ticket revision r2 is accepted within counter-queue-a/request-intake after review or remains explicitly held. Revision r1 is historical; no native effect.",
+          "steps": [
+            {
+              "id": "scope-record",
+              "role": "w036",
+              "pattern_ref": "pattern:M03",
+              "needs": [],
+              "action": "Specify the resident ticket for counter-queue-a, baseline revision r1, audience and accepting role. Require local owner mandate check.",
+              "proof": "request-intake/scope-r1: artifact=resident ticket, owner-role=w036, audience=counter-queue-a, revision=r1",
+              "scope": "counter-queue-a/request-intake"
+            },
+            {
+              "id": "review-source",
+              "role": "w001",
+              "pattern_ref": "pattern:M38",
+              "needs": [
+                "scope-record"
+              ],
+              "action": "Compare candidate revision r2 (two attachments replaced by three confirmed; wrong route corrected) with the r1 scope and source identity; preserve unresolved uncertainties.",
+              "proof": "request-intake/source-check-r2: scope match or hold; source version r2; reviewer=w001",
+              "scope": "counter-queue-a/request-intake"
+            },
+            {
+              "id": "record-impact",
+              "role": "w036",
+              "pattern_ref": "pattern:M22",
+              "needs": [
+                "scope-record"
+              ],
+              "action": "Record what changes in resident ticket and which other records it affects. Restrict resident contact and eligibility note to the local record owner.",
+              "proof": "request-intake/impact-r2: change, dependency impact, r1 history, restricted fields excluded from transfer",
+              "scope": "counter-queue-a/request-intake"
+            },
+            {
+              "id": "review-decision",
+              "role": "w001",
+              "pattern_ref": "pattern:M33",
+              "needs": [
+                "review-source",
+                "record-impact"
+              ],
+              "action": "Review the combined resident ticket evidence. If uncertainty persists, record the hold: unverified contact information held from publication. Do not silently authorize.",
+              "proof": "request-intake/review-r2: candidate accepted for scoped planning or held; reviewer role and reason",
+              "scope": "counter-queue-a/request-intake"
+            },
+            {
+              "id": "accept-receipt",
+              "role": "w036",
+              "pattern_ref": "pattern:M26",
+              "needs": [
+                "review-decision"
+              ],
+              "action": "If locally accepted, acknowledge exact resident ticket revision r2. Proposed handoff excludes resident contact and eligibility note. Otherwise leave pending until correction and explicit acceptance.",
+              "proof": "request-intake/receipt-r2: simulation scope, revision, review and status; not native approval",
+              "scope": "counter-queue-a/request-intake"
+            }
+          ],
+          "interruption": {
+            "before": "review-decision",
+            "owner": "w001",
+            "condition": "unverified contact information held from publication",
+            "recovery": "Hold resident ticket in the affected scope; request the owner check, correct with a successor version if needed, and require new review and acceptance. Other scopes remain unchanged.",
+            "proof": "request-intake/exception: scope, prior/revised version, discrepancy, correction evidence and review status"
+          }
+        }
+      ]
+    },
+    {
+      "id": "service-eligibility-review",
+      "title": "Service eligibility review",
+      "summary": "Independent work boundary for service criteria record. Review a fictional scoped change; private source content stays with its owner. Unverified contact information held from publication.",
+      "facets": {
+        "spheres": [
+          "civic",
+          "institutional"
+        ],
+        "scales": [
+          "municipality"
+        ],
+        "domains": [
+          "service-eligibility-review",
+          "municipal-resident-services"
+        ],
+        "capabilities": [
+          "coordinate",
+          "verify",
+          "correct",
+          "follow"
+        ]
+      },
+      "roles": [
+        {
+          "id": "w036",
+          "title": "Public service counter clerk",
+          "workflow_refs": [
+            "workflow:W036"
+          ]
+        },
+        {
+          "id": "w045",
+          "title": "Customer service representative",
+          "workflow_refs": [
+            "workflow:W045"
+          ]
+        }
+      ],
+      "source_refs": [
+        "world:levis/levis-communications-citoyens",
+        "world:levis/levis-direction-generale",
+        "workflow:W036",
+        "workflow:W045",
+        "pattern:M03",
+        "pattern:M22",
+        "pattern:M38",
+        "pattern:M33",
+        "pattern:M26",
+        "pattern:M42",
+        "pattern:M39",
+        "pattern:M14",
+        "pattern:M58"
+      ],
+      "dossiers": [
+        {
+          "id": "work-record",
+          "title": "Service criteria record",
+          "classification": "fictional",
+          "scope": "counter-queue-a/service-eligibility-review",
+          "question": "What does the revision change in the service criteria record, who may accept its scoped outcome, and what remains private?",
+          "source_refs": [],
+          "freshness": "not_applicable",
+          "review_on": null
+        }
+      ],
+      "scenarios": [
+        {
+          "id": "revision-rehearsal",
+          "title": "Review and revise service criteria record",
+          "classification": "fictional_simulation",
+          "trigger": "Fictional revision notification: two attachments replaced by three confirmed; wrong route corrected.",
+          "outcome": "One candidate receipt for service criteria record revision r2 is accepted within counter-queue-a/service-eligibility-review after review or remains explicitly held. Revision r1 is historical; no native effect.",
+          "steps": [
+            {
+              "id": "scope-record",
+              "role": "w036",
+              "pattern_ref": "pattern:M03",
+              "needs": [],
+              "action": "Specify the service criteria record for counter-queue-a, baseline revision r1, audience and accepting role. Require local owner mandate check.",
+              "proof": "service-eligibility-review/scope-r1: artifact=service criteria record, owner-role=w036, audience=counter-queue-a, revision=r1",
+              "scope": "counter-queue-a/service-eligibility-review"
+            },
+            {
+              "id": "review-source",
+              "role": "w045",
+              "pattern_ref": "pattern:M38",
+              "needs": [
+                "scope-record"
+              ],
+              "action": "Compare candidate revision r2 (two attachments replaced by three confirmed; wrong route corrected) with the r1 scope and source identity; preserve unresolved uncertainties.",
+              "proof": "service-eligibility-review/source-check-r2: scope match or hold; source version r2; reviewer=w045",
+              "scope": "counter-queue-a/service-eligibility-review"
+            },
+            {
+              "id": "record-impact",
+              "role": "w036",
+              "pattern_ref": "pattern:M22",
+              "needs": [
+                "scope-record"
+              ],
+              "action": "Record what changes in service criteria record and which other records it affects. Restrict resident contact and eligibility note to the local record owner.",
+              "proof": "service-eligibility-review/impact-r2: change, dependency impact, r1 history, restricted fields excluded from transfer",
+              "scope": "counter-queue-a/service-eligibility-review"
+            },
+            {
+              "id": "review-decision",
+              "role": "w045",
+              "pattern_ref": "pattern:M33",
+              "needs": [
+                "review-source",
+                "record-impact"
+              ],
+              "action": "Review the combined service criteria record evidence. If uncertainty persists, record the hold: unverified contact information held from publication. Do not silently authorize.",
+              "proof": "service-eligibility-review/review-r2: candidate accepted for scoped planning or held; reviewer role and reason",
+              "scope": "counter-queue-a/service-eligibility-review"
+            },
+            {
+              "id": "accept-receipt",
+              "role": "w036",
+              "pattern_ref": "pattern:M26",
+              "needs": [
+                "review-decision"
+              ],
+              "action": "If locally accepted, acknowledge exact service criteria record revision r2. Proposed handoff excludes resident contact and eligibility note. Otherwise leave pending until correction and explicit acceptance.",
+              "proof": "service-eligibility-review/receipt-r2: simulation scope, revision, review and status; not native approval",
+              "scope": "counter-queue-a/service-eligibility-review"
+            }
+          ],
+          "interruption": {
+            "before": "review-decision",
+            "owner": "w045",
+            "condition": "unverified contact information held from publication",
+            "recovery": "Hold service criteria record in the affected scope; request the owner check, correct with a successor version if needed, and require new review and acceptance. Other scopes remain unchanged.",
+            "proof": "service-eligibility-review/exception: scope, prior/revised version, discrepancy, correction evidence and review status"
+          }
+        }
+      ]
+    },
+    {
+      "id": "resident-accessibility",
+      "title": "Resident accessibility",
+      "summary": "Independent work boundary for accessible service route. Review a fictional scoped change; private source content stays with its owner. Unverified contact information held from publication.",
+      "facets": {
+        "spheres": [
+          "civic",
+          "institutional"
+        ],
+        "scales": [
+          "municipality"
+        ],
+        "domains": [
+          "resident-accessibility",
+          "municipal-resident-services"
+        ],
+        "capabilities": [
+          "coordinate",
+          "verify",
+          "correct",
+          "follow"
+        ]
+      },
+      "roles": [
+        {
+          "id": "w008",
+          "title": "Public transit rider",
+          "workflow_refs": [
+            "workflow:W008"
+          ]
+        },
+        {
+          "id": "w095",
+          "title": "IT support technician",
+          "workflow_refs": [
+            "workflow:W095"
+          ]
+        }
+      ],
+      "source_refs": [
+        "world:levis/levis-communications-citoyens",
+        "world:levis/levis-direction-generale",
+        "workflow:W008",
+        "workflow:W095",
+        "pattern:M03",
+        "pattern:M22",
+        "pattern:M38",
+        "pattern:M33",
+        "pattern:M26",
+        "pattern:M42",
+        "pattern:M39",
+        "pattern:M14",
+        "pattern:M58"
+      ],
+      "dossiers": [
+        {
+          "id": "work-record",
+          "title": "Accessible service route",
+          "classification": "fictional",
+          "scope": "counter-queue-a/resident-accessibility",
+          "question": "What does the revision change in the accessible service route, who may accept its scoped outcome, and what remains private?",
+          "source_refs": [],
+          "freshness": "not_applicable",
+          "review_on": null
+        }
+      ],
+      "scenarios": [
+        {
+          "id": "revision-rehearsal",
+          "title": "Review and revise accessible service route",
+          "classification": "fictional_simulation",
+          "trigger": "Fictional revision notification: two attachments replaced by three confirmed; wrong route corrected.",
+          "outcome": "One candidate receipt for accessible service route revision r2 is accepted within counter-queue-a/resident-accessibility after review or remains explicitly held. Revision r1 is historical; no native effect.",
+          "steps": [
+            {
+              "id": "scope-record",
+              "role": "w008",
+              "pattern_ref": "pattern:M03",
+              "needs": [],
+              "action": "Specify the accessible service route for counter-queue-a, baseline revision r1, audience and accepting role. Require local owner mandate check.",
+              "proof": "resident-accessibility/scope-r1: artifact=accessible service route, owner-role=w008, audience=counter-queue-a, revision=r1",
+              "scope": "counter-queue-a/resident-accessibility"
+            },
+            {
+              "id": "review-source",
+              "role": "w095",
+              "pattern_ref": "pattern:M38",
+              "needs": [
+                "scope-record"
+              ],
+              "action": "Compare candidate revision r2 (two attachments replaced by three confirmed; wrong route corrected) with the r1 scope and source identity; preserve unresolved uncertainties.",
+              "proof": "resident-accessibility/source-check-r2: scope match or hold; source version r2; reviewer=w095",
+              "scope": "counter-queue-a/resident-accessibility"
+            },
+            {
+              "id": "record-impact",
+              "role": "w008",
+              "pattern_ref": "pattern:M22",
+              "needs": [
+                "scope-record"
+              ],
+              "action": "Record what changes in accessible service route and which other records it affects. Restrict resident contact and eligibility note to the local record owner.",
+              "proof": "resident-accessibility/impact-r2: change, dependency impact, r1 history, restricted fields excluded from transfer",
+              "scope": "counter-queue-a/resident-accessibility"
+            },
+            {
+              "id": "review-decision",
+              "role": "w095",
+              "pattern_ref": "pattern:M33",
+              "needs": [
+                "review-source",
+                "record-impact"
+              ],
+              "action": "Review the combined accessible service route evidence. If uncertainty persists, record the hold: unverified contact information held from publication. Do not silently authorize.",
+              "proof": "resident-accessibility/review-r2: candidate accepted for scoped planning or held; reviewer role and reason",
+              "scope": "counter-queue-a/resident-accessibility"
+            },
+            {
+              "id": "accept-receipt",
+              "role": "w008",
+              "pattern_ref": "pattern:M26",
+              "needs": [
+                "review-decision"
+              ],
+              "action": "If locally accepted, acknowledge exact accessible service route revision r2. Proposed handoff excludes resident contact and eligibility note. Otherwise leave pending until correction and explicit acceptance.",
+              "proof": "resident-accessibility/receipt-r2: simulation scope, revision, review and status; not native approval",
+              "scope": "counter-queue-a/resident-accessibility"
+            }
+          ],
+          "interruption": {
+            "before": "review-decision",
+            "owner": "w095",
+            "condition": "unverified contact information held from publication",
+            "recovery": "Hold accessible service route in the affected scope; request the owner check, correct with a successor version if needed, and require new review and acceptance. Other scopes remain unchanged.",
+            "proof": "resident-accessibility/exception: scope, prior/revised version, discrepancy, correction evidence and review status"
+          }
+        }
+      ]
+    },
+    {
+      "id": "public-notices",
+      "title": "Public notices",
+      "summary": "Independent work boundary for approved response. Review a fictional scoped change; private source content stays with its owner. Unverified contact information held from publication.",
+      "facets": {
+        "spheres": [
+          "civic",
+          "institutional"
+        ],
+        "scales": [
+          "municipality"
+        ],
+        "domains": [
+          "public-notices",
+          "municipal-resident-services"
+        ],
+        "capabilities": [
+          "coordinate",
+          "verify",
+          "correct",
+          "follow"
+        ]
+      },
+      "roles": [
+        {
+          "id": "w036",
+          "title": "Public service counter clerk",
+          "workflow_refs": [
+            "workflow:W036"
+          ]
+        },
+        {
+          "id": "w097",
+          "title": "Records officer",
+          "workflow_refs": [
+            "workflow:W097"
+          ]
+        }
+      ],
+      "source_refs": [
+        "world:levis/levis-communications-citoyens",
+        "world:levis/levis-direction-generale",
+        "workflow:W036",
+        "workflow:W097",
+        "pattern:M03",
+        "pattern:M22",
+        "pattern:M38",
+        "pattern:M33",
+        "pattern:M26",
+        "pattern:M42",
+        "pattern:M39",
+        "pattern:M14",
+        "pattern:M58"
+      ],
+      "dossiers": [
+        {
+          "id": "work-record",
+          "title": "Approved response",
+          "classification": "fictional",
+          "scope": "counter-queue-a/public-notices",
+          "question": "What does the revision change in the approved response, who may accept its scoped outcome, and what remains private?",
+          "source_refs": [],
+          "freshness": "not_applicable",
+          "review_on": null
+        },
+        {
+          "id": "exception-review",
+          "title": "Public notices: correction and exception record",
+          "classification": "fictional",
+          "scope": "counter-queue-a/public-notices",
+          "question": "What evidence permits recovery from this hold: unverified contact information held from publication? Which prior version stays historical?",
+          "source_refs": [],
+          "freshness": "not_applicable",
+          "review_on": null
+        }
+      ],
+      "scenarios": [
+        {
+          "id": "revision-rehearsal",
+          "title": "Review and revise approved response",
+          "classification": "fictional_simulation",
+          "trigger": "Fictional revision notification: two attachments replaced by three confirmed; wrong route corrected.",
+          "outcome": "One candidate receipt for approved response revision r2 is accepted within counter-queue-a/public-notices after review or remains explicitly held. Revision r1 is historical; no native effect.",
+          "steps": [
+            {
+              "id": "scope-record",
+              "role": "w036",
+              "pattern_ref": "pattern:M03",
+              "needs": [],
+              "action": "Specify the approved response for counter-queue-a, baseline revision r1, audience and accepting role. Require local owner mandate check.",
+              "proof": "public-notices/scope-r1: artifact=approved response, owner-role=w036, audience=counter-queue-a, revision=r1",
+              "scope": "counter-queue-a/public-notices"
+            },
+            {
+              "id": "review-source",
+              "role": "w097",
+              "pattern_ref": "pattern:M38",
+              "needs": [
+                "scope-record"
+              ],
+              "action": "Compare candidate revision r2 (two attachments replaced by three confirmed; wrong route corrected) with the r1 scope and source identity; preserve unresolved uncertainties.",
+              "proof": "public-notices/source-check-r2: scope match or hold; source version r2; reviewer=w097",
+              "scope": "counter-queue-a/public-notices"
+            },
+            {
+              "id": "record-impact",
+              "role": "w036",
+              "pattern_ref": "pattern:M22",
+              "needs": [
+                "scope-record"
+              ],
+              "action": "Record what changes in approved response and which other records it affects. Restrict resident contact and eligibility note to the local record owner.",
+              "proof": "public-notices/impact-r2: change, dependency impact, r1 history, restricted fields excluded from transfer",
+              "scope": "counter-queue-a/public-notices"
+            },
+            {
+              "id": "review-decision",
+              "role": "w097",
+              "pattern_ref": "pattern:M33",
+              "needs": [
+                "review-source",
+                "record-impact"
+              ],
+              "action": "Review the combined approved response evidence. If uncertainty persists, record the hold: unverified contact information held from publication. Do not silently authorize.",
+              "proof": "public-notices/review-r2: candidate accepted for scoped planning or held; reviewer role and reason",
+              "scope": "counter-queue-a/public-notices"
+            },
+            {
+              "id": "accept-receipt",
+              "role": "w036",
+              "pattern_ref": "pattern:M26",
+              "needs": [
+                "review-decision"
+              ],
+              "action": "If locally accepted, acknowledge exact approved response revision r2. Proposed handoff excludes resident contact and eligibility note. Otherwise leave pending until correction and explicit acceptance.",
+              "proof": "public-notices/receipt-r2: simulation scope, revision, review and status; not native approval",
+              "scope": "counter-queue-a/public-notices"
+            }
+          ],
+          "interruption": {
+            "before": "review-decision",
+            "owner": "w097",
+            "condition": "unverified contact information held from publication",
+            "recovery": "Hold approved response in the affected scope; request the owner check, correct with a successor version if needed, and require new review and acceptance. Other scopes remain unchanged.",
+            "proof": "public-notices/exception: scope, prior/revised version, discrepancy, correction evidence and review status"
+          }
+        }
+      ]
+    }
+  ],
+  "recipes": [
+    {
+      "id": "lean-starter",
+      "title": "Lean starter — entry and review",
+      "summary": "Fictional local work composition; roles, owners and scope remain distinct; no access granted.",
+      "worlds": [
+        {
+          "key": "request-intake",
+          "model": "request-intake"
+        },
+        {
+          "key": "service-eligibility-review",
+          "model": "service-eligibility-review"
+        }
+      ],
+      "default_world": "request-intake",
+      "relations": [
+        {
+          "from": "service-eligibility-review",
+          "to": "request-intake",
+          "type": "references",
+          "purpose": "Service eligibility review refers to a proposed version-pinned Request intake output after separate owner review; not a read grant."
+        }
+      ],
+      "parameters": [
+        "organization",
+        "territory",
+        "language"
+      ]
+    },
+    {
+      "id": "full-environment",
+      "title": "Full multi-role environment",
+      "summary": "Fictional local work composition; roles, owners and scope remain distinct; no access granted.",
+      "worlds": [
+        {
+          "key": "request-intake",
+          "model": "request-intake"
+        },
+        {
+          "key": "service-eligibility-review",
+          "model": "service-eligibility-review"
+        },
+        {
+          "key": "resident-accessibility",
+          "model": "resident-accessibility"
+        },
+        {
+          "key": "public-notices",
+          "model": "public-notices"
+        }
+      ],
+      "default_world": "request-intake",
+      "relations": [
+        {
+          "from": "service-eligibility-review",
+          "to": "request-intake",
+          "type": "references",
+          "purpose": "Service eligibility review refers to a proposed version-pinned Request intake output after separate owner review; not a read grant."
+        },
+        {
+          "from": "resident-accessibility",
+          "to": "service-eligibility-review",
+          "type": "references",
+          "purpose": "Resident accessibility refers to a proposed version-pinned Service eligibility review output after separate owner review; not a read grant."
+        },
+        {
+          "from": "public-notices",
+          "to": "resident-accessibility",
+          "type": "references",
+          "purpose": "Public notices refers to a proposed version-pinned Resident accessibility output after separate owner review; not a read grant."
+        }
+      ],
+      "parameters": [
+        "organization",
+        "territory",
+        "language"
+      ]
+    }
+  ]
+}

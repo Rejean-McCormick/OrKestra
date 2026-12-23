@@ -1,0 +1,461 @@
+{
+  "assignment": "P003",
+  "slug": "model-graph",
+  "version": "0.1.0",
+  "operations": {
+    "resolve_graph": {
+      "request": {
+        "type": "object",
+        "properties": {
+          "nodes": {
+            "type": "array",
+            "maxItems": 200,
+            "items": {
+              "type": "object",
+              "properties": {
+                "id": {
+                  "type": "string",
+                  "pattern": "^[a-z][a-z0-9-]{0,63}$"
+                },
+                "scope": {
+                  "type": "string",
+                  "pattern": "^[a-z][a-z0-9-]{0,63}$"
+                },
+                "version": {
+                  "type": "string",
+                  "pattern": "^[0-9]+\\.[0-9]+\\.[0-9]+$"
+                },
+                "digest": {
+                  "type": "string",
+                  "pattern": "^[a-f0-9]{64}$"
+                }
+              },
+              "required": [
+                "id",
+                "scope",
+                "version",
+                "digest"
+              ],
+              "additionalProperties": false
+            }
+          },
+          "edges": {
+            "type": "array",
+            "maxItems": 200,
+            "items": {
+              "type": "object",
+              "properties": {
+                "source": {
+                  "type": "string",
+                  "pattern": "^[a-z][a-z0-9-]{0,63}$"
+                },
+                "target": {
+                  "type": "string",
+                  "pattern": "^[a-z][a-z0-9-]{0,63}$"
+                },
+                "kind": {
+                  "enum": [
+                    "depends_on",
+                    "reference"
+                  ]
+                },
+                "version": {
+                  "type": "string",
+                  "pattern": "^[0-9]+\\.[0-9]+\\.[0-9]+$"
+                },
+                "digest": {
+                  "type": "string",
+                  "pattern": "^[a-f0-9]{64}$"
+                }
+              },
+              "required": [
+                "source",
+                "target",
+                "kind",
+                "version",
+                "digest"
+              ],
+              "additionalProperties": false
+            }
+          }
+        },
+        "required": [
+          "nodes",
+          "edges"
+        ],
+        "additionalProperties": false
+      },
+      "result": {
+        "type": "object",
+        "properties": {
+          "order": {
+            "type": "array",
+            "maxItems": 200,
+            "items": {
+              "type": "string",
+              "pattern": "^[a-z][a-z0-9-]{0,63}$"
+            }
+          },
+          "edges": {
+            "type": "array",
+            "maxItems": 200,
+            "items": {
+              "type": "object",
+              "properties": {
+                "source": {
+                  "type": "string",
+                  "pattern": "^[a-z][a-z0-9-]{0,63}$"
+                },
+                "target": {
+                  "type": "string",
+                  "pattern": "^[a-z][a-z0-9-]{0,63}$"
+                },
+                "kind": {
+                  "enum": [
+                    "depends_on",
+                    "reference"
+                  ]
+                },
+                "version": {
+                  "type": "string",
+                  "pattern": "^[0-9]+\\.[0-9]+\\.[0-9]+$"
+                },
+                "digest": {
+                  "type": "string",
+                  "pattern": "^[a-f0-9]{64}$"
+                }
+              },
+              "required": [
+                "source",
+                "target",
+                "kind",
+                "version",
+                "digest"
+              ],
+              "additionalProperties": false
+            }
+          }
+        },
+        "required": [
+          "order",
+          "edges"
+        ],
+        "additionalProperties": false
+      }
+    },
+    "check_compatibility": {
+      "request": {
+        "type": "object",
+        "properties": {
+          "nodes": {
+            "type": "array",
+            "maxItems": 200,
+            "items": {
+              "type": "object",
+              "properties": {
+                "id": {
+                  "type": "string",
+                  "pattern": "^[a-z][a-z0-9-]{0,63}$"
+                },
+                "scope": {
+                  "type": "string",
+                  "pattern": "^[a-z][a-z0-9-]{0,63}$"
+                },
+                "version": {
+                  "type": "string",
+                  "pattern": "^[0-9]+\\.[0-9]+\\.[0-9]+$"
+                },
+                "digest": {
+                  "type": "string",
+                  "pattern": "^[a-f0-9]{64}$"
+                }
+              },
+              "required": [
+                "id",
+                "scope",
+                "version",
+                "digest"
+              ],
+              "additionalProperties": false
+            }
+          },
+          "edges": {
+            "type": "array",
+            "maxItems": 200,
+            "items": {
+              "type": "object",
+              "properties": {
+                "source": {
+                  "type": "string",
+                  "pattern": "^[a-z][a-z0-9-]{0,63}$"
+                },
+                "target": {
+                  "type": "string",
+                  "pattern": "^[a-z][a-z0-9-]{0,63}$"
+                },
+                "kind": {
+                  "enum": [
+                    "depends_on",
+                    "reference"
+                  ]
+                },
+                "version": {
+                  "type": "string",
+                  "pattern": "^[0-9]+\\.[0-9]+\\.[0-9]+$"
+                },
+                "digest": {
+                  "type": "string",
+                  "pattern": "^[a-f0-9]{64}$"
+                }
+              },
+              "required": [
+                "source",
+                "target",
+                "kind",
+                "version",
+                "digest"
+              ],
+              "additionalProperties": false
+            }
+          }
+        },
+        "required": [
+          "nodes",
+          "edges"
+        ],
+        "additionalProperties": false
+      },
+      "result": {
+        "type": "object",
+        "properties": {
+          "compatible": {
+            "type": "boolean"
+          },
+          "conflicts": {
+            "type": "array",
+            "maxItems": 200,
+            "items": {
+              "type": "string",
+              "minLength": 1,
+              "maxLength": 300
+            }
+          }
+        },
+        "required": [
+          "compatible",
+          "conflicts"
+        ],
+        "additionalProperties": false
+      }
+    },
+    "impact_preview": {
+      "request": {
+        "type": "object",
+        "properties": {
+          "nodes": {
+            "type": "array",
+            "maxItems": 200,
+            "items": {
+              "type": "object",
+              "properties": {
+                "id": {
+                  "type": "string",
+                  "pattern": "^[a-z][a-z0-9-]{0,63}$"
+                },
+                "scope": {
+                  "type": "string",
+                  "pattern": "^[a-z][a-z0-9-]{0,63}$"
+                },
+                "version": {
+                  "type": "string",
+                  "pattern": "^[0-9]+\\.[0-9]+\\.[0-9]+$"
+                },
+                "digest": {
+                  "type": "string",
+                  "pattern": "^[a-f0-9]{64}$"
+                }
+              },
+              "required": [
+                "id",
+                "scope",
+                "version",
+                "digest"
+              ],
+              "additionalProperties": false
+            }
+          },
+          "edges": {
+            "type": "array",
+            "maxItems": 200,
+            "items": {
+              "type": "object",
+              "properties": {
+                "source": {
+                  "type": "string",
+                  "pattern": "^[a-z][a-z0-9-]{0,63}$"
+                },
+                "target": {
+                  "type": "string",
+                  "pattern": "^[a-z][a-z0-9-]{0,63}$"
+                },
+                "kind": {
+                  "enum": [
+                    "depends_on",
+                    "reference"
+                  ]
+                },
+                "version": {
+                  "type": "string",
+                  "pattern": "^[0-9]+\\.[0-9]+\\.[0-9]+$"
+                },
+                "digest": {
+                  "type": "string",
+                  "pattern": "^[a-f0-9]{64}$"
+                }
+              },
+              "required": [
+                "source",
+                "target",
+                "kind",
+                "version",
+                "digest"
+              ],
+              "additionalProperties": false
+            }
+          },
+          "changed": {
+            "type": "string",
+            "pattern": "^[a-z][a-z0-9-]{0,63}$"
+          }
+        },
+        "required": [
+          "nodes",
+          "edges",
+          "changed"
+        ],
+        "additionalProperties": false
+      },
+      "result": {
+        "type": "object",
+        "properties": {
+          "affected": {
+            "type": "array",
+            "maxItems": 200,
+            "items": {
+              "type": "string",
+              "pattern": "^[a-z][a-z0-9-]{0,63}$"
+            }
+          }
+        },
+        "required": [
+          "affected"
+        ],
+        "additionalProperties": false
+      }
+    }
+  },
+  "ports": {
+    "P001": "Future trusted admitted-node resolution; not used in self-contained graph preview.",
+    "P015": "Future pinned-node review port; not called in local graph calculations."
+  },
+  "owner_references": [
+    {
+      "owner": "Kristal-Framework",
+      "capability_id": "kristal-framework.semantic-contract",
+      "source_archive": "Kristal-Framework_Code_snapshot.zip",
+      "evidence": [
+        {
+          "locator": "docs/08_AUTHORITY_PROVENANCE_AND_TRUST.md",
+          "sha256": "3f39a7a8ad68b1a8ddc80060255d8e4f9f6fc13fe9b36c25e545b006aeaa10ce"
+        },
+        {
+          "locator": "contracts/v11-compatibility-lock.json",
+          "sha256": "32acab1d998b75c591e3f047494ed053b408c7f29d2de3dc2e2a3ee12e02a1fe"
+        }
+      ],
+      "evidence_level": "verified_source_bytes_only",
+      "native_contract_version": null,
+      "native_contract_digest": null,
+      "permission_prerequisite": "Separate owner review and app-local authorization",
+      "mode": "reference / unresolved handoff",
+      "boundary": "v11 is draft; use exact adopted profile; no truth mutation."
+    },
+    {
+      "owner": "Konstellation",
+      "capability_id": "konstellation.native-knowledge-view",
+      "source_archive": "Konstellation_Code_snapshot.zip",
+      "evidence": [
+        {
+          "locator": "docs/CURRENT_NATIVE_ML6.md",
+          "sha256": "cbb2f8ee29ffccb8743c4514a04db28206c88fdf5bdbeb0602f7abd7a3020eeb"
+        }
+      ],
+      "evidence_level": "verified_source_bytes_only",
+      "native_contract_version": null,
+      "native_contract_digest": null,
+      "permission_prerequisite": "Separate owner review and app-local authorization",
+      "mode": "reference / unresolved handoff",
+      "boundary": "Private native ML6 reader; do not infer graph from unsupported artifacts."
+    },
+    {
+      "owner": "kOA-Digital-Ecosystem",
+      "capability_id": "koa-digital-ecosystem.owner-contract-map",
+      "source_archive": "kOA-Digital-Ecosystem_Code_snapshot.zip",
+      "evidence": [
+        {
+          "locator": "docs/2-Technical-Reference/10-system/authority-map.md",
+          "sha256": "8524b0a3e418dd22c1facbefe6c2f8f4d32a7d675723fd159c070bd7cc3103a8"
+        },
+        {
+          "locator": "docs/inventory/GRAPH_REGISTRY.md",
+          "sha256": "42de6a36d88fb740b9396853a40f3504acda2a65445ba9bc51c8e182ab20dc00"
+        },
+        {
+          "locator": "docs/inventory/repositories.json",
+          "sha256": "8e1d959d77195a3961add978765bb7bdba9e9736d501b63eab2daa2840634f07"
+        }
+      ],
+      "evidence_level": "verified_source_bytes_only",
+      "native_contract_version": null,
+      "native_contract_digest": null,
+      "permission_prerequisite": "Separate owner review and app-local authorization",
+      "mode": "reference / unresolved handoff",
+      "boundary": "C0 authority registry, not active deployment catalog."
+    },
+    {
+      "owner": "kOA-Graph",
+      "capability_id": "koa-graph.architecture-view",
+      "source_archive": "kOA-Graph_Code_snapshot.zip",
+      "evidence": [
+        {
+          "locator": "README.md",
+          "sha256": "e7f98b2d0018a7a8b555132816659eabbea68a0b858db8a3b637343d4f5376a6"
+        }
+      ],
+      "evidence_level": "verified_source_bytes_only",
+      "native_contract_version": null,
+      "native_contract_digest": null,
+      "permission_prerequisite": "Separate owner review and app-local authorization",
+      "mode": "reference / unresolved handoff",
+      "boundary": "Read-only public C0 projection not runtime registry."
+    }
+  ],
+  "state_ownership": "Design graph validates concrete version/digest on edges; given graph only, no implicit identity, no owner graph read. I003 can inject P001/P015 to resolve admitted nodes.",
+  "failure_cases": [
+    "malformed request",
+    "dependency unavailable",
+    "pin or scoped policy mismatch"
+  ],
+  "fixture_paths": [
+    "fixtures/request-check_compatibility.json",
+    "fixtures/request-impact_preview.json",
+    "fixtures/request-malformed.json",
+    "fixtures/request-resolve_graph.json",
+    "fixtures/result-check_compatibility.json",
+    "fixtures/result-impact_preview.json",
+    "fixtures/result-malformed.json",
+    "fixtures/result-resolve_graph.json"
+  ],
+  "native_effect": false,
+  "simulation_only": true
+}

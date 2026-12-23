@@ -1,0 +1,281 @@
+{
+  "assignment": "P010",
+  "slug": "publications",
+  "version": "0.1.0",
+  "operations": {
+    "register_reference": {
+      "request": {
+        "type": "object",
+        "properties": {
+          "scope": {
+            "type": "string",
+            "pattern": "^[a-z][a-z0-9-]{0,63}$"
+          },
+          "subject": {
+            "type": "string",
+            "pattern": "^[a-z][a-z0-9-]{0,63}$"
+          },
+          "ref": {
+            "type": "string",
+            "pattern": "^[a-z][a-z0-9-]{0,63}$"
+          },
+          "version": {
+            "type": "string",
+            "pattern": "^[0-9]+\\.[0-9]+\\.[0-9]+$"
+          },
+          "digest": {
+            "type": "string",
+            "pattern": "^[a-f0-9]{64}$"
+          },
+          "supersedes": {
+            "anyOf": [
+              {
+                "type": "string",
+                "pattern": "^[0-9]+\\.[0-9]+\\.[0-9]+$"
+              },
+              {
+                "type": "null"
+              }
+            ]
+          }
+        },
+        "required": [
+          "scope",
+          "subject",
+          "ref",
+          "version",
+          "digest",
+          "supersedes"
+        ],
+        "additionalProperties": false
+      },
+      "result": {
+        "type": "object",
+        "properties": {
+          "reference": {
+            "type": "object",
+            "maxProperties": 200
+          },
+          "idempotent": {
+            "type": "boolean"
+          }
+        },
+        "required": [
+          "reference",
+          "idempotent"
+        ],
+        "additionalProperties": false
+      }
+    },
+    "get_revision": {
+      "request": {
+        "type": "object",
+        "properties": {
+          "scope": {
+            "type": "string",
+            "pattern": "^[a-z][a-z0-9-]{0,63}$"
+          },
+          "subject": {
+            "type": "string",
+            "pattern": "^[a-z][a-z0-9-]{0,63}$"
+          },
+          "ref": {
+            "type": "string",
+            "pattern": "^[a-z][a-z0-9-]{0,63}$"
+          },
+          "version": {
+            "type": "string",
+            "pattern": "^[0-9]+\\.[0-9]+\\.[0-9]+$"
+          },
+          "digest": {
+            "type": "string",
+            "pattern": "^[a-f0-9]{64}$"
+          }
+        },
+        "required": [
+          "scope",
+          "subject",
+          "ref",
+          "version",
+          "digest"
+        ],
+        "additionalProperties": false
+      },
+      "result": {
+        "type": "object",
+        "properties": {
+          "reference": {
+            "type": "object",
+            "maxProperties": 200
+          }
+        },
+        "required": [
+          "reference"
+        ],
+        "additionalProperties": false
+      }
+    },
+    "revoke_projection": {
+      "request": {
+        "type": "object",
+        "properties": {
+          "scope": {
+            "type": "string",
+            "pattern": "^[a-z][a-z0-9-]{0,63}$"
+          },
+          "subject": {
+            "type": "string",
+            "pattern": "^[a-z][a-z0-9-]{0,63}$"
+          },
+          "ref": {
+            "type": "string",
+            "pattern": "^[a-z][a-z0-9-]{0,63}$"
+          },
+          "version": {
+            "type": "string",
+            "pattern": "^[0-9]+\\.[0-9]+\\.[0-9]+$"
+          },
+          "digest": {
+            "type": "string",
+            "pattern": "^[a-f0-9]{64}$"
+          }
+        },
+        "required": [
+          "scope",
+          "subject",
+          "ref",
+          "version",
+          "digest"
+        ],
+        "additionalProperties": false
+      },
+      "result": {
+        "type": "object",
+        "properties": {
+          "revoked": {
+            "type": "boolean"
+          }
+        },
+        "required": [
+          "revoked"
+        ],
+        "additionalProperties": false
+      }
+    }
+  },
+  "ports": {
+    "P009": "Exact scoped ref/version/digest policy receipt.",
+    "P015": "action,record -> exact record, state, lineage_valid, revoked. Store enforces immutable revision and scoped revocation; candidate-only."
+  },
+  "owner_references": [
+    {
+      "owner": "Konnaxion",
+      "capability_id": "konnaxion.civic-context",
+      "source_archive": "Konnaxion_Code_snapshot.zip",
+      "evidence": [
+        {
+          "locator": "README.md",
+          "sha256": "a0638151b1ae8073e6ebccc16b0edad2e3eeb94b1255e961b4d62587423b966a"
+        }
+      ],
+      "evidence_level": "verified_source_bytes_only",
+      "native_contract_version": null,
+      "native_contract_digest": null,
+      "permission_prerequisite": "Separate owner review and app-local authorization",
+      "mode": "reference / unresolved handoff",
+      "boundary": "No finalized civic decision or native state write."
+    },
+    {
+      "owner": "Kristal-Authoring-Kit",
+      "capability_id": "kristal-authoring-kit.authoring-candidate",
+      "source_archive": "Kristal-Authoring-Kit_Code_snapshot.zip",
+      "evidence": [
+        {
+          "locator": "README.md",
+          "sha256": "17aee11caf088365e660c0983c0fe335e97d32a69bc2fc010b9d363a11fe8b42"
+        }
+      ],
+      "evidence_level": "verified_source_bytes_only",
+      "native_contract_version": null,
+      "native_contract_digest": null,
+      "permission_prerequisite": "Separate owner review and app-local authorization",
+      "mode": "reference / unresolved handoff",
+      "boundary": "Draft/local authoring only; owner qualification and publication independent."
+    },
+    {
+      "owner": "Kristal-Manager",
+      "capability_id": "kristal-manager.federation-registry",
+      "source_archive": "Kristal-Manager_Code_snapshot.zip",
+      "evidence": [
+        {
+          "locator": "docs/FEDERATION_CURRENT_R9.md",
+          "sha256": "f3363ff691271fbaf2bfb96756359fe976af46cc439ad2e0ac2753ef04371636"
+        },
+        {
+          "locator": "docs/SEMANTIC_RECONCILIATION_V515.md",
+          "sha256": "c4f9fefb12fce6636f3f010f263f76558d2705f0553ac4dd54082e27ff3117f0"
+        }
+      ],
+      "evidence_level": "verified_source_bytes_only",
+      "native_contract_version": null,
+      "native_contract_digest": null,
+      "permission_prerequisite": "Separate owner review and app-local authorization",
+      "mode": "reference / unresolved handoff",
+      "boundary": "Private pinned federation; no canon copy; comparison is candidate."
+    },
+    {
+      "owner": "Mediatheque",
+      "capability_id": "mediatheque.evidence-custody",
+      "source_archive": "Mediatheque_Code_snapshot.zip",
+      "evidence": [
+        {
+          "locator": "README.md",
+          "sha256": "985c98fae169eb68d6788958501435ade478cebb2b2645298bd79c8fc72a8990"
+        }
+      ],
+      "evidence_level": "verified_source_bytes_only",
+      "native_contract_version": null,
+      "native_contract_digest": null,
+      "permission_prerequisite": "Separate owner review and app-local authorization",
+      "mode": "reference / unresolved handoff",
+      "boundary": "Accepted source/snapshot custody and receipts; not knowledge authority."
+    },
+    {
+      "owner": "Spek",
+      "capability_id": "spek.editorial-recipes",
+      "source_archive": "Spek_Code_snapshot.zip",
+      "evidence": [
+        {
+          "locator": "docs/POINT_ENTREE_REGISTRES_SPEK.md",
+          "sha256": "c046bf3753999b947a050a8729646a5bc4d3e05c8020e564926ffa24d0b9f785"
+        }
+      ],
+      "evidence_level": "verified_source_bytes_only",
+      "native_contract_version": null,
+      "native_contract_digest": null,
+      "permission_prerequisite": "Separate owner review and app-local authorization",
+      "mode": "reference / unresolved handoff",
+      "boundary": "Editorial templates and review; not epistemic arbitration."
+    }
+  ],
+  "state_ownership": "Immutable scoped version pointers; trusted fixture store must verify predecessor graph and atomically invalidate projection. No content custody or publisher.",
+  "failure_cases": [
+    "malformed request",
+    "dependency unavailable",
+    "pin or scoped policy mismatch"
+  ],
+  "fixture_paths": [
+    "fixtures/request-blocked.json",
+    "fixtures/request-get_revision.json",
+    "fixtures/request-malformed.json",
+    "fixtures/request-register_reference.json",
+    "fixtures/request-revoke_projection.json",
+    "fixtures/result-blocked.json",
+    "fixtures/result-get_revision.json",
+    "fixtures/result-malformed.json",
+    "fixtures/result-register_reference.json",
+    "fixtures/result-revoke_projection.json"
+  ],
+  "native_effect": false,
+  "simulation_only": true
+}

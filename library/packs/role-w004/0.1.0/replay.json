@@ -1,0 +1,366 @@
+{
+  "classification": "fictional_simulation",
+  "assignment": "R004",
+  "workflow_ref": "workflow:W004",
+  "workflow_sha256": "860cdd35156c59476350600be2b6ff4ec40565dd321fec0ae0660b3f458b79d5",
+  "source_frame": {
+    "id": "reparer-pour-un-autre",
+    "evidence_locator": "docs/banque-worlds/INDEX_TRAMES_EXISTANTES.md",
+    "relationship": "candidate analogy only"
+  },
+  "decision_mapping": [
+    {
+      "native_decision": "D01",
+      "local_step": "step-01",
+      "pattern": "M01",
+      "actor": "Tenant",
+      "scope_place_reference": "Kor · My unit → Repair request",
+      "source_guard": false,
+      "needs": []
+    },
+    {
+      "native_decision": "D02",
+      "local_step": "step-02",
+      "pattern": "M10",
+      "actor": "Building coordinator",
+      "scope_place_reference": "Orgo · Repairs → Visit calendar",
+      "source_guard": false,
+      "needs": [
+        "step-01"
+      ]
+    },
+    {
+      "native_decision": "D03",
+      "local_step": "step-03",
+      "pattern": "M26",
+      "actor": "Tenant",
+      "scope_place_reference": "Kor · Repairs → Appointment",
+      "source_guard": true,
+      "needs": [
+        "step-02"
+      ]
+    },
+    {
+      "native_decision": "D04",
+      "local_step": "step-04",
+      "pattern": "M22",
+      "actor": "Repair worker",
+      "scope_place_reference": "Orgo · Work order → Drawer check",
+      "source_guard": false,
+      "needs": [
+        "step-03"
+      ]
+    },
+    {
+      "native_decision": "D05",
+      "local_step": "step-05",
+      "pattern": "M36",
+      "actor": "Tenant",
+      "scope_place_reference": "Kor · My unit → Verify repair",
+      "source_guard": true,
+      "needs": [
+        "step-04"
+      ]
+    }
+  ],
+  "source_exception": {
+    "before": "step-05",
+    "native_before": "D05",
+    "pattern": "M04",
+    "owner": "repair-worker",
+    "condition": "The work note names the pantry drawer",
+    "recovery": "Revisit the cutlery drawer with the tenant and submit a corrected work note.",
+    "proof": "Correct drawer identified on both records"
+  },
+  "success_measure": "Count visits between the first appointment and the tenant’s successful drawer check.",
+  "privacy_boundary": "Arrange a meeting through the private ticket. Keep door codes and entry instructions out of the repair log.",
+  "initial": {
+    "scope": "fiction-a",
+    "completed": [],
+    "native_effect": false
+  },
+  "projection": {
+    "private": {
+      "source_note": "SYNTHETIC-PRIVATE-W004",
+      "restricted_receipt": "SYNTHETIC-OWNER-REVIEW-ONLY"
+    },
+    "allowed_candidate_fields": [
+      "case_ref",
+      "review_status"
+    ],
+    "candidate": {
+      "case_ref": "FICTION-W004",
+      "review_status": "candidate only"
+    },
+    "public_release_authorized": false
+  },
+  "scenarios": [
+    {
+      "scenario": "original",
+      "trigger": "Fictional source-pattern rehearsal: The cutlery drawer sticks halfway out. The tenant can meet a repair worker on Thursday evening.",
+      "outcome": "Expected fictional finish: The tenant opens and closes the drawer through its full travel and confirms the repair on the original ticket. Measurement: Count visits between the first appointment and the tenant’s successful drawer check.",
+      "evidence": {
+        "step-01": {
+          "token": "FIXTURE-W004-original-step-01",
+          "scope": "fiction-a",
+          "version": "fixture-v1",
+          "claim": "Candidate evidence: Ticket with drawer location and visit window",
+          "guard_reviewed": true,
+          "fictional": true
+        },
+        "step-02": {
+          "token": "FIXTURE-W004-original-step-02",
+          "scope": "fiction-a",
+          "version": "fixture-v1",
+          "claim": "Candidate evidence: Booking linked to the tenant’s ticket",
+          "guard_reviewed": true,
+          "fictional": true
+        },
+        "step-03": {
+          "token": "FIXTURE-W004-original-step-03",
+          "scope": "fiction-a",
+          "version": "fixture-v1",
+          "claim": "Candidate evidence: Lobby meeting acknowledged by the tenant",
+          "guard_reviewed": true,
+          "fictional": true
+        },
+        "step-04": {
+          "token": "FIXTURE-W004-original-step-04",
+          "scope": "fiction-a",
+          "version": "fixture-v1",
+          "claim": "Candidate evidence: Work note naming the drawer and movement checked",
+          "guard_reviewed": true,
+          "fictional": true
+        },
+        "step-05": {
+          "token": "FIXTURE-W004-original-step-05",
+          "scope": "fiction-a",
+          "version": "fixture-v1",
+          "claim": "Candidate evidence: Tenant’s check recorded on the original ticket",
+          "guard_reviewed": true,
+          "fictional": true
+        }
+      },
+      "interruption": {
+        "before": "step-05",
+        "owner": "repair-worker",
+        "condition": "The work note names the pantry drawer",
+        "recovery": "Revisit the cutlery drawer with the tenant and submit a corrected work note.",
+        "proof": "Correct drawer identified on both records",
+        "recovery_evidence": {
+          "token": "FIXTURE-W004-original-RECOVERY",
+          "scope": "fiction-a",
+          "version": "fixture-v2",
+          "claim": "Correct drawer identified on both records",
+          "reviewed": true,
+          "fictional": true
+        }
+      },
+      "expected_before_recovery": {
+        "blocked": [
+          "step-05"
+        ],
+        "retained": [
+          "step-01",
+          "step-02",
+          "step-03",
+          "step-04"
+        ]
+      },
+      "expected_after_recovery": {
+        "completed": [
+          "step-01",
+          "step-02",
+          "step-03",
+          "step-04",
+          "step-05"
+        ],
+        "native_effect": false
+      },
+      "expected_negative_cases": [
+        "wrong_scope",
+        "missing_guard_evidence",
+        "missing_recovery",
+        "stale_version"
+      ]
+    },
+    {
+      "scenario": "transfer",
+      "trigger": "A repaired cupboard hinge is recorded against the wrong unit room; verify the correct item before closing.",
+      "outcome": "A reviewed local candidate addresses this trigger with an equivalent evidence route. Measurement: elapsed minutes from alternative report to reviewed candidate; original measure remains Count visits between the first appointment and the tenant’s successful drawer check.",
+      "evidence": {
+        "step-01": {
+          "token": "FIXTURE-W004-transfer-step-01",
+          "scope": "fiction-a",
+          "version": "fixture-v1",
+          "claim": "Candidate evidence: Ticket with drawer location and visit window",
+          "guard_reviewed": true,
+          "fictional": true
+        },
+        "step-02": {
+          "token": "FIXTURE-W004-transfer-step-02",
+          "scope": "fiction-a",
+          "version": "fixture-v1",
+          "claim": "Candidate evidence: Booking linked to the tenant’s ticket",
+          "guard_reviewed": true,
+          "fictional": true
+        },
+        "step-03": {
+          "token": "FIXTURE-W004-transfer-step-03",
+          "scope": "fiction-a",
+          "version": "fixture-v1",
+          "claim": "Candidate evidence: Lobby meeting acknowledged by the tenant",
+          "guard_reviewed": true,
+          "fictional": true
+        },
+        "step-04": {
+          "token": "FIXTURE-W004-transfer-step-04",
+          "scope": "fiction-a",
+          "version": "fixture-v1",
+          "claim": "Candidate evidence: Work note naming the drawer and movement checked",
+          "guard_reviewed": true,
+          "fictional": true
+        },
+        "step-05": {
+          "token": "FIXTURE-W004-transfer-step-05",
+          "scope": "fiction-a",
+          "version": "fixture-v1",
+          "claim": "Candidate evidence: Tenant’s check recorded on the original ticket; explicit item and revision match required.",
+          "guard_reviewed": true,
+          "fictional": true
+        }
+      },
+      "interruption": {
+        "before": "step-05",
+        "owner": "repair-worker",
+        "condition": "The alternative record is not yet attributable to the correct item and revision. A repaired cupboard hinge is recorded against the wrong unit room; verify the correct item before closing.",
+        "recovery": "Adapt the source exception review to the alternate item: Revisit the cutlery drawer with the tenant and submit a corrected work note. Require a locally reviewed evidence reference, never an actual owner approval.",
+        "proof": "Alternate context review note identifying item, scope and version; Correct drawer identified on both records is the source analogy.",
+        "recovery_evidence": {
+          "token": "FIXTURE-W004-transfer-RECOVERY",
+          "scope": "fiction-a",
+          "version": "fixture-v2",
+          "claim": "Alternate context review note identifying item, scope and version; Correct drawer identified on both records is the source analogy.",
+          "reviewed": true,
+          "fictional": true
+        }
+      },
+      "expected_before_recovery": {
+        "blocked": [
+          "step-05"
+        ],
+        "retained": [
+          "step-01",
+          "step-02",
+          "step-03",
+          "step-04"
+        ]
+      },
+      "expected_after_recovery": {
+        "completed": [
+          "step-01",
+          "step-02",
+          "step-03",
+          "step-04",
+          "step-05"
+        ],
+        "native_effect": false
+      },
+      "expected_negative_cases": [
+        "wrong_scope",
+        "missing_guard_evidence",
+        "missing_recovery",
+        "stale_version"
+      ]
+    },
+    {
+      "scenario": "correction",
+      "trigger": "A reopened ticket references an older photograph; keep closure blocked until unit-room pairing is reviewed.",
+      "outcome": "Affected candidate remains held until the revised evidence is verified. Unaffected completed checkpoints are retained. Measure: blocked decisions before/after review and time to revised evidence; source: Count visits between the first appointment and the tenant’s successful drawer check.",
+      "evidence": {
+        "step-01": {
+          "token": "FIXTURE-W004-correction-step-01",
+          "scope": "fiction-a",
+          "version": "fixture-v1",
+          "claim": "Candidate evidence: Ticket with drawer location and visit window",
+          "guard_reviewed": true,
+          "fictional": true
+        },
+        "step-02": {
+          "token": "FIXTURE-W004-correction-step-02",
+          "scope": "fiction-a",
+          "version": "fixture-v1",
+          "claim": "Candidate evidence: Booking linked to the tenant’s ticket",
+          "guard_reviewed": true,
+          "fictional": true
+        },
+        "step-03": {
+          "token": "FIXTURE-W004-correction-step-03",
+          "scope": "fiction-a",
+          "version": "fixture-v1",
+          "claim": "Candidate evidence: Lobby meeting acknowledged by the tenant",
+          "guard_reviewed": true,
+          "fictional": true
+        },
+        "step-04": {
+          "token": "FIXTURE-W004-correction-step-04",
+          "scope": "fiction-a",
+          "version": "fixture-v1",
+          "claim": "Candidate evidence: Work note naming the drawer and movement checked",
+          "guard_reviewed": true,
+          "fictional": true
+        },
+        "step-05": {
+          "token": "FIXTURE-W004-correction-step-05",
+          "scope": "fiction-a",
+          "version": "fixture-v1",
+          "claim": "Candidate evidence: Tenant’s check recorded on the original ticket; explicit item and revision match required.",
+          "guard_reviewed": true,
+          "fictional": true
+        }
+      },
+      "interruption": {
+        "before": "step-05",
+        "owner": "repair-worker",
+        "condition": "A reopened ticket references an older photograph; keep closure blocked until unit-room pairing is reviewed.",
+        "recovery": "Do not use withdrawn or ambiguous material; preserve permitted history and seek a current, correctly scoped owner-review proposal. Source analogue: Revisit the cutlery drawer with the tenant and submit a corrected work note.",
+        "proof": "Fictional replacement evidence token, source version and review note; original evidence type: Correct drawer identified on both records",
+        "recovery_evidence": {
+          "token": "FIXTURE-W004-correction-RECOVERY",
+          "scope": "fiction-a",
+          "version": "fixture-v2",
+          "claim": "Fictional replacement evidence token, source version and review note; original evidence type: Correct drawer identified on both records",
+          "reviewed": true,
+          "fictional": true
+        }
+      },
+      "expected_before_recovery": {
+        "blocked": [
+          "step-05"
+        ],
+        "retained": [
+          "step-01",
+          "step-02",
+          "step-03",
+          "step-04"
+        ]
+      },
+      "expected_after_recovery": {
+        "completed": [
+          "step-01",
+          "step-02",
+          "step-03",
+          "step-04",
+          "step-05"
+        ],
+        "native_effect": false
+      },
+      "expected_negative_cases": [
+        "wrong_scope",
+        "missing_guard_evidence",
+        "missing_recovery",
+        "stale_version"
+      ]
+    }
+  ]
+}

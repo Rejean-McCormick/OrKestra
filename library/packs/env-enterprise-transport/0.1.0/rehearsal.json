@@ -1,0 +1,156 @@
+{
+  "format": "orkestra.environment-rehearsal-fixture/proposed-0.1",
+  "assignment": "E033",
+  "classification": "fictional_simulation",
+  "mandatory_rehearsal": "A shipment has a missing item and delayed transfer; verify partial acceptance with exact quantities and scope.",
+  "model_order": [
+    "dispatch",
+    "warehouse-operations",
+    "shipping-receiving",
+    "delivery-acceptance"
+  ],
+  "inputs": {
+    "primary_scope": "shipment-a",
+    "independent_scope": "fictional-other-scope",
+    "baseline_revision": "r1",
+    "candidate_revision": "r2",
+    "change": "10 requested; 8 received; 2 outstanding after delayed transfer",
+    "exception": "do not mark 10 accepted",
+    "private_field_categories": "private consignee contact",
+    "candidate_projection": "partial acceptance 8 of 10 and 2 pending",
+    "owner_contract_adopted": false,
+    "authorization_granted": false
+  },
+  "checkpoints": [
+    {
+      "model": "dispatch",
+      "record_id": "dispatch transfer",
+      "scope": "shipment-a/dispatch",
+      "prior_revision": "r1",
+      "candidate_revision": "r2",
+      "reviewer_role": "w074",
+      "accepting_role": "w073",
+      "visibility": "owner_local",
+      "review_requirement": "do not mark 10 accepted",
+      "proposed_export": {
+        "reference_id": "dispatch/receipt-r2",
+        "scope": "shipment-a/dispatch",
+        "revision": "r2",
+        "simulated": true,
+        "native_effect": false,
+        "authorization_granted": false
+      }
+    },
+    {
+      "model": "warehouse-operations",
+      "record_id": "warehouse count",
+      "scope": "shipment-a/warehouse-operations",
+      "prior_revision": "r1",
+      "candidate_revision": "r2",
+      "reviewer_role": "w076",
+      "accepting_role": "w075",
+      "visibility": "owner_local",
+      "review_requirement": "do not mark 10 accepted",
+      "proposed_export": {
+        "reference_id": "warehouse-operations/receipt-r2",
+        "scope": "shipment-a/warehouse-operations",
+        "revision": "r2",
+        "simulated": true,
+        "native_effect": false,
+        "authorization_granted": false
+      }
+    },
+    {
+      "model": "shipping-receiving",
+      "record_id": "shipping slip",
+      "scope": "shipment-a/shipping-receiving",
+      "prior_revision": "r1",
+      "candidate_revision": "r2",
+      "reviewer_role": "w072",
+      "accepting_role": "w071",
+      "visibility": "owner_local",
+      "review_requirement": "do not mark 10 accepted",
+      "proposed_export": {
+        "reference_id": "shipping-receiving/receipt-r2",
+        "scope": "shipment-a/shipping-receiving",
+        "revision": "r2",
+        "simulated": true,
+        "native_effect": false,
+        "authorization_granted": false
+      }
+    },
+    {
+      "model": "delivery-acceptance",
+      "record_id": "delivery acceptance",
+      "scope": "shipment-a/delivery-acceptance",
+      "prior_revision": "r1",
+      "candidate_revision": "r2",
+      "reviewer_role": "w076",
+      "accepting_role": "w080",
+      "visibility": "owner_local",
+      "review_requirement": "do not mark 10 accepted",
+      "proposed_export": {
+        "reference_id": "delivery-acceptance/receipt-r2",
+        "scope": "shipment-a/delivery-acceptance",
+        "revision": "r2",
+        "simulated": true,
+        "native_effect": false,
+        "authorization_granted": false
+      }
+    }
+  ],
+  "proposed_inter_model_handoffs": [
+    {
+      "source": "dispatch",
+      "target": "warehouse-operations",
+      "receipt_ref": "dispatch/receipt-r2",
+      "acceptance": "proposed separate owner acceptance; no private payload and no native effect"
+    },
+    {
+      "source": "warehouse-operations",
+      "target": "shipping-receiving",
+      "receipt_ref": "warehouse-operations/receipt-r2",
+      "acceptance": "proposed separate owner acceptance; no private payload and no native effect"
+    },
+    {
+      "source": "shipping-receiving",
+      "target": "delivery-acceptance",
+      "receipt_ref": "shipping-receiving/receipt-r2",
+      "acceptance": "proposed separate owner acceptance; no private payload and no native effect"
+    }
+  ],
+  "expected_cases": [
+    {
+      "id": "happy-scope",
+      "condition": "matching scoped r2 evidence and simulated accepting-role approval",
+      "expected": "partial acceptance 8 of 10 and 2 pending",
+      "history": "r1 retained only as historical",
+      "native_effect": false
+    },
+    {
+      "id": "permission-denied",
+      "condition": "requester role label without local owner permission",
+      "expected": "no private record, title, count, existence hint or native receipt",
+      "native_effect": false
+    },
+    {
+      "id": "wrong-scope",
+      "condition": "r2 reference presented by fictional-other-scope",
+      "expected": "no visibility or authority inherited; reference unavailable",
+      "native_effect": false
+    },
+    {
+      "id": "stale-source",
+      "condition": "r1 withdrawn/superseded and r2 requested",
+      "expected": "reject stale reference; retain historical version only in permitted scope, hold until exact version accepted",
+      "native_effect": false
+    },
+    {
+      "id": "correction",
+      "condition": "do not mark 10 accepted",
+      "expected": "hold affected receipt, retain unrelated evidence; require candidate r3 and owner acceptance before projection",
+      "native_effect": false
+    }
+  ],
+  "unresolved_owner_contracts": "All handoffs and publication policies candidate-only; no actual external acceptance."
+}

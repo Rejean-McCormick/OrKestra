@@ -1,0 +1,683 @@
+{
+  "format": "orkestra.library-pack/1.0",
+  "pack_id": "env-municipal-planning-environment",
+  "version": "0.1.0",
+  "status": "candidate_design_only",
+  "title": "Municipal planning and environment",
+  "description": "Urban and territory planning, environmental evidence, permits correspondence and public consultation. Fictional environment design with independent local owners and versioned evidence boundaries.",
+  "upstream_sha256": "b5185c6e79050a05210c9f7508c788d7708b186d7a8decb2b765a561a3228a8f",
+  "source_refs": [
+    "world:levis/levis-urbanisme",
+    "world:levis/levis-environnement",
+    "world:levis/levis-developpement-economique",
+    "workflow:W070",
+    "workflow:W063",
+    "workflow:W096",
+    "workflow:W035",
+    "workflow:W033",
+    "workflow:W034",
+    "workflow:W097",
+    "pattern:M03",
+    "pattern:M22",
+    "pattern:M38",
+    "pattern:M33",
+    "pattern:M26",
+    "pattern:M42",
+    "pattern:M39",
+    "pattern:M14",
+    "pattern:M58"
+  ],
+  "source_records": [],
+  "models": [
+    {
+      "id": "planning-review",
+      "title": "Planning review",
+      "summary": "Independent work boundary for planning study. Review a fictional scoped change; private source content stays with its owner. Unresolved comparability question; no merge.",
+      "facets": {
+        "spheres": [
+          "civic",
+          "institutional"
+        ],
+        "scales": [
+          "municipality"
+        ],
+        "domains": [
+          "planning-review",
+          "municipal-planning-environment"
+        ],
+        "capabilities": [
+          "coordinate",
+          "verify",
+          "correct",
+          "follow"
+        ]
+      },
+      "roles": [
+        {
+          "id": "w070",
+          "title": "Architect",
+          "workflow_refs": [
+            "workflow:W070"
+          ]
+        },
+        {
+          "id": "w063",
+          "title": "Civil engineer",
+          "workflow_refs": [
+            "workflow:W063"
+          ]
+        }
+      ],
+      "source_refs": [
+        "world:levis/levis-urbanisme",
+        "world:levis/levis-environnement",
+        "world:levis/levis-developpement-economique",
+        "workflow:W070",
+        "workflow:W063",
+        "pattern:M03",
+        "pattern:M22",
+        "pattern:M38",
+        "pattern:M33",
+        "pattern:M26",
+        "pattern:M42",
+        "pattern:M39",
+        "pattern:M14",
+        "pattern:M58"
+      ],
+      "dossiers": [
+        {
+          "id": "work-record",
+          "title": "Planning study",
+          "classification": "fictional",
+          "scope": "study-area-a/planning-review",
+          "question": "What does the revision change in the planning study, who may accept its scoped outcome, and what remains private?",
+          "source_refs": [],
+          "freshness": "not_applicable",
+          "review_on": null
+        }
+      ],
+      "scenarios": [
+        {
+          "id": "revision-rehearsal",
+          "title": "Review and revise planning study",
+          "classification": "fictional_simulation",
+          "trigger": "Fictional revision notification: report v1 covers zone A; report v2 covers zone B.",
+          "outcome": "One candidate receipt for planning study revision r2 is accepted within study-area-a/planning-review after review or remains explicitly held. Revision r1 is historical; no native effect.",
+          "steps": [
+            {
+              "id": "scope-record",
+              "role": "w070",
+              "pattern_ref": "pattern:M03",
+              "needs": [],
+              "action": "Specify the planning study for study-area-a, baseline revision r1, audience and accepting role. Require local owner mandate check.",
+              "proof": "planning-review/scope-r1: artifact=planning study, owner-role=w070, audience=study-area-a, revision=r1",
+              "scope": "study-area-a/planning-review"
+            },
+            {
+              "id": "review-source",
+              "role": "w063",
+              "pattern_ref": "pattern:M38",
+              "needs": [
+                "scope-record"
+              ],
+              "action": "Compare candidate revision r2 (report v1 covers zone A; report v2 covers zone B) with the r1 scope and source identity; preserve unresolved uncertainties.",
+              "proof": "planning-review/source-check-r2: scope match or hold; source version r2; reviewer=w063",
+              "scope": "study-area-a/planning-review"
+            },
+            {
+              "id": "record-impact",
+              "role": "w070",
+              "pattern_ref": "pattern:M22",
+              "needs": [
+                "scope-record"
+              ],
+              "action": "Record what changes in planning study and which other records it affects. Restrict attributed private consultation notes to the local record owner.",
+              "proof": "planning-review/impact-r2: change, dependency impact, r1 history, restricted fields excluded from transfer",
+              "scope": "study-area-a/planning-review"
+            },
+            {
+              "id": "review-decision",
+              "role": "w063",
+              "pattern_ref": "pattern:M33",
+              "needs": [
+                "review-source",
+                "record-impact"
+              ],
+              "action": "Review the combined planning study evidence. If uncertainty persists, record the hold: unresolved comparability question; no merge. Do not silently authorize.",
+              "proof": "planning-review/review-r2: candidate accepted for scoped planning or held; reviewer role and reason",
+              "scope": "study-area-a/planning-review"
+            },
+            {
+              "id": "accept-receipt",
+              "role": "w070",
+              "pattern_ref": "pattern:M26",
+              "needs": [
+                "review-decision"
+              ],
+              "action": "If locally accepted, acknowledge exact planning study revision r2. Proposed handoff excludes attributed private consultation notes. Otherwise leave pending until correction and explicit acceptance.",
+              "proof": "planning-review/receipt-r2: simulation scope, revision, review and status; not native approval",
+              "scope": "study-area-a/planning-review"
+            }
+          ],
+          "interruption": {
+            "before": "review-decision",
+            "owner": "w063",
+            "condition": "unresolved comparability question; no merge",
+            "recovery": "Hold planning study in the affected scope; request the owner check, correct with a successor version if needed, and require new review and acceptance. Other scopes remain unchanged.",
+            "proof": "planning-review/exception: scope, prior/revised version, discrepancy, correction evidence and review status"
+          }
+        }
+      ]
+    },
+    {
+      "id": "environment-evidence",
+      "title": "Environment evidence",
+      "summary": "Independent work boundary for two geographic evidence cards. Review a fictional scoped change; private source content stays with its owner. Unresolved comparability question; no merge.",
+      "facets": {
+        "spheres": [
+          "civic",
+          "institutional"
+        ],
+        "scales": [
+          "municipality"
+        ],
+        "domains": [
+          "environment-evidence",
+          "municipal-planning-environment"
+        ],
+        "capabilities": [
+          "coordinate",
+          "verify",
+          "correct",
+          "follow"
+        ]
+      },
+      "roles": [
+        {
+          "id": "w096",
+          "title": "Data analyst",
+          "workflow_refs": [
+            "workflow:W096"
+          ]
+        },
+        {
+          "id": "w035",
+          "title": "Municipal project coordinator",
+          "workflow_refs": [
+            "workflow:W035"
+          ]
+        }
+      ],
+      "source_refs": [
+        "world:levis/levis-urbanisme",
+        "world:levis/levis-environnement",
+        "world:levis/levis-developpement-economique",
+        "workflow:W096",
+        "workflow:W035",
+        "pattern:M03",
+        "pattern:M22",
+        "pattern:M38",
+        "pattern:M33",
+        "pattern:M26",
+        "pattern:M42",
+        "pattern:M39",
+        "pattern:M14",
+        "pattern:M58"
+      ],
+      "dossiers": [
+        {
+          "id": "work-record",
+          "title": "Two geographic evidence cards",
+          "classification": "fictional",
+          "scope": "study-area-a/environment-evidence",
+          "question": "What does the revision change in the two geographic evidence cards, who may accept its scoped outcome, and what remains private?",
+          "source_refs": [],
+          "freshness": "not_applicable",
+          "review_on": null
+        }
+      ],
+      "scenarios": [
+        {
+          "id": "revision-rehearsal",
+          "title": "Review and revise two geographic evidence cards",
+          "classification": "fictional_simulation",
+          "trigger": "Fictional revision notification: report v1 covers zone A; report v2 covers zone B.",
+          "outcome": "One candidate receipt for two geographic evidence cards revision r2 is accepted within study-area-a/environment-evidence after review or remains explicitly held. Revision r1 is historical; no native effect.",
+          "steps": [
+            {
+              "id": "scope-record",
+              "role": "w096",
+              "pattern_ref": "pattern:M03",
+              "needs": [],
+              "action": "Specify the two geographic evidence cards for study-area-a, baseline revision r1, audience and accepting role. Require local owner mandate check.",
+              "proof": "environment-evidence/scope-r1: artifact=two geographic evidence cards, owner-role=w096, audience=study-area-a, revision=r1",
+              "scope": "study-area-a/environment-evidence"
+            },
+            {
+              "id": "review-source",
+              "role": "w035",
+              "pattern_ref": "pattern:M38",
+              "needs": [
+                "scope-record"
+              ],
+              "action": "Compare candidate revision r2 (report v1 covers zone A; report v2 covers zone B) with the r1 scope and source identity; preserve unresolved uncertainties.",
+              "proof": "environment-evidence/source-check-r2: scope match or hold; source version r2; reviewer=w035",
+              "scope": "study-area-a/environment-evidence"
+            },
+            {
+              "id": "record-impact",
+              "role": "w096",
+              "pattern_ref": "pattern:M22",
+              "needs": [
+                "scope-record"
+              ],
+              "action": "Record what changes in two geographic evidence cards and which other records it affects. Restrict attributed private consultation notes to the local record owner.",
+              "proof": "environment-evidence/impact-r2: change, dependency impact, r1 history, restricted fields excluded from transfer",
+              "scope": "study-area-a/environment-evidence"
+            },
+            {
+              "id": "review-decision",
+              "role": "w035",
+              "pattern_ref": "pattern:M33",
+              "needs": [
+                "review-source",
+                "record-impact"
+              ],
+              "action": "Review the combined two geographic evidence cards evidence. If uncertainty persists, record the hold: unresolved comparability question; no merge. Do not silently authorize.",
+              "proof": "environment-evidence/review-r2: candidate accepted for scoped planning or held; reviewer role and reason",
+              "scope": "study-area-a/environment-evidence"
+            },
+            {
+              "id": "accept-receipt",
+              "role": "w096",
+              "pattern_ref": "pattern:M26",
+              "needs": [
+                "review-decision"
+              ],
+              "action": "If locally accepted, acknowledge exact two geographic evidence cards revision r2. Proposed handoff excludes attributed private consultation notes. Otherwise leave pending until correction and explicit acceptance.",
+              "proof": "environment-evidence/receipt-r2: simulation scope, revision, review and status; not native approval",
+              "scope": "study-area-a/environment-evidence"
+            }
+          ],
+          "interruption": {
+            "before": "review-decision",
+            "owner": "w035",
+            "condition": "unresolved comparability question; no merge",
+            "recovery": "Hold two geographic evidence cards in the affected scope; request the owner check, correct with a successor version if needed, and require new review and acceptance. Other scopes remain unchanged.",
+            "proof": "environment-evidence/exception: scope, prior/revised version, discrepancy, correction evidence and review status"
+          }
+        }
+      ]
+    },
+    {
+      "id": "consultation",
+      "title": "Consultation",
+      "summary": "Independent work boundary for consultation feedback. Review a fictional scoped change; private source content stays with its owner. Unresolved comparability question; no merge.",
+      "facets": {
+        "spheres": [
+          "civic",
+          "institutional"
+        ],
+        "scales": [
+          "municipality"
+        ],
+        "domains": [
+          "consultation",
+          "municipal-planning-environment"
+        ],
+        "capabilities": [
+          "coordinate",
+          "verify",
+          "correct",
+          "follow"
+        ]
+      },
+      "roles": [
+        {
+          "id": "w033",
+          "title": "Mayor",
+          "workflow_refs": [
+            "workflow:W033"
+          ]
+        },
+        {
+          "id": "w034",
+          "title": "Municipal councillor",
+          "workflow_refs": [
+            "workflow:W034"
+          ]
+        }
+      ],
+      "source_refs": [
+        "world:levis/levis-urbanisme",
+        "world:levis/levis-environnement",
+        "world:levis/levis-developpement-economique",
+        "workflow:W033",
+        "workflow:W034",
+        "pattern:M03",
+        "pattern:M22",
+        "pattern:M38",
+        "pattern:M33",
+        "pattern:M26",
+        "pattern:M42",
+        "pattern:M39",
+        "pattern:M14",
+        "pattern:M58"
+      ],
+      "dossiers": [
+        {
+          "id": "work-record",
+          "title": "Consultation feedback",
+          "classification": "fictional",
+          "scope": "study-area-a/consultation",
+          "question": "What does the revision change in the consultation feedback, who may accept its scoped outcome, and what remains private?",
+          "source_refs": [],
+          "freshness": "not_applicable",
+          "review_on": null
+        }
+      ],
+      "scenarios": [
+        {
+          "id": "revision-rehearsal",
+          "title": "Review and revise consultation feedback",
+          "classification": "fictional_simulation",
+          "trigger": "Fictional revision notification: report v1 covers zone A; report v2 covers zone B.",
+          "outcome": "One candidate receipt for consultation feedback revision r2 is accepted within study-area-a/consultation after review or remains explicitly held. Revision r1 is historical; no native effect.",
+          "steps": [
+            {
+              "id": "scope-record",
+              "role": "w033",
+              "pattern_ref": "pattern:M03",
+              "needs": [],
+              "action": "Specify the consultation feedback for study-area-a, baseline revision r1, audience and accepting role. Require local owner mandate check.",
+              "proof": "consultation/scope-r1: artifact=consultation feedback, owner-role=w033, audience=study-area-a, revision=r1",
+              "scope": "study-area-a/consultation"
+            },
+            {
+              "id": "review-source",
+              "role": "w034",
+              "pattern_ref": "pattern:M38",
+              "needs": [
+                "scope-record"
+              ],
+              "action": "Compare candidate revision r2 (report v1 covers zone A; report v2 covers zone B) with the r1 scope and source identity; preserve unresolved uncertainties.",
+              "proof": "consultation/source-check-r2: scope match or hold; source version r2; reviewer=w034",
+              "scope": "study-area-a/consultation"
+            },
+            {
+              "id": "record-impact",
+              "role": "w033",
+              "pattern_ref": "pattern:M22",
+              "needs": [
+                "scope-record"
+              ],
+              "action": "Record what changes in consultation feedback and which other records it affects. Restrict attributed private consultation notes to the local record owner.",
+              "proof": "consultation/impact-r2: change, dependency impact, r1 history, restricted fields excluded from transfer",
+              "scope": "study-area-a/consultation"
+            },
+            {
+              "id": "review-decision",
+              "role": "w034",
+              "pattern_ref": "pattern:M33",
+              "needs": [
+                "review-source",
+                "record-impact"
+              ],
+              "action": "Review the combined consultation feedback evidence. If uncertainty persists, record the hold: unresolved comparability question; no merge. Do not silently authorize.",
+              "proof": "consultation/review-r2: candidate accepted for scoped planning or held; reviewer role and reason",
+              "scope": "study-area-a/consultation"
+            },
+            {
+              "id": "accept-receipt",
+              "role": "w033",
+              "pattern_ref": "pattern:M26",
+              "needs": [
+                "review-decision"
+              ],
+              "action": "If locally accepted, acknowledge exact consultation feedback revision r2. Proposed handoff excludes attributed private consultation notes. Otherwise leave pending until correction and explicit acceptance.",
+              "proof": "consultation/receipt-r2: simulation scope, revision, review and status; not native approval",
+              "scope": "study-area-a/consultation"
+            }
+          ],
+          "interruption": {
+            "before": "review-decision",
+            "owner": "w034",
+            "condition": "unresolved comparability question; no merge",
+            "recovery": "Hold consultation feedback in the affected scope; request the owner check, correct with a successor version if needed, and require new review and acceptance. Other scopes remain unchanged.",
+            "proof": "consultation/exception: scope, prior/revised version, discrepancy, correction evidence and review status"
+          }
+        }
+      ]
+    },
+    {
+      "id": "scoped-programme-follow-up",
+      "title": "Scoped programme follow-up",
+      "summary": "Independent work boundary for programme follow-up. Review a fictional scoped change; private source content stays with its owner. Unresolved comparability question; no merge.",
+      "facets": {
+        "spheres": [
+          "civic",
+          "institutional"
+        ],
+        "scales": [
+          "municipality"
+        ],
+        "domains": [
+          "scoped-programme-follow-up",
+          "municipal-planning-environment"
+        ],
+        "capabilities": [
+          "coordinate",
+          "verify",
+          "correct",
+          "follow"
+        ]
+      },
+      "roles": [
+        {
+          "id": "w035",
+          "title": "Municipal project coordinator",
+          "workflow_refs": [
+            "workflow:W035"
+          ]
+        },
+        {
+          "id": "w097",
+          "title": "Records officer",
+          "workflow_refs": [
+            "workflow:W097"
+          ]
+        }
+      ],
+      "source_refs": [
+        "world:levis/levis-urbanisme",
+        "world:levis/levis-environnement",
+        "world:levis/levis-developpement-economique",
+        "workflow:W035",
+        "workflow:W097",
+        "pattern:M03",
+        "pattern:M22",
+        "pattern:M38",
+        "pattern:M33",
+        "pattern:M26",
+        "pattern:M42",
+        "pattern:M39",
+        "pattern:M14",
+        "pattern:M58"
+      ],
+      "dossiers": [
+        {
+          "id": "work-record",
+          "title": "Programme follow-up",
+          "classification": "fictional",
+          "scope": "study-area-a/scoped-programme-follow-up",
+          "question": "What does the revision change in the programme follow-up, who may accept its scoped outcome, and what remains private?",
+          "source_refs": [],
+          "freshness": "not_applicable",
+          "review_on": null
+        },
+        {
+          "id": "exception-review",
+          "title": "Scoped programme follow-up: correction and exception record",
+          "classification": "fictional",
+          "scope": "study-area-a/scoped-programme-follow-up",
+          "question": "What evidence permits recovery from this hold: unresolved comparability question; no merge? Which prior version stays historical?",
+          "source_refs": [],
+          "freshness": "not_applicable",
+          "review_on": null
+        }
+      ],
+      "scenarios": [
+        {
+          "id": "revision-rehearsal",
+          "title": "Review and revise programme follow-up",
+          "classification": "fictional_simulation",
+          "trigger": "Fictional revision notification: report v1 covers zone A; report v2 covers zone B.",
+          "outcome": "One candidate receipt for programme follow-up revision r2 is accepted within study-area-a/scoped-programme-follow-up after review or remains explicitly held. Revision r1 is historical; no native effect.",
+          "steps": [
+            {
+              "id": "scope-record",
+              "role": "w035",
+              "pattern_ref": "pattern:M03",
+              "needs": [],
+              "action": "Specify the programme follow-up for study-area-a, baseline revision r1, audience and accepting role. Require local owner mandate check.",
+              "proof": "scoped-programme-follow-up/scope-r1: artifact=programme follow-up, owner-role=w035, audience=study-area-a, revision=r1",
+              "scope": "study-area-a/scoped-programme-follow-up"
+            },
+            {
+              "id": "review-source",
+              "role": "w097",
+              "pattern_ref": "pattern:M38",
+              "needs": [
+                "scope-record"
+              ],
+              "action": "Compare candidate revision r2 (report v1 covers zone A; report v2 covers zone B) with the r1 scope and source identity; preserve unresolved uncertainties.",
+              "proof": "scoped-programme-follow-up/source-check-r2: scope match or hold; source version r2; reviewer=w097",
+              "scope": "study-area-a/scoped-programme-follow-up"
+            },
+            {
+              "id": "record-impact",
+              "role": "w035",
+              "pattern_ref": "pattern:M22",
+              "needs": [
+                "scope-record"
+              ],
+              "action": "Record what changes in programme follow-up and which other records it affects. Restrict attributed private consultation notes to the local record owner.",
+              "proof": "scoped-programme-follow-up/impact-r2: change, dependency impact, r1 history, restricted fields excluded from transfer",
+              "scope": "study-area-a/scoped-programme-follow-up"
+            },
+            {
+              "id": "review-decision",
+              "role": "w097",
+              "pattern_ref": "pattern:M33",
+              "needs": [
+                "review-source",
+                "record-impact"
+              ],
+              "action": "Review the combined programme follow-up evidence. If uncertainty persists, record the hold: unresolved comparability question; no merge. Do not silently authorize.",
+              "proof": "scoped-programme-follow-up/review-r2: candidate accepted for scoped planning or held; reviewer role and reason",
+              "scope": "study-area-a/scoped-programme-follow-up"
+            },
+            {
+              "id": "accept-receipt",
+              "role": "w035",
+              "pattern_ref": "pattern:M26",
+              "needs": [
+                "review-decision"
+              ],
+              "action": "If locally accepted, acknowledge exact programme follow-up revision r2. Proposed handoff excludes attributed private consultation notes. Otherwise leave pending until correction and explicit acceptance.",
+              "proof": "scoped-programme-follow-up/receipt-r2: simulation scope, revision, review and status; not native approval",
+              "scope": "study-area-a/scoped-programme-follow-up"
+            }
+          ],
+          "interruption": {
+            "before": "review-decision",
+            "owner": "w097",
+            "condition": "unresolved comparability question; no merge",
+            "recovery": "Hold programme follow-up in the affected scope; request the owner check, correct with a successor version if needed, and require new review and acceptance. Other scopes remain unchanged.",
+            "proof": "scoped-programme-follow-up/exception: scope, prior/revised version, discrepancy, correction evidence and review status"
+          }
+        }
+      ]
+    }
+  ],
+  "recipes": [
+    {
+      "id": "lean-starter",
+      "title": "Lean starter — entry and review",
+      "summary": "Fictional local work composition; roles, owners and scope remain distinct; no access granted.",
+      "worlds": [
+        {
+          "key": "planning-review",
+          "model": "planning-review"
+        },
+        {
+          "key": "environment-evidence",
+          "model": "environment-evidence"
+        }
+      ],
+      "default_world": "planning-review",
+      "relations": [
+        {
+          "from": "environment-evidence",
+          "to": "planning-review",
+          "type": "references",
+          "purpose": "Environment evidence refers to a proposed version-pinned Planning review output after separate owner review; not a read grant."
+        }
+      ],
+      "parameters": [
+        "organization",
+        "territory",
+        "language"
+      ]
+    },
+    {
+      "id": "full-environment",
+      "title": "Full multi-role environment",
+      "summary": "Fictional local work composition; roles, owners and scope remain distinct; no access granted.",
+      "worlds": [
+        {
+          "key": "planning-review",
+          "model": "planning-review"
+        },
+        {
+          "key": "environment-evidence",
+          "model": "environment-evidence"
+        },
+        {
+          "key": "consultation",
+          "model": "consultation"
+        },
+        {
+          "key": "scoped-programme-follow-up",
+          "model": "scoped-programme-follow-up"
+        }
+      ],
+      "default_world": "planning-review",
+      "relations": [
+        {
+          "from": "environment-evidence",
+          "to": "planning-review",
+          "type": "references",
+          "purpose": "Environment evidence refers to a proposed version-pinned Planning review output after separate owner review; not a read grant."
+        },
+        {
+          "from": "consultation",
+          "to": "environment-evidence",
+          "type": "references",
+          "purpose": "Consultation refers to a proposed version-pinned Environment evidence output after separate owner review; not a read grant."
+        },
+        {
+          "from": "scoped-programme-follow-up",
+          "to": "consultation",
+          "type": "references",
+          "purpose": "Scoped programme follow-up refers to a proposed version-pinned Consultation output after separate owner review; not a read grant."
+        }
+      ],
+      "parameters": [
+        "organization",
+        "territory",
+        "language"
+      ]
+    }
+  ]
+}

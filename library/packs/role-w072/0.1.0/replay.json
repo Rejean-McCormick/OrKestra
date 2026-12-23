@@ -1,0 +1,407 @@
+{
+  "classification": "fictional_simulation",
+  "assignment": "R072",
+  "workflow_ref": "workflow:W072",
+  "workflow_sha256": "e6e5e75014356435e8710272445bd982ebf0cc3cea0a96c93c71f6185924978f",
+  "source_frame": {
+    "id": "parcours-livraison",
+    "evidence_locator": "docs/banque-worlds/INDEX_TRAMES_EXISTANTES.md",
+    "relationship": "candidate analogy only"
+  },
+  "decision_mapping": [
+    {
+      "native_decision": "D01",
+      "local_step": "step-01",
+      "pattern": "M17",
+      "actor": "Delivery courier",
+      "scope_place_reference": "Kor · My route → Print shop",
+      "source_guard": false,
+      "needs": []
+    },
+    {
+      "native_decision": "D02",
+      "local_step": "step-02",
+      "pattern": "M39",
+      "actor": "Delivery courier",
+      "scope_place_reference": "Orgo · Route returns → Parcel hold",
+      "source_guard": true,
+      "needs": [
+        "step-01"
+      ]
+    },
+    {
+      "native_decision": "D03",
+      "local_step": "step-03",
+      "pattern": "M01",
+      "actor": "Delivery coordinator",
+      "scope_place_reference": "Orgo · Failed attempts → Shop callback",
+      "source_guard": false,
+      "needs": [
+        "step-02"
+      ]
+    },
+    {
+      "native_decision": "D04",
+      "local_step": "step-04",
+      "pattern": "M10",
+      "actor": "Delivery courier",
+      "scope_place_reference": "Orgo · Redelivery → Route booking",
+      "source_guard": true,
+      "needs": [
+        "step-03"
+      ]
+    },
+    {
+      "native_decision": "D05",
+      "local_step": "step-05",
+      "pattern": "M31",
+      "actor": "Delivery courier",
+      "scope_place_reference": "Kor · My route → Second attempt",
+      "source_guard": true,
+      "needs": [
+        "step-04"
+      ]
+    },
+    {
+      "native_decision": "D06",
+      "local_step": "step-06",
+      "pattern": "M53",
+      "actor": "Shop receiver",
+      "scope_place_reference": "Orgo · Print shop → Parcel receipt",
+      "source_guard": true,
+      "needs": [
+        "step-05"
+      ]
+    }
+  ],
+  "source_exception": {
+    "before": "step-06",
+    "native_before": "D06",
+    "pattern": "M13",
+    "owner": "delivery-courier",
+    "condition": "The usual receiver has left for the day",
+    "recovery": "Ask the coordinator to verify the substitute with the shop or register a new hold and return appointment.",
+    "proof": "Verified recipient recorded against the pending handoff"
+  },
+  "success_measure": "Minutes between the failed attempt and the shop’s acceptance of a second delivery window.",
+  "privacy_boundary": "Keep the parcel in documented custody until handoff. Public tracking omits contact details and the recipient’s signature.",
+  "initial": {
+    "scope": "fiction-a",
+    "completed": [],
+    "native_effect": false
+  },
+  "projection": {
+    "private": {
+      "source_note": "SYNTHETIC-PRIVATE-W072",
+      "restricted_receipt": "SYNTHETIC-OWNER-REVIEW-ONLY"
+    },
+    "allowed_candidate_fields": [
+      "case_ref",
+      "review_status"
+    ],
+    "candidate": {
+      "case_ref": "FICTION-W072",
+      "review_status": "candidate only"
+    },
+    "public_release_authorized": false
+  },
+  "scenarios": [
+    {
+      "scenario": "original",
+      "trigger": "Fictional source-pattern rehearsal: The courier arrives during the listed delivery window. The print shop is locked and the parcel requires a signature.",
+      "outcome": "Expected fictional finish: The shop signs for the same parcel at a rescheduled visit. The tracking history accounts for it between attempts. Measurement: Minutes between the failed attempt and the shop’s acceptance of a second delivery window.",
+      "evidence": {
+        "step-01": {
+          "token": "FIXTURE-W072-original-step-01",
+          "scope": "fiction-a",
+          "version": "fixture-v1",
+          "claim": "Candidate evidence: Dated attempt with signature still outstanding",
+          "guard_reviewed": true,
+          "fictional": true
+        },
+        "step-02": {
+          "token": "FIXTURE-W072-original-step-02",
+          "scope": "fiction-a",
+          "version": "fixture-v1",
+          "claim": "Candidate evidence: Depot receipt for the parcel pending redelivery",
+          "guard_reviewed": true,
+          "fictional": true
+        },
+        "step-03": {
+          "token": "FIXTURE-W072-original-step-03",
+          "scope": "fiction-a",
+          "version": "fixture-v1",
+          "claim": "Candidate evidence: Confirmed shop hours and authorized receiving contact",
+          "guard_reviewed": true,
+          "fictional": true
+        },
+        "step-04": {
+          "token": "FIXTURE-W072-original-step-04",
+          "scope": "fiction-a",
+          "version": "fixture-v1",
+          "claim": "Candidate evidence: Accepted second appointment under the same tracking ID",
+          "guard_reviewed": true,
+          "fictional": true
+        },
+        "step-05": {
+          "token": "FIXTURE-W072-original-step-05",
+          "scope": "fiction-a",
+          "version": "fixture-v1",
+          "claim": "Candidate evidence: Custody log links the depot release to attempt two",
+          "guard_reviewed": true,
+          "fictional": true
+        },
+        "step-06": {
+          "token": "FIXTURE-W072-original-step-06",
+          "scope": "fiction-a",
+          "version": "fixture-v1",
+          "claim": "Candidate evidence: Signed receipt completes the original tracking history",
+          "guard_reviewed": true,
+          "fictional": true
+        }
+      },
+      "interruption": {
+        "before": "step-06",
+        "owner": "delivery-courier",
+        "condition": "The usual receiver has left for the day",
+        "recovery": "Ask the coordinator to verify the substitute with the shop or register a new hold and return appointment.",
+        "proof": "Verified recipient recorded against the pending handoff",
+        "recovery_evidence": {
+          "token": "FIXTURE-W072-original-RECOVERY",
+          "scope": "fiction-a",
+          "version": "fixture-v2",
+          "claim": "Verified recipient recorded against the pending handoff",
+          "reviewed": true,
+          "fictional": true
+        }
+      },
+      "expected_before_recovery": {
+        "blocked": [
+          "step-06"
+        ],
+        "retained": [
+          "step-01",
+          "step-02",
+          "step-03",
+          "step-04",
+          "step-05"
+        ]
+      },
+      "expected_after_recovery": {
+        "completed": [
+          "step-01",
+          "step-02",
+          "step-03",
+          "step-04",
+          "step-05",
+          "step-06"
+        ],
+        "native_effect": false
+      },
+      "expected_negative_cases": [
+        "wrong_scope",
+        "missing_guard_evidence",
+        "missing_recovery",
+        "stale_version"
+      ]
+    },
+    {
+      "scenario": "transfer",
+      "trigger": "A delivery receiver is unavailable at a scheduled time; record the unaccepted handoff.",
+      "outcome": "A reviewed local candidate addresses this trigger with an equivalent evidence route. Measurement: elapsed minutes from alternative report to reviewed candidate; original measure remains Minutes between the failed attempt and the shop’s acceptance of a second delivery window.",
+      "evidence": {
+        "step-01": {
+          "token": "FIXTURE-W072-transfer-step-01",
+          "scope": "fiction-a",
+          "version": "fixture-v1",
+          "claim": "Candidate evidence: Dated attempt with signature still outstanding",
+          "guard_reviewed": true,
+          "fictional": true
+        },
+        "step-02": {
+          "token": "FIXTURE-W072-transfer-step-02",
+          "scope": "fiction-a",
+          "version": "fixture-v1",
+          "claim": "Candidate evidence: Depot receipt for the parcel pending redelivery",
+          "guard_reviewed": true,
+          "fictional": true
+        },
+        "step-03": {
+          "token": "FIXTURE-W072-transfer-step-03",
+          "scope": "fiction-a",
+          "version": "fixture-v1",
+          "claim": "Candidate evidence: Confirmed shop hours and authorized receiving contact",
+          "guard_reviewed": true,
+          "fictional": true
+        },
+        "step-04": {
+          "token": "FIXTURE-W072-transfer-step-04",
+          "scope": "fiction-a",
+          "version": "fixture-v1",
+          "claim": "Candidate evidence: Accepted second appointment under the same tracking ID",
+          "guard_reviewed": true,
+          "fictional": true
+        },
+        "step-05": {
+          "token": "FIXTURE-W072-transfer-step-05",
+          "scope": "fiction-a",
+          "version": "fixture-v1",
+          "claim": "Candidate evidence: Custody log links the depot release to attempt two",
+          "guard_reviewed": true,
+          "fictional": true
+        },
+        "step-06": {
+          "token": "FIXTURE-W072-transfer-step-06",
+          "scope": "fiction-a",
+          "version": "fixture-v1",
+          "claim": "Candidate evidence: Signed receipt completes the original tracking history; explicit item and revision match required.",
+          "guard_reviewed": true,
+          "fictional": true
+        }
+      },
+      "interruption": {
+        "before": "step-06",
+        "owner": "delivery-courier",
+        "condition": "The alternative record is not yet attributable to the correct item and revision. A delivery receiver is unavailable at a scheduled time; record the unaccepted handoff.",
+        "recovery": "Adapt the source exception review to the alternate item: Ask the coordinator to verify the substitute with the shop or register a new hold and return appointment. Require a locally reviewed evidence reference, never an actual owner approval.",
+        "proof": "Alternate context review note identifying item, scope and version; Verified recipient recorded against the pending handoff is the source analogy.",
+        "recovery_evidence": {
+          "token": "FIXTURE-W072-transfer-RECOVERY",
+          "scope": "fiction-a",
+          "version": "fixture-v2",
+          "claim": "Alternate context review note identifying item, scope and version; Verified recipient recorded against the pending handoff is the source analogy.",
+          "reviewed": true,
+          "fictional": true
+        }
+      },
+      "expected_before_recovery": {
+        "blocked": [
+          "step-06"
+        ],
+        "retained": [
+          "step-01",
+          "step-02",
+          "step-03",
+          "step-04",
+          "step-05"
+        ]
+      },
+      "expected_after_recovery": {
+        "completed": [
+          "step-01",
+          "step-02",
+          "step-03",
+          "step-04",
+          "step-05",
+          "step-06"
+        ],
+        "native_effect": false
+      },
+      "expected_negative_cases": [
+        "wrong_scope",
+        "missing_guard_evidence",
+        "missing_recovery",
+        "stale_version"
+      ]
+    },
+    {
+      "scenario": "correction",
+      "trigger": "An alternate contact lacks ownership confirmation; preserve the parcel and request authorized acceptance.",
+      "outcome": "Affected candidate remains held until the revised evidence is verified. Unaffected completed checkpoints are retained. Measure: blocked decisions before/after review and time to revised evidence; source: Minutes between the failed attempt and the shop’s acceptance of a second delivery window.",
+      "evidence": {
+        "step-01": {
+          "token": "FIXTURE-W072-correction-step-01",
+          "scope": "fiction-a",
+          "version": "fixture-v1",
+          "claim": "Candidate evidence: Dated attempt with signature still outstanding",
+          "guard_reviewed": true,
+          "fictional": true
+        },
+        "step-02": {
+          "token": "FIXTURE-W072-correction-step-02",
+          "scope": "fiction-a",
+          "version": "fixture-v1",
+          "claim": "Candidate evidence: Depot receipt for the parcel pending redelivery",
+          "guard_reviewed": true,
+          "fictional": true
+        },
+        "step-03": {
+          "token": "FIXTURE-W072-correction-step-03",
+          "scope": "fiction-a",
+          "version": "fixture-v1",
+          "claim": "Candidate evidence: Confirmed shop hours and authorized receiving contact",
+          "guard_reviewed": true,
+          "fictional": true
+        },
+        "step-04": {
+          "token": "FIXTURE-W072-correction-step-04",
+          "scope": "fiction-a",
+          "version": "fixture-v1",
+          "claim": "Candidate evidence: Accepted second appointment under the same tracking ID",
+          "guard_reviewed": true,
+          "fictional": true
+        },
+        "step-05": {
+          "token": "FIXTURE-W072-correction-step-05",
+          "scope": "fiction-a",
+          "version": "fixture-v1",
+          "claim": "Candidate evidence: Custody log links the depot release to attempt two",
+          "guard_reviewed": true,
+          "fictional": true
+        },
+        "step-06": {
+          "token": "FIXTURE-W072-correction-step-06",
+          "scope": "fiction-a",
+          "version": "fixture-v1",
+          "claim": "Candidate evidence: Signed receipt completes the original tracking history; explicit item and revision match required.",
+          "guard_reviewed": true,
+          "fictional": true
+        }
+      },
+      "interruption": {
+        "before": "step-06",
+        "owner": "delivery-courier",
+        "condition": "An alternate contact lacks ownership confirmation; preserve the parcel and request authorized acceptance.",
+        "recovery": "Do not use withdrawn or ambiguous material; preserve permitted history and seek a current, correctly scoped owner-review proposal. Source analogue: Ask the coordinator to verify the substitute with the shop or register a new hold and return appointment.",
+        "proof": "Fictional replacement evidence token, source version and review note; original evidence type: Verified recipient recorded against the pending handoff",
+        "recovery_evidence": {
+          "token": "FIXTURE-W072-correction-RECOVERY",
+          "scope": "fiction-a",
+          "version": "fixture-v2",
+          "claim": "Fictional replacement evidence token, source version and review note; original evidence type: Verified recipient recorded against the pending handoff",
+          "reviewed": true,
+          "fictional": true
+        }
+      },
+      "expected_before_recovery": {
+        "blocked": [
+          "step-06"
+        ],
+        "retained": [
+          "step-01",
+          "step-02",
+          "step-03",
+          "step-04",
+          "step-05"
+        ]
+      },
+      "expected_after_recovery": {
+        "completed": [
+          "step-01",
+          "step-02",
+          "step-03",
+          "step-04",
+          "step-05",
+          "step-06"
+        ],
+        "native_effect": false
+      },
+      "expected_negative_cases": [
+        "wrong_scope",
+        "missing_guard_evidence",
+        "missing_recovery",
+        "stale_version"
+      ]
+    }
+  ]
+}

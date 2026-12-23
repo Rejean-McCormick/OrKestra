@@ -1,0 +1,232 @@
+{
+  "assignment": "P001",
+  "slug": "registry",
+  "version": "0.1.0",
+  "operations": {
+    "admit_candidate": {
+      "request": {
+        "type": "object",
+        "properties": {
+          "namespace": {
+            "type": "string",
+            "pattern": "^[a-z][a-z0-9-]{0,63}$"
+          },
+          "pack_json": {
+            "type": "string",
+            "maxLength": 800000
+          },
+          "bindings_json": {
+            "type": "string",
+            "maxLength": 800000
+          }
+        },
+        "required": [
+          "namespace",
+          "pack_json",
+          "bindings_json"
+        ],
+        "additionalProperties": false
+      },
+      "result": {
+        "type": "object",
+        "properties": {
+          "pack_id": {
+            "type": "string",
+            "pattern": "^[a-z][a-z0-9-]{0,63}$"
+          },
+          "version": {
+            "type": "string",
+            "pattern": "^[0-9]+\\.[0-9]+\\.[0-9]+$"
+          },
+          "pack_sha256": {
+            "type": "string",
+            "pattern": "^[a-f0-9]{64}$"
+          },
+          "bindings_sha256": {
+            "type": "string",
+            "pattern": "^[a-f0-9]{64}$"
+          },
+          "idempotent": {
+            "type": "boolean"
+          }
+        },
+        "required": [
+          "pack_id",
+          "version",
+          "pack_sha256",
+          "bindings_sha256",
+          "idempotent"
+        ],
+        "additionalProperties": false
+      }
+    },
+    "resolve_revision": {
+      "request": {
+        "type": "object",
+        "properties": {
+          "pack_id": {
+            "type": "string",
+            "pattern": "^[a-z][a-z0-9-]{0,63}$"
+          },
+          "version": {
+            "type": "string",
+            "pattern": "^[0-9]+\\.[0-9]+\\.[0-9]+$"
+          }
+        },
+        "required": [
+          "pack_id",
+          "version"
+        ],
+        "additionalProperties": false
+      },
+      "result": {
+        "type": "object",
+        "properties": {
+          "pack_id": {
+            "type": "string",
+            "pattern": "^[a-z][a-z0-9-]{0,63}$"
+          },
+          "version": {
+            "type": "string",
+            "pattern": "^[0-9]+\\.[0-9]+\\.[0-9]+$"
+          },
+          "pack_sha256": {
+            "type": "string",
+            "pattern": "^[a-f0-9]{64}$"
+          },
+          "bindings_sha256": {
+            "type": "string",
+            "pattern": "^[a-f0-9]{64}$"
+          }
+        },
+        "required": [
+          "pack_id",
+          "version",
+          "pack_sha256",
+          "bindings_sha256"
+        ],
+        "additionalProperties": false
+      }
+    },
+    "list_revisions": {
+      "request": {
+        "type": "object",
+        "properties": {
+          "pack_id": {
+            "type": "string",
+            "pattern": "^[a-z][a-z0-9-]{0,63}$"
+          }
+        },
+        "required": [
+          "pack_id"
+        ],
+        "additionalProperties": false
+      },
+      "result": {
+        "type": "object",
+        "properties": {
+          "revisions": {
+            "type": "array",
+            "maxItems": 200,
+            "items": {
+              "type": "object",
+              "maxProperties": 200
+            }
+          }
+        },
+        "required": [
+          "revisions"
+        ],
+        "additionalProperties": false
+      }
+    }
+  },
+  "ports": {
+    "P015": "Atomic local store: action atomic-admit, resolve_revision or list_revisions, record; response fixture_only/state/record or records. Admission must compare-and-set at pack/version."
+  },
+  "owner_references": [
+    {
+      "owner": "Konnaxion-Universe-Worlds-Manager",
+      "capability_id": "konnaxion-universe-worlds-manager.world-review",
+      "source_archive": "Konnaxion-Universe-Worlds-Manager_Code_snapshot.zip",
+      "evidence": [
+        {
+          "locator": "README_NESTED_MANAGER_V3.md",
+          "sha256": "caff4e05dfa67b0d242c6fb535d4f8f15743e2a97a97bb3699534dee9056909a"
+        }
+      ],
+      "evidence_level": "verified_source_bytes_only",
+      "native_contract_version": null,
+      "native_contract_digest": null,
+      "permission_prerequisite": "Separate owner review and app-local authorization",
+      "mode": "reference / unresolved handoff",
+      "boundary": "Owner local preview/load; no automatic loader."
+    },
+    {
+      "owner": "Kristal-Manager",
+      "capability_id": "kristal-manager.federation-registry",
+      "source_archive": "Kristal-Manager_Code_snapshot.zip",
+      "evidence": [
+        {
+          "locator": "docs/FEDERATION_CURRENT_R9.md",
+          "sha256": "f3363ff691271fbaf2bfb96756359fe976af46cc439ad2e0ac2753ef04371636"
+        },
+        {
+          "locator": "docs/SEMANTIC_RECONCILIATION_V515.md",
+          "sha256": "c4f9fefb12fce6636f3f010f263f76558d2705f0553ac4dd54082e27ff3117f0"
+        }
+      ],
+      "evidence_level": "verified_source_bytes_only",
+      "native_contract_version": null,
+      "native_contract_digest": null,
+      "permission_prerequisite": "Separate owner review and app-local authorization",
+      "mode": "reference / unresolved handoff",
+      "boundary": "Private pinned federation; no canon copy; comparison is candidate."
+    },
+    {
+      "owner": "kOA-Digital-Ecosystem",
+      "capability_id": "koa-digital-ecosystem.owner-contract-map",
+      "source_archive": "kOA-Digital-Ecosystem_Code_snapshot.zip",
+      "evidence": [
+        {
+          "locator": "docs/2-Technical-Reference/10-system/authority-map.md",
+          "sha256": "8524b0a3e418dd22c1facbefe6c2f8f4d32a7d675723fd159c070bd7cc3103a8"
+        },
+        {
+          "locator": "docs/inventory/GRAPH_REGISTRY.md",
+          "sha256": "42de6a36d88fb740b9396853a40f3504acda2a65445ba9bc51c8e182ab20dc00"
+        },
+        {
+          "locator": "docs/inventory/repositories.json",
+          "sha256": "8e1d959d77195a3961add978765bb7bdba9e9736d501b63eab2daa2840634f07"
+        }
+      ],
+      "evidence_level": "verified_source_bytes_only",
+      "native_contract_version": null,
+      "native_contract_digest": null,
+      "permission_prerequisite": "Separate owner review and app-local authorization",
+      "mode": "reference / unresolved handoff",
+      "boundary": "C0 authority registry, not active deployment catalog."
+    }
+  ],
+  "state_ownership": "Registry admits only validated byte-pins through trusted compare-and-set store; no filesystem path accepted. The local store fixture is not C0 or a WorldRelease registry.",
+  "failure_cases": [
+    "malformed request",
+    "dependency unavailable",
+    "pin or scoped policy mismatch"
+  ],
+  "fixture_paths": [
+    "fixtures/request-admit_candidate.json",
+    "fixtures/request-blocked.json",
+    "fixtures/request-list_revisions.json",
+    "fixtures/request-malformed.json",
+    "fixtures/request-resolve_revision.json",
+    "fixtures/result-admit_candidate.json",
+    "fixtures/result-blocked.json",
+    "fixtures/result-list_revisions.json",
+    "fixtures/result-malformed.json",
+    "fixtures/result-resolve_revision.json"
+  ],
+  "native_effect": false,
+  "simulation_only": true
+}

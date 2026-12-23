@@ -1,0 +1,677 @@
+{
+  "format": "orkestra.library-pack/1.0",
+  "pack_id": "env-community-housing",
+  "version": "0.1.0",
+  "status": "candidate_design_only",
+  "title": "Housing community and residence",
+  "description": "Shared building issues, neighborhood consultation, tenancy services and access continuity. Fictional environment design with independent local owners and versioned evidence boundaries.",
+  "upstream_sha256": "b5185c6e79050a05210c9f7508c788d7708b186d7a8decb2b765a561a3228a8f",
+  "source_refs": [
+    "world:levis/levis-urbanisme",
+    "world:levis/levis-communications-citoyens",
+    "workflow:W001",
+    "workflow:W004",
+    "workflow:W069",
+    "workflow:W005",
+    "workflow:W036",
+    "workflow:W100",
+    "pattern:M03",
+    "pattern:M22",
+    "pattern:M38",
+    "pattern:M33",
+    "pattern:M26",
+    "pattern:M42",
+    "pattern:M39",
+    "pattern:M14",
+    "pattern:M58"
+  ],
+  "source_records": [],
+  "models": [
+    {
+      "id": "resident-service-requests",
+      "title": "Resident service requests",
+      "summary": "Independent work boundary for resident request. Review a fictional scoped change; private source content stays with its owner. Entrance-1 records remain unchanged.",
+      "facets": {
+        "spheres": [
+          "associative",
+          "civic"
+        ],
+        "scales": [
+          "organization"
+        ],
+        "domains": [
+          "resident-service-requests",
+          "community-housing"
+        ],
+        "capabilities": [
+          "coordinate",
+          "verify",
+          "correct",
+          "follow"
+        ]
+      },
+      "roles": [
+        {
+          "id": "w001",
+          "title": "Resident",
+          "workflow_refs": [
+            "workflow:W001"
+          ]
+        },
+        {
+          "id": "w004",
+          "title": "Tenant",
+          "workflow_refs": [
+            "workflow:W004"
+          ]
+        }
+      ],
+      "source_refs": [
+        "world:levis/levis-urbanisme",
+        "world:levis/levis-communications-citoyens",
+        "workflow:W001",
+        "workflow:W004",
+        "pattern:M03",
+        "pattern:M22",
+        "pattern:M38",
+        "pattern:M33",
+        "pattern:M26",
+        "pattern:M42",
+        "pattern:M39",
+        "pattern:M14",
+        "pattern:M58"
+      ],
+      "dossiers": [
+        {
+          "id": "work-record",
+          "title": "Resident request",
+          "classification": "fictional",
+          "scope": "building-a-entrance-2/resident-service-requests",
+          "question": "What does the revision change in the resident request, who may accept its scoped outcome, and what remains private?",
+          "source_refs": [],
+          "freshness": "not_applicable",
+          "review_on": null
+        }
+      ],
+      "scenarios": [
+        {
+          "id": "revision-rehearsal",
+          "title": "Review and revise resident request",
+          "classification": "fictional_simulation",
+          "trigger": "Fictional revision notification: visit moved from Day A to Day C; old visit token revoked.",
+          "outcome": "One candidate receipt for resident request revision r2 is accepted within building-a-entrance-2/resident-service-requests after review or remains explicitly held. Revision r1 is historical; no native effect.",
+          "steps": [
+            {
+              "id": "scope-record",
+              "role": "w001",
+              "pattern_ref": "pattern:M03",
+              "needs": [],
+              "action": "Specify the resident request for building-a-entrance-2, baseline revision r1, audience and accepting role. Require local owner mandate check.",
+              "proof": "resident-service-requests/scope-r1: artifact=resident request, owner-role=w001, audience=building-a-entrance-2, revision=r1",
+              "scope": "building-a-entrance-2/resident-service-requests"
+            },
+            {
+              "id": "review-source",
+              "role": "w004",
+              "pattern_ref": "pattern:M38",
+              "needs": [
+                "scope-record"
+              ],
+              "action": "Compare candidate revision r2 (visit moved from Day A to Day C; old visit token revoked) with the r1 scope and source identity; preserve unresolved uncertainties.",
+              "proof": "resident-service-requests/source-check-r2: scope match or hold; source version r2; reviewer=w004",
+              "scope": "building-a-entrance-2/resident-service-requests"
+            },
+            {
+              "id": "record-impact",
+              "role": "w001",
+              "pattern_ref": "pattern:M22",
+              "needs": [
+                "scope-record"
+              ],
+              "action": "Record what changes in resident request and which other records it affects. Restrict individual visit time and access token to the local record owner.",
+              "proof": "resident-service-requests/impact-r2: change, dependency impact, r1 history, restricted fields excluded from transfer",
+              "scope": "building-a-entrance-2/resident-service-requests"
+            },
+            {
+              "id": "review-decision",
+              "role": "w004",
+              "pattern_ref": "pattern:M33",
+              "needs": [
+                "review-source",
+                "record-impact"
+              ],
+              "action": "Review the combined resident request evidence. If uncertainty persists, record the hold: entrance-1 records remain unchanged. Do not silently authorize.",
+              "proof": "resident-service-requests/review-r2: candidate accepted for scoped planning or held; reviewer role and reason",
+              "scope": "building-a-entrance-2/resident-service-requests"
+            },
+            {
+              "id": "accept-receipt",
+              "role": "w001",
+              "pattern_ref": "pattern:M26",
+              "needs": [
+                "review-decision"
+              ],
+              "action": "If locally accepted, acknowledge exact resident request revision r2. Proposed handoff excludes individual visit time and access token. Otherwise leave pending until correction and explicit acceptance.",
+              "proof": "resident-service-requests/receipt-r2: simulation scope, revision, review and status; not native approval",
+              "scope": "building-a-entrance-2/resident-service-requests"
+            }
+          ],
+          "interruption": {
+            "before": "review-decision",
+            "owner": "w004",
+            "condition": "entrance-1 records remain unchanged",
+            "recovery": "Hold resident request in the affected scope; request the owner check, correct with a successor version if needed, and require new review and acceptance. Other scopes remain unchanged.",
+            "proof": "resident-service-requests/exception: scope, prior/revised version, discrepancy, correction evidence and review status"
+          }
+        }
+      ]
+    },
+    {
+      "id": "building-maintenance",
+      "title": "Building maintenance",
+      "summary": "Independent work boundary for entry maintenance record. Review a fictional scoped change; private source content stays with its owner. Entrance-1 records remain unchanged.",
+      "facets": {
+        "spheres": [
+          "associative",
+          "civic"
+        ],
+        "scales": [
+          "organization"
+        ],
+        "domains": [
+          "building-maintenance",
+          "community-housing"
+        ],
+        "capabilities": [
+          "coordinate",
+          "verify",
+          "correct",
+          "follow"
+        ]
+      },
+      "roles": [
+        {
+          "id": "w069",
+          "title": "Building superintendent",
+          "workflow_refs": [
+            "workflow:W069"
+          ]
+        },
+        {
+          "id": "w005",
+          "title": "Homeowner",
+          "workflow_refs": [
+            "workflow:W005"
+          ]
+        }
+      ],
+      "source_refs": [
+        "world:levis/levis-urbanisme",
+        "world:levis/levis-communications-citoyens",
+        "workflow:W069",
+        "workflow:W005",
+        "pattern:M03",
+        "pattern:M22",
+        "pattern:M38",
+        "pattern:M33",
+        "pattern:M26",
+        "pattern:M42",
+        "pattern:M39",
+        "pattern:M14",
+        "pattern:M58"
+      ],
+      "dossiers": [
+        {
+          "id": "work-record",
+          "title": "Entry maintenance record",
+          "classification": "fictional",
+          "scope": "building-a-entrance-2/building-maintenance",
+          "question": "What does the revision change in the entry maintenance record, who may accept its scoped outcome, and what remains private?",
+          "source_refs": [],
+          "freshness": "not_applicable",
+          "review_on": null
+        }
+      ],
+      "scenarios": [
+        {
+          "id": "revision-rehearsal",
+          "title": "Review and revise entry maintenance record",
+          "classification": "fictional_simulation",
+          "trigger": "Fictional revision notification: visit moved from Day A to Day C; old visit token revoked.",
+          "outcome": "One candidate receipt for entry maintenance record revision r2 is accepted within building-a-entrance-2/building-maintenance after review or remains explicitly held. Revision r1 is historical; no native effect.",
+          "steps": [
+            {
+              "id": "scope-record",
+              "role": "w069",
+              "pattern_ref": "pattern:M03",
+              "needs": [],
+              "action": "Specify the entry maintenance record for building-a-entrance-2, baseline revision r1, audience and accepting role. Require local owner mandate check.",
+              "proof": "building-maintenance/scope-r1: artifact=entry maintenance record, owner-role=w069, audience=building-a-entrance-2, revision=r1",
+              "scope": "building-a-entrance-2/building-maintenance"
+            },
+            {
+              "id": "review-source",
+              "role": "w005",
+              "pattern_ref": "pattern:M38",
+              "needs": [
+                "scope-record"
+              ],
+              "action": "Compare candidate revision r2 (visit moved from Day A to Day C; old visit token revoked) with the r1 scope and source identity; preserve unresolved uncertainties.",
+              "proof": "building-maintenance/source-check-r2: scope match or hold; source version r2; reviewer=w005",
+              "scope": "building-a-entrance-2/building-maintenance"
+            },
+            {
+              "id": "record-impact",
+              "role": "w069",
+              "pattern_ref": "pattern:M22",
+              "needs": [
+                "scope-record"
+              ],
+              "action": "Record what changes in entry maintenance record and which other records it affects. Restrict individual visit time and access token to the local record owner.",
+              "proof": "building-maintenance/impact-r2: change, dependency impact, r1 history, restricted fields excluded from transfer",
+              "scope": "building-a-entrance-2/building-maintenance"
+            },
+            {
+              "id": "review-decision",
+              "role": "w005",
+              "pattern_ref": "pattern:M33",
+              "needs": [
+                "review-source",
+                "record-impact"
+              ],
+              "action": "Review the combined entry maintenance record evidence. If uncertainty persists, record the hold: entrance-1 records remain unchanged. Do not silently authorize.",
+              "proof": "building-maintenance/review-r2: candidate accepted for scoped planning or held; reviewer role and reason",
+              "scope": "building-a-entrance-2/building-maintenance"
+            },
+            {
+              "id": "accept-receipt",
+              "role": "w069",
+              "pattern_ref": "pattern:M26",
+              "needs": [
+                "review-decision"
+              ],
+              "action": "If locally accepted, acknowledge exact entry maintenance record revision r2. Proposed handoff excludes individual visit time and access token. Otherwise leave pending until correction and explicit acceptance.",
+              "proof": "building-maintenance/receipt-r2: simulation scope, revision, review and status; not native approval",
+              "scope": "building-a-entrance-2/building-maintenance"
+            }
+          ],
+          "interruption": {
+            "before": "review-decision",
+            "owner": "w005",
+            "condition": "entrance-1 records remain unchanged",
+            "recovery": "Hold entry maintenance record in the affected scope; request the owner check, correct with a successor version if needed, and require new review and acceptance. Other scopes remain unchanged.",
+            "proof": "building-maintenance/exception: scope, prior/revised version, discrepancy, correction evidence and review status"
+          }
+        }
+      ]
+    },
+    {
+      "id": "shared-consultation",
+      "title": "Shared consultation",
+      "summary": "Independent work boundary for building consultation. Review a fictional scoped change; private source content stays with its owner. Entrance-1 records remain unchanged.",
+      "facets": {
+        "spheres": [
+          "associative",
+          "civic"
+        ],
+        "scales": [
+          "organization"
+        ],
+        "domains": [
+          "shared-consultation",
+          "community-housing"
+        ],
+        "capabilities": [
+          "coordinate",
+          "verify",
+          "correct",
+          "follow"
+        ]
+      },
+      "roles": [
+        {
+          "id": "w036",
+          "title": "Public service counter clerk",
+          "workflow_refs": [
+            "workflow:W036"
+          ]
+        },
+        {
+          "id": "w100",
+          "title": "Real estate broker",
+          "workflow_refs": [
+            "workflow:W100"
+          ]
+        }
+      ],
+      "source_refs": [
+        "world:levis/levis-urbanisme",
+        "world:levis/levis-communications-citoyens",
+        "workflow:W036",
+        "workflow:W100",
+        "pattern:M03",
+        "pattern:M22",
+        "pattern:M38",
+        "pattern:M33",
+        "pattern:M26",
+        "pattern:M42",
+        "pattern:M39",
+        "pattern:M14",
+        "pattern:M58"
+      ],
+      "dossiers": [
+        {
+          "id": "work-record",
+          "title": "Building consultation",
+          "classification": "fictional",
+          "scope": "building-a-entrance-2/shared-consultation",
+          "question": "What does the revision change in the building consultation, who may accept its scoped outcome, and what remains private?",
+          "source_refs": [],
+          "freshness": "not_applicable",
+          "review_on": null
+        }
+      ],
+      "scenarios": [
+        {
+          "id": "revision-rehearsal",
+          "title": "Review and revise building consultation",
+          "classification": "fictional_simulation",
+          "trigger": "Fictional revision notification: visit moved from Day A to Day C; old visit token revoked.",
+          "outcome": "One candidate receipt for building consultation revision r2 is accepted within building-a-entrance-2/shared-consultation after review or remains explicitly held. Revision r1 is historical; no native effect.",
+          "steps": [
+            {
+              "id": "scope-record",
+              "role": "w036",
+              "pattern_ref": "pattern:M03",
+              "needs": [],
+              "action": "Specify the building consultation for building-a-entrance-2, baseline revision r1, audience and accepting role. Require local owner mandate check.",
+              "proof": "shared-consultation/scope-r1: artifact=building consultation, owner-role=w036, audience=building-a-entrance-2, revision=r1",
+              "scope": "building-a-entrance-2/shared-consultation"
+            },
+            {
+              "id": "review-source",
+              "role": "w100",
+              "pattern_ref": "pattern:M38",
+              "needs": [
+                "scope-record"
+              ],
+              "action": "Compare candidate revision r2 (visit moved from Day A to Day C; old visit token revoked) with the r1 scope and source identity; preserve unresolved uncertainties.",
+              "proof": "shared-consultation/source-check-r2: scope match or hold; source version r2; reviewer=w100",
+              "scope": "building-a-entrance-2/shared-consultation"
+            },
+            {
+              "id": "record-impact",
+              "role": "w036",
+              "pattern_ref": "pattern:M22",
+              "needs": [
+                "scope-record"
+              ],
+              "action": "Record what changes in building consultation and which other records it affects. Restrict individual visit time and access token to the local record owner.",
+              "proof": "shared-consultation/impact-r2: change, dependency impact, r1 history, restricted fields excluded from transfer",
+              "scope": "building-a-entrance-2/shared-consultation"
+            },
+            {
+              "id": "review-decision",
+              "role": "w100",
+              "pattern_ref": "pattern:M33",
+              "needs": [
+                "review-source",
+                "record-impact"
+              ],
+              "action": "Review the combined building consultation evidence. If uncertainty persists, record the hold: entrance-1 records remain unchanged. Do not silently authorize.",
+              "proof": "shared-consultation/review-r2: candidate accepted for scoped planning or held; reviewer role and reason",
+              "scope": "building-a-entrance-2/shared-consultation"
+            },
+            {
+              "id": "accept-receipt",
+              "role": "w036",
+              "pattern_ref": "pattern:M26",
+              "needs": [
+                "review-decision"
+              ],
+              "action": "If locally accepted, acknowledge exact building consultation revision r2. Proposed handoff excludes individual visit time and access token. Otherwise leave pending until correction and explicit acceptance.",
+              "proof": "shared-consultation/receipt-r2: simulation scope, revision, review and status; not native approval",
+              "scope": "building-a-entrance-2/shared-consultation"
+            }
+          ],
+          "interruption": {
+            "before": "review-decision",
+            "owner": "w100",
+            "condition": "entrance-1 records remain unchanged",
+            "recovery": "Hold building consultation in the affected scope; request the owner check, correct with a successor version if needed, and require new review and acceptance. Other scopes remain unchanged.",
+            "proof": "shared-consultation/exception: scope, prior/revised version, discrepancy, correction evidence and review status"
+          }
+        }
+      ]
+    },
+    {
+      "id": "scoped-notices",
+      "title": "Scoped notices",
+      "summary": "Independent work boundary for rescheduling notice. Review a fictional scoped change; private source content stays with its owner. Entrance-1 records remain unchanged.",
+      "facets": {
+        "spheres": [
+          "associative",
+          "civic"
+        ],
+        "scales": [
+          "organization"
+        ],
+        "domains": [
+          "scoped-notices",
+          "community-housing"
+        ],
+        "capabilities": [
+          "coordinate",
+          "verify",
+          "correct",
+          "follow"
+        ]
+      },
+      "roles": [
+        {
+          "id": "w069",
+          "title": "Building superintendent",
+          "workflow_refs": [
+            "workflow:W069"
+          ]
+        },
+        {
+          "id": "w001",
+          "title": "Resident",
+          "workflow_refs": [
+            "workflow:W001"
+          ]
+        }
+      ],
+      "source_refs": [
+        "world:levis/levis-urbanisme",
+        "world:levis/levis-communications-citoyens",
+        "workflow:W069",
+        "workflow:W001",
+        "pattern:M03",
+        "pattern:M22",
+        "pattern:M38",
+        "pattern:M33",
+        "pattern:M26",
+        "pattern:M42",
+        "pattern:M39",
+        "pattern:M14",
+        "pattern:M58"
+      ],
+      "dossiers": [
+        {
+          "id": "work-record",
+          "title": "Rescheduling notice",
+          "classification": "fictional",
+          "scope": "building-a-entrance-2/scoped-notices",
+          "question": "What does the revision change in the rescheduling notice, who may accept its scoped outcome, and what remains private?",
+          "source_refs": [],
+          "freshness": "not_applicable",
+          "review_on": null
+        },
+        {
+          "id": "exception-review",
+          "title": "Scoped notices: correction and exception record",
+          "classification": "fictional",
+          "scope": "building-a-entrance-2/scoped-notices",
+          "question": "What evidence permits recovery from this hold: entrance-1 records remain unchanged? Which prior version stays historical?",
+          "source_refs": [],
+          "freshness": "not_applicable",
+          "review_on": null
+        }
+      ],
+      "scenarios": [
+        {
+          "id": "revision-rehearsal",
+          "title": "Review and revise rescheduling notice",
+          "classification": "fictional_simulation",
+          "trigger": "Fictional revision notification: visit moved from Day A to Day C; old visit token revoked.",
+          "outcome": "One candidate receipt for rescheduling notice revision r2 is accepted within building-a-entrance-2/scoped-notices after review or remains explicitly held. Revision r1 is historical; no native effect.",
+          "steps": [
+            {
+              "id": "scope-record",
+              "role": "w069",
+              "pattern_ref": "pattern:M03",
+              "needs": [],
+              "action": "Specify the rescheduling notice for building-a-entrance-2, baseline revision r1, audience and accepting role. Require local owner mandate check.",
+              "proof": "scoped-notices/scope-r1: artifact=rescheduling notice, owner-role=w069, audience=building-a-entrance-2, revision=r1",
+              "scope": "building-a-entrance-2/scoped-notices"
+            },
+            {
+              "id": "review-source",
+              "role": "w001",
+              "pattern_ref": "pattern:M38",
+              "needs": [
+                "scope-record"
+              ],
+              "action": "Compare candidate revision r2 (visit moved from Day A to Day C; old visit token revoked) with the r1 scope and source identity; preserve unresolved uncertainties.",
+              "proof": "scoped-notices/source-check-r2: scope match or hold; source version r2; reviewer=w001",
+              "scope": "building-a-entrance-2/scoped-notices"
+            },
+            {
+              "id": "record-impact",
+              "role": "w069",
+              "pattern_ref": "pattern:M22",
+              "needs": [
+                "scope-record"
+              ],
+              "action": "Record what changes in rescheduling notice and which other records it affects. Restrict individual visit time and access token to the local record owner.",
+              "proof": "scoped-notices/impact-r2: change, dependency impact, r1 history, restricted fields excluded from transfer",
+              "scope": "building-a-entrance-2/scoped-notices"
+            },
+            {
+              "id": "review-decision",
+              "role": "w001",
+              "pattern_ref": "pattern:M33",
+              "needs": [
+                "review-source",
+                "record-impact"
+              ],
+              "action": "Review the combined rescheduling notice evidence. If uncertainty persists, record the hold: entrance-1 records remain unchanged. Do not silently authorize.",
+              "proof": "scoped-notices/review-r2: candidate accepted for scoped planning or held; reviewer role and reason",
+              "scope": "building-a-entrance-2/scoped-notices"
+            },
+            {
+              "id": "accept-receipt",
+              "role": "w069",
+              "pattern_ref": "pattern:M26",
+              "needs": [
+                "review-decision"
+              ],
+              "action": "If locally accepted, acknowledge exact rescheduling notice revision r2. Proposed handoff excludes individual visit time and access token. Otherwise leave pending until correction and explicit acceptance.",
+              "proof": "scoped-notices/receipt-r2: simulation scope, revision, review and status; not native approval",
+              "scope": "building-a-entrance-2/scoped-notices"
+            }
+          ],
+          "interruption": {
+            "before": "review-decision",
+            "owner": "w001",
+            "condition": "entrance-1 records remain unchanged",
+            "recovery": "Hold rescheduling notice in the affected scope; request the owner check, correct with a successor version if needed, and require new review and acceptance. Other scopes remain unchanged.",
+            "proof": "scoped-notices/exception: scope, prior/revised version, discrepancy, correction evidence and review status"
+          }
+        }
+      ]
+    }
+  ],
+  "recipes": [
+    {
+      "id": "lean-starter",
+      "title": "Lean starter — entry and review",
+      "summary": "Fictional local work composition; roles, owners and scope remain distinct; no access granted.",
+      "worlds": [
+        {
+          "key": "resident-service-requests",
+          "model": "resident-service-requests"
+        },
+        {
+          "key": "building-maintenance",
+          "model": "building-maintenance"
+        }
+      ],
+      "default_world": "resident-service-requests",
+      "relations": [
+        {
+          "from": "building-maintenance",
+          "to": "resident-service-requests",
+          "type": "references",
+          "purpose": "Building maintenance refers to a proposed version-pinned Resident service requests output after separate owner review; not a read grant."
+        }
+      ],
+      "parameters": [
+        "organization",
+        "territory",
+        "language"
+      ]
+    },
+    {
+      "id": "full-environment",
+      "title": "Full multi-role environment",
+      "summary": "Fictional local work composition; roles, owners and scope remain distinct; no access granted.",
+      "worlds": [
+        {
+          "key": "resident-service-requests",
+          "model": "resident-service-requests"
+        },
+        {
+          "key": "building-maintenance",
+          "model": "building-maintenance"
+        },
+        {
+          "key": "shared-consultation",
+          "model": "shared-consultation"
+        },
+        {
+          "key": "scoped-notices",
+          "model": "scoped-notices"
+        }
+      ],
+      "default_world": "resident-service-requests",
+      "relations": [
+        {
+          "from": "building-maintenance",
+          "to": "resident-service-requests",
+          "type": "references",
+          "purpose": "Building maintenance refers to a proposed version-pinned Resident service requests output after separate owner review; not a read grant."
+        },
+        {
+          "from": "shared-consultation",
+          "to": "building-maintenance",
+          "type": "references",
+          "purpose": "Shared consultation refers to a proposed version-pinned Building maintenance output after separate owner review; not a read grant."
+        },
+        {
+          "from": "scoped-notices",
+          "to": "shared-consultation",
+          "type": "references",
+          "purpose": "Scoped notices refers to a proposed version-pinned Shared consultation output after separate owner review; not a read grant."
+        }
+      ],
+      "parameters": [
+        "organization",
+        "territory",
+        "language"
+      ]
+    }
+  ]
+}

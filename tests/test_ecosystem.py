@@ -17,7 +17,10 @@ class EcosystemTests(unittest.TestCase):
         self.assertIn("Zero active connections",self.caps["daat.external-interop"]["boundary"])
 
     def test_all_starters_bind_all_models(self):
-        self.assertEqual(len(self.overlays),3)
+        # Historical starters remain present; campaign extensions must all bind.
+        starters={(x,"0.1.0") for x in ("starter-civic","starter-personal","starter-education")}
+        self.assertTrue(starters <= set(self.overlays))
+        self.assertEqual(set(self.overlays),set(self.packs))
         for identity,overlay in self.overlays.items():
             self.assertEqual({b["model"] for b in overlay["rows"].values()},{m["id"] for m in self.packs[identity]["pack"]["models"]})
 

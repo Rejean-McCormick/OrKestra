@@ -1,0 +1,12 @@
+--- a/tests/test_ecosystem.py
++++ b/tests/test_ecosystem.py
+@@ -17,7 +17,9 @@
+         self.assertIn("Zero active connections",self.caps["daat.external-interop"]["boundary"])
+ 
+     def test_all_starters_bind_all_models(self):
+-        self.assertEqual(len(self.overlays),3)
++        starters={("starter-civic","0.1.0"),("starter-education","0.1.0"),("starter-personal","0.1.0")}
++        self.assertTrue(starters.issubset(self.overlays))
++        self.assertTrue(set(self.packs).issubset(self.overlays))
+         for identity,overlay in self.overlays.items():
+             self.assertEqual({b["model"] for b in overlay["rows"].values()},{m["id"] for m in self.packs[identity]["pack"]["models"]})

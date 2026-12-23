@@ -1,0 +1,378 @@
+{
+  "format": "orkestra.library-pack/1.0",
+  "pack_id": "role-w022",
+  "version": "0.1.0",
+  "status": "candidate_design_only",
+  "title": "Family physician — The referral with no return call",
+  "description": "Role laboratory for workflow:W022. Design-time candidate only; original roles, decision evidence, patterns and authority remain with their owners. The family physician can connect an intake receipt to a follow-up commitment the patient can check.",
+  "upstream_sha256": "b5185c6e79050a05210c9f7508c788d7708b186d7a8decb2b765a561a3228a8f",
+  "source_refs": [
+    "workflow:W022",
+    "pattern:M04",
+    "pattern:M26",
+    "pattern:M07",
+    "pattern:M29",
+    "pattern:M37",
+    "pattern:M38",
+    "workflow:W007"
+  ],
+  "source_records": [],
+  "models": [
+    {
+      "id": "capability",
+      "title": "Family physician capability: The referral with no return call",
+      "summary": "Candidate local rehearsal boundary. The family physician can connect an intake receipt to a follow-up commitment the patient can check. Use the referral number for scheduling. Keep the reason for referral in the restricted record.",
+      "facets": {
+        "spheres": [
+          "institutional",
+          "personal"
+        ],
+        "scales": [
+          "team"
+        ],
+        "domains": [
+          "health-support-administration"
+        ],
+        "capabilities": [
+          "coordinate",
+          "verify",
+          "correct",
+          "follow"
+        ]
+      },
+      "roles": [
+        {
+          "id": "family-physician",
+          "title": "Family physician",
+          "workflow_refs": [
+            "workflow:W022"
+          ]
+        },
+        {
+          "id": "intake-coordinator",
+          "title": "Intake coordinator",
+          "workflow_refs": [
+            "workflow:W022"
+          ]
+        },
+        {
+          "id": "patient",
+          "title": "Patient",
+          "workflow_refs": [
+            "workflow:W022",
+            "workflow:W007"
+          ]
+        }
+      ],
+      "source_refs": [
+        "workflow:W022",
+        "pattern:M04",
+        "pattern:M26",
+        "pattern:M07",
+        "pattern:M29",
+        "pattern:M37",
+        "pattern:M38",
+        "workflow:W007"
+      ],
+      "dossiers": [
+        {
+          "id": "intake",
+          "title": "Intake and context",
+          "classification": "fictional",
+          "scope": "Original scenario only",
+          "question": "A patient has a referral receipt for the hearing clinic but cannot tell which office will call about a booking.",
+          "source_refs": [
+            "workflow:W022"
+          ],
+          "freshness": "not_applicable",
+          "review_on": null
+        },
+        {
+          "id": "review",
+          "title": "Exception evidence",
+          "classification": "fictional",
+          "scope": "Affected checkpoint only",
+          "question": "The booking desk moved — which reviewed evidence resolves this?",
+          "source_refs": [
+            "workflow:W022"
+          ],
+          "freshness": "not_applicable",
+          "review_on": null
+        },
+        {
+          "id": "revision",
+          "title": "Correction candidate",
+          "classification": "fictional",
+          "scope": "Separate correction scenario",
+          "question": "The receiving desk's contact route is withdrawn; hold closure and request a current owner acknowledgement.",
+          "source_refs": [
+            "workflow:W022"
+          ],
+          "freshness": "not_applicable",
+          "review_on": null
+        }
+      ],
+      "scenarios": [
+        {
+          "id": "original",
+          "title": "The referral with no return call",
+          "classification": "fictional_simulation",
+          "trigger": "Fictional source-pattern rehearsal: A patient has a referral receipt for the hearing clinic but cannot tell which office will call about a booking.",
+          "outcome": "Expected fictional finish: The patient identifies the booking contact and date for the next call. The family practice has a named follow-up owner. Measurement: Days from the referral receipt to the patient confirming who will call and when.",
+          "steps": [
+            {
+              "id": "step-01",
+              "role": "family-physician",
+              "pattern_ref": "pattern:M04",
+              "needs": [],
+              "action": "Fictional checkpoint: Match the patient’s receipt to the clinic and the date on referral H62.",
+              "proof": "Candidate evidence: H62 linked to the hearing clinic receipt",
+              "scope": "original-private-context"
+            },
+            {
+              "id": "step-02",
+              "role": "intake-coordinator",
+              "pattern_ref": "pattern:M26",
+              "needs": [
+                "step-01"
+              ],
+              "action": "Fictional checkpoint: Confirm receipt of H62 and name the booking desk and its next call date.",
+              "proof": "Candidate evidence: Intake acknowledgement with booking desk and call date",
+              "scope": "original-private-context"
+            },
+            {
+              "id": "step-03",
+              "role": "patient",
+              "pattern_ref": "pattern:M07",
+              "needs": [
+                "step-01"
+              ],
+              "action": "Fictional checkpoint: Choose a private callback channel and confirm whether a message may be left.",
+              "proof": "Candidate evidence: Callback choice and permission recorded for H62",
+              "scope": "original-private-context"
+            },
+            {
+              "id": "step-04",
+              "role": "family-physician",
+              "pattern_ref": "pattern:M29",
+              "needs": [
+                "step-02",
+                "step-03"
+              ],
+              "action": "Fictional checkpoint: Agree on the call date with intake and name the practice contact if the call is missed.",
+              "proof": "Candidate evidence: Call plan with a practice contact and permitted channel",
+              "scope": "original-private-context"
+            },
+            {
+              "id": "step-05",
+              "role": "patient",
+              "pattern_ref": "pattern:M37",
+              "needs": [
+                "step-04"
+              ],
+              "action": "Fictional checkpoint: Read back who will call, when to expect it and whom to contact if the call is missed.",
+              "proof": "Candidate evidence: Patient confirmation of both contacts and the expected date",
+              "scope": "original-private-context"
+            }
+          ],
+          "interruption": {
+            "before": "step-04",
+            "owner": "intake-coordinator",
+            "condition": "The booking desk moved",
+            "recovery": "Request the desk’s current extension and replace the old one on the call plan.",
+            "proof": "Working extension verified by the booking desk"
+          }
+        },
+        {
+          "id": "transfer",
+          "title": "Transfer to fictional wellness scheduling office",
+          "classification": "fictional_simulation",
+          "trigger": "An administrative callback request lacks a receipt after a transfer between desks.",
+          "outcome": "A reviewed local candidate addresses this trigger with an equivalent evidence route. Measurement: elapsed minutes from alternative report to reviewed candidate; original measure remains Days from the referral receipt to the patient confirming who will call and when.",
+          "steps": [
+            {
+              "id": "step-01",
+              "role": "family-physician",
+              "pattern_ref": "pattern:M04",
+              "needs": [],
+              "action": "Apply the analogous checkpoint in fictional wellness scheduling office: Match the patient’s receipt to the clinic and the date on referral H62.",
+              "proof": "Candidate evidence: H62 linked to the hearing clinic receipt",
+              "scope": "alternate-private-context"
+            },
+            {
+              "id": "step-02",
+              "role": "intake-coordinator",
+              "pattern_ref": "pattern:M26",
+              "needs": [
+                "step-01"
+              ],
+              "action": "Apply the analogous checkpoint in fictional wellness scheduling office: Confirm receipt of H62 and name the booking desk and its next call date.",
+              "proof": "Candidate evidence: Intake acknowledgement with booking desk and call date",
+              "scope": "alternate-private-context"
+            },
+            {
+              "id": "step-03",
+              "role": "patient",
+              "pattern_ref": "pattern:M07",
+              "needs": [
+                "step-01"
+              ],
+              "action": "Apply the analogous checkpoint in fictional wellness scheduling office: Choose a private callback channel and confirm whether a message may be left.",
+              "proof": "Candidate evidence: Callback choice and permission recorded for H62",
+              "scope": "alternate-private-context"
+            },
+            {
+              "id": "step-04",
+              "role": "family-physician",
+              "pattern_ref": "pattern:M29",
+              "needs": [
+                "step-02",
+                "step-03"
+              ],
+              "action": "Apply the analogous checkpoint in fictional wellness scheduling office: Agree on the call date with intake and name the practice contact if the call is missed. Adapt the source item to the alternative trigger.",
+              "proof": "Candidate evidence: Call plan with a practice contact and permitted channel; explicit item and revision match required.",
+              "scope": "alternate-private-context"
+            },
+            {
+              "id": "step-05",
+              "role": "patient",
+              "pattern_ref": "pattern:M37",
+              "needs": [
+                "step-04"
+              ],
+              "action": "Apply the analogous checkpoint in fictional wellness scheduling office: Read back who will call, when to expect it and whom to contact if the call is missed.",
+              "proof": "Candidate evidence: Patient confirmation of both contacts and the expected date",
+              "scope": "alternate-private-context"
+            }
+          ],
+          "interruption": {
+            "before": "step-04",
+            "owner": "intake-coordinator",
+            "condition": "The alternative record is not yet attributable to the correct item and revision. An administrative callback request lacks a receipt after a transfer between desks.",
+            "recovery": "Adapt the source exception review to the alternate item: Request the desk’s current extension and replace the old one on the call plan. Require a locally reviewed evidence reference, never an actual owner approval.",
+            "proof": "Alternate context review note identifying item, scope and version; Working extension verified by the booking desk is the source analogy."
+          }
+        },
+        {
+          "id": "correction",
+          "title": "Correction and evidence withdrawal",
+          "classification": "fictional_simulation",
+          "trigger": "The receiving desk's contact route is withdrawn; hold closure and request a current owner acknowledgement.",
+          "outcome": "Affected candidate remains held until the revised evidence is verified. Unaffected completed checkpoints are retained. Measure: blocked decisions before/after review and time to revised evidence; source: Days from the referral receipt to the patient confirming who will call and when.",
+          "steps": [
+            {
+              "id": "step-01",
+              "role": "family-physician",
+              "pattern_ref": "pattern:M04",
+              "needs": [],
+              "action": "Re-review only the affected checkpoint: Match the patient’s receipt to the clinic and the date on referral H62.",
+              "proof": "Candidate evidence: H62 linked to the hearing clinic receipt",
+              "scope": "correction-private-context"
+            },
+            {
+              "id": "step-02",
+              "role": "intake-coordinator",
+              "pattern_ref": "pattern:M26",
+              "needs": [
+                "step-01"
+              ],
+              "action": "Re-review only the affected checkpoint: Confirm receipt of H62 and name the booking desk and its next call date.",
+              "proof": "Candidate evidence: Intake acknowledgement with booking desk and call date",
+              "scope": "correction-private-context"
+            },
+            {
+              "id": "step-03",
+              "role": "patient",
+              "pattern_ref": "pattern:M07",
+              "needs": [
+                "step-01"
+              ],
+              "action": "Re-review only the affected checkpoint: Choose a private callback channel and confirm whether a message may be left.",
+              "proof": "Candidate evidence: Callback choice and permission recorded for H62",
+              "scope": "correction-private-context"
+            },
+            {
+              "id": "step-04",
+              "role": "family-physician",
+              "pattern_ref": "pattern:M29",
+              "needs": [
+                "step-02",
+                "step-03"
+              ],
+              "action": "Re-review only the affected checkpoint: Agree on the call date with intake and name the practice contact if the call is missed. Verify revised evidence before proposing the next action.",
+              "proof": "Candidate evidence: Call plan with a practice contact and permitted channel; explicit item and revision match required.",
+              "scope": "correction-private-context"
+            },
+            {
+              "id": "step-05",
+              "role": "patient",
+              "pattern_ref": "pattern:M37",
+              "needs": [
+                "step-04"
+              ],
+              "action": "Re-review only the affected checkpoint: Read back who will call, when to expect it and whom to contact if the call is missed.",
+              "proof": "Candidate evidence: Patient confirmation of both contacts and the expected date",
+              "scope": "correction-private-context"
+            }
+          ],
+          "interruption": {
+            "before": "step-04",
+            "owner": "intake-coordinator",
+            "condition": "The receiving desk's contact route is withdrawn; hold closure and request a current owner acknowledgement.",
+            "recovery": "Do not use withdrawn or ambiguous material; preserve permitted history and seek a current, correctly scoped owner-review proposal. Source analogue: Request the desk’s current extension and replace the old one on the call plan.",
+            "proof": "Fictional replacement evidence token, source version and review note; original evidence type: Working extension verified by the booking desk"
+          }
+        }
+      ]
+    }
+  ],
+  "recipes": [
+    {
+      "id": "focused",
+      "title": "Focused role laboratory",
+      "summary": "Focused multi-actor laboratory in one bounded candidate model.",
+      "worlds": [
+        {
+          "key": "lab",
+          "model": "capability"
+        }
+      ],
+      "default_world": "lab",
+      "relations": [],
+      "parameters": [
+        "organization",
+        "territory",
+        "language"
+      ]
+    },
+    {
+      "id": "review-context",
+      "title": "Laboratory and separate review context",
+      "summary": "Independent local contexts with no native grant or shared private state.",
+      "worlds": [
+        {
+          "key": "lab",
+          "model": "capability"
+        },
+        {
+          "key": "review",
+          "model": "capability"
+        }
+      ],
+      "default_world": "lab",
+      "relations": [
+        {
+          "from": "review",
+          "to": "lab",
+          "type": "references",
+          "purpose": "Review may consume an owner-authorized publication receipt only; no private source access."
+        }
+      ],
+      "parameters": [
+        "organization",
+        "territory",
+        "language"
+      ]
+    }
+  ]
+}

@@ -1,0 +1,156 @@
+{
+  "format": "orkestra.environment-rehearsal-fixture/proposed-0.1",
+  "assignment": "E040",
+  "classification": "fictional_simulation",
+  "mandatory_rehearsal": "A private document is superseded and a visit rescheduled; stale links fail, no personal financial/legal advice or real mandate.",
+  "model_order": [
+    "professional-intake",
+    "evidence-and-review",
+    "client-coordination",
+    "record-continuity"
+  ],
+  "inputs": {
+    "primary_scope": "client-case-a",
+    "independent_scope": "fictional-other-scope",
+    "baseline_revision": "r1",
+    "candidate_revision": "r2",
+    "change": "private document d2 supersedes d1; visit moves Day B",
+    "exception": "d1 link rejected; old booking revoked",
+    "private_field_categories": "all client records and drafts",
+    "candidate_projection": "no public client record; authorized confirmation only",
+    "owner_contract_adopted": false,
+    "authorization_granted": false
+  },
+  "checkpoints": [
+    {
+      "model": "professional-intake",
+      "record_id": "professional request",
+      "scope": "client-case-a/professional-intake",
+      "prior_revision": "r1",
+      "candidate_revision": "r2",
+      "reviewer_role": "w100",
+      "accepting_role": "w098",
+      "visibility": "owner_local",
+      "review_requirement": "d1 link rejected; old booking revoked",
+      "proposed_export": {
+        "reference_id": "professional-intake/receipt-r2",
+        "scope": "client-case-a/professional-intake",
+        "revision": "r2",
+        "simulated": true,
+        "native_effect": false,
+        "authorization_granted": false
+      }
+    },
+    {
+      "model": "evidence-and-review",
+      "record_id": "document revision and review",
+      "scope": "client-case-a/evidence-and-review",
+      "prior_revision": "r1",
+      "candidate_revision": "r2",
+      "reviewer_role": "w099",
+      "accepting_role": "w039",
+      "visibility": "owner_local",
+      "review_requirement": "d1 link rejected; old booking revoked",
+      "proposed_export": {
+        "reference_id": "evidence-and-review/receipt-r2",
+        "scope": "client-case-a/evidence-and-review",
+        "revision": "r2",
+        "simulated": true,
+        "native_effect": false,
+        "authorization_granted": false
+      }
+    },
+    {
+      "model": "client-coordination",
+      "record_id": "rescheduled visit",
+      "scope": "client-case-a/client-coordination",
+      "prior_revision": "r1",
+      "candidate_revision": "r2",
+      "reviewer_role": "w054",
+      "accepting_role": "w053",
+      "visibility": "owner_local",
+      "review_requirement": "d1 link rejected; old booking revoked",
+      "proposed_export": {
+        "reference_id": "client-coordination/receipt-r2",
+        "scope": "client-case-a/client-coordination",
+        "revision": "r2",
+        "simulated": true,
+        "native_effect": false,
+        "authorization_granted": false
+      }
+    },
+    {
+      "model": "record-continuity",
+      "record_id": "record continuity",
+      "scope": "client-case-a/record-continuity",
+      "prior_revision": "r1",
+      "candidate_revision": "r2",
+      "reviewer_role": "w098",
+      "accepting_role": "w040",
+      "visibility": "owner_local",
+      "review_requirement": "d1 link rejected; old booking revoked",
+      "proposed_export": {
+        "reference_id": "record-continuity/receipt-r2",
+        "scope": "client-case-a/record-continuity",
+        "revision": "r2",
+        "simulated": true,
+        "native_effect": false,
+        "authorization_granted": false
+      }
+    }
+  ],
+  "proposed_inter_model_handoffs": [
+    {
+      "source": "professional-intake",
+      "target": "evidence-and-review",
+      "receipt_ref": "professional-intake/receipt-r2",
+      "acceptance": "proposed separate owner acceptance; no private payload and no native effect"
+    },
+    {
+      "source": "evidence-and-review",
+      "target": "client-coordination",
+      "receipt_ref": "evidence-and-review/receipt-r2",
+      "acceptance": "proposed separate owner acceptance; no private payload and no native effect"
+    },
+    {
+      "source": "client-coordination",
+      "target": "record-continuity",
+      "receipt_ref": "client-coordination/receipt-r2",
+      "acceptance": "proposed separate owner acceptance; no private payload and no native effect"
+    }
+  ],
+  "expected_cases": [
+    {
+      "id": "happy-scope",
+      "condition": "matching scoped r2 evidence and simulated accepting-role approval",
+      "expected": "no public client record; authorized confirmation only",
+      "history": "r1 retained only as historical",
+      "native_effect": false
+    },
+    {
+      "id": "permission-denied",
+      "condition": "requester role label without local owner permission",
+      "expected": "no private record, title, count, existence hint or native receipt",
+      "native_effect": false
+    },
+    {
+      "id": "wrong-scope",
+      "condition": "r2 reference presented by fictional-other-scope",
+      "expected": "no visibility or authority inherited; reference unavailable",
+      "native_effect": false
+    },
+    {
+      "id": "stale-source",
+      "condition": "r1 withdrawn/superseded and r2 requested",
+      "expected": "reject stale reference; retain historical version only in permitted scope, hold until exact version accepted",
+      "native_effect": false
+    },
+    {
+      "id": "correction",
+      "condition": "d1 link rejected; old booking revoked",
+      "expected": "hold affected receipt, retain unrelated evidence; require candidate r3 and owner acceptance before projection",
+      "native_effect": false
+    }
+  ],
+  "unresolved_owner_contracts": "All handoffs and publication policies candidate-only; no actual external acceptance."
+}

@@ -1,0 +1,726 @@
+{
+  "format": "orkestra.library-pack/1.0",
+  "pack_id": "env-services-information-culture",
+  "version": "0.1.0",
+  "status": "candidate_design_only",
+  "title": "Media, research, library and cultural institutions",
+  "description": "Source-aware journalism, research, documentary preservation, learning and cultural events. Fictional environment design with independent local owners and versioned evidence boundaries.",
+  "upstream_sha256": "b5185c6e79050a05210c9f7508c788d7708b186d7a8decb2b765a561a3228a8f",
+  "source_refs": [
+    "world:koali-scenario-mosaic/ksm-news-evidence",
+    "world:konvergence-koali/media-network",
+    "world:unesco/unesco-culture-heritage",
+    "workflow:W081",
+    "workflow:W082",
+    "workflow:W086",
+    "workflow:W088",
+    "workflow:W096",
+    "workflow:W097",
+    "workflow:W083",
+    "workflow:W087",
+    "workflow:W084",
+    "workflow:W085",
+    "pattern:M03",
+    "pattern:M22",
+    "pattern:M38",
+    "pattern:M33",
+    "pattern:M26",
+    "pattern:M42",
+    "pattern:M39",
+    "pattern:M14",
+    "pattern:M58"
+  ],
+  "source_records": [],
+  "models": [
+    {
+      "id": "editorial-workflow",
+      "title": "Editorial workflow",
+      "summary": "Independent work boundary for editorial claim. Review a fictional scoped change; private source content stays with its owner. Old count excluded from current summary but history retained.",
+      "facets": {
+        "spheres": [
+          "professional",
+          "institutional"
+        ],
+        "scales": [
+          "organization"
+        ],
+        "domains": [
+          "editorial-workflow",
+          "services-information-culture"
+        ],
+        "capabilities": [
+          "coordinate",
+          "verify",
+          "correct",
+          "follow"
+        ]
+      },
+      "roles": [
+        {
+          "id": "w081",
+          "title": "Journalist",
+          "workflow_refs": [
+            "workflow:W081"
+          ]
+        },
+        {
+          "id": "w082",
+          "title": "News editor",
+          "workflow_refs": [
+            "workflow:W082"
+          ]
+        },
+        {
+          "id": "w086",
+          "title": "Spectator",
+          "workflow_refs": [
+            "workflow:W086"
+          ]
+        }
+      ],
+      "source_refs": [
+        "world:koali-scenario-mosaic/ksm-news-evidence",
+        "world:konvergence-koali/media-network",
+        "world:unesco/unesco-culture-heritage",
+        "workflow:W081",
+        "workflow:W082",
+        "workflow:W086",
+        "pattern:M03",
+        "pattern:M22",
+        "pattern:M38",
+        "pattern:M33",
+        "pattern:M26",
+        "pattern:M42",
+        "pattern:M39",
+        "pattern:M14",
+        "pattern:M58"
+      ],
+      "dossiers": [
+        {
+          "id": "work-record",
+          "title": "Editorial claim",
+          "classification": "fictional",
+          "scope": "editorial-claim-a/editorial-workflow",
+          "question": "What does the revision change in the editorial claim, who may accept its scoped outcome, and what remains private?",
+          "source_refs": [],
+          "freshness": "not_applicable",
+          "review_on": null
+        }
+      ],
+      "scenarios": [
+        {
+          "id": "revision-rehearsal",
+          "title": "Review and revise editorial claim",
+          "classification": "fictional_simulation",
+          "trigger": "Fictional revision notification: fictional count 18 corrected to 16 with evidence version.",
+          "outcome": "One candidate receipt for editorial claim revision r2 is accepted within editorial-claim-a/editorial-workflow after review or remains explicitly held. Revision r1 is historical; no native effect.",
+          "steps": [
+            {
+              "id": "scope-record",
+              "role": "w081",
+              "pattern_ref": "pattern:M03",
+              "needs": [],
+              "action": "Specify the editorial claim for editorial-claim-a, baseline revision r1, audience and accepting role. Require local owner mandate check.",
+              "proof": "editorial-workflow/scope-r1: artifact=editorial claim, owner-role=w081, audience=editorial-claim-a, revision=r1",
+              "scope": "editorial-claim-a/editorial-workflow"
+            },
+            {
+              "id": "review-source",
+              "role": "w082",
+              "pattern_ref": "pattern:M38",
+              "needs": [
+                "scope-record"
+              ],
+              "action": "Compare candidate revision r2 (fictional count 18 corrected to 16 with evidence version) with the r1 scope and source identity; preserve unresolved uncertainties.",
+              "proof": "editorial-workflow/source-check-r2: scope match or hold; source version r2; reviewer=w082",
+              "scope": "editorial-claim-a/editorial-workflow"
+            },
+            {
+              "id": "record-impact",
+              "role": "w081",
+              "pattern_ref": "pattern:M22",
+              "needs": [
+                "scope-record"
+              ],
+              "action": "Record what changes in editorial claim and which other records it affects. Restrict restricted source communication and contributor notes to the local record owner.",
+              "proof": "editorial-workflow/impact-r2: change, dependency impact, r1 history, restricted fields excluded from transfer",
+              "scope": "editorial-claim-a/editorial-workflow"
+            },
+            {
+              "id": "input-w086",
+              "role": "w086",
+              "pattern_ref": "pattern:M22",
+              "needs": [
+                "scope-record"
+              ],
+              "action": "Contribute an independent spectator-perspective note on the editorial claim; no role grants inferred.",
+              "proof": "editorial-workflow/input-w086-r2: attributed scoped contribution or not-applicable response",
+              "scope": "editorial-claim-a/editorial-workflow"
+            },
+            {
+              "id": "review-decision",
+              "role": "w082",
+              "pattern_ref": "pattern:M33",
+              "needs": [
+                "review-source",
+                "record-impact",
+                "input-w086"
+              ],
+              "action": "Review the combined editorial claim evidence. If uncertainty persists, record the hold: old count excluded from current summary but history retained. Do not silently authorize.",
+              "proof": "editorial-workflow/review-r2: candidate accepted for scoped planning or held; reviewer role and reason",
+              "scope": "editorial-claim-a/editorial-workflow"
+            },
+            {
+              "id": "accept-receipt",
+              "role": "w081",
+              "pattern_ref": "pattern:M26",
+              "needs": [
+                "review-decision"
+              ],
+              "action": "If locally accepted, acknowledge exact editorial claim revision r2. Proposed handoff excludes restricted source communication and contributor notes. Otherwise leave pending until correction and explicit acceptance.",
+              "proof": "editorial-workflow/receipt-r2: simulation scope, revision, review and status; not native approval",
+              "scope": "editorial-claim-a/editorial-workflow"
+            }
+          ],
+          "interruption": {
+            "before": "review-decision",
+            "owner": "w082",
+            "condition": "old count excluded from current summary but history retained",
+            "recovery": "Hold editorial claim in the affected scope; request the owner check, correct with a successor version if needed, and require new review and acceptance. Other scopes remain unchanged.",
+            "proof": "editorial-workflow/exception: scope, prior/revised version, discrepancy, correction evidence and review status"
+          }
+        }
+      ]
+    },
+    {
+      "id": "research-evidence",
+      "title": "Research evidence",
+      "summary": "Independent work boundary for research evidence. Review a fictional scoped change; private source content stays with its owner. Old count excluded from current summary but history retained.",
+      "facets": {
+        "spheres": [
+          "professional",
+          "institutional"
+        ],
+        "scales": [
+          "organization"
+        ],
+        "domains": [
+          "research-evidence",
+          "services-information-culture"
+        ],
+        "capabilities": [
+          "coordinate",
+          "verify",
+          "correct",
+          "follow"
+        ]
+      },
+      "roles": [
+        {
+          "id": "w088",
+          "title": "Researcher",
+          "workflow_refs": [
+            "workflow:W088"
+          ]
+        },
+        {
+          "id": "w096",
+          "title": "Data analyst",
+          "workflow_refs": [
+            "workflow:W096"
+          ]
+        },
+        {
+          "id": "w097",
+          "title": "Records officer",
+          "workflow_refs": [
+            "workflow:W097"
+          ]
+        }
+      ],
+      "source_refs": [
+        "world:koali-scenario-mosaic/ksm-news-evidence",
+        "world:konvergence-koali/media-network",
+        "world:unesco/unesco-culture-heritage",
+        "workflow:W088",
+        "workflow:W096",
+        "workflow:W097",
+        "pattern:M03",
+        "pattern:M22",
+        "pattern:M38",
+        "pattern:M33",
+        "pattern:M26",
+        "pattern:M42",
+        "pattern:M39",
+        "pattern:M14",
+        "pattern:M58"
+      ],
+      "dossiers": [
+        {
+          "id": "work-record",
+          "title": "Research evidence",
+          "classification": "fictional",
+          "scope": "editorial-claim-a/research-evidence",
+          "question": "What does the revision change in the research evidence, who may accept its scoped outcome, and what remains private?",
+          "source_refs": [],
+          "freshness": "not_applicable",
+          "review_on": null
+        }
+      ],
+      "scenarios": [
+        {
+          "id": "revision-rehearsal",
+          "title": "Review and revise research evidence",
+          "classification": "fictional_simulation",
+          "trigger": "Fictional revision notification: fictional count 18 corrected to 16 with evidence version.",
+          "outcome": "One candidate receipt for research evidence revision r2 is accepted within editorial-claim-a/research-evidence after review or remains explicitly held. Revision r1 is historical; no native effect.",
+          "steps": [
+            {
+              "id": "scope-record",
+              "role": "w088",
+              "pattern_ref": "pattern:M03",
+              "needs": [],
+              "action": "Specify the research evidence for editorial-claim-a, baseline revision r1, audience and accepting role. Require local owner mandate check.",
+              "proof": "research-evidence/scope-r1: artifact=research evidence, owner-role=w088, audience=editorial-claim-a, revision=r1",
+              "scope": "editorial-claim-a/research-evidence"
+            },
+            {
+              "id": "review-source",
+              "role": "w096",
+              "pattern_ref": "pattern:M38",
+              "needs": [
+                "scope-record"
+              ],
+              "action": "Compare candidate revision r2 (fictional count 18 corrected to 16 with evidence version) with the r1 scope and source identity; preserve unresolved uncertainties.",
+              "proof": "research-evidence/source-check-r2: scope match or hold; source version r2; reviewer=w096",
+              "scope": "editorial-claim-a/research-evidence"
+            },
+            {
+              "id": "record-impact",
+              "role": "w088",
+              "pattern_ref": "pattern:M22",
+              "needs": [
+                "scope-record"
+              ],
+              "action": "Record what changes in research evidence and which other records it affects. Restrict restricted source communication and contributor notes to the local record owner.",
+              "proof": "research-evidence/impact-r2: change, dependency impact, r1 history, restricted fields excluded from transfer",
+              "scope": "editorial-claim-a/research-evidence"
+            },
+            {
+              "id": "input-w097",
+              "role": "w097",
+              "pattern_ref": "pattern:M22",
+              "needs": [
+                "scope-record"
+              ],
+              "action": "Contribute an independent records officer-perspective note on the research evidence; no role grants inferred.",
+              "proof": "research-evidence/input-w097-r2: attributed scoped contribution or not-applicable response",
+              "scope": "editorial-claim-a/research-evidence"
+            },
+            {
+              "id": "review-decision",
+              "role": "w096",
+              "pattern_ref": "pattern:M33",
+              "needs": [
+                "review-source",
+                "record-impact",
+                "input-w097"
+              ],
+              "action": "Review the combined research evidence evidence. If uncertainty persists, record the hold: old count excluded from current summary but history retained. Do not silently authorize.",
+              "proof": "research-evidence/review-r2: candidate accepted for scoped planning or held; reviewer role and reason",
+              "scope": "editorial-claim-a/research-evidence"
+            },
+            {
+              "id": "accept-receipt",
+              "role": "w088",
+              "pattern_ref": "pattern:M26",
+              "needs": [
+                "review-decision"
+              ],
+              "action": "If locally accepted, acknowledge exact research evidence revision r2. Proposed handoff excludes restricted source communication and contributor notes. Otherwise leave pending until correction and explicit acceptance.",
+              "proof": "research-evidence/receipt-r2: simulation scope, revision, review and status; not native approval",
+              "scope": "editorial-claim-a/research-evidence"
+            }
+          ],
+          "interruption": {
+            "before": "review-decision",
+            "owner": "w096",
+            "condition": "old count excluded from current summary but history retained",
+            "recovery": "Hold research evidence in the affected scope; request the owner check, correct with a successor version if needed, and require new review and acceptance. Other scopes remain unchanged.",
+            "proof": "research-evidence/exception: scope, prior/revised version, discrepancy, correction evidence and review status"
+          }
+        }
+      ]
+    },
+    {
+      "id": "library-and-documentary-access",
+      "title": "Library and documentary access",
+      "summary": "Independent work boundary for documentary lineage. Review a fictional scoped change; private source content stays with its owner. Old count excluded from current summary but history retained.",
+      "facets": {
+        "spheres": [
+          "professional",
+          "institutional"
+        ],
+        "scales": [
+          "organization"
+        ],
+        "domains": [
+          "library-and-documentary-access",
+          "services-information-culture"
+        ],
+        "capabilities": [
+          "coordinate",
+          "verify",
+          "correct",
+          "follow"
+        ]
+      },
+      "roles": [
+        {
+          "id": "w083",
+          "title": "Reader and witness",
+          "workflow_refs": [
+            "workflow:W083"
+          ]
+        },
+        {
+          "id": "w087",
+          "title": "Librarian",
+          "workflow_refs": [
+            "workflow:W087"
+          ]
+        }
+      ],
+      "source_refs": [
+        "world:koali-scenario-mosaic/ksm-news-evidence",
+        "world:konvergence-koali/media-network",
+        "world:unesco/unesco-culture-heritage",
+        "workflow:W083",
+        "workflow:W087",
+        "pattern:M03",
+        "pattern:M22",
+        "pattern:M38",
+        "pattern:M33",
+        "pattern:M26",
+        "pattern:M42",
+        "pattern:M39",
+        "pattern:M14",
+        "pattern:M58"
+      ],
+      "dossiers": [
+        {
+          "id": "work-record",
+          "title": "Documentary lineage",
+          "classification": "fictional",
+          "scope": "editorial-claim-a/library-and-documentary-access",
+          "question": "What does the revision change in the documentary lineage, who may accept its scoped outcome, and what remains private?",
+          "source_refs": [],
+          "freshness": "not_applicable",
+          "review_on": null
+        }
+      ],
+      "scenarios": [
+        {
+          "id": "revision-rehearsal",
+          "title": "Review and revise documentary lineage",
+          "classification": "fictional_simulation",
+          "trigger": "Fictional revision notification: fictional count 18 corrected to 16 with evidence version.",
+          "outcome": "One candidate receipt for documentary lineage revision r2 is accepted within editorial-claim-a/library-and-documentary-access after review or remains explicitly held. Revision r1 is historical; no native effect.",
+          "steps": [
+            {
+              "id": "scope-record",
+              "role": "w083",
+              "pattern_ref": "pattern:M03",
+              "needs": [],
+              "action": "Specify the documentary lineage for editorial-claim-a, baseline revision r1, audience and accepting role. Require local owner mandate check.",
+              "proof": "library-and-documentary-access/scope-r1: artifact=documentary lineage, owner-role=w083, audience=editorial-claim-a, revision=r1",
+              "scope": "editorial-claim-a/library-and-documentary-access"
+            },
+            {
+              "id": "review-source",
+              "role": "w087",
+              "pattern_ref": "pattern:M38",
+              "needs": [
+                "scope-record"
+              ],
+              "action": "Compare candidate revision r2 (fictional count 18 corrected to 16 with evidence version) with the r1 scope and source identity; preserve unresolved uncertainties.",
+              "proof": "library-and-documentary-access/source-check-r2: scope match or hold; source version r2; reviewer=w087",
+              "scope": "editorial-claim-a/library-and-documentary-access"
+            },
+            {
+              "id": "record-impact",
+              "role": "w083",
+              "pattern_ref": "pattern:M22",
+              "needs": [
+                "scope-record"
+              ],
+              "action": "Record what changes in documentary lineage and which other records it affects. Restrict restricted source communication and contributor notes to the local record owner.",
+              "proof": "library-and-documentary-access/impact-r2: change, dependency impact, r1 history, restricted fields excluded from transfer",
+              "scope": "editorial-claim-a/library-and-documentary-access"
+            },
+            {
+              "id": "review-decision",
+              "role": "w087",
+              "pattern_ref": "pattern:M33",
+              "needs": [
+                "review-source",
+                "record-impact"
+              ],
+              "action": "Review the combined documentary lineage evidence. If uncertainty persists, record the hold: old count excluded from current summary but history retained. Do not silently authorize.",
+              "proof": "library-and-documentary-access/review-r2: candidate accepted for scoped planning or held; reviewer role and reason",
+              "scope": "editorial-claim-a/library-and-documentary-access"
+            },
+            {
+              "id": "accept-receipt",
+              "role": "w083",
+              "pattern_ref": "pattern:M26",
+              "needs": [
+                "review-decision"
+              ],
+              "action": "If locally accepted, acknowledge exact documentary lineage revision r2. Proposed handoff excludes restricted source communication and contributor notes. Otherwise leave pending until correction and explicit acceptance.",
+              "proof": "library-and-documentary-access/receipt-r2: simulation scope, revision, review and status; not native approval",
+              "scope": "editorial-claim-a/library-and-documentary-access"
+            }
+          ],
+          "interruption": {
+            "before": "review-decision",
+            "owner": "w087",
+            "condition": "old count excluded from current summary but history retained",
+            "recovery": "Hold documentary lineage in the affected scope; request the owner check, correct with a successor version if needed, and require new review and acceptance. Other scopes remain unchanged.",
+            "proof": "library-and-documentary-access/exception: scope, prior/revised version, discrepancy, correction evidence and review status"
+          }
+        }
+      ]
+    },
+    {
+      "id": "cultural-event-coordination",
+      "title": "Cultural event coordination",
+      "summary": "Independent work boundary for event correction. Review a fictional scoped change; private source content stays with its owner. Old count excluded from current summary but history retained.",
+      "facets": {
+        "spheres": [
+          "professional",
+          "institutional"
+        ],
+        "scales": [
+          "organization"
+        ],
+        "domains": [
+          "cultural-event-coordination",
+          "services-information-culture"
+        ],
+        "capabilities": [
+          "coordinate",
+          "verify",
+          "correct",
+          "follow"
+        ]
+      },
+      "roles": [
+        {
+          "id": "w084",
+          "title": "Artist",
+          "workflow_refs": [
+            "workflow:W084"
+          ]
+        },
+        {
+          "id": "w085",
+          "title": "Event coordinator",
+          "workflow_refs": [
+            "workflow:W085"
+          ]
+        }
+      ],
+      "source_refs": [
+        "world:koali-scenario-mosaic/ksm-news-evidence",
+        "world:konvergence-koali/media-network",
+        "world:unesco/unesco-culture-heritage",
+        "workflow:W084",
+        "workflow:W085",
+        "pattern:M03",
+        "pattern:M22",
+        "pattern:M38",
+        "pattern:M33",
+        "pattern:M26",
+        "pattern:M42",
+        "pattern:M39",
+        "pattern:M14",
+        "pattern:M58"
+      ],
+      "dossiers": [
+        {
+          "id": "work-record",
+          "title": "Event correction",
+          "classification": "fictional",
+          "scope": "editorial-claim-a/cultural-event-coordination",
+          "question": "What does the revision change in the event correction, who may accept its scoped outcome, and what remains private?",
+          "source_refs": [],
+          "freshness": "not_applicable",
+          "review_on": null
+        },
+        {
+          "id": "exception-review",
+          "title": "Cultural event coordination: correction and exception record",
+          "classification": "fictional",
+          "scope": "editorial-claim-a/cultural-event-coordination",
+          "question": "What evidence permits recovery from this hold: old count excluded from current summary but history retained? Which prior version stays historical?",
+          "source_refs": [],
+          "freshness": "not_applicable",
+          "review_on": null
+        }
+      ],
+      "scenarios": [
+        {
+          "id": "revision-rehearsal",
+          "title": "Review and revise event correction",
+          "classification": "fictional_simulation",
+          "trigger": "Fictional revision notification: fictional count 18 corrected to 16 with evidence version.",
+          "outcome": "One candidate receipt for event correction revision r2 is accepted within editorial-claim-a/cultural-event-coordination after review or remains explicitly held. Revision r1 is historical; no native effect.",
+          "steps": [
+            {
+              "id": "scope-record",
+              "role": "w084",
+              "pattern_ref": "pattern:M03",
+              "needs": [],
+              "action": "Specify the event correction for editorial-claim-a, baseline revision r1, audience and accepting role. Require local owner mandate check.",
+              "proof": "cultural-event-coordination/scope-r1: artifact=event correction, owner-role=w084, audience=editorial-claim-a, revision=r1",
+              "scope": "editorial-claim-a/cultural-event-coordination"
+            },
+            {
+              "id": "review-source",
+              "role": "w085",
+              "pattern_ref": "pattern:M38",
+              "needs": [
+                "scope-record"
+              ],
+              "action": "Compare candidate revision r2 (fictional count 18 corrected to 16 with evidence version) with the r1 scope and source identity; preserve unresolved uncertainties.",
+              "proof": "cultural-event-coordination/source-check-r2: scope match or hold; source version r2; reviewer=w085",
+              "scope": "editorial-claim-a/cultural-event-coordination"
+            },
+            {
+              "id": "record-impact",
+              "role": "w084",
+              "pattern_ref": "pattern:M22",
+              "needs": [
+                "scope-record"
+              ],
+              "action": "Record what changes in event correction and which other records it affects. Restrict restricted source communication and contributor notes to the local record owner.",
+              "proof": "cultural-event-coordination/impact-r2: change, dependency impact, r1 history, restricted fields excluded from transfer",
+              "scope": "editorial-claim-a/cultural-event-coordination"
+            },
+            {
+              "id": "review-decision",
+              "role": "w085",
+              "pattern_ref": "pattern:M33",
+              "needs": [
+                "review-source",
+                "record-impact"
+              ],
+              "action": "Review the combined event correction evidence. If uncertainty persists, record the hold: old count excluded from current summary but history retained. Do not silently authorize.",
+              "proof": "cultural-event-coordination/review-r2: candidate accepted for scoped planning or held; reviewer role and reason",
+              "scope": "editorial-claim-a/cultural-event-coordination"
+            },
+            {
+              "id": "accept-receipt",
+              "role": "w084",
+              "pattern_ref": "pattern:M26",
+              "needs": [
+                "review-decision"
+              ],
+              "action": "If locally accepted, acknowledge exact event correction revision r2. Proposed handoff excludes restricted source communication and contributor notes. Otherwise leave pending until correction and explicit acceptance.",
+              "proof": "cultural-event-coordination/receipt-r2: simulation scope, revision, review and status; not native approval",
+              "scope": "editorial-claim-a/cultural-event-coordination"
+            }
+          ],
+          "interruption": {
+            "before": "review-decision",
+            "owner": "w085",
+            "condition": "old count excluded from current summary but history retained",
+            "recovery": "Hold event correction in the affected scope; request the owner check, correct with a successor version if needed, and require new review and acceptance. Other scopes remain unchanged.",
+            "proof": "cultural-event-coordination/exception: scope, prior/revised version, discrepancy, correction evidence and review status"
+          }
+        }
+      ]
+    }
+  ],
+  "recipes": [
+    {
+      "id": "lean-starter",
+      "title": "Lean starter — entry and review",
+      "summary": "Fictional local work composition; roles, owners and scope remain distinct; no access granted.",
+      "worlds": [
+        {
+          "key": "editorial-workflow",
+          "model": "editorial-workflow"
+        },
+        {
+          "key": "research-evidence",
+          "model": "research-evidence"
+        }
+      ],
+      "default_world": "editorial-workflow",
+      "relations": [
+        {
+          "from": "research-evidence",
+          "to": "editorial-workflow",
+          "type": "references",
+          "purpose": "Research evidence refers to a proposed version-pinned Editorial workflow output after separate owner review; not a read grant."
+        }
+      ],
+      "parameters": [
+        "organization",
+        "territory",
+        "language"
+      ]
+    },
+    {
+      "id": "full-environment",
+      "title": "Full multi-role environment",
+      "summary": "Fictional local work composition; roles, owners and scope remain distinct; no access granted.",
+      "worlds": [
+        {
+          "key": "editorial-workflow",
+          "model": "editorial-workflow"
+        },
+        {
+          "key": "research-evidence",
+          "model": "research-evidence"
+        },
+        {
+          "key": "library-and-documentary-access",
+          "model": "library-and-documentary-access"
+        },
+        {
+          "key": "cultural-event-coordination",
+          "model": "cultural-event-coordination"
+        }
+      ],
+      "default_world": "editorial-workflow",
+      "relations": [
+        {
+          "from": "research-evidence",
+          "to": "editorial-workflow",
+          "type": "references",
+          "purpose": "Research evidence refers to a proposed version-pinned Editorial workflow output after separate owner review; not a read grant."
+        },
+        {
+          "from": "library-and-documentary-access",
+          "to": "research-evidence",
+          "type": "references",
+          "purpose": "Library and documentary access refers to a proposed version-pinned Research evidence output after separate owner review; not a read grant."
+        },
+        {
+          "from": "cultural-event-coordination",
+          "to": "library-and-documentary-access",
+          "type": "references",
+          "purpose": "Cultural event coordination refers to a proposed version-pinned Library and documentary access output after separate owner review; not a read grant."
+        }
+      ],
+      "parameters": [
+        "organization",
+        "territory",
+        "language"
+      ]
+    }
+  ]
+}

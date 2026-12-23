@@ -1,0 +1,156 @@
+{
+  "format": "orkestra.environment-rehearsal-fixture/proposed-0.1",
+  "assignment": "E031",
+  "classification": "fictional_simulation",
+  "mandatory_rehearsal": "A reservation and menu/stock item change; verify the replacement and customer confirmation; keep private details bounded.",
+  "model_order": [
+    "customer-reception",
+    "order-and-inventory",
+    "hospitality-scheduling",
+    "service-recovery"
+  ],
+  "inputs": {
+    "primary_scope": "reservation-a",
+    "independent_scope": "fictional-other-scope",
+    "baseline_revision": "r1",
+    "candidate_revision": "r2",
+    "change": "room time changes; item A replaced with B after stock check and acceptance",
+    "exception": "no replacement before customer confirmation",
+    "private_field_categories": "guest contact and preference details",
+    "candidate_projection": "confirmed reservation update and replacement status",
+    "owner_contract_adopted": false,
+    "authorization_granted": false
+  },
+  "checkpoints": [
+    {
+      "model": "customer-reception",
+      "record_id": "reservation",
+      "scope": "reservation-a/customer-reception",
+      "prior_revision": "r1",
+      "candidate_revision": "r2",
+      "reviewer_role": "w048",
+      "accepting_role": "w045",
+      "visibility": "owner_local",
+      "review_requirement": "no replacement before customer confirmation",
+      "proposed_export": {
+        "reference_id": "customer-reception/receipt-r2",
+        "scope": "reservation-a/customer-reception",
+        "revision": "r2",
+        "simulated": true,
+        "native_effect": false,
+        "authorization_granted": false
+      }
+    },
+    {
+      "model": "order-and-inventory",
+      "record_id": "stock replacement",
+      "scope": "reservation-a/order-and-inventory",
+      "prior_revision": "r1",
+      "candidate_revision": "r2",
+      "reviewer_role": "w044",
+      "accepting_role": "w041",
+      "visibility": "owner_local",
+      "review_requirement": "no replacement before customer confirmation",
+      "proposed_export": {
+        "reference_id": "order-and-inventory/receipt-r2",
+        "scope": "reservation-a/order-and-inventory",
+        "revision": "r2",
+        "simulated": true,
+        "native_effect": false,
+        "authorization_granted": false
+      }
+    },
+    {
+      "model": "hospitality-scheduling",
+      "record_id": "service roster",
+      "scope": "reservation-a/hospitality-scheduling",
+      "prior_revision": "r1",
+      "candidate_revision": "r2",
+      "reviewer_role": "w047",
+      "accepting_role": "w046",
+      "visibility": "owner_local",
+      "review_requirement": "no replacement before customer confirmation",
+      "proposed_export": {
+        "reference_id": "hospitality-scheduling/receipt-r2",
+        "scope": "reservation-a/hospitality-scheduling",
+        "revision": "r2",
+        "simulated": true,
+        "native_effect": false,
+        "authorization_granted": false
+      }
+    },
+    {
+      "model": "service-recovery",
+      "record_id": "customer confirmation",
+      "scope": "reservation-a/service-recovery",
+      "prior_revision": "r1",
+      "candidate_revision": "r2",
+      "reviewer_role": "w049",
+      "accepting_role": "w042",
+      "visibility": "owner_local",
+      "review_requirement": "no replacement before customer confirmation",
+      "proposed_export": {
+        "reference_id": "service-recovery/receipt-r2",
+        "scope": "reservation-a/service-recovery",
+        "revision": "r2",
+        "simulated": true,
+        "native_effect": false,
+        "authorization_granted": false
+      }
+    }
+  ],
+  "proposed_inter_model_handoffs": [
+    {
+      "source": "customer-reception",
+      "target": "order-and-inventory",
+      "receipt_ref": "customer-reception/receipt-r2",
+      "acceptance": "proposed separate owner acceptance; no private payload and no native effect"
+    },
+    {
+      "source": "order-and-inventory",
+      "target": "hospitality-scheduling",
+      "receipt_ref": "order-and-inventory/receipt-r2",
+      "acceptance": "proposed separate owner acceptance; no private payload and no native effect"
+    },
+    {
+      "source": "hospitality-scheduling",
+      "target": "service-recovery",
+      "receipt_ref": "hospitality-scheduling/receipt-r2",
+      "acceptance": "proposed separate owner acceptance; no private payload and no native effect"
+    }
+  ],
+  "expected_cases": [
+    {
+      "id": "happy-scope",
+      "condition": "matching scoped r2 evidence and simulated accepting-role approval",
+      "expected": "confirmed reservation update and replacement status",
+      "history": "r1 retained only as historical",
+      "native_effect": false
+    },
+    {
+      "id": "permission-denied",
+      "condition": "requester role label without local owner permission",
+      "expected": "no private record, title, count, existence hint or native receipt",
+      "native_effect": false
+    },
+    {
+      "id": "wrong-scope",
+      "condition": "r2 reference presented by fictional-other-scope",
+      "expected": "no visibility or authority inherited; reference unavailable",
+      "native_effect": false
+    },
+    {
+      "id": "stale-source",
+      "condition": "r1 withdrawn/superseded and r2 requested",
+      "expected": "reject stale reference; retain historical version only in permitted scope, hold until exact version accepted",
+      "native_effect": false
+    },
+    {
+      "id": "correction",
+      "condition": "no replacement before customer confirmation",
+      "expected": "hold affected receipt, retain unrelated evidence; require candidate r3 and owner acceptance before projection",
+      "native_effect": false
+    }
+  ],
+  "unresolved_owner_contracts": "All handoffs and publication policies candidate-only; no actual external acceptance."
+}

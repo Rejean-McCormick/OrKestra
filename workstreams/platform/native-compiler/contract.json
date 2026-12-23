@@ -1,0 +1,267 @@
+{
+  "assignment": "P006",
+  "slug": "native-compiler",
+  "version": "0.1.0",
+  "operations": {
+    "compile_candidate": {
+      "request": {
+        "type": "object",
+        "properties": {
+          "scope": {
+            "type": "string",
+            "pattern": "^[a-z][a-z0-9-]{0,63}$"
+          },
+          "plan_digest": {
+            "type": "string",
+            "pattern": "^[a-f0-9]{64}$"
+          },
+          "contract_version": {
+            "type": "string",
+            "pattern": "^[0-9]+\\.[0-9]+\\.[0-9]+$"
+          },
+          "contract_digest": {
+            "type": "string",
+            "pattern": "^[a-f0-9]{64}$"
+          },
+          "worlds": {
+            "type": "array",
+            "maxItems": 200,
+            "items": {
+              "type": "object",
+              "properties": {
+                "key": {
+                  "type": "string",
+                  "pattern": "^[a-z][a-z0-9-]{0,63}$"
+                },
+                "model": {
+                  "type": "string",
+                  "pattern": "^[a-z][a-z0-9-]{0,63}$"
+                }
+              },
+              "required": [
+                "key",
+                "model"
+              ],
+              "additionalProperties": false
+            }
+          }
+        },
+        "required": [
+          "scope",
+          "plan_digest",
+          "contract_version",
+          "contract_digest",
+          "worlds"
+        ],
+        "additionalProperties": false
+      },
+      "result": {
+        "type": "object",
+        "properties": {
+          "candidate": {
+            "type": "object",
+            "maxProperties": 200
+          },
+          "sha256": {
+            "type": "string",
+            "pattern": "^[a-f0-9]{64}$"
+          },
+          "owner_review_required": {
+            "type": "boolean"
+          }
+        },
+        "required": [
+          "candidate",
+          "sha256",
+          "owner_review_required"
+        ],
+        "additionalProperties": false
+      }
+    },
+    "native_preflight_report": {
+      "request": {
+        "type": "object",
+        "properties": {
+          "scope": {
+            "type": "string",
+            "pattern": "^[a-z][a-z0-9-]{0,63}$"
+          },
+          "plan_digest": {
+            "type": "string",
+            "pattern": "^[a-f0-9]{64}$"
+          },
+          "contract_version": {
+            "type": "string",
+            "pattern": "^[0-9]+\\.[0-9]+\\.[0-9]+$"
+          },
+          "contract_digest": {
+            "type": "string",
+            "pattern": "^[a-f0-9]{64}$"
+          },
+          "worlds": {
+            "type": "array",
+            "maxItems": 200,
+            "items": {
+              "type": "object",
+              "properties": {
+                "key": {
+                  "type": "string",
+                  "pattern": "^[a-z][a-z0-9-]{0,63}$"
+                },
+                "model": {
+                  "type": "string",
+                  "pattern": "^[a-z][a-z0-9-]{0,63}$"
+                }
+              },
+              "required": [
+                "key",
+                "model"
+              ],
+              "additionalProperties": false
+            }
+          }
+        },
+        "required": [
+          "scope",
+          "plan_digest",
+          "contract_version",
+          "contract_digest",
+          "worlds"
+        ],
+        "additionalProperties": false
+      },
+      "result": {
+        "type": "object",
+        "properties": {
+          "candidate": {
+            "type": "object",
+            "maxProperties": 200
+          },
+          "sha256": {
+            "type": "string",
+            "pattern": "^[a-f0-9]{64}$"
+          },
+          "owner_review_required": {
+            "type": "boolean"
+          }
+        },
+        "required": [
+          "candidate",
+          "sha256",
+          "owner_review_required"
+        ],
+        "additionalProperties": false
+      }
+    }
+  },
+  "ports": {
+    "P004": "scope/plan_digest -> exact echo and worlds list.",
+    "P015": "version,digest -> exact echo and fixture-candidate profile; never adopted.",
+    "P019": "Future profile admission check; no native contract accepted."
+  },
+  "owner_references": [
+    {
+      "owner": "Konnaxion-Worlds",
+      "capability_id": "konnaxion-worlds.world-pack",
+      "source_archive": "Konnaxion-Worlds_Code_snapshot.zip",
+      "evidence": [
+        {
+          "locator": "README_UNIVERSES_NESTED_V3.md",
+          "sha256": "ae97f50281234ea948e09a82aa70a7eec76b084acadc90b309d7d1a8bea2a945"
+        }
+      ],
+      "evidence_level": "verified_source_bytes_only",
+      "native_contract_version": null,
+      "native_contract_digest": null,
+      "permission_prerequisite": "Separate owner review and app-local authorization",
+      "mode": "reference / unresolved handoff",
+      "boundary": "Owner accepts and assigns WorldRelease; preview never activates."
+    },
+    {
+      "owner": "Konnaxion-Universe-Worlds-Manager",
+      "capability_id": "konnaxion-universe-worlds-manager.world-review",
+      "source_archive": "Konnaxion-Universe-Worlds-Manager_Code_snapshot.zip",
+      "evidence": [
+        {
+          "locator": "README_NESTED_MANAGER_V3.md",
+          "sha256": "caff4e05dfa67b0d242c6fb535d4f8f15743e2a97a97bb3699534dee9056909a"
+        }
+      ],
+      "evidence_level": "verified_source_bytes_only",
+      "native_contract_version": null,
+      "native_contract_digest": null,
+      "permission_prerequisite": "Separate owner review and app-local authorization",
+      "mode": "reference / unresolved handoff",
+      "boundary": "Owner local preview/load; no automatic loader."
+    },
+    {
+      "owner": "Orgo-Worlds",
+      "capability_id": "orgo-worlds.operational-simulation",
+      "source_archive": "Orgo-Worlds_Code_snapshot.zip",
+      "evidence": [
+        {
+          "locator": "AGENTS.md",
+          "sha256": "1e42483589a47f7bea7828f4b72dcba71e2fd5789b46def0f0f0eea768ff957d"
+        }
+      ],
+      "evidence_level": "verified_source_bytes_only",
+      "native_contract_version": null,
+      "native_contract_digest": null,
+      "permission_prerequisite": "Separate owner review and app-local authorization",
+      "mode": "reference / unresolved handoff",
+      "boundary": "Fixture only; not real task/IdP authority."
+    },
+    {
+      "owner": "Interaction-Kernel",
+      "capability_id": "interaction-kernel.adopted-profile",
+      "source_archive": "Interaction-Kernel_Code_snapshot.zip",
+      "evidence": [
+        {
+          "locator": "README.md",
+          "sha256": "3612e79962888bc04aadf8be51d42b6e497bf6bbe5abe8b4f543c924ba6680fe"
+        }
+      ],
+      "evidence_level": "verified_source_bytes_only",
+      "native_contract_version": null,
+      "native_contract_digest": null,
+      "permission_prerequisite": "Separate owner review and app-local authorization",
+      "mode": "reference / unresolved handoff",
+      "boundary": "Exact adopted bilateral profile and TCK; no universal bus."
+    },
+    {
+      "owner": "Konnaxion-Capsule-Manager",
+      "capability_id": "konnaxion-capsule-manager.capsule-plan",
+      "source_archive": "Konnaxion-Capsule-Manager_Code_snapshot.zip",
+      "evidence": [
+        {
+          "locator": "README_UNIVERSES_NESTED_V3_CAPSULE.md",
+          "sha256": "c9cfac50a0a7999a9d698c957f42cff5f62634aa4dc6b581ded8f927b179d882"
+        }
+      ],
+      "evidence_level": "verified_source_bytes_only",
+      "native_contract_version": null,
+      "native_contract_digest": null,
+      "permission_prerequisite": "Separate owner review and app-local authorization",
+      "mode": "reference / unresolved handoff",
+      "boundary": "Planning / nonprivileged owner manager, no deployment."
+    }
+  ],
+  "state_ownership": "Nested v3 owner requires universe.yaml and per-world world.yaml and scenario layout; this generator emits OrKestra mapping proposal only. Actual native schema validation and serialization remain unresolved pending exact adopted owner contract.",
+  "failure_cases": [
+    "malformed request",
+    "dependency unavailable",
+    "pin or scoped policy mismatch"
+  ],
+  "fixture_paths": [
+    "fixtures/request-blocked.json",
+    "fixtures/request-compile_candidate.json",
+    "fixtures/request-malformed.json",
+    "fixtures/request-native_preflight_report.json",
+    "fixtures/result-blocked.json",
+    "fixtures/result-compile_candidate.json",
+    "fixtures/result-malformed.json",
+    "fixtures/result-native_preflight_report.json"
+  ],
+  "native_effect": false,
+  "simulation_only": true
+}

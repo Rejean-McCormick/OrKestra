@@ -1,0 +1,601 @@
+{
+  "dependency_ports": [
+    "P001",
+    "P015",
+    "P003"
+  ],
+  "failure_cases": [
+    "invalid-payload",
+    "reference-unavailable",
+    "port-unavailable",
+    "port-denied-or-unqualified",
+    "controlled-error"
+  ],
+  "fixtures": [
+    "fixtures/request-resolve_workflow.json",
+    "fixtures/result-resolve_workflow.json",
+    "fixtures/result-resolve_workflow-blocked.json",
+    "fixtures/request-compile_rehearsal.json",
+    "fixtures/result-compile_rehearsal.json",
+    "fixtures/result-compile_rehearsal-blocked.json",
+    "fixtures/request-replay_fixture.json",
+    "fixtures/result-replay_fixture.json",
+    "fixtures/result-replay_fixture-blocked.json",
+    "fixtures/source-graph-lock.json"
+  ],
+  "operations": {
+    "compile_rehearsal": {
+      "expected_key": "rehearsal",
+      "request_schema": {
+        "additionalProperties": false,
+        "properties": {
+          "covered": {
+            "items": {
+              "maxLength": 4096,
+              "minLength": 1,
+              "type": "string"
+            },
+            "maxItems": 1000,
+            "type": "array"
+          },
+          "scope": {
+            "maxLength": 4096,
+            "minLength": 1,
+            "type": "string"
+          },
+          "workflow": {
+            "additionalProperties": false,
+            "properties": {
+              "decisions": {
+                "items": {
+                  "additionalProperties": false,
+                  "properties": {
+                    "guard": {
+                      "type": "boolean"
+                    },
+                    "id": {
+                      "maxLength": 4096,
+                      "minLength": 1,
+                      "type": "string"
+                    },
+                    "pattern": {
+                      "maxLength": 4096,
+                      "minLength": 1,
+                      "type": "string"
+                    },
+                    "proof": {
+                      "maxLength": 4096,
+                      "minLength": 1,
+                      "type": "string"
+                    },
+                    "requires": {
+                      "items": {},
+                      "maxItems": 1000,
+                      "type": "array"
+                    }
+                  },
+                  "required": [
+                    "id",
+                    "pattern",
+                    "requires",
+                    "guard",
+                    "proof"
+                  ],
+                  "type": "object"
+                },
+                "maxItems": 1000,
+                "type": "array"
+              },
+              "digest": {
+                "maxLength": 4096,
+                "minLength": 1,
+                "type": "string"
+              },
+              "id": {
+                "maxLength": 4096,
+                "minLength": 1,
+                "type": "string"
+              },
+              "interruption": {
+                "additionalProperties": false,
+                "properties": {
+                  "owner": {
+                    "maxLength": 4096,
+                    "minLength": 1,
+                    "type": "string"
+                  },
+                  "recovery": {
+                    "maxLength": 4096,
+                    "minLength": 1,
+                    "type": "string"
+                  },
+                  "step": {
+                    "maxLength": 4096,
+                    "minLength": 1,
+                    "type": "string"
+                  }
+                },
+                "required": [
+                  "step",
+                  "owner",
+                  "recovery"
+                ],
+                "type": "object"
+              }
+            },
+            "required": [
+              "id",
+              "digest",
+              "decisions",
+              "interruption"
+            ],
+            "type": "object"
+          }
+        },
+        "required": [
+          "scope",
+          "workflow",
+          "covered"
+        ],
+        "type": "object"
+      },
+      "result_schema": {
+        "additionalProperties": false,
+        "properties": {
+          "native_run": {
+            "type": "boolean"
+          },
+          "rehearsal": {
+            "type": "object"
+          }
+        },
+        "required": [
+          "native_run",
+          "rehearsal"
+        ],
+        "type": "object"
+      }
+    },
+    "replay_fixture": {
+      "expected_key": "remaining",
+      "request_schema": {
+        "additionalProperties": false,
+        "properties": {
+          "completed": {
+            "items": {
+              "maxLength": 4096,
+              "minLength": 1,
+              "type": "string"
+            },
+            "maxItems": 1000,
+            "type": "array"
+          },
+          "interrupted": {
+            "maxLength": 4096,
+            "minLength": 1,
+            "type": "string"
+          },
+          "scope": {
+            "maxLength": 4096,
+            "minLength": 1,
+            "type": "string"
+          },
+          "workflow": {
+            "additionalProperties": false,
+            "properties": {
+              "decisions": {
+                "items": {
+                  "additionalProperties": false,
+                  "properties": {
+                    "guard": {
+                      "type": "boolean"
+                    },
+                    "id": {
+                      "maxLength": 4096,
+                      "minLength": 1,
+                      "type": "string"
+                    },
+                    "pattern": {
+                      "maxLength": 4096,
+                      "minLength": 1,
+                      "type": "string"
+                    },
+                    "proof": {
+                      "maxLength": 4096,
+                      "minLength": 1,
+                      "type": "string"
+                    },
+                    "requires": {
+                      "items": {},
+                      "maxItems": 1000,
+                      "type": "array"
+                    }
+                  },
+                  "required": [
+                    "id",
+                    "pattern",
+                    "requires",
+                    "guard",
+                    "proof"
+                  ],
+                  "type": "object"
+                },
+                "maxItems": 1000,
+                "type": "array"
+              },
+              "digest": {
+                "maxLength": 4096,
+                "minLength": 1,
+                "type": "string"
+              },
+              "id": {
+                "maxLength": 4096,
+                "minLength": 1,
+                "type": "string"
+              },
+              "interruption": {
+                "additionalProperties": false,
+                "properties": {
+                  "owner": {
+                    "maxLength": 4096,
+                    "minLength": 1,
+                    "type": "string"
+                  },
+                  "recovery": {
+                    "maxLength": 4096,
+                    "minLength": 1,
+                    "type": "string"
+                  },
+                  "step": {
+                    "maxLength": 4096,
+                    "minLength": 1,
+                    "type": "string"
+                  }
+                },
+                "required": [
+                  "step",
+                  "owner",
+                  "recovery"
+                ],
+                "type": "object"
+              }
+            },
+            "required": [
+              "id",
+              "digest",
+              "decisions",
+              "interruption"
+            ],
+            "type": "object"
+          }
+        },
+        "required": [
+          "scope",
+          "workflow",
+          "completed",
+          "interrupted"
+        ],
+        "type": "object"
+      },
+      "result_schema": {
+        "additionalProperties": false,
+        "properties": {
+          "interruption": {
+            "type": "object"
+          },
+          "native_run": {
+            "type": "boolean"
+          },
+          "remaining": {
+            "type": "array"
+          }
+        },
+        "required": [
+          "interruption",
+          "native_run",
+          "remaining"
+        ],
+        "type": "object"
+      }
+    },
+    "resolve_workflow": {
+      "expected_key": "workflow_ref",
+      "request_schema": {
+        "additionalProperties": false,
+        "properties": {
+          "expected_digest": {
+            "maxLength": 4096,
+            "minLength": 1,
+            "type": "string"
+          },
+          "scope": {
+            "maxLength": 4096,
+            "minLength": 1,
+            "type": "string"
+          },
+          "workflow": {
+            "additionalProperties": false,
+            "properties": {
+              "decisions": {
+                "items": {
+                  "additionalProperties": false,
+                  "properties": {
+                    "guard": {
+                      "type": "boolean"
+                    },
+                    "id": {
+                      "maxLength": 4096,
+                      "minLength": 1,
+                      "type": "string"
+                    },
+                    "pattern": {
+                      "maxLength": 4096,
+                      "minLength": 1,
+                      "type": "string"
+                    },
+                    "proof": {
+                      "maxLength": 4096,
+                      "minLength": 1,
+                      "type": "string"
+                    },
+                    "requires": {
+                      "items": {},
+                      "maxItems": 1000,
+                      "type": "array"
+                    }
+                  },
+                  "required": [
+                    "id",
+                    "pattern",
+                    "requires",
+                    "guard",
+                    "proof"
+                  ],
+                  "type": "object"
+                },
+                "maxItems": 1000,
+                "type": "array"
+              },
+              "digest": {
+                "maxLength": 4096,
+                "minLength": 1,
+                "type": "string"
+              },
+              "id": {
+                "maxLength": 4096,
+                "minLength": 1,
+                "type": "string"
+              },
+              "interruption": {
+                "additionalProperties": false,
+                "properties": {
+                  "owner": {
+                    "maxLength": 4096,
+                    "minLength": 1,
+                    "type": "string"
+                  },
+                  "recovery": {
+                    "maxLength": 4096,
+                    "minLength": 1,
+                    "type": "string"
+                  },
+                  "step": {
+                    "maxLength": 4096,
+                    "minLength": 1,
+                    "type": "string"
+                  }
+                },
+                "required": [
+                  "step",
+                  "owner",
+                  "recovery"
+                ],
+                "type": "object"
+              }
+            },
+            "required": [
+              "id",
+              "digest",
+              "decisions",
+              "interruption"
+            ],
+            "type": "object"
+          }
+        },
+        "required": [
+          "scope",
+          "workflow",
+          "expected_digest"
+        ],
+        "type": "object"
+      },
+      "result_schema": {
+        "additionalProperties": false,
+        "properties": {
+          "decisions": {
+            "type": "array"
+          },
+          "workflow_ref": {
+            "type": "object"
+          }
+        },
+        "required": [
+          "decisions",
+          "workflow_ref"
+        ],
+        "type": "object"
+      }
+    }
+  },
+  "owner_dependencies": [
+    {
+      "capability_id": "koa-workflow.role-rehearsal",
+      "evidence": [
+        {
+          "locator": "docs/roles.md",
+          "sha256": "d9202a2399cee3ee74df639880ccfba90d6239adf88bff2cb89463c8dce5f1d6"
+        }
+      ],
+      "evidence_level": "pinned-source-reference",
+      "mode": "injected-fixture-only",
+      "native_contract_digest": null,
+      "native_contract_version": null,
+      "owner_boundary": "Native decision/pattern IDs; do not recreate Workflow Studio.",
+      "permission_prerequisite": "Separate owner adoption and exact scoped grant",
+      "review": "Owner review pending"
+    },
+    {
+      "capability_id": "kontexte.mission-frames",
+      "evidence": [
+        {
+          "locator": "docs/banque-worlds/INDEX_TRAMES_EXISTANTES.md",
+          "sha256": "71cb9588dabbc226e8e08899d2cd74816e88ddfaa27e11eccc2d430de9966854"
+        },
+        {
+          "locator": "docs/ekole-orgo/03_FRAME_UNIVERSEL_ROLES_ET_MISSIONS.md",
+          "sha256": "e0196cccf2d8c219afe11af1208be8a7ce87c8f1c5514d91b11c5e2a87624da9"
+        }
+      ],
+      "evidence_level": "pinned-source-reference",
+      "mode": "injected-fixture-only",
+      "native_contract_digest": null,
+      "native_contract_version": null,
+      "owner_boundary": "Reference existing frames; no replacement mission bank.",
+      "permission_prerequisite": "Separate owner adoption and exact scoped grant",
+      "review": "Owner review pending"
+    },
+    {
+      "capability_id": "kompose.educational-rehearsal",
+      "evidence": [
+        {
+          "locator": "README.md",
+          "sha256": "27ecbc2e07d54df8b211c6d82df57702c0c643af1ab3968a47f09cea2aa2823b"
+        }
+      ],
+      "evidence_level": "pinned-source-reference",
+      "mode": "injected-fixture-only",
+      "native_contract_digest": null,
+      "native_contract_version": null,
+      "owner_boundary": "Local educational rehearsal; Orgo owns operational Tandem.",
+      "permission_prerequisite": "Separate owner adoption and exact scoped grant",
+      "review": "Owner review pending"
+    },
+    {
+      "capability_id": "konductor.agent-run",
+      "evidence": [
+        {
+          "locator": "docs/architecture/01_DECISIONS_ARCHITECTURE.md",
+          "sha256": "8c634700a159f2a07c6425c09214e49fe8c521669239e54ddc1b7b036fa762a4"
+        },
+        {
+          "locator": "contracts/KONDUCTOR_ABI.schema.json",
+          "sha256": "7faddf8aa566f85d552637b48ad2ef500cdc88a1f8cf843344181d987e4bd06b"
+        }
+      ],
+      "evidence_level": "pinned-source-reference",
+      "mode": "injected-fixture-only",
+      "native_contract_digest": null,
+      "native_contract_version": null,
+      "owner_boundary": "No run/external effects; owner ABI and qualification required.",
+      "permission_prerequisite": "Separate owner adoption and exact scoped grant",
+      "review": "Owner review pending"
+    },
+    {
+      "capability_id": "akor.collaborative-mission",
+      "evidence": [
+        {
+          "locator": "docs/wiki/Integration-Contracts.md",
+          "sha256": "fdb60ce7b7ee5767efcb801aa154b72881b330deea02835dfeb75f27f61656ed"
+        }
+      ],
+      "evidence_level": "pinned-source-reference",
+      "mode": "injected-fixture-only",
+      "native_contract_digest": null,
+      "native_contract_version": null,
+      "owner_boundary": "Learning participation, no automatic role/teacher grants.",
+      "permission_prerequisite": "Separate owner adoption and exact scoped grant",
+      "review": "Owner review pending"
+    }
+  ],
+  "ports": {
+    "P001": {
+      "request": {
+        "operation": "string",
+        "scope": "string",
+        "simulation_only": true,
+        "version": "0.1.0"
+      },
+      "response": {
+        "allowed": "boolean",
+        "scope": "exact scope",
+        "simulation_only": true,
+        "version": "0.1.0"
+      }
+    },
+    "P003": {
+      "request": {
+        "operation": "string",
+        "scope": "string",
+        "simulation_only": true,
+        "version": "0.1.0"
+      },
+      "response": {
+        "allowed": "boolean",
+        "scope": "exact scope",
+        "simulation_only": true,
+        "version": "0.1.0"
+      }
+    },
+    "P015": {
+      "request": {
+        "operation": "string",
+        "scope": "string",
+        "simulation_only": true,
+        "version": "0.1.0"
+      },
+      "response": {
+        "allowed": "boolean",
+        "scope": "exact scope",
+        "simulation_only": true,
+        "version": "0.1.0"
+      }
+    },
+    "fixture-authority": {
+      "request": {
+        "operation": "string",
+        "payload_digest": "SHA-256 fingerprint of exact local JSON payload",
+        "scope": "string",
+        "simulation_only": true,
+        "version": "0.1.0"
+      },
+      "response": {
+        "allowed": "boolean",
+        "payload_digest": "Same digest, scoped fixture acknowledgement only",
+        "scope": "exact scope",
+        "simulation_only": true,
+        "version": "0.1.0"
+      }
+    },
+    "workflow-source": {
+      "request": {
+        "scope": "string",
+        "simulation_only": true,
+        "source_digest": "verified source digest",
+        "version": "0.1.0",
+        "workflow_id": "pinned W ID"
+      },
+      "response": {
+        "allowed": "boolean",
+        "graph_digest": "independent reduced source graph pin",
+        "scope": "exact scope",
+        "simulation_only": true,
+        "version": "0.1.0"
+      }
+    }
+  },
+  "security_boundary": "Fictional scope, explicit injected fixture port only, no network or native effects",
+  "state_ownership": "Caller-provided data-only candidate state; no owner records persisted",
+  "task_id": "P019",
+  "version": "0.1.0",
+  "workstream": "workflow-bridge"
+}

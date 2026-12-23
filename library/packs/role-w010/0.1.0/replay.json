@@ -1,0 +1,367 @@
+{
+  "classification": "fictional_simulation",
+  "assignment": "R010",
+  "workflow_ref": "workflow:W010",
+  "workflow_sha256": "0e90cf02a17da715dbcb9da075a97e4678f7a3d719ee09017646dbfee2648532",
+  "source_frame": {
+    "id": "tuteurs-temporaires",
+    "evidence_locator": "docs/banque-worlds/INDEX_TRAMES_EXISTANTES.md",
+    "relationship": "candidate analogy only"
+  },
+  "decision_mapping": [
+    {
+      "native_decision": "D01",
+      "local_step": "step-01",
+      "pattern": "M01",
+      "actor": "Community volunteer",
+      "scope_place_reference": "Kor · My shift → Noon relief",
+      "source_guard": false,
+      "needs": []
+    },
+    {
+      "native_decision": "D02",
+      "local_step": "step-02",
+      "pattern": "M11",
+      "actor": "Shift coordinator",
+      "scope_place_reference": "Orgo · B9 → Relief offers",
+      "source_guard": true,
+      "needs": [
+        "step-01"
+      ]
+    },
+    {
+      "native_decision": "D03",
+      "local_step": "step-03",
+      "pattern": "M22",
+      "actor": "Community volunteer",
+      "scope_place_reference": "Orgo · B9 → Work tray",
+      "source_guard": false,
+      "needs": [
+        "step-01"
+      ]
+    },
+    {
+      "native_decision": "D04",
+      "local_step": "step-04",
+      "pattern": "M27",
+      "actor": "Relief volunteer",
+      "scope_place_reference": "Orgo · B9 → Shift handoff",
+      "source_guard": true,
+      "needs": [
+        "step-02",
+        "step-03"
+      ]
+    },
+    {
+      "native_decision": "D05",
+      "local_step": "step-05",
+      "pattern": "M23",
+      "actor": "Community volunteer",
+      "scope_place_reference": "EkoH · Service record → B9",
+      "source_guard": true,
+      "needs": [
+        "step-04"
+      ]
+    }
+  ],
+  "source_exception": {
+    "before": "step-04",
+    "native_before": "D04",
+    "pattern": "M29",
+    "owner": "shift-coordinator",
+    "condition": "The relief volunteer misses the bus",
+    "recovery": "Pause new repairs and move the labelled tray to the staffed desk for a recorded handoff.",
+    "proof": "Named cover and a revised takeover time"
+  },
+  "success_measure": "Count unattended minutes at the table and items the relief volunteer has to identify by asking a patron.",
+  "privacy_boundary": "Use claim numbers on the table list. Keep the reason for leaving and patron contact details off the volunteer board.",
+  "initial": {
+    "scope": "fiction-a",
+    "completed": [],
+    "native_effect": false
+  },
+  "projection": {
+    "private": {
+      "source_note": "SYNTHETIC-PRIVATE-W010",
+      "restricted_receipt": "SYNTHETIC-OWNER-REVIEW-ONLY"
+    },
+    "allowed_candidate_fields": [
+      "case_ref",
+      "review_status"
+    ],
+    "candidate": {
+      "case_ref": "FICTION-W010",
+      "review_status": "candidate only"
+    },
+    "public_release_authorized": false
+  },
+  "scenarios": [
+    {
+      "scenario": "original",
+      "trigger": "Fictional source-pattern rehearsal: A volunteer at the library mending table must leave at noon. One cuff is still pinned and two bags await collection.",
+      "outcome": "Expected fictional finish: The incoming volunteer can find all three items and the outgoing volunteer’s service record covers the hour worked. Measurement: Count unattended minutes at the table and items the relief volunteer has to identify by asking a patron.",
+      "evidence": {
+        "step-01": {
+          "token": "FIXTURE-W010-original-step-01",
+          "scope": "fiction-a",
+          "version": "fixture-v1",
+          "claim": "Candidate evidence: Relief request for B9 from noon to one",
+          "guard_reviewed": true,
+          "fictional": true
+        },
+        "step-02": {
+          "token": "FIXTURE-W010-original-step-02",
+          "scope": "fiction-a",
+          "version": "fixture-v1",
+          "claim": "Candidate evidence: Accepted relief assignment for the second hour",
+          "guard_reviewed": true,
+          "fictional": true
+        },
+        "step-03": {
+          "token": "FIXTURE-W010-original-step-03",
+          "scope": "fiction-a",
+          "version": "fixture-v1",
+          "claim": "Candidate evidence: Tray list with one open repair and two ready items",
+          "guard_reviewed": true,
+          "fictional": true
+        },
+        "step-04": {
+          "token": "FIXTURE-W010-original-step-04",
+          "scope": "fiction-a",
+          "version": "fixture-v1",
+          "claim": "Candidate evidence: Three matched claim numbers and takeover time",
+          "guard_reviewed": true,
+          "fictional": true
+        },
+        "step-05": {
+          "token": "FIXTURE-W010-original-step-05",
+          "scope": "fiction-a",
+          "version": "fixture-v1",
+          "claim": "Candidate evidence: One hour credited to the outgoing volunteer",
+          "guard_reviewed": true,
+          "fictional": true
+        }
+      },
+      "interruption": {
+        "before": "step-04",
+        "owner": "shift-coordinator",
+        "condition": "The relief volunteer misses the bus",
+        "recovery": "Pause new repairs and move the labelled tray to the staffed desk for a recorded handoff.",
+        "proof": "Named cover and a revised takeover time",
+        "recovery_evidence": {
+          "token": "FIXTURE-W010-original-RECOVERY",
+          "scope": "fiction-a",
+          "version": "fixture-v2",
+          "claim": "Named cover and a revised takeover time",
+          "reviewed": true,
+          "fictional": true
+        }
+      },
+      "expected_before_recovery": {
+        "blocked": [
+          "step-04",
+          "step-05"
+        ],
+        "retained": [
+          "step-01",
+          "step-02",
+          "step-03"
+        ]
+      },
+      "expected_after_recovery": {
+        "completed": [
+          "step-01",
+          "step-02",
+          "step-03",
+          "step-04",
+          "step-05"
+        ],
+        "native_effect": false
+      },
+      "expected_negative_cases": [
+        "wrong_scope",
+        "missing_guard_evidence",
+        "missing_recovery",
+        "stale_version"
+      ]
+    },
+    {
+      "scenario": "transfer",
+      "trigger": "A printmaking volunteer must hand off an unfinished poster at a shift change.",
+      "outcome": "A reviewed local candidate addresses this trigger with an equivalent evidence route. Measurement: elapsed minutes from alternative report to reviewed candidate; original measure remains Count unattended minutes at the table and items the relief volunteer has to identify by asking a patron.",
+      "evidence": {
+        "step-01": {
+          "token": "FIXTURE-W010-transfer-step-01",
+          "scope": "fiction-a",
+          "version": "fixture-v1",
+          "claim": "Candidate evidence: Relief request for B9 from noon to one",
+          "guard_reviewed": true,
+          "fictional": true
+        },
+        "step-02": {
+          "token": "FIXTURE-W010-transfer-step-02",
+          "scope": "fiction-a",
+          "version": "fixture-v1",
+          "claim": "Candidate evidence: Accepted relief assignment for the second hour",
+          "guard_reviewed": true,
+          "fictional": true
+        },
+        "step-03": {
+          "token": "FIXTURE-W010-transfer-step-03",
+          "scope": "fiction-a",
+          "version": "fixture-v1",
+          "claim": "Candidate evidence: Tray list with one open repair and two ready items",
+          "guard_reviewed": true,
+          "fictional": true
+        },
+        "step-04": {
+          "token": "FIXTURE-W010-transfer-step-04",
+          "scope": "fiction-a",
+          "version": "fixture-v1",
+          "claim": "Candidate evidence: Three matched claim numbers and takeover time; explicit item and revision match required.",
+          "guard_reviewed": true,
+          "fictional": true
+        },
+        "step-05": {
+          "token": "FIXTURE-W010-transfer-step-05",
+          "scope": "fiction-a",
+          "version": "fixture-v1",
+          "claim": "Candidate evidence: One hour credited to the outgoing volunteer",
+          "guard_reviewed": true,
+          "fictional": true
+        }
+      },
+      "interruption": {
+        "before": "step-04",
+        "owner": "shift-coordinator",
+        "condition": "The alternative record is not yet attributable to the correct item and revision. A printmaking volunteer must hand off an unfinished poster at a shift change.",
+        "recovery": "Adapt the source exception review to the alternate item: Pause new repairs and move the labelled tray to the staffed desk for a recorded handoff. Require a locally reviewed evidence reference, never an actual owner approval.",
+        "proof": "Alternate context review note identifying item, scope and version; Named cover and a revised takeover time is the source analogy.",
+        "recovery_evidence": {
+          "token": "FIXTURE-W010-transfer-RECOVERY",
+          "scope": "fiction-a",
+          "version": "fixture-v2",
+          "claim": "Alternate context review note identifying item, scope and version; Named cover and a revised takeover time is the source analogy.",
+          "reviewed": true,
+          "fictional": true
+        }
+      },
+      "expected_before_recovery": {
+        "blocked": [
+          "step-04",
+          "step-05"
+        ],
+        "retained": [
+          "step-01",
+          "step-02",
+          "step-03"
+        ]
+      },
+      "expected_after_recovery": {
+        "completed": [
+          "step-01",
+          "step-02",
+          "step-03",
+          "step-04",
+          "step-05"
+        ],
+        "native_effect": false
+      },
+      "expected_negative_cases": [
+        "wrong_scope",
+        "missing_guard_evidence",
+        "missing_recovery",
+        "stale_version"
+      ]
+    },
+    {
+      "scenario": "correction",
+      "trigger": "The replacement cannot arrive; document the paused work and await explicit acceptance without completing it for them.",
+      "outcome": "Affected candidate remains held until the revised evidence is verified. Unaffected completed checkpoints are retained. Measure: blocked decisions before/after review and time to revised evidence; source: Count unattended minutes at the table and items the relief volunteer has to identify by asking a patron.",
+      "evidence": {
+        "step-01": {
+          "token": "FIXTURE-W010-correction-step-01",
+          "scope": "fiction-a",
+          "version": "fixture-v1",
+          "claim": "Candidate evidence: Relief request for B9 from noon to one",
+          "guard_reviewed": true,
+          "fictional": true
+        },
+        "step-02": {
+          "token": "FIXTURE-W010-correction-step-02",
+          "scope": "fiction-a",
+          "version": "fixture-v1",
+          "claim": "Candidate evidence: Accepted relief assignment for the second hour",
+          "guard_reviewed": true,
+          "fictional": true
+        },
+        "step-03": {
+          "token": "FIXTURE-W010-correction-step-03",
+          "scope": "fiction-a",
+          "version": "fixture-v1",
+          "claim": "Candidate evidence: Tray list with one open repair and two ready items",
+          "guard_reviewed": true,
+          "fictional": true
+        },
+        "step-04": {
+          "token": "FIXTURE-W010-correction-step-04",
+          "scope": "fiction-a",
+          "version": "fixture-v1",
+          "claim": "Candidate evidence: Three matched claim numbers and takeover time; explicit item and revision match required.",
+          "guard_reviewed": true,
+          "fictional": true
+        },
+        "step-05": {
+          "token": "FIXTURE-W010-correction-step-05",
+          "scope": "fiction-a",
+          "version": "fixture-v1",
+          "claim": "Candidate evidence: One hour credited to the outgoing volunteer",
+          "guard_reviewed": true,
+          "fictional": true
+        }
+      },
+      "interruption": {
+        "before": "step-04",
+        "owner": "shift-coordinator",
+        "condition": "The replacement cannot arrive; document the paused work and await explicit acceptance without completing it for them.",
+        "recovery": "Do not use withdrawn or ambiguous material; preserve permitted history and seek a current, correctly scoped owner-review proposal. Source analogue: Pause new repairs and move the labelled tray to the staffed desk for a recorded handoff.",
+        "proof": "Fictional replacement evidence token, source version and review note; original evidence type: Named cover and a revised takeover time",
+        "recovery_evidence": {
+          "token": "FIXTURE-W010-correction-RECOVERY",
+          "scope": "fiction-a",
+          "version": "fixture-v2",
+          "claim": "Fictional replacement evidence token, source version and review note; original evidence type: Named cover and a revised takeover time",
+          "reviewed": true,
+          "fictional": true
+        }
+      },
+      "expected_before_recovery": {
+        "blocked": [
+          "step-04",
+          "step-05"
+        ],
+        "retained": [
+          "step-01",
+          "step-02",
+          "step-03"
+        ]
+      },
+      "expected_after_recovery": {
+        "completed": [
+          "step-01",
+          "step-02",
+          "step-03",
+          "step-04",
+          "step-05"
+        ],
+        "native_effect": false
+      },
+      "expected_negative_cases": [
+        "wrong_scope",
+        "missing_guard_evidence",
+        "missing_recovery",
+        "stale_version"
+      ]
+    }
+  ]
+}

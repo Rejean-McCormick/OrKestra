@@ -1,0 +1,156 @@
+{
+  "format": "orkestra.environment-rehearsal-fixture/proposed-0.1",
+  "assignment": "E002",
+  "classification": "fictional_simulation",
+  "mandatory_rehearsal": "A family changes a shared event, a caregiver declines availability, and a confidential individual note stays outside the shared projection.",
+  "model_order": [
+    "household-coordination",
+    "parent-and-guardian-communication",
+    "home-projects",
+    "meal-planning"
+  ],
+  "inputs": {
+    "primary_scope": "household-circle",
+    "independent_scope": "fictional-other-scope",
+    "baseline_revision": "r1",
+    "candidate_revision": "r2",
+    "change": "shared event moves from Day A to Day B; caregiver declines Day B",
+    "exception": "caregiver remains unassigned until another member accepts",
+    "private_field_categories": "confidential personal note",
+    "candidate_projection": "shared event Day B and accepted cover only",
+    "owner_contract_adopted": false,
+    "authorization_granted": false
+  },
+  "checkpoints": [
+    {
+      "model": "household-coordination",
+      "record_id": "household calendar",
+      "scope": "household-circle/household-coordination",
+      "prior_revision": "r1",
+      "candidate_revision": "r2",
+      "reviewer_role": "w005",
+      "accepting_role": "w003",
+      "visibility": "owner_local",
+      "review_requirement": "caregiver remains unassigned until another member accepts",
+      "proposed_export": {
+        "reference_id": "household-coordination/receipt-r2",
+        "scope": "household-circle/household-coordination",
+        "revision": "r2",
+        "simulated": true,
+        "native_effect": false,
+        "authorization_granted": false
+      }
+    },
+    {
+      "model": "parent-and-guardian-communication",
+      "record_id": "guardian availability note",
+      "scope": "household-circle/parent-and-guardian-communication",
+      "prior_revision": "r1",
+      "candidate_revision": "r2",
+      "reviewer_role": "w003",
+      "accepting_role": "w002",
+      "visibility": "owner_local",
+      "review_requirement": "caregiver remains unassigned until another member accepts",
+      "proposed_export": {
+        "reference_id": "parent-and-guardian-communication/receipt-r2",
+        "scope": "household-circle/parent-and-guardian-communication",
+        "revision": "r2",
+        "simulated": true,
+        "native_effect": false,
+        "authorization_granted": false
+      }
+    },
+    {
+      "model": "home-projects",
+      "record_id": "home improvement quote",
+      "scope": "household-circle/home-projects",
+      "prior_revision": "r1",
+      "candidate_revision": "r2",
+      "reviewer_role": "w005",
+      "accepting_role": "w004",
+      "visibility": "owner_local",
+      "review_requirement": "caregiver remains unassigned until another member accepts",
+      "proposed_export": {
+        "reference_id": "home-projects/receipt-r2",
+        "scope": "household-circle/home-projects",
+        "revision": "r2",
+        "simulated": true,
+        "native_effect": false,
+        "authorization_granted": false
+      }
+    },
+    {
+      "model": "meal-planning",
+      "record_id": "meal roster",
+      "scope": "household-circle/meal-planning",
+      "prior_revision": "r1",
+      "candidate_revision": "r2",
+      "reviewer_role": "w003",
+      "accepting_role": "w047",
+      "visibility": "owner_local",
+      "review_requirement": "caregiver remains unassigned until another member accepts",
+      "proposed_export": {
+        "reference_id": "meal-planning/receipt-r2",
+        "scope": "household-circle/meal-planning",
+        "revision": "r2",
+        "simulated": true,
+        "native_effect": false,
+        "authorization_granted": false
+      }
+    }
+  ],
+  "proposed_inter_model_handoffs": [
+    {
+      "source": "household-coordination",
+      "target": "parent-and-guardian-communication",
+      "receipt_ref": "household-coordination/receipt-r2",
+      "acceptance": "proposed separate owner acceptance; no private payload and no native effect"
+    },
+    {
+      "source": "parent-and-guardian-communication",
+      "target": "home-projects",
+      "receipt_ref": "parent-and-guardian-communication/receipt-r2",
+      "acceptance": "proposed separate owner acceptance; no private payload and no native effect"
+    },
+    {
+      "source": "home-projects",
+      "target": "meal-planning",
+      "receipt_ref": "home-projects/receipt-r2",
+      "acceptance": "proposed separate owner acceptance; no private payload and no native effect"
+    }
+  ],
+  "expected_cases": [
+    {
+      "id": "happy-scope",
+      "condition": "matching scoped r2 evidence and simulated accepting-role approval",
+      "expected": "shared event Day B and accepted cover only",
+      "history": "r1 retained only as historical",
+      "native_effect": false
+    },
+    {
+      "id": "permission-denied",
+      "condition": "requester role label without local owner permission",
+      "expected": "no private record, title, count, existence hint or native receipt",
+      "native_effect": false
+    },
+    {
+      "id": "wrong-scope",
+      "condition": "r2 reference presented by fictional-other-scope",
+      "expected": "no visibility or authority inherited; reference unavailable",
+      "native_effect": false
+    },
+    {
+      "id": "stale-source",
+      "condition": "r1 withdrawn/superseded and r2 requested",
+      "expected": "reject stale reference; retain historical version only in permitted scope, hold until exact version accepted",
+      "native_effect": false
+    },
+    {
+      "id": "correction",
+      "condition": "caregiver remains unassigned until another member accepts",
+      "expected": "hold affected receipt, retain unrelated evidence; require candidate r3 and owner acceptance before projection",
+      "native_effect": false
+    }
+  ],
+  "unresolved_owner_contracts": "All handoffs and publication policies candidate-only; no actual external acceptance."
+}

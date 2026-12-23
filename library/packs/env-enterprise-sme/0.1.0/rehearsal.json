@@ -1,0 +1,156 @@
+{
+  "format": "orkestra.environment-rehearsal-fixture/proposed-0.1",
+  "assignment": "E029",
+  "classification": "fictional_simulation",
+  "mandatory_rehearsal": "A customer order changes two scoped requirements; procurement and delivery coordinate, and internal notes are not published.",
+  "model_order": [
+    "commercial-desk",
+    "operations",
+    "finance-and-administration",
+    "people-and-scheduling"
+  ],
+  "inputs": {
+    "primary_scope": "order-case-a",
+    "independent_scope": "fictional-other-scope",
+    "baseline_revision": "r1",
+    "candidate_revision": "r2",
+    "change": "order v2 changes quantity and delivery day for SKU A",
+    "exception": "unaffected SKU B proceeds; procurement needs acceptance",
+    "private_field_categories": "internal notes and personnel details",
+    "candidate_projection": "confirmed customer-facing scoped order update",
+    "owner_contract_adopted": false,
+    "authorization_granted": false
+  },
+  "checkpoints": [
+    {
+      "model": "commercial-desk",
+      "record_id": "order request",
+      "scope": "order-case-a/commercial-desk",
+      "prior_revision": "r1",
+      "candidate_revision": "r2",
+      "reviewer_role": "w045",
+      "accepting_role": "w041",
+      "visibility": "owner_local",
+      "review_requirement": "unaffected SKU B proceeds; procurement needs acceptance",
+      "proposed_export": {
+        "reference_id": "commercial-desk/receipt-r2",
+        "scope": "order-case-a/commercial-desk",
+        "revision": "r2",
+        "simulated": true,
+        "native_effect": false,
+        "authorization_granted": false
+      }
+    },
+    {
+      "model": "operations",
+      "record_id": "procurement and delivery plan",
+      "scope": "order-case-a/operations",
+      "prior_revision": "r1",
+      "candidate_revision": "r2",
+      "reviewer_role": "w060",
+      "accepting_role": "w050",
+      "visibility": "owner_local",
+      "review_requirement": "unaffected SKU B proceeds; procurement needs acceptance",
+      "proposed_export": {
+        "reference_id": "operations/receipt-r2",
+        "scope": "order-case-a/operations",
+        "revision": "r2",
+        "simulated": true,
+        "native_effect": false,
+        "authorization_granted": false
+      }
+    },
+    {
+      "model": "finance-and-administration",
+      "record_id": "internal financial evidence",
+      "scope": "order-case-a/finance-and-administration",
+      "prior_revision": "r1",
+      "candidate_revision": "r2",
+      "reviewer_role": "w054",
+      "accepting_role": "w053",
+      "visibility": "owner_local",
+      "review_requirement": "unaffected SKU B proceeds; procurement needs acceptance",
+      "proposed_export": {
+        "reference_id": "finance-and-administration/receipt-r2",
+        "scope": "order-case-a/finance-and-administration",
+        "revision": "r2",
+        "simulated": true,
+        "native_effect": false,
+        "authorization_granted": false
+      }
+    },
+    {
+      "model": "people-and-scheduling",
+      "record_id": "coverage assignment",
+      "scope": "order-case-a/people-and-scheduling",
+      "prior_revision": "r1",
+      "candidate_revision": "r2",
+      "reviewer_role": "w058",
+      "accepting_role": "w056",
+      "visibility": "owner_local",
+      "review_requirement": "unaffected SKU B proceeds; procurement needs acceptance",
+      "proposed_export": {
+        "reference_id": "people-and-scheduling/receipt-r2",
+        "scope": "order-case-a/people-and-scheduling",
+        "revision": "r2",
+        "simulated": true,
+        "native_effect": false,
+        "authorization_granted": false
+      }
+    }
+  ],
+  "proposed_inter_model_handoffs": [
+    {
+      "source": "commercial-desk",
+      "target": "operations",
+      "receipt_ref": "commercial-desk/receipt-r2",
+      "acceptance": "proposed separate owner acceptance; no private payload and no native effect"
+    },
+    {
+      "source": "operations",
+      "target": "finance-and-administration",
+      "receipt_ref": "operations/receipt-r2",
+      "acceptance": "proposed separate owner acceptance; no private payload and no native effect"
+    },
+    {
+      "source": "finance-and-administration",
+      "target": "people-and-scheduling",
+      "receipt_ref": "finance-and-administration/receipt-r2",
+      "acceptance": "proposed separate owner acceptance; no private payload and no native effect"
+    }
+  ],
+  "expected_cases": [
+    {
+      "id": "happy-scope",
+      "condition": "matching scoped r2 evidence and simulated accepting-role approval",
+      "expected": "confirmed customer-facing scoped order update",
+      "history": "r1 retained only as historical",
+      "native_effect": false
+    },
+    {
+      "id": "permission-denied",
+      "condition": "requester role label without local owner permission",
+      "expected": "no private record, title, count, existence hint or native receipt",
+      "native_effect": false
+    },
+    {
+      "id": "wrong-scope",
+      "condition": "r2 reference presented by fictional-other-scope",
+      "expected": "no visibility or authority inherited; reference unavailable",
+      "native_effect": false
+    },
+    {
+      "id": "stale-source",
+      "condition": "r1 withdrawn/superseded and r2 requested",
+      "expected": "reject stale reference; retain historical version only in permitted scope, hold until exact version accepted",
+      "native_effect": false
+    },
+    {
+      "id": "correction",
+      "condition": "unaffected SKU B proceeds; procurement needs acceptance",
+      "expected": "hold affected receipt, retain unrelated evidence; require candidate r3 and owner acceptance before projection",
+      "native_effect": false
+    }
+  ],
+  "unresolved_owner_contracts": "All handoffs and publication policies candidate-only; no actual external acceptance."
+}

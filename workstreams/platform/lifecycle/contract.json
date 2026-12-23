@@ -1,0 +1,310 @@
+{
+  "assignment": "P007",
+  "slug": "lifecycle",
+  "version": "0.1.0",
+  "operations": {
+    "prepare_build_intent": {
+      "request": {
+        "type": "object",
+        "properties": {
+          "scope": {
+            "type": "string",
+            "pattern": "^[a-z][a-z0-9-]{0,63}$"
+          },
+          "subject": {
+            "type": "string",
+            "pattern": "^[a-z][a-z0-9-]{0,63}$"
+          },
+          "version": {
+            "type": "string",
+            "pattern": "^[0-9]+\\.[0-9]+\\.[0-9]+$"
+          },
+          "digest": {
+            "type": "string",
+            "pattern": "^[a-f0-9]{64}$"
+          },
+          "receipt": {
+            "type": "string",
+            "pattern": "^[a-z][a-z0-9-]{0,63}$"
+          },
+          "now": {
+            "type": "integer",
+            "minimum": 0,
+            "maximum": 100000000000
+          },
+          "effect": {
+            "enum": [
+              "build",
+              "upgrade",
+              "rollback",
+              "activate"
+            ]
+          }
+        },
+        "required": [
+          "scope",
+          "subject",
+          "version",
+          "digest",
+          "receipt",
+          "now",
+          "effect"
+        ],
+        "additionalProperties": false
+      },
+      "result": {
+        "type": "object",
+        "properties": {
+          "intent": {
+            "type": "object",
+            "maxProperties": 200
+          },
+          "qualified": {
+            "type": "boolean"
+          }
+        },
+        "required": [
+          "intent",
+          "qualified"
+        ],
+        "additionalProperties": false
+      }
+    },
+    "explain_upgrade": {
+      "request": {
+        "type": "object",
+        "properties": {
+          "scope": {
+            "type": "string",
+            "pattern": "^[a-z][a-z0-9-]{0,63}$"
+          },
+          "subject": {
+            "type": "string",
+            "pattern": "^[a-z][a-z0-9-]{0,63}$"
+          },
+          "before": {
+            "type": "object",
+            "maxProperties": 200
+          },
+          "after": {
+            "type": "object",
+            "maxProperties": 200
+          }
+        },
+        "required": [
+          "scope",
+          "subject",
+          "before",
+          "after"
+        ],
+        "additionalProperties": false
+      },
+      "result": {
+        "type": "object",
+        "properties": {
+          "changed": {
+            "type": "array",
+            "maxItems": 200,
+            "items": {
+              "type": "string",
+              "minLength": 1,
+              "maxLength": 300
+            }
+          },
+          "approval_required": {
+            "type": "boolean"
+          }
+        },
+        "required": [
+          "changed",
+          "approval_required"
+        ],
+        "additionalProperties": false
+      }
+    },
+    "verify_receipt": {
+      "request": {
+        "type": "object",
+        "properties": {
+          "scope": {
+            "type": "string",
+            "pattern": "^[a-z][a-z0-9-]{0,63}$"
+          },
+          "subject": {
+            "type": "string",
+            "pattern": "^[a-z][a-z0-9-]{0,63}$"
+          },
+          "version": {
+            "type": "string",
+            "pattern": "^[0-9]+\\.[0-9]+\\.[0-9]+$"
+          },
+          "digest": {
+            "type": "string",
+            "pattern": "^[a-f0-9]{64}$"
+          },
+          "receipt": {
+            "type": "string",
+            "pattern": "^[a-z][a-z0-9-]{0,63}$"
+          },
+          "now": {
+            "type": "integer",
+            "minimum": 0,
+            "maximum": 100000000000
+          },
+          "effect": {
+            "enum": [
+              "build",
+              "upgrade",
+              "rollback",
+              "activate"
+            ]
+          }
+        },
+        "required": [
+          "scope",
+          "subject",
+          "version",
+          "digest",
+          "receipt",
+          "now",
+          "effect"
+        ],
+        "additionalProperties": false
+      },
+      "result": {
+        "type": "object",
+        "properties": {
+          "intent": {
+            "type": "object",
+            "maxProperties": 200
+          },
+          "qualified": {
+            "type": "boolean"
+          }
+        },
+        "required": [
+          "intent",
+          "qualified"
+        ],
+        "additionalProperties": false
+      }
+    }
+  },
+  "ports": {
+    "P006": "Future candidate artifact resolver; no artifact load.",
+    "P008": "Future identity resolver; policy fixture binds subject.",
+    "P009": "scoped lifecycle-review request -> scope/subject/operation/allowed/revoked.",
+    "P021": "exact receipt request except now -> exact echoes, valid/revoked/expires; not cryptographic owner verification."
+  },
+  "owner_references": [
+    {
+      "owner": "Konnaxion-Worlds",
+      "capability_id": "konnaxion-worlds.world-pack",
+      "source_archive": "Konnaxion-Worlds_Code_snapshot.zip",
+      "evidence": [
+        {
+          "locator": "README_UNIVERSES_NESTED_V3.md",
+          "sha256": "ae97f50281234ea948e09a82aa70a7eec76b084acadc90b309d7d1a8bea2a945"
+        }
+      ],
+      "evidence_level": "verified_source_bytes_only",
+      "native_contract_version": null,
+      "native_contract_digest": null,
+      "permission_prerequisite": "Separate owner review and app-local authorization",
+      "mode": "reference / unresolved handoff",
+      "boundary": "Owner accepts and assigns WorldRelease; preview never activates."
+    },
+    {
+      "owner": "Konductor",
+      "capability_id": "konductor.agent-run",
+      "source_archive": "Konductor_Code_snapshot.zip",
+      "evidence": [
+        {
+          "locator": "docs/architecture/01_DECISIONS_ARCHITECTURE.md",
+          "sha256": "8c634700a159f2a07c6425c09214e49fe8c521669239e54ddc1b7b036fa762a4"
+        },
+        {
+          "locator": "contracts/KONDUCTOR_ABI.schema.json",
+          "sha256": "7faddf8aa566f85d552637b48ad2ef500cdc88a1f8cf843344181d987e4bd06b"
+        }
+      ],
+      "evidence_level": "verified_source_bytes_only",
+      "native_contract_version": null,
+      "native_contract_digest": null,
+      "permission_prerequisite": "Separate owner review and app-local authorization",
+      "mode": "reference / unresolved handoff",
+      "boundary": "No run/external effects; owner ABI and qualification required."
+    },
+    {
+      "owner": "Konnaxion-Capsule-Manager",
+      "capability_id": "konnaxion-capsule-manager.capsule-plan",
+      "source_archive": "Konnaxion-Capsule-Manager_Code_snapshot.zip",
+      "evidence": [
+        {
+          "locator": "README_UNIVERSES_NESTED_V3_CAPSULE.md",
+          "sha256": "c9cfac50a0a7999a9d698c957f42cff5f62634aa4dc6b581ded8f927b179d882"
+        }
+      ],
+      "evidence_level": "verified_source_bytes_only",
+      "native_contract_version": null,
+      "native_contract_digest": null,
+      "permission_prerequisite": "Separate owner review and app-local authorization",
+      "mode": "reference / unresolved handoff",
+      "boundary": "Planning / nonprivileged owner manager, no deployment."
+    },
+    {
+      "owner": "kOA-Linux-Koali",
+      "capability_id": "koa-linux-koali.platform-admission",
+      "source_archive": "kOA-Linux-Koali_Code_snapshot.zip",
+      "evidence": [
+        {
+          "locator": "README.md",
+          "sha256": "7503165e679c4ac19b31cc033115119c4aa880d694f5982342b0d1590f580179"
+        }
+      ],
+      "evidence_level": "verified_source_bytes_only",
+      "native_contract_version": null,
+      "native_contract_digest": null,
+      "permission_prerequisite": "Separate owner review and app-local authorization",
+      "mode": "reference / unresolved handoff",
+      "boundary": "Platform owner release admission; privileged agent effects only by owner."
+    },
+    {
+      "owner": "KonnaxionDiag",
+      "capability_id": "konnaxiondiag.capsule-qualification",
+      "source_archive": "KonnaxionDiag_Code_snapshot.zip",
+      "evidence": [
+        {
+          "locator": "docs/GO_LIVE_V6116_CONTINUATION.md",
+          "sha256": "6e3efa3007dcf91e35a72ae56a71b71abcdecaec42e9460a5e1a3f63566fa6ba"
+        }
+      ],
+      "evidence_level": "verified_source_bytes_only",
+      "native_contract_version": null,
+      "native_contract_digest": null,
+      "permission_prerequisite": "Separate owner review and app-local authorization",
+      "mode": "reference / unresolved handoff",
+      "boundary": "Independent version-scoped diagnostic; not self-qualification."
+    }
+  ],
+  "state_ownership": "Fixture receipt validity checks exact scope, subject, version, digest, effect, expiration; independent diagnostic owner required in actual native gate.",
+  "failure_cases": [
+    "malformed request",
+    "dependency unavailable",
+    "pin or scoped policy mismatch"
+  ],
+  "fixture_paths": [
+    "fixtures/request-blocked.json",
+    "fixtures/request-explain_upgrade.json",
+    "fixtures/request-malformed.json",
+    "fixtures/request-prepare_build_intent.json",
+    "fixtures/request-verify_receipt.json",
+    "fixtures/result-blocked.json",
+    "fixtures/result-explain_upgrade.json",
+    "fixtures/result-malformed.json",
+    "fixtures/result-prepare_build_intent.json",
+    "fixtures/result-verify_receipt.json"
+  ],
+  "native_effect": false,
+  "simulation_only": true
+}

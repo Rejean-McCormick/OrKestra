@@ -1,0 +1,156 @@
+{
+  "format": "orkestra.environment-rehearsal-fixture/proposed-0.1",
+  "assignment": "E034",
+  "classification": "fictional_simulation",
+  "mandatory_rehearsal": "A harvest shipment changes amount and allocation; track preconditions and proof without inventing unsafe food instructions.",
+  "model_order": [
+    "farm-planning",
+    "processing",
+    "quality-and-inventory",
+    "distribution-and-sales"
+  ],
+  "inputs": {
+    "primary_scope": "harvest-lot-a",
+    "independent_scope": "fictional-other-scope",
+    "baseline_revision": "r1",
+    "candidate_revision": "r2",
+    "change": "12 units planned; 9 confirmed, buyer A gets 5 and B gets 4",
+    "exception": "3 remaining unresolved; no unsafe processing guidance",
+    "private_field_categories": "private supplier and buyer notes",
+    "candidate_projection": "confirmed allocation totals and pending quantity",
+    "owner_contract_adopted": false,
+    "authorization_granted": false
+  },
+  "checkpoints": [
+    {
+      "model": "farm-planning",
+      "record_id": "harvest allocation",
+      "scope": "harvest-lot-a/farm-planning",
+      "prior_revision": "r1",
+      "candidate_revision": "r2",
+      "reviewer_role": "w071",
+      "accepting_role": "w091",
+      "visibility": "owner_local",
+      "review_requirement": "3 remaining unresolved; no unsafe processing guidance",
+      "proposed_export": {
+        "reference_id": "farm-planning/receipt-r2",
+        "scope": "harvest-lot-a/farm-planning",
+        "revision": "r2",
+        "simulated": true,
+        "native_effect": false,
+        "authorization_granted": false
+      }
+    },
+    {
+      "model": "processing",
+      "record_id": "processing lot reference",
+      "scope": "harvest-lot-a/processing",
+      "prior_revision": "r1",
+      "candidate_revision": "r2",
+      "reviewer_role": "w047",
+      "accepting_role": "w092",
+      "visibility": "owner_local",
+      "review_requirement": "3 remaining unresolved; no unsafe processing guidance",
+      "proposed_export": {
+        "reference_id": "processing/receipt-r2",
+        "scope": "harvest-lot-a/processing",
+        "revision": "r2",
+        "simulated": true,
+        "native_effect": false,
+        "authorization_granted": false
+      }
+    },
+    {
+      "model": "quality-and-inventory",
+      "record_id": "inventory review",
+      "scope": "harvest-lot-a/quality-and-inventory",
+      "prior_revision": "r1",
+      "candidate_revision": "r2",
+      "reviewer_role": "w080",
+      "accepting_role": "w075",
+      "visibility": "owner_local",
+      "review_requirement": "3 remaining unresolved; no unsafe processing guidance",
+      "proposed_export": {
+        "reference_id": "quality-and-inventory/receipt-r2",
+        "scope": "harvest-lot-a/quality-and-inventory",
+        "revision": "r2",
+        "simulated": true,
+        "native_effect": false,
+        "authorization_granted": false
+      }
+    },
+    {
+      "model": "distribution-and-sales",
+      "record_id": "buyer receipt",
+      "scope": "harvest-lot-a/distribution-and-sales",
+      "prior_revision": "r1",
+      "candidate_revision": "r2",
+      "reviewer_role": "w093",
+      "accepting_role": "w041",
+      "visibility": "owner_local",
+      "review_requirement": "3 remaining unresolved; no unsafe processing guidance",
+      "proposed_export": {
+        "reference_id": "distribution-and-sales/receipt-r2",
+        "scope": "harvest-lot-a/distribution-and-sales",
+        "revision": "r2",
+        "simulated": true,
+        "native_effect": false,
+        "authorization_granted": false
+      }
+    }
+  ],
+  "proposed_inter_model_handoffs": [
+    {
+      "source": "farm-planning",
+      "target": "processing",
+      "receipt_ref": "farm-planning/receipt-r2",
+      "acceptance": "proposed separate owner acceptance; no private payload and no native effect"
+    },
+    {
+      "source": "processing",
+      "target": "quality-and-inventory",
+      "receipt_ref": "processing/receipt-r2",
+      "acceptance": "proposed separate owner acceptance; no private payload and no native effect"
+    },
+    {
+      "source": "quality-and-inventory",
+      "target": "distribution-and-sales",
+      "receipt_ref": "quality-and-inventory/receipt-r2",
+      "acceptance": "proposed separate owner acceptance; no private payload and no native effect"
+    }
+  ],
+  "expected_cases": [
+    {
+      "id": "happy-scope",
+      "condition": "matching scoped r2 evidence and simulated accepting-role approval",
+      "expected": "confirmed allocation totals and pending quantity",
+      "history": "r1 retained only as historical",
+      "native_effect": false
+    },
+    {
+      "id": "permission-denied",
+      "condition": "requester role label without local owner permission",
+      "expected": "no private record, title, count, existence hint or native receipt",
+      "native_effect": false
+    },
+    {
+      "id": "wrong-scope",
+      "condition": "r2 reference presented by fictional-other-scope",
+      "expected": "no visibility or authority inherited; reference unavailable",
+      "native_effect": false
+    },
+    {
+      "id": "stale-source",
+      "condition": "r1 withdrawn/superseded and r2 requested",
+      "expected": "reject stale reference; retain historical version only in permitted scope, hold until exact version accepted",
+      "native_effect": false
+    },
+    {
+      "id": "correction",
+      "condition": "3 remaining unresolved; no unsafe processing guidance",
+      "expected": "hold affected receipt, retain unrelated evidence; require candidate r3 and owner acceptance before projection",
+      "native_effect": false
+    }
+  ],
+  "unresolved_owner_contracts": "All handoffs and publication policies candidate-only; no actual external acceptance."
+}

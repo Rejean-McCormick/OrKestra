@@ -1,0 +1,380 @@
+{
+  "format": "orkestra.library-pack/1.0",
+  "pack_id": "role-w021",
+  "version": "0.1.0",
+  "status": "candidate_design_only",
+  "title": "Registered nurse — Two times on the shift board",
+  "description": "Role laboratory for workflow:W021. Design-time candidate only; original roles, decision evidence, patterns and authority remain with their owners. The nurse knows which timestamp the next shift will use to reconstruct the visit.",
+  "upstream_sha256": "b5185c6e79050a05210c9f7508c788d7708b186d7a8decb2b765a561a3228a8f",
+  "source_refs": [
+    "workflow:W021",
+    "pattern:M40",
+    "pattern:M38",
+    "pattern:M23",
+    "pattern:M27",
+    "pattern:M04"
+  ],
+  "source_records": [],
+  "models": [
+    {
+      "id": "capability",
+      "title": "Registered nurse capability: Two times on the shift board",
+      "summary": "Candidate local rehearsal boundary. The nurse knows which timestamp the next shift will use to reconstruct the visit. Keep visit details in Klinik. The shared shift board shows the correction owner and review status only.",
+      "facets": {
+        "spheres": [
+          "institutional",
+          "personal"
+        ],
+        "scales": [
+          "team"
+        ],
+        "domains": [
+          "health-support-administration"
+        ],
+        "capabilities": [
+          "coordinate",
+          "verify",
+          "correct",
+          "follow"
+        ]
+      },
+      "roles": [
+        {
+          "id": "registered-nurse",
+          "title": "Registered nurse",
+          "workflow_refs": [
+            "workflow:W021"
+          ]
+        },
+        {
+          "id": "registration-clerk",
+          "title": "Registration clerk",
+          "workflow_refs": [
+            "workflow:W021"
+          ]
+        },
+        {
+          "id": "records-clerk",
+          "title": "Records clerk",
+          "workflow_refs": [
+            "workflow:W021"
+          ]
+        },
+        {
+          "id": "incoming-nurse",
+          "title": "Incoming nurse",
+          "workflow_refs": [
+            "workflow:W021"
+          ]
+        }
+      ],
+      "source_refs": [
+        "workflow:W021",
+        "pattern:M40",
+        "pattern:M38",
+        "pattern:M23",
+        "pattern:M27",
+        "pattern:M04"
+      ],
+      "dossiers": [
+        {
+          "id": "intake",
+          "title": "Intake and context",
+          "classification": "fictional",
+          "scope": "Original scenario only",
+          "question": "At shift change, Klinik shows a check-in at 7.40 am and a second entry at 8.05 am for visit K81.",
+          "source_refs": [
+            "workflow:W021"
+          ],
+          "freshness": "not_applicable",
+          "review_on": null
+        },
+        {
+          "id": "review",
+          "title": "Exception evidence",
+          "classification": "fictional",
+          "scope": "Affected checkpoint only",
+          "question": "The bookmark opens yesterday’s shift — which reviewed evidence resolves this?",
+          "source_refs": [
+            "workflow:W021"
+          ],
+          "freshness": "not_applicable",
+          "review_on": null
+        },
+        {
+          "id": "revision",
+          "title": "Correction candidate",
+          "classification": "fictional",
+          "scope": "Separate correction scenario",
+          "question": "A saved link opens an expired shift; reject the stale copy and request current administrative notes.",
+          "source_refs": [
+            "workflow:W021"
+          ],
+          "freshness": "not_applicable",
+          "review_on": null
+        }
+      ],
+      "scenarios": [
+        {
+          "id": "original",
+          "title": "Two times on the shift board",
+          "classification": "fictional_simulation",
+          "trigger": "Fictional source-pattern rehearsal: At shift change, Klinik shows a check-in at 7.40 am and a second entry at 8.05 am for visit K81.",
+          "outcome": "Expected fictional finish: The incoming nurse can explain both times and find the original entries from the corrected handoff. Measurement: Count shifts that request a second explanation after receiving the corrected handoff.",
+          "steps": [
+            {
+              "id": "step-01",
+              "role": "registered-nurse",
+              "pattern_ref": "pattern:M40",
+              "needs": [],
+              "action": "Fictional checkpoint: Flag both entries and ask what each clock records before passing on a time.",
+              "proof": "Candidate evidence: Review ticket linking both entries to K81",
+              "scope": "original-private-context"
+            },
+            {
+              "id": "step-02",
+              "role": "registration-clerk",
+              "pattern_ref": "pattern:M38",
+              "needs": [
+                "step-01"
+              ],
+              "action": "Fictional checkpoint: Check the desk receipt against the visit number and date.",
+              "proof": "Candidate evidence: Desk receipt showing arrival at 7.40 am",
+              "scope": "original-private-context"
+            },
+            {
+              "id": "step-03",
+              "role": "records-clerk",
+              "pattern_ref": "pattern:M38",
+              "needs": [
+                "step-01"
+              ],
+              "action": "Fictional checkpoint: Find the import event for K81 and read the timestamp label.",
+              "proof": "Candidate evidence: Batch receipt showing upload at 8.05 am",
+              "scope": "original-private-context"
+            },
+            {
+              "id": "step-04",
+              "role": "registered-nurse",
+              "pattern_ref": "pattern:M23",
+              "needs": [
+                "step-02",
+                "step-03"
+              ],
+              "action": "Fictional checkpoint: Label arrival and upload separately and link both receipts to the amended note.",
+              "proof": "Candidate evidence: Two labelled times with links to the original entries",
+              "scope": "original-private-context"
+            },
+            {
+              "id": "step-05",
+              "role": "incoming-nurse",
+              "pattern_ref": "pattern:M27",
+              "needs": [
+                "step-04"
+              ],
+              "action": "Fictional checkpoint: Open the amendment in Klinik and repeat which time records arrival.",
+              "proof": "Candidate evidence: Handoff acknowledgement citing the amendment and 7.40 am",
+              "scope": "original-private-context"
+            }
+          ],
+          "interruption": {
+            "before": "step-05",
+            "owner": "incoming-nurse",
+            "condition": "The bookmark opens yesterday’s shift",
+            "recovery": "Open K81 from the current assignment and replace the outdated bookmark.",
+            "proof": "Bookmark verified for the current K81 handoff"
+          }
+        },
+        {
+          "id": "transfer",
+          "title": "Transfer to fictional service desk",
+          "classification": "fictional_simulation",
+          "trigger": "Two administrative shift-board times differ; reconcile version and acknowledgement without clinical data.",
+          "outcome": "A reviewed local candidate addresses this trigger with an equivalent evidence route. Measurement: elapsed minutes from alternative report to reviewed candidate; original measure remains Count shifts that request a second explanation after receiving the corrected handoff.",
+          "steps": [
+            {
+              "id": "step-01",
+              "role": "registered-nurse",
+              "pattern_ref": "pattern:M40",
+              "needs": [],
+              "action": "Apply the analogous checkpoint in fictional service desk: Flag both entries and ask what each clock records before passing on a time.",
+              "proof": "Candidate evidence: Review ticket linking both entries to K81",
+              "scope": "alternate-private-context"
+            },
+            {
+              "id": "step-02",
+              "role": "registration-clerk",
+              "pattern_ref": "pattern:M38",
+              "needs": [
+                "step-01"
+              ],
+              "action": "Apply the analogous checkpoint in fictional service desk: Check the desk receipt against the visit number and date.",
+              "proof": "Candidate evidence: Desk receipt showing arrival at 7.40 am",
+              "scope": "alternate-private-context"
+            },
+            {
+              "id": "step-03",
+              "role": "records-clerk",
+              "pattern_ref": "pattern:M38",
+              "needs": [
+                "step-01"
+              ],
+              "action": "Apply the analogous checkpoint in fictional service desk: Find the import event for K81 and read the timestamp label.",
+              "proof": "Candidate evidence: Batch receipt showing upload at 8.05 am",
+              "scope": "alternate-private-context"
+            },
+            {
+              "id": "step-04",
+              "role": "registered-nurse",
+              "pattern_ref": "pattern:M23",
+              "needs": [
+                "step-02",
+                "step-03"
+              ],
+              "action": "Apply the analogous checkpoint in fictional service desk: Label arrival and upload separately and link both receipts to the amended note.",
+              "proof": "Candidate evidence: Two labelled times with links to the original entries",
+              "scope": "alternate-private-context"
+            },
+            {
+              "id": "step-05",
+              "role": "incoming-nurse",
+              "pattern_ref": "pattern:M27",
+              "needs": [
+                "step-04"
+              ],
+              "action": "Apply the analogous checkpoint in fictional service desk: Open the amendment in Klinik and repeat which time records arrival. Adapt the source item to the alternative trigger.",
+              "proof": "Candidate evidence: Handoff acknowledgement citing the amendment and 7.40 am; explicit item and revision match required.",
+              "scope": "alternate-private-context"
+            }
+          ],
+          "interruption": {
+            "before": "step-05",
+            "owner": "incoming-nurse",
+            "condition": "The alternative record is not yet attributable to the correct item and revision. Two administrative shift-board times differ; reconcile version and acknowledgement without clinical data.",
+            "recovery": "Adapt the source exception review to the alternate item: Open K81 from the current assignment and replace the outdated bookmark. Require a locally reviewed evidence reference, never an actual owner approval.",
+            "proof": "Alternate context review note identifying item, scope and version; Bookmark verified for the current K81 handoff is the source analogy."
+          }
+        },
+        {
+          "id": "correction",
+          "title": "Correction and evidence withdrawal",
+          "classification": "fictional_simulation",
+          "trigger": "A saved link opens an expired shift; reject the stale copy and request current administrative notes.",
+          "outcome": "Affected candidate remains held until the revised evidence is verified. Unaffected completed checkpoints are retained. Measure: blocked decisions before/after review and time to revised evidence; source: Count shifts that request a second explanation after receiving the corrected handoff.",
+          "steps": [
+            {
+              "id": "step-01",
+              "role": "registered-nurse",
+              "pattern_ref": "pattern:M40",
+              "needs": [],
+              "action": "Re-review only the affected checkpoint: Flag both entries and ask what each clock records before passing on a time.",
+              "proof": "Candidate evidence: Review ticket linking both entries to K81",
+              "scope": "correction-private-context"
+            },
+            {
+              "id": "step-02",
+              "role": "registration-clerk",
+              "pattern_ref": "pattern:M38",
+              "needs": [
+                "step-01"
+              ],
+              "action": "Re-review only the affected checkpoint: Check the desk receipt against the visit number and date.",
+              "proof": "Candidate evidence: Desk receipt showing arrival at 7.40 am",
+              "scope": "correction-private-context"
+            },
+            {
+              "id": "step-03",
+              "role": "records-clerk",
+              "pattern_ref": "pattern:M38",
+              "needs": [
+                "step-01"
+              ],
+              "action": "Re-review only the affected checkpoint: Find the import event for K81 and read the timestamp label.",
+              "proof": "Candidate evidence: Batch receipt showing upload at 8.05 am",
+              "scope": "correction-private-context"
+            },
+            {
+              "id": "step-04",
+              "role": "registered-nurse",
+              "pattern_ref": "pattern:M23",
+              "needs": [
+                "step-02",
+                "step-03"
+              ],
+              "action": "Re-review only the affected checkpoint: Label arrival and upload separately and link both receipts to the amended note.",
+              "proof": "Candidate evidence: Two labelled times with links to the original entries",
+              "scope": "correction-private-context"
+            },
+            {
+              "id": "step-05",
+              "role": "incoming-nurse",
+              "pattern_ref": "pattern:M27",
+              "needs": [
+                "step-04"
+              ],
+              "action": "Re-review only the affected checkpoint: Open the amendment in Klinik and repeat which time records arrival. Verify revised evidence before proposing the next action.",
+              "proof": "Candidate evidence: Handoff acknowledgement citing the amendment and 7.40 am; explicit item and revision match required.",
+              "scope": "correction-private-context"
+            }
+          ],
+          "interruption": {
+            "before": "step-05",
+            "owner": "incoming-nurse",
+            "condition": "A saved link opens an expired shift; reject the stale copy and request current administrative notes.",
+            "recovery": "Do not use withdrawn or ambiguous material; preserve permitted history and seek a current, correctly scoped owner-review proposal. Source analogue: Open K81 from the current assignment and replace the outdated bookmark.",
+            "proof": "Fictional replacement evidence token, source version and review note; original evidence type: Bookmark verified for the current K81 handoff"
+          }
+        }
+      ]
+    }
+  ],
+  "recipes": [
+    {
+      "id": "focused",
+      "title": "Focused role laboratory",
+      "summary": "Focused multi-actor laboratory in one bounded candidate model.",
+      "worlds": [
+        {
+          "key": "lab",
+          "model": "capability"
+        }
+      ],
+      "default_world": "lab",
+      "relations": [],
+      "parameters": [
+        "organization",
+        "territory",
+        "language"
+      ]
+    },
+    {
+      "id": "review-context",
+      "title": "Laboratory and separate review context",
+      "summary": "Independent local contexts with no native grant or shared private state.",
+      "worlds": [
+        {
+          "key": "lab",
+          "model": "capability"
+        },
+        {
+          "key": "review",
+          "model": "capability"
+        }
+      ],
+      "default_world": "lab",
+      "relations": [
+        {
+          "from": "review",
+          "to": "lab",
+          "type": "references",
+          "purpose": "Review may consume an owner-authorized publication receipt only; no private source access."
+        }
+      ],
+      "parameters": [
+        "organization",
+        "territory",
+        "language"
+      ]
+    }
+  ]
+}

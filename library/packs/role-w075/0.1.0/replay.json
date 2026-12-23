@@ -1,0 +1,367 @@
+{
+  "classification": "fictional_simulation",
+  "assignment": "R075",
+  "workflow_ref": "workflow:W075",
+  "workflow_sha256": "540fdf813a3d3696a39242e34e5d0adc3d532774a04a7bc863c9256a277a4e04",
+  "source_frame": {
+    "id": "colis-egare",
+    "evidence_locator": "docs/banque-worlds/INDEX_TRAMES_EXISTANTES.md",
+    "relationship": "candidate analogy only"
+  },
+  "decision_mapping": [
+    {
+      "native_decision": "D01",
+      "local_step": "step-01",
+      "pattern": "M17",
+      "actor": "Warehouse material handler",
+      "scope_place_reference": "Orgo · Transfer T9 → Arrival",
+      "source_guard": false,
+      "needs": []
+    },
+    {
+      "native_decision": "D02",
+      "local_step": "step-02",
+      "pattern": "M41",
+      "actor": "Warehouse material handler",
+      "scope_place_reference": "Orgo · T9 → Carton 08",
+      "source_guard": true,
+      "needs": [
+        "step-01"
+      ]
+    },
+    {
+      "native_decision": "D03",
+      "local_step": "step-03",
+      "pattern": "M11",
+      "actor": "Warehouse supervisor",
+      "scope_place_reference": "Orgo · Damage cases → T9-08",
+      "source_guard": true,
+      "needs": [
+        "step-02"
+      ]
+    },
+    {
+      "native_decision": "D04",
+      "local_step": "step-04",
+      "pattern": "M36",
+      "actor": "Receiving clerk",
+      "scope_place_reference": "Orgo · T9 → Partial receipt",
+      "source_guard": true,
+      "needs": [
+        "step-02"
+      ]
+    },
+    {
+      "native_decision": "D05",
+      "local_step": "step-05",
+      "pattern": "M23",
+      "actor": "Warehouse material handler",
+      "scope_place_reference": "Orgo · T9 → Transfer balance",
+      "source_guard": true,
+      "needs": [
+        "step-03",
+        "step-04"
+      ]
+    }
+  ],
+  "source_exception": {
+    "before": "step-05",
+    "native_before": "D05",
+    "pattern": "M23",
+    "owner": "receiving-clerk",
+    "condition": "A label scan appears twice",
+    "recovery": "Retain the scan history, correct the receipt count and sign the amended list before reconciliation.",
+    "proof": "One verified receipt entry per intact carton"
+  },
+  "success_measure": "Number of carton IDs missing or counted twice across the receipt and damage case.",
+  "privacy_boundary": "Record packaging observations only. Leave any decision about the contents or final disposition to the authorized reviewer.",
+  "initial": {
+    "scope": "fiction-a",
+    "completed": [],
+    "native_effect": false
+  },
+  "projection": {
+    "private": {
+      "source_note": "SYNTHETIC-PRIVATE-W075",
+      "restricted_receipt": "SYNTHETIC-OWNER-REVIEW-ONLY"
+    },
+    "allowed_candidate_fields": [
+      "case_ref",
+      "review_status"
+    ],
+    "candidate": {
+      "case_ref": "FICTION-W075",
+      "review_status": "candidate only"
+    },
+    "public_release_authorized": false
+  },
+  "scenarios": [
+    {
+      "scenario": "original",
+      "trigger": "Fictional source-pattern rehearsal: One of 12 cartons on transfer T9 arrives with a torn corner. The receiving team needs to know which 11 it can count.",
+      "outcome": "Expected fictional finish: The receiving team acknowledges 11 intact cartons. Carton 08 has its own damage case and a named follow-up owner. Measurement: Number of carton IDs missing or counted twice across the receipt and damage case.",
+      "evidence": {
+        "step-01": {
+          "token": "FIXTURE-W075-original-step-01",
+          "scope": "fiction-a",
+          "version": "fixture-v1",
+          "claim": "Candidate evidence: Dated arrival count with an image of the 08 label",
+          "guard_reviewed": true,
+          "fictional": true
+        },
+        "step-02": {
+          "token": "FIXTURE-W075-original-step-02",
+          "scope": "fiction-a",
+          "version": "fixture-v1",
+          "claim": "Candidate evidence: One blocked ID on T9 with the original transfer link",
+          "guard_reviewed": true,
+          "fictional": true
+        },
+        "step-03": {
+          "token": "FIXTURE-W075-original-step-03",
+          "scope": "fiction-a",
+          "version": "fixture-v1",
+          "claim": "Candidate evidence: Accepted damage assignment with a review date",
+          "guard_reviewed": true,
+          "fictional": true
+        },
+        "step-04": {
+          "token": "FIXTURE-W075-original-step-04",
+          "scope": "fiction-a",
+          "version": "fixture-v1",
+          "claim": "Candidate evidence: Partial receipt lists 01–07 and 09–12",
+          "guard_reviewed": true,
+          "fictional": true
+        },
+        "step-05": {
+          "token": "FIXTURE-W075-original-step-05",
+          "scope": "fiction-a",
+          "version": "fixture-v1",
+          "claim": "Candidate evidence: Eleven received and one held with no missing or repeated ID",
+          "guard_reviewed": true,
+          "fictional": true
+        }
+      },
+      "interruption": {
+        "before": "step-05",
+        "owner": "receiving-clerk",
+        "condition": "A label scan appears twice",
+        "recovery": "Retain the scan history, correct the receipt count and sign the amended list before reconciliation.",
+        "proof": "One verified receipt entry per intact carton",
+        "recovery_evidence": {
+          "token": "FIXTURE-W075-original-RECOVERY",
+          "scope": "fiction-a",
+          "version": "fixture-v2",
+          "claim": "One verified receipt entry per intact carton",
+          "reviewed": true,
+          "fictional": true
+        }
+      },
+      "expected_before_recovery": {
+        "blocked": [
+          "step-05"
+        ],
+        "retained": [
+          "step-01",
+          "step-02",
+          "step-03",
+          "step-04"
+        ]
+      },
+      "expected_after_recovery": {
+        "completed": [
+          "step-01",
+          "step-02",
+          "step-03",
+          "step-04",
+          "step-05"
+        ],
+        "native_effect": false
+      },
+      "expected_negative_cases": [
+        "wrong_scope",
+        "missing_guard_evidence",
+        "missing_recovery",
+        "stale_version"
+      ]
+    },
+    {
+      "scenario": "transfer",
+      "trigger": "A transfer carton shows damaged packaging; record the item and request an owner review.",
+      "outcome": "A reviewed local candidate addresses this trigger with an equivalent evidence route. Measurement: elapsed minutes from alternative report to reviewed candidate; original measure remains Number of carton IDs missing or counted twice across the receipt and damage case.",
+      "evidence": {
+        "step-01": {
+          "token": "FIXTURE-W075-transfer-step-01",
+          "scope": "fiction-a",
+          "version": "fixture-v1",
+          "claim": "Candidate evidence: Dated arrival count with an image of the 08 label",
+          "guard_reviewed": true,
+          "fictional": true
+        },
+        "step-02": {
+          "token": "FIXTURE-W075-transfer-step-02",
+          "scope": "fiction-a",
+          "version": "fixture-v1",
+          "claim": "Candidate evidence: One blocked ID on T9 with the original transfer link",
+          "guard_reviewed": true,
+          "fictional": true
+        },
+        "step-03": {
+          "token": "FIXTURE-W075-transfer-step-03",
+          "scope": "fiction-a",
+          "version": "fixture-v1",
+          "claim": "Candidate evidence: Accepted damage assignment with a review date",
+          "guard_reviewed": true,
+          "fictional": true
+        },
+        "step-04": {
+          "token": "FIXTURE-W075-transfer-step-04",
+          "scope": "fiction-a",
+          "version": "fixture-v1",
+          "claim": "Candidate evidence: Partial receipt lists 01–07 and 09–12",
+          "guard_reviewed": true,
+          "fictional": true
+        },
+        "step-05": {
+          "token": "FIXTURE-W075-transfer-step-05",
+          "scope": "fiction-a",
+          "version": "fixture-v1",
+          "claim": "Candidate evidence: Eleven received and one held with no missing or repeated ID; explicit item and revision match required.",
+          "guard_reviewed": true,
+          "fictional": true
+        }
+      },
+      "interruption": {
+        "before": "step-05",
+        "owner": "receiving-clerk",
+        "condition": "The alternative record is not yet attributable to the correct item and revision. A transfer carton shows damaged packaging; record the item and request an owner review.",
+        "recovery": "Adapt the source exception review to the alternate item: Retain the scan history, correct the receipt count and sign the amended list before reconciliation. Require a locally reviewed evidence reference, never an actual owner approval.",
+        "proof": "Alternate context review note identifying item, scope and version; One verified receipt entry per intact carton is the source analogy.",
+        "recovery_evidence": {
+          "token": "FIXTURE-W075-transfer-RECOVERY",
+          "scope": "fiction-a",
+          "version": "fixture-v2",
+          "claim": "Alternate context review note identifying item, scope and version; One verified receipt entry per intact carton is the source analogy.",
+          "reviewed": true,
+          "fictional": true
+        }
+      },
+      "expected_before_recovery": {
+        "blocked": [
+          "step-05"
+        ],
+        "retained": [
+          "step-01",
+          "step-02",
+          "step-03",
+          "step-04"
+        ]
+      },
+      "expected_after_recovery": {
+        "completed": [
+          "step-01",
+          "step-02",
+          "step-03",
+          "step-04",
+          "step-05"
+        ],
+        "native_effect": false
+      },
+      "expected_negative_cases": [
+        "wrong_scope",
+        "missing_guard_evidence",
+        "missing_recovery",
+        "stale_version"
+      ]
+    },
+    {
+      "scenario": "correction",
+      "trigger": "A duplicated scan inflates receipt count; retain the raw scans but count one verified unique label.",
+      "outcome": "Affected candidate remains held until the revised evidence is verified. Unaffected completed checkpoints are retained. Measure: blocked decisions before/after review and time to revised evidence; source: Number of carton IDs missing or counted twice across the receipt and damage case.",
+      "evidence": {
+        "step-01": {
+          "token": "FIXTURE-W075-correction-step-01",
+          "scope": "fiction-a",
+          "version": "fixture-v1",
+          "claim": "Candidate evidence: Dated arrival count with an image of the 08 label",
+          "guard_reviewed": true,
+          "fictional": true
+        },
+        "step-02": {
+          "token": "FIXTURE-W075-correction-step-02",
+          "scope": "fiction-a",
+          "version": "fixture-v1",
+          "claim": "Candidate evidence: One blocked ID on T9 with the original transfer link",
+          "guard_reviewed": true,
+          "fictional": true
+        },
+        "step-03": {
+          "token": "FIXTURE-W075-correction-step-03",
+          "scope": "fiction-a",
+          "version": "fixture-v1",
+          "claim": "Candidate evidence: Accepted damage assignment with a review date",
+          "guard_reviewed": true,
+          "fictional": true
+        },
+        "step-04": {
+          "token": "FIXTURE-W075-correction-step-04",
+          "scope": "fiction-a",
+          "version": "fixture-v1",
+          "claim": "Candidate evidence: Partial receipt lists 01–07 and 09–12",
+          "guard_reviewed": true,
+          "fictional": true
+        },
+        "step-05": {
+          "token": "FIXTURE-W075-correction-step-05",
+          "scope": "fiction-a",
+          "version": "fixture-v1",
+          "claim": "Candidate evidence: Eleven received and one held with no missing or repeated ID; explicit item and revision match required.",
+          "guard_reviewed": true,
+          "fictional": true
+        }
+      },
+      "interruption": {
+        "before": "step-05",
+        "owner": "receiving-clerk",
+        "condition": "A duplicated scan inflates receipt count; retain the raw scans but count one verified unique label.",
+        "recovery": "Do not use withdrawn or ambiguous material; preserve permitted history and seek a current, correctly scoped owner-review proposal. Source analogue: Retain the scan history, correct the receipt count and sign the amended list before reconciliation.",
+        "proof": "Fictional replacement evidence token, source version and review note; original evidence type: One verified receipt entry per intact carton",
+        "recovery_evidence": {
+          "token": "FIXTURE-W075-correction-RECOVERY",
+          "scope": "fiction-a",
+          "version": "fixture-v2",
+          "claim": "Fictional replacement evidence token, source version and review note; original evidence type: One verified receipt entry per intact carton",
+          "reviewed": true,
+          "fictional": true
+        }
+      },
+      "expected_before_recovery": {
+        "blocked": [
+          "step-05"
+        ],
+        "retained": [
+          "step-01",
+          "step-02",
+          "step-03",
+          "step-04"
+        ]
+      },
+      "expected_after_recovery": {
+        "completed": [
+          "step-01",
+          "step-02",
+          "step-03",
+          "step-04",
+          "step-05"
+        ],
+        "native_effect": false
+      },
+      "expected_negative_cases": [
+        "wrong_scope",
+        "missing_guard_evidence",
+        "missing_recovery",
+        "stale_version"
+      ]
+    }
+  ]
+}

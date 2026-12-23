@@ -1,0 +1,156 @@
+{
+  "format": "orkestra.environment-rehearsal-fixture/proposed-0.1",
+  "assignment": "E018",
+  "classification": "fictional_simulation",
+  "mandatory_rehearsal": "A programme schedule or referral scope changes; keep patient and household data separate; no clinical decisions.",
+  "model_order": [
+    "service-access",
+    "regional-coordination",
+    "appointment-continuity",
+    "public-accountability"
+  ],
+  "inputs": {
+    "primary_scope": "service-region-a",
+    "independent_scope": "fictional-other-scope",
+    "baseline_revision": "r1",
+    "candidate_revision": "r2",
+    "change": "visit slot A moves to B; referral scope changes",
+    "exception": "previous slot revoked; referral pending explicit acceptance",
+    "private_field_categories": "patient and household details kept separately",
+    "candidate_projection": "nonclinical programme confirmation only",
+    "owner_contract_adopted": false,
+    "authorization_granted": false
+  },
+  "checkpoints": [
+    {
+      "model": "service-access",
+      "record_id": "service request",
+      "scope": "service-region-a/service-access",
+      "prior_revision": "r1",
+      "candidate_revision": "r2",
+      "reviewer_role": "w026",
+      "accepting_role": "w003",
+      "visibility": "owner_local",
+      "review_requirement": "previous slot revoked; referral pending explicit acceptance",
+      "proposed_export": {
+        "reference_id": "service-access/receipt-r2",
+        "scope": "service-region-a/service-access",
+        "revision": "r2",
+        "simulated": true,
+        "native_effect": false,
+        "authorization_granted": false
+      }
+    },
+    {
+      "model": "regional-coordination",
+      "record_id": "regional appointment coordination",
+      "scope": "service-region-a/regional-coordination",
+      "prior_revision": "r1",
+      "candidate_revision": "r2",
+      "reviewer_role": "w031",
+      "accepting_role": "w025",
+      "visibility": "owner_local",
+      "review_requirement": "previous slot revoked; referral pending explicit acceptance",
+      "proposed_export": {
+        "reference_id": "regional-coordination/receipt-r2",
+        "scope": "service-region-a/regional-coordination",
+        "revision": "r2",
+        "simulated": true,
+        "native_effect": false,
+        "authorization_granted": false
+      }
+    },
+    {
+      "model": "appointment-continuity",
+      "record_id": "referral confirmation",
+      "scope": "service-region-a/appointment-continuity",
+      "prior_revision": "r1",
+      "candidate_revision": "r2",
+      "reviewer_role": "w028",
+      "accepting_role": "w007",
+      "visibility": "owner_local",
+      "review_requirement": "previous slot revoked; referral pending explicit acceptance",
+      "proposed_export": {
+        "reference_id": "appointment-continuity/receipt-r2",
+        "scope": "service-region-a/appointment-continuity",
+        "revision": "r2",
+        "simulated": true,
+        "native_effect": false,
+        "authorization_granted": false
+      }
+    },
+    {
+      "model": "public-accountability",
+      "record_id": "public accessibility summary",
+      "scope": "service-region-a/public-accountability",
+      "prior_revision": "r1",
+      "candidate_revision": "r2",
+      "reviewer_role": "w036",
+      "accepting_role": "w021",
+      "visibility": "owner_local",
+      "review_requirement": "previous slot revoked; referral pending explicit acceptance",
+      "proposed_export": {
+        "reference_id": "public-accountability/receipt-r2",
+        "scope": "service-region-a/public-accountability",
+        "revision": "r2",
+        "simulated": true,
+        "native_effect": false,
+        "authorization_granted": false
+      }
+    }
+  ],
+  "proposed_inter_model_handoffs": [
+    {
+      "source": "service-access",
+      "target": "regional-coordination",
+      "receipt_ref": "service-access/receipt-r2",
+      "acceptance": "proposed separate owner acceptance; no private payload and no native effect"
+    },
+    {
+      "source": "regional-coordination",
+      "target": "appointment-continuity",
+      "receipt_ref": "regional-coordination/receipt-r2",
+      "acceptance": "proposed separate owner acceptance; no private payload and no native effect"
+    },
+    {
+      "source": "appointment-continuity",
+      "target": "public-accountability",
+      "receipt_ref": "appointment-continuity/receipt-r2",
+      "acceptance": "proposed separate owner acceptance; no private payload and no native effect"
+    }
+  ],
+  "expected_cases": [
+    {
+      "id": "happy-scope",
+      "condition": "matching scoped r2 evidence and simulated accepting-role approval",
+      "expected": "nonclinical programme confirmation only",
+      "history": "r1 retained only as historical",
+      "native_effect": false
+    },
+    {
+      "id": "permission-denied",
+      "condition": "requester role label without local owner permission",
+      "expected": "no private record, title, count, existence hint or native receipt",
+      "native_effect": false
+    },
+    {
+      "id": "wrong-scope",
+      "condition": "r2 reference presented by fictional-other-scope",
+      "expected": "no visibility or authority inherited; reference unavailable",
+      "native_effect": false
+    },
+    {
+      "id": "stale-source",
+      "condition": "r1 withdrawn/superseded and r2 requested",
+      "expected": "reject stale reference; retain historical version only in permitted scope, hold until exact version accepted",
+      "native_effect": false
+    },
+    {
+      "id": "correction",
+      "condition": "previous slot revoked; referral pending explicit acceptance",
+      "expected": "hold affected receipt, retain unrelated evidence; require candidate r3 and owner acceptance before projection",
+      "native_effect": false
+    }
+  ],
+  "unresolved_owner_contracts": "All handoffs and publication policies candidate-only; no actual external acceptance."
+}

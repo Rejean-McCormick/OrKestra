@@ -4,6 +4,19 @@
 
 Turn independent software capabilities, roles, mission frames, knowledge references and reusable work environments into versioned, testable assembly recipes — without replacing their owners. Build a library of work bases, not copies of applications.
 
+## Master implementation checkpoint · 2026-12-23
+
+The 170-assignment campaign has been staged as a local integration checkpoint. The new library contains 100 role laboratories and 40 environment compositions alongside the original three starters; all 24 platform workstreams have executable local candidates and scoped test evidence. The six integration namespaces document their actual gate progress, unresolved prerequisites and qualification limits.
+
+- [Master execution plan](workstreams/program/PLAN.md) and [per-assignment implementation ledger](workstreams/program/ledger.json)
+- [Current validation evidence](VALIDATION.md) and [release checkpoint](workstreams/integration/release-candidate/REPORT.md)
+- [Role admission](workstreams/integration/role-admission/) · [Environment assembly](workstreams/integration/environment-assembly/) · [Platform assembly](workstreams/integration/platform-assembly/)
+- [Native qualification readiness](workstreams/integration/native-qualification/READINESS.md) · [Personal knowledge UI readiness](workstreams/integration/personal-knowledge-ui/READINESS.md)
+
+Run the original offline commands below, then `python workstreams/program/run_local_checks.py` for the campaign's local regression checks. To reproduce reserved branch archives, run `python tools/package_assignments.py ../assignment-archives`. Verify source pins with the separately supplied expanded SmartDump (not included in this distribution).
+
+**Not a production release or a claim of 170 completed assignments.** The local implementations have been staged and tested at the recorded scope; full domain review, some operation acceptance criteria and cross-workstream contract wiring remain open, and I004/I005 need owner-authorized native contracts/receipts. No owner service is called or deployed. The original ecosystem-edition description below is historical baseline context.
+
 ## Ecosystem edition · 0.3.0 (draft)
 
 This edition incorporates the expanded 55-repository SmartDump dated 2026-12-23 and supersedes the earlier 13-repository campaign. It retains all 170 assignment IDs and the 401-entry pinned role/World source index, adds a separate 55-component design reference catalogue and capability-binding contract, a runnable offline scoped assembly planner, three illustrative starter packs, and a revised 170-prompt launchpad.
@@ -50,7 +63,7 @@ Source verification (read-only): `python tools/verify_upstream.py PATH_TO_EXPAND
 - Capability binding sidecars referencing pack bytes, catalogue bytes, exact owner capability and source path, required/optional mode and local dependency DAG.
 - Scoped assembly preview across independent contexts. Required owner-native handoffs remain blocked when contracts/adoption are unverified; reference plans and optional unavailable capabilities remain distinguishable. No inherited access or effects.
 - Fictional municipal, personal and educational starter packs with sidecars; sample multi-context plans, local comparison and grant fixtures. The comparison algorithm is illustrative, not native Kristal adjudication.
-- 170 independent or gated branch assignments: 100 role labs, 40 environment packs, 24 local platform workstreams, 6 integration gates. All 55 owner references appear across the campaign. The remaining library and runnable workstream implementations are to be built by those branches, not claimed complete.
+- 170 independent or gated branch assignments: 100 role labs, 40 environment packs, 24 local platform workstreams, 6 integration gates. All 55 owner references appear across the campaign. At the baseline this remaining library and runnable workstream work was not implemented. The master checkpoint above stages local contributions and reports their actual acceptance gaps.
 
 ## Architecture
 
