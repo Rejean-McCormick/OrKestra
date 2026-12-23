@@ -26,3 +26,9 @@ Context: source formats, languages and native contract locks vary. Decision: Eng
  
 ## ADR-006: parallel production
 Context: separate AI branches produce library packs. Decision: one branch namespace, immutable baseline, standardized deliverable archive, central review. Alternative: everyone edits shared schema/index. Consequence: authors can proceed independently; maintainer resolves overlaps after validation.
+
+## ADR-007: ecosystem composition rather than universal orchestration
+Context: expanded 55-repo capture reveals existing owner functions. Decision: OrKestra composes recipes, capability bindings and independent scopes; C0, Worlds, Orgo, Konductor, Konfid, native Kristal/diK and host/navigation retain authority. Consequence: owner handoffs explicitly unresolved, no duplicate runtime.
+
+## ADR-008: additive source catalogue and binding sidecar
+Decision: preserve earlier 401 index and 1.0 pack schema; add a separate pinned catalogue and bindings.json, exact pack/overlay pins and per-scope reference planning. Consequence: old packs remain previewable but new campaign assembly/admission requires overlay; existing branch IDs retained.

@@ -40,3 +40,7 @@ Fictional Maple Street section A: resident signal, approved plan, section-scoped
 ## Template strategy
 
 Build breadth in parallel: personal/family, association, municipal, regional, provincial, national, international, enterprise, education, care, construction/logistics, agriculture/food, culture/research, finance/services and specialized digital operations. Each branch owns a data namespace. Real or published source packs are not created from unverified models; conversion and qualification follow the native owner process.
+
+## Multi-level governance bindings
+
+Use existing Lévis/Canada/Québec source World identities and preserve release and jurisdiction boundaries. Konnaxion owns civic decisions; Orgo operational work; source refresh via Skope/Médiathèque candidates; Manager/diK/native reader handle knowledge references. A city, province, region, country or international body can reuse role/mission fragments without sharing private data or treating another authority as a parent tenant. Current dossiers require source review. The E001–E040 prompts include owner capability overlays; E013 rehearses a municipal-to-personal context switch, not real Lévis administration.

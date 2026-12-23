@@ -57,9 +57,9 @@ textarea{display:block;width:100%;height:300px;font:12px/1.5 ui-monospace,Consol
 </style>
 </head>
 <body>
-<header><div class="brand"><span class="mark" aria-hidden="true">O</span> OrKestra / Library development</div>
+<header><div class="brand"><span class="mark" aria-hidden="true">O</span> OrKestra / Ecosystem edition</div>
 <h1>Parallel branch launchpad</h1>
-<p>The full 170-mission program. Start the 164 independent role, environment and platform branches from the same expanded repository; run the six integration gates only after their named prerequisites are ready.</p></header>
+<p>170 missions across 55 ecosystem components. Start 164 isolated role, environment and platform branches from the same pinned repository. Run six integration gates after their prerequisites are reviewed.</p></header>
 <main>
 <section class="progress" aria-label="Copy progress">
 <div><strong id="progress-label">0 of 170 prompts copied</strong><br><small>Green buttons mark prompts copied during this session.</small></div>
@@ -68,15 +68,16 @@ textarea{display:block;width:100%;height:300px;font:12px/1.5 ui-monospace,Consol
 </section>
 <div class="lane-summary" id="lanes" aria-label="Assignment lanes"></div>
 <div class="toolbar">
-<div class="field"><label for="search">Find a branch</label><input id="search" type="search" placeholder="Task ID, role, domain or pack ID"></div>
+<div class="field"><label for="search">Find a branch</label><input id="search" type="search" placeholder="Task, role, domain, capability or owner"></div>
 <div class="field"><label for="lane">Lane</label><select id="lane"><option value="">All lanes</option></select></div>
 <div class="field"><label for="filter">Collection</label><select id="filter"><option value="">All collections</option></select></div>
+<div class="field"><label for="owner-filter">Ecosystem owner</label><select id="owner-filter"><option value="">All owners</option></select></div>
 <div class="field"><label for="status-filter">Copy state</label><select id="status-filter"><option value="">All prompts</option><option value="pending">Not copied</option><option value="done">Copied</option></select></div>
 <button class="reset" id="reset" type="button">Reset copied state</button>
 </div>
 <div id="groups"></div>
 <p id="empty" hidden>No branches match the current filters.</p>
-<div class="notice"><strong>Handoff rule:</strong> each contributor returns only its reserved pack or workstream folder and a review summary. Integration gates I001–I006 wait for their explicit prerequisites. Clipboard copying does not launch a branch, publish content or start Konnaxion.</div>
+<div class="notice"><strong>Handoff rule:</strong> each role/environment contributor returns a pack and capability-binding sidecar; platform contributors return their reserved workstream module, contract and tests. Owner references are proposals, not active connections. Integration gates I001–I006 wait for their explicit prerequisites. Clipboard copying does not launch a branch, publish content or start Konnaxion.</div>
 <p class="foot">Offline, single-file HTML. No tracking, network requests or persisted state. Download and open in a browser for native clipboard support. If copying is blocked, the prompt is selected for manual copying.</p>
 </main>
 <script id="manifest" type="application/json">__PAYLOAD__</script>
@@ -89,6 +90,8 @@ const search=document.getElementById("search");
 const lane=document.getElementById("lane");
 const statusFilter=document.getElementById("status-filter");
 const lanes=document.getElementById("lanes");
+const ownerFilter=document.getElementById("owner-filter");
+for(const [cap,name] of Object.entries(data.capabilities).sort((a,b)=>a[1].localeCompare(b[1]))){const option=document.createElement("option");option.value=cap;option.textContent=name;ownerFilter.append(option);}
 const copied=new Set(), cards=[];
 const el=(tag,cls,content)=>{const n=document.createElement(tag);if(cls)n.className=cls;if(content!==undefined)n.textContent=content;return n};
 const groupMap=new Map(),laneTiles=new Map();
@@ -112,7 +115,7 @@ for(const branch of data.branches){
  const top=el("div","cardtop");top.append(el("span","num",branch.task_id),el("h3","",branch.title));article.append(top);
  article.append(el("p","mission",branch.mission),el("div","path",branch.path));
  const meta=branch.lane==="Integration"?"Prerequisites: "+branch.dependencies.join(" · "):branch.lane==="Platform"?branch.models.length+" operations · "+(branch.dependencies.length?branch.dependencies.join(", ")+" ports":"independent core") : branch.roles.length+" role workflow references · "+branch.models.length+" design targets";
- article.append(el("div","meta",meta));
+ article.append(el("div","meta",meta+" · "+branch.ecosystem_capabilities.length+" owner refs: "+branch.ecosystem_capabilities.map(x=>data.capabilities[x]).join(", ")));
  const details=el("details");details.append(el("summary","","Read complete prompt"));
  const area=el("textarea");area.readOnly=true;area.value=branch.prompt;area.setAttribute("aria-label","Complete prompt for "+branch.title);details.append(area);article.append(details);
  const button=el("button","copy","Copy to pasteboard");button.type="button";button.setAttribute("aria-label","Copy to pasteboard: "+branch.title);article.append(button);
@@ -146,14 +149,14 @@ function updateProgress(){
  for(const [name,entry] of laneTiles){const completed=cards.filter(c=>c.branch.lane===name && copied.has(c.branch.id)).length;entry.state.textContent=completed+" of "+entry.count+" copied";}
 }
 function applyFilters(){
- const q=search.value.trim().toLowerCase(),g=filter.value,l=lane.value,st=statusFilter.value;
+ const q=search.value.trim().toLowerCase(),g=filter.value,l=lane.value,st=statusFilter.value,o=ownerFilter.value;
  for(const [name,entry] of laneTiles){ if(name===l)entry.tile.classList.add("active");else entry.tile.classList.remove("active"); }
  // Hide unrelated collection choices when a lane is selected.
  for(const option of Array.from(filter.children)){if(!option.value)continue;option.hidden=Boolean(l&&!data.branches.some(b=>b.lane===l&&b.group===option.value));}
  let n=0;
  for(const {branch,article} of cards){
-  const hay=[branch.title,branch.id,branch.task_id,branch.lane,branch.group,branch.mission,...branch.roles,...branch.models,...branch.refs,...branch.dependencies].join(" ").toLowerCase();
-  const show=(!g||branch.group===g)&&(!l||branch.lane===l)&&(!q||hay.includes(q))&&(!st||(st==="done"?copied.has(branch.id):!copied.has(branch.id)));
+  const hay=[branch.title,branch.id,branch.task_id,branch.lane,branch.group,branch.mission,...branch.roles,...branch.models,...branch.refs,...branch.dependencies,...branch.ecosystem_capabilities,...branch.ecosystem_capabilities.map(x=>data.capabilities[x])].join(" ").toLowerCase();
+  const show=(!g||branch.group===g)&&(!l||branch.lane===l)&&(!q||hay.includes(q))&&(!o||branch.ecosystem_capabilities.includes(o))&&(!st||(st==="done"?copied.has(branch.id):!copied.has(branch.id)));
   article.hidden=!show;if(show)n++;
  }
  for(const {container,grid} of groupMap.values()){container.hidden=[...grid.children].every(x=>x.hidden);}
@@ -162,7 +165,7 @@ function applyFilters(){
 document.getElementById("reset").addEventListener("click",()=>{
  copied.clear();for(const c of cards){c.article.classList.remove("copied");c.button.classList.remove("done","fail");c.button.textContent="Copy to pasteboard";c.status.textContent="Not copied.";}updateProgress();applyFilters();
 });
-search.addEventListener("input",applyFilters);filter.addEventListener("change",applyFilters);lane.addEventListener("change",()=>{filter.value="";applyFilters();});statusFilter.addEventListener("change",applyFilters);updateProgress();
+search.addEventListener("input",applyFilters);filter.addEventListener("change",applyFilters);lane.addEventListener("change",()=>{filter.value="";applyFilters();});statusFilter.addEventListener("change",applyFilters);ownerFilter.addEventListener("change",applyFilters);updateProgress();
 </script></body></html>'''
 out=ROOT/"OrKestra_Branch_Launchpad.html"
 out.write_text(template.replace("__PAYLOAD__",payload),encoding="utf-8")

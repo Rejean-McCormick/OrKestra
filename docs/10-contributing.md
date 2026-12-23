@@ -18,18 +18,18 @@ The 170-mission program in [docs/13-parallel-program-170.md](13-parallel-program
 
 ## Steps
 
-1. Read AGENTS.md and referenced docs, schema and two starter packs. Inspect upstream index and actual archives only as needed; verify pinned IDs/hashes and rights before citing detailed material.
-2. Reserve assigned pack ID and version by its unique prompt. Compute upstream digest from actual bytes. Write JSON using English and source pointers.
+1. Read AGENTS.md and referenced docs, schema and three starter packs. Inspect upstream index and actual archives only as needed; verify pinned IDs/hashes and rights before citing detailed material.
+2. Reserve assigned pack ID and version by its unique prompt. Compute both frozen upstream and ecosystem catalogue digests from actual bytes. Write bindings.json per doc 16, exact pack digest, owner capability, evidence locator and local dependencies. Write JSON using English and source pointers.
 3. Design multiple coherent reusable models (scope reasonably small) with appropriate roles/patterns, realistic fictional dossiers and scenarios. Every scenario has evidence and interruption/recovery; no redundant "Hello world" copy.
 4. Provide recipe(s) for practical composition. Do not duplicate an upstream World because you can reference it; distinguish inspiration from dependencies. Keep the number of models finite; focus on realistic reusable boundaries. Recipe relations remain local to one candidate Universe.
 5. If working in civic/current domains, source-backed dossier candidates must include verified primary/public source links, dates and review limitations. If external access unavailable, declare missing research and keep examples fictional/archival. Never fabricate real current facts. Branch outputs cannot claim production-level validity.
-6. Run `python -m orkestra validate`; `python -m unittest discover -s tests -v`; if possible compile a local synthetic composition request with exact new pack digest. No shared example edits; put request within own namespace if necessary. If dependency/install/runtime unavailable, report exactly which check is not run.
+6. Run `python -m orkestra validate`; `python -m unittest discover -s tests -v`; if possible compile a local synthetic composition request with exact new pack digest. Also run a pinned synthetic assembly request under the new contract. No shared example edits; put request within own namespace if necessary. If dependency/install/runtime unavailable, report exactly which check is not run.
 7. Return only the assigned files, exact SHA-256 and a summary. Do not push, deploy or promote.
 
 ## Merge protocol for maintainer
 
 1. Review ZIP archive for path traversal, symlink/executable entries, unexpected shared modifications, private data and namespace/version conflicts. Stage outside target then copy only permitted files. Reject unsafe packages.
-2. Compare pinned upstream digests. If baseline mismatch, stop and ask for rebase/review; do not globally replace index.
+2. Compare both pinned source index and ecosystem catalogue digests; reject missing binding overlays for new R/E submissions. If baseline mismatch, stop and ask for rebase/review; do not globally replace index.
 3. Validate each pack independently, then entire catalogue, including semantic graph and source references. Inspect source rights, factual statements and scenario quality. Require explicit review for overlapping functional models; do not silently merge IDs by name.
 4. Handle two identical pack/version candidates by exact byte hash; conflicting bytes require separate version or owner decision. Record admission status outside closed draft format if needed.
 5. Build combined preview using explicit selected pack refs and digests. Verify namespaced world keys, default, graph consistency, real dependencies still marked review required. Replay representative scenarios using appropriate kOA-Workflow owner tooling after validation.

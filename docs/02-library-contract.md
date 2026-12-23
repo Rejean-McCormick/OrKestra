@@ -48,3 +48,7 @@ Contributor → candidate pack → schema & reference validation → domain revi
 ### Current limits and next contracts
 
 There is no formal native-module binding, dependency lock resolver beyond explicit pack pins, workflow session executor, external source fetcher or licensed content store. Branches should write design notes for these requirements inside their namespace, not invent executable adapters. Future contracts should support parameter schemas, validated localized text records, exact reusable role fragments, reviewed reference edges across packs, candidate rebase plans and rich dossier histories without changing adopted native formats.
+
+## Ecosystem capability binding overlays
+
+The 1.0 pack format remains stable. New R/E contributions also supply the separate closed bindings.json contract described in [doc 16](16-capability-binding-contract.md), with exact pack and ecosystem digest, selected model-to-owner capability references and prerequisite DAG. Do not embed new owner fields in pack.json. Existing historical packs can be indexed without an overlay; assembly requires it.

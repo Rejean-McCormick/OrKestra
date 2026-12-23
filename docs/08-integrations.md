@@ -6,14 +6,18 @@ No live integration in this repository. The following table defines required neg
 |---|---|---|
 | Konnaxion Worlds | reviewed composition candidate -> native nested Universe/World manifests and release plan | exact supported versions, installed key resolution, lifecycle authorization, native validation & atomic promotion |
 | Universe Worlds Manager | display candidate/validation report; optionally explicit handoff to owner-controlled loader | preview must not invoke load or activate; verify version and exact pack paths |
-| Konnaxion host | owner-readable projection with user context and origin; link to domain view | ACL, context-bound stale response checks, no duplicate UI engine |
+| Konnaxion / Koali Spaces / Wormhole / Kor | owner-readable projection with user context and origin; link to domain view | ACL, context-bound stale response checks, no duplicate UI engine |
 | kOA-Workflow | exact W/M references and reviewed scenario maps; design simulation exports | reference version, task/decision mapping evidence, no ordinal guessing or real assignment |
 | Orgo | link to owner-controlled task/project; optional approved request/receipt | adopted profile or native interface; consent, authority, idempotency and reconciliation |
-| Kristal / Kristall / Da'at | immutable authorized artifacts and subject/claim references; comparison proposals | native semantics, versioned origin, owner mapping, no invented equivalence or promotion |
+| Kristal / diK / Manager / Konstellation | immutable authorized artifacts and subject/claim references; comparison proposals | native semantics, versioned origin, owner mapping, no invented equivalence or promotion |
 | Interaction Kernel | adopted cross-system envelope/profile for any allowed effects | exact profile version/schema/digest, TCK/qualification and accepted receipt, replay protection |
 | Katalyse | evidence-linked research/comparison candidate | owner review, rights, source provenance; no automatic promotion or canonical assertion |
 
-The known host boundary in the archive describes v6-compatible portable state with additive Kristal v7 and paths using kristal.build.request/2.0.0, kristal.revision.request/2.0.0 and kristal.artifact.ready/2.0.0. It explicitly notes unavailable upstream schema/TCK assets in that alignment handoff. Do not treat these descriptive references as available executable contracts. Recheck installed current versions; avoid mandating v7 or v11 migration.
+The known host boundary in the archive describes v6-compatible portable state with additive Kristal v7 and paths using kristal.build.request/2.0.0, kristal.revision.request/2.0.0 and kristal.artifact.ready/2.0.0. The earlier alignment handoff noted unavailable upstream schema/TCK assets. The expanded capture includes Interaction Kernel contracts/profiles and TCK; verify actual pin and bilateral adoption, not merely schema presence. Recheck installed current versions; avoid mandating v7 or v11 migration.
+
+## Additional owner boundaries
+
+Kontexte owns reusable role/mission frames. KeyFlow supplies declarative form candidates. Konductor owns durable agent execution; Orgo owns business effects. Skope/Médiathèque own source acquisition/custody and DaaT is external-system interop only, operator declares zero active connections. Konfid/IdP and each app own authorization. Konstellation/diK/Manager/Kit retain native knowledge and candidate reconciliation boundaries. C0 coordinates owner contracts, not active deployment. See [full owner map](17-ecosystem-owner-map.md) and [capability binding schema](16-capability-binding-contract.md).
 
 ## Proposed integration artifact envelope (conceptual only)
 

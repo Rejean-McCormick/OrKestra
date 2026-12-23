@@ -1,18 +1,21 @@
-# Roadmap, status and acceptance gates
+# Roadmap and acceptance gates
 
-| Phase | Objective | Status | Evidence required |
-|---|---|---|---|
-| 0.1 | Repo structure, source registry, initial packs, contract/schema, offline validator and preview, projection and compare fixtures, prompts | Implemented locally as draft | unit tests and CLI smoke, no production claim |
-| 0.2 | Parallel candidate packs for broad library | Ready for contributors; not yet created | namespace-only deliverables, source checks, standalone and aggregate validation |
-| 0.3 | Maintainer review, shared model reuse/dedup decisions, versioned catalogue/index facade | Proposed | approval log, collision/overlap checks, explicit version pin and tested deterministic preview |
-| 0.4 | Qualified Konnaxion Worlds conversion and Manager preflight | Proposed; blocked on owner approval and exact native contracts | disposable environment native manifests, key/ACL/seed checks, all releases READY then owner-qualified promotion, no side-effect read |
-| 0.5 | Authorized cross-Universe personal view | Proposed | real source resolution, per-read ACL, origin binding, revoke/deny/partial/cache tests |
-| 0.6 | Kristal native reconciliation proposal adapter | Proposed; verify actual Kristall capabilities | reviewed subject equivalence/context, source revs and permissions, native contracts, no source rewrite, no truth by similarity |
-| 0.7 | Source refresh, versioned localization, larger scale catalogue | Proposed | source rights/revision audits, update and correction flow, translations reviewed, measured resource/latency limits |
+The baseline is 0.3.0-draft (ecosystem edition), not 170 completed modules.
+
+| Stage | Objective | Current status |
+|---|---|---|
+| Foundation | Original 401 source refs, pack validator, preview, compare/view fixtures | Retained and locally tested |
+| Ecosystem | 55-owner source catalogue, pin/overlay schema, scoped assembly planner, three starters | Implemented locally; no native adoption |
+| R/E | 100 role labs and 40 environment recipes with capability overlays | Assignments ready; actual contributions needed |
+| P | 24 reviewable local workstream modules, owner ports and tests | Assignments ready; no live integrations |
+| I001–I003 | Review library and integrate local composition plane | Await artifacts and reviews |
+| I004 | Owner-native handoff/admission and independent qualification | Blocked until adopted contracts and approval |
+| I005 | Authorized owner routes/perspectives and divergence references | Blocked until read boundaries qualified |
+| I006 | Recipe library release candidate with scoped evidence | Dependent on actual prior gates |
 
 ## Pilot milestones
 
-A. Choose municipal multi-role model plus another recipe; preview exact plan without native side effects. B. Build Quebec/Canada candidates independently from archives, adding source research only when verified. C. Demonstrate regional/civic source references and personal view across unrelated synthetic universes, unauthorized detail omitted. D. Verify scope-difference vs conflict candidate. E. Compose a business model with one workflow pattern reused in a municipal model. F. Owner adoption: only after review and authority-specific qualification.
+Run local municipal/person and education samples, including required/optional handoff blocks. Then review R/E/P contributions, selected owner references and deduplication, stage exact native owner gates, and demonstrate contextual comparison with known and unsupported assertion types. Only owner approval enables real acceptance or deployment.
 
 ### Acceptance criteria
 

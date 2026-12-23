@@ -2,7 +2,7 @@
 
 ## Internal source basis
 
-Partial SmartDump provided by project owner dated 2026-12-23. DELIVERY_MANIFEST.json is PARTIAL; documentary export excludes selected items. This repository uses the previously extracted source index from actual manifest and workflow files. It does not claim a live checkout, current DB visibility, completeness, or endorsed external institutional partnership.
+Partial SmartDump provided by project owner dated 2026-12-23. DELIVERY_MANIFEST.json is PARTIAL; documentary export excludes selected items. This edition retains the previously extracted source index from actual manifest and workflow files, plus a separately pinned 55-component catalogue from the expanded capture. It does not claim a live checkout, current DB visibility, completeness, or endorsed external institutional partnership.
 
 `library/upstream/index.json` contains 401 reference entries, including:
 - 7 canonical Universe manifests and 68 World manifests under Konnaxion-Worlds universes/;
@@ -19,6 +19,10 @@ Each entry has archive name, exact relative locator, SHA-256 of referenced **fil
 | Katalyse documentary export | docs/08_CORPORA.md, docs/foundations/KNOWLEDGE_RETURN_LOOP.md |
 
 The observed legacy Canada/Quebec dossier list contains historical debate topics. Do not reuse parties, views, scores, dates or votes as current states. The civic starter is fictional, anchored to existing design references rather than to a real present-day event. Real source candidates require dated retrieval, jurisdiction, actual authority and rights review.
+
+## Expanded capture
+
+55 nested code snapshots; 42 newly supplied, 13 common. File CRC/size comparison found only KonnaxionDiag source changes among those 13 apart from generated index files. Manifest PARTIAL: 4,886 included documentary files, 105 skipped. The old 401 source refs are kept immutable, new catalogue includes 62 exact file-byte evidence hashes across 55 owners. C0 baseline inventory has 55 owner records but only 39 names overlap the supplied snapshot; do not conflate the two. Verify `tools/verify_ecosystem.py`. See doc 17.
 
 ## Terms
 

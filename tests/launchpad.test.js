@@ -24,7 +24,7 @@ class Node {
  setSelectionRange(a,b){this.selection=[a,b];}
 }
 function setup({clipboard=true,exec=true}={}){
- const ids={};for(const id of ['groups','filter','search','reset','empty','progress-label','parallel-label','progress-fill','manifest','lane','lanes','status-filter'])ids[id]=new Node();
+ const ids={};for(const id of ['groups','filter','search','reset','empty','progress-label','parallel-label','progress-fill','manifest','lane','lanes','status-filter','owner-filter'])ids[id]=new Node();
  ids.manifest.textContent=JSON.stringify(manifest);
  const track=new Node(), body=new Node();
  let payload;
@@ -90,4 +90,15 @@ test('fallback copies or selects manually without false success',async()=>{
  assert(details.open);
  assert(details.children[1].selected);
  assert(x.ids['progress-label'].textContent.startsWith('0 of 170'));
+});
+
+test('owner capability filter shows exactly the relevant assignments',()=>{
+ const x=setup(), id='konductor.agent-run';
+ assert.equal(Object.keys(manifest.capabilities).length,55);
+ x.ids['owner-filter'].value=id;x.ids['owner-filter'].handlers.change();
+ const visible=x.cards.filter(c=>!c.hidden);
+ assert.equal(visible.length,manifest.branches.filter(b=>b.ecosystem_capabilities.includes(id)).length);
+ assert(visible.length>0&&visible.length<170);
+ x.ids['owner-filter'].value='';x.ids['owner-filter'].handlers.change();
+ assert.equal(x.cards.filter(c=>!c.hidden).length,170);
 });

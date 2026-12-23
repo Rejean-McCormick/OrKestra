@@ -43,3 +43,7 @@ Preconditions for real instance adoption: fictional state removed; approved actu
 ## Materialization budget
 
 The library can contain many blueprints with near-zero compute per non-instantiated design. Estimate storage, migration time, indexes, worker quotas and review effort per requested composition before owner builds. Use content-addressed cache for read-only artifacts, quotas, authorized queues, backpressure and idempotent requests. Keep candidate artifacts lightweight. Do not imply infinite live capacity.
+
+## Multi-context assembly (ecosystem edition)
+
+The original preview generates one candidate Universe from selected local recipes. The new assembly request pins each scope independently and binds owner capabilities via an immutable sidecar; it never upgrades a World or grants cross-context access. See [doc 16](16-capability-binding-contract.md) for the closed request and status semantics. Owner-native lifecycle remains with Worlds/Manager/Capsule Manager/platform; independent release evidence is mandatory.

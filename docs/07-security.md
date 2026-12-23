@@ -17,7 +17,7 @@
 | Resource exhaustion | Admission quotas, file/size/depth bounds, dependency/graph limits, cost estimation, process isolation in production |
 | Identity and political profiling | User-controlled follows, no inferred beliefs, no general social score, avoid aggregating affiliations into public graph |
 
-## v0.1 limits
+## Reference baseline limits
 
 CLI reads local JSON only; does not contact network, execute plan contents, mutate world state or alter inputs. It rejects invalid schema, duplicate object properties, unsafe nonfinite numeric constants, unknown references, many semantic conflicts and symlinked pack roots. It does not validate actual identities, rights, external URLs, content hashes against remote owners, source facts, real ACLs, signatures, production resource limits or watch source changes. Treat packs as untrusted and review before running; don't expose CLI to an untrusted public request surface. No data beyond synthetic examples and public/reference metadata in this repository. Do not store keys, transcripts, medical records, personal details or evidence from real restricted worlds in Git or prompts.
 
@@ -30,3 +30,7 @@ Use fictitious people, institutions and records for training. No clinical diagno
 ### Reporting and release
 
 Report source issue, pack ID/version/hash, reproducible steps, scope and impact privately to maintainer. Keep factual claims and review status accurate. Never claim "secure", "compliant", "production-ready", "TCK passed" or "qualified" from local draft validation. Define retention, revocation, backup and recovery with the owner for any actual implementation.
+
+## Expanded owner and scope rules
+
+Konfid provides security/policy control-plane capabilities; IdP assertion and app-local authorization are distinct. Capability ID, digest, workflow role, curriculum, translated label, graph edge or source preference never creates an application grant. The design catalogue may contain private repository metadata; do not expose it as an end-user registry. Each binding/assembly scope is independent. Real policy, release qualification and effects require separate owner adoption; no source access or live routing from the baseline planner.

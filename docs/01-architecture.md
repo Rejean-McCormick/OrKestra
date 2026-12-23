@@ -1,5 +1,7 @@
 # Architecture and authority
 
+> Ecosystem edition: [the complete owner map](17-ecosystem-owner-map.md) and [capability assembly plane](15-ecosystem-composition.md) extend this retained pack model. C0 remains the architectural authority; no runtime state is copied.
+
 ## Purpose
 
 Konnaxion already has versioned Universe/World seed packs, and kOA-Workflow has scenario patterns and role workflows. OrKestra is the missing design and coordination layer: discovery, configuration, composition, preview, controlled cross-domain reference planning, and portable library contributions. The catalogue can grow without forcing every blueprint to become an active World. Actual deployments remain finite, tenant-scoped and owner-controlled.
@@ -27,20 +29,23 @@ flowchart TD
  J --> I
 ```
 
-Steps A–E are offline in v0.1. F–H are integration targets, not implemented connections. I and J have synthetic, local fixtures only.
+Steps A–E are offline in the reference implementation. The ecosystem-edition assembly planner adds pinned per-context capability bindings (doc 16), with unresolved owner-native handoffs. F–H are integration targets, not implemented connections. I and J have synthetic, local fixtures only.
 
 ## Authority matrix
 
 | Concern | Owner | OrKestra responsibility |
 |---|---|---|
 | Universe membership, topology, World isolation, physical Release | Konnaxion Worlds | Draft desired bindings, no mutation |
-| Shell, user context and owner-readable views | Konnaxion host | Propose projection contracts and navigation |
+| Shell, user context and owner-readable views | Koali Spaces / Wormhole / Kor and respective owner apps | Propose projection contracts and navigation |
 | Workflow designs, role IDs, simulation decisions and patterns | kOA-Workflow | Pin and adapt design references; never certify actor mandates |
 | Task execution/assignment | Orgo where adopted | Link to exact owner reference, no assignment |
 | Kristal state, subjects, semantic IDs, Mesh, provenance | Kristal/Kristall and mapping owners | Draft comparison using exact references, preserve source semantics |
 | Cross-system effect protocol | Interaction Kernel profile owners | Require adopted profile and tests, never invent profile |
-| Identity, membership, policy, source licensing | respective owners | No independent grant, must resolve permissions on use |
+| Identity, membership, policy, source licensing | Konfid / IdP, local applications and source owners | No independent grant, must resolve permissions on use |
 | Research and evidence synthesis | appropriate owner; Katalyse may propose results | Include candidates, preserve qualification |
+| Agent mission runs | Konductor | Pin proposed run request; no execution or effect ledger |
+| Frames and educational simulation | Kontexte / Kompose | Reference mission/frame and rehearsal artifacts |
+| C0 portfolio and owner contracts | kOA-Digital-Ecosystem | Reference owner map, not a second architecture registry |
 | Catalogue/recipes/composition intent | OrKestra | Own versioned draft structures and provenance |
 
 ## The separation of concepts

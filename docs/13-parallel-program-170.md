@@ -1,6 +1,6 @@
 # OrKestra delivery program — 170 coordinated assignments
 
-This edition replaces the 20-prompt starter campaign with a granular system-building program over the same verified source index. The repository's existing two packs and offline reference implementation remain unchanged. The new prompts specify concrete artifacts, executable tests and dependency gates, not completed work.
+This ecosystem edition supersedes the 13-repository campaign and retains all 170 task IDs. It preserves the original 401-entry index and adds a frozen 55-component source catalogue, a binding-overlay contract, a scoped assembly planner and a third (educational) starter pack. The new prompts specify concrete artifacts, executable tests and dependency gates, not completed work.
 
 ## Assignment lanes
 
@@ -17,8 +17,8 @@ The campaign is deliberately more granular than one branch per sector. Each role
 
 ## Frozen contribution paths
 
-- Rnnn: `library/packs/role-wNNN/0.1.0/`. Required pack.json, README.md, REVIEW.md, replay.json (synthetic), and a role mapping note. The pack references source W IDs and the locked index. The replay remains documentary/fixture; it must not claim native owner execution.
-- Ennn: `library/packs/env-<slug>/0.1.0/`. Required pack.json, README.md and REVIEW.md; optional synthetic examples. Include minimal and richer organization recipes, scenario/rehearsal evidence, source research with rights/freshness qualification. No editing sibling files.
+- Rnnn: `library/packs/role-wNNN/0.1.0/`. Required pack.json, bindings.json, README.md, REVIEW.md, replay.json (synthetic), and a role mapping note. The pack references source W IDs and the locked index. The replay remains documentary/fixture; it must not claim native owner execution.
+- Ennn: `library/packs/env-<slug>/0.1.0/`. Required pack.json, bindings.json, README.md and REVIEW.md; optional synthetic examples. Include minimal and richer organization recipes, scenario/rehearsal evidence, source research with rights/freshness qualification. No editing sibling files.
 - Pnnn: `workstreams/platform/<slug>/`. Required executable module.py, tests/, INTERFACE.md, REVIEW.md, contract fixtures. Implement the real local algorithm/port boundary, not a description-only essay. See [workstream envelope](14-workstream-contract.md). Components are staged for central code review; no auto-discovery or automatic execution of untrusted branch code.
 - Innn: `workstreams/integration/<slug>/` plus reviewed patches/archives in a staging location. Follow gates and only integrate approved contributions. Do not edit the baseline until required approvals and source checks are satisfied. The user receives an explicit reviewed change set.
 
@@ -42,11 +42,11 @@ I001 and I003 can run once their respective batches arrive; I002 needs role revi
 
 ## Programme execution
 
-1. Download the same revised repository ZIP. Retain the original SmartDump for source verification where available.
-2. Copy one assigned prompt into each branch, attach the same baseline ZIP where inherited files are unavailable. No branch silently invents source references or contracts.
+1. Download the same revised repository ZIP. Retain the expanded 55-repository SmartDump for source verification where available.
+2. Copy one assigned prompt into each branch, attach the same baseline ZIP where inherited files are unavailable. No branch silently invents source references or contracts. Each new pack uses a pinned capability sidecar and assembly request; each P module lists actual owner evidence and blocked ports.
 3. Track returned packs and workstream archives by ID and digest. Keep each namespace independently reviewable.
 4. Integrate by explicit gates, reject unsafe/unreviewed source content and competing bytes for the same identity.
 5. Test combined scenarios: personal + municipality + regional/provincial/national/international source references; enterprise multi-role; independent permissions, source corrections, disagreement and fork. Native owner operations require approved actual adapters, not the simulator result.
 6. Publish a traceable release candidate only after maintainer confirmation. Document remaining blockers, tested scope, version and deployment/resource limits.
 
-The branch launchpad includes all prompts offline, categorized by lane and collection. Copy state is session-only and green after a successful copy (or manual-copy fallback when clipboard is denied).
+The branch launchpad includes all prompts offline, categorized by lane and collection. Copy state is session-only and green only after a successful clipboard or browser-copy fallback; if blocked, the selected prompt remains available for manual copying. No persistence.

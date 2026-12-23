@@ -1,6 +1,6 @@
 # Platform workstream interface (draft frozen campaign boundary)
 
-Workstreams P001–P024 build runnable modules in their own directories. Existing OrKestra core remains stable. This deliberately minimal boundary allows independent branches to implement real algorithms and test adapters without competing over the shared package or guessing future imports. These contracts are local OrKestra drafts, not native Konnaxion/Kristal/Orgo/Interaction Kernel schemas.
+Workstreams P001–P024 build runnable modules in their own directories. Existing OrKestra core and new ecosystem binding planner remain stable. Workstreams must not duplicate an existing owner capability; see docs 15–17. This deliberately minimal boundary allows independent branches to implement real algorithms and test adapters without competing over the shared package or guessing future imports. These contracts are local OrKestra drafts, not native Konnaxion/Kristal/Orgo/Interaction Kernel schemas.
 
 ## Required tree
 
@@ -51,7 +51,7 @@ def run(request, ports):
     # actual algorithm follows: deterministic state/validation and injected fixture port only.
 ```
 
-Do not directly import siblings before reviewed integration. The baseline harness `tools/check_workstream_contract.py` validates request and result envelope fixtures without executing arbitrary contributor code. Each branch runs its own unit tests for the real module logic. Integration runs reviewed code in isolated staging and verifies cross-port tests. Do not load an archive's executable module into the maintainer process before reviewing it.
+Each contract.json also records the referenced owner catalogue ID, exact file hash, owner-native contract version/digest if actually available (otherwise null/unresolved), evidence level, scope prerequisites and proposed review. A local schema pin is not adoption. Do not directly import siblings before reviewed integration. The baseline harness `tools/check_workstream_contract.py` validates request and result envelope fixtures without executing arbitrary contributor code. Each branch runs its own unit tests for the real module logic. Integration runs reviewed code in isolated staging and verifies cross-port tests. Do not load an archive's executable module into the maintainer process before reviewing it.
 
 ## Integration gates
 
