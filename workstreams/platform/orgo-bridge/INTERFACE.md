@@ -1,11 +1,53 @@
-# Orgo operational handoff proposals
+# P020 — Orgo operational handoff proposals (0.1.0, review candidate)
 
-Local version 0.1.0, P020. Call `run(request, ports)` using the frozen envelopes. This is a portable recipe/metadata operation, not an owner API.
+## Scope
 
-- **prepare_handoff**: request and result examples in fixtures; expected output field `intent_key`.
-- **track_receipt**: request and result examples in fixtures; expected output field `state`.
-- **link_task**: request and result examples in fixtures; expected output field `task_ref`.
+OrKestra prepares and correlates non-dispatchable design references. Orgo Work owns authoritative Cases, Tasks, assignments, state, receipts and effects; Konductor owns the agent-run ledger and actual execution. Orgo-Worlds and Kompose provide fictional rehearsal/reference contexts, not a shared IdP, real learner record, task authority or operational bridge. Interaction Kernel is a bilateral contract mechanism, not a bus. A historical Konnaxion–Orgo adoption lock and a local test do not adopt P020. No network, endpoint, credential, task creation, actual decision, native state write, run, retry, connector, native receipt or real authority appears in this module.
 
-Injected dependencies: P008, P009, P019, P021. Every operation requires an explicitly injected fictional scope-authority port; no ambient authority. The local port shape is a proposal; actual source-pinned owner dependencies listed in contract.json remain unresolved. The helper routines are namespace-local, not shared runtime dependencies.
+The only supported delivery shape is the **historical** `governance.decision.execute/1.0.0` Konnaxion→Orgo descriptor and payload digest, as represented in P021, restricted further to a fictional revision, null effective time, and optional exact scope. This is a deliberate narrow review example; other profiles, actual workflow execution, native Case/Task create contracts, educational task plans, and real owner receipt interfaces remain unresolved. A synthetic decision revision is not a decision record. The P019 workflow rehearsal can be blocked and still serve as a design reference, not an executable plan.
 
-Test: `python -m unittest discover -s workstreams/platform/orgo-bridge/tests -v`.
+## Input and output
+
+Call `run(request: dict, ports: Mapping[str, Callable[[dict], dict]]) -> dict`. The frozen `orkestra.workstream-request/1.0` / `orkestra.workstream-result/1.0` envelopes apply. All operations require the same closed payload: `delivery` (P021 prepare payload tightened here), `rehearsal` (P019 compile payload), `plan_sha256`. Full schemas, exact port payload shapes, predecessor file-byte pins and owner evidence are in `contract.json`. Result preserves the outer operation and request ID. Every result is simulation_only=true and native_effect=false. Successful results also set native_handoff_state=blocked and native_qualification=unresolved. Failed results have empty data, constant issue text and no private metadata. No input may claim receipt, task pointer, identity proof, fixture grant or owner success.
+
+| Operation | Complete example pair | Meaning of OK (fictional only) |
+|---|---|---|
+| prepare_handoff | fixtures/request-prepare.json → fixtures/result-prepare.json | One local reservation, exact correlation/pins, executed=false. Repeated exact input with another request ID returns idempotent=true without another write. |
+| track_receipt | fixtures/request-unknown.json → fixtures/result-unknown.json; request-accepted.json → result-accepted.json; request-rejected-receipt.json → result-rejected-receipt.json | A fresh scoped observation or unknown, state and effect_state distinct, owner_reconciliation_required=true and retry_allowed=false even for a simulated rejection. No receipt body or task metadata returned. |
+| link_task | fixtures/request-linked.json → fixtures/result-linked.json; request-link-replay.json → result-link-replay.json | Explicit fixture owner observation with a P021-checked succeeded/recorded reference plus independent case and task read checks. Local link only. |
+
+The request fixtures contain full scope, subject, role, version, pinned P019 pack/recipe/model/scenario/workflow/ABI, P021 profile/intent/data, and expected plan digest. See fixture-cases.json for required test-local setup; track and link examples use a previously prepared proposal. All fixture content is fictional; historical hashes reference captured sources only. Cases are independently seeded.
+
+## Algorithm and invariants
+
+1. Validate closed input, limit depth/nodes/bytes, require fictional scope/subject/intent, exact scope/subject correspondence, exact source and identity version, profile descriptor/payload digest, ABI, mapping uniqueness and data digest. Verify frozen indexes and predecessor contract/module file bytes without importing or running sibling code. Never resolve arbitrary caller paths.
+2. P008 resolves scoped identity proposal only; require same owner, scope, role and fictional account/affiliation references. P009 checks an empty-projection local operation; no role label grants authority. Bind an independent fixture-authority callback to exact parent request ID, payload digest, identity digest, proposal digest, P021 proposal/key, plan digest and scope/subject. No port granted by the request.
+3. P019 compiles the rehearsal. Require exact plan digest, matched scope/subject/selection/workflow/frame/ABI and decision mapping; the graph is not run. P021 prepares a non-dispatchable direct-owner reference. Validate exact candidate envelope, correlation, profile, key, proposal hash, non-sent flags, route and artifact expectation. Child request IDs hash parent ID, port name, operation and payload, and result envelopes must correlate exactly.
+4. Reserve one local journal entry keyed by (scope, intent_id), not by caller request ID or subject. Local intent key hashes namespace, scope and intent ID. Proposal digest hashes full payload and identity result digest. Changed content/subject within the same scope conflicts; another scope is independent. Local JSON hash uses compact, sorted-key UTF-8 JSON; **not** a signature or IK semantic JCS. Snapshot token hashes partition and record; CAS either records the exact proposal/link or fails closed. Concurrent requests can produce a blocked result; a fresh recheck can read the same immutable reservation. No automatic retry. Test state is process-local and injected, not an operational work table.
+5. Track/link require an exact existing proposal. The owner observation callback is independently bound to the current operation, proposal, identity, scope and request. Missing/unavailable/denied observation blocks; an explicit unknown observation returns unknown, never a guessed success. A found reference is verified against the pinned P021 contract with the same delivery and owner-supplied receipt reference. Only fictional succeeded/recorded permits a task link, with separate case/task read authorization and same scoped owner/version; accepted alone is insufficient. Track is read-only; it does not cache owner status or return receipt IDs. Link stores at most one immutable pointer set; different pointer sets conflict. A replay never reveals a cached link without fresh owner observation and policy.
+6. Repeat identity/policy/fixture authority, current owner observation and P021 receipt check before disclosure or local CAS. Link also repeats per-pointer read authorization. Changes block. This is a local check, not atomic owner authorization; no live TOCTOU guarantee. Store or port failure returns blocked; replay cannot cause a native effect. A lost CAS reply is an unresolved local proposal state that must be read again, not an owner retry.
+
+## Ports and integration
+
+P008 resolve_context, P009 authorize_action_intent / authorize_read, P019 compile_rehearsal and P021 prepare_envelope / verify_receipt use their installed review-candidate schemas copied into this contract; the predecessor file-byte versions are checked at runtime. P020 neither imports nor executes those modules. A supplied callback still must be manually reviewed and bound to the intended version: file pins cannot prove callback identity, liveness or authorization. No retry_intent port exists.
+
+The proposed **fixture-authority**, **fixture-owner-observation** and **fixture-journal** shapes are local P020 review interfaces, not existing owner APIs or a claim of deployment. The former two echo exact bound context and require a fixture-only decision and epoch. Owner observation is allowed only if the exact scoped proposal resolves; unknown requires null pointers; found requires a receipt pin and either both case/task pointers or neither. P020 accepts no general owner response body. The journal port takes scoped snapshot/compare-and-set with exact schemas; an injected store must implement isolated atomic CAS, immutable partition restriction and protected access; test double uses a lock. The restriction is not enforced by any real database, and no production journal is supplied.
+
+I003 must review: (a) the graph of contracts and exact dependency digests, injection routing and callback identity; (b) P009 fixture policy registration for p020-prepare-handoff and local intent reference plus separate pointer reads; (c) correspondence of P008 owner affiliation and policy scope, P019 recipe rehearsal and P021 intent; (d) mapping P020 reservation to P021's trusted fixture-intent-history port, and P021's receipt/owner policy ports. P021 returns only a local receipt classification, not a native task pointer. The proposed owner observation supplies that pointer only as an explicitly scoped fixture reference; no supported native pointer resolver or binding to a real owner effect was established. No actual predecessor execution or cross-workstream admission was tested here. The scope/subject/revision provenance and association of a fictional decision to a rehearsal are review inputs, not a validated real relationship. I003 must validate those relationships and independent owner authorization before any broader use.
+
+The existing ecosystem planner (`orkestra/ecosystem.py`) continues to assemble exact frozen scope/model bindings. It neither imports P020 nor has a live binding to Orgo. Source catalogue capability IDs and evidence are design references only, with adopted_contract=null. A required native handoff is unresolved and blocks a native release; optional reference remains a reference. No shared schemas or core were changed. Native handoff would require exact owner-supported contract version/digest, explicit bilateral adoption, scope grants, reviewed input semantics, qualification and authentic owner receipts, none of which P020 supplies.
+
+## Reproduction
+
+From the current repository root, Python 3.11+ with baseline `jsonschema==4.26.0`:
+
+```sh
+python -m unittest discover -s workstreams/platform/orgo-bridge/tests -v
+python -m unittest discover -s tests -v
+python -m orkestra validate
+node --test tests/launchpad.test.js
+python tools/check_workstream_contract.py workstreams/platform/orgo-bridge/fixtures/request-prepare.json workstreams/platform/orgo-bridge/fixtures/result-prepare.json
+python -m orkestra assembly examples/assembly-municipal-personal.json
+```
+
+Repeat the fixture checker for all twelve pairs listed in fixtures/fixture-cases.json. The checker validates envelopes and correlation only; the executable suite replays all pairs under explicit fixture ports. The suite loads only P020 module.py and local fixture_ports.py via the documented unittest discovery path.

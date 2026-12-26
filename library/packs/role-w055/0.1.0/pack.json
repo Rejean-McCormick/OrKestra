@@ -14,14 +14,16 @@
     "pattern:M42",
     "pattern:M35",
     "pattern:M52",
-    "pattern:M23"
+    "pattern:M23",
+    "workflow:W058",
+    "workflow:W056"
   ],
   "source_records": [],
   "models": [
     {
       "id": "capability",
       "title": "Payroll clerk capability: The hour missing from a split shift",
-      "summary": "Candidate local rehearsal boundary. The payroll clerk can preserve the original record while making a corrected shift easy for the employee to verify. This exercise follows a sample time record through review. It excludes pay calculations and keeps individual hours in private views.",
+      "summary": "Private time-record correction capability: identify exact original split shift and receipt, confirm handover interval, draft one corrected segment without double counting duplicate requests, seek exact-version supervisor review and employee acknowledgement. No pay calculation or real time-register mutation.",
       "facets": {
         "spheres": [
           "professional",
@@ -31,7 +33,9 @@
           "team"
         ],
         "domains": [
-          "office-labour"
+          "office-labour",
+          "time-record-review",
+          "workforce-coordination"
         ],
         "capabilities": [
           "coordinate",
@@ -52,7 +56,16 @@
           "id": "shift-supervisor",
           "title": "Shift supervisor",
           "workflow_refs": [
-            "workflow:W055"
+            "workflow:W055",
+            "workflow:W058"
+          ]
+        },
+        {
+          "id": "employee",
+          "title": "Employee (private requester and acknowledgement recipient)",
+          "workflow_refs": [
+            "workflow:W055",
+            "workflow:W056"
           ]
         }
       ],
@@ -64,15 +77,17 @@
         "pattern:M42",
         "pattern:M35",
         "pattern:M52",
-        "pattern:M23"
+        "pattern:M23",
+        "workflow:W058",
+        "workflow:W056"
       ],
       "dossiers": [
         {
           "id": "intake",
-          "title": "Intake and context",
+          "title": "Private original submission and shift log",
           "classification": "fictional",
-          "scope": "Original scenario only",
-          "question": "An employee’s time record omits the final hour of a split shift. The employee has the original submission receipt.",
+          "scope": "Fictional employee/shift-specific time record and authorized supervisor evidence",
+          "question": "Which exact original receipt, version, split segments and dated handover establish the omitted interval?",
           "source_refs": [
             "workflow:W055"
           ],
@@ -81,10 +96,10 @@
         },
         {
           "id": "review",
-          "title": "Exception evidence",
+          "title": "Duplicate or overlapping correction request",
           "classification": "fictional",
-          "scope": "Affected checkpoint only",
-          "question": "A second request covers the same hour — which reviewed evidence resolves this?",
+          "scope": "Fictional payroll clerk review; preserve both request refs and original immutable draft history",
+          "question": "Do both requests refer to the same shift and same or contained interval, and does the revised draft include that interval only once?",
           "source_refs": [
             "workflow:W055"
           ],
@@ -93,10 +108,10 @@
         },
         {
           "id": "revision",
-          "title": "Correction candidate",
+          "title": "Exact version approval and employee acknowledgement",
           "classification": "fictional",
-          "scope": "Separate correction scenario",
-          "question": "A second candidate correction covers the same interval; preserve both proposals while blocking double acceptance.",
+          "scope": "Fictional employee-private receipt and scoped review; no individual hours in public summary",
+          "question": "Does the dated acknowledgement refer to both the original and exact approved correction receipt; what is elapsed request-to-acknowledgement time?",
           "source_refs": [
             "workflow:W055"
           ],
@@ -109,17 +124,17 @@
           "id": "original",
           "title": "The hour missing from a split shift",
           "classification": "fictional_simulation",
-          "trigger": "Fictional source-pattern rehearsal: An employee’s time record omits the final hour of a split shift. The employee has the original submission receipt.",
-          "outcome": "Expected fictional finish: The employee opens a dated receipt for the revised time record and can trace it to the original submission. Measurement: Minutes from receipt of the correction request to the employee’s acknowledgement.",
+          "trigger": "An employee’s two-segment time record omits the last hour; the employee supplies the original receipt. A second request covers precisely the same missing hour.",
+          "outcome": "Both requests link to one existing corrected draft; the original receipt and unchanged first segment remain, the supervisor reviews the exact corrected version and the employee acknowledges the new dated receipt. Measure: Minutes from receipt of the correction request to the employee’s acknowledgement.",
           "steps": [
             {
               "id": "step-01",
               "role": "payroll-clerk",
               "pattern_ref": "pattern:M01",
               "needs": [],
-              "action": "Fictional checkpoint: Capture the shift date, omitted interval and original receipt number.",
-              "proof": "Candidate evidence: Private correction request for one shift",
-              "scope": "original-private-context"
+              "action": "Capture the private correction request with exact employee/shift date, original receipt and omitted final interval.",
+              "proof": "One scoped request ID/version/date/time, original receipt and interval.",
+              "scope": "fiction-a"
             },
             {
               "id": "step-02",
@@ -128,9 +143,9 @@
               "needs": [
                 "step-01"
               ],
-              "action": "Fictional checkpoint: Check the recorded handover time against the interval the employee reported.",
-              "proof": "Candidate evidence: Supervisor’s dated confirmation of the final hour",
-              "scope": "original-private-context"
+              "action": "Check recorded handover against the requested interval; explicitly confirm exact scoped shift log and date.",
+              "proof": "Dated supervisor fixture confirming missing interval; independent of receipt lookup.",
+              "scope": "fiction-a"
             },
             {
               "id": "step-03",
@@ -139,9 +154,9 @@
               "needs": [
                 "step-01"
               ],
-              "action": "Fictional checkpoint: Use the submission receipt to locate the exact split shift and both segments.",
-              "proof": "Candidate evidence: Original time record and its version number",
-              "scope": "original-private-context"
+              "action": "Use original receipt to locate exact original version and both split segments.",
+              "proof": "Immutable original record and receipt fingerprint; independent of log confirmation.",
+              "scope": "fiction-a"
             },
             {
               "id": "step-04",
@@ -151,9 +166,9 @@
                 "step-02",
                 "step-03"
               ],
-              "action": "Fictional checkpoint: Enter the missing interval once and link the draft to the original and the shift log.",
-              "proof": "Candidate evidence: Revised time record with one changed segment",
-              "scope": "original-private-context"
+              "action": "Draft a correction extending only the affected second segment by the confirmed missing interval; preserve first segment and original links.",
+              "proof": "One added interval, exact draft and original/log fingerprints.",
+              "scope": "fiction-a"
             },
             {
               "id": "step-05",
@@ -162,9 +177,9 @@
               "needs": [
                 "step-04"
               ],
-              "action": "Fictional checkpoint: Check both segments and approve the revised record for the time register.",
-              "proof": "Candidate evidence: Approval linked to the corrected version",
-              "scope": "original-private-context"
+              "action": "After linking related requests without duplicate time, independently check both segments and accept exact corrected draft version as fictional review only.",
+              "proof": "Supervisor fixture tied to revised draft ID/version/digest and both reviewed segments.",
+              "scope": "fiction-a"
             },
             {
               "id": "step-06",
@@ -173,9 +188,9 @@
               "needs": [
                 "step-05"
               ],
-              "action": "Fictional checkpoint: Send the dated correction receipt and confirm the employee acknowledges the revision.",
-              "proof": "Candidate evidence: Employee acknowledgement linked to both receipts",
-              "scope": "original-private-context"
+              "action": "Send the dated correction receipt to employee-private view and verify employee acknowledges both receipts and exact version.",
+              "proof": "Exact private receipt, scope-bound unrevoked recipient fixture and dated acknowledgement; original/time-register samples untouched, no pay calculation.",
+              "scope": "fiction-a"
             }
           ],
           "interruption": {
@@ -183,24 +198,24 @@
             "owner": "payroll-clerk",
             "condition": "A second request covers the same hour",
             "recovery": "Link the second request to the existing draft and check that the hour appears once.",
-            "proof": "One interval linked to two requests"
+            "proof": "One interval linked to two exact request versions; same draft ID and unchanged corrected segments; replacement proof if needed."
           }
         },
         {
           "id": "transfer",
-          "title": "Transfer to fictional volunteer shift exercise",
+          "title": "Contained overlap from a separate submission channel",
           "classification": "fictional_simulation",
-          "trigger": "A timesheet has one missing hour; reconcile records and prevent overlap without payroll calculation.",
-          "outcome": "A reviewed local candidate addresses this trigger with an equivalent evidence route. Measurement: elapsed minutes from alternative report to reviewed candidate; original measure remains Minutes from receipt of the correction request to the employee’s acknowledgement.",
+          "trigger": "A split-shift volunteer-support employee privately reports one missing final hour of scheduled work. The later request from a second submission channel covers only the last half-hour of that same confirmed hour.",
+          "outcome": "The contained second interval is linked to the existing full-hour draft without adding half an hour or changing the untouched segment; the private employee receipt is acknowledged. Measure: Minutes from receipt of the correction request to the employee’s acknowledgement.",
           "steps": [
             {
               "id": "step-01",
               "role": "payroll-clerk",
               "pattern_ref": "pattern:M01",
               "needs": [],
-              "action": "Apply the analogous checkpoint in fictional volunteer shift exercise: Capture the shift date, omitted interval and original receipt number.",
-              "proof": "Candidate evidence: Private correction request for one shift",
-              "scope": "alternate-private-context"
+              "action": "Capture the private correction request with exact employee/shift date, original receipt and omitted final interval.",
+              "proof": "One scoped request ID/version/date/time, original receipt and interval.",
+              "scope": "fiction-b"
             },
             {
               "id": "step-02",
@@ -209,9 +224,9 @@
               "needs": [
                 "step-01"
               ],
-              "action": "Apply the analogous checkpoint in fictional volunteer shift exercise: Check the recorded handover time against the interval the employee reported.",
-              "proof": "Candidate evidence: Supervisor’s dated confirmation of the final hour",
-              "scope": "alternate-private-context"
+              "action": "Check recorded handover against the requested interval; explicitly confirm exact scoped shift log and date.",
+              "proof": "Dated supervisor fixture confirming missing interval; independent of receipt lookup.",
+              "scope": "fiction-b"
             },
             {
               "id": "step-03",
@@ -220,9 +235,9 @@
               "needs": [
                 "step-01"
               ],
-              "action": "Apply the analogous checkpoint in fictional volunteer shift exercise: Use the submission receipt to locate the exact split shift and both segments.",
-              "proof": "Candidate evidence: Original time record and its version number",
-              "scope": "alternate-private-context"
+              "action": "Use original receipt to locate exact original version and both split segments.",
+              "proof": "Immutable original record and receipt fingerprint; independent of log confirmation.",
+              "scope": "fiction-b"
             },
             {
               "id": "step-04",
@@ -232,9 +247,9 @@
                 "step-02",
                 "step-03"
               ],
-              "action": "Apply the analogous checkpoint in fictional volunteer shift exercise: Enter the missing interval once and link the draft to the original and the shift log.",
-              "proof": "Candidate evidence: Revised time record with one changed segment",
-              "scope": "alternate-private-context"
+              "action": "Draft a correction extending only the affected second segment by the confirmed missing interval; preserve first segment and original links.",
+              "proof": "One added interval, exact draft and original/log fingerprints.",
+              "scope": "fiction-b"
             },
             {
               "id": "step-05",
@@ -243,9 +258,9 @@
               "needs": [
                 "step-04"
               ],
-              "action": "Apply the analogous checkpoint in fictional volunteer shift exercise: Check both segments and approve the revised record for the time register. Adapt the source item to the alternative trigger.",
-              "proof": "Candidate evidence: Approval linked to the corrected version; explicit item and revision match required.",
-              "scope": "alternate-private-context"
+              "action": "After linking related requests without duplicate time, independently check both segments and accept exact corrected draft version as fictional review only.",
+              "proof": "Supervisor fixture tied to revised draft ID/version/digest and both reviewed segments.",
+              "scope": "fiction-b"
             },
             {
               "id": "step-06",
@@ -254,34 +269,34 @@
               "needs": [
                 "step-05"
               ],
-              "action": "Apply the analogous checkpoint in fictional volunteer shift exercise: Send the dated correction receipt and confirm the employee acknowledges the revision.",
-              "proof": "Candidate evidence: Employee acknowledgement linked to both receipts",
-              "scope": "alternate-private-context"
+              "action": "Send the dated correction receipt to employee-private view and verify employee acknowledges both receipts and exact version.",
+              "proof": "Exact private receipt, scope-bound unrevoked recipient fixture and dated acknowledgement; original/time-register samples untouched, no pay calculation.",
+              "scope": "fiction-b"
             }
           ],
           "interruption": {
             "before": "step-05",
             "owner": "payroll-clerk",
-            "condition": "The alternative record is not yet attributable to the correct item and revision. A timesheet has one missing hour; reconcile records and prevent overlap without payroll calculation.",
-            "recovery": "Adapt the source exception review to the alternate item: Link the second request to the existing draft and check that the hour appears once. Require a locally reviewed evidence reference, never an actual owner approval.",
-            "proof": "Alternate context review note identifying item, scope and version; One interval linked to two requests is the source analogy."
+            "condition": "A second private request covers only the final half-hour of the same confirmed missing hour.",
+            "recovery": "Check containment within the confirmed interval, link the request without adding its own duration, then send the exact same corrected segments for review.",
+            "proof": "One interval linked to two exact request versions; same draft ID and unchanged corrected segments; replacement proof if needed."
           }
         },
         {
           "id": "correction",
-          "title": "Correction and evidence withdrawal",
+          "title": "Wrong receipt on the second request",
           "classification": "fictional_simulation",
-          "trigger": "A second candidate correction covers the same interval; preserve both proposals while blocking double acceptance.",
-          "outcome": "Affected candidate remains held until the revised evidence is verified. Unaffected completed checkpoints are retained. Measure: blocked decisions before/after review and time to revised evidence; source: Minutes from receipt of the correction request to the employee’s acknowledgement.",
+          "trigger": "A final hour is missing from a split shift. A second request names the correct interval but carries a superseded submission receipt; the clerk refuses linkage until a corrected request is reviewed.",
+          "outcome": "Keep the incorrect request version as restricted history; accept only the explicitly replaced request matched to the exact original receipt, link both requests once, and obtain review of the resulting revision before employee acknowledgement. Measure: Minutes from receipt of the correction request to the employee’s acknowledgement.",
           "steps": [
             {
               "id": "step-01",
               "role": "payroll-clerk",
               "pattern_ref": "pattern:M01",
               "needs": [],
-              "action": "Re-review only the affected checkpoint: Capture the shift date, omitted interval and original receipt number.",
-              "proof": "Candidate evidence: Private correction request for one shift",
-              "scope": "correction-private-context"
+              "action": "Capture the private correction request with exact employee/shift date, original receipt and omitted final interval.",
+              "proof": "One scoped request ID/version/date/time, original receipt and interval.",
+              "scope": "fiction-c"
             },
             {
               "id": "step-02",
@@ -290,9 +305,9 @@
               "needs": [
                 "step-01"
               ],
-              "action": "Re-review only the affected checkpoint: Check the recorded handover time against the interval the employee reported.",
-              "proof": "Candidate evidence: Supervisor’s dated confirmation of the final hour",
-              "scope": "correction-private-context"
+              "action": "Check recorded handover against the requested interval; explicitly confirm exact scoped shift log and date.",
+              "proof": "Dated supervisor fixture confirming missing interval; independent of receipt lookup.",
+              "scope": "fiction-c"
             },
             {
               "id": "step-03",
@@ -301,9 +316,9 @@
               "needs": [
                 "step-01"
               ],
-              "action": "Re-review only the affected checkpoint: Use the submission receipt to locate the exact split shift and both segments.",
-              "proof": "Candidate evidence: Original time record and its version number",
-              "scope": "correction-private-context"
+              "action": "Use original receipt to locate exact original version and both split segments.",
+              "proof": "Immutable original record and receipt fingerprint; independent of log confirmation.",
+              "scope": "fiction-c"
             },
             {
               "id": "step-04",
@@ -313,9 +328,9 @@
                 "step-02",
                 "step-03"
               ],
-              "action": "Re-review only the affected checkpoint: Enter the missing interval once and link the draft to the original and the shift log.",
-              "proof": "Candidate evidence: Revised time record with one changed segment",
-              "scope": "correction-private-context"
+              "action": "Draft a correction extending only the affected second segment by the confirmed missing interval; preserve first segment and original links.",
+              "proof": "One added interval, exact draft and original/log fingerprints.",
+              "scope": "fiction-c"
             },
             {
               "id": "step-05",
@@ -324,9 +339,9 @@
               "needs": [
                 "step-04"
               ],
-              "action": "Re-review only the affected checkpoint: Check both segments and approve the revised record for the time register. Verify revised evidence before proposing the next action.",
-              "proof": "Candidate evidence: Approval linked to the corrected version; explicit item and revision match required.",
-              "scope": "correction-private-context"
+              "action": "After linking related requests without duplicate time, independently check both segments and accept exact corrected draft version as fictional review only.",
+              "proof": "Supervisor fixture tied to revised draft ID/version/digest and both reviewed segments.",
+              "scope": "fiction-c"
             },
             {
               "id": "step-06",
@@ -335,17 +350,17 @@
               "needs": [
                 "step-05"
               ],
-              "action": "Re-review only the affected checkpoint: Send the dated correction receipt and confirm the employee acknowledges the revision.",
-              "proof": "Candidate evidence: Employee acknowledgement linked to both receipts",
-              "scope": "correction-private-context"
+              "action": "Send the dated correction receipt to employee-private view and verify employee acknowledges both receipts and exact version.",
+              "proof": "Exact private receipt, scope-bound unrevoked recipient fixture and dated acknowledgement; original/time-register samples untouched, no pay calculation.",
+              "scope": "fiction-c"
             }
           ],
           "interruption": {
             "before": "step-05",
             "owner": "payroll-clerk",
-            "condition": "A second candidate correction covers the same interval; preserve both proposals while blocking double acceptance.",
-            "recovery": "Do not use withdrawn or ambiguous material; preserve permitted history and seek a current, correctly scoped owner-review proposal. Source analogue: Link the second request to the existing draft and check that the hour appears once.",
-            "proof": "Fictional replacement evidence token, source version and review note; original evidence type: One interval linked to two requests"
+            "condition": "Second request carries a superseded original receipt despite the same shift/interval.",
+            "recovery": "Reject incorrect linkage; require explicitly corrected second request referencing the exact original receipt, preserve rejected revision and link corrected one without adding time.",
+            "proof": "One interval linked to two exact request versions; same draft ID and unchanged corrected segments; replacement proof if needed."
           }
         }
       ]
@@ -372,8 +387,8 @@
     },
     {
       "id": "review-context",
-      "title": "Laboratory and separate review context",
-      "summary": "Independent local contexts with no native grant or shared private state.",
+      "title": "Time-record correction and independent receipt review",
+      "summary": "Separate review only if independent authority/lifecycle calls for it; reference an owner-authorized minimal status receipt, not employee time records.",
       "worlds": [
         {
           "key": "lab",
@@ -390,7 +405,7 @@
           "from": "review",
           "to": "lab",
           "type": "references",
-          "purpose": "Review may consume an owner-authorized publication receipt only; no private source access."
+          "purpose": "Candidate reference to owner-authorized correction status receipt only; no employee hours, pay data, private receipts, or identity grants inherited."
         }
       ],
       "parameters": [

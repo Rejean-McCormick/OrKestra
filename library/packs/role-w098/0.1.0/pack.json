@@ -4,7 +4,7 @@
   "version": "0.1.0",
   "status": "candidate_design_only",
   "title": "Bank customer adviser — One branch visit, two reminders",
-  "description": "Role laboratory for workflow:W098. Design-time candidate only; original roles, decision evidence, patterns and authority remain with their owners. The adviser can check the customer’s intent before a clerk releases a slot someone still needs.",
+  "description": "Fictional appointment scheduling only: link duplicate booking references, confirm latest customer choice, quarantine offline conflicts, release one slot, reconcile notices and receive scoped acknowledgement.",
   "upstream_sha256": "b5185c6e79050a05210c9f7508c788d7708b186d7a8decb2b765a561a3228a8f",
   "source_refs": [
     "workflow:W098",
@@ -14,22 +14,25 @@
     "pattern:M19",
     "pattern:M32",
     "pattern:M26",
-    "pattern:M45"
+    "pattern:M45",
+    "workflow:W036",
+    "workflow:W068"
   ],
   "source_records": [],
   "models": [
     {
       "id": "capability",
       "title": "Bank customer adviser capability: One branch visit, two reminders",
-      "summary": "Candidate local rehearsal boundary. The adviser can check the customer’s intent before a clerk releases a slot someone still needs. Simulate scheduling only. Use appointment references and times. Leave account details and financial decisions outside the exercise.",
+      "summary": "One multi-actor scheduling coordination boundary for a single intended visit, exact current private customer choice, clerk release and reminder verification. No account data, financial advice, financial decision or actual owner effect.",
       "facets": {
         "spheres": [
           "professional",
           "knowledge"
         ],
         "scales": [
-          "organization",
-          "team"
+          "individual",
+          "team",
+          "organization"
         ],
         "domains": [
           "specialist-services"
@@ -53,14 +56,16 @@
           "id": "booking-clerk",
           "title": "Booking clerk",
           "workflow_refs": [
-            "workflow:W098"
+            "workflow:W098",
+            "workflow:W036"
           ]
         },
         {
           "id": "customer",
           "title": "Customer",
           "workflow_refs": [
-            "workflow:W098"
+            "workflow:W098",
+            "workflow:W068"
           ]
         }
       ],
@@ -72,41 +77,50 @@
         "pattern:M19",
         "pattern:M32",
         "pattern:M26",
-        "pattern:M45"
+        "pattern:M45",
+        "workflow:W036",
+        "workflow:W068"
       ],
       "dossiers": [
         {
           "id": "intake",
-          "title": "Intake and context",
+          "title": "Appointment query and rescheduling history",
           "classification": "fictional",
-          "scope": "Original scenario only",
-          "question": "A customer receives reminders for Tuesday morning and Thursday afternoon after moving a single branch appointment.",
+          "scope": "One customer and one rescheduling request in an independent branch scope",
+          "question": "Do both references belong to the same intended visit and exact rescheduling history? Missing link is not proof of duplication.",
           "source_refs": [
-            "workflow:W098"
+            "workflow:W098",
+            "pattern:M01",
+            "pattern:M04"
           ],
           "freshness": "not_applicable",
           "review_on": null
         },
         {
           "id": "review",
-          "title": "Exception evidence",
+          "title": "Private latest choice and offline reconciliation",
           "classification": "fictional",
-          "scope": "Affected checkpoint only",
-          "question": "The booking desk goes offline — which reviewed evidence resolves this?",
+          "scope": "Customer and authorized adviser/clerk scheduling evidence only",
+          "question": "Which slot may be released after reconnecting and reconfirming current choice? Has the kept slot changed? Unknown or conflicting offline evidence must stay held.",
           "source_refs": [
-            "workflow:W098"
+            "workflow:W098",
+            "pattern:M07",
+            "pattern:M45",
+            "pattern:M19"
           ],
           "freshness": "not_applicable",
           "review_on": null
         },
         {
           "id": "revision",
-          "title": "Correction candidate",
+          "title": "Queue and customer schedule confirmation",
           "classification": "fictional",
-          "scope": "Separate correction scenario",
-          "question": "The booking desk is unavailable; suspend rematching until an authoritative appointment receipt returns.",
+          "scope": "Only appointment reference, branch, time, queue status and scoped acknowledgement",
+          "question": "Does the current queue have exactly one correct notice, and does the customer view match the confirmed kept visit? Missing observation is not zero unwanted reminders.",
           "source_refs": [
-            "workflow:W098"
+            "workflow:W098",
+            "pattern:M32",
+            "pattern:M26"
           ],
           "freshness": "not_applicable",
           "review_on": null
@@ -115,19 +129,19 @@
       "scenarios": [
         {
           "id": "original",
-          "title": "One branch visit, two reminders",
+          "title": "Branch visit — offline conflicting release",
           "classification": "fictional_simulation",
-          "trigger": "Fictional source-pattern rehearsal: A customer receives reminders for Tuesday morning and Thursday afternoon after moving a single branch appointment.",
-          "outcome": "Expected fictional finish: The customer sees only Thursday’s visit and the branch has released Tuesday’s slot. Measurement: Count unwanted reminders still queued after the customer confirms the appointment.",
+          "trigger": "Customer receives Tuesday and Thursday reminders after moving one branch visit. Booking desk disconnects before the clerk releases Tuesday.",
+          "outcome": "Fictional latest confirmed visit branch-a at 2026-01-15T14:00:00-05:00 stays reserved; exactly one other slot released, 1 unwanted reminders cancelled, one correct queued notice and customer acknowledgement. No account details or financial decision.",
           "steps": [
             {
               "id": "step-01",
               "role": "bank-customer-adviser",
               "pattern_ref": "pattern:M01",
               "needs": [],
-              "action": "Fictional checkpoint: Record the two booking references and ask how many visits the customer intended.",
-              "proof": "Candidate evidence: One requested visit with two reminder references",
-              "scope": "original-private-context"
+              "action": "Record customer intent for one visit with all reported notice and booking references.",
+              "proof": "Fictional request count, same case and distinct notice IDs. See replay.json original/evidence/step-01.",
+              "scope": "fiction-a"
             },
             {
               "id": "step-02",
@@ -136,9 +150,9 @@
               "needs": [
                 "step-01"
               ],
-              "action": "Fictional checkpoint: Trace the Tuesday and Thursday references to the same rescheduling request.",
-              "proof": "Candidate evidence: One change record connecting the two visits",
-              "scope": "original-private-context"
+              "action": "Trace both held bookings to one exact rescheduling request.",
+              "proof": "Versioned history connecting two exact booking fingerprints. See replay.json original/evidence/step-02.",
+              "scope": "fiction-a"
             },
             {
               "id": "step-03",
@@ -147,9 +161,9 @@
               "needs": [
                 "step-02"
               ],
-              "action": "Fictional checkpoint: Ask the customer to confirm keeping Thursday and releasing Tuesday.",
-              "proof": "Candidate evidence: Private reply naming the visit to keep and the slot to release",
-              "scope": "original-private-context"
+              "action": "Obtain private confirmation naming which booking to keep/release.",
+              "proof": "Customer reply scoped to both exact versions; reconfirm after offline interruption. See replay.json original/evidence/step-03.",
+              "scope": "fiction-a"
             },
             {
               "id": "step-04",
@@ -158,9 +172,9 @@
               "needs": [
                 "step-03"
               ],
-              "action": "Fictional checkpoint: Release Tuesday’s slot under the confirmed request and retain its change history.",
-              "proof": "Candidate evidence: Tuesday available again with Thursday still reserved",
-              "scope": "original-private-context"
+              "action": "Release only the slot named by latest reconfirmed choice after reconnect; preserve kept booking and history.",
+              "proof": "One exact pending release and receipt, unchanged kept booking and unrelated control. See replay.json original/evidence/step-04.",
+              "scope": "fiction-a"
             },
             {
               "id": "step-05",
@@ -169,9 +183,9 @@
               "needs": [
                 "step-04"
               ],
-              "action": "Fictional checkpoint: Remove the Tuesday reminder and verify one active notice against the Thursday booking.",
-              "proof": "Candidate evidence: Single queued notice with the correct branch, day and time",
-              "scope": "original-private-context"
+              "action": "Reconcile queue and verify one correct active notice, cancel other scoped entries only.",
+              "proof": "Exact notice IDs, branch/time and owner-local observation; unrelated queue unchanged. See replay.json original/evidence/step-05.",
+              "scope": "fiction-a"
             },
             {
               "id": "step-06",
@@ -180,34 +194,34 @@
               "needs": [
                 "step-05"
               ],
-              "action": "Fictional checkpoint: Open the updated schedule and confirm that only the Thursday visit appears.",
-              "proof": "Candidate evidence: Customer acknowledgement tied to the Thursday reference",
-              "scope": "original-private-context"
+              "action": "Customer opens projected schedule and acknowledges kept reference.",
+              "proof": "One matching visit, current choice/queue fingerprints, private acknowledgement. See replay.json original/evidence/step-06.",
+              "scope": "fiction-a"
             }
           ],
           "interruption": {
             "before": "step-04",
             "owner": "booking-clerk",
-            "condition": "The booking desk goes offline",
-            "recovery": "Set aside any conflicting entry and have the adviser reconfirm the latest choice before releasing a slot.",
-            "proof": "One pending release for Tuesday and no later change to Thursday"
+            "condition": "Booking desk offline; a note targets the kept appointment.",
+            "recovery": "Hold all releases, quarantine conflicting entry, compare reconnect snapshot to original history, obtain latest private customer confirmation, admit one pending release for the exact unwanted booking. Never apply the conflicting entry.",
+            "proof": "Current scoped choice, one pending release, unchanged kept booking and full prior change history."
           }
         },
         {
           "id": "transfer",
-          "title": "Transfer to fictional appointment desk",
+          "title": "Municipal counter — duplicate notices after moving locations",
           "classification": "fictional_simulation",
-          "trigger": "One mock branch appointment produces duplicate administrative reminders; reconcile the booking only.",
-          "outcome": "A reviewed local candidate addresses this trigger with an equivalent evidence route. Measurement: elapsed minutes from alternative report to reviewed candidate; original measure remains Count unwanted reminders still queued after the customer confirms the appointment.",
+          "trigger": "A resident moves a records-counter appointment between service locations; an offline replay duplicates the old reminder, while the new visit remains confirmed.",
+          "outcome": "Fictional latest confirmed visit counter-b at 2026-02-06T13:15:00-05:00 stays reserved; exactly one other slot released, 2 unwanted reminders cancelled, one correct queued notice and customer acknowledgement. No account details or financial decision.",
           "steps": [
             {
               "id": "step-01",
               "role": "bank-customer-adviser",
               "pattern_ref": "pattern:M01",
               "needs": [],
-              "action": "Apply the analogous checkpoint in fictional appointment desk: Record the two booking references and ask how many visits the customer intended.",
-              "proof": "Candidate evidence: One requested visit with two reminder references",
-              "scope": "alternate-private-context"
+              "action": "Record customer intent for one visit with all reported notice and booking references.",
+              "proof": "Fictional request count, same case and distinct notice IDs. See replay.json transfer/evidence/step-01.",
+              "scope": "fiction-b"
             },
             {
               "id": "step-02",
@@ -216,9 +230,9 @@
               "needs": [
                 "step-01"
               ],
-              "action": "Apply the analogous checkpoint in fictional appointment desk: Trace the Tuesday and Thursday references to the same rescheduling request.",
-              "proof": "Candidate evidence: One change record connecting the two visits",
-              "scope": "alternate-private-context"
+              "action": "Trace both held bookings to one exact rescheduling request.",
+              "proof": "Versioned history connecting two exact booking fingerprints. See replay.json transfer/evidence/step-02.",
+              "scope": "fiction-b"
             },
             {
               "id": "step-03",
@@ -227,9 +241,9 @@
               "needs": [
                 "step-02"
               ],
-              "action": "Apply the analogous checkpoint in fictional appointment desk: Ask the customer to confirm keeping Thursday and releasing Tuesday.",
-              "proof": "Candidate evidence: Private reply naming the visit to keep and the slot to release",
-              "scope": "alternate-private-context"
+              "action": "Obtain private confirmation naming which booking to keep/release.",
+              "proof": "Customer reply scoped to both exact versions; reconfirm after offline interruption. See replay.json transfer/evidence/step-03.",
+              "scope": "fiction-b"
             },
             {
               "id": "step-04",
@@ -238,9 +252,9 @@
               "needs": [
                 "step-03"
               ],
-              "action": "Apply the analogous checkpoint in fictional appointment desk: Release Tuesday’s slot under the confirmed request and retain its change history. Adapt the source item to the alternative trigger.",
-              "proof": "Candidate evidence: Tuesday available again with Thursday still reserved; explicit item and revision match required.",
-              "scope": "alternate-private-context"
+              "action": "Release only the slot named by latest reconfirmed choice after reconnect; preserve kept booking and history.",
+              "proof": "One exact pending release and receipt, unchanged kept booking and unrelated control. See replay.json transfer/evidence/step-04.",
+              "scope": "fiction-b"
             },
             {
               "id": "step-05",
@@ -249,9 +263,9 @@
               "needs": [
                 "step-04"
               ],
-              "action": "Apply the analogous checkpoint in fictional appointment desk: Remove the Tuesday reminder and verify one active notice against the Thursday booking.",
-              "proof": "Candidate evidence: Single queued notice with the correct branch, day and time",
-              "scope": "alternate-private-context"
+              "action": "Reconcile queue and verify one correct active notice, cancel other scoped entries only.",
+              "proof": "Exact notice IDs, branch/time and owner-local observation; unrelated queue unchanged. See replay.json transfer/evidence/step-05.",
+              "scope": "fiction-b"
             },
             {
               "id": "step-06",
@@ -260,34 +274,34 @@
               "needs": [
                 "step-05"
               ],
-              "action": "Apply the analogous checkpoint in fictional appointment desk: Open the updated schedule and confirm that only the Thursday visit appears.",
-              "proof": "Candidate evidence: Customer acknowledgement tied to the Thursday reference",
-              "scope": "alternate-private-context"
+              "action": "Customer opens projected schedule and acknowledges kept reference.",
+              "proof": "One matching visit, current choice/queue fingerprints, private acknowledgement. See replay.json transfer/evidence/step-06.",
+              "scope": "fiction-b"
             }
           ],
           "interruption": {
             "before": "step-04",
             "owner": "booking-clerk",
-            "condition": "The alternative record is not yet attributable to the correct item and revision. One mock branch appointment produces duplicate administrative reminders; reconcile the booking only.",
-            "recovery": "Adapt the source exception review to the alternate item: Set aside any conflicting entry and have the adviser reconfirm the latest choice before releasing a slot. Require a locally reviewed evidence reference, never an actual owner approval.",
-            "proof": "Alternate context review note identifying item, scope and version; One pending release for Tuesday and no later change to Thursday is the source analogy."
+            "condition": "Offline replay conflicts with current booking and the old location has two queued reminders.",
+            "recovery": "Hold all releases, quarantine conflicting entry, compare reconnect snapshot to original history, obtain latest private customer confirmation, admit one pending release for the exact unwanted booking. Never apply the conflicting entry.",
+            "proof": "Current scoped choice, one pending release, unchanged kept booking and full prior change history."
           }
         },
         {
           "id": "correction",
-          "title": "Correction and evidence withdrawal",
+          "title": "Satellite branch — customer reverses choice during hold",
           "classification": "fictional_simulation",
-          "trigger": "The booking desk is unavailable; suspend rematching until an authoritative appointment receipt returns.",
-          "outcome": "Affected candidate remains held until the revised evidence is verified. Unaffected completed checkpoints are retained. Measure: blocked decisions before/after review and time to revised evidence; source: Count unwanted reminders still queued after the customer confirms the appointment.",
+          "trigger": "The customer initially keeps Thursday but changes their mind during the offline hold and now requests Tuesday. A stale offline release targets Tuesday.",
+          "outcome": "Fictional latest confirmed visit branch-c at 2026-03-10T09:30:00-04:00 stays reserved; exactly one other slot released, 1 unwanted reminders cancelled, one correct queued notice and customer acknowledgement. No account details or financial decision.",
           "steps": [
             {
               "id": "step-01",
               "role": "bank-customer-adviser",
               "pattern_ref": "pattern:M01",
               "needs": [],
-              "action": "Re-review only the affected checkpoint: Record the two booking references and ask how many visits the customer intended.",
-              "proof": "Candidate evidence: One requested visit with two reminder references",
-              "scope": "correction-private-context"
+              "action": "Record customer intent for one visit with all reported notice and booking references.",
+              "proof": "Fictional request count, same case and distinct notice IDs. See replay.json correction/evidence/step-01.",
+              "scope": "fiction-c"
             },
             {
               "id": "step-02",
@@ -296,9 +310,9 @@
               "needs": [
                 "step-01"
               ],
-              "action": "Re-review only the affected checkpoint: Trace the Tuesday and Thursday references to the same rescheduling request.",
-              "proof": "Candidate evidence: One change record connecting the two visits",
-              "scope": "correction-private-context"
+              "action": "Trace both held bookings to one exact rescheduling request.",
+              "proof": "Versioned history connecting two exact booking fingerprints. See replay.json correction/evidence/step-02.",
+              "scope": "fiction-c"
             },
             {
               "id": "step-03",
@@ -307,9 +321,9 @@
               "needs": [
                 "step-02"
               ],
-              "action": "Re-review only the affected checkpoint: Ask the customer to confirm keeping Thursday and releasing Tuesday.",
-              "proof": "Candidate evidence: Private reply naming the visit to keep and the slot to release",
-              "scope": "correction-private-context"
+              "action": "Obtain private confirmation naming which booking to keep/release.",
+              "proof": "Customer reply scoped to both exact versions; reconfirm after offline interruption. See replay.json correction/evidence/step-03.",
+              "scope": "fiction-c"
             },
             {
               "id": "step-04",
@@ -318,9 +332,9 @@
               "needs": [
                 "step-03"
               ],
-              "action": "Re-review only the affected checkpoint: Release Tuesday’s slot under the confirmed request and retain its change history. Verify revised evidence before proposing the next action.",
-              "proof": "Candidate evidence: Tuesday available again with Thursday still reserved; explicit item and revision match required.",
-              "scope": "correction-private-context"
+              "action": "Release only the slot named by latest reconfirmed choice after reconnect; preserve kept booking and history.",
+              "proof": "One exact pending release and receipt, unchanged kept booking and unrelated control. See replay.json correction/evidence/step-04.",
+              "scope": "fiction-c"
             },
             {
               "id": "step-05",
@@ -329,9 +343,9 @@
               "needs": [
                 "step-04"
               ],
-              "action": "Re-review only the affected checkpoint: Remove the Tuesday reminder and verify one active notice against the Thursday booking.",
-              "proof": "Candidate evidence: Single queued notice with the correct branch, day and time",
-              "scope": "correction-private-context"
+              "action": "Reconcile queue and verify one correct active notice, cancel other scoped entries only.",
+              "proof": "Exact notice IDs, branch/time and owner-local observation; unrelated queue unchanged. See replay.json correction/evidence/step-05.",
+              "scope": "fiction-c"
             },
             {
               "id": "step-06",
@@ -340,17 +354,17 @@
               "needs": [
                 "step-05"
               ],
-              "action": "Re-review only the affected checkpoint: Open the updated schedule and confirm that only the Thursday visit appears.",
-              "proof": "Candidate evidence: Customer acknowledgement tied to the Thursday reference",
-              "scope": "correction-private-context"
+              "action": "Customer opens projected schedule and acknowledges kept reference.",
+              "proof": "One matching visit, current choice/queue fingerprints, private acknowledgement. See replay.json correction/evidence/step-06.",
+              "scope": "fiction-c"
             }
           ],
           "interruption": {
             "before": "step-04",
             "owner": "booking-clerk",
-            "condition": "The booking desk is unavailable; suspend rematching until an authoritative appointment receipt returns.",
-            "recovery": "Do not use withdrawn or ambiguous material; preserve permitted history and seek a current, correctly scoped owner-review proposal. Source analogue: Set aside any conflicting entry and have the adviser reconfirm the latest choice before releasing a slot.",
-            "proof": "Fictional replacement evidence token, source version and review note; original evidence type: One pending release for Tuesday and no later change to Thursday"
+            "condition": "Customer explicitly reverses choice during offline hold; stale release targets slot now requested.",
+            "recovery": "Hold all releases, quarantine conflicting entry, compare reconnect snapshot to original history, obtain latest private customer confirmation, admit one pending release for the exact unwanted booking. Never apply the conflicting entry.",
+            "proof": "Current scoped choice, one pending release, unchanged kept booking and full prior change history."
           }
         }
       ]
@@ -359,8 +373,8 @@
   "recipes": [
     {
       "id": "focused",
-      "title": "Focused role laboratory",
-      "summary": "Focused multi-actor laboratory in one bounded candidate model.",
+      "title": "Single-visit appointment reconciliation laboratory",
+      "summary": "One multi-role scheduling context; private confirmation and one current notice; no account records.",
       "worlds": [
         {
           "key": "lab",
@@ -377,8 +391,8 @@
     },
     {
       "id": "review-context",
-      "title": "Laboratory and separate review context",
-      "summary": "Independent local contexts with no native grant or shared private state.",
+      "title": "Independent booking and customer review contexts",
+      "summary": "Reuse model in separately scoped contexts, only explicitly authorized appointment receipt reference, not shared records.",
       "worlds": [
         {
           "key": "lab",
@@ -395,7 +409,7 @@
           "from": "review",
           "to": "lab",
           "type": "references",
-          "purpose": "Review may consume an owner-authorized publication receipt only; no private source access."
+          "purpose": "Only a separately authorized scoped scheduling receipt may be referenced; no account data, private reply or inferred access."
         }
       ],
       "parameters": [

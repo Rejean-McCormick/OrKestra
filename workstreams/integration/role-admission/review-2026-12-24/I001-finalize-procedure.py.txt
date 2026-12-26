@@ -1,0 +1,59 @@
+import json,zipfile,hashlib,io,collections,pathlib,platform,subprocess,sys
+P=pathlib.Path; out=P('deliver/workstreams/integration/role-admission')
+H=lambda x: hashlib.sha256(x).hexdigest()
+J=lambda x:json.loads(x)
+def dump(p,x):p.write_text(json.dumps(x,ensure_ascii=False,indent=2)+'\n',encoding='utf-8')
+m=J((out/'I001-reviewed-role-manifest.json').read_bytes())
+snap=zipfile.ZipFile('inputs/znapshot_OrKestra_12241344.zip'); prior=zipfile.ZipFile('inputs/OrKestra_Consolidated_118_Review_Candidates (1).zip'); new=zipfile.ZipFile('inputs/OrKestra_24_Review_Candidates_Consolidated.zip')
+ledger={v['assignment']:v for v in J(prior.read('CONSOLIDATION/ledger.json'))['assignments']}
+r93=next(x for x in J(new.read('manifest.json'))['common'] if x['assignment']=='R093'); quar=J(new.read('manifest.json'))['quarantined_files'][0]
+# Each archived predecessor recorded precisely; verify ledger artifact bytes against actual bundle.
+for v in m['roles']:
+ rid=v['assignment']; pre=v['path']+'/'
+ q=r93 if rid=='R093' else ledger[rid]
+ v['source_bundle_sha256']=m['input_archives'][v['source_bundle']]['sha256']
+ v['predecessor_submission']={'archive_name':q['source_archive'],'reported_archive_sha256':q['source_archive_sha256'],'original_inner_archive_bytes_not_available_separately':True,'artifact_bytes_verified_in_consolidated_bundle':True}
+ if rid!='R093':
+  for f in q['files']:
+   assert H(prior.read(pre+f['path']))==f['candidate_sha256'],(rid,f['path'])
+  r=J(snap.read(pre+'replay.json'))
+ else:
+  r=J(new.read('payload/common/'+pre+'replay.json'))
+  v['quarantined_checker_review']={'locator':quar['retained_as'],'sha256':quar['sha256'],'status':'reviewed_and_executed_in_isolated_scratch_only','actual_result':J((out/'r093-reviewed-replay.txt').read_bytes()),'exit_code':int(P('r093_exit').read_text()),'not_installed':True,'scope':'Only copy/json/pathlib imports; fixed adjacent pack.json and replay.json reads; pure local replay/projection, deepcopy mutations, asserts and stdout. No arbitrary path/network/subprocess or writes. Zip mapper alone cannot prove complete mapping; independent native mapping check compensates. Native decisions, rights and owner grants not established.'}
+ v['replay_local_execution']='pass_R093_reviewed_checker_only' if rid=='R093' else 'not_rerun_unreviewed_contributor_code'
+ v['fully_mapped_primary_scenarios']=sum(s['source_decisions_covered']==s['source_decisions_expected'] and all(t['pattern'] and t['needs'] and t['action_and_proof_present'] and t['scope_present'] for t in s['local_checks']) for s in v['scenario_checks'])
+ missing=set(s['scenario'] for s in v['scenario_checks'])-set(v['replay_case_identifiers'])
+ v['supplementary_replay_correlation']=[]
+ for target in sorted(missing):
+  explicit=[k for k,o in r.items() if isinstance(o,dict) and isinstance(o.get('scenario'),str) and o['scenario'].split('/')[-1]==target]
+  likely=[k for k,o in r.items() if isinstance(o,dict) and (k.endswith('_fixture') or k.endswith('_review'))]
+  v['supplementary_replay_correlation'].append({'scenario':target,'exact_json_object_keys':explicit,'unlabelled_possible_reference':[] if explicit else likely,'status':'explicit_supplementary_fixture' if explicit else 'manual_correlation_required'})
+ if missing:
+  v['gaps'].remove('replay_scenario_identifiers_need_review')
+  if any(x['status']=='manual_correlation_required' for x in v['supplementary_replay_correlation']):v['gaps'].append('supplementary_scenario_fixture_correlation_requires_review')
+  else:v['gaps'].append('supplementary_scenario_fixture_behavior_not_rerun')
+ if rid=='R084':v['local_actor_title_review']='D02 native Videographer is mapped to the same local ID videographer with extended display title Videographer / recording contributor. No permission inferred.'
+ v['gaps'].append('independent_full_replay_review_pending' if rid!='R093' else 'R093_domain_and_native_replay_pending')
+ # status reviewed means structural/metadata; gate remains blocked
+ v['review_scope']='source mapping, fixture identity, exact artifact/owner pins, core local preview and batched assembly; semantic/domain and rights not admitted'
+# Record all owner evidence read as immutable source bytes; detailed native operational contracts remain unresolved.
+catalog=J(snap.read('library/ecosystem/catalog.json')); used={e['capability_id'] for v in m['roles'] for e in v['model_bindings']}; sd=zipfile.ZipFile(next(P('inputs').glob('kOA_SMARTDUMP*')))
+owners=[]
+for c in catalog['components']:
+ if c['capability_id'] not in used:continue
+ raw=sd.read('smartdump/'+c['archive']); assert H(raw)==c['archive_sha256']
+ z=zipfile.ZipFile(io.BytesIO(raw)); docs=[]
+ for e in c['evidence']:
+  data=z.read(e['locator']); assert H(data)==e['sha256']; docs.append(e)
+ instructions=[]
+ for n in z.namelist():
+  if n in ('AGENTS.md','README.md','docs/ai/INDEX.md','docs/ai/AI_CONTEXT.md','docs/contract.md'):
+   instructions.append({'locator':n,'sha256':H(z.read(n))})
+ owners.append({'capability_id':c['capability_id'],'repository':c['repository'],'archive':c['archive'],'archive_sha256':c['archive_sha256'],'all_catalogue_evidence_verified':docs,'available_instruction_pins':instructions,'boundary':c['boundary'],'adopted_contract':None,'native_version_and_digest':None,'permission_granted':False,'receipt':None,'status':'blocked_native_owner_qualification','note':'Source bytes verified; not a complete review of every native owner contract or a qualification.'})
+dump(out/'bound-owner-register.json',owners)
+m['test_results']={'validate':{'exit':0,'log':'validate.json'},'python_unittest':{'exit':0,'count':42,'log':'python-tests.txt'},'node_tests':{'exit':0,'count':5,'log':'node-tests.txt'},'upstream_verifier':{'exit':0,'log':'upstream-verification.json'},'ecosystem_verifier':{'exit':0,'log':'ecosystem-verification.json'},'maintainer_review':{'exit':0,'log':'role-review-test.txt','primary_decision_mapping_count':595},'R093_isolated_reviewed_checker':{'exit':0,'log':'r093-reviewed-replay.txt','groups':61}}
+m['environment']={'python':platform.python_version(),'platform':platform.platform(),'node':subprocess.check_output(['node','--version'],text=True).strip(),'encoding':'UTF-8','native_services_contacted':False,'snapshot_current_installation_confirmed':False}
+m['summary']={'roles':100,'native_decisions':sum(len(v['source_decision_checks']) for v in m['roles']),'source_exceptions':len(m['roles']),'models':sum(v['model_count'] for v in m['roles']),'scenarios':sum(len(v['scenario_checks']) for v in m['roles']),'primary_scenarios_full_local_mapping':sum(v['fully_mapped_primary_scenarios'] for v in m['roles']),'bindings':sum(len(v['model_bindings']) for v in m['roles']),'owners_bound':len(owners),'preview_pass':sum(v['preview']['status']=='pass' for v in m['roles']),'supplementary_scenarios_explicit':sum(x['status']=='explicit_supplementary_fixture' for v in m['roles'] for x in v['supplementary_replay_correlation']),'supplementary_scenarios_manual_correlation':sum(x['status']=='manual_correlation_required' for v in m['roles'] for x in v['supplementary_replay_correlation']),'archive_only_assets':sum(len(v['archive_only_sha256']) for v in m['roles']),'quarantined_contributor_programs_or_patches_not_executed':sum(len(v['quarantined_executable_artifacts']) for v in m['roles']),'admitted':0}
+dump(out/'I001-reviewed-role-manifest.json',m)
+print(m['summary'])
+print('manual correlation', [v['assignment'] for v in m['roles'] if 'supplementary_scenario_fixture_correlation_requires_review' in v['gaps']])

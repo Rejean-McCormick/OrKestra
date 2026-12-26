@@ -4,7 +4,7 @@
   "version": "0.1.0",
   "status": "candidate_design_only",
   "title": "Farmer — Two buyers for one apple harvest",
-  "description": "Role laboratory for workflow:W091. Design-time candidate only; original roles, decision evidence, patterns and authority remain with their owners. The farmer can connect a change in the truck schedule to the promises made for each part of the harvest.",
+  "description": "Reusable fictional harvest allocation and traceability laboratory; source W091, separate buyer timing, label hold and verified recovery, two receipts, exact crate trace. No real pickup, transport or order authority.",
   "upstream_sha256": "b5185c6e79050a05210c9f7508c788d7708b186d7a8decb2b765a561a3228a8f",
   "source_refs": [
     "workflow:W091",
@@ -15,14 +15,21 @@
     "pattern:M53",
     "pattern:M59",
     "pattern:M41",
-    "workflow:W006"
+    "workflow:W006",
+    "workflow:W075",
+    "workflow:W076",
+    "workflow:W071",
+    "workflow:W072",
+    "workflow:W074",
+    "workflow:W060",
+    "workflow:W041"
   ],
   "source_records": [],
   "models": [
     {
       "id": "capability",
       "title": "Farmer capability: Two buyers for one apple harvest",
-      "summary": "Candidate local rehearsal boundary. The farmer can connect a change in the truck schedule to the promises made for each part of the harvest. Use a simulated pickup. Share each buyer’s own crate list and timing only. Keep other orders and contact details in the farm register.",
+      "summary": "Private farm harvest allocation, carrier timing revision, physical-label evidence review, separated buyer manifests, receipts and traceability. Use simulated pickup only.",
       "facets": {
         "spheres": [
           "professional",
@@ -54,7 +61,9 @@
           "id": "packing-lead",
           "title": "Packing lead",
           "workflow_refs": [
-            "workflow:W091"
+            "workflow:W091",
+            "workflow:W075",
+            "workflow:W076"
           ]
         },
         {
@@ -62,7 +71,32 @@
           "title": "Driver",
           "workflow_refs": [
             "workflow:W091",
-            "workflow:W006"
+            "workflow:W071",
+            "workflow:W072"
+          ]
+        },
+        {
+          "id": "carrier-dispatcher",
+          "title": "Carrier dispatcher (timing notice counterpart)",
+          "workflow_refs": [
+            "workflow:W091",
+            "workflow:W074"
+          ]
+        },
+        {
+          "id": "buyer-a",
+          "title": "Buyer A (school or institutional counterpart)",
+          "workflow_refs": [
+            "workflow:W091",
+            "workflow:W060"
+          ]
+        },
+        {
+          "id": "buyer-b",
+          "title": "Buyer B (farm shop or community counterpart)",
+          "workflow_refs": [
+            "workflow:W091",
+            "workflow:W041"
           ]
         }
       ],
@@ -75,41 +109,55 @@
         "pattern:M53",
         "pattern:M59",
         "pattern:M41",
-        "workflow:W006"
+        "workflow:W006",
+        "workflow:W075",
+        "workflow:W076",
+        "workflow:W071",
+        "workflow:W072",
+        "workflow:W074",
+        "workflow:W060",
+        "workflow:W041"
       ],
       "dossiers": [
         {
-          "id": "intake",
-          "title": "Intake and context",
+          "id": "allocation",
+          "title": "Harvest allocation and timing",
           "classification": "fictional",
-          "scope": "Original scenario only",
-          "question": "The carrier moves Friday’s pickup to noon. The school has ordered 12 crates from harvest H7 and the farm shop has ordered eight.",
+          "scope": "Private one-harvest register; buyer-specific timing",
+          "question": "Which distinct physical crates and current pickup notice satisfy the two orders?",
           "source_refs": [
-            "workflow:W091"
+            "workflow:W091",
+            "pattern:M12",
+            "pattern:M47"
           ],
           "freshness": "not_applicable",
           "review_on": null
         },
         {
-          "id": "review",
-          "title": "Exception evidence",
+          "id": "tag-recovery",
+          "title": "Held label and packing entry",
           "classification": "fictional",
-          "scope": "Affected checkpoint only",
-          "question": "The rain smudges a crate number — which reviewed evidence resolves this?",
+          "scope": "One held crate, independent unaffected packing group",
+          "question": "Which second tag and original packing entry uniquely identify the smudged crate?",
           "source_refs": [
-            "workflow:W091"
+            "workflow:W091",
+            "pattern:M21",
+            "pattern:M41",
+            "pattern:M23"
           ],
           "freshness": "not_applicable",
           "review_on": null
         },
         {
-          "id": "revision",
-          "title": "Correction candidate",
+          "id": "receipt-trace",
+          "title": "Reconciled pickup receipts",
           "classification": "fictional",
-          "scope": "Separate correction scenario",
-          "question": "A lot label is unreadable; keep that allocation pending while preserving distinct verified lots.",
+          "scope": "Private load plan and two dated receipts",
+          "question": "Does every crate have exactly one buyer and receipt; can the seeded random query resolve it?",
           "source_refs": [
-            "workflow:W091"
+            "workflow:W091",
+            "pattern:M53",
+            "pattern:M59"
           ],
           "freshness": "not_applicable",
           "review_on": null
@@ -118,19 +166,19 @@
       "scenarios": [
         {
           "id": "original",
-          "title": "Two buyers for one apple harvest",
+          "title": "School and farm shop",
           "classification": "fictional_simulation",
-          "trigger": "Fictional source-pattern rehearsal: The carrier moves Friday’s pickup to noon. The school has ordered 12 crates from harvest H7 and the farm shop has ordered eight.",
-          "outcome": "Expected fictional finish: Both buyers confirm the new arrangements and their own crate numbers. The farm can trace all 20 crates to H7. Measurement: Minutes needed to identify the buyer and pickup receipt for a crate selected at random.",
+          "trigger": "The carrier moves Friday pickup from 09:00 to noon; 12 school crates and eight farm-shop crates from H7.",
+          "outcome": "Both accept revised timing and own crate lists. One smudged label recovered; all 20 crates trace to H7 and exactly one receipt. Seeded random crate lookup takes 3 fictional minutes. Private other orders and buyer contacts remain in farm register.",
           "steps": [
             {
               "id": "step-01",
               "role": "farmer",
               "pattern_ref": "pattern:M12",
               "needs": [],
-              "action": "Fictional checkpoint: Record the noon pickup and assign crates 01–12 to the school and 13–20 to the shop.",
-              "proof": "Candidate evidence: A revised load plan links both orders to H7",
-              "scope": "original-private-context"
+              "action": "Record current carrier pickup 2031-06-06 minute 720; allocate 01–12 and 13–20 of H7.",
+              "proof": "replay.json / original / evidence / step-01",
+              "scope": "orchard-h7"
             },
             {
               "id": "step-02",
@@ -139,9 +187,9 @@
               "needs": [
                 "step-01"
               ],
-              "action": "Fictional checkpoint: Send each buyer its own crate range and obtain a reply about the revised timing.",
-              "proof": "Candidate evidence: Two private replies accept the revised arrangements",
-              "scope": "original-private-context"
+              "action": "Obtain two independent attributable replies accepting only own crate range and revised receiving window.",
+              "proof": "replay.json / original / evidence / step-02",
+              "scope": "orchard-h7"
             },
             {
               "id": "step-03",
@@ -150,9 +198,9 @@
               "needs": [
                 "step-01"
               ],
-              "action": "Fictional checkpoint: Group the crates by order and match each physical label to the H7 list.",
-              "proof": "Candidate evidence: Twelve school labels and eight shop labels on separate groups",
-              "scope": "original-private-context"
+              "action": "Reconcile 20 distinct initial physical labels with harvest packing entries and separate buyer groups.",
+              "proof": "replay.json / original / evidence / step-03",
+              "scope": "orchard-h7"
             },
             {
               "id": "step-04",
@@ -162,9 +210,9 @@
                 "step-02",
                 "step-03"
               ],
-              "action": "Fictional checkpoint: Compare the two replies with the labelled groups and give the driver separate manifests.",
-              "proof": "Candidate evidence: Two accepted manifests account for 20 distinct H7 crates",
-              "scope": "original-private-context"
+              "action": "After M41 hold recovery for crate 07, compare both replies with current legible groups; obtain driver acceptance of two manifests.",
+              "proof": "replay.json / original / evidence / step-04",
+              "scope": "orchard-h7"
             },
             {
               "id": "step-05",
@@ -173,9 +221,9 @@
               "needs": [
                 "step-04"
               ],
-              "action": "Fictional checkpoint: Obtain a receipt from each buyer listing the crate numbers actually received.",
-              "proof": "Candidate evidence: Two dated receipts with the school and shop ranges",
-              "scope": "original-private-context"
+              "action": "Collect two dated buyer-issued receipts for actual crate numbers.",
+              "proof": "replay.json / original / evidence / step-05",
+              "scope": "orchard-h7"
             },
             {
               "id": "step-06",
@@ -184,34 +232,34 @@
               "needs": [
                 "step-05"
               ],
-              "action": "Fictional checkpoint: Trace the receipts back to the load plan and close both orders when every crate matches.",
-              "proof": "Candidate evidence: All 20 crate numbers have one buyer and one receipt",
-              "scope": "original-private-context"
+              "action": "Cross-check all 20 distinct crate numbers against plan and unique receipts, close both orders and replay seeded lookup.",
+              "proof": "replay.json / original / evidence / step-06",
+              "scope": "orchard-h7"
             }
           ],
           "interruption": {
             "before": "step-04",
             "owner": "packing-lead",
-            "condition": "The rain smudges a crate number",
-            "recovery": "Keep the crate aside until the farmer can verify its packing record and issue a legible tag.",
-            "proof": "The replacement label identifies one H7 crate and its order"
+            "condition": "Rain smudges crate 07 after original packing verification.",
+            "recovery": "Packing lead holds affected crate apart; farmer matches its secondary tag to exactly one original packing entry, verifies harvest/order and issues replacement; packing lead confirms release. Preserve the two replies and unaffected labels.",
+            "proof": "replay.json / original / interruption / hold, verification, replacement, release, recovered_labels"
           }
         },
         {
           "id": "transfer",
-          "title": "Transfer to community produce cooperative",
+          "title": "Cooperative community harvest",
           "classification": "fictional_simulation",
-          "trigger": "Two recipients request the same fictional harvest lot; reconcile the documented allocation.",
-          "outcome": "A reviewed local candidate addresses this trigger with an equivalent evidence route. Measurement: elapsed minutes from alternative report to reviewed candidate; original measure remains Minutes needed to identify the buyer and pickup receipt for a crate selected at random.",
+          "trigger": "A fictional grower cooperative shares 14 H9 crates between a community kitchen (8) and a member distribution point (6). Pickup moves from 11:00 to 14:00; each group has its own receiving window. The member distribution point refuses its first receiving window because volunteers are unavailable.",
+          "outcome": "The community kitchen’s accepted reply remains intact while the member point accepts its later receiving window; the held crate is recovered from its own packing entry and two receipts trace all 14 crates. Seeded random crate lookup takes 4 fictional minutes. Private register and other buyer timing remain restricted.",
           "steps": [
             {
               "id": "step-01",
               "role": "farmer",
               "pattern_ref": "pattern:M12",
               "needs": [],
-              "action": "Apply the analogous checkpoint in community produce cooperative: Record the noon pickup and assign crates 01–12 to the school and 13–20 to the shop.",
-              "proof": "Candidate evidence: A revised load plan links both orders to H7",
-              "scope": "alternate-private-context"
+              "action": "Record current carrier pickup 2031-06-06 minute 840; allocate 01–08 and 09–14 of H9.",
+              "proof": "replay.json / transfer / evidence / step-01",
+              "scope": "cooperative-h9"
             },
             {
               "id": "step-02",
@@ -220,9 +268,9 @@
               "needs": [
                 "step-01"
               ],
-              "action": "Apply the analogous checkpoint in community produce cooperative: Send each buyer its own crate range and obtain a reply about the revised timing.",
-              "proof": "Candidate evidence: Two private replies accept the revised arrangements",
-              "scope": "alternate-private-context"
+              "action": "Keep the kitchen’s accepted reply; retain the member point’s first refused receiving window and obtain an explicitly superseding current acceptance for the later window.",
+              "proof": "replay.json / transfer / evidence / step-02",
+              "scope": "cooperative-h9"
             },
             {
               "id": "step-03",
@@ -231,9 +279,9 @@
               "needs": [
                 "step-01"
               ],
-              "action": "Apply the analogous checkpoint in community produce cooperative: Group the crates by order and match each physical label to the H7 list.",
-              "proof": "Candidate evidence: Twelve school labels and eight shop labels on separate groups",
-              "scope": "alternate-private-context"
+              "action": "Reconcile 14 distinct initial physical labels with harvest packing entries and separate buyer groups.",
+              "proof": "replay.json / transfer / evidence / step-03",
+              "scope": "cooperative-h9"
             },
             {
               "id": "step-04",
@@ -243,9 +291,9 @@
                 "step-02",
                 "step-03"
               ],
-              "action": "Apply the analogous checkpoint in community produce cooperative: Compare the two replies with the labelled groups and give the driver separate manifests. Adapt the source item to the alternative trigger.",
-              "proof": "Candidate evidence: Two accepted manifests account for 20 distinct H7 crates; explicit item and revision match required.",
-              "scope": "alternate-private-context"
+              "action": "After M41 hold recovery for crate 11, compare both replies with current legible groups; obtain driver acceptance of two manifests.",
+              "proof": "replay.json / transfer / evidence / step-04",
+              "scope": "cooperative-h9"
             },
             {
               "id": "step-05",
@@ -254,9 +302,9 @@
               "needs": [
                 "step-04"
               ],
-              "action": "Apply the analogous checkpoint in community produce cooperative: Obtain a receipt from each buyer listing the crate numbers actually received.",
-              "proof": "Candidate evidence: Two dated receipts with the school and shop ranges",
-              "scope": "alternate-private-context"
+              "action": "Collect two dated buyer-issued receipts for actual crate numbers.",
+              "proof": "replay.json / transfer / evidence / step-05",
+              "scope": "cooperative-h9"
             },
             {
               "id": "step-06",
@@ -265,34 +313,34 @@
               "needs": [
                 "step-05"
               ],
-              "action": "Apply the analogous checkpoint in community produce cooperative: Trace the receipts back to the load plan and close both orders when every crate matches.",
-              "proof": "Candidate evidence: All 20 crate numbers have one buyer and one receipt",
-              "scope": "alternate-private-context"
+              "action": "Cross-check all 14 distinct crate numbers against plan and unique receipts, close both orders and replay seeded lookup.",
+              "proof": "replay.json / transfer / evidence / step-06",
+              "scope": "cooperative-h9"
             }
           ],
           "interruption": {
             "before": "step-04",
             "owner": "packing-lead",
-            "condition": "The alternative record is not yet attributable to the correct item and revision. Two recipients request the same fictional harvest lot; reconcile the documented allocation.",
-            "recovery": "Adapt the source exception review to the alternate item: Keep the crate aside until the farmer can verify its packing record and issue a legible tag. Require a locally reviewed evidence reference, never an actual owner approval.",
-            "proof": "Alternate context review note identifying item, scope and version; The replacement label identifies one H7 crate and its order is the source analogy."
+            "condition": "Rain smudges crate 11 after original packing verification.",
+            "recovery": "Packing lead holds affected crate apart; farmer matches its secondary tag to exactly one original packing entry, verifies harvest/order and issues replacement; packing lead confirms release. Preserve the two replies and unaffected labels.",
+            "proof": "replay.json / transfer / interruption / hold, verification, replacement, release, recovered_labels"
           }
         },
         {
           "id": "correction",
-          "title": "Correction and evidence withdrawal",
+          "title": "Receipt correction after label hold",
           "classification": "fictional_simulation",
-          "trigger": "A lot label is unreadable; keep that allocation pending while preserving distinct verified lots.",
-          "outcome": "Affected candidate remains held until the revised evidence is verified. Unaffected completed checkpoints are retained. Measure: blocked decisions before/after review and time to revised evidence; source: Minutes needed to identify the buyer and pickup receipt for a crate selected at random.",
+          "trigger": "A fictional two-buyer harvest H11 has 10 crates for an after-school programme and seven for a farm shop. Pickup moves from 10:00 to 13:00; a smudged tag is recovered, then the second buyer receipt lists a crate belonging to the first buyer.",
+          "outcome": "Reject the disputed receipt, keep the first buyer receipt and unaffected labels, obtain the second buyer’s attributed corrected receipt; close only when all 17 crates match. Seeded random crate lookup takes 5 fictional minutes. Private other orders and buyer contacts remain in farm register.",
           "steps": [
             {
               "id": "step-01",
               "role": "farmer",
               "pattern_ref": "pattern:M12",
               "needs": [],
-              "action": "Re-review only the affected checkpoint: Record the noon pickup and assign crates 01–12 to the school and 13–20 to the shop.",
-              "proof": "Candidate evidence: A revised load plan links both orders to H7",
-              "scope": "correction-private-context"
+              "action": "Record current carrier pickup 2031-06-06 minute 780; allocate 01–10 and 11–17 of H11.",
+              "proof": "replay.json / correction / evidence / step-01",
+              "scope": "orchard-h11"
             },
             {
               "id": "step-02",
@@ -301,9 +349,9 @@
               "needs": [
                 "step-01"
               ],
-              "action": "Re-review only the affected checkpoint: Send each buyer its own crate range and obtain a reply about the revised timing.",
-              "proof": "Candidate evidence: Two private replies accept the revised arrangements",
-              "scope": "correction-private-context"
+              "action": "Obtain two independent attributable replies accepting only own crate range and revised receiving window.",
+              "proof": "replay.json / correction / evidence / step-02",
+              "scope": "orchard-h11"
             },
             {
               "id": "step-03",
@@ -312,9 +360,9 @@
               "needs": [
                 "step-01"
               ],
-              "action": "Re-review only the affected checkpoint: Group the crates by order and match each physical label to the H7 list.",
-              "proof": "Candidate evidence: Twelve school labels and eight shop labels on separate groups",
-              "scope": "correction-private-context"
+              "action": "Reconcile 17 distinct initial physical labels with harvest packing entries and separate buyer groups.",
+              "proof": "replay.json / correction / evidence / step-03",
+              "scope": "orchard-h11"
             },
             {
               "id": "step-04",
@@ -324,9 +372,9 @@
                 "step-02",
                 "step-03"
               ],
-              "action": "Re-review only the affected checkpoint: Compare the two replies with the labelled groups and give the driver separate manifests. Verify revised evidence before proposing the next action.",
-              "proof": "Candidate evidence: Two accepted manifests account for 20 distinct H7 crates; explicit item and revision match required.",
-              "scope": "correction-private-context"
+              "action": "After M41 hold recovery for crate 15, compare both replies with current legible groups; obtain driver acceptance of two manifests.",
+              "proof": "replay.json / correction / evidence / step-04",
+              "scope": "orchard-h11"
             },
             {
               "id": "step-05",
@@ -335,9 +383,9 @@
               "needs": [
                 "step-04"
               ],
-              "action": "Re-review only the affected checkpoint: Obtain a receipt from each buyer listing the crate numbers actually received.",
-              "proof": "Candidate evidence: Two dated receipts with the school and shop ranges",
-              "scope": "correction-private-context"
+              "action": "Collect two dated buyer-issued receipts for actual crate numbers. Reject mismatched second receipt and obtain an explicitly superseding correction.",
+              "proof": "replay.json / correction / evidence / step-05",
+              "scope": "orchard-h11"
             },
             {
               "id": "step-06",
@@ -346,17 +394,164 @@
               "needs": [
                 "step-05"
               ],
-              "action": "Re-review only the affected checkpoint: Trace the receipts back to the load plan and close both orders when every crate matches.",
-              "proof": "Candidate evidence: All 20 crate numbers have one buyer and one receipt",
-              "scope": "correction-private-context"
+              "action": "Cross-check all 17 distinct crate numbers against plan and unique receipts, close both orders and replay seeded lookup.",
+              "proof": "replay.json / correction / evidence / step-06",
+              "scope": "orchard-h11"
             }
           ],
           "interruption": {
             "before": "step-04",
             "owner": "packing-lead",
-            "condition": "A lot label is unreadable; keep that allocation pending while preserving distinct verified lots.",
-            "recovery": "Do not use withdrawn or ambiguous material; preserve permitted history and seek a current, correctly scoped owner-review proposal. Source analogue: Keep the crate aside until the farmer can verify its packing record and issue a legible tag.",
-            "proof": "Fictional replacement evidence token, source version and review note; original evidence type: The replacement label identifies one H7 crate and its order"
+            "condition": "Rain smudges crate 15 after original packing verification.",
+            "recovery": "Packing lead holds affected crate apart; farmer matches its secondary tag to exactly one original packing entry, verifies harvest/order and issues replacement; packing lead confirms release. Preserve the two replies and unaffected labels.",
+            "proof": "replay.json / correction / interruption / hold, verification, replacement, release, recovered_labels"
+          }
+        }
+      ]
+    },
+    {
+      "id": "buyer-handoff",
+      "title": "Buyer-specific crate and timing handoff",
+      "summary": "Independent review of explicitly prepared buyer-specific crate list and timing candidate; no shared private farm register, no messages, authorization, receipt or effect.",
+      "facets": {
+        "spheres": [
+          "professional",
+          "knowledge"
+        ],
+        "scales": [
+          "organization",
+          "team"
+        ],
+        "domains": [
+          "specialist-services"
+        ],
+        "capabilities": [
+          "coordinate",
+          "verify",
+          "correct",
+          "follow"
+        ]
+      },
+      "roles": [
+        {
+          "id": "farmer",
+          "title": "Farmer",
+          "workflow_refs": [
+            "workflow:W091"
+          ]
+        },
+        {
+          "id": "packing-lead",
+          "title": "Packing lead",
+          "workflow_refs": [
+            "workflow:W091",
+            "workflow:W075",
+            "workflow:W076"
+          ]
+        },
+        {
+          "id": "driver",
+          "title": "Driver",
+          "workflow_refs": [
+            "workflow:W091",
+            "workflow:W071",
+            "workflow:W072"
+          ]
+        },
+        {
+          "id": "carrier-dispatcher",
+          "title": "Carrier dispatcher (timing notice counterpart)",
+          "workflow_refs": [
+            "workflow:W091",
+            "workflow:W074"
+          ]
+        },
+        {
+          "id": "buyer-a",
+          "title": "Buyer A (school or institutional counterpart)",
+          "workflow_refs": [
+            "workflow:W091",
+            "workflow:W060"
+          ]
+        },
+        {
+          "id": "buyer-b",
+          "title": "Buyer B (farm shop or community counterpart)",
+          "workflow_refs": [
+            "workflow:W091",
+            "workflow:W041"
+          ]
+        }
+      ],
+      "source_refs": [
+        "workflow:W091",
+        "pattern:M12",
+        "pattern:M47",
+        "pattern:M21",
+        "pattern:M23",
+        "pattern:M53",
+        "pattern:M59",
+        "pattern:M41",
+        "workflow:W006",
+        "workflow:W075",
+        "workflow:W076",
+        "workflow:W071",
+        "workflow:W072",
+        "workflow:W074",
+        "workflow:W060",
+        "workflow:W041"
+      ],
+      "dossiers": [
+        {
+          "id": "buyer-projection",
+          "title": "Buyer-specific disclosure review",
+          "classification": "fictional",
+          "scope": "Only own crate list and timing, separately prepared scope",
+          "question": "Does the reviewed candidate concern this exact buyer and no other orders or contacts?",
+          "source_refs": [
+            "workflow:W091",
+            "pattern:M12",
+            "pattern:M47"
+          ],
+          "freshness": "not_applicable",
+          "review_on": null
+        }
+      ],
+      "scenarios": [
+        {
+          "id": "buyer-review",
+          "title": "Review one buyer’s own list and timing",
+          "classification": "fictional_simulation",
+          "trigger": "Separate fictional review receives a prepared candidate, not access to the farm register.",
+          "outcome": "Reviewable buyer-specific list and timing only; no native permission or transmission.",
+          "steps": [
+            {
+              "id": "review-list",
+              "role": "farmer",
+              "pattern_ref": "pattern:M12",
+              "needs": [],
+              "action": "Inspect explicitly prepared own crate list and timing.",
+              "proof": "replay.json / handoff_review / candidate",
+              "scope": "orchard-h7-review"
+            },
+            {
+              "id": "review-reply",
+              "role": "buyer-a",
+              "pattern_ref": "pattern:M47",
+              "needs": [
+                "review-list"
+              ],
+              "action": "Check exact recipient scope and reviewed terms; no real acceptance.",
+              "proof": "replay.json / handoff_review / expected_after_review",
+              "scope": "orchard-h7-review"
+            }
+          ],
+          "interruption": {
+            "before": "review-reply",
+            "owner": "farmer",
+            "condition": "Recipient scope has not been reviewed.",
+            "recovery": "Check exact recipient and review scope; permit only reviewed fictional candidate, never real transmission.",
+            "proof": "replay.json / handoff_review"
           }
         }
       ]
@@ -365,8 +560,8 @@
   "recipes": [
     {
       "id": "focused",
-      "title": "Focused role laboratory",
-      "summary": "Focused multi-actor laboratory in one bounded candidate model.",
+      "title": "Focused harvest allocation lab",
+      "summary": "One bounded private multi-role rehearsal.",
       "worlds": [
         {
           "key": "lab",
@@ -383,8 +578,8 @@
     },
     {
       "id": "review-context",
-      "title": "Laboratory and separate review context",
-      "summary": "Independent local contexts with no native grant or shared private state.",
+      "title": "Harvest and buyer-specific handoff review",
+      "summary": "Separate scoped local model previews; no shared private records.",
       "worlds": [
         {
           "key": "lab",
@@ -392,7 +587,7 @@
         },
         {
           "key": "review",
-          "model": "capability"
+          "model": "buyer-handoff"
         }
       ],
       "default_world": "lab",
@@ -401,7 +596,7 @@
           "from": "review",
           "to": "lab",
           "type": "references",
-          "purpose": "Review may consume an owner-authorized publication receipt only; no private source access."
+          "purpose": "Reference a separately prepared owner-reviewed candidate only; no native edge, private register access, data sharing or authorization."
         }
       ],
       "parameters": [

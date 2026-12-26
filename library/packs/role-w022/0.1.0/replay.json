@@ -71,102 +71,307 @@
     "owner": "intake-coordinator",
     "condition": "The booking desk moved",
     "recovery": "Request the desk’s current extension and replace the old one on the call plan.",
-    "proof": "Working extension verified by the booking desk"
+    "proof": "Working extension verified by the booking desk",
+    "source_action": "Check the extension on the receipt against the current desk directory."
   },
   "success_measure": "Days from the referral receipt to the patient confirming who will call and when.",
   "privacy_boundary": "Use the referral number for scheduling. Keep the reason for referral in the restricted record.",
   "initial": {
-    "scope": "fiction-a",
     "completed": [],
-    "native_effect": false
-  },
-  "projection": {
-    "private": {
-      "source_note": "SYNTHETIC-PRIVATE-W022",
-      "restricted_receipt": "SYNTHETIC-OWNER-REVIEW-ONLY"
-    },
-    "allowed_candidate_fields": [
-      "case_ref",
-      "review_status"
-    ],
-    "candidate": {
-      "case_ref": "FICTION-W022",
-      "review_status": "candidate only"
-    },
-    "public_release_authorized": false
+    "native_effect": false,
+    "permission_granted": false
   },
   "scenarios": [
     {
       "scenario": "original",
-      "trigger": "Fictional source-pattern rehearsal: A patient has a referral receipt for the hearing clinic but cannot tell which office will call about a booking.",
-      "outcome": "Expected fictional finish: The patient identifies the booking contact and date for the next call. The family practice has a named follow-up owner. Measurement: Days from the referral receipt to the patient confirming who will call and when.",
-      "evidence": {
+      "classification": "fictional_simulation",
+      "scope": "fiction-h62-a",
+      "referral_ref": "H62",
+      "principals": {
+        "family-physician": "fiction-h62-a:family-physician",
+        "intake-coordinator": "fiction-h62-a:intake-coordinator",
+        "patient": "fiction-h62-a:patient",
+        "practice-contact": "fiction-h62-a:practice-contact"
+      },
+      "initial": {
+        "completed": [],
+        "receipt_date": "2030-01-02",
+        "destination_service": "Fictional hearing-clinic booking service",
+        "native_effect": false
+      },
+      "trigger": "A fictional patient has a hearing-clinic referral receipt H62 but cannot tell which office will call about a booking.",
+      "outcome": "Patient reads back fictional booking desk B, expected next call 2030-01-08 and practice follow-up contact A on 2030-01-05. Three days after receipt; scheduling confirmation only.",
+      "evidence_before_interruption": {
         "step-01": {
-          "token": "FIXTURE-W022-original-step-01",
-          "scope": "fiction-a",
-          "version": "fixture-v1",
-          "claim": "Candidate evidence: H62 linked to the hearing clinic receipt",
-          "guard_reviewed": true,
-          "fictional": true
+          "fictional": true,
+          "scope": "fiction-h62-a",
+          "referral_ref": "H62",
+          "role": "family-physician",
+          "principal": "fiction-h62-a:family-physician",
+          "evidence_revision": 1,
+          "confirmed": false,
+          "payload": {
+            "receipt": {
+              "path": "fixtures/original-receipt.json",
+              "sha256": "37e994dd61ac3ee75845d68722eaeff8d20c099c45f9265b8583b8ce7566b8b5"
+            },
+            "matched_receipt_date": "2030-01-02",
+            "matched_destination": "Fictional hearing-clinic booking service"
+          }
         },
         "step-02": {
-          "token": "FIXTURE-W022-original-step-02",
-          "scope": "fiction-a",
-          "version": "fixture-v1",
-          "claim": "Candidate evidence: Intake acknowledgement with booking desk and call date",
-          "guard_reviewed": true,
-          "fictional": true
+          "fictional": true,
+          "scope": "fiction-h62-a",
+          "referral_ref": "H62",
+          "role": "intake-coordinator",
+          "principal": "fiction-h62-a:intake-coordinator",
+          "evidence_revision": 1,
+          "confirmed": false,
+          "payload": {
+            "acknowledgment": {
+              "path": "fixtures/original-intake-r1.json",
+              "sha256": "b5b0cf375e3f00d9f3b88fb563672fea198cef695e958d1e0d4254dcec7c8ee2"
+            },
+            "withdrawn": false
+          }
         },
         "step-03": {
-          "token": "FIXTURE-W022-original-step-03",
-          "scope": "fiction-a",
-          "version": "fixture-v1",
-          "claim": "Candidate evidence: Callback choice and permission recorded for H62",
-          "guard_reviewed": true,
-          "fictional": true
-        },
-        "step-04": {
-          "token": "FIXTURE-W022-original-step-04",
-          "scope": "fiction-a",
-          "version": "fixture-v1",
-          "claim": "Candidate evidence: Call plan with a practice contact and permitted channel",
-          "guard_reviewed": true,
-          "fictional": true
-        },
-        "step-05": {
-          "token": "FIXTURE-W022-original-step-05",
-          "scope": "fiction-a",
-          "version": "fixture-v1",
-          "claim": "Candidate evidence: Patient confirmation of both contacts and the expected date",
-          "guard_reviewed": true,
-          "fictional": true
+          "fictional": true,
+          "scope": "fiction-h62-a",
+          "referral_ref": "H62",
+          "role": "patient",
+          "principal": "fiction-h62-a:patient",
+          "evidence_revision": 1,
+          "confirmed": true,
+          "payload": {
+            "callback_choice": {
+              "path": "fixtures/original-callback-r1.json",
+              "sha256": "65aef7d56043d5f6795813e140f9a2bd6836d318b28b3cb298cfe68a4f440e26"
+            },
+            "revoked": false
+          }
         }
       },
       "interruption": {
         "before": "step-04",
+        "pattern": "M38",
         "owner": "intake-coordinator",
-        "condition": "The booking desk moved",
-        "recovery": "Request the desk’s current extension and replace the old one on the call plan.",
-        "proof": "Working extension verified by the booking desk",
-        "recovery_evidence": {
-          "token": "FIXTURE-W022-original-RECOVERY",
-          "scope": "fiction-a",
-          "version": "fixture-v2",
-          "claim": "Working extension verified by the booking desk",
-          "reviewed": true,
-          "fictional": true
-        }
-      },
-      "expected_before_recovery": {
-        "blocked": [
-          "step-04",
-          "step-05"
-        ],
-        "retained": [
+        "condition": "The booking desk has moved; the original extension token is retired and the prior route acknowledgement cannot be relied on.",
+        "recovery": "Ask the assigned intake coordinator to obtain the current extension verified by the booking desk. Retain the patient’s explicit callback choice and no-message preference, replace the old routing information, agree a date and identify a named fictional practice contact.",
+        "held_evidence": {
+          "step-01": {
+            "fictional": true,
+            "scope": "fiction-h62-a",
+            "referral_ref": "H62",
+            "role": "family-physician",
+            "principal": "fiction-h62-a:family-physician",
+            "evidence_revision": 1,
+            "confirmed": false,
+            "payload": {
+              "receipt": {
+                "path": "fixtures/original-receipt.json",
+                "sha256": "37e994dd61ac3ee75845d68722eaeff8d20c099c45f9265b8583b8ce7566b8b5"
+              },
+              "matched_receipt_date": "2030-01-02",
+              "matched_destination": "Fictional hearing-clinic booking service"
+            }
+          },
+          "step-02": {
+            "fictional": true,
+            "scope": "fiction-h62-a",
+            "referral_ref": "H62",
+            "role": "intake-coordinator",
+            "principal": "fiction-h62-a:intake-coordinator",
+            "evidence_revision": 1,
+            "confirmed": false,
+            "payload": {
+              "acknowledgment": {
+                "path": "fixtures/original-intake-r1.json",
+                "sha256": "b5b0cf375e3f00d9f3b88fb563672fea198cef695e958d1e0d4254dcec7c8ee2"
+              },
+              "withdrawn": true
+            }
+          },
+          "step-03": {
+            "fictional": true,
+            "scope": "fiction-h62-a",
+            "referral_ref": "H62",
+            "role": "patient",
+            "principal": "fiction-h62-a:patient",
+            "evidence_revision": 1,
+            "confirmed": true,
+            "payload": {
+              "callback_choice": {
+                "path": "fixtures/original-callback-r1.json",
+                "sha256": "65aef7d56043d5f6795813e140f9a2bd6836d318b28b3cb298cfe68a4f440e26"
+              },
+              "revoked": false
+            }
+          }
+        },
+        "expected_historical": [
           "step-01",
           "step-02",
           "step-03"
+        ],
+        "expected_current": [
+          "step-01",
+          "step-03"
+        ],
+        "expected_blocked": [
+          "step-02",
+          "step-04",
+          "step-05"
         ]
+      },
+      "recovery": {
+        "desk_verification": {
+          "classification": "fictional_desk_verification",
+          "scope": "fiction-h62-a",
+          "referral_ref": "H62",
+          "intake_acknowledgment": {
+            "path": "fixtures/original-intake-r2.json",
+            "sha256": "07339b48ed2f7db851460f9f7f8032fce4978ff846970a9bc9b815e6edc6ba12"
+          },
+          "ack_revision": 2,
+          "desk": "Fictional booking desk B",
+          "extension_token": "MOCK-EXT-CURRENT-B",
+          "verified_by": "fiction-h62-a:intake-coordinator",
+          "booking_desk_verified_fixture": true,
+          "actual_call_made": false
+        },
+        "intake_revision": 2,
+        "consent_revision": 1,
+        "previous_route_withdrawn_fixture": true,
+        "previous_consent_revoked_fixture": false,
+        "fallback_acceptance": {
+          "classification": "fictional_followup_acceptance",
+          "scope": "fiction-h62-a",
+          "referral_ref": "H62",
+          "principal": "fiction-h62-a:practice-contact",
+          "display_contact": "Fictional practice follow-up contact A",
+          "accepted_fixture": true,
+          "plan_revision": 1,
+          "responsibility": "follow-up-if-call-missed"
+        }
+      },
+      "evidence": {
+        "step-01": {
+          "fictional": true,
+          "scope": "fiction-h62-a",
+          "referral_ref": "H62",
+          "role": "family-physician",
+          "principal": "fiction-h62-a:family-physician",
+          "evidence_revision": 1,
+          "confirmed": false,
+          "payload": {
+            "receipt": {
+              "path": "fixtures/original-receipt.json",
+              "sha256": "37e994dd61ac3ee75845d68722eaeff8d20c099c45f9265b8583b8ce7566b8b5"
+            },
+            "matched_receipt_date": "2030-01-02",
+            "matched_destination": "Fictional hearing-clinic booking service"
+          }
+        },
+        "step-02": {
+          "fictional": true,
+          "scope": "fiction-h62-a",
+          "referral_ref": "H62",
+          "role": "intake-coordinator",
+          "principal": "fiction-h62-a:intake-coordinator",
+          "evidence_revision": 2,
+          "confirmed": false,
+          "payload": {
+            "acknowledgment": {
+              "path": "fixtures/original-intake-r2.json",
+              "sha256": "07339b48ed2f7db851460f9f7f8032fce4978ff846970a9bc9b815e6edc6ba12"
+            },
+            "withdrawn": false
+          }
+        },
+        "step-03": {
+          "fictional": true,
+          "scope": "fiction-h62-a",
+          "referral_ref": "H62",
+          "role": "patient",
+          "principal": "fiction-h62-a:patient",
+          "evidence_revision": 1,
+          "confirmed": true,
+          "payload": {
+            "callback_choice": {
+              "path": "fixtures/original-callback-r1.json",
+              "sha256": "65aef7d56043d5f6795813e140f9a2bd6836d318b28b3cb298cfe68a4f440e26"
+            },
+            "revoked": false
+          }
+        },
+        "step-04": {
+          "fictional": true,
+          "scope": "fiction-h62-a",
+          "referral_ref": "H62",
+          "role": "family-physician",
+          "principal": "fiction-h62-a:family-physician",
+          "evidence_revision": 1,
+          "confirmed": false,
+          "payload": {
+            "call_plan": {
+              "path": "fixtures/original-call-plan.json",
+              "sha256": "5b2b251ef0ee7e768ae04755b111080c6170a6f831927f695a5f3f3a5444433c"
+            },
+            "desk_verification": {
+              "classification": "fictional_desk_verification",
+              "scope": "fiction-h62-a",
+              "referral_ref": "H62",
+              "intake_acknowledgment": {
+                "path": "fixtures/original-intake-r2.json",
+                "sha256": "07339b48ed2f7db851460f9f7f8032fce4978ff846970a9bc9b815e6edc6ba12"
+              },
+              "ack_revision": 2,
+              "desk": "Fictional booking desk B",
+              "extension_token": "MOCK-EXT-CURRENT-B",
+              "verified_by": "fiction-h62-a:intake-coordinator",
+              "booking_desk_verified_fixture": true,
+              "actual_call_made": false
+            },
+            "followup_acceptance": {
+              "classification": "fictional_followup_acceptance",
+              "scope": "fiction-h62-a",
+              "referral_ref": "H62",
+              "principal": "fiction-h62-a:practice-contact",
+              "display_contact": "Fictional practice follow-up contact A",
+              "accepted_fixture": true,
+              "plan_revision": 1,
+              "responsibility": "follow-up-if-call-missed"
+            },
+            "no_call_or_booking_effect": true
+          }
+        },
+        "step-05": {
+          "fictional": true,
+          "scope": "fiction-h62-a",
+          "referral_ref": "H62",
+          "role": "patient",
+          "principal": "fiction-h62-a:patient",
+          "evidence_revision": 1,
+          "confirmed": true,
+          "payload": {
+            "call_plan": {
+              "path": "fixtures/original-call-plan.json",
+              "sha256": "5b2b251ef0ee7e768ae04755b111080c6170a6f831927f695a5f3f3a5444433c"
+            },
+            "readback": {
+              "desk": "Fictional booking desk B",
+              "extension_token": "MOCK-EXT-CURRENT-B",
+              "expected_call_date": "2030-01-08",
+              "followup_contact": "Fictional practice follow-up contact A",
+              "channel_token": "private-callback-A",
+              "allow_message": false
+            },
+            "confirmation_date": "2030-01-05",
+            "accepted_fixture": true,
+            "actual_call_or_booking_confirmed": false
+          }
+        }
       },
       "expected_after_recovery": {
         "completed": [
@@ -176,86 +381,299 @@
           "step-04",
           "step-05"
         ],
+        "days_from_referral_receipt_to_confirmation": 3,
+        "desk": "Fictional booking desk B",
+        "expected_call_date": "2030-01-08",
+        "followup_contact": "Fictional practice follow-up contact A",
         "native_effect": false
       },
-      "expected_negative_cases": [
-        "wrong_scope",
-        "missing_guard_evidence",
-        "missing_recovery",
-        "stale_version"
-      ]
+      "projection_policy": {
+        "scope": "fiction-h62-a",
+        "referral_ref": "H62",
+        "plan_revision": 1,
+        "grants": [
+          {
+            "principal": "fiction-h62-a:family-physician",
+            "audience": "practice-coordination",
+            "allowed": true
+          },
+          {
+            "principal": "fiction-h62-a:intake-coordinator",
+            "audience": "intake-scheduling",
+            "allowed": true
+          },
+          {
+            "principal": "fiction-h62-a:patient",
+            "audience": "own-plan",
+            "allowed": true
+          },
+          {
+            "principal": "fiction-h62-a:practice-contact",
+            "audience": "missed-call-followup",
+            "allowed": true
+          }
+        ],
+        "public_authorized": false
+      },
+      "restricted_exclusion_canary": "SYNTHETIC-EXCLUDED-MARKER-NOT-A-REFERRAL-REASON"
     },
     {
       "scenario": "transfer",
-      "trigger": "An administrative callback request lacks a receipt after a transfer between desks.",
-      "outcome": "A reviewed local candidate addresses this trigger with an equivalent evidence route. Measurement: elapsed minutes from alternative report to reviewed candidate; original measure remains Days from the referral receipt to the patient confirming who will call and when.",
-      "evidence": {
+      "classification": "fictional_simulation",
+      "scope": "fiction-community-b",
+      "referral_ref": "SERVICE-B22",
+      "principals": {
+        "family-physician": "fiction-community-b:family-physician",
+        "intake-coordinator": "fiction-community-b:intake-coordinator",
+        "patient": "fiction-community-b:patient",
+        "practice-contact": "fiction-community-b:practice-contact"
+      },
+      "initial": {
+        "completed": [],
+        "receipt_date": "2030-02-10",
+        "destination_service": "Fictional community service counter",
+        "native_effect": false
+      },
+      "trigger": "A non-clinical community service requester has a counter receipt after a transfer but no receiving-desk acknowledgment or callback date. They choose a private callback and allow a generic callback message only.",
+      "outcome": "The requester reads back the confirmed desk, 2030-02-18 next call and service follow-up contact B on 2030-02-15. Five days from initial receipt. No real message or booking is created.",
+      "evidence_before_interruption": {
         "step-01": {
-          "token": "FIXTURE-W022-transfer-step-01",
-          "scope": "fiction-a",
-          "version": "fixture-v1",
-          "claim": "Candidate evidence: H62 linked to the hearing clinic receipt",
-          "guard_reviewed": true,
-          "fictional": true
-        },
-        "step-02": {
-          "token": "FIXTURE-W022-transfer-step-02",
-          "scope": "fiction-a",
-          "version": "fixture-v1",
-          "claim": "Candidate evidence: Intake acknowledgement with booking desk and call date",
-          "guard_reviewed": true,
-          "fictional": true
+          "fictional": true,
+          "scope": "fiction-community-b",
+          "referral_ref": "SERVICE-B22",
+          "role": "family-physician",
+          "principal": "fiction-community-b:family-physician",
+          "evidence_revision": 1,
+          "confirmed": false,
+          "payload": {
+            "receipt": {
+              "path": "fixtures/transfer-receipt.json",
+              "sha256": "a7fecb6efe1cec6b9ef7986f9a6b1e1730149c16dcd6e4001dc349e32a25ce7d"
+            },
+            "matched_receipt_date": "2030-02-10",
+            "matched_destination": "Fictional community service counter"
+          }
         },
         "step-03": {
-          "token": "FIXTURE-W022-transfer-step-03",
-          "scope": "fiction-a",
-          "version": "fixture-v1",
-          "claim": "Candidate evidence: Callback choice and permission recorded for H62",
-          "guard_reviewed": true,
-          "fictional": true
-        },
-        "step-04": {
-          "token": "FIXTURE-W022-transfer-step-04",
-          "scope": "fiction-a",
-          "version": "fixture-v1",
-          "claim": "Candidate evidence: Call plan with a practice contact and permitted channel; explicit item and revision match required.",
-          "guard_reviewed": true,
-          "fictional": true
-        },
-        "step-05": {
-          "token": "FIXTURE-W022-transfer-step-05",
-          "scope": "fiction-a",
-          "version": "fixture-v1",
-          "claim": "Candidate evidence: Patient confirmation of both contacts and the expected date",
-          "guard_reviewed": true,
-          "fictional": true
+          "fictional": true,
+          "scope": "fiction-community-b",
+          "referral_ref": "SERVICE-B22",
+          "role": "patient",
+          "principal": "fiction-community-b:patient",
+          "evidence_revision": 1,
+          "confirmed": true,
+          "payload": {
+            "callback_choice": {
+              "path": "fixtures/transfer-callback-r1.json",
+              "sha256": "0f6fe8582a53e55d79c84b53fd32f1f5a724d24f998543f4bc3daba3102685d7"
+            },
+            "revoked": false
+          }
         }
       },
       "interruption": {
         "before": "step-04",
+        "pattern": "M38",
         "owner": "intake-coordinator",
-        "condition": "The alternative record is not yet attributable to the correct item and revision. An administrative callback request lacks a receipt after a transfer between desks.",
-        "recovery": "Adapt the source exception review to the alternate item: Request the desk’s current extension and replace the old one on the call plan. Require a locally reviewed evidence reference, never an actual owner approval.",
-        "proof": "Alternate context review note identifying item, scope and version; Working extension verified by the booking desk is the source analogy.",
-        "recovery_evidence": {
-          "token": "FIXTURE-W022-transfer-RECOVERY",
-          "scope": "fiction-a",
-          "version": "fixture-v2",
-          "claim": "Alternate context review note identifying item, scope and version; Working extension verified by the booking desk is the source analogy.",
-          "reviewed": true,
-          "fictional": true
-        }
-      },
-      "expected_before_recovery": {
-        "blocked": [
+        "condition": "The intake receipt is unavailable: the sender’s referral/request receipt is not proof the destination has accepted it.",
+        "recovery": "Hold D02 and D04/D05; retain the requester’s independently verified channel preference. Ask intake for a scoped receiving acknowledgement, current desk extension token and next call date, then agree follow-up ownership.",
+        "held_evidence": {
+          "step-01": {
+            "fictional": true,
+            "scope": "fiction-community-b",
+            "referral_ref": "SERVICE-B22",
+            "role": "family-physician",
+            "principal": "fiction-community-b:family-physician",
+            "evidence_revision": 1,
+            "confirmed": false,
+            "payload": {
+              "receipt": {
+                "path": "fixtures/transfer-receipt.json",
+                "sha256": "a7fecb6efe1cec6b9ef7986f9a6b1e1730149c16dcd6e4001dc349e32a25ce7d"
+              },
+              "matched_receipt_date": "2030-02-10",
+              "matched_destination": "Fictional community service counter"
+            }
+          },
+          "step-03": {
+            "fictional": true,
+            "scope": "fiction-community-b",
+            "referral_ref": "SERVICE-B22",
+            "role": "patient",
+            "principal": "fiction-community-b:patient",
+            "evidence_revision": 1,
+            "confirmed": true,
+            "payload": {
+              "callback_choice": {
+                "path": "fixtures/transfer-callback-r1.json",
+                "sha256": "0f6fe8582a53e55d79c84b53fd32f1f5a724d24f998543f4bc3daba3102685d7"
+              },
+              "revoked": false
+            }
+          }
+        },
+        "expected_historical": [
+          "step-01",
+          "step-03"
+        ],
+        "expected_current": [
+          "step-01",
+          "step-03"
+        ],
+        "expected_blocked": [
+          "step-02",
           "step-04",
           "step-05"
-        ],
-        "retained": [
-          "step-01",
-          "step-02",
-          "step-03"
         ]
+      },
+      "recovery": {
+        "desk_verification": {
+          "classification": "fictional_desk_verification",
+          "scope": "fiction-community-b",
+          "referral_ref": "SERVICE-B22",
+          "intake_acknowledgment": {
+            "path": "fixtures/transfer-intake-r1.json",
+            "sha256": "1622fc37bc59f509e91278d10424979ee7746806c6b3a92856011f88a907fc88"
+          },
+          "ack_revision": 1,
+          "desk": "Fictional service desk intake",
+          "extension_token": "MOCK-EXT-SERVICE-B",
+          "verified_by": "fiction-community-b:intake-coordinator",
+          "booking_desk_verified_fixture": true,
+          "actual_call_made": false
+        },
+        "intake_revision": 1,
+        "consent_revision": 1,
+        "previous_route_withdrawn_fixture": false,
+        "previous_consent_revoked_fixture": false,
+        "fallback_acceptance": {
+          "classification": "fictional_followup_acceptance",
+          "scope": "fiction-community-b",
+          "referral_ref": "SERVICE-B22",
+          "principal": "fiction-community-b:practice-contact",
+          "display_contact": "Fictional service follow-up contact B",
+          "accepted_fixture": true,
+          "plan_revision": 1,
+          "responsibility": "follow-up-if-call-missed"
+        }
+      },
+      "evidence": {
+        "step-01": {
+          "fictional": true,
+          "scope": "fiction-community-b",
+          "referral_ref": "SERVICE-B22",
+          "role": "family-physician",
+          "principal": "fiction-community-b:family-physician",
+          "evidence_revision": 1,
+          "confirmed": false,
+          "payload": {
+            "receipt": {
+              "path": "fixtures/transfer-receipt.json",
+              "sha256": "a7fecb6efe1cec6b9ef7986f9a6b1e1730149c16dcd6e4001dc349e32a25ce7d"
+            },
+            "matched_receipt_date": "2030-02-10",
+            "matched_destination": "Fictional community service counter"
+          }
+        },
+        "step-03": {
+          "fictional": true,
+          "scope": "fiction-community-b",
+          "referral_ref": "SERVICE-B22",
+          "role": "patient",
+          "principal": "fiction-community-b:patient",
+          "evidence_revision": 1,
+          "confirmed": true,
+          "payload": {
+            "callback_choice": {
+              "path": "fixtures/transfer-callback-r1.json",
+              "sha256": "0f6fe8582a53e55d79c84b53fd32f1f5a724d24f998543f4bc3daba3102685d7"
+            },
+            "revoked": false
+          }
+        },
+        "step-02": {
+          "fictional": true,
+          "scope": "fiction-community-b",
+          "referral_ref": "SERVICE-B22",
+          "role": "intake-coordinator",
+          "principal": "fiction-community-b:intake-coordinator",
+          "evidence_revision": 1,
+          "confirmed": false,
+          "payload": {
+            "acknowledgment": {
+              "path": "fixtures/transfer-intake-r1.json",
+              "sha256": "1622fc37bc59f509e91278d10424979ee7746806c6b3a92856011f88a907fc88"
+            },
+            "withdrawn": false
+          }
+        },
+        "step-04": {
+          "fictional": true,
+          "scope": "fiction-community-b",
+          "referral_ref": "SERVICE-B22",
+          "role": "family-physician",
+          "principal": "fiction-community-b:family-physician",
+          "evidence_revision": 1,
+          "confirmed": false,
+          "payload": {
+            "call_plan": {
+              "path": "fixtures/transfer-call-plan.json",
+              "sha256": "fb419d93960f9795fff5d8f18b400a041c04802925a10c8ad31044dba378d52f"
+            },
+            "desk_verification": {
+              "classification": "fictional_desk_verification",
+              "scope": "fiction-community-b",
+              "referral_ref": "SERVICE-B22",
+              "intake_acknowledgment": {
+                "path": "fixtures/transfer-intake-r1.json",
+                "sha256": "1622fc37bc59f509e91278d10424979ee7746806c6b3a92856011f88a907fc88"
+              },
+              "ack_revision": 1,
+              "desk": "Fictional service desk intake",
+              "extension_token": "MOCK-EXT-SERVICE-B",
+              "verified_by": "fiction-community-b:intake-coordinator",
+              "booking_desk_verified_fixture": true,
+              "actual_call_made": false
+            },
+            "followup_acceptance": {
+              "classification": "fictional_followup_acceptance",
+              "scope": "fiction-community-b",
+              "referral_ref": "SERVICE-B22",
+              "principal": "fiction-community-b:practice-contact",
+              "display_contact": "Fictional service follow-up contact B",
+              "accepted_fixture": true,
+              "plan_revision": 1,
+              "responsibility": "follow-up-if-call-missed"
+            },
+            "no_call_or_booking_effect": true
+          }
+        },
+        "step-05": {
+          "fictional": true,
+          "scope": "fiction-community-b",
+          "referral_ref": "SERVICE-B22",
+          "role": "patient",
+          "principal": "fiction-community-b:patient",
+          "evidence_revision": 1,
+          "confirmed": true,
+          "payload": {
+            "call_plan": {
+              "path": "fixtures/transfer-call-plan.json",
+              "sha256": "fb419d93960f9795fff5d8f18b400a041c04802925a10c8ad31044dba378d52f"
+            },
+            "readback": {
+              "desk": "Fictional service desk intake",
+              "extension_token": "MOCK-EXT-SERVICE-B",
+              "expected_call_date": "2030-02-18",
+              "followup_contact": "Fictional service follow-up contact B",
+              "channel_token": "private-callback-B",
+              "allow_message": true
+            },
+            "confirmation_date": "2030-02-15",
+            "accepted_fixture": true,
+            "actual_call_or_booking_confirmed": false
+          }
+        }
       },
       "expected_after_recovery": {
         "completed": [
@@ -265,86 +683,332 @@
           "step-04",
           "step-05"
         ],
+        "days_from_referral_receipt_to_confirmation": 5,
+        "desk": "Fictional service desk intake",
+        "expected_call_date": "2030-02-18",
+        "followup_contact": "Fictional service follow-up contact B",
         "native_effect": false
       },
-      "expected_negative_cases": [
-        "wrong_scope",
-        "missing_guard_evidence",
-        "missing_recovery",
-        "stale_version"
-      ]
+      "projection_policy": {
+        "scope": "fiction-community-b",
+        "referral_ref": "SERVICE-B22",
+        "plan_revision": 1,
+        "grants": [
+          {
+            "principal": "fiction-community-b:family-physician",
+            "audience": "practice-coordination",
+            "allowed": true
+          },
+          {
+            "principal": "fiction-community-b:intake-coordinator",
+            "audience": "intake-scheduling",
+            "allowed": true
+          },
+          {
+            "principal": "fiction-community-b:patient",
+            "audience": "own-plan",
+            "allowed": true
+          },
+          {
+            "principal": "fiction-community-b:practice-contact",
+            "audience": "missed-call-followup",
+            "allowed": true
+          }
+        ],
+        "public_authorized": false
+      },
+      "restricted_exclusion_canary": "SYNTHETIC-EXCLUDED-MARKER-NOT-A-REFERRAL-REASON"
     },
     {
       "scenario": "correction",
-      "trigger": "The receiving desk's contact route is withdrawn; hold closure and request a current owner acknowledgement.",
-      "outcome": "Affected candidate remains held until the revised evidence is verified. Unaffected completed checkpoints are retained. Measure: blocked decisions before/after review and time to revised evidence; source: Days from the referral receipt to the patient confirming who will call and when.",
-      "evidence": {
+      "classification": "fictional_simulation",
+      "scope": "fiction-h62-c",
+      "referral_ref": "H62",
+      "principals": {
+        "family-physician": "fiction-h62-c:family-physician",
+        "intake-coordinator": "fiction-h62-c:intake-coordinator",
+        "patient": "fiction-h62-c:patient",
+        "practice-contact": "fiction-h62-c:practice-contact"
+      },
+      "initial": {
+        "completed": [],
+        "receipt_date": "2030-03-01",
+        "destination_service": "Fictional separate referral intake service",
+        "native_effect": false
+      },
+      "trigger": "A different fictional organization also uses label H62. The receiving desk and next call date are confirmed, but the patient withdraws the previously chosen callback route and permission to leave a message before the call plan is agreed.",
+      "outcome": "The patient reads back desk C, expected 2030-03-10 call and follow-up contact C on 2030-03-07, six days after receipt. Only new callback choice accepted, no message permitted.",
+      "evidence_before_interruption": {
         "step-01": {
-          "token": "FIXTURE-W022-correction-step-01",
-          "scope": "fiction-a",
-          "version": "fixture-v1",
-          "claim": "Candidate evidence: H62 linked to the hearing clinic receipt",
-          "guard_reviewed": true,
-          "fictional": true
+          "fictional": true,
+          "scope": "fiction-h62-c",
+          "referral_ref": "H62",
+          "role": "family-physician",
+          "principal": "fiction-h62-c:family-physician",
+          "evidence_revision": 1,
+          "confirmed": false,
+          "payload": {
+            "receipt": {
+              "path": "fixtures/correction-receipt.json",
+              "sha256": "68cbafc13463d7eb4638f716cbdbe69761d843a122899ba718bb07f6cf82443d"
+            },
+            "matched_receipt_date": "2030-03-01",
+            "matched_destination": "Fictional separate referral intake service"
+          }
         },
         "step-02": {
-          "token": "FIXTURE-W022-correction-step-02",
-          "scope": "fiction-a",
-          "version": "fixture-v1",
-          "claim": "Candidate evidence: Intake acknowledgement with booking desk and call date",
-          "guard_reviewed": true,
-          "fictional": true
+          "fictional": true,
+          "scope": "fiction-h62-c",
+          "referral_ref": "H62",
+          "role": "intake-coordinator",
+          "principal": "fiction-h62-c:intake-coordinator",
+          "evidence_revision": 1,
+          "confirmed": false,
+          "payload": {
+            "acknowledgment": {
+              "path": "fixtures/correction-intake-r1.json",
+              "sha256": "2f0f20a56a345871bfb1e9466bd554bca7065266b2d2f3b0c9306557d593082a"
+            },
+            "withdrawn": false
+          }
         },
         "step-03": {
-          "token": "FIXTURE-W022-correction-step-03",
-          "scope": "fiction-a",
-          "version": "fixture-v1",
-          "claim": "Candidate evidence: Callback choice and permission recorded for H62",
-          "guard_reviewed": true,
-          "fictional": true
-        },
-        "step-04": {
-          "token": "FIXTURE-W022-correction-step-04",
-          "scope": "fiction-a",
-          "version": "fixture-v1",
-          "claim": "Candidate evidence: Call plan with a practice contact and permitted channel; explicit item and revision match required.",
-          "guard_reviewed": true,
-          "fictional": true
-        },
-        "step-05": {
-          "token": "FIXTURE-W022-correction-step-05",
-          "scope": "fiction-a",
-          "version": "fixture-v1",
-          "claim": "Candidate evidence: Patient confirmation of both contacts and the expected date",
-          "guard_reviewed": true,
-          "fictional": true
+          "fictional": true,
+          "scope": "fiction-h62-c",
+          "referral_ref": "H62",
+          "role": "patient",
+          "principal": "fiction-h62-c:patient",
+          "evidence_revision": 1,
+          "confirmed": true,
+          "payload": {
+            "callback_choice": {
+              "path": "fixtures/correction-callback-r1.json",
+              "sha256": "758e42faf2f6760512c3cf503843b14da30da964358acff02c5324b1e7595874"
+            },
+            "revoked": false
+          }
         }
       },
       "interruption": {
         "before": "step-04",
+        "pattern": "M38",
         "owner": "intake-coordinator",
-        "condition": "The receiving desk's contact route is withdrawn; hold closure and request a current owner acknowledgement.",
-        "recovery": "Do not use withdrawn or ambiguous material; preserve permitted history and seek a current, correctly scoped owner-review proposal. Source analogue: Request the desk’s current extension and replace the old one on the call plan.",
-        "proof": "Fictional replacement evidence token, source version and review note; original evidence type: Working extension verified by the booking desk",
-        "recovery_evidence": {
-          "token": "FIXTURE-W022-correction-RECOVERY",
-          "scope": "fiction-a",
-          "version": "fixture-v2",
-          "claim": "Fictional replacement evidence token, source version and review note; original evidence type: Working extension verified by the booking desk",
-          "reviewed": true,
-          "fictional": true
-        }
-      },
-      "expected_before_recovery": {
-        "blocked": [
-          "step-04",
-          "step-05"
-        ],
-        "retained": [
+        "condition": "The patient revokes the earlier callback choice and message permission. The intake acknowledgment remains current, but no old channel or voicemail is permitted.",
+        "recovery": "Hold D03 and downstream D04/D05. Keep the verified receiving-desk acknowledgment independent. Obtain an explicitly new private callback choice with no-message permission; recheck the exact desk token and agree a fresh scoped plan. Never contact the withdrawn route.",
+        "held_evidence": {
+          "step-01": {
+            "fictional": true,
+            "scope": "fiction-h62-c",
+            "referral_ref": "H62",
+            "role": "family-physician",
+            "principal": "fiction-h62-c:family-physician",
+            "evidence_revision": 1,
+            "confirmed": false,
+            "payload": {
+              "receipt": {
+                "path": "fixtures/correction-receipt.json",
+                "sha256": "68cbafc13463d7eb4638f716cbdbe69761d843a122899ba718bb07f6cf82443d"
+              },
+              "matched_receipt_date": "2030-03-01",
+              "matched_destination": "Fictional separate referral intake service"
+            }
+          },
+          "step-02": {
+            "fictional": true,
+            "scope": "fiction-h62-c",
+            "referral_ref": "H62",
+            "role": "intake-coordinator",
+            "principal": "fiction-h62-c:intake-coordinator",
+            "evidence_revision": 1,
+            "confirmed": false,
+            "payload": {
+              "acknowledgment": {
+                "path": "fixtures/correction-intake-r1.json",
+                "sha256": "2f0f20a56a345871bfb1e9466bd554bca7065266b2d2f3b0c9306557d593082a"
+              },
+              "withdrawn": false
+            }
+          },
+          "step-03": {
+            "fictional": true,
+            "scope": "fiction-h62-c",
+            "referral_ref": "H62",
+            "role": "patient",
+            "principal": "fiction-h62-c:patient",
+            "evidence_revision": 1,
+            "confirmed": true,
+            "payload": {
+              "callback_choice": {
+                "path": "fixtures/correction-callback-r1.json",
+                "sha256": "758e42faf2f6760512c3cf503843b14da30da964358acff02c5324b1e7595874"
+              },
+              "revoked": true
+            }
+          }
+        },
+        "expected_historical": [
           "step-01",
           "step-02",
           "step-03"
+        ],
+        "expected_current": [
+          "step-01",
+          "step-02"
+        ],
+        "expected_blocked": [
+          "step-03",
+          "step-04",
+          "step-05"
         ]
+      },
+      "recovery": {
+        "desk_verification": {
+          "classification": "fictional_desk_verification",
+          "scope": "fiction-h62-c",
+          "referral_ref": "H62",
+          "intake_acknowledgment": {
+            "path": "fixtures/correction-intake-r1.json",
+            "sha256": "2f0f20a56a345871bfb1e9466bd554bca7065266b2d2f3b0c9306557d593082a"
+          },
+          "ack_revision": 1,
+          "desk": "Fictional booking desk C",
+          "extension_token": "MOCK-EXT-CURRENT-C",
+          "verified_by": "fiction-h62-c:intake-coordinator",
+          "booking_desk_verified_fixture": true,
+          "actual_call_made": false
+        },
+        "intake_revision": 1,
+        "consent_revision": 2,
+        "previous_route_withdrawn_fixture": false,
+        "previous_consent_revoked_fixture": true,
+        "fallback_acceptance": {
+          "classification": "fictional_followup_acceptance",
+          "scope": "fiction-h62-c",
+          "referral_ref": "H62",
+          "principal": "fiction-h62-c:practice-contact",
+          "display_contact": "Fictional practice follow-up contact C",
+          "accepted_fixture": true,
+          "plan_revision": 1,
+          "responsibility": "follow-up-if-call-missed"
+        }
+      },
+      "evidence": {
+        "step-01": {
+          "fictional": true,
+          "scope": "fiction-h62-c",
+          "referral_ref": "H62",
+          "role": "family-physician",
+          "principal": "fiction-h62-c:family-physician",
+          "evidence_revision": 1,
+          "confirmed": false,
+          "payload": {
+            "receipt": {
+              "path": "fixtures/correction-receipt.json",
+              "sha256": "68cbafc13463d7eb4638f716cbdbe69761d843a122899ba718bb07f6cf82443d"
+            },
+            "matched_receipt_date": "2030-03-01",
+            "matched_destination": "Fictional separate referral intake service"
+          }
+        },
+        "step-02": {
+          "fictional": true,
+          "scope": "fiction-h62-c",
+          "referral_ref": "H62",
+          "role": "intake-coordinator",
+          "principal": "fiction-h62-c:intake-coordinator",
+          "evidence_revision": 1,
+          "confirmed": false,
+          "payload": {
+            "acknowledgment": {
+              "path": "fixtures/correction-intake-r1.json",
+              "sha256": "2f0f20a56a345871bfb1e9466bd554bca7065266b2d2f3b0c9306557d593082a"
+            },
+            "withdrawn": false
+          }
+        },
+        "step-03": {
+          "fictional": true,
+          "scope": "fiction-h62-c",
+          "referral_ref": "H62",
+          "role": "patient",
+          "principal": "fiction-h62-c:patient",
+          "evidence_revision": 2,
+          "confirmed": true,
+          "payload": {
+            "callback_choice": {
+              "path": "fixtures/correction-callback-r2.json",
+              "sha256": "e8866b3f5412de155a2438b4178e7945685ae4927febaf78053cee1314c0f640"
+            },
+            "revoked": false
+          }
+        },
+        "step-04": {
+          "fictional": true,
+          "scope": "fiction-h62-c",
+          "referral_ref": "H62",
+          "role": "family-physician",
+          "principal": "fiction-h62-c:family-physician",
+          "evidence_revision": 1,
+          "confirmed": false,
+          "payload": {
+            "call_plan": {
+              "path": "fixtures/correction-call-plan.json",
+              "sha256": "57dbbaec8749dd2ad996a61c70b9d22c7af6492061b00b50059e6876616936ca"
+            },
+            "desk_verification": {
+              "classification": "fictional_desk_verification",
+              "scope": "fiction-h62-c",
+              "referral_ref": "H62",
+              "intake_acknowledgment": {
+                "path": "fixtures/correction-intake-r1.json",
+                "sha256": "2f0f20a56a345871bfb1e9466bd554bca7065266b2d2f3b0c9306557d593082a"
+              },
+              "ack_revision": 1,
+              "desk": "Fictional booking desk C",
+              "extension_token": "MOCK-EXT-CURRENT-C",
+              "verified_by": "fiction-h62-c:intake-coordinator",
+              "booking_desk_verified_fixture": true,
+              "actual_call_made": false
+            },
+            "followup_acceptance": {
+              "classification": "fictional_followup_acceptance",
+              "scope": "fiction-h62-c",
+              "referral_ref": "H62",
+              "principal": "fiction-h62-c:practice-contact",
+              "display_contact": "Fictional practice follow-up contact C",
+              "accepted_fixture": true,
+              "plan_revision": 1,
+              "responsibility": "follow-up-if-call-missed"
+            },
+            "no_call_or_booking_effect": true
+          }
+        },
+        "step-05": {
+          "fictional": true,
+          "scope": "fiction-h62-c",
+          "referral_ref": "H62",
+          "role": "patient",
+          "principal": "fiction-h62-c:patient",
+          "evidence_revision": 1,
+          "confirmed": true,
+          "payload": {
+            "call_plan": {
+              "path": "fixtures/correction-call-plan.json",
+              "sha256": "57dbbaec8749dd2ad996a61c70b9d22c7af6492061b00b50059e6876616936ca"
+            },
+            "readback": {
+              "desk": "Fictional booking desk C",
+              "extension_token": "MOCK-EXT-CURRENT-C",
+              "expected_call_date": "2030-03-10",
+              "followup_contact": "Fictional practice follow-up contact C",
+              "channel_token": "private-callback-new-C",
+              "allow_message": false
+            },
+            "confirmation_date": "2030-03-07",
+            "accepted_fixture": true,
+            "actual_call_or_booking_confirmed": false
+          }
+        }
       },
       "expected_after_recovery": {
         "completed": [
@@ -354,14 +1018,41 @@
           "step-04",
           "step-05"
         ],
+        "days_from_referral_receipt_to_confirmation": 6,
+        "desk": "Fictional booking desk C",
+        "expected_call_date": "2030-03-10",
+        "followup_contact": "Fictional practice follow-up contact C",
         "native_effect": false
       },
-      "expected_negative_cases": [
-        "wrong_scope",
-        "missing_guard_evidence",
-        "missing_recovery",
-        "stale_version"
-      ]
+      "projection_policy": {
+        "scope": "fiction-h62-c",
+        "referral_ref": "H62",
+        "plan_revision": 1,
+        "grants": [
+          {
+            "principal": "fiction-h62-c:family-physician",
+            "audience": "practice-coordination",
+            "allowed": true
+          },
+          {
+            "principal": "fiction-h62-c:intake-coordinator",
+            "audience": "intake-scheduling",
+            "allowed": true
+          },
+          {
+            "principal": "fiction-h62-c:patient",
+            "audience": "own-plan",
+            "allowed": true
+          },
+          {
+            "principal": "fiction-h62-c:practice-contact",
+            "audience": "missed-call-followup",
+            "allowed": true
+          }
+        ],
+        "public_authorized": false
+      },
+      "restricted_exclusion_canary": "SYNTHETIC-EXCLUDED-MARKER-NOT-A-REFERRAL-REASON"
     }
   ]
 }

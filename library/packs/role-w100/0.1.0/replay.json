@@ -1,21 +1,18 @@
 {
-  "classification": "fictional_simulation",
   "assignment": "R100",
-  "workflow_ref": "workflow:W100",
+  "classification": "fictional_simulation",
   "workflow_sha256": "0fc12d6f5a73b21ae21c3aff4366b3b9b16a61ba030b142c2dde6d687fc1d8f4",
-  "source_frame": {
-    "id": "salle-a-configurer",
-    "evidence_locator": "docs/banque-worlds/INDEX_TRAMES_EXISTANTES.md",
-    "relationship": "candidate analogy only"
-  },
+  "source_ref": "workflow:W100",
+  "success_measure": "Count obsolete invitations that still reveal visit details after the change.",
+  "privacy_boundary": "Use a fictional listing. Share visit details only with the confirmed visitor for the agreed period. Keep entry codes out of the calendar.",
   "decision_mapping": [
     {
       "native_decision": "D01",
       "local_step": "step-01",
       "pattern": "M39",
       "actor": "Real estate broker",
-      "scope_place_reference": "Orgo · Viewing V6 → Friday",
       "source_guard": true,
+      "scope_place_reference": "Orgo · Viewing V6 → Friday",
       "needs": []
     },
     {
@@ -23,8 +20,8 @@
       "local_step": "step-02",
       "pattern": "M17",
       "actor": "Owner",
-      "scope_place_reference": "Kor · My listing → Saturday",
       "source_guard": false,
+      "scope_place_reference": "Kor · My listing → Saturday",
       "needs": [
         "step-01"
       ]
@@ -34,8 +31,8 @@
       "local_step": "step-03",
       "pattern": "M18",
       "actor": "Visitor",
-      "scope_place_reference": "Kor · My visits → New times",
       "source_guard": false,
+      "scope_place_reference": "Kor · My visits → New times",
       "needs": [
         "step-01"
       ]
@@ -45,8 +42,8 @@
       "local_step": "step-04",
       "pattern": "M07",
       "actor": "Real estate broker",
-      "scope_place_reference": "Orgo · Viewing V6 → Agreement",
       "source_guard": true,
+      "scope_place_reference": "Orgo · Viewing V6 → Agreement",
       "needs": [
         "step-02",
         "step-03"
@@ -57,8 +54,8 @@
       "local_step": "step-05",
       "pattern": "M49",
       "actor": "Real estate broker",
-      "scope_place_reference": "Orgo · Viewing V6 → Visitor invitation",
       "source_guard": true,
+      "scope_place_reference": "Orgo · Viewing V6 → Visitor invitation",
       "needs": [
         "step-04"
       ]
@@ -68,125 +65,501 @@
       "local_step": "step-06",
       "pattern": "M37",
       "actor": "Visitor",
-      "scope_place_reference": "Kor · My visits → Saturday",
       "source_guard": true,
+      "scope_place_reference": "Kor · My visits → Saturday",
       "needs": [
         "step-05"
       ]
     }
   ],
   "source_exception": {
-    "before": "step-05",
     "native_before": "D05",
     "pattern": "M14",
-    "owner": "real-estate-broker",
+    "actor": "Real estate broker",
     "condition": "The calendar includes a previous guest",
     "recovery": "Discard the copied guest list and build a fresh invitation from the confirmed reply.",
     "proof": "Visitor copy addressed only to the confirmed visitor"
   },
-  "success_measure": "Count obsolete invitations that still reveal visit details after the change.",
-  "privacy_boundary": "Use a fictional listing. Share visit details only with the confirmed visitor for the agreed period. Keep entry codes out of the calendar.",
-  "initial": {
-    "scope": "fiction-a",
-    "completed": [],
-    "native_effect": false
-  },
-  "projection": {
-    "private": {
-      "source_note": "SYNTHETIC-PRIVATE-W100",
-      "restricted_receipt": "SYNTHETIC-OWNER-REVIEW-ONLY"
-    },
-    "allowed_candidate_fields": [
-      "case_ref",
-      "review_status"
-    ],
-    "candidate": {
-      "case_ref": "FICTION-W100",
-      "review_status": "candidate only"
-    },
-    "public_release_authorized": false
-  },
+  "measure_definition": "Count DISTINCT obsolete invitation identifiers with at least one non-null post-change visit-detail observation. Unknown (null) before complete inventory and observation matrix. A simulated zero is not operational revocation evidence. All times are synthetic local minutes, intervals half-open. No URL, code, credential, real property or identity.",
   "scenarios": [
     {
       "scenario": "original",
-      "trigger": "Fictional source-pattern rehearsal: The owner needs the apartment on Friday for a move. The visitor still has Friday’s invitation and asks for a Saturday tour.",
-      "outcome": "Expected fictional finish: Both parties confirm one Saturday viewing. Friday’s invitation no longer opens the private visit details. Measurement: Count obsolete invitations that still reveal visit details after the change.",
+      "fictional": true,
+      "scope": "fiction-a",
+      "case": "FICTION-ORIGINAL-VIEW",
+      "organization": "Fictional apartment viewing desk",
+      "actors": {
+        "real-estate-broker": "fiction-a:broker",
+        "owner": "fiction-a:owner",
+        "visitor": "fiction-a:visitor"
+      },
+      "previous_guest": "fiction-a:previous-guest",
+      "initial_state": {
+        "fictional": true,
+        "listing": "FICTION-ORIGINAL-VIEW-LISTING",
+        "obsolete_invitations": [
+          {
+            "id": "FICTION-ORIGINAL-VIEW-OLD-1",
+            "day": "Friday",
+            "recipient": "fiction-a:visitor",
+            "initial_observation": "details-visible-before-change"
+          }
+        ],
+        "known_inventory_complete_for_fixture": true,
+        "native_effect": false,
+        "post_change_measure": null,
+        "private_fields": {
+          "owner_move_reason": "fictional private reason",
+          "entry_code": "NOT-STORED-NOT-A-CODE",
+          "visitor_travel_reason": "fictional private reason",
+          "prior_guest": "fiction-a:previous-guest"
+        }
+      },
       "evidence": {
         "step-01": {
-          "token": "FIXTURE-W100-original-step-01",
+          "fictional": true,
           "scope": "fiction-a",
-          "version": "fixture-v1",
-          "claim": "Candidate evidence: Friday link disabled and broker assigned to follow up",
-          "guard_reviewed": true,
-          "fictional": true
+          "case": "FICTION-ORIGINAL-VIEW",
+          "actor": "fiction-a:broker",
+          "body": {
+            "retired_ids": [
+              "FICTION-ORIGINAL-VIEW-OLD-1"
+            ],
+            "follow_up_owner": "fiction-a:broker",
+            "state": "fictional-suspension-recorded",
+            "not_a_native_receipt": true
+          }
         },
         "step-02": {
-          "token": "FIXTURE-W100-original-step-02",
+          "fictional": true,
           "scope": "fiction-a",
-          "version": "fixture-v1",
-          "claim": "Candidate evidence: Owner offers the main floor from ten to noon",
-          "guard_reviewed": true,
-          "fictional": true
+          "case": "FICTION-ORIGINAL-VIEW",
+          "actor": "fiction-a:owner",
+          "body": {
+            "revision": 1,
+            "day": "Saturday",
+            "start_minute": 600,
+            "end_minute": 720,
+            "rooms": [
+              "main floor"
+            ]
+          }
         },
         "step-03": {
-          "token": "FIXTURE-W100-original-step-03",
+          "fictional": true,
           "scope": "fiction-a",
-          "version": "fixture-v1",
-          "claim": "Candidate evidence: Visitor offers eleven in the morning or two in the afternoon",
-          "guard_reviewed": true,
-          "fictional": true
+          "case": "FICTION-ORIGINAL-VIEW",
+          "actor": "fiction-a:visitor",
+          "body": {
+            "day": "Saturday",
+            "duration_minutes": 30,
+            "start_options": [
+              660,
+              840
+            ],
+            "private_reason": "fictional travel schedule"
+          }
         },
         "step-04": {
-          "token": "FIXTURE-W100-original-step-04",
+          "fictional": true,
           "scope": "fiction-a",
-          "version": "fixture-v1",
-          "claim": "Candidate evidence: Two replies confirming the same time and rooms",
-          "guard_reviewed": true,
-          "fictional": true
+          "case": "FICTION-ORIGINAL-VIEW",
+          "actor": "fiction-a:broker",
+          "body": {
+            "agreement": {
+              "case": "FICTION-ORIGINAL-VIEW",
+              "scope": "fiction-a",
+              "listing": "FICTION-ORIGINAL-VIEW-LISTING",
+              "revision": 1,
+              "day": "Saturday",
+              "start_minute": 660,
+              "end_minute": 690,
+              "rooms": [
+                "main floor"
+              ],
+              "visitor": "fiction-a:visitor"
+            },
+            "replies": [
+              {
+                "actor": "fiction-a:owner",
+                "agreement_sha256": "aab6092891b84472d92cfe21e28ba602493d673dbde533cfaa51432f342ab2dd",
+                "decision": "confirm",
+                "revision": 1,
+                "scope": "fiction-a",
+                "case": "FICTION-ORIGINAL-VIEW"
+              },
+              {
+                "actor": "fiction-a:visitor",
+                "agreement_sha256": "aab6092891b84472d92cfe21e28ba602493d673dbde533cfaa51432f342ab2dd",
+                "decision": "confirm",
+                "revision": 1,
+                "scope": "fiction-a",
+                "case": "FICTION-ORIGINAL-VIEW"
+              }
+            ]
+          }
         },
         "step-05": {
-          "token": "FIXTURE-W100-original-step-05",
+          "fictional": true,
           "scope": "fiction-a",
-          "version": "fixture-v1",
-          "claim": "Candidate evidence: New invitation ends at eleven thirty and the old link is closed",
-          "guard_reviewed": true,
-          "fictional": true
+          "case": "FICTION-ORIGINAL-VIEW",
+          "actor": "fiction-a:broker",
+          "body": {
+            "invitation": {
+              "id": "FICTION-ORIGINAL-VIEW-NEW-1",
+              "scope": "fiction-a",
+              "case": "FICTION-ORIGINAL-VIEW",
+              "agreement_sha256": "aab6092891b84472d92cfe21e28ba602493d673dbde533cfaa51432f342ab2dd",
+              "recipients": [
+                "fiction-a:visitor"
+              ],
+              "valid_from": 660,
+              "valid_until": 690,
+              "day": "Saturday",
+              "calendar": {
+                "day": "Saturday",
+                "start_minute": 660,
+                "end_minute": 690,
+                "rooms": [
+                  "main floor"
+                ],
+                "listing_label": "FICTION-ORIGINAL-VIEW-LISTING"
+              },
+              "fictional": true
+            },
+            "observations": [
+              {
+                "invitation_id": "FICTION-ORIGINAL-VIEW-OLD-1",
+                "actor": "fiction-a:visitor",
+                "scope": "fiction-a",
+                "day": "Friday",
+                "minute": 660,
+                "observed_details": null,
+                "fictional": true
+              },
+              {
+                "invitation_id": "FICTION-ORIGINAL-VIEW-OLD-1",
+                "actor": "fiction-a:visitor",
+                "scope": "fiction-a",
+                "day": "Saturday",
+                "minute": 660,
+                "observed_details": null,
+                "fictional": true
+              },
+              {
+                "invitation_id": "FICTION-ORIGINAL-VIEW-OLD-1",
+                "actor": "fiction-a:visitor",
+                "scope": "fiction-a",
+                "day": "Saturday",
+                "minute": 690,
+                "observed_details": null,
+                "fictional": true
+              },
+              {
+                "invitation_id": "FICTION-ORIGINAL-VIEW-OLD-1",
+                "actor": "fiction-a:previous-guest",
+                "scope": "fiction-a",
+                "day": "Friday",
+                "minute": 660,
+                "observed_details": null,
+                "fictional": true
+              },
+              {
+                "invitation_id": "FICTION-ORIGINAL-VIEW-OLD-1",
+                "actor": "fiction-a:previous-guest",
+                "scope": "fiction-a",
+                "day": "Saturday",
+                "minute": 660,
+                "observed_details": null,
+                "fictional": true
+              },
+              {
+                "invitation_id": "FICTION-ORIGINAL-VIEW-OLD-1",
+                "actor": "fiction-a:previous-guest",
+                "scope": "fiction-a",
+                "day": "Saturday",
+                "minute": 690,
+                "observed_details": null,
+                "fictional": true
+              },
+              {
+                "invitation_id": "FICTION-ORIGINAL-VIEW-OLD-1",
+                "actor": "fiction-a:visitor",
+                "scope": "unrelated-fiction-scope",
+                "day": "Friday",
+                "minute": 660,
+                "observed_details": null,
+                "fictional": true
+              },
+              {
+                "invitation_id": "FICTION-ORIGINAL-VIEW-OLD-1",
+                "actor": "fiction-a:visitor",
+                "scope": "unrelated-fiction-scope",
+                "day": "Saturday",
+                "minute": 660,
+                "observed_details": null,
+                "fictional": true
+              },
+              {
+                "invitation_id": "FICTION-ORIGINAL-VIEW-OLD-1",
+                "actor": "fiction-a:visitor",
+                "scope": "unrelated-fiction-scope",
+                "day": "Saturday",
+                "minute": 690,
+                "observed_details": null,
+                "fictional": true
+              },
+              {
+                "invitation_id": "FICTION-ORIGINAL-VIEW-NEW-1",
+                "actor": "fiction-a:visitor",
+                "scope": "fiction-a",
+                "day": "Saturday",
+                "minute": 659,
+                "observed_details": null,
+                "fictional": true
+              },
+              {
+                "invitation_id": "FICTION-ORIGINAL-VIEW-NEW-1",
+                "actor": "fiction-a:visitor",
+                "scope": "fiction-a",
+                "day": "Saturday",
+                "minute": 660,
+                "observed_details": {
+                  "day": "Saturday",
+                  "start_minute": 660,
+                  "end_minute": 690,
+                  "rooms": [
+                    "main floor"
+                  ],
+                  "listing_label": "FICTION-ORIGINAL-VIEW-LISTING"
+                },
+                "fictional": true
+              },
+              {
+                "invitation_id": "FICTION-ORIGINAL-VIEW-NEW-1",
+                "actor": "fiction-a:visitor",
+                "scope": "fiction-a",
+                "day": "Saturday",
+                "minute": 689,
+                "observed_details": {
+                  "day": "Saturday",
+                  "start_minute": 660,
+                  "end_minute": 690,
+                  "rooms": [
+                    "main floor"
+                  ],
+                  "listing_label": "FICTION-ORIGINAL-VIEW-LISTING"
+                },
+                "fictional": true
+              },
+              {
+                "invitation_id": "FICTION-ORIGINAL-VIEW-NEW-1",
+                "actor": "fiction-a:visitor",
+                "scope": "fiction-a",
+                "day": "Saturday",
+                "minute": 690,
+                "observed_details": null,
+                "fictional": true
+              },
+              {
+                "invitation_id": "FICTION-ORIGINAL-VIEW-NEW-1",
+                "actor": "fiction-a:visitor",
+                "scope": "fiction-a",
+                "day": "Other-day",
+                "minute": 660,
+                "observed_details": null,
+                "fictional": true
+              },
+              {
+                "invitation_id": "FICTION-ORIGINAL-VIEW-NEW-1",
+                "actor": "fiction-a:previous-guest",
+                "scope": "fiction-a",
+                "day": "Saturday",
+                "minute": 659,
+                "observed_details": null,
+                "fictional": true
+              },
+              {
+                "invitation_id": "FICTION-ORIGINAL-VIEW-NEW-1",
+                "actor": "fiction-a:previous-guest",
+                "scope": "fiction-a",
+                "day": "Saturday",
+                "minute": 660,
+                "observed_details": null,
+                "fictional": true
+              },
+              {
+                "invitation_id": "FICTION-ORIGINAL-VIEW-NEW-1",
+                "actor": "fiction-a:previous-guest",
+                "scope": "fiction-a",
+                "day": "Saturday",
+                "minute": 689,
+                "observed_details": null,
+                "fictional": true
+              },
+              {
+                "invitation_id": "FICTION-ORIGINAL-VIEW-NEW-1",
+                "actor": "fiction-a:previous-guest",
+                "scope": "fiction-a",
+                "day": "Saturday",
+                "minute": 690,
+                "observed_details": null,
+                "fictional": true
+              },
+              {
+                "invitation_id": "FICTION-ORIGINAL-VIEW-NEW-1",
+                "actor": "fiction-a:previous-guest",
+                "scope": "fiction-a",
+                "day": "Other-day",
+                "minute": 660,
+                "observed_details": null,
+                "fictional": true
+              },
+              {
+                "invitation_id": "FICTION-ORIGINAL-VIEW-NEW-1",
+                "actor": "fiction-a:visitor",
+                "scope": "unrelated-fiction-scope",
+                "day": "Saturday",
+                "minute": 659,
+                "observed_details": null,
+                "fictional": true
+              },
+              {
+                "invitation_id": "FICTION-ORIGINAL-VIEW-NEW-1",
+                "actor": "fiction-a:visitor",
+                "scope": "unrelated-fiction-scope",
+                "day": "Saturday",
+                "minute": 660,
+                "observed_details": null,
+                "fictional": true
+              },
+              {
+                "invitation_id": "FICTION-ORIGINAL-VIEW-NEW-1",
+                "actor": "fiction-a:visitor",
+                "scope": "unrelated-fiction-scope",
+                "day": "Saturday",
+                "minute": 689,
+                "observed_details": null,
+                "fictional": true
+              },
+              {
+                "invitation_id": "FICTION-ORIGINAL-VIEW-NEW-1",
+                "actor": "fiction-a:visitor",
+                "scope": "unrelated-fiction-scope",
+                "day": "Saturday",
+                "minute": 690,
+                "observed_details": null,
+                "fictional": true
+              },
+              {
+                "invitation_id": "FICTION-ORIGINAL-VIEW-NEW-1",
+                "actor": "fiction-a:visitor",
+                "scope": "unrelated-fiction-scope",
+                "day": "Other-day",
+                "minute": 660,
+                "observed_details": null,
+                "fictional": true
+              }
+            ],
+            "source_measure": "Count obsolete invitations that still reveal visit details after the change."
+          }
         },
         "step-06": {
-          "token": "FIXTURE-W100-original-step-06",
+          "fictional": true,
           "scope": "fiction-a",
-          "version": "fixture-v1",
-          "claim": "Candidate evidence: Visitor confirms an eleven o’clock start and main floor only",
-          "guard_reviewed": true,
-          "fictional": true
+          "case": "FICTION-ORIGINAL-VIEW",
+          "actor": "fiction-a:visitor",
+          "body": {
+            "actor": "fiction-a:visitor",
+            "invitation_sha256": "04287aff10e4cc1b83193c0cab6c631a9cf83b167c520fcaba4346064f25ad3f",
+            "day": "Saturday",
+            "start_minute": 660,
+            "rooms": [
+              "main floor"
+            ],
+            "case": "FICTION-ORIGINAL-VIEW",
+            "scope": "fiction-a"
+          }
         }
       },
       "interruption": {
         "before": "step-05",
-        "owner": "real-estate-broker",
-        "condition": "The calendar includes a previous guest",
-        "recovery": "Discard the copied guest list and build a fresh invitation from the confirmed reply.",
-        "proof": "Visitor copy addressed only to the confirmed visitor",
+        "source_pattern": "M14",
+        "held_draft": {
+          "agreement_sha256": "aab6092891b84472d92cfe21e28ba602493d673dbde533cfaa51432f342ab2dd",
+          "recipients": [
+            "fiction-a:visitor",
+            "fiction-a:previous-guest"
+          ],
+          "state": "held-never-issued"
+        },
         "recovery_evidence": {
-          "token": "FIXTURE-W100-original-RECOVERY",
+          "fictional": true,
           "scope": "fiction-a",
-          "version": "fixture-v2",
-          "claim": "Visitor copy addressed only to the confirmed visitor",
-          "reviewed": true,
-          "fictional": true
+          "case": "FICTION-ORIGINAL-VIEW",
+          "owner": "fiction-a:broker",
+          "kind": "copied-guest",
+          "before": "step-05",
+          "held_draft_sha256": "2aaf1f7b42bf2931eda830e9fb93e353c0462b69276a5aa8248c7811c3ab88fd",
+          "fresh_draft": {
+            "agreement_sha256": "aab6092891b84472d92cfe21e28ba602493d673dbde533cfaa51432f342ab2dd",
+            "recipients": [
+              "fiction-a:visitor"
+            ],
+            "state": "rebuilt-from-current-reply"
+          },
+          "retained_step_ids": [
+            "step-01",
+            "step-02",
+            "step-03",
+            "step-04"
+          ],
+          "current_agreement": {
+            "case": "FICTION-ORIGINAL-VIEW",
+            "scope": "fiction-a",
+            "listing": "FICTION-ORIGINAL-VIEW-LISTING",
+            "revision": 1,
+            "day": "Saturday",
+            "start_minute": 660,
+            "end_minute": 690,
+            "rooms": [
+              "main floor"
+            ],
+            "visitor": "fiction-a:visitor"
+          },
+          "current_replies": [
+            {
+              "actor": "fiction-a:owner",
+              "agreement_sha256": "aab6092891b84472d92cfe21e28ba602493d673dbde533cfaa51432f342ab2dd",
+              "decision": "confirm",
+              "revision": 1,
+              "scope": "fiction-a",
+              "case": "FICTION-ORIGINAL-VIEW"
+            },
+            {
+              "actor": "fiction-a:visitor",
+              "agreement_sha256": "aab6092891b84472d92cfe21e28ba602493d673dbde533cfaa51432f342ab2dd",
+              "decision": "confirm",
+              "revision": 1,
+              "scope": "fiction-a",
+              "case": "FICTION-ORIGINAL-VIEW"
+            }
+          ],
+          "discarded_recipient_copy": true
         }
       },
       "expected_before_recovery": {
-        "blocked": [
-          "step-05",
-          "step-06"
-        ],
-        "retained": [
+        "completed": [
           "step-01",
           "step-02",
           "step-03",
           "step-04"
-        ]
+        ],
+        "blocked": [
+          "step-05",
+          "step-06"
+        ],
+        "post_change_measure": null
       },
       "expected_after_recovery": {
         "completed": [
@@ -197,95 +570,613 @@
           "step-05",
           "step-06"
         ],
+        "blocked": [],
+        "obsolete_invitations_observed": 1,
+        "post_change_measure": 0,
+        "confirmed_invitation": "FICTION-ORIGINAL-VIEW-NEW-1",
+        "calendar": {
+          "day": "Saturday",
+          "start_minute": 660,
+          "end_minute": 690,
+          "rooms": [
+            "main floor"
+          ],
+          "listing_label": "FICTION-ORIGINAL-VIEW-LISTING"
+        },
         "native_effect": false
       },
-      "expected_negative_cases": [
-        "wrong_scope",
-        "missing_guard_evidence",
-        "missing_recovery",
-        "stale_version"
-      ]
+      "projection": {
+        "public": {},
+        "review_only": {
+          "obsolete_invitation_count": 1,
+          "leaking_obsolete_count": 0
+        },
+        "visitor_calendar_allowlist": [
+          "day",
+          "start_minute",
+          "end_minute",
+          "rooms",
+          "listing_label"
+        ],
+        "private_fields": [
+          "owner_move_reason",
+          "entry_code",
+          "visitor_travel_reason",
+          "prior_guest",
+          "owner_availability",
+          "visitor_proposals",
+          "confirmation_replies",
+          "retired_invitation_ids"
+        ],
+        "public_release_authorized": false
+      }
     },
     {
       "scenario": "transfer",
-      "trigger": "A viewing changes location; reconcile the candidate invitation and availability without real brokerage activity.",
-      "outcome": "A reviewed local candidate addresses this trigger with an equivalent evidence route. Measurement: elapsed minutes from alternative report to reviewed candidate; original measure remains Count obsolete invitations that still reveal visit details after the change.",
+      "fictional": true,
+      "scope": "fiction-b",
+      "case": "FICTION-TRANSFER-VIEW",
+      "organization": "Fictional cooperative exhibit space",
+      "actors": {
+        "real-estate-broker": "fiction-b:broker",
+        "owner": "fiction-b:owner",
+        "visitor": "fiction-b:visitor"
+      },
+      "previous_guest": "fiction-b:previous-guest",
+      "initial_state": {
+        "fictional": true,
+        "listing": "FICTION-TRANSFER-VIEW-LISTING",
+        "obsolete_invitations": [
+          {
+            "id": "FICTION-TRANSFER-VIEW-OLD-1",
+            "day": "Monday",
+            "recipient": "fiction-b:visitor",
+            "initial_observation": "details-visible-before-change"
+          },
+          {
+            "id": "FICTION-TRANSFER-VIEW-OLD-2",
+            "day": "Tuesday-draft",
+            "recipient": "fiction-b:visitor",
+            "initial_observation": "details-visible-before-change"
+          }
+        ],
+        "known_inventory_complete_for_fixture": true,
+        "native_effect": false,
+        "post_change_measure": null,
+        "private_fields": {
+          "owner_move_reason": "fictional private reason",
+          "entry_code": "NOT-STORED-NOT-A-CODE",
+          "visitor_travel_reason": "fictional private reason",
+          "prior_guest": "fiction-b:previous-guest"
+        }
+      },
       "evidence": {
         "step-01": {
-          "token": "FIXTURE-W100-transfer-step-01",
-          "scope": "fiction-a",
-          "version": "fixture-v1",
-          "claim": "Candidate evidence: Friday link disabled and broker assigned to follow up",
-          "guard_reviewed": true,
-          "fictional": true
+          "fictional": true,
+          "scope": "fiction-b",
+          "case": "FICTION-TRANSFER-VIEW",
+          "actor": "fiction-b:broker",
+          "body": {
+            "retired_ids": [
+              "FICTION-TRANSFER-VIEW-OLD-1",
+              "FICTION-TRANSFER-VIEW-OLD-2"
+            ],
+            "follow_up_owner": "fiction-b:broker",
+            "state": "fictional-suspension-recorded",
+            "not_a_native_receipt": true
+          }
         },
         "step-02": {
-          "token": "FIXTURE-W100-transfer-step-02",
-          "scope": "fiction-a",
-          "version": "fixture-v1",
-          "claim": "Candidate evidence: Owner offers the main floor from ten to noon",
-          "guard_reviewed": true,
-          "fictional": true
+          "fictional": true,
+          "scope": "fiction-b",
+          "case": "FICTION-TRANSFER-VIEW",
+          "actor": "fiction-b:owner",
+          "body": {
+            "revision": 1,
+            "day": "Tuesday",
+            "start_minute": 780,
+            "end_minute": 960,
+            "rooms": [
+              "display gallery"
+            ]
+          }
         },
         "step-03": {
-          "token": "FIXTURE-W100-transfer-step-03",
-          "scope": "fiction-a",
-          "version": "fixture-v1",
-          "claim": "Candidate evidence: Visitor offers eleven in the morning or two in the afternoon",
-          "guard_reviewed": true,
-          "fictional": true
+          "fictional": true,
+          "scope": "fiction-b",
+          "case": "FICTION-TRANSFER-VIEW",
+          "actor": "fiction-b:visitor",
+          "body": {
+            "day": "Tuesday",
+            "duration_minutes": 30,
+            "start_options": [
+              840,
+              960
+            ],
+            "private_reason": "fictional travel schedule"
+          }
         },
         "step-04": {
-          "token": "FIXTURE-W100-transfer-step-04",
-          "scope": "fiction-a",
-          "version": "fixture-v1",
-          "claim": "Candidate evidence: Two replies confirming the same time and rooms",
-          "guard_reviewed": true,
-          "fictional": true
+          "fictional": true,
+          "scope": "fiction-b",
+          "case": "FICTION-TRANSFER-VIEW",
+          "actor": "fiction-b:broker",
+          "body": {
+            "agreement": {
+              "case": "FICTION-TRANSFER-VIEW",
+              "scope": "fiction-b",
+              "listing": "FICTION-TRANSFER-VIEW-LISTING",
+              "revision": 1,
+              "day": "Tuesday",
+              "start_minute": 840,
+              "end_minute": 870,
+              "rooms": [
+                "display gallery"
+              ],
+              "visitor": "fiction-b:visitor"
+            },
+            "replies": [
+              {
+                "actor": "fiction-b:owner",
+                "agreement_sha256": "a23c72c45687a3c72a7759259b22fc9cc6284a664043827bccb8557cbd3cb6e0",
+                "decision": "confirm",
+                "revision": 1,
+                "scope": "fiction-b",
+                "case": "FICTION-TRANSFER-VIEW"
+              },
+              {
+                "actor": "fiction-b:visitor",
+                "agreement_sha256": "a23c72c45687a3c72a7759259b22fc9cc6284a664043827bccb8557cbd3cb6e0",
+                "decision": "confirm",
+                "revision": 1,
+                "scope": "fiction-b",
+                "case": "FICTION-TRANSFER-VIEW"
+              }
+            ]
+          }
         },
         "step-05": {
-          "token": "FIXTURE-W100-transfer-step-05",
-          "scope": "fiction-a",
-          "version": "fixture-v1",
-          "claim": "Candidate evidence: New invitation ends at eleven thirty and the old link is closed; explicit item and revision match required.",
-          "guard_reviewed": true,
-          "fictional": true
+          "fictional": true,
+          "scope": "fiction-b",
+          "case": "FICTION-TRANSFER-VIEW",
+          "actor": "fiction-b:broker",
+          "body": {
+            "invitation": {
+              "id": "FICTION-TRANSFER-VIEW-NEW-1",
+              "scope": "fiction-b",
+              "case": "FICTION-TRANSFER-VIEW",
+              "agreement_sha256": "a23c72c45687a3c72a7759259b22fc9cc6284a664043827bccb8557cbd3cb6e0",
+              "recipients": [
+                "fiction-b:visitor"
+              ],
+              "valid_from": 840,
+              "valid_until": 870,
+              "day": "Tuesday",
+              "calendar": {
+                "day": "Tuesday",
+                "start_minute": 840,
+                "end_minute": 870,
+                "rooms": [
+                  "display gallery"
+                ],
+                "listing_label": "FICTION-TRANSFER-VIEW-LISTING"
+              },
+              "fictional": true
+            },
+            "observations": [
+              {
+                "invitation_id": "FICTION-TRANSFER-VIEW-OLD-1",
+                "actor": "fiction-b:visitor",
+                "scope": "fiction-b",
+                "day": "Monday",
+                "minute": 840,
+                "observed_details": null,
+                "fictional": true
+              },
+              {
+                "invitation_id": "FICTION-TRANSFER-VIEW-OLD-1",
+                "actor": "fiction-b:visitor",
+                "scope": "fiction-b",
+                "day": "Tuesday",
+                "minute": 840,
+                "observed_details": null,
+                "fictional": true
+              },
+              {
+                "invitation_id": "FICTION-TRANSFER-VIEW-OLD-1",
+                "actor": "fiction-b:visitor",
+                "scope": "fiction-b",
+                "day": "Tuesday",
+                "minute": 870,
+                "observed_details": null,
+                "fictional": true
+              },
+              {
+                "invitation_id": "FICTION-TRANSFER-VIEW-OLD-1",
+                "actor": "fiction-b:previous-guest",
+                "scope": "fiction-b",
+                "day": "Monday",
+                "minute": 840,
+                "observed_details": null,
+                "fictional": true
+              },
+              {
+                "invitation_id": "FICTION-TRANSFER-VIEW-OLD-1",
+                "actor": "fiction-b:previous-guest",
+                "scope": "fiction-b",
+                "day": "Tuesday",
+                "minute": 840,
+                "observed_details": null,
+                "fictional": true
+              },
+              {
+                "invitation_id": "FICTION-TRANSFER-VIEW-OLD-1",
+                "actor": "fiction-b:previous-guest",
+                "scope": "fiction-b",
+                "day": "Tuesday",
+                "minute": 870,
+                "observed_details": null,
+                "fictional": true
+              },
+              {
+                "invitation_id": "FICTION-TRANSFER-VIEW-OLD-1",
+                "actor": "fiction-b:visitor",
+                "scope": "unrelated-fiction-scope",
+                "day": "Monday",
+                "minute": 840,
+                "observed_details": null,
+                "fictional": true
+              },
+              {
+                "invitation_id": "FICTION-TRANSFER-VIEW-OLD-1",
+                "actor": "fiction-b:visitor",
+                "scope": "unrelated-fiction-scope",
+                "day": "Tuesday",
+                "minute": 840,
+                "observed_details": null,
+                "fictional": true
+              },
+              {
+                "invitation_id": "FICTION-TRANSFER-VIEW-OLD-1",
+                "actor": "fiction-b:visitor",
+                "scope": "unrelated-fiction-scope",
+                "day": "Tuesday",
+                "minute": 870,
+                "observed_details": null,
+                "fictional": true
+              },
+              {
+                "invitation_id": "FICTION-TRANSFER-VIEW-OLD-2",
+                "actor": "fiction-b:visitor",
+                "scope": "fiction-b",
+                "day": "Tuesday-draft",
+                "minute": 840,
+                "observed_details": null,
+                "fictional": true
+              },
+              {
+                "invitation_id": "FICTION-TRANSFER-VIEW-OLD-2",
+                "actor": "fiction-b:visitor",
+                "scope": "fiction-b",
+                "day": "Tuesday",
+                "minute": 840,
+                "observed_details": null,
+                "fictional": true
+              },
+              {
+                "invitation_id": "FICTION-TRANSFER-VIEW-OLD-2",
+                "actor": "fiction-b:visitor",
+                "scope": "fiction-b",
+                "day": "Tuesday",
+                "minute": 870,
+                "observed_details": null,
+                "fictional": true
+              },
+              {
+                "invitation_id": "FICTION-TRANSFER-VIEW-OLD-2",
+                "actor": "fiction-b:previous-guest",
+                "scope": "fiction-b",
+                "day": "Tuesday-draft",
+                "minute": 840,
+                "observed_details": null,
+                "fictional": true
+              },
+              {
+                "invitation_id": "FICTION-TRANSFER-VIEW-OLD-2",
+                "actor": "fiction-b:previous-guest",
+                "scope": "fiction-b",
+                "day": "Tuesday",
+                "minute": 840,
+                "observed_details": null,
+                "fictional": true
+              },
+              {
+                "invitation_id": "FICTION-TRANSFER-VIEW-OLD-2",
+                "actor": "fiction-b:previous-guest",
+                "scope": "fiction-b",
+                "day": "Tuesday",
+                "minute": 870,
+                "observed_details": null,
+                "fictional": true
+              },
+              {
+                "invitation_id": "FICTION-TRANSFER-VIEW-OLD-2",
+                "actor": "fiction-b:visitor",
+                "scope": "unrelated-fiction-scope",
+                "day": "Tuesday-draft",
+                "minute": 840,
+                "observed_details": null,
+                "fictional": true
+              },
+              {
+                "invitation_id": "FICTION-TRANSFER-VIEW-OLD-2",
+                "actor": "fiction-b:visitor",
+                "scope": "unrelated-fiction-scope",
+                "day": "Tuesday",
+                "minute": 840,
+                "observed_details": null,
+                "fictional": true
+              },
+              {
+                "invitation_id": "FICTION-TRANSFER-VIEW-OLD-2",
+                "actor": "fiction-b:visitor",
+                "scope": "unrelated-fiction-scope",
+                "day": "Tuesday",
+                "minute": 870,
+                "observed_details": null,
+                "fictional": true
+              },
+              {
+                "invitation_id": "FICTION-TRANSFER-VIEW-NEW-1",
+                "actor": "fiction-b:visitor",
+                "scope": "fiction-b",
+                "day": "Tuesday",
+                "minute": 839,
+                "observed_details": null,
+                "fictional": true
+              },
+              {
+                "invitation_id": "FICTION-TRANSFER-VIEW-NEW-1",
+                "actor": "fiction-b:visitor",
+                "scope": "fiction-b",
+                "day": "Tuesday",
+                "minute": 840,
+                "observed_details": {
+                  "day": "Tuesday",
+                  "start_minute": 840,
+                  "end_minute": 870,
+                  "rooms": [
+                    "display gallery"
+                  ],
+                  "listing_label": "FICTION-TRANSFER-VIEW-LISTING"
+                },
+                "fictional": true
+              },
+              {
+                "invitation_id": "FICTION-TRANSFER-VIEW-NEW-1",
+                "actor": "fiction-b:visitor",
+                "scope": "fiction-b",
+                "day": "Tuesday",
+                "minute": 869,
+                "observed_details": {
+                  "day": "Tuesday",
+                  "start_minute": 840,
+                  "end_minute": 870,
+                  "rooms": [
+                    "display gallery"
+                  ],
+                  "listing_label": "FICTION-TRANSFER-VIEW-LISTING"
+                },
+                "fictional": true
+              },
+              {
+                "invitation_id": "FICTION-TRANSFER-VIEW-NEW-1",
+                "actor": "fiction-b:visitor",
+                "scope": "fiction-b",
+                "day": "Tuesday",
+                "minute": 870,
+                "observed_details": null,
+                "fictional": true
+              },
+              {
+                "invitation_id": "FICTION-TRANSFER-VIEW-NEW-1",
+                "actor": "fiction-b:visitor",
+                "scope": "fiction-b",
+                "day": "Other-day",
+                "minute": 840,
+                "observed_details": null,
+                "fictional": true
+              },
+              {
+                "invitation_id": "FICTION-TRANSFER-VIEW-NEW-1",
+                "actor": "fiction-b:previous-guest",
+                "scope": "fiction-b",
+                "day": "Tuesday",
+                "minute": 839,
+                "observed_details": null,
+                "fictional": true
+              },
+              {
+                "invitation_id": "FICTION-TRANSFER-VIEW-NEW-1",
+                "actor": "fiction-b:previous-guest",
+                "scope": "fiction-b",
+                "day": "Tuesday",
+                "minute": 840,
+                "observed_details": null,
+                "fictional": true
+              },
+              {
+                "invitation_id": "FICTION-TRANSFER-VIEW-NEW-1",
+                "actor": "fiction-b:previous-guest",
+                "scope": "fiction-b",
+                "day": "Tuesday",
+                "minute": 869,
+                "observed_details": null,
+                "fictional": true
+              },
+              {
+                "invitation_id": "FICTION-TRANSFER-VIEW-NEW-1",
+                "actor": "fiction-b:previous-guest",
+                "scope": "fiction-b",
+                "day": "Tuesday",
+                "minute": 870,
+                "observed_details": null,
+                "fictional": true
+              },
+              {
+                "invitation_id": "FICTION-TRANSFER-VIEW-NEW-1",
+                "actor": "fiction-b:previous-guest",
+                "scope": "fiction-b",
+                "day": "Other-day",
+                "minute": 840,
+                "observed_details": null,
+                "fictional": true
+              },
+              {
+                "invitation_id": "FICTION-TRANSFER-VIEW-NEW-1",
+                "actor": "fiction-b:visitor",
+                "scope": "unrelated-fiction-scope",
+                "day": "Tuesday",
+                "minute": 839,
+                "observed_details": null,
+                "fictional": true
+              },
+              {
+                "invitation_id": "FICTION-TRANSFER-VIEW-NEW-1",
+                "actor": "fiction-b:visitor",
+                "scope": "unrelated-fiction-scope",
+                "day": "Tuesday",
+                "minute": 840,
+                "observed_details": null,
+                "fictional": true
+              },
+              {
+                "invitation_id": "FICTION-TRANSFER-VIEW-NEW-1",
+                "actor": "fiction-b:visitor",
+                "scope": "unrelated-fiction-scope",
+                "day": "Tuesday",
+                "minute": 869,
+                "observed_details": null,
+                "fictional": true
+              },
+              {
+                "invitation_id": "FICTION-TRANSFER-VIEW-NEW-1",
+                "actor": "fiction-b:visitor",
+                "scope": "unrelated-fiction-scope",
+                "day": "Tuesday",
+                "minute": 870,
+                "observed_details": null,
+                "fictional": true
+              },
+              {
+                "invitation_id": "FICTION-TRANSFER-VIEW-NEW-1",
+                "actor": "fiction-b:visitor",
+                "scope": "unrelated-fiction-scope",
+                "day": "Other-day",
+                "minute": 840,
+                "observed_details": null,
+                "fictional": true
+              }
+            ],
+            "source_measure": "Count obsolete invitations that still reveal visit details after the change."
+          }
         },
         "step-06": {
-          "token": "FIXTURE-W100-transfer-step-06",
-          "scope": "fiction-a",
-          "version": "fixture-v1",
-          "claim": "Candidate evidence: Visitor confirms an eleven o’clock start and main floor only",
-          "guard_reviewed": true,
-          "fictional": true
+          "fictional": true,
+          "scope": "fiction-b",
+          "case": "FICTION-TRANSFER-VIEW",
+          "actor": "fiction-b:visitor",
+          "body": {
+            "actor": "fiction-b:visitor",
+            "invitation_sha256": "e695230795d0be754e05862ed90a5081de5113b956c41efa979bc3da16df6bf6",
+            "day": "Tuesday",
+            "start_minute": 840,
+            "rooms": [
+              "display gallery"
+            ],
+            "case": "FICTION-TRANSFER-VIEW",
+            "scope": "fiction-b"
+          }
         }
       },
       "interruption": {
         "before": "step-05",
-        "owner": "real-estate-broker",
-        "condition": "The alternative record is not yet attributable to the correct item and revision. A viewing changes location; reconcile the candidate invitation and availability without real brokerage activity.",
-        "recovery": "Adapt the source exception review to the alternate item: Discard the copied guest list and build a fresh invitation from the confirmed reply. Require a locally reviewed evidence reference, never an actual owner approval.",
-        "proof": "Alternate context review note identifying item, scope and version; Visitor copy addressed only to the confirmed visitor is the source analogy.",
+        "source_pattern": "M14",
+        "held_draft": {
+          "agreement_sha256": "a23c72c45687a3c72a7759259b22fc9cc6284a664043827bccb8557cbd3cb6e0",
+          "recipients": [
+            "fiction-b:visitor",
+            "fiction-b:previous-guest"
+          ],
+          "state": "held-never-issued"
+        },
         "recovery_evidence": {
-          "token": "FIXTURE-W100-transfer-RECOVERY",
-          "scope": "fiction-a",
-          "version": "fixture-v2",
-          "claim": "Alternate context review note identifying item, scope and version; Visitor copy addressed only to the confirmed visitor is the source analogy.",
-          "reviewed": true,
-          "fictional": true
+          "fictional": true,
+          "scope": "fiction-b",
+          "case": "FICTION-TRANSFER-VIEW",
+          "owner": "fiction-b:broker",
+          "kind": "group-guest",
+          "before": "step-05",
+          "held_draft_sha256": "d0c95cf20b25c844d125ecce633b242cf02fb3244e5e0aa73fdf88295168403b",
+          "fresh_draft": {
+            "agreement_sha256": "a23c72c45687a3c72a7759259b22fc9cc6284a664043827bccb8557cbd3cb6e0",
+            "recipients": [
+              "fiction-b:visitor"
+            ],
+            "state": "rebuilt-from-current-reply"
+          },
+          "retained_step_ids": [
+            "step-01",
+            "step-02",
+            "step-03",
+            "step-04"
+          ],
+          "current_agreement": {
+            "case": "FICTION-TRANSFER-VIEW",
+            "scope": "fiction-b",
+            "listing": "FICTION-TRANSFER-VIEW-LISTING",
+            "revision": 1,
+            "day": "Tuesday",
+            "start_minute": 840,
+            "end_minute": 870,
+            "rooms": [
+              "display gallery"
+            ],
+            "visitor": "fiction-b:visitor"
+          },
+          "current_replies": [
+            {
+              "actor": "fiction-b:owner",
+              "agreement_sha256": "a23c72c45687a3c72a7759259b22fc9cc6284a664043827bccb8557cbd3cb6e0",
+              "decision": "confirm",
+              "revision": 1,
+              "scope": "fiction-b",
+              "case": "FICTION-TRANSFER-VIEW"
+            },
+            {
+              "actor": "fiction-b:visitor",
+              "agreement_sha256": "a23c72c45687a3c72a7759259b22fc9cc6284a664043827bccb8557cbd3cb6e0",
+              "decision": "confirm",
+              "revision": 1,
+              "scope": "fiction-b",
+              "case": "FICTION-TRANSFER-VIEW"
+            }
+          ],
+          "discarded_recipient_copy": true
         }
       },
       "expected_before_recovery": {
-        "blocked": [
-          "step-05",
-          "step-06"
-        ],
-        "retained": [
+        "completed": [
           "step-01",
           "step-02",
           "step-03",
           "step-04"
-        ]
+        ],
+        "blocked": [
+          "step-05",
+          "step-06"
+        ],
+        "post_change_measure": null
       },
       "expected_after_recovery": {
         "completed": [
@@ -296,95 +1187,544 @@
           "step-05",
           "step-06"
         ],
+        "blocked": [],
+        "obsolete_invitations_observed": 2,
+        "post_change_measure": 0,
+        "confirmed_invitation": "FICTION-TRANSFER-VIEW-NEW-1",
+        "calendar": {
+          "day": "Tuesday",
+          "start_minute": 840,
+          "end_minute": 870,
+          "rooms": [
+            "display gallery"
+          ],
+          "listing_label": "FICTION-TRANSFER-VIEW-LISTING"
+        },
         "native_effect": false
       },
-      "expected_negative_cases": [
-        "wrong_scope",
-        "missing_guard_evidence",
-        "missing_recovery",
-        "stale_version"
-      ]
+      "projection": {
+        "public": {},
+        "review_only": {
+          "obsolete_invitation_count": 2,
+          "leaking_obsolete_count": 0
+        },
+        "visitor_calendar_allowlist": [
+          "day",
+          "start_minute",
+          "end_minute",
+          "rooms",
+          "listing_label"
+        ],
+        "private_fields": [
+          "owner_move_reason",
+          "entry_code",
+          "visitor_travel_reason",
+          "prior_guest",
+          "owner_availability",
+          "visitor_proposals",
+          "confirmation_replies",
+          "retired_invitation_ids"
+        ],
+        "public_release_authorized": false
+      }
     },
     {
       "scenario": "correction",
-      "trigger": "A calendar copy includes a previous visitor's private note; withhold that projection and propose a scoped correction.",
-      "outcome": "Affected candidate remains held until the revised evidence is verified. Unaffected completed checkpoints are retained. Measure: blocked decisions before/after review and time to revised evidence; source: Count obsolete invitations that still reveal visit details after the change.",
+      "fictional": true,
+      "scope": "fiction-c",
+      "case": "FICTION-CORRECTION-VIEW",
+      "organization": "Fictional housing cooperative",
+      "actors": {
+        "real-estate-broker": "fiction-c:broker",
+        "owner": "fiction-c:owner",
+        "visitor": "fiction-c:visitor"
+      },
+      "previous_guest": "fiction-c:previous-guest",
+      "initial_state": {
+        "fictional": true,
+        "listing": "FICTION-CORRECTION-VIEW-LISTING",
+        "obsolete_invitations": [
+          {
+            "id": "FICTION-CORRECTION-VIEW-OLD-1",
+            "day": "Friday",
+            "recipient": "fiction-c:visitor",
+            "initial_observation": "details-visible-before-change"
+          }
+        ],
+        "known_inventory_complete_for_fixture": true,
+        "native_effect": false,
+        "post_change_measure": null,
+        "private_fields": {
+          "owner_move_reason": "fictional private reason",
+          "entry_code": "NOT-STORED-NOT-A-CODE",
+          "visitor_travel_reason": "fictional private reason",
+          "prior_guest": "fiction-c:previous-guest"
+        }
+      },
       "evidence": {
         "step-01": {
-          "token": "FIXTURE-W100-correction-step-01",
-          "scope": "fiction-a",
-          "version": "fixture-v1",
-          "claim": "Candidate evidence: Friday link disabled and broker assigned to follow up",
-          "guard_reviewed": true,
-          "fictional": true
+          "fictional": true,
+          "scope": "fiction-c",
+          "case": "FICTION-CORRECTION-VIEW",
+          "actor": "fiction-c:broker",
+          "body": {
+            "retired_ids": [
+              "FICTION-CORRECTION-VIEW-OLD-1"
+            ],
+            "follow_up_owner": "fiction-c:broker",
+            "state": "fictional-suspension-recorded",
+            "not_a_native_receipt": true
+          }
         },
         "step-02": {
-          "token": "FIXTURE-W100-correction-step-02",
-          "scope": "fiction-a",
-          "version": "fixture-v1",
-          "claim": "Candidate evidence: Owner offers the main floor from ten to noon",
-          "guard_reviewed": true,
-          "fictional": true
+          "fictional": true,
+          "scope": "fiction-c",
+          "case": "FICTION-CORRECTION-VIEW",
+          "actor": "fiction-c:owner",
+          "body": {
+            "revision": 1,
+            "day": "Saturday",
+            "start_minute": 600,
+            "end_minute": 720,
+            "rooms": [
+              "living room",
+              "study"
+            ]
+          }
         },
         "step-03": {
-          "token": "FIXTURE-W100-correction-step-03",
-          "scope": "fiction-a",
-          "version": "fixture-v1",
-          "claim": "Candidate evidence: Visitor offers eleven in the morning or two in the afternoon",
-          "guard_reviewed": true,
-          "fictional": true
+          "fictional": true,
+          "scope": "fiction-c",
+          "case": "FICTION-CORRECTION-VIEW",
+          "actor": "fiction-c:visitor",
+          "body": {
+            "day": "Saturday",
+            "duration_minutes": 30,
+            "start_options": [
+              630,
+              690
+            ],
+            "private_reason": "fictional travel schedule"
+          }
         },
         "step-04": {
-          "token": "FIXTURE-W100-correction-step-04",
-          "scope": "fiction-a",
-          "version": "fixture-v1",
-          "claim": "Candidate evidence: Two replies confirming the same time and rooms",
-          "guard_reviewed": true,
-          "fictional": true
+          "fictional": true,
+          "scope": "fiction-c",
+          "case": "FICTION-CORRECTION-VIEW",
+          "actor": "fiction-c:broker",
+          "body": {
+            "agreement": {
+              "case": "FICTION-CORRECTION-VIEW",
+              "scope": "fiction-c",
+              "listing": "FICTION-CORRECTION-VIEW-LISTING",
+              "revision": 1,
+              "day": "Saturday",
+              "start_minute": 630,
+              "end_minute": 660,
+              "rooms": [
+                "living room",
+                "study"
+              ],
+              "visitor": "fiction-c:visitor"
+            },
+            "replies": [
+              {
+                "actor": "fiction-c:owner",
+                "agreement_sha256": "4240cbfb054e79be5e638087986dfc3ecc9da4618907c0c80dd94bc05d65d671",
+                "decision": "confirm",
+                "revision": 1,
+                "scope": "fiction-c",
+                "case": "FICTION-CORRECTION-VIEW"
+              },
+              {
+                "actor": "fiction-c:visitor",
+                "agreement_sha256": "4240cbfb054e79be5e638087986dfc3ecc9da4618907c0c80dd94bc05d65d671",
+                "decision": "confirm",
+                "revision": 1,
+                "scope": "fiction-c",
+                "case": "FICTION-CORRECTION-VIEW"
+              }
+            ]
+          }
         },
         "step-05": {
-          "token": "FIXTURE-W100-correction-step-05",
-          "scope": "fiction-a",
-          "version": "fixture-v1",
-          "claim": "Candidate evidence: New invitation ends at eleven thirty and the old link is closed; explicit item and revision match required.",
-          "guard_reviewed": true,
-          "fictional": true
+          "fictional": true,
+          "scope": "fiction-c",
+          "case": "FICTION-CORRECTION-VIEW",
+          "actor": "fiction-c:broker",
+          "body": {
+            "invitation": {
+              "id": "FICTION-CORRECTION-VIEW-NEW-2",
+              "scope": "fiction-c",
+              "case": "FICTION-CORRECTION-VIEW",
+              "agreement_sha256": "ce275d9019024bcba9070feff81c06c8a36b5e8080844c12635dc617525f3ba1",
+              "recipients": [
+                "fiction-c:visitor"
+              ],
+              "valid_from": 630,
+              "valid_until": 660,
+              "day": "Saturday",
+              "calendar": {
+                "day": "Saturday",
+                "start_minute": 630,
+                "end_minute": 660,
+                "rooms": [
+                  "living room"
+                ],
+                "listing_label": "FICTION-CORRECTION-VIEW-LISTING"
+              },
+              "fictional": true
+            },
+            "observations": [
+              {
+                "invitation_id": "FICTION-CORRECTION-VIEW-OLD-1",
+                "actor": "fiction-c:visitor",
+                "scope": "fiction-c",
+                "day": "Friday",
+                "minute": 630,
+                "observed_details": null,
+                "fictional": true
+              },
+              {
+                "invitation_id": "FICTION-CORRECTION-VIEW-OLD-1",
+                "actor": "fiction-c:visitor",
+                "scope": "fiction-c",
+                "day": "Saturday",
+                "minute": 630,
+                "observed_details": null,
+                "fictional": true
+              },
+              {
+                "invitation_id": "FICTION-CORRECTION-VIEW-OLD-1",
+                "actor": "fiction-c:visitor",
+                "scope": "fiction-c",
+                "day": "Saturday",
+                "minute": 660,
+                "observed_details": null,
+                "fictional": true
+              },
+              {
+                "invitation_id": "FICTION-CORRECTION-VIEW-OLD-1",
+                "actor": "fiction-c:previous-guest",
+                "scope": "fiction-c",
+                "day": "Friday",
+                "minute": 630,
+                "observed_details": null,
+                "fictional": true
+              },
+              {
+                "invitation_id": "FICTION-CORRECTION-VIEW-OLD-1",
+                "actor": "fiction-c:previous-guest",
+                "scope": "fiction-c",
+                "day": "Saturday",
+                "minute": 630,
+                "observed_details": null,
+                "fictional": true
+              },
+              {
+                "invitation_id": "FICTION-CORRECTION-VIEW-OLD-1",
+                "actor": "fiction-c:previous-guest",
+                "scope": "fiction-c",
+                "day": "Saturday",
+                "minute": 660,
+                "observed_details": null,
+                "fictional": true
+              },
+              {
+                "invitation_id": "FICTION-CORRECTION-VIEW-OLD-1",
+                "actor": "fiction-c:visitor",
+                "scope": "unrelated-fiction-scope",
+                "day": "Friday",
+                "minute": 630,
+                "observed_details": null,
+                "fictional": true
+              },
+              {
+                "invitation_id": "FICTION-CORRECTION-VIEW-OLD-1",
+                "actor": "fiction-c:visitor",
+                "scope": "unrelated-fiction-scope",
+                "day": "Saturday",
+                "minute": 630,
+                "observed_details": null,
+                "fictional": true
+              },
+              {
+                "invitation_id": "FICTION-CORRECTION-VIEW-OLD-1",
+                "actor": "fiction-c:visitor",
+                "scope": "unrelated-fiction-scope",
+                "day": "Saturday",
+                "minute": 660,
+                "observed_details": null,
+                "fictional": true
+              },
+              {
+                "invitation_id": "FICTION-CORRECTION-VIEW-NEW-2",
+                "actor": "fiction-c:visitor",
+                "scope": "fiction-c",
+                "day": "Saturday",
+                "minute": 629,
+                "observed_details": null,
+                "fictional": true
+              },
+              {
+                "invitation_id": "FICTION-CORRECTION-VIEW-NEW-2",
+                "actor": "fiction-c:visitor",
+                "scope": "fiction-c",
+                "day": "Saturday",
+                "minute": 630,
+                "observed_details": {
+                  "day": "Saturday",
+                  "start_minute": 630,
+                  "end_minute": 660,
+                  "rooms": [
+                    "living room"
+                  ],
+                  "listing_label": "FICTION-CORRECTION-VIEW-LISTING"
+                },
+                "fictional": true
+              },
+              {
+                "invitation_id": "FICTION-CORRECTION-VIEW-NEW-2",
+                "actor": "fiction-c:visitor",
+                "scope": "fiction-c",
+                "day": "Saturday",
+                "minute": 659,
+                "observed_details": {
+                  "day": "Saturday",
+                  "start_minute": 630,
+                  "end_minute": 660,
+                  "rooms": [
+                    "living room"
+                  ],
+                  "listing_label": "FICTION-CORRECTION-VIEW-LISTING"
+                },
+                "fictional": true
+              },
+              {
+                "invitation_id": "FICTION-CORRECTION-VIEW-NEW-2",
+                "actor": "fiction-c:visitor",
+                "scope": "fiction-c",
+                "day": "Saturday",
+                "minute": 660,
+                "observed_details": null,
+                "fictional": true
+              },
+              {
+                "invitation_id": "FICTION-CORRECTION-VIEW-NEW-2",
+                "actor": "fiction-c:visitor",
+                "scope": "fiction-c",
+                "day": "Other-day",
+                "minute": 630,
+                "observed_details": null,
+                "fictional": true
+              },
+              {
+                "invitation_id": "FICTION-CORRECTION-VIEW-NEW-2",
+                "actor": "fiction-c:previous-guest",
+                "scope": "fiction-c",
+                "day": "Saturday",
+                "minute": 629,
+                "observed_details": null,
+                "fictional": true
+              },
+              {
+                "invitation_id": "FICTION-CORRECTION-VIEW-NEW-2",
+                "actor": "fiction-c:previous-guest",
+                "scope": "fiction-c",
+                "day": "Saturday",
+                "minute": 630,
+                "observed_details": null,
+                "fictional": true
+              },
+              {
+                "invitation_id": "FICTION-CORRECTION-VIEW-NEW-2",
+                "actor": "fiction-c:previous-guest",
+                "scope": "fiction-c",
+                "day": "Saturday",
+                "minute": 659,
+                "observed_details": null,
+                "fictional": true
+              },
+              {
+                "invitation_id": "FICTION-CORRECTION-VIEW-NEW-2",
+                "actor": "fiction-c:previous-guest",
+                "scope": "fiction-c",
+                "day": "Saturday",
+                "minute": 660,
+                "observed_details": null,
+                "fictional": true
+              },
+              {
+                "invitation_id": "FICTION-CORRECTION-VIEW-NEW-2",
+                "actor": "fiction-c:previous-guest",
+                "scope": "fiction-c",
+                "day": "Other-day",
+                "minute": 630,
+                "observed_details": null,
+                "fictional": true
+              },
+              {
+                "invitation_id": "FICTION-CORRECTION-VIEW-NEW-2",
+                "actor": "fiction-c:visitor",
+                "scope": "unrelated-fiction-scope",
+                "day": "Saturday",
+                "minute": 629,
+                "observed_details": null,
+                "fictional": true
+              },
+              {
+                "invitation_id": "FICTION-CORRECTION-VIEW-NEW-2",
+                "actor": "fiction-c:visitor",
+                "scope": "unrelated-fiction-scope",
+                "day": "Saturday",
+                "minute": 630,
+                "observed_details": null,
+                "fictional": true
+              },
+              {
+                "invitation_id": "FICTION-CORRECTION-VIEW-NEW-2",
+                "actor": "fiction-c:visitor",
+                "scope": "unrelated-fiction-scope",
+                "day": "Saturday",
+                "minute": 659,
+                "observed_details": null,
+                "fictional": true
+              },
+              {
+                "invitation_id": "FICTION-CORRECTION-VIEW-NEW-2",
+                "actor": "fiction-c:visitor",
+                "scope": "unrelated-fiction-scope",
+                "day": "Saturday",
+                "minute": 660,
+                "observed_details": null,
+                "fictional": true
+              },
+              {
+                "invitation_id": "FICTION-CORRECTION-VIEW-NEW-2",
+                "actor": "fiction-c:visitor",
+                "scope": "unrelated-fiction-scope",
+                "day": "Other-day",
+                "minute": 630,
+                "observed_details": null,
+                "fictional": true
+              }
+            ],
+            "source_measure": "Count obsolete invitations that still reveal visit details after the change."
+          }
         },
         "step-06": {
-          "token": "FIXTURE-W100-correction-step-06",
-          "scope": "fiction-a",
-          "version": "fixture-v1",
-          "claim": "Candidate evidence: Visitor confirms an eleven o’clock start and main floor only",
-          "guard_reviewed": true,
-          "fictional": true
+          "fictional": true,
+          "scope": "fiction-c",
+          "case": "FICTION-CORRECTION-VIEW",
+          "actor": "fiction-c:visitor",
+          "body": {
+            "actor": "fiction-c:visitor",
+            "invitation_sha256": "4096437e8d563fe195b6be424d7bd811479e8ab1a48c919f222b4f9d9d07eb75",
+            "day": "Saturday",
+            "start_minute": 630,
+            "rooms": [
+              "living room"
+            ],
+            "case": "FICTION-CORRECTION-VIEW",
+            "scope": "fiction-c"
+          }
         }
       },
       "interruption": {
         "before": "step-05",
-        "owner": "real-estate-broker",
-        "condition": "A calendar copy includes a previous visitor's private note; withhold that projection and propose a scoped correction.",
-        "recovery": "Do not use withdrawn or ambiguous material; preserve permitted history and seek a current, correctly scoped owner-review proposal. Source analogue: Discard the copied guest list and build a fresh invitation from the confirmed reply.",
-        "proof": "Fictional replacement evidence token, source version and review note; original evidence type: Visitor copy addressed only to the confirmed visitor",
+        "source_pattern": "M14",
+        "held_draft": {
+          "agreement_sha256": "4240cbfb054e79be5e638087986dfc3ecc9da4618907c0c80dd94bc05d65d671",
+          "recipients": [
+            "fiction-c:visitor"
+          ],
+          "state": "held-never-issued"
+        },
         "recovery_evidence": {
-          "token": "FIXTURE-W100-correction-RECOVERY",
-          "scope": "fiction-a",
-          "version": "fixture-v2",
-          "claim": "Fictional replacement evidence token, source version and review note; original evidence type: Visitor copy addressed only to the confirmed visitor",
-          "reviewed": true,
-          "fictional": true
+          "fictional": true,
+          "scope": "fiction-c",
+          "case": "FICTION-CORRECTION-VIEW",
+          "owner": "fiction-c:broker",
+          "kind": "scope-revision",
+          "before": "step-05",
+          "held_draft_sha256": "8439bc22664648d966eaae2abdba764a231bc5b78dc08d25479b5b2247113c98",
+          "fresh_draft": {
+            "agreement_sha256": "ce275d9019024bcba9070feff81c06c8a36b5e8080844c12635dc617525f3ba1",
+            "recipients": [
+              "fiction-c:visitor"
+            ],
+            "state": "rebuilt-from-current-reply"
+          },
+          "retained_step_ids": [
+            "step-01",
+            "step-03"
+          ],
+          "current_agreement": {
+            "case": "FICTION-CORRECTION-VIEW",
+            "scope": "fiction-c",
+            "listing": "FICTION-CORRECTION-VIEW-LISTING",
+            "revision": 2,
+            "day": "Saturday",
+            "start_minute": 630,
+            "end_minute": 660,
+            "rooms": [
+              "living room"
+            ],
+            "visitor": "fiction-c:visitor"
+          },
+          "current_replies": [
+            {
+              "actor": "fiction-c:owner",
+              "agreement_sha256": "ce275d9019024bcba9070feff81c06c8a36b5e8080844c12635dc617525f3ba1",
+              "decision": "confirm",
+              "revision": 2,
+              "scope": "fiction-c",
+              "case": "FICTION-CORRECTION-VIEW"
+            },
+            {
+              "actor": "fiction-c:visitor",
+              "agreement_sha256": "ce275d9019024bcba9070feff81c06c8a36b5e8080844c12635dc617525f3ba1",
+              "decision": "confirm",
+              "revision": 2,
+              "scope": "fiction-c",
+              "case": "FICTION-CORRECTION-VIEW"
+            }
+          ],
+          "discarded_recipient_copy": true,
+          "owner_revision": {
+            "actor": "fiction-c:owner",
+            "supersedes": 1,
+            "availability": {
+              "revision": 2,
+              "day": "Saturday",
+              "start_minute": 600,
+              "end_minute": 720,
+              "rooms": [
+                "living room"
+              ]
+            },
+            "scope": "fiction-c",
+            "case": "FICTION-CORRECTION-VIEW"
+          },
+          "withdrawn_agreement_sha256": "4240cbfb054e79be5e638087986dfc3ecc9da4618907c0c80dd94bc05d65d671",
+          "retained_historical_steps": [
+            "step-02",
+            "step-04"
+          ]
         }
       },
       "expected_before_recovery": {
-        "blocked": [
-          "step-05",
-          "step-06"
-        ],
-        "retained": [
+        "completed": [
           "step-01",
           "step-02",
           "step-03",
           "step-04"
-        ]
+        ],
+        "blocked": [
+          "step-05",
+          "step-06"
+        ],
+        "post_change_measure": null
       },
       "expected_after_recovery": {
         "completed": [
@@ -395,14 +1735,46 @@
           "step-05",
           "step-06"
         ],
+        "blocked": [],
+        "obsolete_invitations_observed": 1,
+        "post_change_measure": 0,
+        "confirmed_invitation": "FICTION-CORRECTION-VIEW-NEW-2",
+        "calendar": {
+          "day": "Saturday",
+          "start_minute": 630,
+          "end_minute": 660,
+          "rooms": [
+            "living room"
+          ],
+          "listing_label": "FICTION-CORRECTION-VIEW-LISTING"
+        },
         "native_effect": false
       },
-      "expected_negative_cases": [
-        "wrong_scope",
-        "missing_guard_evidence",
-        "missing_recovery",
-        "stale_version"
-      ]
+      "projection": {
+        "public": {},
+        "review_only": {
+          "obsolete_invitation_count": 1,
+          "leaking_obsolete_count": 0
+        },
+        "visitor_calendar_allowlist": [
+          "day",
+          "start_minute",
+          "end_minute",
+          "rooms",
+          "listing_label"
+        ],
+        "private_fields": [
+          "owner_move_reason",
+          "entry_code",
+          "visitor_travel_reason",
+          "prior_guest",
+          "owner_availability",
+          "visitor_proposals",
+          "confirmation_replies",
+          "retired_invitation_ids"
+        ],
+        "public_release_authorized": false
+      }
     }
   ]
 }

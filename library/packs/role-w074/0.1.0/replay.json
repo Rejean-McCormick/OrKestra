@@ -97,115 +97,407 @@
   "success_measure": "Minutes from the missed connection report to the traveller’s confirmation of the replacement pickup.",
   "privacy_boundary": "Share times, pickup points and language preferences only with the people arranging the trip. Omit appointment details.",
   "initial": {
-    "scope": "fiction-a",
-    "completed": [],
-    "native_effect": false
+    "native_effect": false,
+    "completed": []
   },
   "projection": {
-    "private": {
-      "source_note": "SYNTHETIC-PRIVATE-W074",
-      "restricted_receipt": "SYNTHETIC-OWNER-REVIEW-ONLY"
-    },
-    "allowed_candidate_fields": [
-      "case_ref",
-      "review_status"
+    "allowlist": [
+      "pickup_at",
+      "pickup_place",
+      "door",
+      "language_preference"
     ],
-    "candidate": {
-      "case_ref": "FICTION-W074",
-      "review_status": "candidate only"
-    },
+    "private_fields": [
+      "appointment_details",
+      "traveller_contact",
+      "traveller_ref",
+      "outbound_receipt",
+      "bookings",
+      "arrival",
+      "trip_id",
+      "return_leg_id"
+    ],
+    "policy": "Fictional scoped pickup details only for reviewed trip participants and exact notice revision/digest; no actual public release.",
     "public_release_authorized": false
   },
   "scenarios": [
     {
+      "scope": "fiction-a",
+      "trip_id": "V26",
+      "return_leg_id": "V26-return",
       "scenario": "original",
-      "trigger": "Fictional source-pattern rehearsal: The outbound leg of V26 is complete. A delay rules out the 3 pm return shuttle from East Pavilion door E2.",
-      "outcome": "Expected fictional finish: The traveller confirms arrival home after the replacement trip from West Pavilion door O1. V26 retains both legs. Measurement: Minutes from the missed connection report to the traveller’s confirmation of the replacement pickup.",
+      "classification": "fictional_simulation",
+      "organization": "Fictional Alder Pavilion Transport",
+      "initial": {
+        "outbound_receipt": {
+          "scope": "fiction-a",
+          "trip_id": "V26",
+          "return_leg_id": "V26-return",
+          "leg_id": "V26-outbound",
+          "receipt_id": "V26-outbound-receipt",
+          "status": "complete",
+          "completed_at": "2030-04-12T10:30:00",
+          "fictional": true
+        },
+        "bookings": [
+          {
+            "scope": "fiction-a",
+            "trip_id": "V26",
+            "return_leg_id": "V26-return",
+            "booking_id": "V26-old",
+            "status": "active",
+            "pickup_place": "East Pavilion",
+            "door": "E2",
+            "pickup_at": "2030-04-12T15:00:00"
+          }
+        ],
+        "traveller_ref": "V26-traveller",
+        "language_preference": "Innu-aimun",
+        "private_fields": {
+          "appointment_details": "FICTIONAL-RESTRICTED-OMITTED",
+          "traveller_contact": "FICTIONAL-PRIVATE-PLACEHOLDER"
+        },
+        "native_effect": false
+      },
       "evidence": {
         "step-01": {
-          "token": "FIXTURE-W074-original-step-01",
           "scope": "fiction-a",
+          "trip_id": "V26",
+          "return_leg_id": "V26-return",
+          "actor": "transport-dispatcher",
+          "fictional": true,
           "version": "fixture-v1",
-          "claim": "Candidate evidence: V26 shows outbound complete and return pending",
-          "guard_reviewed": true,
-          "fictional": true
+          "data": {
+            "delay": {
+              "scope": "fiction-a",
+              "trip_id": "V26",
+              "return_leg_id": "V26-return",
+              "reported_at": "2030-04-12T14:20:00",
+              "missed_return": true,
+              "old_booking_id": "V26-old"
+            },
+            "outbound_receipt": {
+              "scope": "fiction-a",
+              "trip_id": "V26",
+              "return_leg_id": "V26-return",
+              "leg_id": "V26-outbound",
+              "receipt_id": "V26-outbound-receipt",
+              "status": "complete",
+              "completed_at": "2030-04-12T10:30:00",
+              "fictional": true
+            },
+            "return_booking": {
+              "scope": "fiction-a",
+              "trip_id": "V26",
+              "return_leg_id": "V26-return",
+              "booking_id": "V26-old",
+              "status": "active",
+              "pickup_place": "East Pavilion",
+              "door": "E2",
+              "pickup_at": "2030-04-12T15:00:00"
+            }
+          }
         },
         "step-02": {
-          "token": "FIXTURE-W074-original-step-02",
           "scope": "fiction-a",
+          "trip_id": "V26",
+          "return_leg_id": "V26-return",
+          "actor": "carrier-coordinator",
+          "fictional": true,
           "version": "fixture-v1",
-          "claim": "Candidate evidence: Provisional car booking at O1 with a reply deadline",
-          "guard_reviewed": true,
-          "fictional": true
+          "data": {
+            "scope": "fiction-a",
+            "trip_id": "V26",
+            "return_leg_id": "V26-return",
+            "booking_id": "V26-replacement",
+            "status": "held",
+            "pickup_place": "West Pavilion",
+            "door": "O1",
+            "pickup_at": "2030-04-12T17:00:00",
+            "held_at": "2030-04-12T14:28:00",
+            "reply_deadline": "2030-04-12T14:50:00",
+            "held_by": "carrier-coordinator"
+          }
         },
         "step-03": {
-          "token": "FIXTURE-W074-original-step-03",
           "scope": "fiction-a",
+          "trip_id": "V26",
+          "return_leg_id": "V26-return",
+          "actor": "transport-dispatcher",
+          "fictional": true,
           "version": "fixture-v1",
-          "claim": "Candidate evidence: Dated agreement for 5 pm at O1",
-          "guard_reviewed": true,
-          "fictional": true
+          "data": {
+            "scope": "fiction-a",
+            "trip_id": "V26",
+            "return_leg_id": "V26-return",
+            "booking_id": "V26-replacement",
+            "pickup_place": "West Pavilion",
+            "door": "O1",
+            "pickup_at": "2030-04-12T17:00:00",
+            "accepted_at": "2030-04-12T14:35:00",
+            "accepted_by": "traveller",
+            "accepted": true
+          }
         },
         "step-04": {
-          "token": "FIXTURE-W074-original-step-04",
           "scope": "fiction-a",
+          "trip_id": "V26",
+          "return_leg_id": "V26-return",
+          "actor": "transport-dispatcher",
+          "fictional": true,
           "version": "fixture-v1",
-          "claim": "Candidate evidence: One active return booking and the cancellation receipt",
-          "guard_reviewed": true,
-          "fictional": true
+          "data": {
+            "carrier_confirmation": {
+              "scope": "fiction-a",
+              "trip_id": "V26",
+              "return_leg_id": "V26-return",
+              "booking_id": "V26-replacement",
+              "pickup_place": "West Pavilion",
+              "door": "O1",
+              "pickup_at": "2030-04-12T17:00:00",
+              "confirmed_at": "2030-04-12T14:39:00",
+              "confirmed_by": "carrier-coordinator",
+              "accepted": true
+            },
+            "cancellation_receipt": {
+              "scope": "fiction-a",
+              "trip_id": "V26",
+              "return_leg_id": "V26-return",
+              "booking_id": "V26-old",
+              "replacement_id": "V26-replacement",
+              "cancelled_at": "2030-04-12T14:39:00",
+              "issuer": "carrier-coordinator",
+              "fictional_receipt": true
+            },
+            "bookings": [
+              {
+                "scope": "fiction-a",
+                "trip_id": "V26",
+                "return_leg_id": "V26-return",
+                "booking_id": "V26-old",
+                "status": "cancelled",
+                "pickup_place": "East Pavilion",
+                "door": "E2",
+                "pickup_at": "2030-04-12T15:00:00"
+              },
+              {
+                "scope": "fiction-a",
+                "trip_id": "V26",
+                "return_leg_id": "V26-return",
+                "booking_id": "V26-replacement",
+                "status": "active",
+                "pickup_place": "West Pavilion",
+                "door": "O1",
+                "pickup_at": "2030-04-12T17:00:00",
+                "held_at": "2030-04-12T14:28:00",
+                "reply_deadline": "2030-04-12T14:50:00",
+                "held_by": "carrier-coordinator"
+              }
+            ],
+            "outbound_receipt": {
+              "scope": "fiction-a",
+              "trip_id": "V26",
+              "return_leg_id": "V26-return",
+              "leg_id": "V26-outbound",
+              "receipt_id": "V26-outbound-receipt",
+              "status": "complete",
+              "completed_at": "2030-04-12T10:30:00",
+              "fictional": true
+            }
+          }
         },
         "step-05": {
-          "token": "FIXTURE-W074-original-step-05",
           "scope": "fiction-a",
+          "trip_id": "V26",
+          "return_leg_id": "V26-return",
+          "actor": "language-liaison",
+          "fictional": true,
           "version": "fixture-v1",
-          "claim": "Candidate evidence: Reviewed text and audio agree on 5 pm at O1",
-          "guard_reviewed": true,
-          "fictional": true
+          "data": {
+            "scope": "fiction-a",
+            "trip_id": "V26",
+            "return_leg_id": "V26-return",
+            "notice": {
+              "scope": "fiction-a",
+              "trip_id": "V26",
+              "return_leg_id": "V26-return",
+              "notice_id": "P2",
+              "revision": 2,
+              "booking_id": "V26-replacement",
+              "pickup_place": "West Pavilion",
+              "door": "O1",
+              "pickup_at": "2030-04-12T17:00:00",
+              "requested_language": "Innu-aimun"
+            },
+            "text": {
+              "asset_id": "original-text-v2",
+              "descriptor_sha256": "c6d24a3ab7fab64405cce0d52b08b0007fe58c07d3cd50a646a65c0b5f7459d1"
+            },
+            "audio": {
+              "asset_id": "original-audio-v2",
+              "descriptor_sha256": "5a5a3261333ba4ffcc0829836e23d65f2467f5750ace5ad65552643f036c16e3"
+            },
+            "reviewed_at": "2030-04-12T14:45:00",
+            "reviewed_by": "language-liaison",
+            "fictional_semantic_review": true,
+            "actual_linguistic_review": false,
+            "actual_audio_playback": false
+          }
         },
         "step-06": {
-          "token": "FIXTURE-W074-original-step-06",
           "scope": "fiction-a",
+          "trip_id": "V26",
+          "return_leg_id": "V26-return",
+          "actor": "traveller",
+          "fictional": true,
           "version": "fixture-v1",
-          "claim": "Candidate evidence: Traveller acknowledgement of O1 and the new time",
-          "guard_reviewed": true,
-          "fictional": true
+          "data": {
+            "acknowledgement": {
+              "scope": "fiction-a",
+              "trip_id": "V26",
+              "return_leg_id": "V26-return",
+              "booking_id": "V26-replacement",
+              "notice_id": "P2",
+              "revision": 2,
+              "pickup_place": "West Pavilion",
+              "door": "O1",
+              "pickup_at": "2030-04-12T17:00:00",
+              "language_preference": "Innu-aimun",
+              "confirmed_at": "2030-04-12T14:55:00",
+              "traveller_ref": "V26-traveller",
+              "confirmed_by": "traveller",
+              "confirmed": true,
+              "offline": true,
+              "text_sha256": "c6d24a3ab7fab64405cce0d52b08b0007fe58c07d3cd50a646a65c0b5f7459d1",
+              "audio_sha256": "5a5a3261333ba4ffcc0829836e23d65f2467f5750ace5ad65552643f036c16e3"
+            },
+            "projection_review": {
+              "scope": "fiction-a",
+              "trip_id": "V26",
+              "return_leg_id": "V26-return",
+              "notice_sha256": "07a8087d732b3433a9d67907438d890dbdf77bc198148fbbd15d61c29ab9ceae",
+              "revision": 2,
+              "audience_roles": [
+                "transport-dispatcher",
+                "carrier-coordinator",
+                "language-liaison",
+                "traveller"
+              ],
+              "fictional": true,
+              "approved": true
+            }
+          }
         },
         "step-07": {
-          "token": "FIXTURE-W074-original-step-07",
           "scope": "fiction-a",
+          "trip_id": "V26",
+          "return_leg_id": "V26-return",
+          "actor": "transport-dispatcher",
+          "fictional": true,
           "version": "fixture-v1",
-          "claim": "Candidate evidence: Outbound receipt and confirmed arrival home under V26",
-          "guard_reviewed": true,
-          "fictional": true
+          "data": {
+            "arrival": {
+              "scope": "fiction-a",
+              "trip_id": "V26",
+              "return_leg_id": "V26-return",
+              "booking_id": "V26-replacement",
+              "arrived_at": "2030-04-12T17:42:00",
+              "confirmed_by": "traveller",
+              "arrived_home": true,
+              "traveller_ref": "V26-traveller",
+              "fictional": true
+            },
+            "closed_at": "2030-04-12T17:45:00",
+            "outbound_receipt": {
+              "scope": "fiction-a",
+              "trip_id": "V26",
+              "return_leg_id": "V26-return",
+              "leg_id": "V26-outbound",
+              "receipt_id": "V26-outbound-receipt",
+              "status": "complete",
+              "completed_at": "2030-04-12T10:30:00",
+              "fictional": true
+            },
+            "bookings": [
+              {
+                "scope": "fiction-a",
+                "trip_id": "V26",
+                "return_leg_id": "V26-return",
+                "booking_id": "V26-old",
+                "status": "cancelled",
+                "pickup_place": "East Pavilion",
+                "door": "E2",
+                "pickup_at": "2030-04-12T15:00:00"
+              },
+              {
+                "scope": "fiction-a",
+                "trip_id": "V26",
+                "return_leg_id": "V26-return",
+                "booking_id": "V26-replacement",
+                "status": "completed",
+                "pickup_place": "West Pavilion",
+                "door": "O1",
+                "pickup_at": "2030-04-12T17:00:00",
+                "held_at": "2030-04-12T14:28:00",
+                "reply_deadline": "2030-04-12T14:50:00",
+                "held_by": "carrier-coordinator"
+              }
+            ]
+          }
         }
       },
       "interruption": {
         "before": "step-06",
         "owner": "language-liaison",
-        "condition": "The saved recording still says E2",
-        "recovery": "Replace the older recording with the reviewed copy and ask the traveller to replay it offline.",
-        "proof": "Offline playback and text both identify O1 at 5 pm",
+        "condition": "The saved recording descriptor still identifies E2 and the old time.",
         "recovery_evidence": {
-          "token": "FIXTURE-W074-original-RECOVERY",
           "scope": "fiction-a",
-          "version": "fixture-v2",
-          "claim": "Offline playback and text both identify O1 at 5 pm",
-          "reviewed": true,
-          "fictional": true
+          "trip_id": "V26",
+          "return_leg_id": "V26-return",
+          "notice_id": "P2",
+          "revision": 2,
+          "refreshed_at": "2030-04-12T14:52:00",
+          "refreshed_by": "language-liaison",
+          "cached_before": {
+            "text": {
+              "asset_id": "original-text-v2",
+              "descriptor_sha256": "c6d24a3ab7fab64405cce0d52b08b0007fe58c07d3cd50a646a65c0b5f7459d1"
+            },
+            "audio": {
+              "asset_id": "original-audio-v1",
+              "descriptor_sha256": "f68bc4d9f12b93cfedbcdb62c56d77e523030da8c1bc5c5710406ca45b096cdc"
+            }
+          },
+          "cached_after": {
+            "text": {
+              "asset_id": "original-text-v2",
+              "descriptor_sha256": "c6d24a3ab7fab64405cce0d52b08b0007fe58c07d3cd50a646a65c0b5f7459d1"
+            },
+            "audio": {
+              "asset_id": "original-audio-v2",
+              "descriptor_sha256": "5a5a3261333ba4ffcc0829836e23d65f2467f5750ace5ad65552643f036c16e3"
+            }
+          },
+          "offline": true,
+          "semantic_descriptor_replayed": true,
+          "actual_playback": false
         }
       },
       "expected_before_recovery": {
-        "blocked": [
-          "step-06",
-          "step-07"
-        ],
         "retained": [
           "step-01",
           "step-02",
           "step-03",
           "step-04",
           "step-05"
-        ]
+        ],
+        "blocked": [
+          "step-06",
+          "step-07"
+        ],
+        "minutes_to_traveller_confirmation": null,
+        "return_booking_status": "active",
+        "pickup_projection": null
       },
       "expected_after_recovery": {
         "completed": [
@@ -217,104 +509,418 @@
           "step-06",
           "step-07"
         ],
-        "native_effect": false
-      },
-      "expected_negative_cases": [
-        "wrong_scope",
-        "missing_guard_evidence",
-        "missing_recovery",
-        "stale_version"
-      ]
+        "blocked": [],
+        "minutes_to_traveller_confirmation": 35,
+        "return_booking_status": "completed",
+        "pickup_projection": {
+          "pickup_at": "2030-04-12T17:00:00",
+          "pickup_place": "West Pavilion",
+          "door": "O1",
+          "language_preference": "Innu-aimun"
+        }
+      }
     },
     {
+      "scope": "fiction-b",
+      "trip_id": "ART-17",
+      "return_leg_id": "ART-17-return",
       "scenario": "transfer",
-      "trigger": "A service return leg changes its location; reconcile audio and schedule projections.",
-      "outcome": "A reviewed local candidate addresses this trigger with an equivalent evidence route. Measurement: elapsed minutes from alternative report to reviewed candidate; original measure remains Minutes from the missed connection report to the traveller’s confirmation of the replacement pickup.",
+      "classification": "fictional_simulation",
+      "organization": "Fictional Meadow Community Arts Cooperative",
+      "initial": {
+        "outbound_receipt": {
+          "scope": "fiction-b",
+          "trip_id": "ART-17",
+          "return_leg_id": "ART-17-return",
+          "leg_id": "ART-17-outbound",
+          "receipt_id": "ART-17-outbound-receipt",
+          "status": "complete",
+          "completed_at": "2030-06-08T09:45:00",
+          "fictional": true
+        },
+        "bookings": [
+          {
+            "scope": "fiction-b",
+            "trip_id": "ART-17",
+            "return_leg_id": "ART-17-return",
+            "booking_id": "ART-17-old",
+            "status": "active",
+            "pickup_place": "Fictional Art Hall",
+            "door": "A2",
+            "pickup_at": "2030-06-08T14:00:00"
+          },
+          {
+            "scope": "fiction-b",
+            "trip_id": "ART-18",
+            "return_leg_id": "ART-18-return",
+            "booking_id": "ART-18-active",
+            "status": "active",
+            "pickup_at": "2030-06-08T16:30:00"
+          }
+        ],
+        "traveller_ref": "ART-17-traveller",
+        "language_preference": "English",
+        "private_fields": {
+          "appointment_details": "FICTIONAL-RESTRICTED-OMITTED",
+          "traveller_contact": "FICTIONAL-PRIVATE-PLACEHOLDER"
+        },
+        "native_effect": false
+      },
       "evidence": {
         "step-01": {
-          "token": "FIXTURE-W074-transfer-step-01",
-          "scope": "fiction-a",
+          "scope": "fiction-b",
+          "trip_id": "ART-17",
+          "return_leg_id": "ART-17-return",
+          "actor": "transport-dispatcher",
+          "fictional": true,
           "version": "fixture-v1",
-          "claim": "Candidate evidence: V26 shows outbound complete and return pending",
-          "guard_reviewed": true,
-          "fictional": true
+          "data": {
+            "delay": {
+              "scope": "fiction-b",
+              "trip_id": "ART-17",
+              "return_leg_id": "ART-17-return",
+              "reported_at": "2030-06-08T13:05:00",
+              "missed_return": true,
+              "old_booking_id": "ART-17-old"
+            },
+            "outbound_receipt": {
+              "scope": "fiction-b",
+              "trip_id": "ART-17",
+              "return_leg_id": "ART-17-return",
+              "leg_id": "ART-17-outbound",
+              "receipt_id": "ART-17-outbound-receipt",
+              "status": "complete",
+              "completed_at": "2030-06-08T09:45:00",
+              "fictional": true
+            },
+            "return_booking": {
+              "scope": "fiction-b",
+              "trip_id": "ART-17",
+              "return_leg_id": "ART-17-return",
+              "booking_id": "ART-17-old",
+              "status": "active",
+              "pickup_place": "Fictional Art Hall",
+              "door": "A2",
+              "pickup_at": "2030-06-08T14:00:00"
+            }
+          }
         },
         "step-02": {
-          "token": "FIXTURE-W074-transfer-step-02",
-          "scope": "fiction-a",
+          "scope": "fiction-b",
+          "trip_id": "ART-17",
+          "return_leg_id": "ART-17-return",
+          "actor": "carrier-coordinator",
+          "fictional": true,
           "version": "fixture-v1",
-          "claim": "Candidate evidence: Provisional car booking at O1 with a reply deadline",
-          "guard_reviewed": true,
-          "fictional": true
+          "data": {
+            "scope": "fiction-b",
+            "trip_id": "ART-17",
+            "return_leg_id": "ART-17-return",
+            "booking_id": "ART-17-replacement",
+            "status": "held",
+            "pickup_place": "Fictional Community Hall",
+            "door": "C1",
+            "pickup_at": "2030-06-08T16:00:00",
+            "held_at": "2030-06-08T13:12:00",
+            "reply_deadline": "2030-06-08T13:35:00",
+            "held_by": "carrier-coordinator"
+          }
         },
         "step-03": {
-          "token": "FIXTURE-W074-transfer-step-03",
-          "scope": "fiction-a",
+          "scope": "fiction-b",
+          "trip_id": "ART-17",
+          "return_leg_id": "ART-17-return",
+          "actor": "transport-dispatcher",
+          "fictional": true,
           "version": "fixture-v1",
-          "claim": "Candidate evidence: Dated agreement for 5 pm at O1",
-          "guard_reviewed": true,
-          "fictional": true
+          "data": {
+            "scope": "fiction-b",
+            "trip_id": "ART-17",
+            "return_leg_id": "ART-17-return",
+            "booking_id": "ART-17-replacement",
+            "pickup_place": "Fictional Community Hall",
+            "door": "C1",
+            "pickup_at": "2030-06-08T16:00:00",
+            "accepted_at": "2030-06-08T13:22:00",
+            "accepted_by": "traveller",
+            "accepted": true
+          }
         },
         "step-04": {
-          "token": "FIXTURE-W074-transfer-step-04",
-          "scope": "fiction-a",
+          "scope": "fiction-b",
+          "trip_id": "ART-17",
+          "return_leg_id": "ART-17-return",
+          "actor": "transport-dispatcher",
+          "fictional": true,
           "version": "fixture-v1",
-          "claim": "Candidate evidence: One active return booking and the cancellation receipt",
-          "guard_reviewed": true,
-          "fictional": true
+          "data": {
+            "carrier_confirmation": {
+              "scope": "fiction-b",
+              "trip_id": "ART-17",
+              "return_leg_id": "ART-17-return",
+              "booking_id": "ART-17-replacement",
+              "pickup_place": "Fictional Community Hall",
+              "door": "C1",
+              "pickup_at": "2030-06-08T16:00:00",
+              "confirmed_at": "2030-06-08T13:27:00",
+              "confirmed_by": "carrier-coordinator",
+              "accepted": true
+            },
+            "cancellation_receipt": {
+              "scope": "fiction-b",
+              "trip_id": "ART-17",
+              "return_leg_id": "ART-17-return",
+              "booking_id": "ART-17-old",
+              "replacement_id": "ART-17-replacement",
+              "cancelled_at": "2030-06-08T13:27:00",
+              "issuer": "carrier-coordinator",
+              "fictional_receipt": true
+            },
+            "bookings": [
+              {
+                "scope": "fiction-b",
+                "trip_id": "ART-17",
+                "return_leg_id": "ART-17-return",
+                "booking_id": "ART-17-old",
+                "status": "cancelled",
+                "pickup_place": "Fictional Art Hall",
+                "door": "A2",
+                "pickup_at": "2030-06-08T14:00:00"
+              },
+              {
+                "scope": "fiction-b",
+                "trip_id": "ART-17",
+                "return_leg_id": "ART-17-return",
+                "booking_id": "ART-17-replacement",
+                "status": "active",
+                "pickup_place": "Fictional Community Hall",
+                "door": "C1",
+                "pickup_at": "2030-06-08T16:00:00",
+                "held_at": "2030-06-08T13:12:00",
+                "reply_deadline": "2030-06-08T13:35:00",
+                "held_by": "carrier-coordinator"
+              },
+              {
+                "scope": "fiction-b",
+                "trip_id": "ART-18",
+                "return_leg_id": "ART-18-return",
+                "booking_id": "ART-18-active",
+                "status": "active",
+                "pickup_at": "2030-06-08T16:30:00"
+              }
+            ],
+            "outbound_receipt": {
+              "scope": "fiction-b",
+              "trip_id": "ART-17",
+              "return_leg_id": "ART-17-return",
+              "leg_id": "ART-17-outbound",
+              "receipt_id": "ART-17-outbound-receipt",
+              "status": "complete",
+              "completed_at": "2030-06-08T09:45:00",
+              "fictional": true
+            }
+          }
         },
         "step-05": {
-          "token": "FIXTURE-W074-transfer-step-05",
-          "scope": "fiction-a",
+          "scope": "fiction-b",
+          "trip_id": "ART-17",
+          "return_leg_id": "ART-17-return",
+          "actor": "language-liaison",
+          "fictional": true,
           "version": "fixture-v1",
-          "claim": "Candidate evidence: Reviewed text and audio agree on 5 pm at O1",
-          "guard_reviewed": true,
-          "fictional": true
+          "data": {
+            "scope": "fiction-b",
+            "trip_id": "ART-17",
+            "return_leg_id": "ART-17-return",
+            "notice": {
+              "scope": "fiction-b",
+              "trip_id": "ART-17",
+              "return_leg_id": "ART-17-return",
+              "notice_id": "ART-17-P2",
+              "revision": 2,
+              "booking_id": "ART-17-replacement",
+              "pickup_place": "Fictional Community Hall",
+              "door": "C1",
+              "pickup_at": "2030-06-08T16:00:00",
+              "requested_language": "English"
+            },
+            "text": {
+              "asset_id": "transfer-text-v2",
+              "descriptor_sha256": "c10bb1f03620b72fd8b15ef5bc17c407f4aaefda933a707c6e1192bd480820c2"
+            },
+            "audio": {
+              "asset_id": "transfer-audio-v2",
+              "descriptor_sha256": "e1250b6ac23b2603b7231e4808876fa2ac3ced15f19ddd3abc6dfb1b82f9fdae"
+            },
+            "reviewed_at": "2030-06-08T13:33:00",
+            "reviewed_by": "language-liaison",
+            "fictional_semantic_review": true,
+            "actual_linguistic_review": false,
+            "actual_audio_playback": false
+          }
         },
         "step-06": {
-          "token": "FIXTURE-W074-transfer-step-06",
-          "scope": "fiction-a",
+          "scope": "fiction-b",
+          "trip_id": "ART-17",
+          "return_leg_id": "ART-17-return",
+          "actor": "traveller",
+          "fictional": true,
           "version": "fixture-v1",
-          "claim": "Candidate evidence: Traveller acknowledgement of O1 and the new time; explicit item and revision match required.",
-          "guard_reviewed": true,
-          "fictional": true
+          "data": {
+            "acknowledgement": {
+              "scope": "fiction-b",
+              "trip_id": "ART-17",
+              "return_leg_id": "ART-17-return",
+              "booking_id": "ART-17-replacement",
+              "notice_id": "ART-17-P2",
+              "revision": 2,
+              "pickup_place": "Fictional Community Hall",
+              "door": "C1",
+              "pickup_at": "2030-06-08T16:00:00",
+              "language_preference": "English",
+              "confirmed_at": "2030-06-08T13:47:00",
+              "traveller_ref": "ART-17-traveller",
+              "confirmed_by": "traveller",
+              "confirmed": true,
+              "offline": true,
+              "text_sha256": "c10bb1f03620b72fd8b15ef5bc17c407f4aaefda933a707c6e1192bd480820c2",
+              "audio_sha256": "e1250b6ac23b2603b7231e4808876fa2ac3ced15f19ddd3abc6dfb1b82f9fdae"
+            },
+            "projection_review": {
+              "scope": "fiction-b",
+              "trip_id": "ART-17",
+              "return_leg_id": "ART-17-return",
+              "notice_sha256": "9fb60129d04859eac4ec8b9475a2804d5e66a78bd155abbc2e3e720f7ae8922b",
+              "revision": 2,
+              "audience_roles": [
+                "transport-dispatcher",
+                "carrier-coordinator",
+                "language-liaison",
+                "traveller"
+              ],
+              "fictional": true,
+              "approved": true
+            }
+          }
         },
         "step-07": {
-          "token": "FIXTURE-W074-transfer-step-07",
-          "scope": "fiction-a",
+          "scope": "fiction-b",
+          "trip_id": "ART-17",
+          "return_leg_id": "ART-17-return",
+          "actor": "transport-dispatcher",
+          "fictional": true,
           "version": "fixture-v1",
-          "claim": "Candidate evidence: Outbound receipt and confirmed arrival home under V26",
-          "guard_reviewed": true,
-          "fictional": true
+          "data": {
+            "arrival": {
+              "scope": "fiction-b",
+              "trip_id": "ART-17",
+              "return_leg_id": "ART-17-return",
+              "booking_id": "ART-17-replacement",
+              "arrived_at": "2030-06-08T16:38:00",
+              "confirmed_by": "traveller",
+              "arrived_home": true,
+              "traveller_ref": "ART-17-traveller",
+              "fictional": true
+            },
+            "closed_at": "2030-06-08T16:42:00",
+            "outbound_receipt": {
+              "scope": "fiction-b",
+              "trip_id": "ART-17",
+              "return_leg_id": "ART-17-return",
+              "leg_id": "ART-17-outbound",
+              "receipt_id": "ART-17-outbound-receipt",
+              "status": "complete",
+              "completed_at": "2030-06-08T09:45:00",
+              "fictional": true
+            },
+            "bookings": [
+              {
+                "scope": "fiction-b",
+                "trip_id": "ART-17",
+                "return_leg_id": "ART-17-return",
+                "booking_id": "ART-17-old",
+                "status": "cancelled",
+                "pickup_place": "Fictional Art Hall",
+                "door": "A2",
+                "pickup_at": "2030-06-08T14:00:00"
+              },
+              {
+                "scope": "fiction-b",
+                "trip_id": "ART-17",
+                "return_leg_id": "ART-17-return",
+                "booking_id": "ART-17-replacement",
+                "status": "completed",
+                "pickup_place": "Fictional Community Hall",
+                "door": "C1",
+                "pickup_at": "2030-06-08T16:00:00",
+                "held_at": "2030-06-08T13:12:00",
+                "reply_deadline": "2030-06-08T13:35:00",
+                "held_by": "carrier-coordinator"
+              },
+              {
+                "scope": "fiction-b",
+                "trip_id": "ART-18",
+                "return_leg_id": "ART-18-return",
+                "booking_id": "ART-18-active",
+                "status": "active",
+                "pickup_at": "2030-06-08T16:30:00"
+              }
+            ]
+          }
         }
       },
       "interruption": {
         "before": "step-06",
         "owner": "language-liaison",
-        "condition": "The alternative record is not yet attributable to the correct item and revision. A service return leg changes its location; reconcile audio and schedule projections.",
-        "recovery": "Adapt the source exception review to the alternate item: Replace the older recording with the reviewed copy and ask the traveller to replay it offline. Require a locally reviewed evidence reference, never an actual owner approval.",
-        "proof": "Alternate context review note identifying item, scope and version; Offline playback and text both identify O1 at 5 pm is the source analogy.",
+        "condition": "The offline notice for ART-17 still points to the old pickup; ART-18 records must remain untouched.",
         "recovery_evidence": {
-          "token": "FIXTURE-W074-transfer-RECOVERY",
-          "scope": "fiction-a",
-          "version": "fixture-v2",
-          "claim": "Alternate context review note identifying item, scope and version; Offline playback and text both identify O1 at 5 pm is the source analogy.",
-          "reviewed": true,
-          "fictional": true
+          "scope": "fiction-b",
+          "trip_id": "ART-17",
+          "return_leg_id": "ART-17-return",
+          "notice_id": "ART-17-P2",
+          "revision": 2,
+          "refreshed_at": "2030-06-08T13:40:00",
+          "refreshed_by": "language-liaison",
+          "cached_before": {
+            "text": {
+              "asset_id": "transfer-text-v2",
+              "descriptor_sha256": "c10bb1f03620b72fd8b15ef5bc17c407f4aaefda933a707c6e1192bd480820c2"
+            },
+            "audio": {
+              "asset_id": "transfer-audio-v1",
+              "descriptor_sha256": "54d36f81648e0504c140f269792bd1025d5dd8213ca8a4500562a8663d1ab929"
+            }
+          },
+          "cached_after": {
+            "text": {
+              "asset_id": "transfer-text-v2",
+              "descriptor_sha256": "c10bb1f03620b72fd8b15ef5bc17c407f4aaefda933a707c6e1192bd480820c2"
+            },
+            "audio": {
+              "asset_id": "transfer-audio-v2",
+              "descriptor_sha256": "e1250b6ac23b2603b7231e4808876fa2ac3ced15f19ddd3abc6dfb1b82f9fdae"
+            }
+          },
+          "offline": true,
+          "semantic_descriptor_replayed": true,
+          "actual_playback": false
         }
       },
       "expected_before_recovery": {
-        "blocked": [
-          "step-06",
-          "step-07"
-        ],
         "retained": [
           "step-01",
           "step-02",
           "step-03",
           "step-04",
           "step-05"
-        ]
+        ],
+        "blocked": [
+          "step-06",
+          "step-07"
+        ],
+        "minutes_to_traveller_confirmation": null,
+        "return_booking_status": "active",
+        "pickup_projection": null
       },
       "expected_after_recovery": {
         "completed": [
@@ -326,104 +932,394 @@
           "step-06",
           "step-07"
         ],
-        "native_effect": false
-      },
-      "expected_negative_cases": [
-        "wrong_scope",
-        "missing_guard_evidence",
-        "missing_recovery",
-        "stale_version"
-      ]
+        "blocked": [],
+        "minutes_to_traveller_confirmation": 42,
+        "return_booking_status": "completed",
+        "pickup_projection": {
+          "pickup_at": "2030-06-08T16:00:00",
+          "pickup_place": "Fictional Community Hall",
+          "door": "C1",
+          "language_preference": "English"
+        }
+      }
     },
     {
+      "scope": "fiction-c",
+      "trip_id": "VIS-32",
+      "return_leg_id": "VIS-32-return",
       "scenario": "correction",
-      "trigger": "A saved audio directions file retains the old destination; mark it stale and request a current reviewed reference.",
-      "outcome": "Affected candidate remains held until the revised evidence is verified. Unaffected completed checkpoints are retained. Measure: blocked decisions before/after review and time to revised evidence; source: Minutes from the missed connection report to the traveller’s confirmation of the replacement pickup.",
+      "classification": "fictional_simulation",
+      "organization": "Fictional River Visitor Transport",
+      "initial": {
+        "outbound_receipt": {
+          "scope": "fiction-c",
+          "trip_id": "VIS-32",
+          "return_leg_id": "VIS-32-return",
+          "leg_id": "VIS-32-outbound",
+          "receipt_id": "VIS-32-outbound-receipt",
+          "status": "complete",
+          "completed_at": "2030-09-03T08:40:00",
+          "fictional": true
+        },
+        "bookings": [
+          {
+            "scope": "fiction-c",
+            "trip_id": "VIS-32",
+            "return_leg_id": "VIS-32-return",
+            "booking_id": "VIS-32-old",
+            "status": "active",
+            "pickup_place": "Fictional Visitor Hall",
+            "door": "B2",
+            "pickup_at": "2030-09-03T11:30:00"
+          }
+        ],
+        "traveller_ref": "VIS-32-traveller",
+        "language_preference": "French",
+        "private_fields": {
+          "appointment_details": "FICTIONAL-RESTRICTED-OMITTED",
+          "traveller_contact": "FICTIONAL-PRIVATE-PLACEHOLDER"
+        },
+        "native_effect": false
+      },
       "evidence": {
         "step-01": {
-          "token": "FIXTURE-W074-correction-step-01",
-          "scope": "fiction-a",
+          "scope": "fiction-c",
+          "trip_id": "VIS-32",
+          "return_leg_id": "VIS-32-return",
+          "actor": "transport-dispatcher",
+          "fictional": true,
           "version": "fixture-v1",
-          "claim": "Candidate evidence: V26 shows outbound complete and return pending",
-          "guard_reviewed": true,
-          "fictional": true
+          "data": {
+            "delay": {
+              "scope": "fiction-c",
+              "trip_id": "VIS-32",
+              "return_leg_id": "VIS-32-return",
+              "reported_at": "2030-09-03T10:50:00",
+              "missed_return": true,
+              "old_booking_id": "VIS-32-old"
+            },
+            "outbound_receipt": {
+              "scope": "fiction-c",
+              "trip_id": "VIS-32",
+              "return_leg_id": "VIS-32-return",
+              "leg_id": "VIS-32-outbound",
+              "receipt_id": "VIS-32-outbound-receipt",
+              "status": "complete",
+              "completed_at": "2030-09-03T08:40:00",
+              "fictional": true
+            },
+            "return_booking": {
+              "scope": "fiction-c",
+              "trip_id": "VIS-32",
+              "return_leg_id": "VIS-32-return",
+              "booking_id": "VIS-32-old",
+              "status": "active",
+              "pickup_place": "Fictional Visitor Hall",
+              "door": "B2",
+              "pickup_at": "2030-09-03T11:30:00"
+            }
+          }
         },
         "step-02": {
-          "token": "FIXTURE-W074-correction-step-02",
-          "scope": "fiction-a",
+          "scope": "fiction-c",
+          "trip_id": "VIS-32",
+          "return_leg_id": "VIS-32-return",
+          "actor": "carrier-coordinator",
+          "fictional": true,
           "version": "fixture-v1",
-          "claim": "Candidate evidence: Provisional car booking at O1 with a reply deadline",
-          "guard_reviewed": true,
-          "fictional": true
+          "data": {
+            "scope": "fiction-c",
+            "trip_id": "VIS-32",
+            "return_leg_id": "VIS-32-return",
+            "booking_id": "VIS-32-replacement",
+            "status": "held",
+            "pickup_place": "Fictional Visitor Hall",
+            "door": "B2",
+            "pickup_at": "2030-09-03T13:15:00",
+            "held_at": "2030-09-03T10:58:00",
+            "reply_deadline": "2030-09-03T11:20:00",
+            "held_by": "carrier-coordinator"
+          }
         },
         "step-03": {
-          "token": "FIXTURE-W074-correction-step-03",
-          "scope": "fiction-a",
+          "scope": "fiction-c",
+          "trip_id": "VIS-32",
+          "return_leg_id": "VIS-32-return",
+          "actor": "transport-dispatcher",
+          "fictional": true,
           "version": "fixture-v1",
-          "claim": "Candidate evidence: Dated agreement for 5 pm at O1",
-          "guard_reviewed": true,
-          "fictional": true
+          "data": {
+            "scope": "fiction-c",
+            "trip_id": "VIS-32",
+            "return_leg_id": "VIS-32-return",
+            "booking_id": "VIS-32-replacement",
+            "pickup_place": "Fictional Visitor Hall",
+            "door": "B2",
+            "pickup_at": "2030-09-03T13:15:00",
+            "accepted_at": "2030-09-03T11:07:00",
+            "accepted_by": "traveller",
+            "accepted": true
+          }
         },
         "step-04": {
-          "token": "FIXTURE-W074-correction-step-04",
-          "scope": "fiction-a",
+          "scope": "fiction-c",
+          "trip_id": "VIS-32",
+          "return_leg_id": "VIS-32-return",
+          "actor": "transport-dispatcher",
+          "fictional": true,
           "version": "fixture-v1",
-          "claim": "Candidate evidence: One active return booking and the cancellation receipt",
-          "guard_reviewed": true,
-          "fictional": true
+          "data": {
+            "carrier_confirmation": {
+              "scope": "fiction-c",
+              "trip_id": "VIS-32",
+              "return_leg_id": "VIS-32-return",
+              "booking_id": "VIS-32-replacement",
+              "pickup_place": "Fictional Visitor Hall",
+              "door": "B2",
+              "pickup_at": "2030-09-03T13:15:00",
+              "confirmed_at": "2030-09-03T11:12:00",
+              "confirmed_by": "carrier-coordinator",
+              "accepted": true
+            },
+            "cancellation_receipt": {
+              "scope": "fiction-c",
+              "trip_id": "VIS-32",
+              "return_leg_id": "VIS-32-return",
+              "booking_id": "VIS-32-old",
+              "replacement_id": "VIS-32-replacement",
+              "cancelled_at": "2030-09-03T11:12:00",
+              "issuer": "carrier-coordinator",
+              "fictional_receipt": true
+            },
+            "bookings": [
+              {
+                "scope": "fiction-c",
+                "trip_id": "VIS-32",
+                "return_leg_id": "VIS-32-return",
+                "booking_id": "VIS-32-old",
+                "status": "cancelled",
+                "pickup_place": "Fictional Visitor Hall",
+                "door": "B2",
+                "pickup_at": "2030-09-03T11:30:00"
+              },
+              {
+                "scope": "fiction-c",
+                "trip_id": "VIS-32",
+                "return_leg_id": "VIS-32-return",
+                "booking_id": "VIS-32-replacement",
+                "status": "active",
+                "pickup_place": "Fictional Visitor Hall",
+                "door": "B2",
+                "pickup_at": "2030-09-03T13:15:00",
+                "held_at": "2030-09-03T10:58:00",
+                "reply_deadline": "2030-09-03T11:20:00",
+                "held_by": "carrier-coordinator"
+              }
+            ],
+            "outbound_receipt": {
+              "scope": "fiction-c",
+              "trip_id": "VIS-32",
+              "return_leg_id": "VIS-32-return",
+              "leg_id": "VIS-32-outbound",
+              "receipt_id": "VIS-32-outbound-receipt",
+              "status": "complete",
+              "completed_at": "2030-09-03T08:40:00",
+              "fictional": true
+            }
+          }
         },
         "step-05": {
-          "token": "FIXTURE-W074-correction-step-05",
-          "scope": "fiction-a",
+          "scope": "fiction-c",
+          "trip_id": "VIS-32",
+          "return_leg_id": "VIS-32-return",
+          "actor": "language-liaison",
+          "fictional": true,
           "version": "fixture-v1",
-          "claim": "Candidate evidence: Reviewed text and audio agree on 5 pm at O1",
-          "guard_reviewed": true,
-          "fictional": true
+          "data": {
+            "scope": "fiction-c",
+            "trip_id": "VIS-32",
+            "return_leg_id": "VIS-32-return",
+            "notice": {
+              "scope": "fiction-c",
+              "trip_id": "VIS-32",
+              "return_leg_id": "VIS-32-return",
+              "notice_id": "VIS-32-P2",
+              "revision": 2,
+              "booking_id": "VIS-32-replacement",
+              "pickup_place": "Fictional Visitor Hall",
+              "door": "B2",
+              "pickup_at": "2030-09-03T13:15:00",
+              "requested_language": "French"
+            },
+            "text": {
+              "asset_id": "correction-text-v2",
+              "descriptor_sha256": "80d2d24e9167e4f33fa2a487fb22c345a320e8a651abc763c7c1806c45c7c970"
+            },
+            "audio": {
+              "asset_id": "correction-audio-v2",
+              "descriptor_sha256": "f9711fadf1fc6895e863a8701dd28b8bb3ac9accbc8fc3d6a77f973cf09fb400"
+            },
+            "reviewed_at": "2030-09-03T11:18:00",
+            "reviewed_by": "language-liaison",
+            "fictional_semantic_review": true,
+            "actual_linguistic_review": false,
+            "actual_audio_playback": false
+          }
         },
         "step-06": {
-          "token": "FIXTURE-W074-correction-step-06",
-          "scope": "fiction-a",
+          "scope": "fiction-c",
+          "trip_id": "VIS-32",
+          "return_leg_id": "VIS-32-return",
+          "actor": "traveller",
+          "fictional": true,
           "version": "fixture-v1",
-          "claim": "Candidate evidence: Traveller acknowledgement of O1 and the new time; explicit item and revision match required.",
-          "guard_reviewed": true,
-          "fictional": true
+          "data": {
+            "acknowledgement": {
+              "scope": "fiction-c",
+              "trip_id": "VIS-32",
+              "return_leg_id": "VIS-32-return",
+              "booking_id": "VIS-32-replacement",
+              "notice_id": "VIS-32-P2",
+              "revision": 2,
+              "pickup_place": "Fictional Visitor Hall",
+              "door": "B2",
+              "pickup_at": "2030-09-03T13:15:00",
+              "language_preference": "French",
+              "confirmed_at": "2030-09-03T11:31:00",
+              "traveller_ref": "VIS-32-traveller",
+              "confirmed_by": "traveller",
+              "confirmed": true,
+              "offline": true,
+              "text_sha256": "80d2d24e9167e4f33fa2a487fb22c345a320e8a651abc763c7c1806c45c7c970",
+              "audio_sha256": "f9711fadf1fc6895e863a8701dd28b8bb3ac9accbc8fc3d6a77f973cf09fb400"
+            },
+            "projection_review": {
+              "scope": "fiction-c",
+              "trip_id": "VIS-32",
+              "return_leg_id": "VIS-32-return",
+              "notice_sha256": "8be8687b05e6bef314e089627cf486fc89c610c8c5a99ddd457f4f49610e2a7f",
+              "revision": 2,
+              "audience_roles": [
+                "transport-dispatcher",
+                "carrier-coordinator",
+                "language-liaison",
+                "traveller"
+              ],
+              "fictional": true,
+              "approved": true
+            }
+          }
         },
         "step-07": {
-          "token": "FIXTURE-W074-correction-step-07",
-          "scope": "fiction-a",
+          "scope": "fiction-c",
+          "trip_id": "VIS-32",
+          "return_leg_id": "VIS-32-return",
+          "actor": "transport-dispatcher",
+          "fictional": true,
           "version": "fixture-v1",
-          "claim": "Candidate evidence: Outbound receipt and confirmed arrival home under V26",
-          "guard_reviewed": true,
-          "fictional": true
+          "data": {
+            "arrival": {
+              "scope": "fiction-c",
+              "trip_id": "VIS-32",
+              "return_leg_id": "VIS-32-return",
+              "booking_id": "VIS-32-replacement",
+              "arrived_at": "2030-09-03T13:48:00",
+              "confirmed_by": "traveller",
+              "arrived_home": true,
+              "traveller_ref": "VIS-32-traveller",
+              "fictional": true
+            },
+            "closed_at": "2030-09-03T13:53:00",
+            "outbound_receipt": {
+              "scope": "fiction-c",
+              "trip_id": "VIS-32",
+              "return_leg_id": "VIS-32-return",
+              "leg_id": "VIS-32-outbound",
+              "receipt_id": "VIS-32-outbound-receipt",
+              "status": "complete",
+              "completed_at": "2030-09-03T08:40:00",
+              "fictional": true
+            },
+            "bookings": [
+              {
+                "scope": "fiction-c",
+                "trip_id": "VIS-32",
+                "return_leg_id": "VIS-32-return",
+                "booking_id": "VIS-32-old",
+                "status": "cancelled",
+                "pickup_place": "Fictional Visitor Hall",
+                "door": "B2",
+                "pickup_at": "2030-09-03T11:30:00"
+              },
+              {
+                "scope": "fiction-c",
+                "trip_id": "VIS-32",
+                "return_leg_id": "VIS-32-return",
+                "booking_id": "VIS-32-replacement",
+                "status": "completed",
+                "pickup_place": "Fictional Visitor Hall",
+                "door": "B2",
+                "pickup_at": "2030-09-03T13:15:00",
+                "held_at": "2030-09-03T10:58:00",
+                "reply_deadline": "2030-09-03T11:20:00",
+                "held_by": "carrier-coordinator"
+              }
+            ]
+          }
         }
       },
       "interruption": {
         "before": "step-06",
         "owner": "language-liaison",
-        "condition": "A saved audio directions file retains the old destination; mark it stale and request a current reviewed reference.",
-        "recovery": "Do not use withdrawn or ambiguous material; preserve permitted history and seek a current, correctly scoped owner-review proposal. Source analogue: Replace the older recording with the reviewed copy and ask the traveller to replay it offline.",
-        "proof": "Fictional replacement evidence token, source version and review note; original evidence type: Offline playback and text both identify O1 at 5 pm",
+        "condition": "The cached audio semantic descriptor matches the pickup door but retains 11:30. Matching the door alone is insufficient.",
         "recovery_evidence": {
-          "token": "FIXTURE-W074-correction-RECOVERY",
-          "scope": "fiction-a",
-          "version": "fixture-v2",
-          "claim": "Fictional replacement evidence token, source version and review note; original evidence type: Offline playback and text both identify O1 at 5 pm",
-          "reviewed": true,
-          "fictional": true
+          "scope": "fiction-c",
+          "trip_id": "VIS-32",
+          "return_leg_id": "VIS-32-return",
+          "notice_id": "VIS-32-P2",
+          "revision": 2,
+          "refreshed_at": "2030-09-03T11:27:00",
+          "refreshed_by": "language-liaison",
+          "cached_before": {
+            "text": {
+              "asset_id": "correction-text-v2",
+              "descriptor_sha256": "80d2d24e9167e4f33fa2a487fb22c345a320e8a651abc763c7c1806c45c7c970"
+            },
+            "audio": {
+              "asset_id": "correction-audio-v1",
+              "descriptor_sha256": "3e86d49536001a8bd51d714696fd792857cae90bc5305c439d1b7ce3d684ecb4"
+            }
+          },
+          "cached_after": {
+            "text": {
+              "asset_id": "correction-text-v2",
+              "descriptor_sha256": "80d2d24e9167e4f33fa2a487fb22c345a320e8a651abc763c7c1806c45c7c970"
+            },
+            "audio": {
+              "asset_id": "correction-audio-v2",
+              "descriptor_sha256": "f9711fadf1fc6895e863a8701dd28b8bb3ac9accbc8fc3d6a77f973cf09fb400"
+            }
+          },
+          "offline": true,
+          "semantic_descriptor_replayed": true,
+          "actual_playback": false
         }
       },
       "expected_before_recovery": {
-        "blocked": [
-          "step-06",
-          "step-07"
-        ],
         "retained": [
           "step-01",
           "step-02",
           "step-03",
           "step-04",
           "step-05"
-        ]
+        ],
+        "blocked": [
+          "step-06",
+          "step-07"
+        ],
+        "minutes_to_traveller_confirmation": null,
+        "return_booking_status": "active",
+        "pickup_projection": null
       },
       "expected_after_recovery": {
         "completed": [
@@ -435,14 +1331,17 @@
           "step-06",
           "step-07"
         ],
-        "native_effect": false
-      },
-      "expected_negative_cases": [
-        "wrong_scope",
-        "missing_guard_evidence",
-        "missing_recovery",
-        "stale_version"
-      ]
+        "blocked": [],
+        "minutes_to_traveller_confirmation": 41,
+        "return_booking_status": "completed",
+        "pickup_projection": {
+          "pickup_at": "2030-09-03T13:15:00",
+          "pickup_place": "Fictional Visitor Hall",
+          "door": "B2",
+          "language_preference": "French"
+        }
+      }
     }
-  ]
+  ],
+  "media_manifest": "offline-media-descriptors.json"
 }

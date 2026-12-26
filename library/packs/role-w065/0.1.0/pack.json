@@ -15,24 +15,28 @@
     "pattern:M36",
     "pattern:M59",
     "pattern:M41",
-    "workflow:W062"
+    "workflow:W062",
+    "workflow:W076"
   ],
   "source_records": [],
   "models": [
     {
       "id": "capability",
       "title": "Construction labourer capability: Six boxes short on the third floor",
-      "summary": "Candidate local rehearsal boundary. The labourer sees the actual count in the assigned room before a delivery slip turns into a schedule promise. Record quantities and destinations. Leave substitutions and changes to the renovation schedule to the foreperson.",
+      "summary": "Reusable materials discrepancy documentation and receipt boundary: count distinct labels in assigned destination, reconcile missing label set against order and packing list, trace dock destination, record foreperson-owned transfer/schedule agreement, suspend disputed entries, verify sender correction and rescans before receipt, then reconcile exact order inventory. Substitution and schedule decisions remain foreperson-controlled; no real inventory mutation.",
       "facets": {
         "spheres": [
           "professional",
           "institutional"
         ],
         "scales": [
-          "team"
+          "team",
+          "organization"
         ],
         "domains": [
-          "construction-records"
+          "construction-records",
+          "materials-logistics",
+          "inventory-reconciliation"
         ],
         "capabilities": [
           "coordinate",
@@ -53,7 +57,8 @@
           "id": "receiving-clerk",
           "title": "Receiving clerk",
           "workflow_refs": [
-            "workflow:W065"
+            "workflow:W065",
+            "workflow:W076"
           ]
         },
         {
@@ -74,41 +79,63 @@
         "pattern:M36",
         "pattern:M59",
         "pattern:M41",
-        "workflow:W062"
+        "workflow:W062",
+        "workflow:W076"
       ],
       "dossiers": [
         {
-          "id": "intake",
-          "title": "Intake and context",
+          "id": "count",
+          "title": "Initial order and destination count",
           "classification": "fictional",
-          "scope": "Original scenario only",
-          "question": "The renovation list calls for 18 boxes of floor tiles for level three. The delivery count shows only 12.",
+          "scope": "Per-order, project and destination distinct box labels and actual recorded counts; no actual delivery.",
+          "question": "Which labels and physical box references were counted, and which ordered labels are absent rather than duplicated or unverified?",
           "source_refs": [
-            "workflow:W065"
+            "workflow:W065",
+            "pattern:M17",
+            "pattern:M23"
           ],
           "freshness": "not_applicable",
           "review_on": null
         },
         {
-          "id": "review",
-          "title": "Exception evidence",
+          "id": "dock",
+          "title": "Dock record and transfer plan",
           "classification": "fictional",
-          "scope": "Affected checkpoint only",
-          "question": "Two boxes carry the same label — which reviewed evidence resolves this?",
+          "scope": "Local receiving log, exact item/order/labels, source/destination floor acknowledgements, foreperson-owned revised room slot.",
+          "question": "Does the unloading record locate the exact missing labels in an independently scoped store, and did both teams agree to the foreperson’s transfer proposal?",
           "source_refs": [
-            "workflow:W065"
+            "workflow:W065",
+            "pattern:M38",
+            "pattern:M29",
+            "workflow:W076"
           ],
           "freshness": "not_applicable",
           "review_on": null
         },
         {
-          "id": "revision",
-          "title": "Correction candidate",
+          "id": "conflict",
+          "title": "Disputed labels and sender correction",
           "classification": "fictional",
-          "scope": "Separate correction scenario",
-          "question": "Two cartons carry a duplicated label; hold that count and ask the custodian to distinguish them.",
+          "scope": "Restricted packing records, physical IDs, conflict entries, original and corrected versions, sender and rescans; no production label correction.",
+          "question": "Are disputed entries tied to one conflict; can the original packing list and sender amendment distinguish them, rather than counting the same label twice or accepting an unauthorized substitute?",
           "source_refs": [
-            "workflow:W065"
+            "workflow:W065",
+            "pattern:M41",
+            "pattern:M36"
+          ],
+          "freshness": "not_applicable",
+          "review_on": null
+        },
+        {
+          "id": "recount",
+          "title": "Receipt, distinct recount and schedule notification",
+          "classification": "fictional",
+          "scope": "Role-filtered quantity/destination status and owner-reviewed schedule reference only; raw packing metadata stays private.",
+          "question": "Does the receiving receipt cover precisely the missing set, and does the final distinct-label recount match the full order without the labourer altering schedule or substitution?",
+          "source_refs": [
+            "workflow:W065",
+            "pattern:M36",
+            "pattern:M59"
           ],
           "freshness": "not_applicable",
           "review_on": null
@@ -119,17 +146,17 @@
           "id": "original",
           "title": "Six boxes short on the third floor",
           "classification": "fictional_simulation",
-          "trigger": "Fictional source-pattern rehearsal: The renovation list calls for 18 boxes of floor tiles for level three. The delivery count shows only 12.",
-          "outcome": "Expected fictional finish: All 18 boxes are accounted for on level three and the foreperson sees the revised room schedule. Measurement: Hours between the first count of 12 and receipt of the six outstanding boxes.",
+          "trigger": "Fictional renovation list calls for 18 boxes of floor tiles for level three; the morning count finds 12. The dock record locates six on level two, but two arriving boxes carry the same label.",
+          "outcome": "Fictional receipt of all 6 missing distinct ordered labels at level three store; recount 18 distinct labels; foreperson acknowledges the revised room slot. Receipt elapsed 3 simulated hours; no substitute or labourer schedule change.",
           "steps": [
             {
               "id": "step-01",
               "role": "construction-labourer",
               "pattern_ref": "pattern:M17",
               "needs": [],
-              "action": "Fictional checkpoint: Record the box labels, room and count against the morning delivery.",
-              "proof": "Candidate evidence: Dated count of 12 boxes in the level three store",
-              "scope": "original-private-context"
+              "action": "Record 12 dated physical/label scans at level three store against TILE-18.",
+              "proof": "STOCK-A-initial-count, exact label list/physical refs, destination and count minute.",
+              "scope": "renovation-a"
             },
             {
               "id": "step-02",
@@ -138,9 +165,9 @@
               "needs": [
                 "step-01"
               ],
-              "action": "Fictional checkpoint: Match the 12 labels to the order for 18 and list the missing numbers.",
-              "proof": "Candidate evidence: Six unaccounted box numbers on the level three order",
-              "scope": "original-private-context"
+              "action": "Match order/packing list for 18 distinct labels and list 6 outstanding numbers.",
+              "proof": "STOCK-A-packing-v1, ordered label set and distinct missing label set.",
+              "scope": "renovation-a"
             },
             {
               "id": "step-03",
@@ -149,9 +176,9 @@
               "needs": [
                 "step-02"
               ],
-              "action": "Fictional checkpoint: Find the unloading record for the six labels and check their recorded destination.",
-              "proof": "Candidate evidence: Dock entry placing six boxes in the level two store",
-              "scope": "original-private-context"
+              "action": "Trace missing set to STOCK-A-dock at level two store.",
+              "proof": "STOCK-A-dock, missing labels and recorded source-store destination.",
+              "scope": "renovation-a"
             },
             {
               "id": "step-04",
@@ -160,9 +187,9 @@
               "needs": [
                 "step-03"
               ],
-              "action": "Fictional checkpoint: Arrange the transfer with both floor teams and adjust the room handover time.",
-              "proof": "Candidate evidence: Transfer owner, agreed time and revised room slot",
-              "scope": "original-private-context"
+              "action": "Foreperson records transfer agreement from both teams and revised room slot STOCK-A-room-slot-v2; no substitute.",
+              "proof": "STOCK-A-transfer, owner, both team agreement, revised STOCK-A-room-slot-v2.",
+              "scope": "renovation-a"
             },
             {
               "id": "step-05",
@@ -171,9 +198,9 @@
               "needs": [
                 "step-04"
               ],
-              "action": "Fictional checkpoint: Compare the arriving labels with the missing numbers and sign for the six boxes.",
-              "proof": "Candidate evidence: Receipt for all six missing labels at level three",
-              "scope": "original-private-context"
+              "action": "After verified sender correction and required rescans, labourer compares all 6 exact ordered labels and accepts fictional receipt at level three store.",
+              "proof": "STOCK-A-packing-v2, corrected sender evidence, rescans, exact destination receipt STOCK-A-receipt.",
+              "scope": "renovation-a"
             },
             {
               "id": "step-06",
@@ -182,34 +209,34 @@
               "needs": [
                 "step-05"
               ],
-              "action": "Fictional checkpoint: Recount the 18 distinct labels, close the shortage and notify the foreperson.",
-              "proof": "Candidate evidence: Closed shortage linked to the revised room schedule",
-              "scope": "original-private-context"
+              "action": "Recount 18 distinct labels and link shortage closure to unchanged foreperson-owned revised slot; notify foreperson.",
+              "proof": "Distinct recount and acknowledged notification to foreperson; schedule reference only.",
+              "scope": "renovation-a"
             }
           ],
           "interruption": {
             "before": "step-05",
             "owner": "receiving-clerk",
             "condition": "Two boxes carry the same label",
-            "recovery": "Check the original packing list, correct the duplicate with the sender and rescan both boxes.",
-            "proof": "Two disputed entries linked to one label conflict"
+            "recovery": "Hold both disputed entries out of receipt count. Receiving clerk compares original packing list; sender explicitly corrects the duplicated label and both physical boxes are rescanned into the same scoped order/destination.",
+            "proof": "STOCK-A-conflict links disputed entries; sender amendment STOCK-A-packing-v2, original list, scoped corrected rescans and full receipt of missing labels."
           }
         },
         {
           "id": "transfer",
-          "title": "Transfer to community event supply desk",
+          "title": "Campus order: matching label, foreign shipment",
           "classification": "fictional_simulation",
-          "trigger": "A set of cartons is short on the destination floor; count labels and transfer records.",
-          "outcome": "A reviewed local candidate addresses this trigger with an equivalent evidence route. Measurement: elapsed minutes from alternative report to reviewed candidate; original measure remains Hours between the first count of 12 and receipt of the six outstanding boxes.",
+          "trigger": "Fictional campus refurbishment expects ten identical panel cartons in east wing; six counted. A forwarded carton scan has the same expected label but belongs to another campus order.",
+          "outcome": "Fictional receipt of all 4 missing distinct ordered labels at east wing store; recount 10 distinct labels; foreperson acknowledges the revised room slot. Receipt elapsed 4 simulated hours; no substitute or labourer schedule change.",
           "steps": [
             {
               "id": "step-01",
               "role": "construction-labourer",
               "pattern_ref": "pattern:M17",
               "needs": [],
-              "action": "Apply the analogous checkpoint in community event supply desk: Record the box labels, room and count against the morning delivery.",
-              "proof": "Candidate evidence: Dated count of 12 boxes in the level three store",
-              "scope": "alternate-private-context"
+              "action": "Record 6 dated physical/label scans at east wing store against PANEL-10.",
+              "proof": "STOCK-B-initial-count, exact label list/physical refs, destination and count minute.",
+              "scope": "campus-b"
             },
             {
               "id": "step-02",
@@ -218,9 +245,9 @@
               "needs": [
                 "step-01"
               ],
-              "action": "Apply the analogous checkpoint in community event supply desk: Match the 12 labels to the order for 18 and list the missing numbers.",
-              "proof": "Candidate evidence: Six unaccounted box numbers on the level three order",
-              "scope": "alternate-private-context"
+              "action": "Match order/packing list for 10 distinct labels and list 4 outstanding numbers.",
+              "proof": "STOCK-B-packing-v1, ordered label set and distinct missing label set.",
+              "scope": "campus-b"
             },
             {
               "id": "step-03",
@@ -229,9 +256,9 @@
               "needs": [
                 "step-02"
               ],
-              "action": "Apply the analogous checkpoint in community event supply desk: Find the unloading record for the six labels and check their recorded destination.",
-              "proof": "Candidate evidence: Dock entry placing six boxes in the level two store",
-              "scope": "alternate-private-context"
+              "action": "Trace missing set to STOCK-B-dock at central receiving store.",
+              "proof": "STOCK-B-dock, missing labels and recorded source-store destination.",
+              "scope": "campus-b"
             },
             {
               "id": "step-04",
@@ -240,9 +267,9 @@
               "needs": [
                 "step-03"
               ],
-              "action": "Apply the analogous checkpoint in community event supply desk: Arrange the transfer with both floor teams and adjust the room handover time.",
-              "proof": "Candidate evidence: Transfer owner, agreed time and revised room slot",
-              "scope": "alternate-private-context"
+              "action": "Foreperson records transfer agreement from both teams and revised room slot STOCK-B-room-slot-v2; no substitute.",
+              "proof": "STOCK-B-transfer, owner, both team agreement, revised STOCK-B-room-slot-v2.",
+              "scope": "campus-b"
             },
             {
               "id": "step-05",
@@ -251,9 +278,9 @@
               "needs": [
                 "step-04"
               ],
-              "action": "Apply the analogous checkpoint in community event supply desk: Compare the arriving labels with the missing numbers and sign for the six boxes. Adapt the source item to the alternative trigger.",
-              "proof": "Candidate evidence: Receipt for all six missing labels at level three; explicit item and revision match required.",
-              "scope": "alternate-private-context"
+              "action": "After verified sender correction and required rescans, labourer compares all 4 exact ordered labels and accepts fictional receipt at east wing store.",
+              "proof": "STOCK-B-packing-v2, corrected sender evidence, rescans, exact destination receipt STOCK-B-receipt.",
+              "scope": "campus-b"
             },
             {
               "id": "step-06",
@@ -262,34 +289,34 @@
               "needs": [
                 "step-05"
               ],
-              "action": "Apply the analogous checkpoint in community event supply desk: Recount the 18 distinct labels, close the shortage and notify the foreperson.",
-              "proof": "Candidate evidence: Closed shortage linked to the revised room schedule",
-              "scope": "alternate-private-context"
+              "action": "Recount 10 distinct labels and link shortage closure to unchanged foreperson-owned revised slot; notify foreperson.",
+              "proof": "Distinct recount and acknowledged notification to foreperson; schedule reference only.",
+              "scope": "campus-b"
             }
           ],
           "interruption": {
             "before": "step-05",
             "owner": "receiving-clerk",
-            "condition": "The alternative record is not yet attributable to the correct item and revision. A set of cartons is short on the destination floor; count labels and transfer records.",
-            "recovery": "Adapt the source exception review to the alternate item: Check the original packing list, correct the duplicate with the sender and rescan both boxes. Require a locally reviewed evidence reference, never an actual owner approval.",
-            "proof": "Alternate context review note identifying item, scope and version; Two disputed entries linked to one label conflict is the source analogy."
+            "condition": "One arriving carton scan matches a missing label but carries a foreign order and scope.",
+            "recovery": "Exclude the foreign order record. Receiving clerk matches original packing list with sender; obtain scoped sender correction and rescan the correct campus carton, not the foreign carton.",
+            "proof": "STOCK-B-conflict links disputed entries; sender amendment STOCK-B-packing-v2, original list, scoped corrected rescans and full receipt of missing labels."
           }
         },
         {
           "id": "correction",
-          "title": "Correction and evidence withdrawal",
+          "title": "Reject unauthorized item substitution",
           "classification": "fictional_simulation",
-          "trigger": "Two cartons carry a duplicated label; hold that count and ask the custodian to distinguish them.",
-          "outcome": "Affected candidate remains held until the revised evidence is verified. Unaffected completed checkpoints are retained. Measure: blocked decisions before/after review and time to revised evidence; source: Hours between the first count of 12 and receipt of the six outstanding boxes.",
+          "trigger": "Fictional community centre renovation expects eight ordered fixture cartons; five counted. One of the three outstanding carton labels identifies a different item, which the labourer refuses to count as the ordered item.",
+          "outcome": "Fictional receipt of all 3 missing distinct ordered labels at assembly room store; recount 8 distinct labels; foreperson acknowledges the revised room slot. Receipt elapsed 5.5 simulated hours; no substitute or labourer schedule change.",
           "steps": [
             {
               "id": "step-01",
               "role": "construction-labourer",
               "pattern_ref": "pattern:M17",
               "needs": [],
-              "action": "Re-review only the affected checkpoint: Record the box labels, room and count against the morning delivery.",
-              "proof": "Candidate evidence: Dated count of 12 boxes in the level three store",
-              "scope": "correction-private-context"
+              "action": "Record 5 dated physical/label scans at assembly room store against FIXTURE-8.",
+              "proof": "STOCK-C-initial-count, exact label list/physical refs, destination and count minute.",
+              "scope": "regional-c"
             },
             {
               "id": "step-02",
@@ -298,9 +325,9 @@
               "needs": [
                 "step-01"
               ],
-              "action": "Re-review only the affected checkpoint: Match the 12 labels to the order for 18 and list the missing numbers.",
-              "proof": "Candidate evidence: Six unaccounted box numbers on the level three order",
-              "scope": "correction-private-context"
+              "action": "Match order/packing list for 8 distinct labels and list 3 outstanding numbers.",
+              "proof": "STOCK-C-packing-v1, ordered label set and distinct missing label set.",
+              "scope": "regional-c"
             },
             {
               "id": "step-03",
@@ -309,9 +336,9 @@
               "needs": [
                 "step-02"
               ],
-              "action": "Re-review only the affected checkpoint: Find the unloading record for the six labels and check their recorded destination.",
-              "proof": "Candidate evidence: Dock entry placing six boxes in the level two store",
-              "scope": "correction-private-context"
+              "action": "Trace missing set to STOCK-C-dock at temporary receiving store.",
+              "proof": "STOCK-C-dock, missing labels and recorded source-store destination.",
+              "scope": "regional-c"
             },
             {
               "id": "step-04",
@@ -320,9 +347,9 @@
               "needs": [
                 "step-03"
               ],
-              "action": "Re-review only the affected checkpoint: Arrange the transfer with both floor teams and adjust the room handover time.",
-              "proof": "Candidate evidence: Transfer owner, agreed time and revised room slot",
-              "scope": "correction-private-context"
+              "action": "Foreperson records transfer agreement from both teams and revised room slot STOCK-C-room-slot-v2; no substitute.",
+              "proof": "STOCK-C-transfer, owner, both team agreement, revised STOCK-C-room-slot-v2.",
+              "scope": "regional-c"
             },
             {
               "id": "step-05",
@@ -331,9 +358,9 @@
               "needs": [
                 "step-04"
               ],
-              "action": "Re-review only the affected checkpoint: Compare the arriving labels with the missing numbers and sign for the six boxes. Verify revised evidence before proposing the next action.",
-              "proof": "Candidate evidence: Receipt for all six missing labels at level three; explicit item and revision match required.",
-              "scope": "correction-private-context"
+              "action": "After verified sender correction and required rescans, labourer compares all 3 exact ordered labels and accepts fictional receipt at assembly room store.",
+              "proof": "STOCK-C-packing-v2, corrected sender evidence, rescans, exact destination receipt STOCK-C-receipt.",
+              "scope": "regional-c"
             },
             {
               "id": "step-06",
@@ -342,17 +369,17 @@
               "needs": [
                 "step-05"
               ],
-              "action": "Re-review only the affected checkpoint: Recount the 18 distinct labels, close the shortage and notify the foreperson.",
-              "proof": "Candidate evidence: Closed shortage linked to the revised room schedule",
-              "scope": "correction-private-context"
+              "action": "Recount 8 distinct labels and link shortage closure to unchanged foreperson-owned revised slot; notify foreperson.",
+              "proof": "Distinct recount and acknowledged notification to foreperson; schedule reference only.",
+              "scope": "regional-c"
             }
           ],
           "interruption": {
             "before": "step-05",
             "owner": "receiving-clerk",
-            "condition": "Two cartons carry a duplicated label; hold that count and ask the custodian to distinguish them.",
-            "recovery": "Do not use withdrawn or ambiguous material; preserve permitted history and seek a current, correctly scoped owner-review proposal. Source analogue: Check the original packing list, correct the duplicate with the sender and rescan both boxes.",
-            "proof": "Fictional replacement evidence token, source version and review note; original evidence type: Two disputed entries linked to one label conflict"
+            "condition": "The sender’s carton with an expected label contains a mismatched item code; a substitution is proposed but is not authorized.",
+            "recovery": "Record mismatch and refuse the proposed substitute without changing schedule. Sender replaces mismatched carton with the exact ordered item and links amended packing list to original; receiving clerk verifies replacement and rescans affected carton.",
+            "proof": "STOCK-C-conflict links disputed entries; sender amendment STOCK-C-packing-v2, original list, scoped corrected rescans and full receipt of missing labels."
           }
         }
       ]
@@ -362,7 +389,7 @@
     {
       "id": "focused",
       "title": "Focused role laboratory",
-      "summary": "Focused multi-actor laboratory in one bounded candidate model.",
+      "summary": "Single multi-actor quantity/destination discrepancy lab; packing evidence separated from foreperson-owned schedule decision.",
       "worlds": [
         {
           "key": "lab",
@@ -380,7 +407,7 @@
     {
       "id": "review-context",
       "title": "Laboratory and separate review context",
-      "summary": "Independent local contexts with no native grant or shared private state.",
+      "summary": "Separate receiving and review compartments using same capability; only owner-authorized quantity/destination and schedule-reference receipt, never raw packing data or schedule authority.",
       "worlds": [
         {
           "key": "lab",
@@ -397,7 +424,7 @@
           "from": "review",
           "to": "lab",
           "type": "references",
-          "purpose": "Review may consume an owner-authorized publication receipt only; no private source access."
+          "purpose": "Candidate reference to minimized quantity/destination and foreperson-owned schedule receipt only; no inventory write, substitution, private sender evidence or unrelated data."
         }
       ],
       "parameters": [

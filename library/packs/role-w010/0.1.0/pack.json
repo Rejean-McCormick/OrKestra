@@ -13,7 +13,10 @@
     "pattern:M22",
     "pattern:M27",
     "pattern:M23",
-    "pattern:M29"
+    "pattern:M29",
+    "workflow:W087",
+    "workflow:W058",
+    "workflow:W052"
   ],
   "source_records": [],
   "models": [
@@ -52,7 +55,9 @@
           "id": "shift-coordinator",
           "title": "Shift coordinator",
           "workflow_refs": [
-            "workflow:W010"
+            "workflow:W010",
+            "workflow:W087",
+            "workflow:W058"
           ]
         },
         {
@@ -60,6 +65,14 @@
           "title": "Relief volunteer",
           "workflow_refs": [
             "workflow:W010"
+          ]
+        },
+        {
+          "id": "desk-steward",
+          "title": "Staffed desk steward (interim cover)",
+          "workflow_refs": [
+            "workflow:W010",
+            "workflow:W052"
           ]
         }
       ],
@@ -70,41 +83,48 @@
         "pattern:M22",
         "pattern:M27",
         "pattern:M23",
-        "pattern:M29"
+        "pattern:M29",
+        "workflow:W087",
+        "workflow:W058",
+        "workflow:W052"
       ],
       "dossiers": [
         {
           "id": "intake",
-          "title": "Intake and context",
+          "title": "Scoped coverage request and independent tray list",
           "classification": "fictional",
-          "scope": "Original scenario only",
-          "question": "A volunteer at the library mending table must leave at noon. One cuff is still pinned and two bags await collection.",
+          "scope": "One table and shift; claim numbers only on board; leaving reason and contacts remain private",
+          "question": "Which time requires relief and which open/ready claim-numbered items must be handed off?",
           "source_refs": [
-            "workflow:W010"
+            "workflow:W010",
+            "pattern:M22"
           ],
           "freshness": "not_applicable",
           "review_on": null
         },
         {
           "id": "review",
-          "title": "Exception evidence",
+          "title": "Desk cover and accepted revised takeover",
           "classification": "fictional",
-          "scope": "Affected checkpoint only",
-          "question": "The relief volunteer misses the bus — which reviewed evidence resolves this?",
+          "scope": "Named authorized fixture desk cover, paused repairs, recorded custody handoff and current claim list",
+          "question": "Who accepted desk cover and the revised table assignment? Missing acceptance is unavailable; stale duplicate claim number or withdrawn assignment is contradictory.",
           "source_refs": [
-            "workflow:W010"
+            "workflow:W010",
+            "pattern:M29",
+            "workflow:W052"
           ],
           "freshness": "not_applicable",
           "review_on": null
         },
         {
           "id": "revision",
-          "title": "Correction candidate",
+          "title": "Service record and measured handoff",
           "classification": "fictional",
-          "scope": "Separate correction scenario",
-          "question": "The replacement cannot arrive; document the paused work and await explicit acceptance without completing it for them.",
+          "scope": "Outgoing volunteer and scoped coordinator only; no private service credit on public board",
+          "question": "How many physical table minutes were unstaffed, how many distinct items needed patron clarification, and what actual work time can be credited?",
           "source_refs": [
-            "workflow:W010"
+            "workflow:W010",
+            "pattern:M23"
           ],
           "freshness": "not_applicable",
           "review_on": null
@@ -115,17 +135,17 @@
           "id": "original",
           "title": "The unfinished cuff at noon",
           "classification": "fictional_simulation",
-          "trigger": "Fictional source-pattern rehearsal: A volunteer at the library mending table must leave at noon. One cuff is still pinned and two bags await collection.",
-          "outcome": "Expected fictional finish: The incoming volunteer can find all three items and the outgoing volunteer’s service record covers the hour worked. Measurement: Count unattended minutes at the table and items the relief volunteer has to identify by asking a patron.",
+          "trigger": "Fictional: A volunteer at the library mending table must leave at noon. One cuff is still pinned and two bags await collection.",
+          "outcome": "Expected fictional: The incoming volunteer can find all three items and the outgoing volunteer’s service record covers the hour worked. Measurement: Count unattended minutes at the table and items the relief volunteer has to identify by asking a patron.",
           "steps": [
             {
               "id": "step-01",
               "role": "community-volunteer",
               "pattern_ref": "pattern:M01",
               "needs": [],
-              "action": "Fictional checkpoint: Ask for coverage of the second hour at table B9 and give the handoff time.",
-              "proof": "Candidate evidence: Relief request for B9 from noon to one",
-              "scope": "original-private-context"
+              "action": "Request second-hour cover with exact handoff interval.",
+              "proof": "Scoped table and coverage request",
+              "scope": "fiction-library-b9"
             },
             {
               "id": "step-02",
@@ -134,9 +154,9 @@
               "needs": [
                 "step-01"
               ],
-              "action": "Fictional checkpoint: Find an available volunteer and obtain acceptance of the noon slot.",
-              "proof": "Candidate evidence: Accepted relief assignment for the second hour",
-              "scope": "original-private-context"
+              "action": "Record scoped accepted initial relief assignment.",
+              "proof": "Accepted named assignment",
+              "scope": "fiction-library-b9"
             },
             {
               "id": "step-03",
@@ -145,9 +165,9 @@
               "needs": [
                 "step-01"
               ],
-              "action": "Fictional checkpoint: Label the pinned cuff and list both completed bags by claim number.",
-              "proof": "Candidate evidence: Tray list with one open repair and two ready items",
-              "scope": "original-private-context"
+              "action": "Label one open and two ready items by claim number, independently of relief.",
+              "proof": "Claim-numbered three-row tray",
+              "scope": "fiction-library-b9"
             },
             {
               "id": "step-04",
@@ -157,9 +177,9 @@
                 "step-02",
                 "step-03"
               ],
-              "action": "Fictional checkpoint: Locate each item with the outgoing volunteer and accept the table at noon.",
-              "proof": "Candidate evidence: Three matched claim numbers and takeover time",
-              "scope": "original-private-context"
+              "action": "Require desk cover, current tray and recorded handoff with accepted revised relief and takeover.",
+              "proof": "Matched claim numbers and revised takeover with custody receipts",
+              "scope": "fiction-library-b9"
             },
             {
               "id": "step-05",
@@ -168,9 +188,9 @@
               "needs": [
                 "step-04"
               ],
-              "action": "Fictional checkpoint: Check the first hour against the takeover time and confirm the credit shown.",
-              "proof": "Candidate evidence: One hour credited to the outgoing volunteer",
-              "scope": "original-private-context"
+              "action": "Check actual first-hour work against custody and takeover; confirm credit and compare metrics.",
+              "proof": "Service record and computed table/identification measures",
+              "scope": "fiction-library-b9"
             }
           ],
           "interruption": {
@@ -183,19 +203,19 @@
         },
         {
           "id": "transfer",
-          "title": "Transfer to community art studio",
+          "title": "Costume-return table: desk cover and claim clarification",
           "classification": "fictional_simulation",
-          "trigger": "A printmaking volunteer must hand off an unfinished poster at a shift change.",
-          "outcome": "A reviewed local candidate addresses this trigger with an equivalent evidence route. Measurement: elapsed minutes from alternative report to reviewed candidate; original measure remains Count unattended minutes at the table and items the relief volunteer has to identify by asking a patron.",
+          "trigger": "Fictional: The costume-return volunteer must stop at 16:00. An unfinished strap and two items await handoff; the relief shuttle is late.",
+          "outcome": "Expected fictional: A desk steward keeps the tray attended; replacement arrives at 16:05, one item needs a patron claim-number clarification, and only the first hour is credited. Measurement: Count unattended minutes at the table and items the relief volunteer has to identify by asking a patron.",
           "steps": [
             {
               "id": "step-01",
               "role": "community-volunteer",
               "pattern_ref": "pattern:M01",
               "needs": [],
-              "action": "Apply the analogous checkpoint in community art studio: Ask for coverage of the second hour at table B9 and give the handoff time.",
-              "proof": "Candidate evidence: Relief request for B9 from noon to one",
-              "scope": "alternate-private-context"
+              "action": "Request second-hour cover with exact handoff interval.",
+              "proof": "Scoped table and coverage request",
+              "scope": "fiction-theatre-c7"
             },
             {
               "id": "step-02",
@@ -204,9 +224,9 @@
               "needs": [
                 "step-01"
               ],
-              "action": "Apply the analogous checkpoint in community art studio: Find an available volunteer and obtain acceptance of the noon slot.",
-              "proof": "Candidate evidence: Accepted relief assignment for the second hour",
-              "scope": "alternate-private-context"
+              "action": "Record scoped accepted initial relief assignment.",
+              "proof": "Accepted named assignment",
+              "scope": "fiction-theatre-c7"
             },
             {
               "id": "step-03",
@@ -215,9 +235,9 @@
               "needs": [
                 "step-01"
               ],
-              "action": "Apply the analogous checkpoint in community art studio: Label the pinned cuff and list both completed bags by claim number.",
-              "proof": "Candidate evidence: Tray list with one open repair and two ready items",
-              "scope": "alternate-private-context"
+              "action": "Label one open and two ready items by claim number, independently of relief.",
+              "proof": "Claim-numbered three-row tray",
+              "scope": "fiction-theatre-c7"
             },
             {
               "id": "step-04",
@@ -227,9 +247,9 @@
                 "step-02",
                 "step-03"
               ],
-              "action": "Apply the analogous checkpoint in community art studio: Locate each item with the outgoing volunteer and accept the table at noon. Adapt the source item to the alternative trigger.",
-              "proof": "Candidate evidence: Three matched claim numbers and takeover time; explicit item and revision match required.",
-              "scope": "alternate-private-context"
+              "action": "Require desk cover, current tray and recorded handoff with accepted revised relief and takeover.",
+              "proof": "Matched claim numbers and revised takeover with custody receipts",
+              "scope": "fiction-theatre-c7"
             },
             {
               "id": "step-05",
@@ -238,34 +258,34 @@
               "needs": [
                 "step-04"
               ],
-              "action": "Apply the analogous checkpoint in community art studio: Check the first hour against the takeover time and confirm the credit shown.",
-              "proof": "Candidate evidence: One hour credited to the outgoing volunteer",
-              "scope": "alternate-private-context"
+              "action": "Check actual first-hour work against custody and takeover; confirm credit and compare metrics.",
+              "proof": "Service record and computed table/identification measures",
+              "scope": "fiction-theatre-c7"
             }
           ],
           "interruption": {
             "before": "step-04",
             "owner": "shift-coordinator",
-            "condition": "The alternative record is not yet attributable to the correct item and revision. A printmaking volunteer must hand off an unfinished poster at a shift change.",
-            "recovery": "Adapt the source exception review to the alternate item: Pause new repairs and move the labelled tray to the staffed desk for a recorded handoff. Require a locally reviewed evidence reference, never an actual owner approval.",
-            "proof": "Alternate context review note identifying item, scope and version; Named cover and a revised takeover time is the source analogy."
+            "condition": "delayed shuttle",
+            "recovery": "Pause new repairs, record staffed-desk custody, reconcile claim list, obtain explicit revised relief acceptance and recorded takeover.",
+            "proof": "Named cover and revised takeover time; recorded custody transfer, reconciled claims, explicit relief acceptance"
           }
         },
         {
           "id": "correction",
-          "title": "Correction and evidence withdrawal",
+          "title": "Repair cooperative: withdrawn relief and stale tray copy",
           "classification": "fictional_simulation",
-          "trigger": "The replacement cannot arrive; document the paused work and await explicit acceptance without completing it for them.",
-          "outcome": "Affected candidate remains held until the revised evidence is verified. Unaffected completed checkpoints are retained. Measure: blocked decisions before/after review and time to revised evidence; source: Count unattended minutes at the table and items the relief volunteer has to identify by asking a patron.",
+          "trigger": "Fictional: The selected relief volunteer withdraws just before handoff and a stale desk tray copy repeats the second claim number; a new relief must accept and reconcile the current tray.",
+          "outcome": "Expected fictional: An explicitly accepted replacement takes the corrected tray at 10:20, with independent initial item records preserved; no unsupported extra service credit. Measurement: Count unattended minutes at the table and items the relief volunteer has to identify by asking a patron.",
           "steps": [
             {
               "id": "step-01",
               "role": "community-volunteer",
               "pattern_ref": "pattern:M01",
               "needs": [],
-              "action": "Re-review only the affected checkpoint: Ask for coverage of the second hour at table B9 and give the handoff time.",
-              "proof": "Candidate evidence: Relief request for B9 from noon to one",
-              "scope": "correction-private-context"
+              "action": "Request second-hour cover with exact handoff interval.",
+              "proof": "Scoped table and coverage request",
+              "scope": "fiction-community-a4"
             },
             {
               "id": "step-02",
@@ -274,9 +294,9 @@
               "needs": [
                 "step-01"
               ],
-              "action": "Re-review only the affected checkpoint: Find an available volunteer and obtain acceptance of the noon slot.",
-              "proof": "Candidate evidence: Accepted relief assignment for the second hour",
-              "scope": "correction-private-context"
+              "action": "Record scoped accepted initial relief assignment.",
+              "proof": "Accepted named assignment",
+              "scope": "fiction-community-a4"
             },
             {
               "id": "step-03",
@@ -285,9 +305,9 @@
               "needs": [
                 "step-01"
               ],
-              "action": "Re-review only the affected checkpoint: Label the pinned cuff and list both completed bags by claim number.",
-              "proof": "Candidate evidence: Tray list with one open repair and two ready items",
-              "scope": "correction-private-context"
+              "action": "Label one open and two ready items by claim number, independently of relief.",
+              "proof": "Claim-numbered three-row tray",
+              "scope": "fiction-community-a4"
             },
             {
               "id": "step-04",
@@ -297,9 +317,9 @@
                 "step-02",
                 "step-03"
               ],
-              "action": "Re-review only the affected checkpoint: Locate each item with the outgoing volunteer and accept the table at noon. Verify revised evidence before proposing the next action.",
-              "proof": "Candidate evidence: Three matched claim numbers and takeover time; explicit item and revision match required.",
-              "scope": "correction-private-context"
+              "action": "Require desk cover, current tray and recorded handoff with accepted revised relief and takeover.",
+              "proof": "Matched claim numbers and revised takeover with custody receipts",
+              "scope": "fiction-community-a4"
             },
             {
               "id": "step-05",
@@ -308,17 +328,17 @@
               "needs": [
                 "step-04"
               ],
-              "action": "Re-review only the affected checkpoint: Check the first hour against the takeover time and confirm the credit shown.",
-              "proof": "Candidate evidence: One hour credited to the outgoing volunteer",
-              "scope": "correction-private-context"
+              "action": "Check actual first-hour work against custody and takeover; confirm credit and compare metrics.",
+              "proof": "Service record and computed table/identification measures",
+              "scope": "fiction-community-a4"
             }
           ],
           "interruption": {
             "before": "step-04",
             "owner": "shift-coordinator",
-            "condition": "The replacement cannot arrive; document the paused work and await explicit acceptance without completing it for them.",
-            "recovery": "Do not use withdrawn or ambiguous material; preserve permitted history and seek a current, correctly scoped owner-review proposal. Source analogue: Pause new repairs and move the labelled tray to the staffed desk for a recorded handoff.",
-            "proof": "Fictional replacement evidence token, source version and review note; original evidence type: Named cover and a revised takeover time"
+            "condition": "withdrawn assignment; stale desk copy",
+            "recovery": "Pause new repairs, record staffed-desk custody, reconcile claim list, obtain explicit revised relief acceptance and recorded takeover.",
+            "proof": "Named cover and revised takeover time; recorded custody transfer, reconciled claims, explicit relief acceptance"
           }
         }
       ]
@@ -346,7 +366,7 @@
     {
       "id": "review-context",
       "title": "Laboratory and separate review context",
-      "summary": "Independent local contexts with no native grant or shared private state.",
+      "summary": "Independent review context may receive only future authorized minimal handoff receipt, never private claim or service records.",
       "worlds": [
         {
           "key": "lab",
@@ -363,7 +383,7 @@
           "from": "review",
           "to": "lab",
           "type": "references",
-          "purpose": "Review may consume an owner-authorized publication receipt only; no private source access."
+          "purpose": "Proposed owner-authorized minimal handoff receipt reference; no private claim/credit or cross-context access."
         }
       ],
       "parameters": [

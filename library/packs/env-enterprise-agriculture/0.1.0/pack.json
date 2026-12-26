@@ -25,14 +25,26 @@
     "pattern:M42",
     "pattern:M39",
     "pattern:M14",
-    "pattern:M58"
+    "pattern:M58",
+    "pattern:M12",
+    "pattern:M21",
+    "pattern:M23",
+    "pattern:M53",
+    "pattern:M16",
+    "pattern:M09",
+    "pattern:M13",
+    "pattern:M17",
+    "pattern:M41",
+    "pattern:M32",
+    "pattern:M36",
+    "pattern:M04"
   ],
   "source_records": [],
   "models": [
     {
       "id": "farm-planning",
       "title": "Farm planning",
-      "summary": "Independent work boundary for harvest allocation. Review a fictional scoped change; private source content stays with its owner. 3 remaining unresolved; no unsafe processing guidance.",
+      "summary": "Farm owns harvest quantity and planned allocation; transport owner independently records pickup manifest and acknowledges receipt, not source release.",
       "facets": {
         "spheres": [
           "professional"
@@ -48,7 +60,8 @@
           "coordinate",
           "verify",
           "correct",
-          "follow"
+          "follow",
+          "plan"
         ]
       },
       "roles": [
@@ -80,7 +93,11 @@
         "pattern:M42",
         "pattern:M39",
         "pattern:M14",
-        "pattern:M58"
+        "pattern:M58",
+        "pattern:M12",
+        "pattern:M21",
+        "pattern:M23",
+        "pattern:M53"
       ],
       "dossiers": [
         {
@@ -88,7 +105,7 @@
           "title": "Harvest allocation",
           "classification": "fictional",
           "scope": "harvest-lot-a/farm-planning",
-          "question": "What does the revision change in the harvest allocation, who may accept its scoped outcome, and what remains private?",
+          "question": "Fictional lot H-A: plan r1 has 12 countable shipment units (A 7, B 5). Farmer confirms 9 available units for r2. Which local source evidence, revision and recipient review support the candidate outcome?",
           "source_refs": [],
           "freshness": "not_applicable",
           "review_on": null
@@ -96,73 +113,73 @@
       ],
       "scenarios": [
         {
-          "id": "revision-rehearsal",
-          "title": "Review and revise harvest allocation",
+          "id": "harvest-reallocation",
+          "title": "Reconcile short shipment and propose revised allocation",
           "classification": "fictional_simulation",
-          "trigger": "Fictional revision notification: 12 units planned; 9 confirmed, buyer A gets 5 and B gets 4.",
-          "outcome": "One candidate receipt for harvest allocation revision r2 is accepted within harvest-lot-a/farm-planning after review or remains explicitly held. Revision r1 is historical; no native effect.",
+          "trigger": "Fictional lot H-A: plan r1 has 12 countable shipment units (A 7, B 5). Farmer confirms 9 available units for r2.",
+          "outcome": "Revised planning proposal r2 assigns A 5 and B 4; 3 planned units remain unresolved; no dispatch or sale and no silent reassignment.",
           "steps": [
             {
-              "id": "scope-record",
+              "id": "baseline-plan",
               "role": "w091",
-              "pattern_ref": "pattern:M03",
+              "pattern_ref": "pattern:M12",
               "needs": [],
-              "action": "Specify the harvest allocation for harvest-lot-a, baseline revision r1, audience and accepting role. Require local owner mandate check.",
-              "proof": "farm-planning/scope-r1: artifact=harvest allocation, owner-role=w091, audience=harvest-lot-a, revision=r1",
+              "action": "Pin lot H-A, scope, count unit, r1 plan (12 = A7+B5) and intended buyers; mark planned not realized.",
+              "proof": "FARM-r1: H-A, 12 planned, A7/B5",
               "scope": "harvest-lot-a/farm-planning"
             },
             {
-              "id": "review-source",
+              "id": "record-confirmation",
+              "role": "w091",
+              "pattern_ref": "pattern:M21",
+              "needs": [
+                "baseline-plan"
+              ],
+              "action": "Record fictional available count 9 at r2, preserve r1 and reason for difference; do not physically modify anything.",
+              "proof": "FARM-observation-r2: confirmed 9, delta -3",
+              "scope": "harvest-lot-a/farm-planning"
+            },
+            {
+              "id": "verify-manifest",
               "role": "w071",
               "pattern_ref": "pattern:M38",
               "needs": [
-                "scope-record"
+                "baseline-plan"
               ],
-              "action": "Compare candidate revision r2 (12 units planned; 9 confirmed, buyer A gets 5 and B gets 4) with the r1 scope and source identity; preserve unresolved uncertainties.",
-              "proof": "farm-planning/source-check-r2: scope match or hold; source version r2; reviewer=w071",
+              "action": "Independently check lot identity, manifest unit and source revision; record whether exact r2 evidence is available.",
+              "proof": "FARM-manifest-r2: source version, unit, acceptance pending",
               "scope": "harvest-lot-a/farm-planning"
             },
             {
-              "id": "record-impact",
+              "id": "revise-proposal",
               "role": "w091",
-              "pattern_ref": "pattern:M22",
+              "pattern_ref": "pattern:M23",
               "needs": [
-                "scope-record"
+                "record-confirmation",
+                "verify-manifest"
               ],
-              "action": "Record what changes in harvest allocation and which other records it affects. Restrict private supplier and buyer notes to the local record owner.",
-              "proof": "farm-planning/impact-r2: change, dependency impact, r1 history, restricted fields excluded from transfer",
+              "action": "Check totals: 5+4=9, 12-9=3 unresolved. A decreases by 2 and B by 1; no automatic substitute for missing units.",
+              "proof": "FARM-r2: planned 12, confirmed 9, A5/B4, unresolved 3",
               "scope": "harvest-lot-a/farm-planning"
             },
             {
-              "id": "review-decision",
+              "id": "acknowledge-handoff",
               "role": "w071",
-              "pattern_ref": "pattern:M33",
+              "pattern_ref": "pattern:M53",
               "needs": [
-                "review-source",
-                "record-impact"
+                "revise-proposal"
               ],
-              "action": "Review the combined harvest allocation evidence. If uncertainty persists, record the hold: 3 remaining unresolved; no unsafe processing guidance. Do not silently authorize.",
-              "proof": "farm-planning/review-r2: candidate accepted for scoped planning or held; reviewer role and reason",
-              "scope": "harvest-lot-a/farm-planning"
-            },
-            {
-              "id": "accept-receipt",
-              "role": "w091",
-              "pattern_ref": "pattern:M26",
-              "needs": [
-                "review-decision"
-              ],
-              "action": "If locally accepted, acknowledge exact harvest allocation revision r2. Proposed handoff excludes private supplier and buyer notes. Otherwise leave pending until correction and explicit acceptance.",
-              "proof": "farm-planning/receipt-r2: simulation scope, revision, review and status; not native approval",
+              "action": "Acknowledge exact candidate manifest only if recipient review and separate fixture permission match; never infer dispatch from acknowledgment.",
+              "proof": "FARM-ACK-r2: exact revision, transport reviewer, no shipment effect",
               "scope": "harvest-lot-a/farm-planning"
             }
           ],
           "interruption": {
-            "before": "review-decision",
-            "owner": "w071",
-            "condition": "3 remaining unresolved; no unsafe processing guidance",
-            "recovery": "Hold harvest allocation in the affected scope; request the owner check, correct with a successor version if needed, and require new review and acceptance. Other scopes remain unchanged.",
-            "proof": "farm-planning/exception: scope, prior/revised version, discrepancy, correction evidence and review status"
+            "before": "revise-proposal",
+            "owner": "w091",
+            "condition": "Manifest references r1, wrong lot or an incompatible count unit.",
+            "recovery": "Hold r2 proposal; do not allocate or substitute missing units. Obtain exact same-scope count/version, resubmit successor and require transport review.",
+            "proof": "farm-planning/hold: affected scope, evidence gap, rejected revision, successor and separate review"
           }
         }
       ]
@@ -170,7 +187,7 @@
     {
       "id": "processing",
       "title": "Processing",
-      "summary": "Independent work boundary for processing lot reference. Review a fictional scoped change; private source content stays with its owner. 3 remaining unresolved; no unsafe processing guidance.",
+      "summary": "Processing team owns intake records; cook reviews scoped work plan and source references without deriving authorization or food safety.",
       "facets": {
         "spheres": [
           "professional"
@@ -186,7 +203,8 @@
           "coordinate",
           "verify",
           "correct",
-          "follow"
+          "follow",
+          "plan"
         ]
       },
       "roles": [
@@ -218,7 +236,10 @@
         "pattern:M42",
         "pattern:M39",
         "pattern:M14",
-        "pattern:M58"
+        "pattern:M58",
+        "pattern:M16",
+        "pattern:M09",
+        "pattern:M13"
       ],
       "dossiers": [
         {
@@ -226,7 +247,7 @@
           "title": "Processing lot reference",
           "classification": "fictional",
           "scope": "harvest-lot-a/processing",
-          "question": "What does the revision change in the processing lot reference, who may accept its scoped outcome, and what remains private?",
+          "question": "Fictional recipient sees FARM-r2 proposal for 9 units, but owns separate intake decisions. Which local source evidence, revision and recipient review support the candidate outcome?",
           "source_refs": [],
           "freshness": "not_applicable",
           "review_on": null
@@ -234,73 +255,71 @@
       ],
       "scenarios": [
         {
-          "id": "revision-rehearsal",
-          "title": "Review and revise processing lot reference",
+          "id": "processing-intake",
+          "title": "Review processing intake from revised manifest",
           "classification": "fictional_simulation",
-          "trigger": "Fictional revision notification: 12 units planned; 9 confirmed, buyer A gets 5 and B gets 4.",
-          "outcome": "One candidate receipt for processing lot reference revision r2 is accepted within harvest-lot-a/processing after review or remains explicitly held. Revision r1 is historical; no native effect.",
+          "trigger": "Fictional recipient sees FARM-r2 proposal for 9 units, but owns separate intake decisions.",
+          "outcome": "PRC-r2 acknowledges only documentary count and exact source; remains held if receipt missing or mismatch. No processing action, yield, temperature, recipe instruction or safety conclusion.",
           "steps": [
             {
-              "id": "scope-record",
+              "id": "check-intake",
               "role": "w092",
-              "pattern_ref": "pattern:M03",
-              "needs": [],
-              "action": "Specify the processing lot reference for harvest-lot-a, baseline revision r1, audience and accepting role. Require local owner mandate check.",
-              "proof": "processing/scope-r1: artifact=processing lot reference, owner-role=w092, audience=harvest-lot-a, revision=r1",
-              "scope": "harvest-lot-a/processing"
-            },
-            {
-              "id": "review-source",
-              "role": "w047",
               "pattern_ref": "pattern:M38",
-              "needs": [
-                "scope-record"
-              ],
-              "action": "Compare candidate revision r2 (12 units planned; 9 confirmed, buyer A gets 5 and B gets 4) with the r1 scope and source identity; preserve unresolved uncertainties.",
-              "proof": "processing/source-check-r2: scope match or hold; source version r2; reviewer=w047",
+              "needs": [],
+              "action": "Resolve exact proposed FARM-r2 manifest under simulated recipient rights; check H-A, count unit and scope.",
+              "proof": "PRC-source-r2: FARM-r2, no private supplier details",
               "scope": "harvest-lot-a/processing"
             },
             {
-              "id": "record-impact",
-              "role": "w092",
-              "pattern_ref": "pattern:M22",
-              "needs": [
-                "scope-record"
-              ],
-              "action": "Record what changes in processing lot reference and which other records it affects. Restrict private supplier and buyer notes to the local record owner.",
-              "proof": "processing/impact-r2: change, dependency impact, r1 history, restricted fields excluded from transfer",
-              "scope": "harvest-lot-a/processing"
-            },
-            {
-              "id": "review-decision",
+              "id": "prepare-record",
               "role": "w047",
-              "pattern_ref": "pattern:M33",
-              "needs": [
-                "review-source",
-                "record-impact"
-              ],
-              "action": "Review the combined processing lot reference evidence. If uncertainty persists, record the hold: 3 remaining unresolved; no unsafe processing guidance. Do not silently authorize.",
-              "proof": "processing/review-r2: candidate accepted for scoped planning or held; reviewer role and reason",
+              "pattern_ref": "pattern:M16",
+              "needs": [],
+              "action": "Prepare independent blank fictional work plan and required owner-approved specification refs; no food preparation procedure.",
+              "proof": "PRC-plan-r2: work-document version only",
               "scope": "harvest-lot-a/processing"
             },
             {
-              "id": "accept-receipt",
+              "id": "match-count",
+              "role": "w092",
+              "pattern_ref": "pattern:M09",
+              "needs": [
+                "check-intake",
+                "prepare-record"
+              ],
+              "action": "Register documentary count 9 against FARM-r2, unresolved 3; distinguish received-for-review from accepted for use.",
+              "proof": "PRC-count-r2: 9 recorded for review, zero physical action",
+              "scope": "harvest-lot-a/processing"
+            },
+            {
+              "id": "review-prerequisites",
+              "role": "w047",
+              "pattern_ref": "pattern:M13",
+              "needs": [
+                "match-count"
+              ],
+              "action": "Confirm required owner review evidence exists in the fixture. In real use, missing specification or authorization stays blocked.",
+              "proof": "PRC-review-r2: fixture review or hold",
+              "scope": "harvest-lot-a/processing"
+            },
+            {
+              "id": "accept-document",
               "role": "w092",
               "pattern_ref": "pattern:M26",
               "needs": [
-                "review-decision"
+                "review-prerequisites"
               ],
-              "action": "If locally accepted, acknowledge exact processing lot reference revision r2. Proposed handoff excludes private supplier and buyer notes. Otherwise leave pending until correction and explicit acceptance.",
-              "proof": "processing/receipt-r2: simulation scope, revision, review and status; not native approval",
+              "action": "Acknowledge intake record only under exact fixture scope/version and reviewed evidence. No operational acceptance or release.",
+              "proof": "PRC-r2: documentary receipt, accepted for rehearsal or held",
               "scope": "harvest-lot-a/processing"
             }
           ],
           "interruption": {
-            "before": "review-decision",
-            "owner": "w047",
-            "condition": "3 remaining unresolved; no unsafe processing guidance",
-            "recovery": "Hold processing lot reference in the affected scope; request the owner check, correct with a successor version if needed, and require new review and acceptance. Other scopes remain unchanged.",
-            "proof": "processing/exception: scope, prior/revised version, discrepancy, correction evidence and review status"
+            "before": "review-prerequisites",
+            "owner": "w092",
+            "condition": "Intake source revision is unavailable, mismatched or requested without separate permission.",
+            "recovery": "Continue independent blank planning only; hold document handoff, request source correction or reviewed acceptance. No substitution or instructions.",
+            "proof": "processing/hold: affected scope, evidence gap, rejected revision, successor and separate review"
           }
         }
       ]
@@ -308,7 +327,7 @@
     {
       "id": "quality-and-inventory",
       "title": "Quality and inventory",
-      "summary": "Independent work boundary for inventory review. Review a fictional scoped change; private source content stays with its owner. 3 remaining unresolved; no unsafe processing guidance.",
+      "summary": "Warehouse owner records documentary custody/count; inspector owns separate quality review in fixture. Mediatheque custody is integrity evidence, not a safety or release decision.",
       "facets": {
         "spheres": [
           "professional"
@@ -324,7 +343,8 @@
           "coordinate",
           "verify",
           "correct",
-          "follow"
+          "follow",
+          "plan"
         ]
       },
       "roles": [
@@ -356,7 +376,12 @@
         "pattern:M42",
         "pattern:M39",
         "pattern:M14",
-        "pattern:M58"
+        "pattern:M58",
+        "pattern:M17",
+        "pattern:M41",
+        "pattern:M23",
+        "pattern:M32",
+        "pattern:M36"
       ],
       "dossiers": [
         {
@@ -364,7 +389,7 @@
           "title": "Inventory review",
           "classification": "fictional",
           "scope": "harvest-lot-a/quality-and-inventory",
-          "question": "What does the revision change in the inventory review, who may accept its scoped outcome, and what remains private?",
+          "question": "Fictional PRC-r2 intake document references 9 countable units and 3 unresolved planned units. Which local source evidence, revision and recipient review support the candidate outcome?",
           "source_refs": [],
           "freshness": "not_applicable",
           "review_on": null
@@ -372,73 +397,71 @@
       ],
       "scenarios": [
         {
-          "id": "revision-rehearsal",
-          "title": "Review and revise inventory review",
+          "id": "inventory-hold",
+          "title": "Reconcile inventory evidence and hold unresolved count",
           "classification": "fictional_simulation",
-          "trigger": "Fictional revision notification: 12 units planned; 9 confirmed, buyer A gets 5 and B gets 4.",
-          "outcome": "One candidate receipt for inventory review revision r2 is accepted within harvest-lot-a/quality-and-inventory after review or remains explicitly held. Revision r1 is historical; no native effect.",
+          "trigger": "Fictional PRC-r2 intake document references 9 countable units and 3 unresolved planned units.",
+          "outcome": "INV-r2 records 9 documented, 3 unresolved, zero real releases. Candidate allocation may be reviewed only; missing proof never becomes a quality approval.",
           "steps": [
             {
-              "id": "scope-record",
+              "id": "count-record",
               "role": "w075",
-              "pattern_ref": "pattern:M03",
+              "pattern_ref": "pattern:M17",
               "needs": [],
-              "action": "Specify the inventory review for harvest-lot-a, baseline revision r1, audience and accepting role. Require local owner mandate check.",
-              "proof": "quality-and-inventory/scope-r1: artifact=inventory review, owner-role=w075, audience=harvest-lot-a, revision=r1",
+              "action": "Register fictional documentary inventory of 9 against PRC-r2; separate planned 12 from verified-in-fixture quantity.",
+              "proof": "INV-count-r2: 9, source ref, local inventory record",
               "scope": "harvest-lot-a/quality-and-inventory"
             },
             {
-              "id": "review-source",
+              "id": "isolate-exception",
               "role": "w080",
-              "pattern_ref": "pattern:M38",
-              "needs": [
-                "scope-record"
-              ],
-              "action": "Compare candidate revision r2 (12 units planned; 9 confirmed, buyer A gets 5 and B gets 4) with the r1 scope and source identity; preserve unresolved uncertainties.",
-              "proof": "quality-and-inventory/source-check-r2: scope match or hold; source version r2; reviewer=w080",
+              "pattern_ref": "pattern:M41",
+              "needs": [],
+              "action": "Flag 3 unresolved planned units as not evidenced; do not label them physically present or lost. No safety assessment.",
+              "proof": "INV-hold-r2: 3 pending, absent source evidence",
               "scope": "harvest-lot-a/quality-and-inventory"
             },
             {
-              "id": "record-impact",
+              "id": "reconcile-evidence",
               "role": "w075",
-              "pattern_ref": "pattern:M22",
+              "pattern_ref": "pattern:M23",
               "needs": [
-                "scope-record"
+                "count-record",
+                "isolate-exception"
               ],
-              "action": "Record what changes in inventory review and which other records it affects. Restrict private supplier and buyer notes to the local record owner.",
-              "proof": "quality-and-inventory/impact-r2: change, dependency impact, r1 history, restricted fields excluded from transfer",
+              "action": "Match lot, unit, count and source references; if custody evidence is absent reserve no inferred quantity.",
+              "proof": "INV-match-r2: 9 documented; 3 unconfirmed",
               "scope": "harvest-lot-a/quality-and-inventory"
             },
             {
-              "id": "review-decision",
+              "id": "review-document",
               "role": "w080",
-              "pattern_ref": "pattern:M33",
+              "pattern_ref": "pattern:M32",
               "needs": [
-                "review-source",
-                "record-impact"
+                "reconcile-evidence"
               ],
-              "action": "Review the combined inventory review evidence. If uncertainty persists, record the hold: 3 remaining unresolved; no unsafe processing guidance. Do not silently authorize.",
-              "proof": "quality-and-inventory/review-r2: candidate accepted for scoped planning or held; reviewer role and reason",
+              "action": "Review complete documentary checklist and exact source version; integrity does not certify quality, eligibility or release.",
+              "proof": "INV-review-r2: evidence completeness status, separate release unresolved",
               "scope": "harvest-lot-a/quality-and-inventory"
             },
             {
-              "id": "accept-receipt",
+              "id": "acknowledge-review",
               "role": "w075",
-              "pattern_ref": "pattern:M26",
+              "pattern_ref": "pattern:M36",
               "needs": [
-                "review-decision"
+                "review-document"
               ],
-              "action": "If locally accepted, acknowledge exact inventory review revision r2. Proposed handoff excludes private supplier and buyer notes. Otherwise leave pending until correction and explicit acceptance.",
-              "proof": "quality-and-inventory/receipt-r2: simulation scope, revision, review and status; not native approval",
+              "action": "Acknowledge the review record; candidate allocation proof may be referenced by separately authorized distribution owner; no release.",
+              "proof": "INV-r2: proof reference, held units excluded",
               "scope": "harvest-lot-a/quality-and-inventory"
             }
           ],
           "interruption": {
-            "before": "review-decision",
+            "before": "review-document",
             "owner": "w080",
-            "condition": "3 remaining unresolved; no unsafe processing guidance",
-            "recovery": "Hold inventory review in the affected scope; request the owner check, correct with a successor version if needed, and require new review and acceptance. Other scopes remain unchanged.",
-            "proof": "quality-and-inventory/exception: scope, prior/revised version, discrepancy, correction evidence and review status"
+            "condition": "Mismatch, missing review record or superseded PRC document.",
+            "recovery": "Hold affected inventory review; retain independent records and prior version; require successor PRC and INV review before candidate allocation. No quality certification.",
+            "proof": "quality-and-inventory/hold: affected scope, evidence gap, rejected revision, successor and separate review"
           }
         }
       ]
@@ -446,7 +469,7 @@
     {
       "id": "distribution-and-sales",
       "title": "Distribution and sales",
-      "summary": "Independent work boundary for buyer receipt. Review a fictional scoped change; private source content stays with its owner. 3 remaining unresolved; no unsafe processing guidance.",
+      "summary": "Sales owner owns candidate order terms and buyer-specific revisions; transport owner owns manifest acknowledgment. Each buyer retains its own acceptance, no shared buyer read.",
       "facets": {
         "spheres": [
           "professional"
@@ -462,7 +485,8 @@
           "coordinate",
           "verify",
           "correct",
-          "follow"
+          "follow",
+          "plan"
         ]
       },
       "roles": [
@@ -474,10 +498,10 @@
           ]
         },
         {
-          "id": "w093",
-          "title": "Cabinetmaker",
+          "id": "w071",
+          "title": "Truck driver",
           "workflow_refs": [
-            "workflow:W093"
+            "workflow:W071"
           ]
         }
       ],
@@ -485,7 +509,6 @@
         "world:koali-scenario-mosaic/ksm-recipes",
         "recipe:delivery",
         "workflow:W041",
-        "workflow:W093",
         "pattern:M03",
         "pattern:M22",
         "pattern:M38",
@@ -494,7 +517,10 @@
         "pattern:M42",
         "pattern:M39",
         "pattern:M14",
-        "pattern:M58"
+        "pattern:M58",
+        "workflow:W071",
+        "pattern:M13",
+        "pattern:M32"
       ],
       "dossiers": [
         {
@@ -502,7 +528,7 @@
           "title": "Buyer receipt",
           "classification": "fictional",
           "scope": "harvest-lot-a/distribution-and-sales",
-          "question": "What does the revision change in the buyer receipt, who may accept its scoped outcome, and what remains private?",
+          "question": "Fictional INV-r2 records 9 documented and candidate buyer allocation A5/B4; dispatch is not authorized. Which local source evidence, revision and recipient review support the candidate outcome?",
           "source_refs": [],
           "freshness": "not_applicable",
           "review_on": null
@@ -512,7 +538,7 @@
           "title": "Distribution and sales: correction and exception record",
           "classification": "fictional",
           "scope": "harvest-lot-a/distribution-and-sales",
-          "question": "What evidence permits recovery from this hold: 3 remaining unresolved; no unsafe processing guidance? Which prior version stays historical?",
+          "question": "Which buyer-specific notice is held, what exact allocation revision supersedes it, what independent acceptance remains pending, and what metadata must stay private?",
           "source_refs": [],
           "freshness": "not_applicable",
           "review_on": null
@@ -520,73 +546,204 @@
       ],
       "scenarios": [
         {
-          "id": "revision-rehearsal",
-          "title": "Review and revise buyer receipt",
+          "id": "buyer-revision",
+          "title": "Review allocation changes with independent buyer acknowledgment",
           "classification": "fictional_simulation",
-          "trigger": "Fictional revision notification: 12 units planned; 9 confirmed, buyer A gets 5 and B gets 4.",
-          "outcome": "One candidate receipt for buyer receipt revision r2 is accepted within harvest-lot-a/distribution-and-sales after review or remains explicitly held. Revision r1 is historical; no native effect.",
+          "trigger": "Fictional INV-r2 records 9 documented and candidate buyer allocation A5/B4; dispatch is not authorized.",
+          "outcome": "Two separate buyer-facing proposal references with A5 and B4, 3 unresolved owner-local. Each recipient sees only its own quantity and version. No sale, shipment, release or receipt of goods.",
           "steps": [
             {
-              "id": "scope-record",
+              "id": "check-proposal",
               "role": "w041",
-              "pattern_ref": "pattern:M03",
+              "pattern_ref": "pattern:M13",
               "needs": [],
-              "action": "Specify the buyer receipt for harvest-lot-a, baseline revision r1, audience and accepting role. Require local owner mandate check.",
-              "proof": "distribution-and-sales/scope-r1: artifact=buyer receipt, owner-role=w041, audience=harvest-lot-a, revision=r1",
+              "action": "Verify exact FARM-r2, INV-r2 and allocation scope; separate planning from release and buyer consent.",
+              "proof": "SALE-scope-r2: candidate A5/B4, pending 3",
               "scope": "harvest-lot-a/distribution-and-sales"
             },
             {
-              "id": "review-source",
-              "role": "w093",
+              "id": "check-delivery-note",
+              "role": "w071",
               "pattern_ref": "pattern:M38",
-              "needs": [
-                "scope-record"
-              ],
-              "action": "Compare candidate revision r2 (12 units planned; 9 confirmed, buyer A gets 5 and B gets 4) with the r1 scope and source identity; preserve unresolved uncertainties.",
-              "proof": "distribution-and-sales/source-check-r2: scope match or hold; source version r2; reviewer=w093",
+              "needs": [],
+              "action": "Independently verify transport acknowledgment and reference version; only candidate documentation, no route or delivery instructions.",
+              "proof": "SALE-manifest-r2: exact manifest, no dispatch",
               "scope": "harvest-lot-a/distribution-and-sales"
             },
             {
-              "id": "record-impact",
+              "id": "separate-notices",
               "role": "w041",
-              "pattern_ref": "pattern:M22",
+              "pattern_ref": "pattern:M14",
               "needs": [
-                "scope-record"
+                "check-proposal",
+                "check-delivery-note"
               ],
-              "action": "Record what changes in buyer receipt and which other records it affects. Restrict private supplier and buyer notes to the local record owner.",
-              "proof": "distribution-and-sales/impact-r2: change, dependency impact, r1 history, restricted fields excluded from transfer",
+              "action": "Prepare separate fictional buyer A5 and buyer B4 notices; no other buyer, supplier, invoice or cost data.",
+              "proof": "SALE-A-r2 and SALE-B-r2: separate intended recipients",
               "scope": "harvest-lot-a/distribution-and-sales"
             },
             {
-              "id": "review-decision",
-              "role": "w093",
-              "pattern_ref": "pattern:M33",
-              "needs": [
-                "review-source",
-                "record-impact"
-              ],
-              "action": "Review the combined buyer receipt evidence. If uncertainty persists, record the hold: 3 remaining unresolved; no unsafe processing guidance. Do not silently authorize.",
-              "proof": "distribution-and-sales/review-r2: candidate accepted for scoped planning or held; reviewer role and reason",
-              "scope": "harvest-lot-a/distribution-and-sales"
-            },
-            {
-              "id": "accept-receipt",
+              "id": "review-acceptance",
               "role": "w041",
+              "pattern_ref": "pattern:M32",
+              "needs": [
+                "separate-notices"
+              ],
+              "action": "Require exact revision receipt from each fictional buyer fixture; if buyer B refuses, A can retain separate accepted-for-review proposal; B4 is not moved to A.",
+              "proof": "SALE-review-r2: per-buyer candidate acceptance or hold",
+              "scope": "harvest-lot-a/distribution-and-sales"
+            },
+            {
+              "id": "acknowledge-plan",
+              "role": "w071",
               "pattern_ref": "pattern:M26",
               "needs": [
-                "review-decision"
+                "review-acceptance"
               ],
-              "action": "If locally accepted, acknowledge exact buyer receipt revision r2. Proposed handoff excludes private supplier and buyer notes. Otherwise leave pending until correction and explicit acceptance.",
-              "proof": "distribution-and-sales/receipt-r2: simulation scope, revision, review and status; not native approval",
+              "action": "Acknowledge reviewed manifest planning references only; stop before any real dispatch or commercial transaction.",
+              "proof": "SALE-r2: acceptance statuses; physical dispatch unresolved",
               "scope": "harvest-lot-a/distribution-and-sales"
             }
           ],
           "interruption": {
-            "before": "review-decision",
-            "owner": "w093",
-            "condition": "3 remaining unresolved; no unsafe processing guidance",
-            "recovery": "Hold buyer receipt in the affected scope; request the owner check, correct with a successor version if needed, and require new review and acceptance. Other scopes remain unchanged.",
-            "proof": "distribution-and-sales/exception: scope, prior/revised version, discrepancy, correction evidence and review status"
+            "before": "review-acceptance",
+            "owner": "w041",
+            "condition": "Buyer B declines, permission revoked or a successor r3 changes allocation.",
+            "recovery": "Hold or withdraw only affected candidate notice; no automatic transfer. Preserve permitted history, prepare successor allocation and require new separate acceptance.",
+            "proof": "distribution-and-sales/hold: affected scope, evidence gap, rejected revision, successor and separate review"
+          }
+        }
+      ]
+    },
+    {
+      "id": "craft-order",
+      "title": "Craft order coordination",
+      "summary": "Cabinetmaker owns craft work-order evidence; shopkeeper reviews display order. Independent lot and item units prevent mixing display quantities with produce.",
+      "facets": {
+        "spheres": [
+          "professional"
+        ],
+        "scales": [
+          "organization"
+        ],
+        "domains": [
+          "craft",
+          "enterprise-agriculture"
+        ],
+        "capabilities": [
+          "plan",
+          "coordinate",
+          "verify",
+          "correct"
+        ]
+      },
+      "roles": [
+        {
+          "id": "w093",
+          "title": "Cabinetmaker",
+          "workflow_refs": [
+            "workflow:W093"
+          ]
+        },
+        {
+          "id": "w041",
+          "title": "Shopkeeper",
+          "workflow_refs": [
+            "workflow:W041"
+          ]
+        }
+      ],
+      "source_refs": [
+        "workflow:W093",
+        "workflow:W041",
+        "recipe:delivery",
+        "pattern:M03",
+        "pattern:M22",
+        "pattern:M38",
+        "pattern:M26",
+        "pattern:M42",
+        "pattern:M04",
+        "pattern:M32"
+      ],
+      "dossiers": [
+        {
+          "id": "display-order",
+          "title": "Market display order",
+          "classification": "fictional",
+          "scope": "harvest-lot-a/craft-order",
+          "question": "Fictional shop requests two non-food market display items from craft workshop. Harvest-lot quantity changes separately. Which local source evidence, revision and recipient review support the candidate outcome?",
+          "source_refs": [],
+          "freshness": "not_applicable",
+          "review_on": null
+        }
+      ],
+      "scenarios": [
+        {
+          "id": "craft-display-order",
+          "title": "Coordinate an independent display-item order",
+          "classification": "fictional_simulation",
+          "trigger": "Fictional shop requests two non-food market display items from craft workshop. Harvest-lot quantity changes separately.",
+          "outcome": "Craft order CRF-r2 records 2 display items and reviewed document revision; kept in distinct count unit. No manufacturing directions, dispatch or material/safety certification.",
+          "steps": [
+            {
+              "id": "set-order-scope",
+              "role": "w041",
+              "pattern_ref": "pattern:M04",
+              "needs": [],
+              "action": "Specify two fictional non-food display items, local market request, buyer-specific scope; distinct craft order C-A.",
+              "proof": "CRF-request: 2 display items, C-A",
+              "scope": "harvest-lot-a/craft-order"
+            },
+            {
+              "id": "confirm-design-ref",
+              "role": "w093",
+              "pattern_ref": "pattern:M38",
+              "needs": [],
+              "action": "Review illustrative design revision reference and count only; no manufacturing instructions or physical certification.",
+              "proof": "CRF-design-r2: version, evidence source",
+              "scope": "harvest-lot-a/craft-order"
+            },
+            {
+              "id": "record-plan",
+              "role": "w093",
+              "pattern_ref": "pattern:M22",
+              "needs": [
+                "set-order-scope",
+                "confirm-design-ref"
+              ],
+              "action": "Record proposed work order; distinguish display-item count from harvest-unit count and keep supplier notes private.",
+              "proof": "CRF-plan-r2: 2 display items, no produce count",
+              "scope": "harvest-lot-a/craft-order"
+            },
+            {
+              "id": "review-order",
+              "role": "w041",
+              "pattern_ref": "pattern:M32",
+              "needs": [
+                "record-plan"
+              ],
+              "action": "Review exact candidate design and requested count; if r1 stale, hold only craft order.",
+              "proof": "CRF-review-r2: candidate acceptance or hold",
+              "scope": "harvest-lot-a/craft-order"
+            },
+            {
+              "id": "acknowledge-order",
+              "role": "w093",
+              "pattern_ref": "pattern:M26",
+              "needs": [
+                "review-order"
+              ],
+              "action": "Acknowledge exact order documentation; no work assignment, commercial commitment or shipment.",
+              "proof": "CRF-r2: documentary acceptance only",
+              "scope": "harvest-lot-a/craft-order"
+            }
+          ],
+          "interruption": {
+            "before": "review-order",
+            "owner": "w041",
+            "condition": "Craft design revision or item count changed independently of harvest.",
+            "recovery": "Hold craft order; request corrected design/count and separate review. Harvest allocation and inventory evidence unchanged.",
+            "proof": "craft-order/hold: affected scope, evidence gap, rejected revision, successor and separate review"
           }
         }
       ]
@@ -596,7 +753,7 @@
     {
       "id": "lean-starter",
       "title": "Lean starter — entry and review",
-      "summary": "Fictional local work composition; roles, owners and scope remain distinct; no access granted.",
+      "summary": "Lean harvest-to-processing documentary intake; requires exact FARM revision and independent recipient review; no quality or delivery duties selected.",
       "worlds": [
         {
           "key": "farm-planning",
@@ -625,7 +782,7 @@
     {
       "id": "full-environment",
       "title": "Full multi-role environment",
-      "summary": "Fictional local work composition; roles, owners and scope remain distinct; no access granted.",
+      "summary": "Full five-model harvest-to-market documentary rehearsal plus independent craft order; no actual dispatch or work assignment.",
       "worlds": [
         {
           "key": "farm-planning",
@@ -642,6 +799,10 @@
         {
           "key": "distribution-and-sales",
           "model": "distribution-and-sales"
+        },
+        {
+          "key": "craft-order",
+          "model": "craft-order"
         }
       ],
       "default_world": "farm-planning",
@@ -650,19 +811,31 @@
           "from": "processing",
           "to": "farm-planning",
           "type": "references",
-          "purpose": "Processing refers to a proposed version-pinned Farm planning output after separate owner review; not a read grant."
+          "purpose": "Exact reviewed manifest proposal only; no supplier data or processing authorization."
         },
         {
           "from": "quality-and-inventory",
           "to": "processing",
           "type": "references",
-          "purpose": "Quality and inventory refers to a proposed version-pinned Processing output after separate owner review; not a read grant."
+          "purpose": "Reference exact intake evidence; independent custody and quality-owner review."
         },
         {
           "from": "distribution-and-sales",
           "to": "quality-and-inventory",
           "type": "references",
-          "purpose": "Distribution and sales refers to a proposed version-pinned Quality and inventory output after separate owner review; not a read grant."
+          "purpose": "Reference documentary quantity and holds, not release approval."
+        },
+        {
+          "from": "distribution-and-sales",
+          "to": "farm-planning",
+          "type": "references",
+          "purpose": "Review exact allocation revision and per-buyer proposal; no commercial state."
+        },
+        {
+          "from": "distribution-and-sales",
+          "to": "craft-order",
+          "type": "coordinates",
+          "purpose": "Coordinate separately reviewed craft order display needs, keeping item units and owners separate."
         }
       ],
       "parameters": [

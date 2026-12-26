@@ -1,23 +1,68 @@
 {
   "dependency_ports": [],
   "failure_cases": [
+    "invalid-envelope",
+    "unknown-operation",
     "invalid-payload",
+    "input-too-large",
+    "invalid-reference",
     "reference-unavailable",
+    "reference-missing",
+    "source-version-unavailable",
     "port-unavailable",
+    "policy-denied",
     "port-denied-or-unqualified",
+    "policy-request-mismatch",
+    "catalogue-unavailable",
+    "catalogue-pin-mismatch",
+    "digest-mismatch",
+    "invalid-base64",
+    "content-too-large",
+    "archive-response-mismatch",
+    "archive-too-large",
+    "archive-digest-mismatch",
+    "archive-too-many-entries",
+    "archive-member-ambiguous-or-missing",
+    "unsafe-archive-member",
+    "archive-member-too-large",
+    "archive-member-size-mismatch",
+    "member-digest-mismatch",
+    "invalid-archive",
+    "duplicate-node",
+    "cycle",
+    "invalid-local-result",
     "controlled-error"
   ],
   "fixtures": [
+    "fixtures/request-resolve_ref-archive.json",
+    "fixtures/request-resolve_ref-denied.json",
+    "fixtures/request-resolve_ref-missing.json",
     "fixtures/request-resolve_ref.json",
-    "fixtures/result-resolve_ref.json",
-    "fixtures/result-resolve_ref-blocked.json",
-    "fixtures/request-verify_digest.json",
-    "fixtures/result-verify_digest.json",
-    "fixtures/result-verify_digest-blocked.json",
+    "fixtures/request-trace_origin-foreign.json",
     "fixtures/request-trace_origin.json",
+    "fixtures/request-verify_digest-tampered.json",
+    "fixtures/request-verify_digest.json",
+    "fixtures/result-resolve_ref-archive-blocked.json",
+    "fixtures/result-resolve_ref-archive.json",
+    "fixtures/result-resolve_ref-blocked.json",
+    "fixtures/result-resolve_ref-denied.json",
+    "fixtures/result-resolve_ref-missing.json",
+    "fixtures/result-resolve_ref.json",
+    "fixtures/result-trace_origin-blocked.json",
+    "fixtures/result-trace_origin-foreign.json",
     "fixtures/result-trace_origin.json",
-    "fixtures/result-trace_origin-blocked.json"
+    "fixtures/result-verify_digest-blocked.json",
+    "fixtures/result-verify_digest-tampered.json",
+    "fixtures/result-verify_digest.json"
   ],
+  "limits": {
+    "archive_bytes": 33554432,
+    "archive_entries": 30000,
+    "content_bytes": 524288,
+    "graph_nodes": 1000,
+    "member_bytes": 2097152,
+    "request_utf8_bytes": 1000000
+  },
   "operations": {
     "resolve_ref": {
       "expected_key": "reference",
@@ -25,35 +70,38 @@
         "additionalProperties": false,
         "properties": {
           "expected_digest": {
-            "maxLength": 4096,
-            "minLength": 1,
+            "maxLength": 64,
+            "minLength": 64,
+            "pattern": "^[0-9a-f]{64}$",
             "type": "string"
           },
           "reference": {
             "additionalProperties": false,
             "properties": {
               "digest": {
-                "maxLength": 4096,
-                "minLength": 1,
+                "maxLength": 64,
+                "minLength": 64,
+                "pattern": "^[0-9a-f]{64}$",
                 "type": "string"
               },
               "id": {
-                "maxLength": 4096,
+                "maxLength": 512,
                 "minLength": 1,
                 "type": "string"
               },
               "owner": {
-                "maxLength": 4096,
-                "minLength": 1,
+                "maxLength": 129,
+                "pattern": "^[a-z][a-z0-9-]{0,63}\\.[a-z][a-z0-9-]{0,63}$",
                 "type": "string"
               },
               "scope": {
-                "maxLength": 4096,
+                "maxLength": 128,
                 "minLength": 1,
+                "pattern": "^[A-Za-z0-9][A-Za-z0-9._:-]{0,127}$",
                 "type": "string"
               },
               "version": {
-                "maxLength": 4096,
+                "maxLength": 64,
                 "minLength": 1,
                 "type": "string"
               }
@@ -68,9 +116,17 @@
             "type": "object"
           },
           "scope": {
-            "maxLength": 4096,
+            "maxLength": 128,
             "minLength": 1,
+            "pattern": "^[A-Za-z0-9][A-Za-z0-9._:-]{0,127}$",
             "type": "string"
+          },
+          "verification": {
+            "default": "catalogue_reference",
+            "enum": [
+              "catalogue_reference",
+              "archive_member"
+            ]
           }
         },
         "required": [
@@ -84,15 +140,55 @@
         "additionalProperties": false,
         "properties": {
           "evidence_level": {
-            "type": "string"
+            "enum": [
+              "pinned-catalogue-member-reference-only",
+              "verified-pinned-archive-member-bytes"
+            ]
           },
           "reference": {
+            "additionalProperties": false,
+            "properties": {
+              "digest": {
+                "maxLength": 64,
+                "minLength": 64,
+                "pattern": "^[0-9a-f]{64}$",
+                "type": "string"
+              },
+              "id": {
+                "maxLength": 512,
+                "minLength": 1,
+                "type": "string"
+              },
+              "owner": {
+                "maxLength": 129,
+                "pattern": "^[a-z][a-z0-9-]{0,63}\\.[a-z][a-z0-9-]{0,63}$",
+                "type": "string"
+              },
+              "scope": {
+                "maxLength": 128,
+                "minLength": 1,
+                "pattern": "^[A-Za-z0-9][A-Za-z0-9._:-]{0,127}$",
+                "type": "string"
+              },
+              "version": {
+                "maxLength": 64,
+                "minLength": 1,
+                "type": "string"
+              }
+            },
+            "required": [
+              "owner",
+              "id",
+              "version",
+              "digest",
+              "scope"
+            ],
             "type": "object"
           }
         },
         "required": [
-          "evidence_level",
-          "reference"
+          "reference",
+          "evidence_level"
         ],
         "type": "object"
       }
@@ -107,28 +203,41 @@
               "additionalProperties": false,
               "properties": {
                 "digest": {
-                  "maxLength": 4096,
-                  "minLength": 1,
+                  "maxLength": 64,
+                  "minLength": 64,
+                  "pattern": "^[0-9a-f]{64}$",
                   "type": "string"
                 },
                 "id": {
-                  "maxLength": 4096,
+                  "maxLength": 128,
                   "minLength": 1,
+                  "pattern": "^[A-Za-z0-9][A-Za-z0-9._:-]{0,127}$",
                   "type": "string"
                 },
                 "kind": {
-                  "maxLength": 4096,
-                  "minLength": 1,
-                  "type": "string"
+                  "enum": [
+                    "source",
+                    "semantic",
+                    "assembly",
+                    "release",
+                    "qualification"
+                  ]
                 },
                 "parents": {
-                  "items": {},
+                  "items": {
+                    "maxLength": 128,
+                    "minLength": 1,
+                    "pattern": "^[A-Za-z0-9][A-Za-z0-9._:-]{0,127}$",
+                    "type": "string"
+                  },
                   "maxItems": 1000,
-                  "type": "array"
+                  "type": "array",
+                  "uniqueItems": true
                 },
                 "scope": {
-                  "maxLength": 4096,
+                  "maxLength": 128,
                   "minLength": 1,
+                  "pattern": "^[A-Za-z0-9][A-Za-z0-9._:-]{0,127}$",
                   "type": "string"
                 }
               },
@@ -142,39 +251,80 @@
               "type": "object"
             },
             "maxItems": 1000,
+            "minItems": 1,
             "type": "array"
           },
           "scope": {
-            "maxLength": 4096,
+            "maxLength": 128,
             "minLength": 1,
+            "pattern": "^[A-Za-z0-9][A-Za-z0-9._:-]{0,127}$",
             "type": "string"
           },
           "target": {
-            "maxLength": 4096,
+            "maxLength": 128,
             "minLength": 1,
+            "pattern": "^[A-Za-z0-9][A-Za-z0-9._:-]{0,127}$",
             "type": "string"
           }
         },
         "required": [
           "scope",
-          "nodes",
-          "target"
+          "target",
+          "nodes"
         ],
         "type": "object"
       },
       "result_schema": {
         "additionalProperties": false,
         "properties": {
+          "evidence_level": {
+            "const": "declared-digests-and-graph-only"
+          },
           "integrity_only": {
-            "type": "boolean"
+            "const": true
           },
           "trace": {
+            "items": {
+              "additionalProperties": false,
+              "properties": {
+                "digest": {
+                  "maxLength": 64,
+                  "minLength": 64,
+                  "pattern": "^[0-9a-f]{64}$",
+                  "type": "string"
+                },
+                "id": {
+                  "maxLength": 128,
+                  "minLength": 1,
+                  "pattern": "^[A-Za-z0-9][A-Za-z0-9._:-]{0,127}$",
+                  "type": "string"
+                },
+                "kind": {
+                  "enum": [
+                    "source",
+                    "semantic",
+                    "assembly",
+                    "release",
+                    "qualification"
+                  ]
+                }
+              },
+              "required": [
+                "id",
+                "kind",
+                "digest"
+              ],
+              "type": "object"
+            },
+            "maxItems": 1000,
+            "minItems": 1,
             "type": "array"
           }
         },
         "required": [
+          "trace",
           "integrity_only",
-          "trace"
+          "evidence_level"
         ],
         "type": "object"
       }
@@ -185,18 +335,26 @@
         "additionalProperties": false,
         "properties": {
           "content": {
-            "maxLength": 4096,
-            "minLength": 1,
+            "maxLength": 699052,
             "type": "string"
           },
+          "encoding": {
+            "default": "utf-8",
+            "enum": [
+              "utf-8",
+              "base64"
+            ]
+          },
           "expected_digest": {
-            "maxLength": 4096,
-            "minLength": 1,
+            "maxLength": 64,
+            "minLength": 64,
+            "pattern": "^[0-9a-f]{64}$",
             "type": "string"
           },
           "scope": {
-            "maxLength": 4096,
+            "maxLength": 128,
             "minLength": 1,
+            "pattern": "^[A-Za-z0-9][A-Za-z0-9._:-]{0,127}$",
             "type": "string"
           }
         },
@@ -211,10 +369,13 @@
         "additionalProperties": false,
         "properties": {
           "digest": {
+            "maxLength": 64,
+            "minLength": 64,
+            "pattern": "^[0-9a-f]{64}$",
             "type": "string"
           },
           "integrity_only": {
-            "type": "boolean"
+            "const": true
           }
         },
         "required": [
@@ -320,6 +481,30 @@
     }
   ],
   "ports": {
+    "fixture-archive": {
+      "request": {
+        "archive": "exact pinned catalogue archive basename",
+        "archive_sha256": "exact pinned catalogue archive SHA-256",
+        "operation": "resolve_ref",
+        "payload_digest": "same local request payload SHA-256",
+        "reference": "exact reference object",
+        "scope": "exact scope",
+        "simulation_only": true,
+        "version": "0.1.0"
+      },
+      "response": {
+        "allowed": "boolean, independently controlled by fixture",
+        "archive": "exact request archive basename",
+        "archive_base64": "canonical base64 of exact local archive bytes, maximum 32 MiB decoded; never included in result",
+        "archive_sha256": "exact request archive digest, not evidence by itself",
+        "payload_digest": "exact request digest",
+        "reference": "exact reference object",
+        "scope": "exact scope",
+        "simulation_only": true,
+        "version": "0.1.0"
+      },
+      "when": "resolve_ref with verification=archive_member only; not a platform dependency"
+    },
     "fixture-authority": {
       "request": {
         "operation": "string",
@@ -337,8 +522,9 @@
       }
     }
   },
-  "security_boundary": "Fictional scope, explicit injected fixture port only, no network or native effects",
-  "state_ownership": "Caller-provided data-only candidate state; no owner records persisted",
+  "revision_status": "Revised candidate against consolidated checkpoint; same reserved draft version, not admitted. Requires maintainer approval and I003 static import allowlist review.",
+  "security_boundary": "Read-only local source verification; exact scope and payload digest through injected fixture authority; no network, extraction, native effects, signature, truth, ownership or qualification claim. Catalogue lookup only after authorization.",
+  "state_ownership": "Stateless; caller supplies fictional graph or exact local source archive bytes; no native owner state persisted.",
   "task_id": "P015",
   "version": "0.1.0",
   "workstream": "provenance"

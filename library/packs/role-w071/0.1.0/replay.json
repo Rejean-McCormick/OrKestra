@@ -87,106 +87,349 @@
   "success_measure": "Minutes from the driver’s query to a confirmed replacement dock and appointment.",
   "privacy_boundary": "Handle the change at the scheduled stop. Keep movement instructions with the carrier and dock access details in the trip file.",
   "initial": {
-    "scope": "fiction-a",
     "completed": [],
     "native_effect": false
   },
   "projection": {
-    "private": {
-      "source_note": "SYNTHETIC-PRIVATE-W071",
-      "restricted_receipt": "SYNTHETIC-OWNER-REVIEW-ONLY"
-    },
-    "allowed_candidate_fields": [
-      "case_ref",
-      "review_status"
+    "driver_allowlist": [
+      "load",
+      "dock",
+      "appointment",
+      "revision"
     ],
-    "candidate": {
-      "case_ref": "FICTION-W071",
-      "review_status": "candidate only"
-    },
+    "receipt_allowlist": [
+      "load",
+      "receipt_id",
+      "status"
+    ],
+    "private_fields": [
+      "movement_instructions",
+      "dock_access_details",
+      "prior_notes",
+      "bookings",
+      "manifest",
+      "message",
+      "sheet_sha256",
+      "fictional_signature"
+    ],
+    "policy": "Trip-specific carrier driver projection requires current exact sheet and fictional authorization. A completed receipt status projection is limited to the two specifically reviewed participant roles; public projection forbidden.",
     "public_release_authorized": false
   },
   "scenarios": [
     {
       "scenario": "original",
-      "trigger": "Fictional source-pattern rehearsal: A dock change arrives after departure. At a scheduled stop, the driver finds Dock 2 on the manifest and Dock 4 in a message.",
-      "outcome": "Expected fictional finish: Receiving signs for the shipment at Dock 4 and dispatch sees one completed booking under the original load number. Measurement: Minutes from the driver’s query to a confirmed replacement dock and appointment.",
+      "scope": "fiction-a",
+      "classification": "fictional_simulation",
+      "organization": "Fictional Alder Carrier",
+      "load": "L71",
+      "trip": "fiction-trip-71",
+      "initial": {
+        "bookings": [
+          {
+            "id": "L71-old",
+            "scope": "fiction-a",
+            "load": "L71",
+            "dock": "Dock 2",
+            "appointment": "2030-04-12T10:00:00",
+            "status": "active"
+          }
+        ],
+        "sheet": {
+          "id": "fiction-trip-71",
+          "scope": "fiction-a",
+          "load": "L71",
+          "revision": 1,
+          "booking": "L71-old",
+          "dock": "Dock 2",
+          "appointment": "2030-04-12T10:00:00"
+        },
+        "prior_notes": [
+          {
+            "id": "fiction-trip-71-note-1",
+            "scope": "fiction-a",
+            "load": "L71",
+            "text": "Fictional earlier discrepancy observation; no movement or access instructions."
+          }
+        ],
+        "private_trip_fields": {
+          "movement_instructions": "FICTIONAL CARRIER-PRIVATE PLACEHOLDER",
+          "dock_access_details": "FICTIONAL TRIP-PRIVATE PLACEHOLDER"
+        },
+        "native_effect": false
+      },
       "evidence": {
         "step-01": {
-          "token": "FIXTURE-W071-original-step-01",
           "scope": "fiction-a",
+          "load": "L71",
+          "actor": "truck-driver",
+          "fictional": true,
           "version": "fixture-v1",
-          "claim": "Candidate evidence: Trip query links L71 to the conflicting dock entries",
-          "guard_reviewed": true,
-          "fictional": true
+          "data": {
+            "query_at": "2030-04-12T09:00:00",
+            "at_scheduled_stop": true,
+            "stationary_fixture": true,
+            "load": "L71",
+            "manifest": {
+              "id": "fiction-trip-71",
+              "scope": "fiction-a",
+              "load": "L71",
+              "revision": 1,
+              "booking": "L71-old",
+              "dock": "Dock 2",
+              "appointment": "2030-04-12T10:00:00"
+            },
+            "message": {
+              "scope": "fiction-a",
+              "load": "L71",
+              "dock": "Dock 4",
+              "appointment": "2030-04-12T10:30:00",
+              "status": "unconfirmed"
+            },
+            "requested_from": "transport-dispatcher"
+          }
         },
         "step-02": {
-          "token": "FIXTURE-W071-original-step-02",
           "scope": "fiction-a",
+          "load": "L71",
+          "actor": "receiving-clerk",
+          "fictional": true,
           "version": "fixture-v1",
-          "claim": "Candidate evidence: Dock 4 booking for L71 confirmed by receiving",
-          "guard_reviewed": true,
-          "fictional": true
+          "data": {
+            "confirmed_at": "2030-04-12T09:07:00",
+            "register": {
+              "id": "L71-replacement",
+              "scope": "fiction-a",
+              "load": "L71",
+              "dock": "Dock 4",
+              "appointment": "2030-04-12T10:30:00",
+              "status": "confirmed"
+            },
+            "reviewed_by": "receiving-clerk",
+            "reviewed": true,
+            "message_disposition": "confirmed_same_time"
+          }
         },
         "step-03": {
-          "token": "FIXTURE-W071-original-step-03",
           "scope": "fiction-a",
+          "load": "L71",
+          "actor": "transport-dispatcher",
+          "fictional": true,
           "version": "fixture-v1",
-          "claim": "Candidate evidence: Old booking reference tied to the same load",
-          "guard_reviewed": true,
-          "fictional": true
+          "data": {
+            "matched_at": "2030-04-12T09:04:00",
+            "booking": {
+              "id": "L71-old",
+              "scope": "fiction-a",
+              "load": "L71",
+              "dock": "Dock 2",
+              "appointment": "2030-04-12T10:00:00",
+              "status": "active"
+            },
+            "matched_load": "L71"
+          }
         },
         "step-04": {
-          "token": "FIXTURE-W071-original-step-04",
           "scope": "fiction-a",
+          "load": "L71",
+          "actor": "transport-dispatcher",
+          "fictional": true,
           "version": "fixture-v1",
-          "claim": "Candidate evidence: Dock 2 entry withdrawn and one active Dock 4 appointment",
-          "guard_reviewed": true,
-          "fictional": true
+          "data": {
+            "confirmed_at": "2030-04-12T09:11:00",
+            "bookings": [
+              {
+                "id": "L71-old",
+                "scope": "fiction-a",
+                "load": "L71",
+                "dock": "Dock 2",
+                "appointment": "2030-04-12T10:00:00",
+                "status": "withdrawn"
+              },
+              {
+                "id": "L71-replacement",
+                "scope": "fiction-a",
+                "load": "L71",
+                "dock": "Dock 4",
+                "appointment": "2030-04-12T10:30:00",
+                "status": "active"
+              }
+            ],
+            "sheet": {
+              "id": "fiction-trip-71",
+              "scope": "fiction-a",
+              "load": "L71",
+              "revision": 2,
+              "booking": "L71-replacement",
+              "dock": "Dock 4",
+              "appointment": "2030-04-12T10:30:00"
+            },
+            "sheet_sha256": "51aa03a342b633a38a650485c89ddac45fdbf618caa037a6c366656c1e2d6533",
+            "approved_fixture": true
+          }
         },
         "step-05": {
-          "token": "FIXTURE-W071-original-step-05",
           "scope": "fiction-a",
+          "load": "L71",
+          "actor": "truck-driver",
+          "fictional": true,
           "version": "fixture-v1",
-          "claim": "Candidate evidence: Dispatch acknowledgement of the driver’s Dock 4 details",
-          "guard_reviewed": true,
-          "fictional": true
+          "data": {
+            "readback": {
+              "scope": "fiction-a",
+              "load": "L71",
+              "trip": "fiction-trip-71",
+              "dock": "Dock 4",
+              "appointment": "2030-04-12T10:30:00",
+              "sheet_sha256": "51aa03a342b633a38a650485c89ddac45fdbf618caa037a6c366656c1e2d6533",
+              "sheet_revision": 2
+            },
+            "ack": {
+              "scope": "fiction-a",
+              "load": "L71",
+              "trip": "fiction-trip-71",
+              "dock": "Dock 4",
+              "appointment": "2030-04-12T10:30:00",
+              "sheet_sha256": "51aa03a342b633a38a650485c89ddac45fdbf618caa037a6c366656c1e2d6533",
+              "sheet_revision": 2,
+              "accepted": true,
+              "actor": "transport-dispatcher",
+              "at": "2030-04-12T09:17:00",
+              "fictional": true
+            }
+          }
         },
         "step-06": {
-          "token": "FIXTURE-W071-original-step-06",
           "scope": "fiction-a",
+          "load": "L71",
+          "actor": "truck-driver",
+          "fictional": true,
           "version": "fixture-v1",
-          "claim": "Candidate evidence: Signed Dock 4 receipt linked to the amended trip",
-          "guard_reviewed": true,
-          "fictional": true
+          "data": {
+            "receipt": {
+              "id": "L71-receipt",
+              "scope": "fiction-a",
+              "load": "L71",
+              "trip": "fiction-trip-71",
+              "booking": "L71-replacement",
+              "dock": "Dock 4",
+              "appointment": "2030-04-12T10:30:00",
+              "sheet_revision": 2,
+              "sheet_sha256": "51aa03a342b633a38a650485c89ddac45fdbf618caa037a6c366656c1e2d6533",
+              "dated_at": "2030-04-12T10:36:00",
+              "signer": "receiving-clerk",
+              "fictional_signature": true
+            },
+            "closed_at": "2030-04-12T10:39:00",
+            "bookings": [
+              {
+                "id": "L71-old",
+                "scope": "fiction-a",
+                "load": "L71",
+                "dock": "Dock 2",
+                "appointment": "2030-04-12T10:00:00",
+                "status": "withdrawn"
+              },
+              {
+                "id": "L71-replacement",
+                "scope": "fiction-a",
+                "load": "L71",
+                "dock": "Dock 4",
+                "appointment": "2030-04-12T10:30:00",
+                "status": "completed"
+              }
+            ],
+            "projection_receipt": {
+              "scope": "fiction-a",
+              "load": "L71",
+              "trip": "fiction-trip-71",
+              "receipt_id": "L71-receipt",
+              "receipt_sha256": "1fb341c61acf228b4cfa688729a49b471cd758ef96e70c0bdc5a998ac0b447e2",
+              "audiences": [
+                "receiving-clerk",
+                "transport-dispatcher"
+              ],
+              "fictional": true,
+              "approved": true
+            }
+          }
         }
       },
       "interruption": {
         "before": "step-05",
         "owner": "truck-driver",
-        "condition": "The mobile copy still shows Dock 2",
-        "recovery": "Refresh the trip from dispatch, retain earlier trip notes and verify the new booking again.",
-        "proof": "One current trip sheet with the confirmed dock and time",
-        "recovery_evidence": {
-          "token": "FIXTURE-W071-original-RECOVERY",
+        "kind": "old_dock",
+        "condition": "The mobile copy still shows Dock 2.",
+        "cached_sheet": {
+          "id": "fiction-trip-71",
           "scope": "fiction-a",
-          "version": "fixture-v2",
-          "claim": "One current trip sheet with the confirmed dock and time",
-          "reviewed": true,
-          "fictional": true
+          "load": "L71",
+          "revision": 1,
+          "booking": "L71-old",
+          "dock": "Dock 2",
+          "appointment": "2030-04-12T10:00:00"
+        },
+        "recovery_evidence": {
+          "scope": "fiction-a",
+          "load": "L71",
+          "trip": "fiction-trip-71",
+          "sheet": {
+            "id": "fiction-trip-71",
+            "scope": "fiction-a",
+            "load": "L71",
+            "revision": 2,
+            "booking": "L71-replacement",
+            "dock": "Dock 4",
+            "appointment": "2030-04-12T10:30:00"
+          },
+          "sheet_sha256": "51aa03a342b633a38a650485c89ddac45fdbf618caa037a6c366656c1e2d6533",
+          "retained_notes": [
+            {
+              "id": "fiction-trip-71-note-1",
+              "scope": "fiction-a",
+              "load": "L71",
+              "text": "Fictional earlier discrepancy observation; no movement or access instructions."
+            }
+          ],
+          "refreshed_at": "2030-04-12T09:15:00",
+          "at_scheduled_stop": true,
+          "verified_by": "transport-dispatcher",
+          "verified_booking": {
+            "id": "L71-replacement",
+            "scope": "fiction-a",
+            "load": "L71",
+            "dock": "Dock 4",
+            "appointment": "2030-04-12T10:30:00",
+            "status": "confirmed"
+          },
+          "fictional": true,
+          "projection_authorization": {
+            "scope": "fiction-a",
+            "load": "L71",
+            "trip": "fiction-trip-71",
+            "sheet_sha256": "51aa03a342b633a38a650485c89ddac45fdbf618caa037a6c366656c1e2d6533",
+            "revision": 2,
+            "audience": "truck-driver",
+            "approved": true,
+            "fictional": true
+          }
         }
       },
       "expected_before_recovery": {
-        "blocked": [
-          "step-05",
-          "step-06"
-        ],
         "retained": [
           "step-01",
           "step-02",
           "step-03",
           "step-04"
-        ]
+        ],
+        "blocked": [
+          "step-05",
+          "step-06"
+        ],
+        "query_to_confirmed_minutes": 11,
+        "receiving_confirmation_minutes": 7,
+        "target_booking_status": "active",
+        "driver_projection": null,
+        "receipt_projection": null
       },
       "expected_after_recovery": {
         "completed": [
@@ -197,95 +440,361 @@
           "step-05",
           "step-06"
         ],
-        "native_effect": false
-      },
-      "expected_negative_cases": [
-        "wrong_scope",
-        "missing_guard_evidence",
-        "missing_recovery",
-        "stale_version"
-      ]
+        "blocked": [],
+        "query_to_confirmed_minutes": 11,
+        "receiving_confirmation_minutes": 7,
+        "target_booking_status": "completed",
+        "driver_projection": {
+          "load": "L71",
+          "dock": "Dock 4",
+          "appointment": "2030-04-12T10:30:00",
+          "revision": 2
+        },
+        "receipt_projection": {
+          "load": "L71",
+          "receipt_id": "L71-receipt",
+          "status": "completed"
+        }
+      }
     },
     {
       "scenario": "transfer",
-      "trigger": "A delivery dock changes after a booking; reconcile offline arrival instructions.",
-      "outcome": "A reviewed local candidate addresses this trigger with an equivalent evidence route. Measurement: elapsed minutes from alternative report to reviewed candidate; original measure remains Minutes from the driver’s query to a confirmed replacement dock and appointment.",
+      "scope": "fiction-b",
+      "classification": "fictional_simulation",
+      "organization": "Fictional Meadow Donation Cooperative",
+      "load": "DON-17",
+      "trip": "fiction-trip-don17",
+      "initial": {
+        "bookings": [
+          {
+            "id": "DON-17-old",
+            "scope": "fiction-b",
+            "load": "DON-17",
+            "dock": "Dock A",
+            "appointment": "2030-06-08T14:00:00",
+            "status": "active"
+          },
+          {
+            "id": "DON-18-unchanged",
+            "scope": "fiction-b",
+            "load": "DON-18",
+            "dock": "Dock B",
+            "appointment": "2030-06-08T15:30:00",
+            "status": "active"
+          }
+        ],
+        "sheet": {
+          "id": "fiction-trip-don17",
+          "scope": "fiction-b",
+          "load": "DON-17",
+          "revision": 1,
+          "booking": "DON-17-old",
+          "dock": "Dock A",
+          "appointment": "2030-06-08T14:00:00"
+        },
+        "prior_notes": [
+          {
+            "id": "fiction-trip-don17-note-1",
+            "scope": "fiction-b",
+            "load": "DON-17",
+            "text": "Fictional earlier discrepancy observation; no movement or access instructions."
+          }
+        ],
+        "private_trip_fields": {
+          "movement_instructions": "FICTIONAL CARRIER-PRIVATE PLACEHOLDER",
+          "dock_access_details": "FICTIONAL TRIP-PRIVATE PLACEHOLDER"
+        },
+        "native_effect": false
+      },
       "evidence": {
         "step-01": {
-          "token": "FIXTURE-W071-transfer-step-01",
-          "scope": "fiction-a",
+          "scope": "fiction-b",
+          "load": "DON-17",
+          "actor": "truck-driver",
+          "fictional": true,
           "version": "fixture-v1",
-          "claim": "Candidate evidence: Trip query links L71 to the conflicting dock entries",
-          "guard_reviewed": true,
-          "fictional": true
+          "data": {
+            "query_at": "2030-06-08T13:00:00",
+            "at_scheduled_stop": true,
+            "stationary_fixture": true,
+            "load": "DON-17",
+            "manifest": {
+              "id": "fiction-trip-don17",
+              "scope": "fiction-b",
+              "load": "DON-17",
+              "revision": 1,
+              "booking": "DON-17-old",
+              "dock": "Dock A",
+              "appointment": "2030-06-08T14:00:00"
+            },
+            "message": {
+              "scope": "fiction-b",
+              "load": "DON-17",
+              "dock": "Dock C",
+              "appointment": "2030-06-08T14:40:00",
+              "status": "unconfirmed"
+            },
+            "requested_from": "transport-dispatcher"
+          }
         },
         "step-02": {
-          "token": "FIXTURE-W071-transfer-step-02",
-          "scope": "fiction-a",
+          "scope": "fiction-b",
+          "load": "DON-17",
+          "actor": "receiving-clerk",
+          "fictional": true,
           "version": "fixture-v1",
-          "claim": "Candidate evidence: Dock 4 booking for L71 confirmed by receiving",
-          "guard_reviewed": true,
-          "fictional": true
+          "data": {
+            "confirmed_at": "2030-06-08T13:12:00",
+            "register": {
+              "id": "DON-17-replacement",
+              "scope": "fiction-b",
+              "load": "DON-17",
+              "dock": "Dock C",
+              "appointment": "2030-06-08T14:40:00",
+              "status": "confirmed"
+            },
+            "reviewed_by": "receiving-clerk",
+            "reviewed": true,
+            "message_disposition": "confirmed_same_time"
+          }
         },
         "step-03": {
-          "token": "FIXTURE-W071-transfer-step-03",
-          "scope": "fiction-a",
+          "scope": "fiction-b",
+          "load": "DON-17",
+          "actor": "transport-dispatcher",
+          "fictional": true,
           "version": "fixture-v1",
-          "claim": "Candidate evidence: Old booking reference tied to the same load",
-          "guard_reviewed": true,
-          "fictional": true
+          "data": {
+            "matched_at": "2030-06-08T13:04:00",
+            "booking": {
+              "id": "DON-17-old",
+              "scope": "fiction-b",
+              "load": "DON-17",
+              "dock": "Dock A",
+              "appointment": "2030-06-08T14:00:00",
+              "status": "active"
+            },
+            "matched_load": "DON-17"
+          }
         },
         "step-04": {
-          "token": "FIXTURE-W071-transfer-step-04",
-          "scope": "fiction-a",
+          "scope": "fiction-b",
+          "load": "DON-17",
+          "actor": "transport-dispatcher",
+          "fictional": true,
           "version": "fixture-v1",
-          "claim": "Candidate evidence: Dock 2 entry withdrawn and one active Dock 4 appointment",
-          "guard_reviewed": true,
-          "fictional": true
+          "data": {
+            "confirmed_at": "2030-06-08T13:18:00",
+            "bookings": [
+              {
+                "id": "DON-17-old",
+                "scope": "fiction-b",
+                "load": "DON-17",
+                "dock": "Dock A",
+                "appointment": "2030-06-08T14:00:00",
+                "status": "withdrawn"
+              },
+              {
+                "id": "DON-17-replacement",
+                "scope": "fiction-b",
+                "load": "DON-17",
+                "dock": "Dock C",
+                "appointment": "2030-06-08T14:40:00",
+                "status": "active"
+              },
+              {
+                "id": "DON-18-unchanged",
+                "scope": "fiction-b",
+                "load": "DON-18",
+                "dock": "Dock B",
+                "appointment": "2030-06-08T15:30:00",
+                "status": "active"
+              }
+            ],
+            "sheet": {
+              "id": "fiction-trip-don17",
+              "scope": "fiction-b",
+              "load": "DON-17",
+              "revision": 2,
+              "booking": "DON-17-replacement",
+              "dock": "Dock C",
+              "appointment": "2030-06-08T14:40:00"
+            },
+            "sheet_sha256": "c39d6c56f06b2078ed3c0c72b897ae0b16408dc49a6a696d7595767999724f4f",
+            "approved_fixture": true
+          }
         },
         "step-05": {
-          "token": "FIXTURE-W071-transfer-step-05",
-          "scope": "fiction-a",
+          "scope": "fiction-b",
+          "load": "DON-17",
+          "actor": "truck-driver",
+          "fictional": true,
           "version": "fixture-v1",
-          "claim": "Candidate evidence: Dispatch acknowledgement of the driver’s Dock 4 details; explicit item and revision match required.",
-          "guard_reviewed": true,
-          "fictional": true
+          "data": {
+            "readback": {
+              "scope": "fiction-b",
+              "load": "DON-17",
+              "trip": "fiction-trip-don17",
+              "dock": "Dock C",
+              "appointment": "2030-06-08T14:40:00",
+              "sheet_sha256": "c39d6c56f06b2078ed3c0c72b897ae0b16408dc49a6a696d7595767999724f4f",
+              "sheet_revision": 2
+            },
+            "ack": {
+              "scope": "fiction-b",
+              "load": "DON-17",
+              "trip": "fiction-trip-don17",
+              "dock": "Dock C",
+              "appointment": "2030-06-08T14:40:00",
+              "sheet_sha256": "c39d6c56f06b2078ed3c0c72b897ae0b16408dc49a6a696d7595767999724f4f",
+              "sheet_revision": 2,
+              "accepted": true,
+              "actor": "transport-dispatcher",
+              "at": "2030-06-08T13:26:00",
+              "fictional": true
+            }
+          }
         },
         "step-06": {
-          "token": "FIXTURE-W071-transfer-step-06",
-          "scope": "fiction-a",
+          "scope": "fiction-b",
+          "load": "DON-17",
+          "actor": "truck-driver",
+          "fictional": true,
           "version": "fixture-v1",
-          "claim": "Candidate evidence: Signed Dock 4 receipt linked to the amended trip",
-          "guard_reviewed": true,
-          "fictional": true
+          "data": {
+            "receipt": {
+              "id": "DON-17-receipt",
+              "scope": "fiction-b",
+              "load": "DON-17",
+              "trip": "fiction-trip-don17",
+              "booking": "DON-17-replacement",
+              "dock": "Dock C",
+              "appointment": "2030-06-08T14:40:00",
+              "sheet_revision": 2,
+              "sheet_sha256": "c39d6c56f06b2078ed3c0c72b897ae0b16408dc49a6a696d7595767999724f4f",
+              "dated_at": "2030-06-08T14:47:00",
+              "signer": "receiving-clerk",
+              "fictional_signature": true
+            },
+            "closed_at": "2030-06-08T14:51:00",
+            "bookings": [
+              {
+                "id": "DON-17-old",
+                "scope": "fiction-b",
+                "load": "DON-17",
+                "dock": "Dock A",
+                "appointment": "2030-06-08T14:00:00",
+                "status": "withdrawn"
+              },
+              {
+                "id": "DON-17-replacement",
+                "scope": "fiction-b",
+                "load": "DON-17",
+                "dock": "Dock C",
+                "appointment": "2030-06-08T14:40:00",
+                "status": "completed"
+              },
+              {
+                "id": "DON-18-unchanged",
+                "scope": "fiction-b",
+                "load": "DON-18",
+                "dock": "Dock B",
+                "appointment": "2030-06-08T15:30:00",
+                "status": "active"
+              }
+            ],
+            "projection_receipt": {
+              "scope": "fiction-b",
+              "load": "DON-17",
+              "trip": "fiction-trip-don17",
+              "receipt_id": "DON-17-receipt",
+              "receipt_sha256": "77addd74aef1f3fbc52df65d967c494d26ef14ebd8600af1940e68eaf6891575",
+              "audiences": [
+                "receiving-clerk",
+                "transport-dispatcher"
+              ],
+              "fictional": true,
+              "approved": true
+            }
+          }
         }
       },
       "interruption": {
         "before": "step-05",
         "owner": "truck-driver",
-        "condition": "The alternative record is not yet attributable to the correct item and revision. A delivery dock changes after a booking; reconcile offline arrival instructions.",
-        "recovery": "Adapt the source exception review to the alternate item: Refresh the trip from dispatch, retain earlier trip notes and verify the new booking again. Require a locally reviewed evidence reference, never an actual owner approval.",
-        "proof": "Alternate context review note identifying item, scope and version; One current trip sheet with the confirmed dock and time is the source analogy.",
+        "kind": "other_load_unchanged",
+        "condition": "A cached collection sheet still has Dock A; a separate donation load has its own unchanged booking.",
+        "cached_sheet": {
+          "id": "fiction-trip-don17",
+          "scope": "fiction-b",
+          "load": "DON-17",
+          "revision": 1,
+          "booking": "DON-17-old",
+          "dock": "Dock A",
+          "appointment": "2030-06-08T14:00:00"
+        },
         "recovery_evidence": {
-          "token": "FIXTURE-W071-transfer-RECOVERY",
-          "scope": "fiction-a",
-          "version": "fixture-v2",
-          "claim": "Alternate context review note identifying item, scope and version; One current trip sheet with the confirmed dock and time is the source analogy.",
-          "reviewed": true,
-          "fictional": true
+          "scope": "fiction-b",
+          "load": "DON-17",
+          "trip": "fiction-trip-don17",
+          "sheet": {
+            "id": "fiction-trip-don17",
+            "scope": "fiction-b",
+            "load": "DON-17",
+            "revision": 2,
+            "booking": "DON-17-replacement",
+            "dock": "Dock C",
+            "appointment": "2030-06-08T14:40:00"
+          },
+          "sheet_sha256": "c39d6c56f06b2078ed3c0c72b897ae0b16408dc49a6a696d7595767999724f4f",
+          "retained_notes": [
+            {
+              "id": "fiction-trip-don17-note-1",
+              "scope": "fiction-b",
+              "load": "DON-17",
+              "text": "Fictional earlier discrepancy observation; no movement or access instructions."
+            }
+          ],
+          "refreshed_at": "2030-06-08T13:23:00",
+          "at_scheduled_stop": true,
+          "verified_by": "transport-dispatcher",
+          "verified_booking": {
+            "id": "DON-17-replacement",
+            "scope": "fiction-b",
+            "load": "DON-17",
+            "dock": "Dock C",
+            "appointment": "2030-06-08T14:40:00",
+            "status": "confirmed"
+          },
+          "fictional": true,
+          "projection_authorization": {
+            "scope": "fiction-b",
+            "load": "DON-17",
+            "trip": "fiction-trip-don17",
+            "sheet_sha256": "c39d6c56f06b2078ed3c0c72b897ae0b16408dc49a6a696d7595767999724f4f",
+            "revision": 2,
+            "audience": "truck-driver",
+            "approved": true,
+            "fictional": true
+          }
         }
       },
       "expected_before_recovery": {
-        "blocked": [
-          "step-05",
-          "step-06"
-        ],
         "retained": [
           "step-01",
           "step-02",
           "step-03",
           "step-04"
-        ]
+        ],
+        "blocked": [
+          "step-05",
+          "step-06"
+        ],
+        "query_to_confirmed_minutes": 18,
+        "receiving_confirmation_minutes": 12,
+        "target_booking_status": "active",
+        "driver_projection": null,
+        "receipt_projection": null
       },
       "expected_after_recovery": {
         "completed": [
@@ -296,95 +805,337 @@
           "step-05",
           "step-06"
         ],
-        "native_effect": false
-      },
-      "expected_negative_cases": [
-        "wrong_scope",
-        "missing_guard_evidence",
-        "missing_recovery",
-        "stale_version"
-      ]
+        "blocked": [],
+        "query_to_confirmed_minutes": 18,
+        "receiving_confirmation_minutes": 12,
+        "target_booking_status": "completed",
+        "driver_projection": {
+          "load": "DON-17",
+          "dock": "Dock C",
+          "appointment": "2030-06-08T14:40:00",
+          "revision": 2
+        },
+        "receipt_projection": {
+          "load": "DON-17",
+          "receipt_id": "DON-17-receipt",
+          "status": "completed"
+        }
+      }
     },
     {
       "scenario": "correction",
-      "trigger": "The mobile projection remains on the old dock; flag it stale and withhold its use until corrected.",
-      "outcome": "Affected candidate remains held until the revised evidence is verified. Unaffected completed checkpoints are retained. Measure: blocked decisions before/after review and time to revised evidence; source: Minutes from the driver’s query to a confirmed replacement dock and appointment.",
+      "scope": "fiction-c",
+      "classification": "fictional_simulation",
+      "organization": "Fictional River Supply Carrier",
+      "load": "SUP-32",
+      "trip": "fiction-trip-sup32",
+      "initial": {
+        "bookings": [
+          {
+            "id": "SUP-32-old",
+            "scope": "fiction-c",
+            "load": "SUP-32",
+            "dock": "Dock 1",
+            "appointment": "2030-09-03T11:00:00",
+            "status": "active"
+          }
+        ],
+        "sheet": {
+          "id": "fiction-trip-sup32",
+          "scope": "fiction-c",
+          "load": "SUP-32",
+          "revision": 1,
+          "booking": "SUP-32-old",
+          "dock": "Dock 1",
+          "appointment": "2030-09-03T11:00:00"
+        },
+        "prior_notes": [
+          {
+            "id": "fiction-trip-sup32-note-1",
+            "scope": "fiction-c",
+            "load": "SUP-32",
+            "text": "Fictional earlier discrepancy observation; no movement or access instructions."
+          }
+        ],
+        "private_trip_fields": {
+          "movement_instructions": "FICTIONAL CARRIER-PRIVATE PLACEHOLDER",
+          "dock_access_details": "FICTIONAL TRIP-PRIVATE PLACEHOLDER"
+        },
+        "native_effect": false
+      },
       "evidence": {
         "step-01": {
-          "token": "FIXTURE-W071-correction-step-01",
-          "scope": "fiction-a",
+          "scope": "fiction-c",
+          "load": "SUP-32",
+          "actor": "truck-driver",
+          "fictional": true,
           "version": "fixture-v1",
-          "claim": "Candidate evidence: Trip query links L71 to the conflicting dock entries",
-          "guard_reviewed": true,
-          "fictional": true
+          "data": {
+            "query_at": "2030-09-03T10:00:00",
+            "at_scheduled_stop": true,
+            "stationary_fixture": true,
+            "load": "SUP-32",
+            "manifest": {
+              "id": "fiction-trip-sup32",
+              "scope": "fiction-c",
+              "load": "SUP-32",
+              "revision": 1,
+              "booking": "SUP-32-old",
+              "dock": "Dock 1",
+              "appointment": "2030-09-03T11:00:00"
+            },
+            "message": {
+              "scope": "fiction-c",
+              "load": "SUP-32",
+              "dock": "Dock 5",
+              "appointment": "2030-09-03T11:20:00",
+              "status": "unconfirmed"
+            },
+            "requested_from": "transport-dispatcher"
+          }
         },
         "step-02": {
-          "token": "FIXTURE-W071-correction-step-02",
-          "scope": "fiction-a",
+          "scope": "fiction-c",
+          "load": "SUP-32",
+          "actor": "receiving-clerk",
+          "fictional": true,
           "version": "fixture-v1",
-          "claim": "Candidate evidence: Dock 4 booking for L71 confirmed by receiving",
-          "guard_reviewed": true,
-          "fictional": true
+          "data": {
+            "confirmed_at": "2030-09-03T10:14:00",
+            "register": {
+              "id": "SUP-32-replacement",
+              "scope": "fiction-c",
+              "load": "SUP-32",
+              "dock": "Dock 5",
+              "appointment": "2030-09-03T11:45:00",
+              "status": "confirmed"
+            },
+            "reviewed_by": "receiving-clerk",
+            "reviewed": true,
+            "message_disposition": "corrected_time"
+          }
         },
         "step-03": {
-          "token": "FIXTURE-W071-correction-step-03",
-          "scope": "fiction-a",
+          "scope": "fiction-c",
+          "load": "SUP-32",
+          "actor": "transport-dispatcher",
+          "fictional": true,
           "version": "fixture-v1",
-          "claim": "Candidate evidence: Old booking reference tied to the same load",
-          "guard_reviewed": true,
-          "fictional": true
+          "data": {
+            "matched_at": "2030-09-03T10:05:00",
+            "booking": {
+              "id": "SUP-32-old",
+              "scope": "fiction-c",
+              "load": "SUP-32",
+              "dock": "Dock 1",
+              "appointment": "2030-09-03T11:00:00",
+              "status": "active"
+            },
+            "matched_load": "SUP-32"
+          }
         },
         "step-04": {
-          "token": "FIXTURE-W071-correction-step-04",
-          "scope": "fiction-a",
+          "scope": "fiction-c",
+          "load": "SUP-32",
+          "actor": "transport-dispatcher",
+          "fictional": true,
           "version": "fixture-v1",
-          "claim": "Candidate evidence: Dock 2 entry withdrawn and one active Dock 4 appointment",
-          "guard_reviewed": true,
-          "fictional": true
+          "data": {
+            "confirmed_at": "2030-09-03T10:19:00",
+            "bookings": [
+              {
+                "id": "SUP-32-old",
+                "scope": "fiction-c",
+                "load": "SUP-32",
+                "dock": "Dock 1",
+                "appointment": "2030-09-03T11:00:00",
+                "status": "withdrawn"
+              },
+              {
+                "id": "SUP-32-replacement",
+                "scope": "fiction-c",
+                "load": "SUP-32",
+                "dock": "Dock 5",
+                "appointment": "2030-09-03T11:45:00",
+                "status": "active"
+              }
+            ],
+            "sheet": {
+              "id": "fiction-trip-sup32",
+              "scope": "fiction-c",
+              "load": "SUP-32",
+              "revision": 2,
+              "booking": "SUP-32-replacement",
+              "dock": "Dock 5",
+              "appointment": "2030-09-03T11:45:00"
+            },
+            "sheet_sha256": "620741162a96ee7ac685f3bfbc9d4a96ca250fcf502a3073226900292256a85d",
+            "approved_fixture": true
+          }
         },
         "step-05": {
-          "token": "FIXTURE-W071-correction-step-05",
-          "scope": "fiction-a",
+          "scope": "fiction-c",
+          "load": "SUP-32",
+          "actor": "truck-driver",
+          "fictional": true,
           "version": "fixture-v1",
-          "claim": "Candidate evidence: Dispatch acknowledgement of the driver’s Dock 4 details; explicit item and revision match required.",
-          "guard_reviewed": true,
-          "fictional": true
+          "data": {
+            "readback": {
+              "scope": "fiction-c",
+              "load": "SUP-32",
+              "trip": "fiction-trip-sup32",
+              "dock": "Dock 5",
+              "appointment": "2030-09-03T11:45:00",
+              "sheet_sha256": "620741162a96ee7ac685f3bfbc9d4a96ca250fcf502a3073226900292256a85d",
+              "sheet_revision": 2
+            },
+            "ack": {
+              "scope": "fiction-c",
+              "load": "SUP-32",
+              "trip": "fiction-trip-sup32",
+              "dock": "Dock 5",
+              "appointment": "2030-09-03T11:45:00",
+              "sheet_sha256": "620741162a96ee7ac685f3bfbc9d4a96ca250fcf502a3073226900292256a85d",
+              "sheet_revision": 2,
+              "accepted": true,
+              "actor": "transport-dispatcher",
+              "at": "2030-09-03T10:28:00",
+              "fictional": true
+            }
+          }
         },
         "step-06": {
-          "token": "FIXTURE-W071-correction-step-06",
-          "scope": "fiction-a",
+          "scope": "fiction-c",
+          "load": "SUP-32",
+          "actor": "truck-driver",
+          "fictional": true,
           "version": "fixture-v1",
-          "claim": "Candidate evidence: Signed Dock 4 receipt linked to the amended trip",
-          "guard_reviewed": true,
-          "fictional": true
+          "data": {
+            "receipt": {
+              "id": "SUP-32-receipt",
+              "scope": "fiction-c",
+              "load": "SUP-32",
+              "trip": "fiction-trip-sup32",
+              "booking": "SUP-32-replacement",
+              "dock": "Dock 5",
+              "appointment": "2030-09-03T11:45:00",
+              "sheet_revision": 2,
+              "sheet_sha256": "620741162a96ee7ac685f3bfbc9d4a96ca250fcf502a3073226900292256a85d",
+              "dated_at": "2030-09-03T11:51:00",
+              "signer": "receiving-clerk",
+              "fictional_signature": true
+            },
+            "closed_at": "2030-09-03T11:54:00",
+            "bookings": [
+              {
+                "id": "SUP-32-old",
+                "scope": "fiction-c",
+                "load": "SUP-32",
+                "dock": "Dock 1",
+                "appointment": "2030-09-03T11:00:00",
+                "status": "withdrawn"
+              },
+              {
+                "id": "SUP-32-replacement",
+                "scope": "fiction-c",
+                "load": "SUP-32",
+                "dock": "Dock 5",
+                "appointment": "2030-09-03T11:45:00",
+                "status": "completed"
+              }
+            ],
+            "projection_receipt": {
+              "scope": "fiction-c",
+              "load": "SUP-32",
+              "trip": "fiction-trip-sup32",
+              "receipt_id": "SUP-32-receipt",
+              "receipt_sha256": "11b6091e63d42b78d6d3b90ed8f2d3a4298e510aad0b8b326533f4844cec4453",
+              "audiences": [
+                "receiving-clerk",
+                "transport-dispatcher"
+              ],
+              "fictional": true,
+              "approved": true
+            }
+          }
         }
       },
       "interruption": {
         "before": "step-05",
         "owner": "truck-driver",
-        "condition": "The mobile projection remains on the old dock; flag it stale and withhold its use until corrected.",
-        "recovery": "Do not use withdrawn or ambiguous material; preserve permitted history and seek a current, correctly scoped owner-review proposal. Source analogue: Refresh the trip from dispatch, retain earlier trip notes and verify the new booking again.",
-        "proof": "Fictional replacement evidence token, source version and review note; original evidence type: One current trip sheet with the confirmed dock and time",
+        "kind": "same_dock_stale_time",
+        "condition": "The cached draft shows Dock 5 but the superseded unconfirmed 11:20 time. Dock matching alone cannot release the readback.",
+        "cached_sheet": {
+          "id": "fiction-trip-sup32",
+          "scope": "fiction-c",
+          "load": "SUP-32",
+          "revision": 1,
+          "booking": "SUP-32-replacement",
+          "dock": "Dock 5",
+          "appointment": "2030-09-03T11:20:00"
+        },
         "recovery_evidence": {
-          "token": "FIXTURE-W071-correction-RECOVERY",
-          "scope": "fiction-a",
-          "version": "fixture-v2",
-          "claim": "Fictional replacement evidence token, source version and review note; original evidence type: One current trip sheet with the confirmed dock and time",
-          "reviewed": true,
-          "fictional": true
+          "scope": "fiction-c",
+          "load": "SUP-32",
+          "trip": "fiction-trip-sup32",
+          "sheet": {
+            "id": "fiction-trip-sup32",
+            "scope": "fiction-c",
+            "load": "SUP-32",
+            "revision": 2,
+            "booking": "SUP-32-replacement",
+            "dock": "Dock 5",
+            "appointment": "2030-09-03T11:45:00"
+          },
+          "sheet_sha256": "620741162a96ee7ac685f3bfbc9d4a96ca250fcf502a3073226900292256a85d",
+          "retained_notes": [
+            {
+              "id": "fiction-trip-sup32-note-1",
+              "scope": "fiction-c",
+              "load": "SUP-32",
+              "text": "Fictional earlier discrepancy observation; no movement or access instructions."
+            }
+          ],
+          "refreshed_at": "2030-09-03T10:25:00",
+          "at_scheduled_stop": true,
+          "verified_by": "transport-dispatcher",
+          "verified_booking": {
+            "id": "SUP-32-replacement",
+            "scope": "fiction-c",
+            "load": "SUP-32",
+            "dock": "Dock 5",
+            "appointment": "2030-09-03T11:45:00",
+            "status": "confirmed"
+          },
+          "fictional": true,
+          "projection_authorization": {
+            "scope": "fiction-c",
+            "load": "SUP-32",
+            "trip": "fiction-trip-sup32",
+            "sheet_sha256": "620741162a96ee7ac685f3bfbc9d4a96ca250fcf502a3073226900292256a85d",
+            "revision": 2,
+            "audience": "truck-driver",
+            "approved": true,
+            "fictional": true
+          }
         }
       },
       "expected_before_recovery": {
-        "blocked": [
-          "step-05",
-          "step-06"
-        ],
         "retained": [
           "step-01",
           "step-02",
           "step-03",
           "step-04"
-        ]
+        ],
+        "blocked": [
+          "step-05",
+          "step-06"
+        ],
+        "query_to_confirmed_minutes": 19,
+        "receiving_confirmation_minutes": 14,
+        "target_booking_status": "active",
+        "driver_projection": null,
+        "receipt_projection": null
       },
       "expected_after_recovery": {
         "completed": [
@@ -395,14 +1146,22 @@
           "step-05",
           "step-06"
         ],
-        "native_effect": false
-      },
-      "expected_negative_cases": [
-        "wrong_scope",
-        "missing_guard_evidence",
-        "missing_recovery",
-        "stale_version"
-      ]
+        "blocked": [],
+        "query_to_confirmed_minutes": 19,
+        "receiving_confirmation_minutes": 14,
+        "target_booking_status": "completed",
+        "driver_projection": {
+          "load": "SUP-32",
+          "dock": "Dock 5",
+          "appointment": "2030-09-03T11:45:00",
+          "revision": 2
+        },
+        "receipt_projection": {
+          "load": "SUP-32",
+          "receipt_id": "SUP-32-receipt",
+          "status": "completed"
+        }
+      }
     }
   ]
 }

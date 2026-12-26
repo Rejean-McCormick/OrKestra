@@ -1,56 +1,89 @@
-# W099: The empty third photo slot
+# W099 — The empty third photo slot
 
-**Assignment R099 | role-w099@0.1.0 | Candidate design only**
+Assignment R099 | role-w099@0.1.0 | Revised candidate design only; maintainer review required.
 
 ## Capability and roles
-The adjuster can pinpoint the missing view so the sender can supply one image and keep the rest of the submission intact. The role lab supports a bounded collaboration, not a native World per role. All participants are fictional. Each actor proposes or supplies checkpoint evidence; any real approval belongs to the designated owner.
 
-- **Insurance claims adjuster** (insurance-claims-adjuster): checkpoint proposals: Flag the empty hinge slot and pause the completeness check for that view.; Name the two views already received and request just the hinge image.; Send the three file references and obtain confirmation that the sender received the list.. Receives prerequisite evidence for D03, D06. Source references: workflow:W099. No role title confers owner permissions.
-- **Intake clerk** (intake-clerk): checkpoint proposals: Check the original receipt for a third file or a failed transfer.. Receives prerequisite evidence for D02. Source references: workflow:W099. No role title confers owner permissions.
-- **Claimant** (claimant): checkpoint proposals: Attach the hinge photo to the open slot and check its preview before resubmitting.. Receives prerequisite evidence for D04. Source references: workflow:W099. No role title confers owner permissions.
-- **File reviewer** (file-reviewer): checkpoint proposals: Open each file from the review copy and record which view it shows.. Receives prerequisite evidence for D05. Source references: workflow:W099. No role title confers owner permissions.
+Reusable multi-actor work boundary for private evidence receipt/readability only: identify missing expected view, verify original upload receipt, request just absent image, preserve originals, reconcile actual upload and review-copy preview, independently open each image, and acknowledge exact reviewed file references. No actual insurance claim, policy/coverage interpretation, medical/legal/financial advice, fault determination, repair decision, payout, publication or deployment. All case identifiers, actors, receipts, uploads, timestamps, acknowledgements and image bytes are fictional. The included PNGs are original simple synthetic cabinet/display-case drawings, not photographs or evidence of real damage.
 
-## Source-to-local coverage
-Native references identify the source graph, not native operations implemented here. Checkpoint labels and proof descriptions refer to the source pattern only.
+| Actor | Verified source / caveat | Sees / receives | Owns or proposes locally | Accepts / handoff |
+|---|---|---|---|---|
+| Insurance claims adjuster | W099 exact focal actor | Expected views, readable originals, missing slot, upload receipt, review checklist | Holds third-view completeness; requests only missing view under original reference, asks intake to relink preview; proposes receipt list | Intake verifies receipt/source link, reviewer checks full images/preview, sender acknowledges list |
+| Intake clerk | W099 exact authored D02/M38 actor and explicitly named M23 recovery collaborator | Original upload history and exact slot receipts, private image refs | Verifies failed upload, preserves original receipt, relinks original accepted full image and rebuilds preview; preserves mistaken upload in correction | Adjuster receives scoped relink evidence, reviewer independently checks |
+| Claimant | W099 exact authored D04/M42 actor | Own file slots/received views/narrow request and receipt | Supplies missing view and opens sender preview; may supply targeted correction only if requested view truly absent | Intake accepts fictional receipt only; reviewer checks actual view |
+| File reviewer | W099 exact authored D05/M32 actor | Authorized review copy, matched source/preview/receipt and original two views | Opens all three files, records view/readability and dated checklist; no coverage/fault/payment judgment | Adjuster sends scoped list and obtains sender acknowledgement |
 
-| Decision | Pattern | Actor | Local step | Guard review | Source prerequisites |
-|---|---|---|---|---|---|
-| D01 | M40 | Insurance claims adjuster | step-01 | False; normal fixture evidence still required | none |
-| D02 | M38 | Intake clerk | step-02 | Requires fictional review evidence; not permission | D01 |
-| D03 | M52 | Insurance claims adjuster | step-03 | False; normal fixture evidence still required | D02 |
-| D04 | M42 | Claimant | step-04 | False; normal fixture evidence still required | D03 |
-| D05 | M32 | File reviewer | step-05 | Requires fictional review evidence; not permission | D04 |
-| D06 | M53 | Insurance claims adjuster | step-06 | Requires fictional review evidence; not permission | D05 |
+All material actors are explicitly authored in W099; no additional focal role IDs or native mandates invented. Each actor's title, source place, file hash or fictional receipt is not actual authority or permission. The alternative organizational context is a local documentation analogy using the same pattern graph, not a separate verified native W route.
 
-Original exception before D05 (step-05), pattern M23, owner Insurance claims adjuster: The thumbnail opens a side view. Recovery: Ask intake to relink the original hinge upload and rebuild its preview before review. Proof: Full hinge image and preview both match the new receipt.
+## Source decision coverage
 
-Source success measure: **Count repeat requests for images already present in the file.** No numeric result is asserted from simulation.
+kOA-Workflow_Code_snapshot.zip / data/roles/W099.json, SHA-256 d866f00092f20526f82008584de9e4991458814638c1dcfe32fa57f5a04de85e. Exact source IDs, actors, source places, guards, prerequisites and native M refs documented in replay.json. Local step IDs are independent.
 
-## Rehearsal matrix
+| Source decision | Pattern | Actor | Local step / fixture evidence | Source guard and prerequisites |
+|---|---|---|---|---|
+| D01 | M40 | Insurance claims adjuster | step-01 — two readable original slots, expected third view missing | false; none; hold completeness |
+| D02 | M38 | Intake clerk | step-02 — original receipt with exact files/hashes and failed slot 3 | true; D01; check source receipt, not presumed file count |
+| D03 | M52 | Insurance claims adjuster | step-03 — private exact missing-view request with present views, recipient and original receipt hash | false; D02; no request for already present views |
+| D04 | M42 | Claimant | step-04 — third-slot upload receipt, source and preview bytes, observed sender view | false; D03; receipt only, wrong view not approved |
+| D05 | M32 | File reviewer | step-05 — decoded full and preview per slot, exact view, dated checklist linked to receipt | true; D04 plus M23 scoped recovery |
+| D06 | M53 | Insurance claims adjuster | step-06 — exact reviewed file references and private sender acknowledgement | true; D05; no claim decision |
 
-| Scenario | Trigger | Expected checkpoint result |
-|---|---|---|
-| Original | A simulated claim lists three photos of a damaged cabinet. The reviewer can open only the front and side views. | The reviewer can open the missing hinge view and the sender has a receipt identifying the three files reviewed. |
-| Alternative context | A mock damaged-object file is missing an expected photo; reconcile evidence slots without claims decisions. | Evidence reviewed specifically for the alternate organization, not inherited from the original. |
-| Correction/refusal | A thumbnail shows the wrong side; mark that evidence unresolved and request a reviewed replacement. | Hold the affected route, keep independent evidence, require revised source version and scoped recovery before local completion. |
+Original M23 interruption before D05: thumbnail opens side view. Compare slot-three attachment with original hinge upload receipt and full image; ask intake to relink original hinge upload and rebuild preview before review. Proof: full hinge image and preview both match receipt. In original, third link points to the existing side file; relink original hinge upload without requesting another image. Transfer keeps correct full label image but replaces stale front-view preview; no extra upload. Correction preserves receipt for misfiled duplicate side upload, demonstrates hinge view is genuinely absent at the request point, obtains only a scoped replacement hinge receipt, then relinks and reviews. That second request is not a repeat for an image present. Independent front/side receipts, image bytes and review links survive all three interruptions. D01–D04 remain historical completed proof (D04 receipt of bytes only, not acceptance of intended view); D05/D06 blocked pending correct review copy. No fabricated successful review of wrong view.
 
-`replay.json` contains explicit fictional per-step evidence tokens and scope/version checks, interruption, retained/checkpoint-blocking expectations and final expected state. The alternative context replaces the subject but uses the same source graph as a pattern analogy, not a new verified workflow. The correction case uses explicit missing or withdrawn evidence; the original source exception is not silently discarded.
+**Source success measure: Count repeat requests for images already present in the file.** Compute for each targeted request from the actually readable view set in the declared stage (not all fixture assets physically bundled for future stages). A request to send a previously present readable view counts as repeat; an explicitly absent intended view after a wrong upload does not. Unknown before completed private review/acknowledgement; final local measure computed from request history. No measure for actual senders or actual queues.
 
-To inspect native-source examples, authorized developers may open the supplied kOA-Workflow source's standalone Workflow Studio, select 100 roles, then W099, Brief and Rehearse the interruption. That native exercise is not executed here, and this pack offers no adapter. To check this pack locally: `python library/packs/role-w099/0.1.0/check_replay.py`, then `python -m orkestra preview library/packs/role-w099/0.1.0/composition.json` and `python -m orkestra assembly library/packs/role-w099/0.1.0/assembly.json`.
+## Fictional replays
 
-## Model and recipe matrix
-| Model | Recipe | World keys | Boundary |
+| Scenario | Distinct trigger | Recovery and final reviewed views | Requests / repeat requests |
 |---|---|---|---|
-| capability | focused | lab (default) | Multi-actor local work context |
-| capability | review-context | lab (default), review | Independent contexts using the same reusable model; candidate reference to authorized publication receipt only. |
+| original / fiction-a | Cabinet front and side present, hinge failed; sender submits hinge, third review link/thumbnail incorrectly opens side | Relink same hinge upload receipt and its correct derived preview, no new request. Front, side, hinge | 1 / 0 |
+| transfer / fiction-b | Museum display-case documentation, label slot failed; correct label full file linked but cached preview shows front | Rebuild only stale preview from existing label full image and receipt; front, side, label | 1 / 0 |
+| correction / fiction-c | Equipment-return record, missing hinge; submitted third file duplicates side content and has readable side preview | Preserve incorrect receipt/history, request genuinely missing hinge only, replacement receipt v3; front, side, hinge | 2 / 0 |
 
-All recipes carry organization, territory and language parameters. The second assembly fixture reuses the model in an independent fictional organization. No cross-Universe read, permission inheritance, native import or actual publication is proposed. A useful future combination is a reviewed role pack for an exact collaborating workflow (where reference matches); such reuse remains proposed.
+Each result includes three distinct readable full images and corresponding previews, exact private checklist/list acknowledgement, no claim decision. Unknown/missing or misfiled image is not evidence of damage, coverage or fault.
 
-## Privacy and scope
-Source-specific boundary: **Use fictional images in a private exercise. Record receipt and readability only. Leave coverage, fault and payment undecided.** The only data projected by the local checker is a fictional case reference and review state; all domain details remain private fixture evidence. The named allowed projection is a demonstration, not real authority to publish. Real editions must map permitted fields to owner policy and review before a publication receipt; no source permission is inferred from roles or translated labels.
+## Image fixture evidence and local checker
 
-## Owner references and reuse
-Kontexte frame `journal-exploration` is an existing frame ID in the catalogue's pinned index. Candidate analogy only, not a mission created or adopted by the owner.
-Selected bindings: koa-workflow.role-rehearsal; kontexte.mission-frames; orgo.operational-work. The domain handoff is required for owner-native use but remains unresolved; references never imply grants. Source evidence dates are capture dates, not live status. Omitted alternatives: KeyFlow (keyflow.parameter-forms): no direct dependency required for local rehearsal; owner contract unresolved.; Mediatheque (mediatheque.evidence-custody): no direct dependency required for local rehearsal; owner contract unresolved.; Konfid (konfid.policy-binding): no direct dependency required for local rehearsal; owner contract unresolved..
+Inside images/original, images/transfer, images/correction: 3 full PNGs (96×64, RGB) and 3 previews (48×32, RGB) per case, 18 files total. Simple original synthetic geometry represents front, side, hinge/label, with colored view and scope markers in top-left corner. They are illustrations for testing file/view linkage, not realistic photos. No external assets, camera/avatar, metadata, actual premises or real claimant details. Preview uses exact nearest-neighbor sampling (every second pixel/row) of corresponding full image. Files exist in the archive for repeatable testing, but the replay stage receipts determine availability; future-stage assets do not mean they were already submitted at intake.
 
-See REVIEW.md for exact source pins, tests, and qualification gaps.
+From repository root:
+
+    python library/packs/role-w099/0.1.0/check_replay.py
+    python -m orkestra preview library/packs/role-w099/0.1.0/composition.json
+    python -m orkestra assembly library/packs/role-w099/0.1.0/assembly.json
+
+Inspect replay.json decision_mapping, source_exception, each case's initial, evidence, interruption, retained_links, recovered_review_links, expected_before/expected_after. Every evidence envelope has scope, case, actor and fictional flag. Read step-02 original receipt and step-03 exact request; D04 receipt hashes both full and preview source files. Before M23 recovery D05/D06 held. The checker actually opens bytes from the restricted pack-relative file path, validates digest, PNG signature/chunks/CRC, bounded decompression and dimensions, reads artificial view/scope markers and compares preview pixels to full. Rejects wrong link, stale preview, missing assets or wrong hash, path traversal, other context, repeated request for an already readable view, incorrect replacement receipt, widened readers, mistyped checklist and incorrect or broadened receipt. Reviewer reopens all three full images and rebuilt previews after recovery, derives the exact checklist and verifies the private list/acknowledgement. Actual PNG assets independently opened using Pillow in the review environment; portable checker uses Python standard library only. Fixed narrow fixture decoder supports only this deliberately simple PNG format, not general user image handling, photo forensics or semantic recognition. Hash and artificial marker do not establish real photo authenticity, actual timestamp, damage, content meaning or authority.
+
+If separately authorized, real owner tooling docs/studio.md in kOA-Workflow snapshot (English edition 1.2) directs opening kOA-Workflow-Studio.html in recent desktop browser offline, choosing 100 roles, searching W099, opening Brief/Open and Rehearse the interruption (R1 before D05). Inspect native sample evidence and History with fictional data. Native owner rehearsal/converter not run or qualified here, no adapter invented, and this package does not implement a native workflow or storage system.
+
+## Scope and privacy projection
+
+| Record | Claimant / sender | Designated adjuster, intake and reviewer | Other contexts / public |
+|---|---|---|---|
+| Synthetic original full images and previews, slot and receipt | Own private case | Only scoped receipt/readability work | Never |
+| Targeted request | Own missing-view request, present-view names | Restricted original receipt and request evidence | Never |
+| Wrong/stale review link, superseded receipt in correction | Own upload/receipt and missing-view status | Restricted internal recovery evidence; retained independently of other original links | Never |
+| Reviewed references and readability checklist | Private exact returned list and acknowledgement | Exact review/readability record | Never |
+| Personal data, coverage, fault, payment, bank/insurance/medical details | Absent or undecided | Absent or undecided | None |
+
+Only fictional role/readers declared. No public fields authorized; no transfer of private image files outside the scoped case. A file hash or app role is not a permission. Real owner policies, retention, file scanning, data classification, consent, authorization and operational effects remain owner responsibilities.
+
+## Models and recipes
+
+| Model | Recipe | Candidate keys / default | Boundary |
+|---|---|---|---|
+| capability | focused | lab default | One multi-role private receipt and readability case; separate sender, intake, review tasks |
+| capability | review-context | lab default, review | Same blueprint reused independently; typed references edge for separately authorized receipt/readability reference only, no implied image access |
+
+Both use organization, territory, language. composition.json pins focused and fictional cabinet desk; assembly.json exact pack and overlay pin with independent fiction-b museum context. Real Worlds follow data and authority boundaries (sender, owner-managed private intake, authorized review workspace) rather than one role per World. Candidate reuse with W060 separate source/version review, W098 private receipt reconciliation, W052 handover evidence where relevant; no sibling dependency, shared claim record, cross-Universe data edge or permission. Only owner-authorized receipt reference proposed.
+
+## Owner capability choices
+
+- kOA-Workflow koa-workflow.role-rehearsal: required documentary reference preserving exact W099/D/M source route, no replacement Studio or owner-native import.
+- Kontexte kontexte.mission-frames: optional existing journal-exploration (Le carnet d’exploration) evidence/documentation analogy only; not claim authority or adopted mission.
+- Orgo orgo.operational-work: required scoped handoff proposal for case, missing-view request, review, sender acknowledgement and receipts; Orgo owns case/task/effect. Actual approved receipt/readability interface, accepted contracts, version, authorization, owner qualification and effect receipts unadopted. Depends on required source custody proposal to prevent pretend custody.
+- Médiathèque mediatheque.evidence-custody: required handoff proposal because exact source versions and representations/preview receipts materially matter. Owner README engine 0.5.1 covers source/snapshot/representation/custody and integrity, instance owns private data/rights; not semantic, coverage or publication authority. Actual owner-supported scoped upload/relink/representation operation, version, identity, integrity receipt and policy unresolved. Snapshot PS7 target and pinned Kristal/IK export reference not an adopted W099 interface. No source import or actual file custody.
+- Konfid konfid.policy-binding: optional reference to owner-local private read scope and policy. Branch 08 not universal app grants or qualified transport.
+- KeyFlow keyflow.parameter-forms: inspected but excluded; fixed fixture slot/receipt evidence needs no form runtime. Kor D04 source place documentary, no actual projected sender upload authorized. No DaaT/IK activation or new generic identity, storage, workflow or claims engine.
+
+Both required handoffs remain blocked in each independent assembly scope; no native effect, import, approval or cross-scope access. REVIEW.md contains actual tests, source provenance and limitations; changes.json records per-file checkpoint/revision digest changes. Maintainer review required, no admitted immutable version.

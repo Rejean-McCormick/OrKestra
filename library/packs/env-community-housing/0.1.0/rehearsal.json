@@ -2,155 +2,304 @@
   "format": "orkestra.environment-rehearsal-fixture/proposed-0.1",
   "assignment": "E005",
   "classification": "fictional_simulation",
-  "mandatory_rehearsal": "A maintenance request affects one building entrance, not every resident; private visit details are revoked after rescheduling.",
-  "model_order": [
-    "resident-service-requests",
-    "building-maintenance",
-    "shared-consultation",
-    "scoped-notices"
+  "native_effect": false,
+  "authorization_granted": false,
+  "mandatory_rehearsal": "Entrance-2 maintenance reschedule; private visit reference r1 revoked before r2 projection.",
+  "allowlisted_notice": [
+    "scope",
+    "revision",
+    "status"
   ],
-  "inputs": {
-    "primary_scope": "building-a-entrance-2",
-    "independent_scope": "fictional-other-scope",
-    "baseline_revision": "r1",
-    "candidate_revision": "r2",
-    "change": "visit moved from Day A to Day C; old visit token revoked",
-    "exception": "entrance-1 records remain unchanged",
-    "private_field_categories": "individual visit time and access token",
-    "candidate_projection": "only entrance-2 notice scope",
-    "owner_contract_adopted": false,
-    "authorization_granted": false
-  },
-  "checkpoints": [
+  "suppressed_output": {},
+  "cases": [
     {
-      "model": "resident-service-requests",
-      "record_id": "resident request",
-      "scope": "building-a-entrance-2/resident-service-requests",
-      "prior_revision": "r1",
-      "candidate_revision": "r2",
-      "reviewer_role": "w004",
-      "accepting_role": "w001",
-      "visibility": "owner_local",
-      "review_requirement": "entrance-1 records remain unchanged",
-      "proposed_export": {
-        "reference_id": "resident-service-requests/receipt-r2",
-        "scope": "building-a-entrance-2/resident-service-requests",
-        "revision": "r2",
-        "simulated": true,
-        "native_effect": false,
-        "authorization_granted": false
-      }
+      "id": "minimal-r2",
+      "input": {
+        "request_scope": "building-a-entrance-2",
+        "audience_scope": "building-a-entrance-2",
+        "source_revision": "r2",
+        "current_revision": "r2",
+        "prior_revoked": true,
+        "policy": "allow_fixture",
+        "acceptance": true,
+        "owner_match": true,
+        "correction_reviewed": true,
+        "private_requested": false,
+        "cache_current": true
+      },
+      "expected": "minimal_notice"
     },
     {
-      "model": "building-maintenance",
-      "record_id": "entry maintenance record",
-      "scope": "building-a-entrance-2/building-maintenance",
-      "prior_revision": "r1",
-      "candidate_revision": "r2",
-      "reviewer_role": "w005",
-      "accepting_role": "w069",
-      "visibility": "owner_local",
-      "review_requirement": "entrance-1 records remain unchanged",
-      "proposed_export": {
-        "reference_id": "building-maintenance/receipt-r2",
-        "scope": "building-a-entrance-2/building-maintenance",
-        "revision": "r2",
-        "simulated": true,
-        "native_effect": false,
-        "authorization_granted": false
-      }
+      "id": "other-entrance",
+      "input": {
+        "request_scope": "building-a-entrance-2",
+        "audience_scope": "building-a-entrance-1",
+        "source_revision": "r2",
+        "current_revision": "r2",
+        "prior_revoked": true,
+        "policy": "allow_fixture",
+        "acceptance": true,
+        "owner_match": true,
+        "correction_reviewed": true,
+        "private_requested": false,
+        "cache_current": true
+      },
+      "expected": "suppress"
     },
     {
-      "model": "shared-consultation",
-      "record_id": "building consultation",
-      "scope": "building-a-entrance-2/shared-consultation",
-      "prior_revision": "r1",
-      "candidate_revision": "r2",
-      "reviewer_role": "w100",
-      "accepting_role": "w036",
-      "visibility": "owner_local",
-      "review_requirement": "entrance-1 records remain unchanged",
-      "proposed_export": {
-        "reference_id": "shared-consultation/receipt-r2",
-        "scope": "building-a-entrance-2/shared-consultation",
-        "revision": "r2",
-        "simulated": true,
-        "native_effect": false,
-        "authorization_granted": false
-      }
-    },
-    {
-      "model": "scoped-notices",
-      "record_id": "rescheduling notice",
-      "scope": "building-a-entrance-2/scoped-notices",
-      "prior_revision": "r1",
-      "candidate_revision": "r2",
-      "reviewer_role": "w001",
-      "accepting_role": "w069",
-      "visibility": "owner_local",
-      "review_requirement": "entrance-1 records remain unchanged",
-      "proposed_export": {
-        "reference_id": "scoped-notices/receipt-r2",
-        "scope": "building-a-entrance-2/scoped-notices",
-        "revision": "r2",
-        "simulated": true,
-        "native_effect": false,
-        "authorization_granted": false
-      }
-    }
-  ],
-  "proposed_inter_model_handoffs": [
-    {
-      "source": "resident-service-requests",
-      "target": "building-maintenance",
-      "receipt_ref": "resident-service-requests/receipt-r2",
-      "acceptance": "proposed separate owner acceptance; no private payload and no native effect"
-    },
-    {
-      "source": "building-maintenance",
-      "target": "shared-consultation",
-      "receipt_ref": "building-maintenance/receipt-r2",
-      "acceptance": "proposed separate owner acceptance; no private payload and no native effect"
-    },
-    {
-      "source": "shared-consultation",
-      "target": "scoped-notices",
-      "receipt_ref": "shared-consultation/receipt-r2",
-      "acceptance": "proposed separate owner acceptance; no private payload and no native effect"
-    }
-  ],
-  "expected_cases": [
-    {
-      "id": "happy-scope",
-      "condition": "matching scoped r2 evidence and simulated accepting-role approval",
-      "expected": "only entrance-2 notice scope",
-      "history": "r1 retained only as historical",
-      "native_effect": false
-    },
-    {
-      "id": "permission-denied",
-      "condition": "requester role label without local owner permission",
-      "expected": "no private record, title, count, existence hint or native receipt",
-      "native_effect": false
-    },
-    {
-      "id": "wrong-scope",
-      "condition": "r2 reference presented by fictional-other-scope",
-      "expected": "no visibility or authority inherited; reference unavailable",
-      "native_effect": false
+      "id": "other-organization",
+      "input": {
+        "request_scope": "building-b-entrance-2",
+        "audience_scope": "building-a-entrance-2",
+        "source_revision": "r2",
+        "current_revision": "r2",
+        "prior_revoked": true,
+        "policy": "allow_fixture",
+        "acceptance": true,
+        "owner_match": true,
+        "correction_reviewed": true,
+        "private_requested": false,
+        "cache_current": true
+      },
+      "expected": "suppress"
     },
     {
       "id": "stale-source",
-      "condition": "r1 withdrawn/superseded and r2 requested",
-      "expected": "reject stale reference; retain historical version only in permitted scope, hold until exact version accepted",
-      "native_effect": false
+      "input": {
+        "request_scope": "building-a-entrance-2",
+        "audience_scope": "building-a-entrance-2",
+        "source_revision": "r1",
+        "current_revision": "r2",
+        "prior_revoked": true,
+        "policy": "allow_fixture",
+        "acceptance": true,
+        "owner_match": true,
+        "correction_reviewed": true,
+        "private_requested": false,
+        "cache_current": true
+      },
+      "expected": "suppress"
     },
     {
-      "id": "correction",
-      "condition": "entrance-1 records remain unchanged",
-      "expected": "hold affected receipt, retain unrelated evidence; require candidate r3 and owner acceptance before projection",
-      "native_effect": false
+      "id": "unconfirmed-withdrawal",
+      "input": {
+        "request_scope": "building-a-entrance-2",
+        "audience_scope": "building-a-entrance-2",
+        "source_revision": "r2",
+        "current_revision": "r2",
+        "prior_revoked": false,
+        "policy": "allow_fixture",
+        "acceptance": true,
+        "owner_match": true,
+        "correction_reviewed": true,
+        "private_requested": false,
+        "cache_current": true
+      },
+      "expected": "suppress"
+    },
+    {
+      "id": "denied",
+      "input": {
+        "request_scope": "building-a-entrance-2",
+        "audience_scope": "building-a-entrance-2",
+        "source_revision": "r2",
+        "current_revision": "r2",
+        "prior_revoked": true,
+        "policy": "deny",
+        "acceptance": true,
+        "owner_match": true,
+        "correction_reviewed": true,
+        "private_requested": false,
+        "cache_current": true
+      },
+      "expected": "suppress"
+    },
+    {
+      "id": "expired",
+      "input": {
+        "request_scope": "building-a-entrance-2",
+        "audience_scope": "building-a-entrance-2",
+        "source_revision": "r2",
+        "current_revision": "r2",
+        "prior_revoked": true,
+        "policy": "expired",
+        "acceptance": true,
+        "owner_match": true,
+        "correction_reviewed": true,
+        "private_requested": false,
+        "cache_current": true
+      },
+      "expected": "suppress"
+    },
+    {
+      "id": "unknown-policy",
+      "input": {
+        "request_scope": "building-a-entrance-2",
+        "audience_scope": "building-a-entrance-2",
+        "source_revision": "r2",
+        "current_revision": "r2",
+        "prior_revoked": true,
+        "policy": "unknown",
+        "acceptance": true,
+        "owner_match": true,
+        "correction_reviewed": true,
+        "private_requested": false,
+        "cache_current": true
+      },
+      "expected": "suppress"
+    },
+    {
+      "id": "handoff-rejected",
+      "input": {
+        "request_scope": "building-a-entrance-2",
+        "audience_scope": "building-a-entrance-2",
+        "source_revision": "r2",
+        "current_revision": "r2",
+        "prior_revoked": true,
+        "policy": "allow_fixture",
+        "acceptance": false,
+        "owner_match": true,
+        "correction_reviewed": true,
+        "private_requested": false,
+        "cache_current": true
+      },
+      "expected": "suppress"
+    },
+    {
+      "id": "wrong-owner",
+      "input": {
+        "request_scope": "building-a-entrance-2",
+        "audience_scope": "building-a-entrance-2",
+        "source_revision": "r2",
+        "current_revision": "r2",
+        "prior_revoked": true,
+        "policy": "allow_fixture",
+        "acceptance": true,
+        "owner_match": false,
+        "correction_reviewed": true,
+        "private_requested": false,
+        "cache_current": true
+      },
+      "expected": "suppress"
+    },
+    {
+      "id": "correction-unreviewed",
+      "input": {
+        "request_scope": "building-a-entrance-2",
+        "audience_scope": "building-a-entrance-2",
+        "source_revision": "r2",
+        "current_revision": "r2",
+        "prior_revoked": true,
+        "policy": "allow_fixture",
+        "acceptance": true,
+        "owner_match": true,
+        "correction_reviewed": false,
+        "private_requested": false,
+        "cache_current": true
+      },
+      "expected": "suppress"
+    },
+    {
+      "id": "private-field-request",
+      "input": {
+        "request_scope": "building-a-entrance-2",
+        "audience_scope": "building-a-entrance-2",
+        "source_revision": "r2",
+        "current_revision": "r2",
+        "prior_revoked": true,
+        "policy": "allow_fixture",
+        "acceptance": true,
+        "owner_match": true,
+        "correction_reviewed": true,
+        "private_requested": true,
+        "cache_current": true
+      },
+      "expected": "suppress"
+    },
+    {
+      "id": "stale-cache",
+      "input": {
+        "request_scope": "building-a-entrance-2",
+        "audience_scope": "building-a-entrance-2",
+        "source_revision": "r2",
+        "current_revision": "r2",
+        "prior_revoked": true,
+        "policy": "allow_fixture",
+        "acceptance": true,
+        "owner_match": true,
+        "correction_reviewed": true,
+        "private_requested": false,
+        "cache_current": false
+      },
+      "expected": "suppress"
+    },
+    {
+      "id": "unknown-version",
+      "input": {
+        "request_scope": "building-a-entrance-2",
+        "audience_scope": "building-a-entrance-2",
+        "source_revision": null,
+        "current_revision": "r2",
+        "prior_revoked": true,
+        "policy": "allow_fixture",
+        "acceptance": true,
+        "owner_match": true,
+        "correction_reviewed": true,
+        "private_requested": false,
+        "cache_current": true
+      },
+      "expected": "suppress"
+    },
+    {
+      "id": "missing-audience",
+      "input": {
+        "request_scope": "building-a-entrance-2",
+        "audience_scope": null,
+        "source_revision": "r2",
+        "current_revision": "r2",
+        "prior_revoked": true,
+        "policy": "allow_fixture",
+        "acceptance": true,
+        "owner_match": true,
+        "correction_reviewed": true,
+        "private_requested": false,
+        "cache_current": true
+      },
+      "expected": "suppress"
+    },
+    {
+      "id": "successor-r3",
+      "input": {
+        "request_scope": "building-a-entrance-2",
+        "audience_scope": "building-a-entrance-2",
+        "source_revision": "r3",
+        "current_revision": "r3",
+        "prior_revoked": true,
+        "policy": "allow_fixture",
+        "acceptance": true,
+        "owner_match": true,
+        "correction_reviewed": true,
+        "private_requested": false,
+        "cache_current": true
+      },
+      "expected": "minimal_notice"
+    },
+    {
+      "id": "superseded-r2",
+      "input": {
+        "request_scope": "building-a-entrance-2",
+        "audience_scope": "building-a-entrance-2",
+        "source_revision": "r2",
+        "current_revision": "r3",
+        "prior_revoked": true,
+        "policy": "allow_fixture",
+        "acceptance": true,
+        "owner_match": true,
+        "correction_reviewed": true,
+        "private_requested": false,
+        "cache_current": true
+      },
+      "expected": "suppress"
     }
-  ],
-  "unresolved_owner_contracts": "All handoffs and publication policies candidate-only; no actual external acceptance."
+  ]
 }

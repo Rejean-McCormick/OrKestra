@@ -65,107 +65,237 @@
     }
   ],
   "source_exception": {
-    "before": "step-04",
     "native_before": "D04",
+    "before": "step-04",
     "pattern": "M47",
     "owner": "transit-dispatcher",
     "condition": "The connecting bus changes bays",
+    "action": "Confirm the step-free path to the new bay and issue a replacement notice.",
     "recovery": "If the rider cannot reach the new bay in time, confirm another departure together.",
     "proof": "Current bay notice acknowledged by the rider"
   },
   "success_measure": "Compare the scheduled transfer allowance with the rider’s elapsed time between the two bays.",
   "privacy_boundary": "Use stop numbers and trip times in the planning note. Keep the rider’s contact details and travel history private.",
-  "initial": {
-    "scope": "fiction-a",
-    "completed": [],
-    "native_effect": false
-  },
   "projection": {
-    "private": {
-      "source_note": "SYNTHETIC-PRIVATE-W008",
-      "restricted_receipt": "SYNTHETIC-OWNER-REVIEW-ONLY"
-    },
-    "allowed_candidate_fields": [
-      "case_ref",
-      "review_status"
-    ],
-    "candidate": {
-      "case_ref": "FICTION-W008",
-      "review_status": "candidate only"
-    },
-    "public_release_authorized": false
+    "planning": "stop numbers, trip times, allowance, elapsed, lift wait and difference only; no participant identifiers, contact, history, or private path details",
+    "public_fields": [],
+    "native_release_authorized": false
   },
   "scenarios": [
     {
       "scenario": "original",
-      "trigger": "Fictional source-pattern rehearsal: A rider follows the step-free transfer route from bus 6. Bus 18 has left by the time the rider reaches its bay.",
-      "outcome": "Expected fictional finish: The rider completes the next accessible connection and the planner receives the observed transfer time. Measurement: Compare the scheduled transfer allowance with the rider’s elapsed time between the two bays.",
+      "scope": "fiction-city-interchange",
+      "transfer_ref": "FIC-T6-18",
+      "organization": "Fictional city bus interchange",
+      "trigger": "Fictional: A rider follows the step-free transfer route from bus 6. Bus 18 has left by the time the rider reaches its bay.",
+      "outcome": "Expected fictional result: The rider completes the next accessible connection and the planner receives the observed transfer time.",
+      "initial_state": {
+        "completed": [],
+        "native_effect": false
+      },
+      "schedule": {
+        "ref": "FIC-T6-18:scheduled",
+        "service_day": "FICTIONAL-DAY-1",
+        "route_in": 6,
+        "route_out": 18,
+        "trip_in": "6-S",
+        "trip_out": "18-S",
+        "stop_in": 610,
+        "stop_out": 182,
+        "scheduled_arrival_min": 480,
+        "scheduled_departure_min": 486,
+        "source_kind": "fictional-dispatch-schedule"
+      },
       "evidence": {
         "step-01": {
-          "token": "FIXTURE-W008-original-step-01",
-          "scope": "fiction-a",
-          "version": "fixture-v1",
-          "claim": "Candidate evidence: Transfer report for routes 6 and 18",
+          "ref": "FIC-T6-18:step-01",
+          "scope": "fiction-city-interchange",
+          "transfer_ref": "FIC-T6-18",
+          "actor": "public-transit-rider",
+          "version": 1,
+          "fictional": true,
           "guard_reviewed": true,
-          "fictional": true
+          "payload": {
+            "route_in": 6,
+            "route_out": 18,
+            "stop_in": 610,
+            "stop_out": 182,
+            "at_missed_bay_min": 489,
+            "report_min": 490,
+            "schedule_ref": "FIC-T6-18:scheduled",
+            "private_contact": "FICTIONAL-PRIVATE-CONTACT-NOT-FOR-PLANNING"
+          }
         },
         "step-02": {
-          "token": "FIXTURE-W008-original-step-02",
-          "scope": "fiction-a",
-          "version": "fixture-v1",
-          "claim": "Candidate evidence: Confirmed departure and boarding bay",
+          "ref": "FIC-T6-18:step-02",
+          "scope": "fiction-city-interchange",
+          "transfer_ref": "FIC-T6-18",
+          "actor": "transit-dispatcher",
+          "version": 1,
+          "fictional": true,
           "guard_reviewed": true,
-          "fictional": true
+          "payload": {
+            "revision": 1,
+            "trip": "18-A",
+            "bay": 182,
+            "departure_min": 496,
+            "issued_min": 491,
+            "accessible_space": true,
+            "step_free_path_confirmed": true,
+            "state": "confirmed",
+            "route": 18,
+            "service_day": "FICTIONAL-DAY-1",
+            "schedule_ref": "FIC-T6-18:scheduled"
+          }
         },
         "step-03": {
-          "token": "FIXTURE-W008-original-step-03",
-          "scope": "fiction-a",
-          "version": "fixture-v1",
-          "claim": "Candidate evidence: Three observations for the same transfer",
+          "ref": "FIC-T6-18:step-03",
+          "scope": "fiction-city-interchange",
+          "transfer_ref": "FIC-T6-18",
+          "actor": "public-transit-rider",
+          "version": 1,
+          "fictional": true,
           "guard_reviewed": true,
-          "fictional": true
+          "payload": {
+            "off_bus_min": 481,
+            "lift_wait_minutes": 4,
+            "at_missed_bay_min": 489,
+            "stop_in": 610,
+            "stop_out": 182,
+            "schedule_ref": "FIC-T6-18:scheduled",
+            "private_travel_history": "FICTIONAL-PRIVATE-HISTORY-NOT-FOR-PLANNING"
+          }
         },
         "step-04": {
-          "token": "FIXTURE-W008-original-step-04",
-          "scope": "fiction-a",
-          "version": "fixture-v1",
-          "claim": "Candidate evidence: Rider’s boarding time and route number",
+          "ref": "FIC-T6-18:step-04",
+          "scope": "fiction-city-interchange",
+          "transfer_ref": "FIC-T6-18",
+          "actor": "public-transit-rider",
+          "version": 1,
+          "fictional": true,
           "guard_reviewed": true,
-          "fictional": true
+          "payload": {
+            "trip": "18-B",
+            "route": 18,
+            "bay": 188,
+            "boarding_min": 504,
+            "notice_revision": 3,
+            "ack_ref": "FIC-T6-18:notice-ack",
+            "rider_confirmed_boarding": true
+          }
         },
         "step-05": {
-          "token": "FIXTURE-W008-original-step-05",
-          "scope": "fiction-a",
-          "version": "fixture-v1",
-          "claim": "Candidate evidence: Planning note with allowed and observed minutes",
+          "ref": "FIC-T6-18:step-05",
+          "scope": "fiction-city-interchange",
+          "transfer_ref": "FIC-T6-18",
+          "actor": "service-planner",
+          "version": 1,
+          "fictional": true,
           "guard_reviewed": true,
-          "fictional": true
+          "payload": {
+            "schedule_ref": "FIC-T6-18:scheduled",
+            "observation_ref": "FIC-T6-18:step-03",
+            "boarding_ref": "FIC-T6-18:step-04",
+            "note": {
+              "stop_in": 610,
+              "stop_out": 182,
+              "scheduled_arrival_min": 480,
+              "scheduled_departure_min": 486,
+              "observed_off_bus_min": 481,
+              "observed_at_missed_bay_min": 489,
+              "lift_wait_minutes": 4,
+              "replacement_bay": 188,
+              "replacement_departure_min": 508,
+              "replacement_boarding_min": 504,
+              "allowed_minutes": 6,
+              "observed_minutes": 8,
+              "difference_minutes": 2
+            },
+            "fixture_access": "allow_this_fixture_only"
+          }
         }
       },
       "interruption": {
         "before": "step-04",
+        "pattern": "M47",
         "owner": "transit-dispatcher",
-        "condition": "The connecting bus changes bays",
-        "recovery": "If the rider cannot reach the new bay in time, confirm another departure together.",
-        "proof": "Current bay notice acknowledged by the rider",
-        "recovery_evidence": {
-          "token": "FIXTURE-W008-original-RECOVERY",
-          "scope": "fiction-a",
-          "version": "fixture-v2",
-          "claim": "Current bay notice acknowledged by the rider",
-          "reviewed": true,
-          "fictional": true
-        }
+        "changed_notice": {
+          "ref": "FIC-T6-18:changed-notice",
+          "scope": "fiction-city-interchange",
+          "transfer_ref": "FIC-T6-18",
+          "actor": "transit-dispatcher",
+          "version": 2,
+          "fictional": true,
+          "guard_reviewed": true,
+          "payload": {
+            "revision": 2,
+            "trip": "18-A",
+            "bay": 188,
+            "departure_min": 496,
+            "issued_min": 492,
+            "accessible_space": true,
+            "step_free_path_confirmed": true,
+            "state": "withdrawn",
+            "estimated_remaining_minutes": 7,
+            "review_reason": "insufficient-time",
+            "route": 18,
+            "service_day": "FICTIONAL-DAY-1",
+            "schedule_ref": "FIC-T6-18:scheduled"
+          }
+        },
+        "recovery_notice": {
+          "ref": "FIC-T6-18:recovery-notice",
+          "scope": "fiction-city-interchange",
+          "transfer_ref": "FIC-T6-18",
+          "actor": "transit-dispatcher",
+          "version": 3,
+          "fictional": true,
+          "guard_reviewed": true,
+          "payload": {
+            "revision": 3,
+            "trip": "18-B",
+            "bay": 188,
+            "departure_min": 508,
+            "issued_min": 493,
+            "accessible_space": true,
+            "step_free_path_confirmed": true,
+            "state": "confirmed",
+            "recovery_kind": "later-departure",
+            "supersedes_revision": 2,
+            "route": 18,
+            "service_day": "FICTIONAL-DAY-1",
+            "schedule_ref": "FIC-T6-18:scheduled"
+          }
+        },
+        "acknowledgement": {
+          "ref": "FIC-T6-18:notice-ack",
+          "scope": "fiction-city-interchange",
+          "transfer_ref": "FIC-T6-18",
+          "actor": "public-transit-rider",
+          "version": 3,
+          "fictional": true,
+          "guard_reviewed": true,
+          "payload": {
+            "notice_revision": 3,
+            "trip": "18-B",
+            "bay": 188,
+            "ack_min": 494,
+            "rider_confirms_reachable": true,
+            "estimated_remaining_minutes": 7,
+            "fixture_access": "allow_this_fixture_only"
+          }
+        },
+        "proof": "Current bay notice acknowledged by the rider; no real owner confirmation"
       },
       "expected_before_recovery": {
-        "blocked": [
-          "step-04",
-          "step-05"
-        ],
-        "retained": [
+        "completed": [
           "step-01",
           "step-02",
           "step-03"
+        ],
+        "blocked": [
+          "step-04",
+          "step-05"
         ]
       },
       "expected_after_recovery": {
@@ -176,85 +306,239 @@
           "step-04",
           "step-05"
         ],
+        "blocked": [],
+        "planning_note": {
+          "stop_in": 610,
+          "stop_out": 182,
+          "scheduled_arrival_min": 480,
+          "scheduled_departure_min": 486,
+          "observed_off_bus_min": 481,
+          "observed_at_missed_bay_min": 489,
+          "lift_wait_minutes": 4,
+          "replacement_bay": 188,
+          "replacement_departure_min": 508,
+          "replacement_boarding_min": 504,
+          "allowed_minutes": 6,
+          "observed_minutes": 8,
+          "difference_minutes": 2
+        },
         "native_effect": false
-      },
-      "expected_negative_cases": [
-        "wrong_scope",
-        "missing_guard_evidence",
-        "missing_recovery",
-        "stale_version"
-      ]
+      }
     },
     {
       "scenario": "transfer",
-      "trigger": "A platform change affects an accessible transfer; reconcile the route card and signs.",
-      "outcome": "A reviewed local candidate addresses this trigger with an equivalent evidence route. Measurement: elapsed minutes from alternative report to reviewed candidate; original measure remains Compare the scheduled transfer allowance with the rider’s elapsed time between the two bays.",
+      "scope": "fiction-campus-shuttle",
+      "transfer_ref": "FIC-C3-41",
+      "organization": "Fictional campus shuttle cooperative",
+      "trigger": "Fictional: A rider transferring from campus service 3 to shuttle 41 misses the scheduled service after a long step-free concourse; the alternate departure changes to a nearby bay.",
+      "outcome": "Expected fictional result: The rider reaches the changed bay in time for the same replacement trip; the planner receives the original concourse transfer measurement, not the later wait.",
+      "initial_state": {
+        "completed": [],
+        "native_effect": false
+      },
+      "schedule": {
+        "ref": "FIC-C3-41:scheduled",
+        "service_day": "FICTIONAL-DAY-1",
+        "route_in": 3,
+        "route_out": 41,
+        "trip_in": "3-S",
+        "trip_out": "41-S",
+        "stop_in": 310,
+        "stop_out": 411,
+        "scheduled_arrival_min": 720,
+        "scheduled_departure_min": 730,
+        "source_kind": "fictional-dispatch-schedule"
+      },
       "evidence": {
         "step-01": {
-          "token": "FIXTURE-W008-transfer-step-01",
-          "scope": "fiction-a",
-          "version": "fixture-v1",
-          "claim": "Candidate evidence: Transfer report for routes 6 and 18",
+          "ref": "FIC-C3-41:step-01",
+          "scope": "fiction-campus-shuttle",
+          "transfer_ref": "FIC-C3-41",
+          "actor": "public-transit-rider",
+          "version": 1,
+          "fictional": true,
           "guard_reviewed": true,
-          "fictional": true
+          "payload": {
+            "route_in": 3,
+            "route_out": 41,
+            "stop_in": 310,
+            "stop_out": 411,
+            "at_missed_bay_min": 732,
+            "report_min": 733,
+            "schedule_ref": "FIC-C3-41:scheduled",
+            "private_contact": "FICTIONAL-PRIVATE-CONTACT-NOT-FOR-PLANNING"
+          }
         },
         "step-02": {
-          "token": "FIXTURE-W008-transfer-step-02",
-          "scope": "fiction-a",
-          "version": "fixture-v1",
-          "claim": "Candidate evidence: Confirmed departure and boarding bay",
+          "ref": "FIC-C3-41:step-02",
+          "scope": "fiction-campus-shuttle",
+          "transfer_ref": "FIC-C3-41",
+          "actor": "transit-dispatcher",
+          "version": 1,
+          "fictional": true,
           "guard_reviewed": true,
-          "fictional": true
+          "payload": {
+            "revision": 1,
+            "trip": "41-A",
+            "bay": 411,
+            "departure_min": 742,
+            "issued_min": 734,
+            "accessible_space": true,
+            "step_free_path_confirmed": true,
+            "state": "confirmed",
+            "route": 41,
+            "service_day": "FICTIONAL-DAY-1",
+            "schedule_ref": "FIC-C3-41:scheduled"
+          }
         },
         "step-03": {
-          "token": "FIXTURE-W008-transfer-step-03",
-          "scope": "fiction-a",
-          "version": "fixture-v1",
-          "claim": "Candidate evidence: Three observations for the same transfer",
+          "ref": "FIC-C3-41:step-03",
+          "scope": "fiction-campus-shuttle",
+          "transfer_ref": "FIC-C3-41",
+          "actor": "public-transit-rider",
+          "version": 1,
+          "fictional": true,
           "guard_reviewed": true,
-          "fictional": true
+          "payload": {
+            "off_bus_min": 720,
+            "lift_wait_minutes": 1,
+            "at_missed_bay_min": 732,
+            "stop_in": 310,
+            "stop_out": 411,
+            "schedule_ref": "FIC-C3-41:scheduled",
+            "private_travel_history": "FICTIONAL-PRIVATE-HISTORY-NOT-FOR-PLANNING"
+          }
         },
         "step-04": {
-          "token": "FIXTURE-W008-transfer-step-04",
-          "scope": "fiction-a",
-          "version": "fixture-v1",
-          "claim": "Candidate evidence: Rider’s boarding time and route number; explicit item and revision match required.",
+          "ref": "FIC-C3-41:step-04",
+          "scope": "fiction-campus-shuttle",
+          "transfer_ref": "FIC-C3-41",
+          "actor": "public-transit-rider",
+          "version": 1,
+          "fictional": true,
           "guard_reviewed": true,
-          "fictional": true
+          "payload": {
+            "trip": "41-A",
+            "route": 41,
+            "bay": 414,
+            "boarding_min": 740,
+            "notice_revision": 2,
+            "ack_ref": "FIC-C3-41:notice-ack",
+            "rider_confirmed_boarding": true
+          }
         },
         "step-05": {
-          "token": "FIXTURE-W008-transfer-step-05",
-          "scope": "fiction-a",
-          "version": "fixture-v1",
-          "claim": "Candidate evidence: Planning note with allowed and observed minutes",
+          "ref": "FIC-C3-41:step-05",
+          "scope": "fiction-campus-shuttle",
+          "transfer_ref": "FIC-C3-41",
+          "actor": "service-planner",
+          "version": 1,
+          "fictional": true,
           "guard_reviewed": true,
-          "fictional": true
+          "payload": {
+            "schedule_ref": "FIC-C3-41:scheduled",
+            "observation_ref": "FIC-C3-41:step-03",
+            "boarding_ref": "FIC-C3-41:step-04",
+            "note": {
+              "stop_in": 310,
+              "stop_out": 411,
+              "scheduled_arrival_min": 720,
+              "scheduled_departure_min": 730,
+              "observed_off_bus_min": 720,
+              "observed_at_missed_bay_min": 732,
+              "lift_wait_minutes": 1,
+              "replacement_bay": 414,
+              "replacement_departure_min": 742,
+              "replacement_boarding_min": 740,
+              "allowed_minutes": 10,
+              "observed_minutes": 12,
+              "difference_minutes": 2
+            },
+            "fixture_access": "allow_this_fixture_only"
+          }
         }
       },
       "interruption": {
         "before": "step-04",
+        "pattern": "M47",
         "owner": "transit-dispatcher",
-        "condition": "The alternative record is not yet attributable to the correct item and revision. A platform change affects an accessible transfer; reconcile the route card and signs.",
-        "recovery": "Adapt the source exception review to the alternate item: If the rider cannot reach the new bay in time, confirm another departure together. Require a locally reviewed evidence reference, never an actual owner approval.",
-        "proof": "Alternate context review note identifying item, scope and version; Current bay notice acknowledged by the rider is the source analogy.",
-        "recovery_evidence": {
-          "token": "FIXTURE-W008-transfer-RECOVERY",
-          "scope": "fiction-a",
-          "version": "fixture-v2",
-          "claim": "Alternate context review note identifying item, scope and version; Current bay notice acknowledged by the rider is the source analogy.",
-          "reviewed": true,
-          "fictional": true
-        }
+        "changed_notice": {
+          "ref": "FIC-C3-41:changed-notice",
+          "scope": "fiction-campus-shuttle",
+          "transfer_ref": "FIC-C3-41",
+          "actor": "transit-dispatcher",
+          "version": 2,
+          "fictional": true,
+          "guard_reviewed": true,
+          "payload": {
+            "revision": 2,
+            "trip": "41-A",
+            "bay": 414,
+            "departure_min": 742,
+            "issued_min": 735,
+            "accessible_space": true,
+            "step_free_path_confirmed": true,
+            "state": "confirmed",
+            "estimated_remaining_minutes": 3,
+            "review_reason": "reachable",
+            "route": 41,
+            "service_day": "FICTIONAL-DAY-1",
+            "schedule_ref": "FIC-C3-41:scheduled"
+          }
+        },
+        "recovery_notice": {
+          "ref": "FIC-C3-41:recovery-notice",
+          "scope": "fiction-campus-shuttle",
+          "transfer_ref": "FIC-C3-41",
+          "actor": "transit-dispatcher",
+          "version": 2,
+          "fictional": true,
+          "guard_reviewed": true,
+          "payload": {
+            "revision": 2,
+            "trip": "41-A",
+            "bay": 414,
+            "departure_min": 742,
+            "issued_min": 735,
+            "accessible_space": true,
+            "step_free_path_confirmed": true,
+            "state": "confirmed",
+            "recovery_kind": "same-departure",
+            "supersedes_revision": 1,
+            "route": 41,
+            "service_day": "FICTIONAL-DAY-1",
+            "schedule_ref": "FIC-C3-41:scheduled"
+          }
+        },
+        "acknowledgement": {
+          "ref": "FIC-C3-41:notice-ack",
+          "scope": "fiction-campus-shuttle",
+          "transfer_ref": "FIC-C3-41",
+          "actor": "public-transit-rider",
+          "version": 2,
+          "fictional": true,
+          "guard_reviewed": true,
+          "payload": {
+            "notice_revision": 2,
+            "trip": "41-A",
+            "bay": 414,
+            "ack_min": 736,
+            "rider_confirms_reachable": true,
+            "estimated_remaining_minutes": 3,
+            "fixture_access": "allow_this_fixture_only"
+          }
+        },
+        "proof": "Current bay notice acknowledged by the rider; no real owner confirmation"
       },
       "expected_before_recovery": {
-        "blocked": [
-          "step-04",
-          "step-05"
-        ],
-        "retained": [
+        "completed": [
           "step-01",
           "step-02",
           "step-03"
+        ],
+        "blocked": [
+          "step-04",
+          "step-05"
         ]
       },
       "expected_after_recovery": {
@@ -265,85 +549,239 @@
           "step-04",
           "step-05"
         ],
+        "blocked": [],
+        "planning_note": {
+          "stop_in": 310,
+          "stop_out": 411,
+          "scheduled_arrival_min": 720,
+          "scheduled_departure_min": 730,
+          "observed_off_bus_min": 720,
+          "observed_at_missed_bay_min": 732,
+          "lift_wait_minutes": 1,
+          "replacement_bay": 414,
+          "replacement_departure_min": 742,
+          "replacement_boarding_min": 740,
+          "allowed_minutes": 10,
+          "observed_minutes": 12,
+          "difference_minutes": 2
+        },
         "native_effect": false
-      },
-      "expected_negative_cases": [
-        "wrong_scope",
-        "missing_guard_evidence",
-        "missing_recovery",
-        "stale_version"
-      ]
+      }
     },
     {
       "scenario": "correction",
-      "trigger": "The alternate platform changes again; preserve earlier observations but hold the transfer card for a new review.",
-      "outcome": "Affected candidate remains held until the revised evidence is verified. Unaffected completed checkpoints are retained. Measure: blocked decisions before/after review and time to revised evidence; source: Compare the scheduled transfer allowance with the rider’s elapsed time between the two bays.",
+      "scope": "fiction-evening-feeder",
+      "transfer_ref": "FIC-E9-27",
+      "organization": "Fictional evening feeder cooperative",
+      "trigger": "Fictional: After a late arrival on feeder 9, the rider misses route 27; the replacement bay notice is withdrawn because step-free access cannot be confirmed. A stale cached notice must not authorize boarding.",
+      "outcome": "Expected fictional result: The rider refuses the withdrawn notice, obtains a new accessible trip and acknowledges its current bay. Original measurements stay unchanged, despite the late inbound service.",
+      "initial_state": {
+        "completed": [],
+        "native_effect": false
+      },
+      "schedule": {
+        "ref": "FIC-E9-27:scheduled",
+        "service_day": "FICTIONAL-DAY-1",
+        "route_in": 9,
+        "route_out": 27,
+        "trip_in": "9-S",
+        "trip_out": "27-S",
+        "stop_in": 910,
+        "stop_out": 272,
+        "scheduled_arrival_min": 960,
+        "scheduled_departure_min": 968,
+        "source_kind": "fictional-dispatch-schedule"
+      },
       "evidence": {
         "step-01": {
-          "token": "FIXTURE-W008-correction-step-01",
-          "scope": "fiction-a",
-          "version": "fixture-v1",
-          "claim": "Candidate evidence: Transfer report for routes 6 and 18",
+          "ref": "FIC-E9-27:step-01",
+          "scope": "fiction-evening-feeder",
+          "transfer_ref": "FIC-E9-27",
+          "actor": "public-transit-rider",
+          "version": 1,
+          "fictional": true,
           "guard_reviewed": true,
-          "fictional": true
+          "payload": {
+            "route_in": 9,
+            "route_out": 27,
+            "stop_in": 910,
+            "stop_out": 272,
+            "at_missed_bay_min": 972,
+            "report_min": 973,
+            "schedule_ref": "FIC-E9-27:scheduled",
+            "private_contact": "FICTIONAL-PRIVATE-CONTACT-NOT-FOR-PLANNING"
+          }
         },
         "step-02": {
-          "token": "FIXTURE-W008-correction-step-02",
-          "scope": "fiction-a",
-          "version": "fixture-v1",
-          "claim": "Candidate evidence: Confirmed departure and boarding bay",
+          "ref": "FIC-E9-27:step-02",
+          "scope": "fiction-evening-feeder",
+          "transfer_ref": "FIC-E9-27",
+          "actor": "transit-dispatcher",
+          "version": 1,
+          "fictional": true,
           "guard_reviewed": true,
-          "fictional": true
+          "payload": {
+            "revision": 1,
+            "trip": "27-A",
+            "bay": 272,
+            "departure_min": 982,
+            "issued_min": 974,
+            "accessible_space": true,
+            "step_free_path_confirmed": true,
+            "state": "confirmed",
+            "route": 27,
+            "service_day": "FICTIONAL-DAY-1",
+            "schedule_ref": "FIC-E9-27:scheduled"
+          }
         },
         "step-03": {
-          "token": "FIXTURE-W008-correction-step-03",
-          "scope": "fiction-a",
-          "version": "fixture-v1",
-          "claim": "Candidate evidence: Three observations for the same transfer",
+          "ref": "FIC-E9-27:step-03",
+          "scope": "fiction-evening-feeder",
+          "transfer_ref": "FIC-E9-27",
+          "actor": "public-transit-rider",
+          "version": 1,
+          "fictional": true,
           "guard_reviewed": true,
-          "fictional": true
+          "payload": {
+            "off_bus_min": 964,
+            "lift_wait_minutes": 2,
+            "at_missed_bay_min": 972,
+            "stop_in": 910,
+            "stop_out": 272,
+            "schedule_ref": "FIC-E9-27:scheduled",
+            "private_travel_history": "FICTIONAL-PRIVATE-HISTORY-NOT-FOR-PLANNING"
+          }
         },
         "step-04": {
-          "token": "FIXTURE-W008-correction-step-04",
-          "scope": "fiction-a",
-          "version": "fixture-v1",
-          "claim": "Candidate evidence: Rider’s boarding time and route number; explicit item and revision match required.",
+          "ref": "FIC-E9-27:step-04",
+          "scope": "fiction-evening-feeder",
+          "transfer_ref": "FIC-E9-27",
+          "actor": "public-transit-rider",
+          "version": 1,
+          "fictional": true,
           "guard_reviewed": true,
-          "fictional": true
+          "payload": {
+            "trip": "27-B",
+            "route": 27,
+            "bay": 275,
+            "boarding_min": 990,
+            "notice_revision": 3,
+            "ack_ref": "FIC-E9-27:notice-ack",
+            "rider_confirmed_boarding": true
+          }
         },
         "step-05": {
-          "token": "FIXTURE-W008-correction-step-05",
-          "scope": "fiction-a",
-          "version": "fixture-v1",
-          "claim": "Candidate evidence: Planning note with allowed and observed minutes",
+          "ref": "FIC-E9-27:step-05",
+          "scope": "fiction-evening-feeder",
+          "transfer_ref": "FIC-E9-27",
+          "actor": "service-planner",
+          "version": 1,
+          "fictional": true,
           "guard_reviewed": true,
-          "fictional": true
+          "payload": {
+            "schedule_ref": "FIC-E9-27:scheduled",
+            "observation_ref": "FIC-E9-27:step-03",
+            "boarding_ref": "FIC-E9-27:step-04",
+            "note": {
+              "stop_in": 910,
+              "stop_out": 272,
+              "scheduled_arrival_min": 960,
+              "scheduled_departure_min": 968,
+              "observed_off_bus_min": 964,
+              "observed_at_missed_bay_min": 972,
+              "lift_wait_minutes": 2,
+              "replacement_bay": 275,
+              "replacement_departure_min": 995,
+              "replacement_boarding_min": 990,
+              "allowed_minutes": 8,
+              "observed_minutes": 8,
+              "difference_minutes": 0
+            },
+            "fixture_access": "allow_this_fixture_only"
+          }
         }
       },
       "interruption": {
         "before": "step-04",
+        "pattern": "M47",
         "owner": "transit-dispatcher",
-        "condition": "The alternate platform changes again; preserve earlier observations but hold the transfer card for a new review.",
-        "recovery": "Do not use withdrawn or ambiguous material; preserve permitted history and seek a current, correctly scoped owner-review proposal. Source analogue: If the rider cannot reach the new bay in time, confirm another departure together.",
-        "proof": "Fictional replacement evidence token, source version and review note; original evidence type: Current bay notice acknowledged by the rider",
-        "recovery_evidence": {
-          "token": "FIXTURE-W008-correction-RECOVERY",
-          "scope": "fiction-a",
-          "version": "fixture-v2",
-          "claim": "Fictional replacement evidence token, source version and review note; original evidence type: Current bay notice acknowledged by the rider",
-          "reviewed": true,
-          "fictional": true
-        }
+        "changed_notice": {
+          "ref": "FIC-E9-27:changed-notice",
+          "scope": "fiction-evening-feeder",
+          "transfer_ref": "FIC-E9-27",
+          "actor": "transit-dispatcher",
+          "version": 2,
+          "fictional": true,
+          "guard_reviewed": true,
+          "payload": {
+            "revision": 2,
+            "trip": "27-A",
+            "bay": 278,
+            "departure_min": 982,
+            "issued_min": 975,
+            "accessible_space": false,
+            "step_free_path_confirmed": false,
+            "state": "withdrawn",
+            "estimated_remaining_minutes": 3,
+            "review_reason": "access-unconfirmed",
+            "route": 27,
+            "service_day": "FICTIONAL-DAY-1",
+            "schedule_ref": "FIC-E9-27:scheduled"
+          }
+        },
+        "recovery_notice": {
+          "ref": "FIC-E9-27:recovery-notice",
+          "scope": "fiction-evening-feeder",
+          "transfer_ref": "FIC-E9-27",
+          "actor": "transit-dispatcher",
+          "version": 3,
+          "fictional": true,
+          "guard_reviewed": true,
+          "payload": {
+            "revision": 3,
+            "trip": "27-B",
+            "bay": 275,
+            "departure_min": 995,
+            "issued_min": 977,
+            "accessible_space": true,
+            "step_free_path_confirmed": true,
+            "state": "confirmed",
+            "recovery_kind": "later-departure",
+            "supersedes_revision": 2,
+            "route": 27,
+            "service_day": "FICTIONAL-DAY-1",
+            "schedule_ref": "FIC-E9-27:scheduled"
+          }
+        },
+        "acknowledgement": {
+          "ref": "FIC-E9-27:notice-ack",
+          "scope": "fiction-evening-feeder",
+          "transfer_ref": "FIC-E9-27",
+          "actor": "public-transit-rider",
+          "version": 3,
+          "fictional": true,
+          "guard_reviewed": true,
+          "payload": {
+            "notice_revision": 3,
+            "trip": "27-B",
+            "bay": 275,
+            "ack_min": 978,
+            "rider_confirms_reachable": true,
+            "estimated_remaining_minutes": 4,
+            "fixture_access": "allow_this_fixture_only"
+          }
+        },
+        "proof": "Current bay notice acknowledged by the rider; no real owner confirmation"
       },
       "expected_before_recovery": {
-        "blocked": [
-          "step-04",
-          "step-05"
-        ],
-        "retained": [
+        "completed": [
           "step-01",
           "step-02",
           "step-03"
+        ],
+        "blocked": [
+          "step-04",
+          "step-05"
         ]
       },
       "expected_after_recovery": {
@@ -354,14 +792,24 @@
           "step-04",
           "step-05"
         ],
+        "blocked": [],
+        "planning_note": {
+          "stop_in": 910,
+          "stop_out": 272,
+          "scheduled_arrival_min": 960,
+          "scheduled_departure_min": 968,
+          "observed_off_bus_min": 964,
+          "observed_at_missed_bay_min": 972,
+          "lift_wait_minutes": 2,
+          "replacement_bay": 275,
+          "replacement_departure_min": 995,
+          "replacement_boarding_min": 990,
+          "allowed_minutes": 8,
+          "observed_minutes": 8,
+          "difference_minutes": 0
+        },
         "native_effect": false
-      },
-      "expected_negative_cases": [
-        "wrong_scope",
-        "missing_guard_evidence",
-        "missing_recovery",
-        "stale_version"
-      ]
+      }
     }
   ]
 }

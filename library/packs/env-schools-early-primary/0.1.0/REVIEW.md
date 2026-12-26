@@ -1,13 +1,27 @@
 # E036 — Candidate review
 
-- Pack SHA-256: f3cda63ac98ee32b8856618915dc21ff508ea3cb78cde6a40dc8b2b7cb0196e3
-- Binding SHA-256: 737428a72cb2488bca5842438fcb7d1b5cff9c501805ae2b87ac781c9cdf0a7f
-- Model/scenario count: 4; dossier count: 5; recipes: 2; capability bindings: 13.
-- Source evidence: verified both frozen index pins, referenced workflow/World/pattern archive member hashes and listed catalogue owner archive/member hashes against the supplied SmartDump.
-- Scope/privacy: fictional items only; each model scoped record and multi-role decision DAG; no role-to-grant inference. Proposed cross-context receipts contain no private payload.
-- Rights/freshness: no reuse license or public validity inferred; no current-source verification. Native owner contracts and permissions unresolved, including role/frame mapping.
-- Executed checks: baseline schema and semantic pack check, exact binding pin validation, baseline composition preview, baseline two-scope assembly, required and optional unresolved paths, repeated assembly with reversed context ordering identical, no native effect/approval. Hashes and checks in validation.json.
-- Test environment: isolated E001–E040 stage with frozen planner/schemas/indexes. The original supplied baseline was also tested in an independent clean extraction: 42/42 Python unittest checks and 5/5 Node launchpad checks passed, without any contributed packs. Global combined tests are maintainer integration responsibility.
-- Limitations: rehearsal specifies design-time fixture cases, not executed role decisions, receipts, source refresh, withdrawals or actual authorization. Native owner behavior not tested. Actual mandates, source research, role/pattern applicability and frame reuse require human domain/owner review.
-- Gate: candidate local implementation and validation; not owner qualification or operational deployment.
+## Baseline audit and design decisions
 
+The supplied checkpoint contains four models, four generic five-step scenarios, five dossier seeds, two recipes, thirteen bindings and a descriptive rehearsal with generic receipt labels. It has no executable local scenario checker, no exact fictional educational source/recipient projections, no concrete activity impact, no measured version-correction behavior, and generic repeated owner bindings. Revised four-model composition retains functional targets but makes model boundaries specific, adds classroom-family and classroom-principal exact fictional handoffs and an independently scoped early-learning scenario; no earlier R contributions imported. Lean starter is now classroom + guardian, rather than early-learning + classroom with no concrete family channel. Real school scheduling outside a lean starter remains an owner-level unresolved requirement when needed. Optional language assistance is tested as unavailable, with a distinct required-language hold; no fictional acceptance is elevated into real authority. Room holds, numeric station counts and tray count are invented for this rehearsal, not operational recommendations, physical access claims, class capacity policy or actual attendance.
+
+- Both frozen indices byte-verified: upstream `b5185c6e79050a05210c9f7508c788d7708b186d7a8decb2b765a561a3228a8f`, ecosystem `e26a3388ac1531936b3dcac4f99a3f95f057613c8c54118ba5f920cfc8615783`. All 22 used W/M/World refs and ten relevant owner archives, exact catalogue evidence file bytes and further requested owner documentation locators/digests recorded in source-verification.json. All eight required named owner references plus Orgo operational boundary and Konnaxion-Worlds native boundary checked. No owner adoption in catalogue. No source file or unrelated namespace modified.
+- Pack SHA-256 checkpoint `f3cda63ac98ee32b8856618915dc21ff508ea3cb78cde6a40dc8b2b7cb0196e3` → revised `4d89452663c4015fb69269fddb3c2cc17dbc21a544c863a95e23db90f876e48e`.
+- Bindings SHA-256 checkpoint `737428a72cb2488bca5842438fcb7d1b5cff9c501805ae2b87ac781c9cdf0a7f` → revised `ea2140ae48c8c62410785f0652fd5a0bc299a93a20e83ac618cd86cdc116052f`.
+- Same reserved version with revised bytes is **not an admitted immutable version**. Maintainer review required; checkpoint-digests.json includes baseline and candidate members, self-exclusion and unchanged unrelated byte checks.
+- Rights: reference-only source-native IDs/paths and design analogies from supplied private snapshot. No upstream source redistribution, reuse license, course approval, current facts or authentic images asserted. All local dossiers classified fictional/not_applicable with no review date. No public source candidates or real institutional/child data.
+- Limits: fixture policy is checked local example, not access control. Only fixed fictional evidence is reconstructed and verified; no native workflow execution, schedule, attendance, school privacy compliance, real education record, interpretation, accessibility review, actual delivery, assessment, permission, credential, owner receipt, publication or deployment qualified. Needed actual native contract, instance, identity, scope, teacher and guardian mandates, course selection, retention, access, availability and language review remain unresolved. Candidate source W/M mapping is analogy and owner review needed. Optional interpreted content is unavailable; required support must stay held. No grade/clinical/legal advice. No DaaT active connection, IK adoption, native cross-Universe edges or owner changes.
+
+## Executed local tests and evidence
+
+From the consolidated checkpoint root; unchanged shared tools and tests:
+- `python library/packs/env-schools-early-primary/0.1.0/check_rehearsal.py` — PASS, 105 unit tests, including exact four-model results, DAG/mapping, revision holds, independent daycare completion, current room inventory, teacher confirmation, no duplicate private receipt, stale and cross-scope rejection, exact projection, revoked/denied fixture policy, optional path unavailable vs required hold.
+- `python -m orkestra validate` — PASS, 143 packs, 143 binding overlays, 401 upstream refs, 55 components; schema and local semantics only.
+- `python -m unittest discover -s tests -v` — PASS, 42/42.
+- `node --test tests/launchpad.test.js` — PASS, 5/5.
+- `python -m orkestra preview library/packs/env-schools-early-primary/0.1.0/composition-request.json` — PASS, exact pack bytes and full recipe.
+- `python -m orkestra assembly library/packs/env-schools-early-primary/0.1.0/assembly-request.json` — PASS as local simulation preview; full school-a and lean school-b with six distinct candidate World keys, no native import, effect, approval, live availability, permission, or cross-scope data access. All selected required handoff proposals remain blocked. Optional curriculum and spatial paths unresolved; optional omissions do not masquerade as required readiness.
+- Reversed assembly request — PASS, output identical to original (fingerprint `0942bb8455c6435b925974da9d58e737cb72818c8ac52ebac628c0fbbf3c0947`).
+- Incorrect overlay pin — expected refusal, exit 2 with digest mismatch.
+- Actual native owner replay and integration — not run; owner contract and approval absent. No production qualification.
+
+Exact test outputs and current validation.json are included. This contribution is tested local composition/evidence functionality, not owner-qualified interoperability or operational deployment.

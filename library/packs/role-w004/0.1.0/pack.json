@@ -13,7 +13,9 @@
     "pattern:M26",
     "pattern:M22",
     "pattern:M36",
-    "pattern:M04"
+    "pattern:M04",
+    "workflow:W069",
+    "workflow:W066"
   ],
   "source_records": [],
   "models": [
@@ -24,13 +26,17 @@
       "facets": {
         "spheres": [
           "personal",
-          "civic"
+          "professional",
+          "social"
         ],
         "scales": [
           "individual",
-          "team"
+          "team",
+          "organization"
         ],
         "domains": [
+          "housing",
+          "maintenance",
           "daily-life-access"
         ],
         "capabilities": [
@@ -52,14 +58,16 @@
           "id": "building-coordinator",
           "title": "Building coordinator",
           "workflow_refs": [
-            "workflow:W004"
+            "workflow:W004",
+            "workflow:W069"
           ]
         },
         {
           "id": "repair-worker",
           "title": "Repair worker",
           "workflow_refs": [
-            "workflow:W004"
+            "workflow:W004",
+            "workflow:W066"
           ]
         }
       ],
@@ -70,15 +78,17 @@
         "pattern:M26",
         "pattern:M22",
         "pattern:M36",
-        "pattern:M04"
+        "pattern:M04",
+        "workflow:W069",
+        "workflow:W066"
       ],
       "dossiers": [
         {
           "id": "intake",
-          "title": "Intake and context",
+          "title": "Private ticket and appointment",
           "classification": "fictional",
-          "scope": "Original scenario only",
-          "question": "The cutlery drawer sticks halfway out. The tenant can meet a repair worker on Thursday evening.",
+          "scope": "Independent tenant and assigned property coordinator only; meeting instructions not copied to repair log",
+          "question": "Which exact item, ticket version and visit window identify the reported problem? Which appointment is acknowledged?",
           "source_refs": [
             "workflow:W004"
           ],
@@ -87,24 +97,26 @@
         },
         {
           "id": "review",
-          "title": "Exception evidence",
+          "title": "Worker item-match observation",
           "classification": "fictional",
-          "scope": "Affected checkpoint only",
-          "question": "The work note names the pantry drawer — which reviewed evidence resolves this?",
+          "scope": "Scoped work note with item and movement only",
+          "question": "Does the submitted work note designate the requested item and current ticket version? Missing note is unavailable; another item or stale revision is conflicting evidence.",
           "source_refs": [
-            "workflow:W004"
+            "workflow:W004",
+            "pattern:M04"
           ],
           "freshness": "not_applicable",
           "review_on": null
         },
         {
           "id": "revision",
-          "title": "Correction candidate",
+          "title": "Joint revisit and tenant confirmation",
           "classification": "fictional",
-          "scope": "Separate correction scenario",
-          "question": "A reopened ticket references an older photograph; keep closure blocked until unit-room pairing is reviewed.",
+          "scope": "Same original ticket; append-only correction and fictional acceptance; count distinct attended visits",
+          "question": "Which superseding note cites the original ticket and confirmed joint visit, and did the tenant verify the same movement with the normal tray in place?",
           "source_refs": [
-            "workflow:W004"
+            "workflow:W004",
+            "pattern:M36"
           ],
           "freshness": "not_applicable",
           "review_on": null
@@ -125,7 +137,7 @@
               "needs": [],
               "action": "Fictional checkpoint: Identify the drawer with the cutlery tray and offer a time to meet in person.",
               "proof": "Candidate evidence: Ticket with drawer location and visit window",
-              "scope": "original-private-context"
+              "scope": "rental-building"
             },
             {
               "id": "step-02",
@@ -136,7 +148,7 @@
               ],
               "action": "Fictional checkpoint: Reserve a Thursday appointment with the assigned worker.",
               "proof": "Candidate evidence: Booking linked to the tenant’s ticket",
-              "scope": "original-private-context"
+              "scope": "rental-building"
             },
             {
               "id": "step-03",
@@ -147,7 +159,7 @@
               ],
               "action": "Fictional checkpoint: Confirm the time and agree to meet the worker at the lobby desk.",
               "proof": "Candidate evidence: Lobby meeting acknowledged by the tenant",
-              "scope": "original-private-context"
+              "scope": "rental-building"
             },
             {
               "id": "step-04",
@@ -158,7 +170,7 @@
               ],
               "action": "Fictional checkpoint: Record the completed work and the result of opening the drawer fully.",
               "proof": "Candidate evidence: Work note naming the drawer and movement checked",
-              "scope": "original-private-context"
+              "scope": "rental-building"
             },
             {
               "id": "step-05",
@@ -169,7 +181,7 @@
               ],
               "action": "Fictional checkpoint: Try the same drawer with the tray in place and accept the work if it moves freely.",
               "proof": "Candidate evidence: Tenant’s check recorded on the original ticket",
-              "scope": "original-private-context"
+              "scope": "rental-building"
             }
           ],
           "interruption": {
@@ -182,19 +194,19 @@
         },
         {
           "id": "transfer",
-          "title": "Transfer to housing cooperative",
+          "title": "Shared craft cooperative drawer",
           "classification": "fictional_simulation",
-          "trigger": "A repaired cupboard hinge is recorded against the wrong unit room; verify the correct item before closing.",
-          "outcome": "A reviewed local candidate addresses this trigger with an equivalent evidence route. Measurement: elapsed minutes from alternative report to reviewed candidate; original measure remains Count visits between the first appointment and the tenant’s successful drawer check.",
+          "trigger": "Fictional Fictional community craft cooperative: Shared craft-supply drawer stops before closing; arrange a private meeting at the host desk.",
+          "outcome": "After the correct scoped visit and revised work note, the occupant verifies Shared craft-supply drawer with supply insert in place, links the check to the original ticket, and counts attended visits. Fictional only.",
           "steps": [
             {
               "id": "step-01",
               "role": "tenant",
               "pattern_ref": "pattern:M01",
               "needs": [],
-              "action": "Apply the analogous checkpoint in housing cooperative: Identify the drawer with the cutlery tray and offer a time to meet in person.",
-              "proof": "Candidate evidence: Ticket with drawer location and visit window",
-              "scope": "alternate-private-context"
+              "action": "Report Shared craft-supply drawer and offer the private meeting window.",
+              "proof": "Original ticket with item craft-supply-drawer and visit window",
+              "scope": "cooperative-workroom"
             },
             {
               "id": "step-02",
@@ -203,9 +215,9 @@
               "needs": [
                 "step-01"
               ],
-              "action": "Apply the analogous checkpoint in housing cooperative: Reserve a Thursday appointment with the assigned worker.",
-              "proof": "Candidate evidence: Booking linked to the tenant’s ticket",
-              "scope": "alternate-private-context"
+              "action": "Book a meeting near the host desk with the assigned worker.",
+              "proof": "Booking linked to exact ticket version",
+              "scope": "cooperative-workroom"
             },
             {
               "id": "step-03",
@@ -214,9 +226,9 @@
               "needs": [
                 "step-02"
               ],
-              "action": "Apply the analogous checkpoint in housing cooperative: Confirm the time and agree to meet the worker at the lobby desk.",
-              "proof": "Candidate evidence: Lobby meeting acknowledged by the tenant",
-              "scope": "alternate-private-context"
+              "action": "Confirm the booking and agree to meet at the host desk.",
+              "proof": "Private meeting acknowledgement",
+              "scope": "cooperative-workroom"
             },
             {
               "id": "step-04",
@@ -225,9 +237,9 @@
               "needs": [
                 "step-03"
               ],
-              "action": "Apply the analogous checkpoint in housing cooperative: Record the completed work and the result of opening the drawer fully.",
-              "proof": "Candidate evidence: Work note naming the drawer and movement checked",
-              "scope": "alternate-private-context"
+              "action": "Record the submitted observation of Shared craft-supply drawer or disputed item reference; do not infer final acceptance.",
+              "proof": "Historical work note, current or conflicting item identity and movement result",
+              "scope": "cooperative-workroom"
             },
             {
               "id": "step-05",
@@ -236,34 +248,34 @@
               "needs": [
                 "step-04"
               ],
-              "action": "Apply the analogous checkpoint in housing cooperative: Try the same drawer with the tray in place and accept the work if it moves freely. Adapt the source item to the alternative trigger.",
-              "proof": "Candidate evidence: Tenant’s check recorded on the original ticket; explicit item and revision match required.",
-              "scope": "alternate-private-context"
+              "action": "After explicit recovery, check Shared craft-supply drawer with supply insert in place; accept in the fictional original ticket only if movement is free.",
+              "proof": "Corrected note and tenant check referencing original ticket",
+              "scope": "cooperative-workroom"
             }
           ],
           "interruption": {
             "before": "step-05",
             "owner": "repair-worker",
-            "condition": "The alternative record is not yet attributable to the correct item and revision. A repaired cupboard hinge is recorded against the wrong unit room; verify the correct item before closing.",
-            "recovery": "Adapt the source exception review to the alternate item: Revisit the cutlery drawer with the tenant and submit a corrected work note. Require a locally reviewed evidence reference, never an actual owner approval.",
-            "proof": "Alternate context review note identifying item, scope and version; Correct drawer identified on both records is the source analogy."
+            "condition": "A shared cabinet label was confused with a display drawer, after the initial appointment was cancelled.",
+            "recovery": "Jointly revisit Shared craft-supply drawer with the occupant, confirm the exact item and current ticket version, append a corrected work note without deleting the disputed record.",
+            "proof": "Both original ticket and replacement note identify craft-supply-drawer at current ticket version."
           }
         },
         {
           "id": "correction",
-          "title": "Correction and evidence withdrawal",
+          "title": "Refusal of a stale work note",
           "classification": "fictional_simulation",
-          "trigger": "A reopened ticket references an older photograph; keep closure blocked until unit-room pairing is reviewed.",
-          "outcome": "Affected candidate remains held until the revised evidence is verified. Unaffected completed checkpoints are retained. Measure: blocked decisions before/after review and time to revised evidence; source: Count visits between the first appointment and the tenant’s successful drawer check.",
+          "trigger": "Fictional Fictional housing cooperative: Hall linen drawer catches when closing; arrange a private meeting at the community desk.",
+          "outcome": "After the correct scoped visit and revised work note, the occupant verifies Hall linen drawer with linen organizer in place, links the check to the original ticket, and counts attended visits. Fictional only.",
           "steps": [
             {
               "id": "step-01",
               "role": "tenant",
               "pattern_ref": "pattern:M01",
               "needs": [],
-              "action": "Re-review only the affected checkpoint: Identify the drawer with the cutlery tray and offer a time to meet in person.",
-              "proof": "Candidate evidence: Ticket with drawer location and visit window",
-              "scope": "correction-private-context"
+              "action": "Report Hall linen drawer and offer the private meeting window.",
+              "proof": "Original ticket with item linen-drawer and visit window",
+              "scope": "housing-cooperative"
             },
             {
               "id": "step-02",
@@ -272,9 +284,9 @@
               "needs": [
                 "step-01"
               ],
-              "action": "Re-review only the affected checkpoint: Reserve a Thursday appointment with the assigned worker.",
-              "proof": "Candidate evidence: Booking linked to the tenant’s ticket",
-              "scope": "correction-private-context"
+              "action": "Book a meeting near the community desk with the assigned worker.",
+              "proof": "Booking linked to exact ticket version",
+              "scope": "housing-cooperative"
             },
             {
               "id": "step-03",
@@ -283,9 +295,9 @@
               "needs": [
                 "step-02"
               ],
-              "action": "Re-review only the affected checkpoint: Confirm the time and agree to meet the worker at the lobby desk.",
-              "proof": "Candidate evidence: Lobby meeting acknowledged by the tenant",
-              "scope": "correction-private-context"
+              "action": "Confirm the booking and agree to meet at the community desk.",
+              "proof": "Private meeting acknowledgement",
+              "scope": "housing-cooperative"
             },
             {
               "id": "step-04",
@@ -294,9 +306,9 @@
               "needs": [
                 "step-03"
               ],
-              "action": "Re-review only the affected checkpoint: Record the completed work and the result of opening the drawer fully.",
-              "proof": "Candidate evidence: Work note naming the drawer and movement checked",
-              "scope": "correction-private-context"
+              "action": "Record the submitted observation of Hall linen drawer or disputed item reference; do not infer final acceptance.",
+              "proof": "Historical work note, current or conflicting item identity and movement result",
+              "scope": "housing-cooperative"
             },
             {
               "id": "step-05",
@@ -305,17 +317,17 @@
               "needs": [
                 "step-04"
               ],
-              "action": "Re-review only the affected checkpoint: Try the same drawer with the tray in place and accept the work if it moves freely. Verify revised evidence before proposing the next action.",
-              "proof": "Candidate evidence: Tenant’s check recorded on the original ticket; explicit item and revision match required.",
-              "scope": "correction-private-context"
+              "action": "After explicit recovery, check Hall linen drawer with linen organizer in place; accept in the fictional original ticket only if movement is free.",
+              "proof": "Corrected note and tenant check referencing original ticket",
+              "scope": "housing-cooperative"
             }
           ],
           "interruption": {
             "before": "step-05",
             "owner": "repair-worker",
-            "condition": "A reopened ticket references an older photograph; keep closure blocked until unit-room pairing is reviewed.",
-            "recovery": "Do not use withdrawn or ambiguous material; preserve permitted history and seek a current, correctly scoped owner-review proposal. Source analogue: Revisit the cutlery drawer with the tenant and submit a corrected work note.",
-            "proof": "Fictional replacement evidence token, source version and review note; original evidence type: Correct drawer identified on both records"
+            "condition": "The worker note names the right drawer but refers to an obsolete ticket revision. Resident refuses closure at the follow-up until current evidence is supplied.",
+            "recovery": "Jointly revisit Hall linen drawer with the occupant, confirm the exact item and current ticket version, append a corrected work note without deleting the disputed record.",
+            "proof": "Both original ticket and replacement note identify linen-drawer at current ticket version."
           }
         }
       ]
@@ -343,7 +355,7 @@
     {
       "id": "review-context",
       "title": "Laboratory and separate review context",
-      "summary": "Independent local contexts with no native grant or shared private state.",
+      "summary": "Multi-role private ticket and work-note context, plus independent review model instance. Only an owner-authorized minimal receipt reference may cross; no entry information or private record access.",
       "worlds": [
         {
           "key": "lab",
@@ -360,7 +372,7 @@
           "from": "review",
           "to": "lab",
           "type": "references",
-          "purpose": "Review may consume an owner-authorized publication receipt only; no private source access."
+          "purpose": "Future scoped owner-approved review receipt only; no tenant identity, meeting information, private logs, or inherited access."
         }
       ],
       "parameters": [

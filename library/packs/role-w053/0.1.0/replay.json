@@ -87,106 +87,479 @@
   "success_measure": "Number of review items left for the same invoice and receiving reference.",
   "privacy_boundary": "Use sample records for this exercise. The duplicate review leaves payments and accounting entries untouched.",
   "initial": {
-    "scope": "fiction-a",
-    "completed": [],
-    "native_effect": false
+    "fictional": true,
+    "native_effect": false,
+    "note": "All entries modeled as fictional samples; no real financial operation or approval."
   },
   "projection": {
-    "private": {
-      "source_note": "SYNTHETIC-PRIVATE-W053",
-      "restricted_receipt": "SYNTHETIC-OWNER-REVIEW-ONLY"
-    },
-    "allowed_candidate_fields": [
-      "case_ref",
-      "review_status"
+    "allowed_review_summary_fields": [
+      "active_review_count",
+      "status",
+      "fresh_review_count"
     ],
-    "candidate": {
-      "case_ref": "FICTION-W053",
-      "review_status": "candidate only"
-    },
-    "public_release_authorized": false
+    "private_fields": [
+      "supplier_identity",
+      "supplier_contact",
+      "invoice_number",
+      "order_line",
+      "receipt_id",
+      "files",
+      "submissions",
+      "queue",
+      "payment_records",
+      "accounting_entries"
+    ],
+    "public_release_authorized": false,
+    "note": "Counts/status are local synthetic proof output, not actual queue data, authority, public business data or accounting advice."
   },
   "scenarios": [
     {
       "scenario": "original",
-      "trigger": "Fictional source-pattern rehearsal: Two invoices for a carton of book cloth appear in the review queue. The bindery recalls a single delivery.",
-      "outcome": "Expected fictional finish: The reviewer can trace both invoice copies to one receipt and find a single item pending review. Measurement: Number of review items left for the same invoice and receiving reference.",
+      "scope": "fiction-a",
+      "trigger": "Two invoices for one carton of book cloth appear in a review queue through email and supplier portal; the bindery recalls one delivery. One file has a revision mark.",
+      "outcome": "Issuer clarifies that the mark is a regenerated copy with unchanged content; independent review retains one pending item and links the second file to it and the same signed receipt.",
+      "initial": {
+        "fictional": true,
+        "scope": "fiction-a",
+        "case_id": "fiction-a-case",
+        "supplier_identity": {
+          "scope": "fiction-a",
+          "supplier_id": "fiction-a-supplier",
+          "labels": [
+            "Fictional Bindery Cloth Supply"
+          ],
+          "reviewed_fixture": true
+        },
+        "files": [
+          {
+            "file_id": "fiction-a-file-a",
+            "scope": "fiction-a",
+            "document": {
+              "supplier_display": "Fictional Bindery Cloth Supply",
+              "revision_mark": "original",
+              "representation": "email-attachment",
+              "content": {
+                "supplier_id": "fiction-a-supplier",
+                "invoice_number": "fiction-a-invoice-01",
+                "order_line": "fiction-a-order-line-01",
+                "quantity_cartons": 1,
+                "item_description": "One carton book cloth",
+                "stated_total_fixture_units": 4200
+              }
+            },
+            "fixture_digest": "fc529e2a2f83ebb729aa79183a06d6d99fdd5c21eb5911dbd82b055d3a24be20"
+          },
+          {
+            "file_id": "fiction-a-file-b",
+            "scope": "fiction-a",
+            "document": {
+              "supplier_display": "Fictional Bindery Cloth Supply",
+              "revision_mark": "r2",
+              "representation": "supplier-portal-export",
+              "content": {
+                "supplier_id": "fiction-a-supplier",
+                "invoice_number": "fiction-a-invoice-01",
+                "order_line": "fiction-a-order-line-01",
+                "quantity_cartons": 1,
+                "item_description": "One carton book cloth",
+                "stated_total_fixture_units": 4200
+              }
+            },
+            "fixture_digest": "ec20492b6195d1757588bb307c24759cbd5ae707ccfed7729b640189bee8b38d"
+          }
+        ],
+        "receiving_log": [
+          {
+            "receipt_id": "fiction-a-receipt-01",
+            "scope": "fiction-a",
+            "supplier_id": "fiction-a-supplier",
+            "order_line": "fiction-a-order-line-01",
+            "quantity_cartons": 1,
+            "signed_fixture": true
+          },
+          {
+            "receipt_id": "fiction-a-other-receipt",
+            "scope": "fiction-a",
+            "supplier_id": "fiction-a-supplier",
+            "order_line": "fiction-a-other-order",
+            "quantity_cartons": 1,
+            "signed_fixture": true
+          }
+        ],
+        "submissions": [
+          {
+            "file_id": "fiction-a-file-a",
+            "channel": "email",
+            "source_ref": "fiction-a-mail-ref",
+            "supplier_id": "fiction-a-supplier",
+            "fixture_digest": "fc529e2a2f83ebb729aa79183a06d6d99fdd5c21eb5911dbd82b055d3a24be20"
+          },
+          {
+            "file_id": "fiction-a-file-b",
+            "channel": "supplier-portal",
+            "source_ref": "fiction-a-portal-ref",
+            "supplier_id": "fiction-a-supplier",
+            "fixture_digest": "ec20492b6195d1757588bb307c24759cbd5ae707ccfed7729b640189bee8b38d"
+          }
+        ],
+        "queue": [
+          {
+            "item_id": "fiction-a-review-a",
+            "scope": "fiction-a",
+            "supplier_id": "fiction-a-supplier",
+            "invoice_number": "fiction-a-invoice-01",
+            "receipt_id": "fiction-a-receipt-01",
+            "file_id": "fiction-a-file-a",
+            "state": "pending",
+            "linked_to": null
+          },
+          {
+            "item_id": "fiction-a-review-b",
+            "scope": "fiction-a",
+            "supplier_id": "fiction-a-supplier",
+            "invoice_number": "fiction-a-invoice-01",
+            "receipt_id": "fiction-a-receipt-01",
+            "file_id": "fiction-a-file-b",
+            "state": "pending",
+            "linked_to": null
+          },
+          {
+            "item_id": "fiction-a-unrelated-review",
+            "scope": "fiction-a",
+            "supplier_id": "fiction-a-supplier",
+            "invoice_number": "fiction-a-unrelated-invoice",
+            "receipt_id": "fiction-a-other-receipt",
+            "file_id": "fiction-a-unrelated-file",
+            "state": "pending",
+            "linked_to": null
+          }
+        ],
+        "private": {
+          "supplier_contact": "FICTIONAL INTERNAL fiction-a issuer contact",
+          "payment_records": [
+            {
+              "id": "fiction-a-sample-payment",
+              "state": "unchanged-sample"
+            }
+          ],
+          "accounting_entries": [
+            {
+              "id": "fiction-a-sample-entry",
+              "state": "unchanged-sample"
+            }
+          ]
+        },
+        "native_effect": false,
+        "payment_effect": false,
+        "accounting_effect": false,
+        "bookkeeper_id": "fiction-a-bookkeeper",
+        "independent_review_lead_id": "fiction-a-review-lead",
+        "issuer_ref": "fiction-a-issuer-ref"
+      },
       "evidence": {
         "step-01": {
-          "token": "FIXTURE-W053-original-step-01",
+          "fictional": true,
           "scope": "fiction-a",
-          "version": "fixture-v1",
-          "claim": "Candidate evidence: Two file references for the same order line",
-          "guard_reviewed": true,
-          "fictional": true
+          "case_id": "fiction-a-case",
+          "actor": "Bookkeeper",
+          "version": "1",
+          "payload": {
+            "file_ids": [
+              "fiction-a-file-a",
+              "fiction-a-file-b"
+            ],
+            "file_digests": [
+              "fc529e2a2f83ebb729aa79183a06d6d99fdd5c21eb5911dbd82b055d3a24be20",
+              "ec20492b6195d1757588bb307c24759cbd5ae707ccfed7729b640189bee8b38d"
+            ],
+            "supplier_id": "fiction-a-supplier",
+            "invoice_number": "fiction-a-invoice-01",
+            "order_line": "fiction-a-order-line-01",
+            "supplier_identity": {
+              "scope": "fiction-a",
+              "supplier_id": "fiction-a-supplier",
+              "labels": [
+                "Fictional Bindery Cloth Supply"
+              ],
+              "reviewed_fixture": true
+            }
+          }
         },
         "step-02": {
-          "token": "FIXTURE-W053-original-step-02",
+          "fictional": true,
           "scope": "fiction-a",
-          "version": "fixture-v1",
-          "claim": "Candidate evidence: One carton received under one receipt number",
-          "guard_reviewed": true,
-          "fictional": true
+          "case_id": "fiction-a-case",
+          "actor": "Receiving clerk",
+          "version": "1",
+          "payload": {
+            "guard_reviewed": true,
+            "receipt": {
+              "receipt_id": "fiction-a-receipt-01",
+              "scope": "fiction-a",
+              "supplier_id": "fiction-a-supplier",
+              "order_line": "fiction-a-order-line-01",
+              "quantity_cartons": 1,
+              "signed_fixture": true
+            },
+            "matching_receipt_ids": [
+              "fiction-a-receipt-01"
+            ],
+            "second_delivery_found": false
+          }
         },
         "step-03": {
-          "token": "FIXTURE-W053-original-step-03",
+          "fictional": true,
           "scope": "fiction-a",
-          "version": "fixture-v1",
-          "claim": "Candidate evidence: Two submission routes carrying the same invoice",
-          "guard_reviewed": true,
-          "fictional": true
+          "case_id": "fiction-a-case",
+          "actor": "Bookkeeper",
+          "version": "1",
+          "payload": {
+            "submissions": [
+              {
+                "file_id": "fiction-a-file-a",
+                "channel": "email",
+                "source_ref": "fiction-a-mail-ref",
+                "supplier_id": "fiction-a-supplier",
+                "fixture_digest": "fc529e2a2f83ebb729aa79183a06d6d99fdd5c21eb5911dbd82b055d3a24be20"
+              },
+              {
+                "file_id": "fiction-a-file-b",
+                "channel": "supplier-portal",
+                "source_ref": "fiction-a-portal-ref",
+                "supplier_id": "fiction-a-supplier",
+                "fixture_digest": "ec20492b6195d1757588bb307c24759cbd5ae707ccfed7729b640189bee8b38d"
+              }
+            ]
+          }
         },
         "step-04": {
-          "token": "FIXTURE-W053-original-step-04",
+          "fictional": true,
           "scope": "fiction-a",
-          "version": "fixture-v1",
-          "claim": "Candidate evidence: One documented match with both source files",
-          "guard_reviewed": true,
-          "fictional": true
+          "case_id": "fiction-a-case",
+          "actor": "Bookkeeper",
+          "version": "1",
+          "payload": {
+            "guard_reviewed": true,
+            "receipt_id": "fiction-a-receipt-01",
+            "supplier_id": "fiction-a-supplier",
+            "order_line": "fiction-a-order-line-01",
+            "quantity_cartons": 1,
+            "invoice_number": "fiction-a-invoice-01",
+            "file_ids": [
+              "fiction-a-file-a",
+              "fiction-a-file-b"
+            ],
+            "file_digests": [
+              "fc529e2a2f83ebb729aa79183a06d6d99fdd5c21eb5911dbd82b055d3a24be20",
+              "ec20492b6195d1757588bb307c24759cbd5ae707ccfed7729b640189bee8b38d"
+            ]
+          }
         },
         "step-05": {
-          "token": "FIXTURE-W053-original-step-05",
+          "fictional": true,
           "scope": "fiction-a",
-          "version": "fixture-v1",
-          "claim": "Candidate evidence: Reviewed duplicate finding and selected file",
-          "guard_reviewed": true,
-          "fictional": true
+          "case_id": "fiction-a-case",
+          "actor": "Review lead",
+          "version": "1",
+          "payload": {
+            "decision": "duplicate-finding",
+            "guard_reviewed": true,
+            "reviewer": "fiction-a-review-lead",
+            "reviewer_fixture": {
+              "fictional": true,
+              "scope": "fiction-a",
+              "case_id": "fiction-a-case",
+              "reader": "fiction-a-review-lead",
+              "role": "review-lead",
+              "reviewed": true,
+              "revoked": false
+            },
+            "matched_receipt_id": "fiction-a-receipt-01",
+            "reviewed_file_ids": [
+              "fiction-a-file-a",
+              "fiction-a-file-b"
+            ],
+            "reviewed_file_digests": [
+              "fc529e2a2f83ebb729aa79183a06d6d99fdd5c21eb5911dbd82b055d3a24be20",
+              "ec20492b6195d1757588bb307c24759cbd5ae707ccfed7729b640189bee8b38d"
+            ],
+            "issuer_explanation_digest": "692860be32b47aa19ed2c6664fa44fe346077e1e8d500c90e1f1c192bb132c46",
+            "retain_file_id": "fiction-a-file-b",
+            "linked_file_id": "fiction-a-file-a"
+          }
         },
         "step-06": {
-          "token": "FIXTURE-W053-original-step-06",
+          "fictional": true,
           "scope": "fiction-a",
-          "version": "fixture-v1",
-          "claim": "Candidate evidence: One item awaiting review and one linked copy",
-          "guard_reviewed": true,
-          "fictional": true
+          "case_id": "fiction-a-case",
+          "actor": "Bookkeeper",
+          "version": "1",
+          "payload": {
+            "guard_reviewed": true,
+            "queue_after": [
+              {
+                "item_id": "fiction-a-review-a",
+                "scope": "fiction-a",
+                "supplier_id": "fiction-a-supplier",
+                "invoice_number": "fiction-a-invoice-01",
+                "receipt_id": "fiction-a-receipt-01",
+                "file_id": "fiction-a-file-a",
+                "state": "linked-copy",
+                "linked_to": "fiction-a-review-b"
+              },
+              {
+                "item_id": "fiction-a-review-b",
+                "scope": "fiction-a",
+                "supplier_id": "fiction-a-supplier",
+                "invoice_number": "fiction-a-invoice-01",
+                "receipt_id": "fiction-a-receipt-01",
+                "file_id": "fiction-a-file-b",
+                "state": "pending",
+                "linked_to": null
+              },
+              {
+                "item_id": "fiction-a-unrelated-review",
+                "scope": "fiction-a",
+                "supplier_id": "fiction-a-supplier",
+                "invoice_number": "fiction-a-unrelated-invoice",
+                "receipt_id": "fiction-a-other-receipt",
+                "file_id": "fiction-a-unrelated-file",
+                "state": "pending",
+                "linked_to": null
+              }
+            ],
+            "files_after": [
+              {
+                "file_id": "fiction-a-file-a",
+                "scope": "fiction-a",
+                "document": {
+                  "supplier_display": "Fictional Bindery Cloth Supply",
+                  "revision_mark": "original",
+                  "representation": "email-attachment",
+                  "content": {
+                    "supplier_id": "fiction-a-supplier",
+                    "invoice_number": "fiction-a-invoice-01",
+                    "order_line": "fiction-a-order-line-01",
+                    "quantity_cartons": 1,
+                    "item_description": "One carton book cloth",
+                    "stated_total_fixture_units": 4200
+                  }
+                },
+                "fixture_digest": "fc529e2a2f83ebb729aa79183a06d6d99fdd5c21eb5911dbd82b055d3a24be20"
+              },
+              {
+                "file_id": "fiction-a-file-b",
+                "scope": "fiction-a",
+                "document": {
+                  "supplier_display": "Fictional Bindery Cloth Supply",
+                  "revision_mark": "r2",
+                  "representation": "supplier-portal-export",
+                  "content": {
+                    "supplier_id": "fiction-a-supplier",
+                    "invoice_number": "fiction-a-invoice-01",
+                    "order_line": "fiction-a-order-line-01",
+                    "quantity_cartons": 1,
+                    "item_description": "One carton book cloth",
+                    "stated_total_fixture_units": 4200
+                  }
+                },
+                "fixture_digest": "ec20492b6195d1757588bb307c24759cbd5ae707ccfed7729b640189bee8b38d"
+              }
+            ],
+            "payment_records_after": [
+              {
+                "id": "fiction-a-sample-payment",
+                "state": "unchanged-sample"
+              }
+            ],
+            "accounting_entries_after": [
+              {
+                "id": "fiction-a-sample-entry",
+                "state": "unchanged-sample"
+              }
+            ],
+            "native_effect": false,
+            "reader_fixture": {
+              "fictional": true,
+              "scope": "fiction-a",
+              "case_id": "fiction-a-case",
+              "reader": "fiction-a-review-lead",
+              "role": "review-lead",
+              "reviewed": true,
+              "revoked": false
+            }
+          }
         }
       },
       "interruption": {
         "before": "step-05",
-        "owner": "bookkeeper",
-        "condition": "One file carries a revision mark",
-        "recovery": "If the content changed, separate the versions and send them for a fresh review before any duplicate finding.",
-        "proof": "Issuer’s written explanation of the revision",
+        "kind": "unchanged-revision",
+        "marked_file_id": "fiction-a-file-b",
         "recovery_evidence": {
-          "token": "FIXTURE-W053-original-RECOVERY",
+          "fictional": true,
           "scope": "fiction-a",
-          "version": "fixture-v2",
-          "claim": "Issuer’s written explanation of the revision",
-          "reviewed": true,
-          "fictional": true
+          "case_id": "fiction-a-case",
+          "actor": "Bookkeeper",
+          "version": "2",
+          "payload": {
+            "issuer_explanation": {
+              "issuer_id": "fiction-a-supplier",
+              "scope": "fiction-a",
+              "invoice_number": "fiction-a-invoice-01",
+              "file_ids": [
+                "fiction-a-file-a",
+                "fiction-a-file-b"
+              ],
+              "file_digests": [
+                "fc529e2a2f83ebb729aa79183a06d6d99fdd5c21eb5911dbd82b055d3a24be20",
+                "ec20492b6195d1757588bb307c24759cbd5ae707ccfed7729b640189bee8b38d"
+              ],
+              "revision_mark": "r2",
+              "written_explanation": "The r2 mark is an export annotation only; both copies contain the same stated invoice fields.",
+              "content_changed": false,
+              "reviewed_fixture": true,
+              "issuer_ref": "fiction-a-issuer-ref",
+              "changed_fields": [],
+              "confirmed_supplier_labels": [
+                "Fictional Bindery Cloth Supply"
+              ]
+            },
+            "disposition": "eligible-for-independent-duplicate-review",
+            "retained_file_ids": [
+              "fiction-a-file-a",
+              "fiction-a-file-b"
+            ],
+            "fresh_reviews": [],
+            "payment_records_after": [
+              {
+                "id": "fiction-a-sample-payment",
+                "state": "unchanged-sample"
+              }
+            ],
+            "accounting_entries_after": [
+              {
+                "id": "fiction-a-sample-entry",
+                "state": "unchanged-sample"
+              }
+            ],
+            "native_effect": false
+          }
         }
       },
       "expected_before_recovery": {
-        "blocked": [
-          "step-05",
-          "step-06"
-        ],
-        "retained": [
+        "completed": [
           "step-01",
           "step-02",
           "step-03",
           "step-04"
-        ]
+        ],
+        "blocked": [
+          "step-05",
+          "step-06"
+        ],
+        "active_review_count": 2,
+        "status": "held-revision",
+        "fresh_review_count": 0
       },
       "expected_after_recovery": {
         "completed": [
@@ -197,95 +570,462 @@
           "step-05",
           "step-06"
         ],
-        "native_effect": false
-      },
-      "expected_negative_cases": [
-        "wrong_scope",
-        "missing_guard_evidence",
-        "missing_recovery",
-        "stale_version"
-      ]
+        "blocked": [],
+        "active_review_count": 1,
+        "status": "one-pending-linked-copy",
+        "fresh_review_count": 0
+      }
     },
     {
       "scenario": "transfer",
-      "trigger": "Two invoice-like records refer to one fictional delivery; reconcile references without financial advice.",
-      "outcome": "A reviewed local candidate addresses this trigger with an equivalent evidence route. Measurement: elapsed minutes from alternative report to reviewed candidate; original measure remains Number of review items left for the same invoice and receiving reference.",
+      "scope": "fiction-b",
+      "trigger": "A library workshop receives one carton of repair fabric. An emailed scan uses the cooperative desk label and a portal export uses the registered label with a copy mark; apparent names differ.",
+      "outcome": "Scoped supplier alias evidence and written issuer clarification establish the same document content and one delivery; the reviewer links the two submission routes but preserves both file representations.",
+      "initial": {
+        "fictional": true,
+        "scope": "fiction-b",
+        "case_id": "fiction-b-case",
+        "supplier_identity": {
+          "scope": "fiction-b",
+          "supplier_id": "fiction-b-supplier",
+          "labels": [
+            "Fictional Library Materials Cooperative",
+            "Fictional Cooperative Desk"
+          ],
+          "reviewed_fixture": true
+        },
+        "files": [
+          {
+            "file_id": "fiction-b-file-a",
+            "scope": "fiction-b",
+            "document": {
+              "supplier_display": "Fictional Cooperative Desk",
+              "revision_mark": "original",
+              "representation": "email-attachment-scan",
+              "content": {
+                "supplier_id": "fiction-b-supplier",
+                "invoice_number": "fiction-b-invoice-01",
+                "order_line": "fiction-b-order-line-01",
+                "quantity_cartons": 1,
+                "item_description": "One carton repair fabric",
+                "stated_total_fixture_units": 4200
+              }
+            },
+            "fixture_digest": "a9780c637e8e4131bd786fa6c9707340476e41190ac06be743b71df5dd10f29a"
+          },
+          {
+            "file_id": "fiction-b-file-b",
+            "scope": "fiction-b",
+            "document": {
+              "supplier_display": "Fictional Library Materials Cooperative",
+              "revision_mark": "r2",
+              "representation": "supplier-portal-export",
+              "content": {
+                "supplier_id": "fiction-b-supplier",
+                "invoice_number": "fiction-b-invoice-01",
+                "order_line": "fiction-b-order-line-01",
+                "quantity_cartons": 1,
+                "item_description": "One carton repair fabric",
+                "stated_total_fixture_units": 4200
+              }
+            },
+            "fixture_digest": "19392a86d292ae7fdca47c2c20b1ae7ca08cd1e66a849748b2ed0a2f72c3dc10"
+          }
+        ],
+        "receiving_log": [
+          {
+            "receipt_id": "fiction-b-receipt-01",
+            "scope": "fiction-b",
+            "supplier_id": "fiction-b-supplier",
+            "order_line": "fiction-b-order-line-01",
+            "quantity_cartons": 1,
+            "signed_fixture": true
+          },
+          {
+            "receipt_id": "fiction-b-other-receipt",
+            "scope": "fiction-b",
+            "supplier_id": "fiction-b-supplier",
+            "order_line": "fiction-b-other-order",
+            "quantity_cartons": 1,
+            "signed_fixture": true
+          }
+        ],
+        "submissions": [
+          {
+            "file_id": "fiction-b-file-a",
+            "channel": "email",
+            "source_ref": "fiction-b-mail-ref",
+            "supplier_id": "fiction-b-supplier",
+            "fixture_digest": "a9780c637e8e4131bd786fa6c9707340476e41190ac06be743b71df5dd10f29a"
+          },
+          {
+            "file_id": "fiction-b-file-b",
+            "channel": "supplier-portal",
+            "source_ref": "fiction-b-portal-ref",
+            "supplier_id": "fiction-b-supplier",
+            "fixture_digest": "19392a86d292ae7fdca47c2c20b1ae7ca08cd1e66a849748b2ed0a2f72c3dc10"
+          }
+        ],
+        "queue": [
+          {
+            "item_id": "fiction-b-review-a",
+            "scope": "fiction-b",
+            "supplier_id": "fiction-b-supplier",
+            "invoice_number": "fiction-b-invoice-01",
+            "receipt_id": "fiction-b-receipt-01",
+            "file_id": "fiction-b-file-a",
+            "state": "pending",
+            "linked_to": null
+          },
+          {
+            "item_id": "fiction-b-review-b",
+            "scope": "fiction-b",
+            "supplier_id": "fiction-b-supplier",
+            "invoice_number": "fiction-b-invoice-01",
+            "receipt_id": "fiction-b-receipt-01",
+            "file_id": "fiction-b-file-b",
+            "state": "pending",
+            "linked_to": null
+          },
+          {
+            "item_id": "fiction-b-unrelated-review",
+            "scope": "fiction-b",
+            "supplier_id": "fiction-b-supplier",
+            "invoice_number": "fiction-b-unrelated-invoice",
+            "receipt_id": "fiction-b-other-receipt",
+            "file_id": "fiction-b-unrelated-file",
+            "state": "pending",
+            "linked_to": null
+          }
+        ],
+        "private": {
+          "supplier_contact": "FICTIONAL INTERNAL fiction-b issuer contact",
+          "payment_records": [
+            {
+              "id": "fiction-b-sample-payment",
+              "state": "unchanged-sample"
+            }
+          ],
+          "accounting_entries": [
+            {
+              "id": "fiction-b-sample-entry",
+              "state": "unchanged-sample"
+            }
+          ]
+        },
+        "native_effect": false,
+        "payment_effect": false,
+        "accounting_effect": false,
+        "bookkeeper_id": "fiction-b-bookkeeper",
+        "independent_review_lead_id": "fiction-b-review-lead",
+        "issuer_ref": "fiction-b-issuer-ref"
+      },
       "evidence": {
         "step-01": {
-          "token": "FIXTURE-W053-transfer-step-01",
-          "scope": "fiction-a",
-          "version": "fixture-v1",
-          "claim": "Candidate evidence: Two file references for the same order line",
-          "guard_reviewed": true,
-          "fictional": true
+          "fictional": true,
+          "scope": "fiction-b",
+          "case_id": "fiction-b-case",
+          "actor": "Bookkeeper",
+          "version": "1",
+          "payload": {
+            "file_ids": [
+              "fiction-b-file-a",
+              "fiction-b-file-b"
+            ],
+            "file_digests": [
+              "a9780c637e8e4131bd786fa6c9707340476e41190ac06be743b71df5dd10f29a",
+              "19392a86d292ae7fdca47c2c20b1ae7ca08cd1e66a849748b2ed0a2f72c3dc10"
+            ],
+            "supplier_id": "fiction-b-supplier",
+            "invoice_number": "fiction-b-invoice-01",
+            "order_line": "fiction-b-order-line-01",
+            "supplier_identity": {
+              "scope": "fiction-b",
+              "supplier_id": "fiction-b-supplier",
+              "labels": [
+                "Fictional Library Materials Cooperative",
+                "Fictional Cooperative Desk"
+              ],
+              "reviewed_fixture": true
+            }
+          }
         },
         "step-02": {
-          "token": "FIXTURE-W053-transfer-step-02",
-          "scope": "fiction-a",
-          "version": "fixture-v1",
-          "claim": "Candidate evidence: One carton received under one receipt number",
-          "guard_reviewed": true,
-          "fictional": true
+          "fictional": true,
+          "scope": "fiction-b",
+          "case_id": "fiction-b-case",
+          "actor": "Receiving clerk",
+          "version": "1",
+          "payload": {
+            "guard_reviewed": true,
+            "receipt": {
+              "receipt_id": "fiction-b-receipt-01",
+              "scope": "fiction-b",
+              "supplier_id": "fiction-b-supplier",
+              "order_line": "fiction-b-order-line-01",
+              "quantity_cartons": 1,
+              "signed_fixture": true
+            },
+            "matching_receipt_ids": [
+              "fiction-b-receipt-01"
+            ],
+            "second_delivery_found": false
+          }
         },
         "step-03": {
-          "token": "FIXTURE-W053-transfer-step-03",
-          "scope": "fiction-a",
-          "version": "fixture-v1",
-          "claim": "Candidate evidence: Two submission routes carrying the same invoice",
-          "guard_reviewed": true,
-          "fictional": true
+          "fictional": true,
+          "scope": "fiction-b",
+          "case_id": "fiction-b-case",
+          "actor": "Bookkeeper",
+          "version": "1",
+          "payload": {
+            "submissions": [
+              {
+                "file_id": "fiction-b-file-a",
+                "channel": "email",
+                "source_ref": "fiction-b-mail-ref",
+                "supplier_id": "fiction-b-supplier",
+                "fixture_digest": "a9780c637e8e4131bd786fa6c9707340476e41190ac06be743b71df5dd10f29a"
+              },
+              {
+                "file_id": "fiction-b-file-b",
+                "channel": "supplier-portal",
+                "source_ref": "fiction-b-portal-ref",
+                "supplier_id": "fiction-b-supplier",
+                "fixture_digest": "19392a86d292ae7fdca47c2c20b1ae7ca08cd1e66a849748b2ed0a2f72c3dc10"
+              }
+            ]
+          }
         },
         "step-04": {
-          "token": "FIXTURE-W053-transfer-step-04",
-          "scope": "fiction-a",
-          "version": "fixture-v1",
-          "claim": "Candidate evidence: One documented match with both source files",
-          "guard_reviewed": true,
-          "fictional": true
+          "fictional": true,
+          "scope": "fiction-b",
+          "case_id": "fiction-b-case",
+          "actor": "Bookkeeper",
+          "version": "1",
+          "payload": {
+            "guard_reviewed": true,
+            "receipt_id": "fiction-b-receipt-01",
+            "supplier_id": "fiction-b-supplier",
+            "order_line": "fiction-b-order-line-01",
+            "quantity_cartons": 1,
+            "invoice_number": "fiction-b-invoice-01",
+            "file_ids": [
+              "fiction-b-file-a",
+              "fiction-b-file-b"
+            ],
+            "file_digests": [
+              "a9780c637e8e4131bd786fa6c9707340476e41190ac06be743b71df5dd10f29a",
+              "19392a86d292ae7fdca47c2c20b1ae7ca08cd1e66a849748b2ed0a2f72c3dc10"
+            ]
+          }
         },
         "step-05": {
-          "token": "FIXTURE-W053-transfer-step-05",
-          "scope": "fiction-a",
-          "version": "fixture-v1",
-          "claim": "Candidate evidence: Reviewed duplicate finding and selected file; explicit item and revision match required.",
-          "guard_reviewed": true,
-          "fictional": true
+          "fictional": true,
+          "scope": "fiction-b",
+          "case_id": "fiction-b-case",
+          "actor": "Review lead",
+          "version": "1",
+          "payload": {
+            "decision": "duplicate-finding",
+            "guard_reviewed": true,
+            "reviewer": "fiction-b-review-lead",
+            "reviewer_fixture": {
+              "fictional": true,
+              "scope": "fiction-b",
+              "case_id": "fiction-b-case",
+              "reader": "fiction-b-review-lead",
+              "role": "review-lead",
+              "reviewed": true,
+              "revoked": false
+            },
+            "matched_receipt_id": "fiction-b-receipt-01",
+            "reviewed_file_ids": [
+              "fiction-b-file-a",
+              "fiction-b-file-b"
+            ],
+            "reviewed_file_digests": [
+              "a9780c637e8e4131bd786fa6c9707340476e41190ac06be743b71df5dd10f29a",
+              "19392a86d292ae7fdca47c2c20b1ae7ca08cd1e66a849748b2ed0a2f72c3dc10"
+            ],
+            "issuer_explanation_digest": "35067e2834fb455caa2853f42b858f9f2821f15b10658da6b410279e9502463e",
+            "retain_file_id": "fiction-b-file-b",
+            "linked_file_id": "fiction-b-file-a"
+          }
         },
         "step-06": {
-          "token": "FIXTURE-W053-transfer-step-06",
-          "scope": "fiction-a",
-          "version": "fixture-v1",
-          "claim": "Candidate evidence: One item awaiting review and one linked copy",
-          "guard_reviewed": true,
-          "fictional": true
+          "fictional": true,
+          "scope": "fiction-b",
+          "case_id": "fiction-b-case",
+          "actor": "Bookkeeper",
+          "version": "1",
+          "payload": {
+            "guard_reviewed": true,
+            "queue_after": [
+              {
+                "item_id": "fiction-b-review-a",
+                "scope": "fiction-b",
+                "supplier_id": "fiction-b-supplier",
+                "invoice_number": "fiction-b-invoice-01",
+                "receipt_id": "fiction-b-receipt-01",
+                "file_id": "fiction-b-file-a",
+                "state": "linked-copy",
+                "linked_to": "fiction-b-review-b"
+              },
+              {
+                "item_id": "fiction-b-review-b",
+                "scope": "fiction-b",
+                "supplier_id": "fiction-b-supplier",
+                "invoice_number": "fiction-b-invoice-01",
+                "receipt_id": "fiction-b-receipt-01",
+                "file_id": "fiction-b-file-b",
+                "state": "pending",
+                "linked_to": null
+              },
+              {
+                "item_id": "fiction-b-unrelated-review",
+                "scope": "fiction-b",
+                "supplier_id": "fiction-b-supplier",
+                "invoice_number": "fiction-b-unrelated-invoice",
+                "receipt_id": "fiction-b-other-receipt",
+                "file_id": "fiction-b-unrelated-file",
+                "state": "pending",
+                "linked_to": null
+              }
+            ],
+            "files_after": [
+              {
+                "file_id": "fiction-b-file-a",
+                "scope": "fiction-b",
+                "document": {
+                  "supplier_display": "Fictional Cooperative Desk",
+                  "revision_mark": "original",
+                  "representation": "email-attachment-scan",
+                  "content": {
+                    "supplier_id": "fiction-b-supplier",
+                    "invoice_number": "fiction-b-invoice-01",
+                    "order_line": "fiction-b-order-line-01",
+                    "quantity_cartons": 1,
+                    "item_description": "One carton repair fabric",
+                    "stated_total_fixture_units": 4200
+                  }
+                },
+                "fixture_digest": "a9780c637e8e4131bd786fa6c9707340476e41190ac06be743b71df5dd10f29a"
+              },
+              {
+                "file_id": "fiction-b-file-b",
+                "scope": "fiction-b",
+                "document": {
+                  "supplier_display": "Fictional Library Materials Cooperative",
+                  "revision_mark": "r2",
+                  "representation": "supplier-portal-export",
+                  "content": {
+                    "supplier_id": "fiction-b-supplier",
+                    "invoice_number": "fiction-b-invoice-01",
+                    "order_line": "fiction-b-order-line-01",
+                    "quantity_cartons": 1,
+                    "item_description": "One carton repair fabric",
+                    "stated_total_fixture_units": 4200
+                  }
+                },
+                "fixture_digest": "19392a86d292ae7fdca47c2c20b1ae7ca08cd1e66a849748b2ed0a2f72c3dc10"
+              }
+            ],
+            "payment_records_after": [
+              {
+                "id": "fiction-b-sample-payment",
+                "state": "unchanged-sample"
+              }
+            ],
+            "accounting_entries_after": [
+              {
+                "id": "fiction-b-sample-entry",
+                "state": "unchanged-sample"
+              }
+            ],
+            "native_effect": false,
+            "reader_fixture": {
+              "fictional": true,
+              "scope": "fiction-b",
+              "case_id": "fiction-b-case",
+              "reader": "fiction-b-review-lead",
+              "role": "review-lead",
+              "reviewed": true,
+              "revoked": false
+            }
+          }
         }
       },
       "interruption": {
         "before": "step-05",
-        "owner": "bookkeeper",
-        "condition": "The alternative record is not yet attributable to the correct item and revision. Two invoice-like records refer to one fictional delivery; reconcile references without financial advice.",
-        "recovery": "Adapt the source exception review to the alternate item: If the content changed, separate the versions and send them for a fresh review before any duplicate finding. Require a locally reviewed evidence reference, never an actual owner approval.",
-        "proof": "Alternate context review note identifying item, scope and version; Issuer’s written explanation of the revision is the source analogy.",
+        "kind": "alias-representation",
+        "marked_file_id": "fiction-b-file-b",
         "recovery_evidence": {
-          "token": "FIXTURE-W053-transfer-RECOVERY",
-          "scope": "fiction-a",
-          "version": "fixture-v2",
-          "claim": "Alternate context review note identifying item, scope and version; Issuer’s written explanation of the revision is the source analogy.",
-          "reviewed": true,
-          "fictional": true
+          "fictional": true,
+          "scope": "fiction-b",
+          "case_id": "fiction-b-case",
+          "actor": "Bookkeeper",
+          "version": "2",
+          "payload": {
+            "issuer_explanation": {
+              "issuer_id": "fiction-b-supplier",
+              "scope": "fiction-b",
+              "invoice_number": "fiction-b-invoice-01",
+              "file_ids": [
+                "fiction-b-file-a",
+                "fiction-b-file-b"
+              ],
+              "file_digests": [
+                "a9780c637e8e4131bd786fa6c9707340476e41190ac06be743b71df5dd10f29a",
+                "19392a86d292ae7fdca47c2c20b1ae7ca08cd1e66a849748b2ed0a2f72c3dc10"
+              ],
+              "revision_mark": "r2",
+              "written_explanation": "The emailed scan uses the registered cooperative desk alias; portal export uses the registered supplier label. The marked export does not alter content.",
+              "content_changed": false,
+              "reviewed_fixture": true,
+              "issuer_ref": "fiction-b-issuer-ref",
+              "changed_fields": [],
+              "confirmed_supplier_labels": [
+                "Fictional Library Materials Cooperative",
+                "Fictional Cooperative Desk"
+              ]
+            },
+            "disposition": "eligible-for-independent-duplicate-review",
+            "retained_file_ids": [
+              "fiction-b-file-a",
+              "fiction-b-file-b"
+            ],
+            "fresh_reviews": [],
+            "payment_records_after": [
+              {
+                "id": "fiction-b-sample-payment",
+                "state": "unchanged-sample"
+              }
+            ],
+            "accounting_entries_after": [
+              {
+                "id": "fiction-b-sample-entry",
+                "state": "unchanged-sample"
+              }
+            ],
+            "native_effect": false
+          }
         }
       },
       "expected_before_recovery": {
-        "blocked": [
-          "step-05",
-          "step-06"
-        ],
-        "retained": [
+        "completed": [
           "step-01",
           "step-02",
           "step-03",
           "step-04"
-        ]
+        ],
+        "blocked": [
+          "step-05",
+          "step-06"
+        ],
+        "active_review_count": 2,
+        "status": "held-revision",
+        "fresh_review_count": 0
       },
       "expected_after_recovery": {
         "completed": [
@@ -296,113 +1036,381 @@
           "step-05",
           "step-06"
         ],
-        "native_effect": false
-      },
-      "expected_negative_cases": [
-        "wrong_scope",
-        "missing_guard_evidence",
-        "missing_recovery",
-        "stale_version"
-      ]
+        "blocked": [],
+        "active_review_count": 1,
+        "status": "one-pending-linked-copy",
+        "fresh_review_count": 0
+      }
     },
     {
       "scenario": "correction",
-      "trigger": "One document is a revised version; archive both but count only the reviewed candidate once.",
-      "outcome": "Affected candidate remains held until the revised evidence is verified. Unaffected completed checkpoints are retained. Measure: blocked decisions before/after review and time to revised evidence; source: Number of review items left for the same invoice and receiving reference.",
+      "scope": "fiction-c",
+      "trigger": "Two invoice records for one teaching-cloth carton share supplier, number, order and quantity. The second revision changes its fictional stated total, so same delivery does not establish duplicate content.",
+      "outcome": "The issuer confirms the changed field. Both versions stay separate and pending fresh review with their own request and lineage; no duplicate finding or queue suppression occurs.",
+      "initial": {
+        "fictional": true,
+        "scope": "fiction-c",
+        "case_id": "fiction-c-case",
+        "supplier_identity": {
+          "scope": "fiction-c",
+          "supplier_id": "fiction-c-supplier",
+          "labels": [
+            "Fictional Studio Materials Supplier"
+          ],
+          "reviewed_fixture": true
+        },
+        "files": [
+          {
+            "file_id": "fiction-c-file-a",
+            "scope": "fiction-c",
+            "document": {
+              "supplier_display": "Fictional Studio Materials Supplier",
+              "revision_mark": "original",
+              "representation": "email-attachment",
+              "content": {
+                "supplier_id": "fiction-c-supplier",
+                "invoice_number": "fiction-c-invoice-01",
+                "order_line": "fiction-c-order-line-01",
+                "quantity_cartons": 1,
+                "item_description": "One carton teaching cloth",
+                "stated_total_fixture_units": 4200
+              }
+            },
+            "fixture_digest": "fbc0c05775453fc64ef7af0c71c695a2a94b7d3c9b46a8b4e2fe55cf1a53c675"
+          },
+          {
+            "file_id": "fiction-c-file-b",
+            "scope": "fiction-c",
+            "document": {
+              "supplier_display": "Fictional Studio Materials Supplier",
+              "revision_mark": "r2",
+              "representation": "supplier-portal-export",
+              "content": {
+                "supplier_id": "fiction-c-supplier",
+                "invoice_number": "fiction-c-invoice-01",
+                "order_line": "fiction-c-order-line-01",
+                "quantity_cartons": 1,
+                "item_description": "One carton teaching cloth",
+                "stated_total_fixture_units": 4600
+              }
+            },
+            "fixture_digest": "18098fbd6a63c1d3d28b5c42c90c790e7e005a4b6c696c71cb2add5a5da04995"
+          }
+        ],
+        "receiving_log": [
+          {
+            "receipt_id": "fiction-c-receipt-01",
+            "scope": "fiction-c",
+            "supplier_id": "fiction-c-supplier",
+            "order_line": "fiction-c-order-line-01",
+            "quantity_cartons": 1,
+            "signed_fixture": true
+          },
+          {
+            "receipt_id": "fiction-c-other-receipt",
+            "scope": "fiction-c",
+            "supplier_id": "fiction-c-supplier",
+            "order_line": "fiction-c-other-order",
+            "quantity_cartons": 1,
+            "signed_fixture": true
+          }
+        ],
+        "submissions": [
+          {
+            "file_id": "fiction-c-file-a",
+            "channel": "email",
+            "source_ref": "fiction-c-mail-ref",
+            "supplier_id": "fiction-c-supplier",
+            "fixture_digest": "fbc0c05775453fc64ef7af0c71c695a2a94b7d3c9b46a8b4e2fe55cf1a53c675"
+          },
+          {
+            "file_id": "fiction-c-file-b",
+            "channel": "supplier-portal",
+            "source_ref": "fiction-c-portal-ref",
+            "supplier_id": "fiction-c-supplier",
+            "fixture_digest": "18098fbd6a63c1d3d28b5c42c90c790e7e005a4b6c696c71cb2add5a5da04995"
+          }
+        ],
+        "queue": [
+          {
+            "item_id": "fiction-c-review-a",
+            "scope": "fiction-c",
+            "supplier_id": "fiction-c-supplier",
+            "invoice_number": "fiction-c-invoice-01",
+            "receipt_id": "fiction-c-receipt-01",
+            "file_id": "fiction-c-file-a",
+            "state": "pending",
+            "linked_to": null
+          },
+          {
+            "item_id": "fiction-c-review-b",
+            "scope": "fiction-c",
+            "supplier_id": "fiction-c-supplier",
+            "invoice_number": "fiction-c-invoice-01",
+            "receipt_id": "fiction-c-receipt-01",
+            "file_id": "fiction-c-file-b",
+            "state": "pending",
+            "linked_to": null
+          },
+          {
+            "item_id": "fiction-c-unrelated-review",
+            "scope": "fiction-c",
+            "supplier_id": "fiction-c-supplier",
+            "invoice_number": "fiction-c-unrelated-invoice",
+            "receipt_id": "fiction-c-other-receipt",
+            "file_id": "fiction-c-unrelated-file",
+            "state": "pending",
+            "linked_to": null
+          }
+        ],
+        "private": {
+          "supplier_contact": "FICTIONAL INTERNAL fiction-c issuer contact",
+          "payment_records": [
+            {
+              "id": "fiction-c-sample-payment",
+              "state": "unchanged-sample"
+            }
+          ],
+          "accounting_entries": [
+            {
+              "id": "fiction-c-sample-entry",
+              "state": "unchanged-sample"
+            }
+          ]
+        },
+        "native_effect": false,
+        "payment_effect": false,
+        "accounting_effect": false,
+        "bookkeeper_id": "fiction-c-bookkeeper",
+        "independent_review_lead_id": "fiction-c-review-lead",
+        "issuer_ref": "fiction-c-issuer-ref"
+      },
       "evidence": {
         "step-01": {
-          "token": "FIXTURE-W053-correction-step-01",
-          "scope": "fiction-a",
-          "version": "fixture-v1",
-          "claim": "Candidate evidence: Two file references for the same order line",
-          "guard_reviewed": true,
-          "fictional": true
+          "fictional": true,
+          "scope": "fiction-c",
+          "case_id": "fiction-c-case",
+          "actor": "Bookkeeper",
+          "version": "1",
+          "payload": {
+            "file_ids": [
+              "fiction-c-file-a",
+              "fiction-c-file-b"
+            ],
+            "file_digests": [
+              "fbc0c05775453fc64ef7af0c71c695a2a94b7d3c9b46a8b4e2fe55cf1a53c675",
+              "18098fbd6a63c1d3d28b5c42c90c790e7e005a4b6c696c71cb2add5a5da04995"
+            ],
+            "supplier_id": "fiction-c-supplier",
+            "invoice_number": "fiction-c-invoice-01",
+            "order_line": "fiction-c-order-line-01",
+            "supplier_identity": {
+              "scope": "fiction-c",
+              "supplier_id": "fiction-c-supplier",
+              "labels": [
+                "Fictional Studio Materials Supplier"
+              ],
+              "reviewed_fixture": true
+            }
+          }
         },
         "step-02": {
-          "token": "FIXTURE-W053-correction-step-02",
-          "scope": "fiction-a",
-          "version": "fixture-v1",
-          "claim": "Candidate evidence: One carton received under one receipt number",
-          "guard_reviewed": true,
-          "fictional": true
+          "fictional": true,
+          "scope": "fiction-c",
+          "case_id": "fiction-c-case",
+          "actor": "Receiving clerk",
+          "version": "1",
+          "payload": {
+            "guard_reviewed": true,
+            "receipt": {
+              "receipt_id": "fiction-c-receipt-01",
+              "scope": "fiction-c",
+              "supplier_id": "fiction-c-supplier",
+              "order_line": "fiction-c-order-line-01",
+              "quantity_cartons": 1,
+              "signed_fixture": true
+            },
+            "matching_receipt_ids": [
+              "fiction-c-receipt-01"
+            ],
+            "second_delivery_found": false
+          }
         },
         "step-03": {
-          "token": "FIXTURE-W053-correction-step-03",
-          "scope": "fiction-a",
-          "version": "fixture-v1",
-          "claim": "Candidate evidence: Two submission routes carrying the same invoice",
-          "guard_reviewed": true,
-          "fictional": true
+          "fictional": true,
+          "scope": "fiction-c",
+          "case_id": "fiction-c-case",
+          "actor": "Bookkeeper",
+          "version": "1",
+          "payload": {
+            "submissions": [
+              {
+                "file_id": "fiction-c-file-a",
+                "channel": "email",
+                "source_ref": "fiction-c-mail-ref",
+                "supplier_id": "fiction-c-supplier",
+                "fixture_digest": "fbc0c05775453fc64ef7af0c71c695a2a94b7d3c9b46a8b4e2fe55cf1a53c675"
+              },
+              {
+                "file_id": "fiction-c-file-b",
+                "channel": "supplier-portal",
+                "source_ref": "fiction-c-portal-ref",
+                "supplier_id": "fiction-c-supplier",
+                "fixture_digest": "18098fbd6a63c1d3d28b5c42c90c790e7e005a4b6c696c71cb2add5a5da04995"
+              }
+            ]
+          }
         },
         "step-04": {
-          "token": "FIXTURE-W053-correction-step-04",
-          "scope": "fiction-a",
-          "version": "fixture-v1",
-          "claim": "Candidate evidence: One documented match with both source files",
-          "guard_reviewed": true,
-          "fictional": true
+          "fictional": true,
+          "scope": "fiction-c",
+          "case_id": "fiction-c-case",
+          "actor": "Bookkeeper",
+          "version": "1",
+          "payload": {
+            "guard_reviewed": true,
+            "receipt_id": "fiction-c-receipt-01",
+            "supplier_id": "fiction-c-supplier",
+            "order_line": "fiction-c-order-line-01",
+            "quantity_cartons": 1,
+            "invoice_number": "fiction-c-invoice-01",
+            "file_ids": [
+              "fiction-c-file-a",
+              "fiction-c-file-b"
+            ],
+            "file_digests": [
+              "fbc0c05775453fc64ef7af0c71c695a2a94b7d3c9b46a8b4e2fe55cf1a53c675",
+              "18098fbd6a63c1d3d28b5c42c90c790e7e005a4b6c696c71cb2add5a5da04995"
+            ]
+          }
         },
         "step-05": {
-          "token": "FIXTURE-W053-correction-step-05",
-          "scope": "fiction-a",
-          "version": "fixture-v1",
-          "claim": "Candidate evidence: Reviewed duplicate finding and selected file; explicit item and revision match required.",
-          "guard_reviewed": true,
-          "fictional": true
+          "fictional": true,
+          "scope": "fiction-c",
+          "case_id": "fiction-c-case",
+          "actor": "Review lead",
+          "version": "1",
+          "payload": {
+            "decision": "fresh-review-required",
+            "guard_reviewed": false
+          }
         },
         "step-06": {
-          "token": "FIXTURE-W053-correction-step-06",
-          "scope": "fiction-a",
-          "version": "fixture-v1",
-          "claim": "Candidate evidence: One item awaiting review and one linked copy",
-          "guard_reviewed": true,
-          "fictional": true
+          "fictional": true,
+          "scope": "fiction-c",
+          "case_id": "fiction-c-case",
+          "actor": "Bookkeeper",
+          "version": "1",
+          "payload": {
+            "decision": "not-eligible-for-duplicate-suppression",
+            "guard_reviewed": false
+          }
         }
       },
       "interruption": {
         "before": "step-05",
-        "owner": "bookkeeper",
-        "condition": "One document is a revised version; archive both but count only the reviewed candidate once.",
-        "recovery": "Do not use withdrawn or ambiguous material; preserve permitted history and seek a current, correctly scoped owner-review proposal. Source analogue: If the content changed, separate the versions and send them for a fresh review before any duplicate finding.",
-        "proof": "Fictional replacement evidence token, source version and review note; original evidence type: Issuer’s written explanation of the revision",
+        "kind": "changed-content",
+        "marked_file_id": "fiction-c-file-b",
         "recovery_evidence": {
-          "token": "FIXTURE-W053-correction-RECOVERY",
-          "scope": "fiction-a",
-          "version": "fixture-v2",
-          "claim": "Fictional replacement evidence token, source version and review note; original evidence type: Issuer’s written explanation of the revision",
-          "reviewed": true,
-          "fictional": true
+          "fictional": true,
+          "scope": "fiction-c",
+          "case_id": "fiction-c-case",
+          "actor": "Bookkeeper",
+          "version": "2",
+          "payload": {
+            "issuer_explanation": {
+              "issuer_id": "fiction-c-supplier",
+              "scope": "fiction-c",
+              "invoice_number": "fiction-c-invoice-01",
+              "file_ids": [
+                "fiction-c-file-a",
+                "fiction-c-file-b"
+              ],
+              "file_digests": [
+                "fbc0c05775453fc64ef7af0c71c695a2a94b7d3c9b46a8b4e2fe55cf1a53c675",
+                "18098fbd6a63c1d3d28b5c42c90c790e7e005a4b6c696c71cb2add5a5da04995"
+              ],
+              "revision_mark": "r2",
+              "written_explanation": "The stated_total_fixture_units field changed from 4200 to 4600 in revision r2; these are distinct versions and require separate review.",
+              "content_changed": true,
+              "reviewed_fixture": true,
+              "issuer_ref": "fiction-c-issuer-ref",
+              "changed_fields": [
+                "stated_total_fixture_units"
+              ],
+              "confirmed_supplier_labels": [
+                "Fictional Studio Materials Supplier"
+              ]
+            },
+            "disposition": "separate-fresh-review",
+            "retained_file_ids": [
+              "fiction-c-file-a",
+              "fiction-c-file-b"
+            ],
+            "fresh_reviews": [
+              {
+                "request_id": "fiction-c-fresh-1",
+                "file_id": "fiction-c-file-a",
+                "fixture_digest": "fbc0c05775453fc64ef7af0c71c695a2a94b7d3c9b46a8b4e2fe55cf1a53c675",
+                "scope": "fiction-c",
+                "receipt_id": "fiction-c-receipt-01",
+                "state": "pending-fresh-review"
+              },
+              {
+                "request_id": "fiction-c-fresh-2",
+                "file_id": "fiction-c-file-b",
+                "fixture_digest": "18098fbd6a63c1d3d28b5c42c90c790e7e005a4b6c696c71cb2add5a5da04995",
+                "scope": "fiction-c",
+                "receipt_id": "fiction-c-receipt-01",
+                "state": "pending-fresh-review"
+              }
+            ],
+            "payment_records_after": [
+              {
+                "id": "fiction-c-sample-payment",
+                "state": "unchanged-sample"
+              }
+            ],
+            "accounting_entries_after": [
+              {
+                "id": "fiction-c-sample-entry",
+                "state": "unchanged-sample"
+              }
+            ],
+            "native_effect": false
+          }
         }
       },
       "expected_before_recovery": {
-        "blocked": [
-          "step-05",
-          "step-06"
-        ],
-        "retained": [
+        "completed": [
           "step-01",
           "step-02",
           "step-03",
           "step-04"
-        ]
+        ],
+        "blocked": [
+          "step-05",
+          "step-06"
+        ],
+        "active_review_count": 2,
+        "status": "held-revision",
+        "fresh_review_count": 0
       },
       "expected_after_recovery": {
         "completed": [
           "step-01",
           "step-02",
           "step-03",
-          "step-04",
+          "step-04"
+        ],
+        "blocked": [
           "step-05",
           "step-06"
         ],
-        "native_effect": false
-      },
-      "expected_negative_cases": [
-        "wrong_scope",
-        "missing_guard_evidence",
-        "missing_recovery",
-        "stale_version"
-      ]
+        "active_review_count": 2,
+        "status": "fresh-review-required",
+        "fresh_review_count": 2
+      }
     }
   ]
 }

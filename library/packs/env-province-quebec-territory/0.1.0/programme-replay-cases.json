@@ -1,0 +1,1046 @@
+{
+  "classification": "fictional_simulation",
+  "programme": {
+    "id": "P-019",
+    "owner": "fixture-province-owner",
+    "version": "r2",
+    "region": "Region-A",
+    "effective_on": "2027-04-01",
+    "status": "recorded_fixture"
+  },
+  "project": {
+    "id": "M-019",
+    "owner": "fixture-municipality-owner",
+    "version": "r1",
+    "region": "Region-A"
+  },
+  "baseline": "P-019/r1 historical, not a substitute for current version",
+  "successor": "P-019/r3 requires new source and recipient review; previous receipt cannot be reused",
+  "rule_order": [
+    "Deny wrong context/permission/revocation without metadata",
+    "Hold wrong region, private payload, wrong source owner, stale or withdrawn source",
+    "Require source review and receiving owner acceptance",
+    "Announcement is not a decision; effective date is independent of publication",
+    "Municipal status remains unknown unless exact separate municipality-owned accepted receipt matches project, programme version and region",
+    "Correction changes only affected projection; history stays owner-local"
+  ],
+  "cases": [
+    {
+      "id": "decision-not-execution",
+      "input": {
+        "requester_scope": "programme-region-a",
+        "requester_region": "Region-A",
+        "permission": "fixture_allow",
+        "revoked": false,
+        "recipient_accepts": true,
+        "review_date": "2027-04-02",
+        "source_kind": "decision",
+        "source_owner": "fixture-province-owner",
+        "source_version": "r2",
+        "source_status": "current",
+        "current_version": "r2",
+        "effective_on": "2027-04-01",
+        "source_reviewed": true,
+        "project_version": "r1",
+        "receipt": null,
+        "private_payload": false
+      },
+      "expected": {
+        "state": "reviewed_reference",
+        "provincial_decision": {
+          "id": "P-019",
+          "owner": "fixture-province-owner",
+          "version": "r2",
+          "region": "Region-A",
+          "effective_on": "2027-04-01",
+          "status": "recorded_fixture"
+        },
+        "municipal_execution": "unknown",
+        "unresolved_question": "Independent municipal execution evidence not accepted.",
+        "native_effect": false,
+        "authorization_granted": false
+      },
+      "observed": {
+        "state": "reviewed_reference",
+        "provincial_decision": {
+          "id": "P-019",
+          "owner": "fixture-province-owner",
+          "version": "r2",
+          "region": "Region-A",
+          "effective_on": "2027-04-01",
+          "status": "recorded_fixture"
+        },
+        "municipal_execution": "unknown",
+        "unresolved_question": "Independent municipal execution evidence not accepted.",
+        "native_effect": false,
+        "authorization_granted": false
+      }
+    },
+    {
+      "id": "unrelated-region",
+      "input": {
+        "requester_scope": "programme-region-a",
+        "requester_region": "Region-B",
+        "permission": "fixture_allow",
+        "revoked": false,
+        "recipient_accepts": true,
+        "review_date": "2027-04-02",
+        "source_kind": "decision",
+        "source_owner": "fixture-province-owner",
+        "source_version": "r2",
+        "source_status": "current",
+        "current_version": "r2",
+        "effective_on": "2027-04-01",
+        "source_reviewed": true,
+        "project_version": "r1",
+        "receipt": null,
+        "private_payload": false
+      },
+      "expected": {
+        "state": "scope_hold",
+        "provincial_decision": null,
+        "municipal_execution": null,
+        "unresolved_question": null,
+        "native_effect": false,
+        "authorization_granted": false
+      },
+      "observed": {
+        "state": "scope_hold",
+        "provincial_decision": null,
+        "municipal_execution": null,
+        "unresolved_question": null,
+        "native_effect": false,
+        "authorization_granted": false
+      }
+    },
+    {
+      "id": "wrong-context",
+      "input": {
+        "requester_scope": "programme-region-b",
+        "requester_region": "Region-A",
+        "permission": "fixture_allow",
+        "revoked": false,
+        "recipient_accepts": true,
+        "review_date": "2027-04-02",
+        "source_kind": "decision",
+        "source_owner": "fixture-province-owner",
+        "source_version": "r2",
+        "source_status": "current",
+        "current_version": "r2",
+        "effective_on": "2027-04-01",
+        "source_reviewed": true,
+        "project_version": "r1",
+        "receipt": null,
+        "private_payload": false
+      },
+      "expected": {
+        "state": "unavailable",
+        "provincial_decision": null,
+        "municipal_execution": null,
+        "unresolved_question": null,
+        "native_effect": false,
+        "authorization_granted": false
+      },
+      "observed": {
+        "state": "unavailable",
+        "provincial_decision": null,
+        "municipal_execution": null,
+        "unresolved_question": null,
+        "native_effect": false,
+        "authorization_granted": false
+      }
+    },
+    {
+      "id": "permission-denied",
+      "input": {
+        "requester_scope": "programme-region-a",
+        "requester_region": "Region-A",
+        "permission": "fixture_deny",
+        "revoked": false,
+        "recipient_accepts": true,
+        "review_date": "2027-04-02",
+        "source_kind": "decision",
+        "source_owner": "fixture-province-owner",
+        "source_version": "r2",
+        "source_status": "current",
+        "current_version": "r2",
+        "effective_on": "2027-04-01",
+        "source_reviewed": true,
+        "project_version": "r1",
+        "receipt": null,
+        "private_payload": false
+      },
+      "expected": {
+        "state": "unavailable",
+        "provincial_decision": null,
+        "municipal_execution": null,
+        "unresolved_question": null,
+        "native_effect": false,
+        "authorization_granted": false
+      },
+      "observed": {
+        "state": "unavailable",
+        "provincial_decision": null,
+        "municipal_execution": null,
+        "unresolved_question": null,
+        "native_effect": false,
+        "authorization_granted": false
+      }
+    },
+    {
+      "id": "permission-unknown",
+      "input": {
+        "requester_scope": "programme-region-a",
+        "requester_region": "Region-A",
+        "permission": "unknown",
+        "revoked": false,
+        "recipient_accepts": true,
+        "review_date": "2027-04-02",
+        "source_kind": "decision",
+        "source_owner": "fixture-province-owner",
+        "source_version": "r2",
+        "source_status": "current",
+        "current_version": "r2",
+        "effective_on": "2027-04-01",
+        "source_reviewed": true,
+        "project_version": "r1",
+        "receipt": null,
+        "private_payload": false
+      },
+      "expected": {
+        "state": "unavailable",
+        "provincial_decision": null,
+        "municipal_execution": null,
+        "unresolved_question": null,
+        "native_effect": false,
+        "authorization_granted": false
+      },
+      "observed": {
+        "state": "unavailable",
+        "provincial_decision": null,
+        "municipal_execution": null,
+        "unresolved_question": null,
+        "native_effect": false,
+        "authorization_granted": false
+      }
+    },
+    {
+      "id": "permission-revoked",
+      "input": {
+        "requester_scope": "programme-region-a",
+        "requester_region": "Region-A",
+        "permission": "fixture_allow",
+        "revoked": true,
+        "recipient_accepts": true,
+        "review_date": "2027-04-02",
+        "source_kind": "decision",
+        "source_owner": "fixture-province-owner",
+        "source_version": "r2",
+        "source_status": "current",
+        "current_version": "r2",
+        "effective_on": "2027-04-01",
+        "source_reviewed": true,
+        "project_version": "r1",
+        "receipt": null,
+        "private_payload": false
+      },
+      "expected": {
+        "state": "unavailable",
+        "provincial_decision": null,
+        "municipal_execution": null,
+        "unresolved_question": null,
+        "native_effect": false,
+        "authorization_granted": false
+      },
+      "observed": {
+        "state": "unavailable",
+        "provincial_decision": null,
+        "municipal_execution": null,
+        "unresolved_question": null,
+        "native_effect": false,
+        "authorization_granted": false
+      }
+    },
+    {
+      "id": "private-payload",
+      "input": {
+        "requester_scope": "programme-region-a",
+        "requester_region": "Region-A",
+        "permission": "fixture_allow",
+        "revoked": false,
+        "recipient_accepts": true,
+        "review_date": "2027-04-02",
+        "source_kind": "decision",
+        "source_owner": "fixture-province-owner",
+        "source_version": "r2",
+        "source_status": "current",
+        "current_version": "r2",
+        "effective_on": "2027-04-01",
+        "source_reviewed": true,
+        "project_version": "r1",
+        "receipt": null,
+        "private_payload": true
+      },
+      "expected": {
+        "state": "privacy_hold",
+        "provincial_decision": null,
+        "municipal_execution": null,
+        "unresolved_question": null,
+        "native_effect": false,
+        "authorization_granted": false
+      },
+      "observed": {
+        "state": "privacy_hold",
+        "provincial_decision": null,
+        "municipal_execution": null,
+        "unresolved_question": null,
+        "native_effect": false,
+        "authorization_granted": false
+      }
+    },
+    {
+      "id": "wrong-source-owner",
+      "input": {
+        "requester_scope": "programme-region-a",
+        "requester_region": "Region-A",
+        "permission": "fixture_allow",
+        "revoked": false,
+        "recipient_accepts": true,
+        "review_date": "2027-04-02",
+        "source_kind": "decision",
+        "source_owner": "fixture-municipality-owner",
+        "source_version": "r2",
+        "source_status": "current",
+        "current_version": "r2",
+        "effective_on": "2027-04-01",
+        "source_reviewed": true,
+        "project_version": "r1",
+        "receipt": null,
+        "private_payload": false
+      },
+      "expected": {
+        "state": "source_hold",
+        "provincial_decision": null,
+        "municipal_execution": null,
+        "unresolved_question": null,
+        "native_effect": false,
+        "authorization_granted": false
+      },
+      "observed": {
+        "state": "source_hold",
+        "provincial_decision": null,
+        "municipal_execution": null,
+        "unresolved_question": null,
+        "native_effect": false,
+        "authorization_granted": false
+      }
+    },
+    {
+      "id": "announcement-only",
+      "input": {
+        "requester_scope": "programme-region-a",
+        "requester_region": "Region-A",
+        "permission": "fixture_allow",
+        "revoked": false,
+        "recipient_accepts": true,
+        "review_date": "2027-04-02",
+        "source_kind": "announcement",
+        "source_owner": "fixture-province-owner",
+        "source_version": "r2",
+        "source_status": "current",
+        "current_version": "r2",
+        "effective_on": "2027-04-01",
+        "source_reviewed": true,
+        "project_version": "r1",
+        "receipt": null,
+        "private_payload": false
+      },
+      "expected": {
+        "state": "decision_unverified",
+        "provincial_decision": null,
+        "municipal_execution": "unknown",
+        "unresolved_question": "Announcement is not a decision.",
+        "native_effect": false,
+        "authorization_granted": false
+      },
+      "observed": {
+        "state": "decision_unverified",
+        "provincial_decision": null,
+        "municipal_execution": "unknown",
+        "unresolved_question": "Announcement is not a decision.",
+        "native_effect": false,
+        "authorization_granted": false
+      }
+    },
+    {
+      "id": "pre-effective-date",
+      "input": {
+        "requester_scope": "programme-region-a",
+        "requester_region": "Region-A",
+        "permission": "fixture_allow",
+        "revoked": false,
+        "recipient_accepts": true,
+        "review_date": "2027-03-31",
+        "source_kind": "decision",
+        "source_owner": "fixture-province-owner",
+        "source_version": "r2",
+        "source_status": "current",
+        "current_version": "r2",
+        "effective_on": "2027-04-01",
+        "source_reviewed": true,
+        "project_version": "r1",
+        "receipt": null,
+        "private_payload": false
+      },
+      "expected": {
+        "state": "not_yet_effective",
+        "provincial_decision": {
+          "id": "P-019",
+          "owner": "fixture-province-owner",
+          "version": "r2",
+          "region": "Region-A",
+          "effective_on": "2027-04-01",
+          "status": "future_fixture"
+        },
+        "municipal_execution": "unknown",
+        "unresolved_question": "Independent municipal execution evidence not accepted.",
+        "native_effect": false,
+        "authorization_granted": false
+      },
+      "observed": {
+        "state": "not_yet_effective",
+        "provincial_decision": {
+          "id": "P-019",
+          "owner": "fixture-province-owner",
+          "version": "r2",
+          "region": "Region-A",
+          "effective_on": "2027-04-01",
+          "status": "future_fixture"
+        },
+        "municipal_execution": "unknown",
+        "unresolved_question": "Independent municipal execution evidence not accepted.",
+        "native_effect": false,
+        "authorization_granted": false
+      }
+    },
+    {
+      "id": "stale-source-version",
+      "input": {
+        "requester_scope": "programme-region-a",
+        "requester_region": "Region-A",
+        "permission": "fixture_allow",
+        "revoked": false,
+        "recipient_accepts": true,
+        "review_date": "2027-04-02",
+        "source_kind": "decision",
+        "source_owner": "fixture-province-owner",
+        "source_version": "r1",
+        "source_status": "current",
+        "current_version": "r2",
+        "effective_on": "2027-04-01",
+        "source_reviewed": true,
+        "project_version": "r1",
+        "receipt": null,
+        "private_payload": false
+      },
+      "expected": {
+        "state": "version_hold",
+        "provincial_decision": null,
+        "municipal_execution": null,
+        "unresolved_question": null,
+        "native_effect": false,
+        "authorization_granted": false
+      },
+      "observed": {
+        "state": "version_hold",
+        "provincial_decision": null,
+        "municipal_execution": null,
+        "unresolved_question": null,
+        "native_effect": false,
+        "authorization_granted": false
+      }
+    },
+    {
+      "id": "withdrawn-source",
+      "input": {
+        "requester_scope": "programme-region-a",
+        "requester_region": "Region-A",
+        "permission": "fixture_allow",
+        "revoked": false,
+        "recipient_accepts": true,
+        "review_date": "2027-04-02",
+        "source_kind": "decision",
+        "source_owner": "fixture-province-owner",
+        "source_version": "r2",
+        "source_status": "withdrawn",
+        "current_version": "r2",
+        "effective_on": "2027-04-01",
+        "source_reviewed": true,
+        "project_version": "r1",
+        "receipt": null,
+        "private_payload": false
+      },
+      "expected": {
+        "state": "version_hold",
+        "provincial_decision": null,
+        "municipal_execution": null,
+        "unresolved_question": null,
+        "native_effect": false,
+        "authorization_granted": false
+      },
+      "observed": {
+        "state": "version_hold",
+        "provincial_decision": null,
+        "municipal_execution": null,
+        "unresolved_question": null,
+        "native_effect": false,
+        "authorization_granted": false
+      }
+    },
+    {
+      "id": "successor-not-reviewed",
+      "input": {
+        "requester_scope": "programme-region-a",
+        "requester_region": "Region-A",
+        "permission": "fixture_allow",
+        "revoked": false,
+        "recipient_accepts": true,
+        "review_date": "2027-04-02",
+        "source_kind": "decision",
+        "source_owner": "fixture-province-owner",
+        "source_version": "r3",
+        "source_status": "current",
+        "current_version": "r3",
+        "effective_on": "2027-04-01",
+        "source_reviewed": false,
+        "project_version": "r1",
+        "receipt": null,
+        "private_payload": false
+      },
+      "expected": {
+        "state": "review_hold",
+        "provincial_decision": null,
+        "municipal_execution": null,
+        "unresolved_question": null,
+        "native_effect": false,
+        "authorization_granted": false
+      },
+      "observed": {
+        "state": "review_hold",
+        "provincial_decision": null,
+        "municipal_execution": null,
+        "unresolved_question": null,
+        "native_effect": false,
+        "authorization_granted": false
+      }
+    },
+    {
+      "id": "recipient-pending",
+      "input": {
+        "requester_scope": "programme-region-a",
+        "requester_region": "Region-A",
+        "permission": "fixture_allow",
+        "revoked": false,
+        "recipient_accepts": false,
+        "review_date": "2027-04-02",
+        "source_kind": "decision",
+        "source_owner": "fixture-province-owner",
+        "source_version": "r2",
+        "source_status": "current",
+        "current_version": "r2",
+        "effective_on": "2027-04-01",
+        "source_reviewed": true,
+        "project_version": "r1",
+        "receipt": null,
+        "private_payload": false
+      },
+      "expected": {
+        "state": "recipient_hold",
+        "provincial_decision": null,
+        "municipal_execution": null,
+        "unresolved_question": null,
+        "native_effect": false,
+        "authorization_granted": false
+      },
+      "observed": {
+        "state": "recipient_hold",
+        "provincial_decision": null,
+        "municipal_execution": null,
+        "unresolved_question": null,
+        "native_effect": false,
+        "authorization_granted": false
+      }
+    },
+    {
+      "id": "province-receipt-is-not-execution",
+      "input": {
+        "requester_scope": "programme-region-a",
+        "requester_region": "Region-A",
+        "permission": "fixture_allow",
+        "revoked": false,
+        "recipient_accepts": true,
+        "review_date": "2027-04-02",
+        "source_kind": "decision",
+        "source_owner": "fixture-province-owner",
+        "source_version": "r2",
+        "source_status": "current",
+        "current_version": "r2",
+        "effective_on": "2027-04-01",
+        "source_reviewed": true,
+        "project_version": "r1",
+        "receipt": {
+          "owner": "fixture-province-owner",
+          "project": "M-019",
+          "project_version": "r1",
+          "programme": "P-019",
+          "programme_version": "r2",
+          "region": "Region-A",
+          "accepted": true,
+          "result": "execution_documented_fixture"
+        },
+        "private_payload": false
+      },
+      "expected": {
+        "state": "reviewed_reference",
+        "provincial_decision": {
+          "id": "P-019",
+          "owner": "fixture-province-owner",
+          "version": "r2",
+          "region": "Region-A",
+          "effective_on": "2027-04-01",
+          "status": "recorded_fixture"
+        },
+        "municipal_execution": "unknown",
+        "unresolved_question": "Independent municipal execution evidence not accepted.",
+        "native_effect": false,
+        "authorization_granted": false
+      },
+      "observed": {
+        "state": "reviewed_reference",
+        "provincial_decision": {
+          "id": "P-019",
+          "owner": "fixture-province-owner",
+          "version": "r2",
+          "region": "Region-A",
+          "effective_on": "2027-04-01",
+          "status": "recorded_fixture"
+        },
+        "municipal_execution": "unknown",
+        "unresolved_question": "Independent municipal execution evidence not accepted.",
+        "native_effect": false,
+        "authorization_granted": false
+      }
+    },
+    {
+      "id": "wrong-project-receipt",
+      "input": {
+        "requester_scope": "programme-region-a",
+        "requester_region": "Region-A",
+        "permission": "fixture_allow",
+        "revoked": false,
+        "recipient_accepts": true,
+        "review_date": "2027-04-02",
+        "source_kind": "decision",
+        "source_owner": "fixture-province-owner",
+        "source_version": "r2",
+        "source_status": "current",
+        "current_version": "r2",
+        "effective_on": "2027-04-01",
+        "source_reviewed": true,
+        "project_version": "r1",
+        "receipt": {
+          "owner": "fixture-municipality-owner",
+          "project": "M-020",
+          "project_version": "r1",
+          "programme": "P-019",
+          "programme_version": "r2",
+          "region": "Region-A",
+          "accepted": true,
+          "result": "execution_documented_fixture"
+        },
+        "private_payload": false
+      },
+      "expected": {
+        "state": "reviewed_reference",
+        "provincial_decision": {
+          "id": "P-019",
+          "owner": "fixture-province-owner",
+          "version": "r2",
+          "region": "Region-A",
+          "effective_on": "2027-04-01",
+          "status": "recorded_fixture"
+        },
+        "municipal_execution": "unknown",
+        "unresolved_question": "Independent municipal execution evidence not accepted.",
+        "native_effect": false,
+        "authorization_granted": false
+      },
+      "observed": {
+        "state": "reviewed_reference",
+        "provincial_decision": {
+          "id": "P-019",
+          "owner": "fixture-province-owner",
+          "version": "r2",
+          "region": "Region-A",
+          "effective_on": "2027-04-01",
+          "status": "recorded_fixture"
+        },
+        "municipal_execution": "unknown",
+        "unresolved_question": "Independent municipal execution evidence not accepted.",
+        "native_effect": false,
+        "authorization_granted": false
+      }
+    },
+    {
+      "id": "wrong-project-version",
+      "input": {
+        "requester_scope": "programme-region-a",
+        "requester_region": "Region-A",
+        "permission": "fixture_allow",
+        "revoked": false,
+        "recipient_accepts": true,
+        "review_date": "2027-04-02",
+        "source_kind": "decision",
+        "source_owner": "fixture-province-owner",
+        "source_version": "r2",
+        "source_status": "current",
+        "current_version": "r2",
+        "effective_on": "2027-04-01",
+        "source_reviewed": true,
+        "project_version": "r1",
+        "receipt": {
+          "owner": "fixture-municipality-owner",
+          "project": "M-019",
+          "project_version": "r0",
+          "programme": "P-019",
+          "programme_version": "r2",
+          "region": "Region-A",
+          "accepted": true,
+          "result": "execution_documented_fixture"
+        },
+        "private_payload": false
+      },
+      "expected": {
+        "state": "reviewed_reference",
+        "provincial_decision": {
+          "id": "P-019",
+          "owner": "fixture-province-owner",
+          "version": "r2",
+          "region": "Region-A",
+          "effective_on": "2027-04-01",
+          "status": "recorded_fixture"
+        },
+        "municipal_execution": "unknown",
+        "unresolved_question": "Independent municipal execution evidence not accepted.",
+        "native_effect": false,
+        "authorization_granted": false
+      },
+      "observed": {
+        "state": "reviewed_reference",
+        "provincial_decision": {
+          "id": "P-019",
+          "owner": "fixture-province-owner",
+          "version": "r2",
+          "region": "Region-A",
+          "effective_on": "2027-04-01",
+          "status": "recorded_fixture"
+        },
+        "municipal_execution": "unknown",
+        "unresolved_question": "Independent municipal execution evidence not accepted.",
+        "native_effect": false,
+        "authorization_granted": false
+      }
+    },
+    {
+      "id": "municipal-receipt-unaccepted",
+      "input": {
+        "requester_scope": "programme-region-a",
+        "requester_region": "Region-A",
+        "permission": "fixture_allow",
+        "revoked": false,
+        "recipient_accepts": true,
+        "review_date": "2027-04-02",
+        "source_kind": "decision",
+        "source_owner": "fixture-province-owner",
+        "source_version": "r2",
+        "source_status": "current",
+        "current_version": "r2",
+        "effective_on": "2027-04-01",
+        "source_reviewed": true,
+        "project_version": "r1",
+        "receipt": {
+          "owner": "fixture-municipality-owner",
+          "project": "M-019",
+          "project_version": "r1",
+          "programme": "P-019",
+          "programme_version": "r2",
+          "region": "Region-A",
+          "accepted": false,
+          "result": "execution_documented_fixture"
+        },
+        "private_payload": false
+      },
+      "expected": {
+        "state": "reviewed_reference",
+        "provincial_decision": {
+          "id": "P-019",
+          "owner": "fixture-province-owner",
+          "version": "r2",
+          "region": "Region-A",
+          "effective_on": "2027-04-01",
+          "status": "recorded_fixture"
+        },
+        "municipal_execution": "unknown",
+        "unresolved_question": "Independent municipal execution evidence not accepted.",
+        "native_effect": false,
+        "authorization_granted": false
+      },
+      "observed": {
+        "state": "reviewed_reference",
+        "provincial_decision": {
+          "id": "P-019",
+          "owner": "fixture-province-owner",
+          "version": "r2",
+          "region": "Region-A",
+          "effective_on": "2027-04-01",
+          "status": "recorded_fixture"
+        },
+        "municipal_execution": "unknown",
+        "unresolved_question": "Independent municipal execution evidence not accepted.",
+        "native_effect": false,
+        "authorization_granted": false
+      }
+    },
+    {
+      "id": "wrong-receipt-region",
+      "input": {
+        "requester_scope": "programme-region-a",
+        "requester_region": "Region-A",
+        "permission": "fixture_allow",
+        "revoked": false,
+        "recipient_accepts": true,
+        "review_date": "2027-04-02",
+        "source_kind": "decision",
+        "source_owner": "fixture-province-owner",
+        "source_version": "r2",
+        "source_status": "current",
+        "current_version": "r2",
+        "effective_on": "2027-04-01",
+        "source_reviewed": true,
+        "project_version": "r1",
+        "receipt": {
+          "owner": "fixture-municipality-owner",
+          "project": "M-019",
+          "project_version": "r1",
+          "programme": "P-019",
+          "programme_version": "r2",
+          "region": "Region-B",
+          "accepted": true,
+          "result": "execution_documented_fixture"
+        },
+        "private_payload": false
+      },
+      "expected": {
+        "state": "reviewed_reference",
+        "provincial_decision": {
+          "id": "P-019",
+          "owner": "fixture-province-owner",
+          "version": "r2",
+          "region": "Region-A",
+          "effective_on": "2027-04-01",
+          "status": "recorded_fixture"
+        },
+        "municipal_execution": "unknown",
+        "unresolved_question": "Independent municipal execution evidence not accepted.",
+        "native_effect": false,
+        "authorization_granted": false
+      },
+      "observed": {
+        "state": "reviewed_reference",
+        "provincial_decision": {
+          "id": "P-019",
+          "owner": "fixture-province-owner",
+          "version": "r2",
+          "region": "Region-A",
+          "effective_on": "2027-04-01",
+          "status": "recorded_fixture"
+        },
+        "municipal_execution": "unknown",
+        "unresolved_question": "Independent municipal execution evidence not accepted.",
+        "native_effect": false,
+        "authorization_granted": false
+      }
+    },
+    {
+      "id": "accepted-municipal-receipt",
+      "input": {
+        "requester_scope": "programme-region-a",
+        "requester_region": "Region-A",
+        "permission": "fixture_allow",
+        "revoked": false,
+        "recipient_accepts": true,
+        "review_date": "2027-04-02",
+        "source_kind": "decision",
+        "source_owner": "fixture-province-owner",
+        "source_version": "r2",
+        "source_status": "current",
+        "current_version": "r2",
+        "effective_on": "2027-04-01",
+        "source_reviewed": true,
+        "project_version": "r1",
+        "receipt": {
+          "owner": "fixture-municipality-owner",
+          "project": "M-019",
+          "project_version": "r1",
+          "programme": "P-019",
+          "programme_version": "r2",
+          "region": "Region-A",
+          "accepted": true,
+          "result": "execution_documented_fixture"
+        },
+        "private_payload": false
+      },
+      "expected": {
+        "state": "reviewed_reference",
+        "provincial_decision": {
+          "id": "P-019",
+          "owner": "fixture-province-owner",
+          "version": "r2",
+          "region": "Region-A",
+          "effective_on": "2027-04-01",
+          "status": "recorded_fixture"
+        },
+        "municipal_execution": "execution_documented_fixture",
+        "unresolved_question": null,
+        "native_effect": false,
+        "authorization_granted": false
+      },
+      "observed": {
+        "state": "reviewed_reference",
+        "provincial_decision": {
+          "id": "P-019",
+          "owner": "fixture-province-owner",
+          "version": "r2",
+          "region": "Region-A",
+          "effective_on": "2027-04-01",
+          "status": "recorded_fixture"
+        },
+        "municipal_execution": "execution_documented_fixture",
+        "unresolved_question": null,
+        "native_effect": false,
+        "authorization_granted": false
+      }
+    },
+    {
+      "id": "corrected-effective-date",
+      "input": {
+        "requester_scope": "programme-region-a",
+        "requester_region": "Region-A",
+        "permission": "fixture_allow",
+        "revoked": false,
+        "recipient_accepts": true,
+        "review_date": "2027-04-02",
+        "source_kind": "decision",
+        "source_owner": "fixture-province-owner",
+        "source_version": "r3",
+        "source_status": "current",
+        "current_version": "r3",
+        "effective_on": "2027-05-01",
+        "source_reviewed": true,
+        "project_version": "r1",
+        "receipt": null,
+        "private_payload": false
+      },
+      "expected": {
+        "state": "not_yet_effective",
+        "provincial_decision": {
+          "id": "P-019",
+          "owner": "fixture-province-owner",
+          "version": "r3",
+          "region": "Region-A",
+          "effective_on": "2027-05-01",
+          "status": "future_fixture"
+        },
+        "municipal_execution": "unknown",
+        "unresolved_question": "Independent municipal execution evidence not accepted.",
+        "native_effect": false,
+        "authorization_granted": false
+      },
+      "observed": {
+        "state": "not_yet_effective",
+        "provincial_decision": {
+          "id": "P-019",
+          "owner": "fixture-province-owner",
+          "version": "r3",
+          "region": "Region-A",
+          "effective_on": "2027-05-01",
+          "status": "future_fixture"
+        },
+        "municipal_execution": "unknown",
+        "unresolved_question": "Independent municipal execution evidence not accepted.",
+        "native_effect": false,
+        "authorization_granted": false
+      }
+    },
+    {
+      "id": "old-project-receipt-after-correction",
+      "input": {
+        "requester_scope": "programme-region-a",
+        "requester_region": "Region-A",
+        "permission": "fixture_allow",
+        "revoked": false,
+        "recipient_accepts": true,
+        "review_date": "2027-04-02",
+        "source_kind": "decision",
+        "source_owner": "fixture-province-owner",
+        "source_version": "r3",
+        "source_status": "current",
+        "current_version": "r3",
+        "effective_on": "2027-04-01",
+        "source_reviewed": true,
+        "project_version": "r1",
+        "receipt": {
+          "owner": "fixture-municipality-owner",
+          "project": "M-019",
+          "project_version": "r1",
+          "programme": "P-019",
+          "programme_version": "r2",
+          "region": "Region-A",
+          "accepted": true,
+          "result": "execution_documented_fixture"
+        },
+        "private_payload": false
+      },
+      "expected": {
+        "state": "reviewed_reference",
+        "provincial_decision": {
+          "id": "P-019",
+          "owner": "fixture-province-owner",
+          "version": "r3",
+          "region": "Region-A",
+          "effective_on": "2027-04-01",
+          "status": "recorded_fixture"
+        },
+        "municipal_execution": "unknown",
+        "unresolved_question": "Independent municipal execution evidence not accepted.",
+        "native_effect": false,
+        "authorization_granted": false
+      },
+      "observed": {
+        "state": "reviewed_reference",
+        "provincial_decision": {
+          "id": "P-019",
+          "owner": "fixture-province-owner",
+          "version": "r3",
+          "region": "Region-A",
+          "effective_on": "2027-04-01",
+          "status": "recorded_fixture"
+        },
+        "municipal_execution": "unknown",
+        "unresolved_question": "Independent municipal execution evidence not accepted.",
+        "native_effect": false,
+        "authorization_granted": false
+      }
+    }
+  ]
+}

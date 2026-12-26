@@ -4,7 +4,7 @@
   "version": "0.1.0",
   "status": "candidate_design_only",
   "title": "Media, research, library and cultural institutions",
-  "description": "Source-aware journalism, research, documentary preservation, learning and cultural events. Fictional environment design with independent local owners and versioned evidence boundaries.",
+  "description": "Four independent information and culture work boundaries with scoped fictional evidence, correction and rights review; no native activation.",
   "upstream_sha256": "b5185c6e79050a05210c9f7508c788d7708b186d7a8decb2b765a561a3228a8f",
   "source_refs": [
     "world:koali-scenario-mosaic/ksm-news-evidence",
@@ -12,69 +12,95 @@
     "world:unesco/unesco-culture-heritage",
     "workflow:W081",
     "workflow:W082",
-    "workflow:W086",
-    "workflow:W088",
-    "workflow:W096",
-    "workflow:W097",
     "workflow:W083",
-    "workflow:W087",
     "workflow:W084",
     "workflow:W085",
-    "pattern:M03",
-    "pattern:M22",
-    "pattern:M38",
-    "pattern:M33",
-    "pattern:M26",
-    "pattern:M42",
-    "pattern:M39",
-    "pattern:M14",
-    "pattern:M58"
+    "workflow:W086",
+    "workflow:W087",
+    "workflow:W088",
+    "workflow:W096",
+    "workflow:W097"
   ],
   "source_records": [],
   "models": [
     {
       "id": "editorial-workflow",
       "title": "Editorial workflow",
-      "summary": "Independent work boundary for editorial claim. Review a fictional scoped change; private source content stays with its owner. Old count excluded from current summary but history retained.",
+      "summary": "Editorial owner reviews scoped claims and corrections; original issues remain history, source permissions separate from content integrity.",
       "facets": {
         "spheres": [
-          "professional",
-          "institutional"
+          "institutional",
+          "civic"
         ],
         "scales": [
-          "organization"
+          "institution",
+          "community"
         ],
         "domains": [
-          "editorial-workflow",
-          "services-information-culture"
+          "journalism",
+          "corrections"
         ],
         "capabilities": [
-          "coordinate",
-          "verify",
-          "correct",
-          "follow"
+          "source comparison",
+          "editorial review",
+          "correction tracing"
         ]
       },
       "roles": [
         {
-          "id": "w081",
+          "id": "journalist",
           "title": "Journalist",
           "workflow_refs": [
             "workflow:W081"
           ]
         },
         {
-          "id": "w082",
+          "id": "box-office",
+          "title": "Box office manager (W081 collaborator)",
+          "workflow_refs": [
+            "workflow:W081"
+          ]
+        },
+        {
+          "id": "copy-editor",
+          "title": "Copy editor (W081 collaborator)",
+          "workflow_refs": [
+            "workflow:W081"
+          ]
+        },
+        {
+          "id": "editor",
           "title": "News editor",
           "workflow_refs": [
             "workflow:W082"
           ]
         },
         {
-          "id": "w086",
-          "title": "Spectator",
+          "id": "web",
+          "title": "Web producer (W082 collaborator)",
           "workflow_refs": [
-            "workflow:W086"
+            "workflow:W082"
+          ]
+        },
+        {
+          "id": "newsletter",
+          "title": "Newsletter producer (W082 collaborator)",
+          "workflow_refs": [
+            "workflow:W082"
+          ]
+        },
+        {
+          "id": "witness",
+          "title": "Reader and witness",
+          "workflow_refs": [
+            "workflow:W083"
+          ]
+        },
+        {
+          "id": "reporter",
+          "title": "Local reporter (W083 collaborator)",
+          "workflow_refs": [
+            "workflow:W083"
           ]
         }
       ],
@@ -84,110 +110,238 @@
         "world:unesco/unesco-culture-heritage",
         "workflow:W081",
         "workflow:W082",
-        "workflow:W086",
-        "pattern:M03",
+        "workflow:W083",
+        "pattern:M04",
         "pattern:M22",
-        "pattern:M38",
+        "pattern:M17",
+        "pattern:M23",
         "pattern:M33",
-        "pattern:M26",
-        "pattern:M42",
-        "pattern:M39",
+        "pattern:M48",
+        "pattern:M18",
+        "pattern:M47",
+        "pattern:M54",
+        "pattern:M38",
+        "pattern:M40",
         "pattern:M14",
-        "pattern:M58"
+        "pattern:M42",
+        "pattern:M52"
       ],
       "dossiers": [
         {
-          "id": "work-record",
-          "title": "Editorial claim",
+          "id": "claim-correction",
+          "title": "Versioned claim and channel correction",
           "classification": "fictional",
-          "scope": "editorial-claim-a/editorial-workflow",
-          "question": "What does the revision change in the editorial claim, who may accept its scoped outcome, and what remains private?",
-          "source_refs": [],
+          "scope": "context-local/editorial-workflow/claim-correction",
+          "question": "What unit, edition, evidence scope and authorizing review are needed before correction? Which earlier claim remains historical?",
           "freshness": "not_applicable",
-          "review_on": null
+          "review_on": null,
+          "source_refs": []
+        },
+        {
+          "id": "private-witness",
+          "title": "Restricted witness ticket",
+          "classification": "fictional",
+          "scope": "context-local/editorial-workflow/private-witness",
+          "question": "Which public stop location is verified and which details/quote rights stay private? Missing source is unknown, not contradiction.",
+          "freshness": "not_applicable",
+          "review_on": null,
+          "source_refs": []
         }
       ],
       "scenarios": [
         {
-          "id": "revision-rehearsal",
-          "title": "Review and revise editorial claim",
+          "id": "count-correction",
+          "title": "Correct reported gate count and issue separate follow-up",
           "classification": "fictional_simulation",
-          "trigger": "Fictional revision notification: fictional count 18 corrected to 16 with evidence version.",
-          "outcome": "One candidate receipt for editorial claim revision r2 is accepted within editorial-claim-a/editorial-workflow after review or remains explicitly held. Revision r1 is historical; no native effect.",
+          "trigger": "Fictional earlier issue reported 18 admissions; source review separates two pre-opening test scans.",
+          "outcome": "Candidate r2 says 16 admissions on 12 distinct tickets, not headcount; earlier authorized r1 claim preserved as historical, newsletter original intact; page and correction receipt linked; zero quotes.",
           "steps": [
             {
-              "id": "scope-record",
-              "role": "w081",
-              "pattern_ref": "pattern:M03",
+              "id": "pin-claim",
+              "role": "journalist",
+              "pattern_ref": "pattern:M04",
               "needs": [],
-              "action": "Specify the editorial claim for editorial-claim-a, baseline revision r1, audience and accepting role. Require local owner mandate check.",
-              "proof": "editorial-workflow/scope-r1: artifact=editorial claim, owner-role=w081, audience=editorial-claim-a, revision=r1",
-              "scope": "editorial-claim-a/editorial-workflow"
+              "action": "Pin earlier published fixture r1 with exact unit, date and digest; retain authorized historical version.",
+              "proof": "Original claim r1: 18 reported admissions; issue-01 history authorization scoped to review audience.",
+              "scope": "context-local/editorial-workflow"
             },
             {
-              "id": "review-source",
-              "role": "w082",
-              "pattern_ref": "pattern:M38",
-              "needs": [
-                "scope-record"
-              ],
-              "action": "Compare candidate revision r2 (fictional count 18 corrected to 16 with evidence version) with the r1 scope and source identity; preserve unresolved uncertainties.",
-              "proof": "editorial-workflow/source-check-r2: scope match or hold; source version r2; reviewer=w082",
-              "scope": "editorial-claim-a/editorial-workflow"
-            },
-            {
-              "id": "record-impact",
-              "role": "w081",
+              "id": "source-tally",
+              "role": "box-office",
               "pattern_ref": "pattern:M22",
               "needs": [
-                "scope-record"
+                "pin-claim"
               ],
-              "action": "Record what changes in editorial claim and which other records it affects. Restrict restricted source communication and contributor notes to the local record owner.",
-              "proof": "editorial-workflow/impact-r2: change, dependency impact, r1 history, restricted fields excluded from transfer",
-              "scope": "editorial-claim-a/editorial-workflow"
+              "action": "Receive accepted research r2 receipt with unit and exclusions; check custody reference, scope, exact source digest and producer authorization.",
+              "proof": "Research receipt 16 admissions, 12 distinct tickets, 2 test rows excluded; no raw ticket identities.",
+              "scope": "context-local/editorial-workflow"
             },
             {
-              "id": "input-w086",
-              "role": "w086",
-              "pattern_ref": "pattern:M22",
+              "id": "witness-check",
+              "role": "journalist",
+              "pattern_ref": "pattern:M17",
               "needs": [
-                "scope-record"
+                "pin-claim"
               ],
-              "action": "Contribute an independent spectator-perspective note on the editorial claim; no role grants inferred.",
-              "proof": "editorial-workflow/input-w086-r2: attributed scoped contribution or not-applicable response",
-              "scope": "editorial-claim-a/editorial-workflow"
+              "action": "Review anonymous re-entry observation separately; no quote consent, so no quote or identity.",
+              "proof": "Restricted witness note retained; quote_permission=false; publish no quotation.",
+              "scope": "context-local/editorial-workflow"
             },
             {
-              "id": "review-decision",
-              "role": "w082",
+              "id": "draft",
+              "role": "journalist",
+              "pattern_ref": "pattern:M23",
+              "needs": [
+                "source-tally",
+                "witness-check"
+              ],
+              "action": "Prepare dated r2 correction, unit labels and unknown headcount; keep old claim historical, never rewrite mailed original.",
+              "proof": "r2 correction cites source aggregate receipt and r1; zero quotes.",
+              "scope": "context-local/editorial-workflow"
+            },
+            {
+              "id": "copy-review",
+              "role": "copy-editor",
               "pattern_ref": "pattern:M33",
               "needs": [
-                "review-source",
-                "record-impact",
-                "input-w086"
+                "draft"
               ],
-              "action": "Review the combined editorial claim evidence. If uncertainty persists, record the hold: old count excluded from current summary but history retained. Do not silently authorize.",
-              "proof": "editorial-workflow/review-r2: candidate accepted for scoped planning or held; reviewer role and reason",
-              "scope": "editorial-claim-a/editorial-workflow"
+              "action": "Independently verify 18=16+2, 12 distinct tickets not people, evidence scope/version and allowed public fields.",
+              "proof": "Review r2 accepts exact draft digest in fiction; no actual editorial approval.",
+              "scope": "context-local/editorial-workflow"
             },
             {
-              "id": "accept-receipt",
-              "role": "w081",
-              "pattern_ref": "pattern:M26",
+              "id": "page",
+              "role": "web",
+              "pattern_ref": "pattern:M48",
               "needs": [
-                "review-decision"
+                "copy-review"
               ],
-              "action": "If locally accepted, acknowledge exact editorial claim revision r2. Proposed handoff excludes restricted source communication and contributor notes. Otherwise leave pending until correction and explicit acceptance.",
-              "proof": "editorial-workflow/receipt-r2: simulation scope, revision, review and status; not native approval",
-              "scope": "editorial-claim-a/editorial-workflow"
+              "action": "Prepare corrected public page and listing at stable fictional article reference; retain r1 as superseded authorized history.",
+              "proof": "Page/listing candidate r2 receipt, 09:10; r1 preserved.",
+              "scope": "context-local/editorial-workflow"
+            },
+            {
+              "id": "mail-draft",
+              "role": "newsletter",
+              "pattern_ref": "pattern:M18",
+              "needs": [
+                "copy-review"
+              ],
+              "action": "Draft separate follow-up referring to issue-01 and r2; leave mailing-service contacts private.",
+              "proof": "Correction draft r2, original issue unchanged, no list identities.",
+              "scope": "context-local/editorial-workflow"
+            },
+            {
+              "id": "mail",
+              "role": "newsletter",
+              "pattern_ref": "pattern:M47",
+              "needs": [
+                "page",
+                "mail-draft"
+              ],
+              "action": "Acknowledge separate fictional correction after page candidate review, never send actual mail.",
+              "proof": "Fixture-only test inbox receipt r2, 09:13.",
+              "scope": "context-local/editorial-workflow"
+            },
+            {
+              "id": "check",
+              "role": "editor",
+              "pattern_ref": "pattern:M54",
+              "needs": [
+                "mail"
+              ],
+              "action": "Verify page/listing and test inbox share r2 evidence, inspect historical link only in authorized view.",
+              "proof": "Candidate verified 09:14 after evidence confirmation 09:00; no r1 current copy.",
+              "scope": "context-local/editorial-workflow"
             }
           ],
           "interruption": {
-            "before": "review-decision",
-            "owner": "w082",
-            "condition": "old count excluded from current summary but history retained",
-            "recovery": "Hold editorial claim in the affected scope; request the owner check, correct with a successor version if needed, and require new review and acceptance. Other scopes remain unchanged.",
-            "proof": "editorial-workflow/exception: scope, prior/revised version, discrepancy, correction evidence and review status"
+            "before": "draft",
+            "owner": "box-office",
+            "condition": "Initial export includes two test scans.",
+            "recovery": "Hold draft, independently retain witness check, obtain updated custody and research receipt that accounts for each excluded row; re-review fresh r2.",
+            "proof": "r1 raw immutable, r2 reviewed aggregate 16/12 with 2 exclusions; approval only for exact r2."
+          }
+        },
+        {
+          "id": "private-witness",
+          "title": "Private witness correction of stop location",
+          "classification": "fictional_simulation",
+          "trigger": "Fictional article says stop moved with bench; rider requests private reply.",
+          "outcome": "Exact public stop B-17 eastbound remains at Lantern Square; only stop and public location in candidate, original ticket gets private acknowledgement.",
+          "steps": [
+            {
+              "id": "report",
+              "role": "witness",
+              "pattern_ref": "pattern:M40",
+              "needs": [],
+              "action": "Flag sentence and record private ticket.",
+              "proof": "Ticket W-01 with stop B-17 candidate and one fictional contact token.",
+              "scope": "context-local/editorial-workflow"
+            },
+            {
+              "id": "rights",
+              "role": "witness",
+              "pattern_ref": "pattern:M14",
+              "needs": [
+                "report"
+              ],
+              "action": "Choose private reply; decline public use of account or name.",
+              "proof": "Ticket-only permission, quote=false.",
+              "scope": "context-local/editorial-workflow"
+            },
+            {
+              "id": "check-stop",
+              "role": "reporter",
+              "pattern_ref": "pattern:M38",
+              "needs": [
+                "rights"
+              ],
+              "action": "Check authorized transit-register fixture and direction.",
+              "proof": "Version r2, B-17 eastbound Lantern Square verified; bench is separate.",
+              "scope": "context-local/editorial-workflow"
+            },
+            {
+              "id": "revise",
+              "role": "reporter",
+              "pattern_ref": "pattern:M42",
+              "needs": [
+                "check-stop"
+              ],
+              "action": "Write minimal corrected location, not witness words.",
+              "proof": "Public projection B-17/east/Lantern Square only.",
+              "scope": "context-local/editorial-workflow"
+            },
+            {
+              "id": "reply",
+              "role": "editor",
+              "pattern_ref": "pattern:M52",
+              "needs": [
+                "revise"
+              ],
+              "action": "Accept correction candidate and use original private ticket, no new contact request.",
+              "proof": "Candidate revision links opaque ticket response, not contact token.",
+              "scope": "context-local/editorial-workflow"
+            },
+            {
+              "id": "verify",
+              "role": "witness",
+              "pattern_ref": "pattern:M54",
+              "needs": [
+                "reply"
+              ],
+              "action": "Check public wording and receipt without exposing identity.",
+              "proof": "Once-disclosed reply channel; public fields only.",
+              "scope": "context-local/editorial-workflow"
+            }
+          ],
+          "interruption": {
+            "before": "check-stop",
+            "owner": "witness",
+            "condition": "Both directions share the street name.",
+            "recovery": "Add public landmark and direction to private ticket, compare register version; no second contact disclosure.",
+            "proof": "B-17 eastbound unique; opposite B-18 rejected."
           }
         }
       ]
@@ -195,46 +349,74 @@
     {
       "id": "research-evidence",
       "title": "Research evidence",
-      "summary": "Independent work boundary for research evidence. Review a fictional scoped change; private source content stays with its owner. Old count excluded from current summary but history retained.",
+      "summary": "Versioned measurement and independent replication; source custody stays elsewhere. Analysts form candidate results rather than canonical truth.",
       "facets": {
         "spheres": [
-          "professional",
-          "institutional"
+          "institutional",
+          "civic"
         ],
         "scales": [
-          "organization"
+          "institution",
+          "community"
         ],
         "domains": [
-          "research-evidence",
-          "services-information-culture"
+          "research",
+          "data analysis"
         ],
         "capabilities": [
-          "coordinate",
-          "verify",
-          "correct",
-          "follow"
+          "reconciliation",
+          "independent reproduction",
+          "uncertainty"
         ]
       },
       "roles": [
         {
-          "id": "w088",
-          "title": "Researcher",
-          "workflow_refs": [
-            "workflow:W088"
-          ]
-        },
-        {
-          "id": "w096",
+          "id": "analyst",
           "title": "Data analyst",
           "workflow_refs": [
             "workflow:W096"
           ]
         },
         {
-          "id": "w097",
-          "title": "Records officer",
+          "id": "depot",
+          "title": "Depot clerk (W096 collaborator; source producer analogy)",
           "workflow_refs": [
-            "workflow:W097"
+            "workflow:W096"
+          ]
+        },
+        {
+          "id": "dispatcher",
+          "title": "Relief dispatcher (W096 collaborator; exceptions analogy)",
+          "workflow_refs": [
+            "workflow:W096"
+          ]
+        },
+        {
+          "id": "planner",
+          "title": "Transit planner (W096 collaborator; independent count review analogy)",
+          "workflow_refs": [
+            "workflow:W096"
+          ]
+        },
+        {
+          "id": "researcher",
+          "title": "Researcher",
+          "workflow_refs": [
+            "workflow:W088"
+          ]
+        },
+        {
+          "id": "assistant",
+          "title": "Lab assistant (W088 collaborator)",
+          "workflow_refs": [
+            "workflow:W088"
+          ]
+        },
+        {
+          "id": "independent",
+          "title": "Independent researcher (W088 collaborator)",
+          "workflow_refs": [
+            "workflow:W088"
           ]
         }
       ],
@@ -242,112 +424,205 @@
         "world:koali-scenario-mosaic/ksm-news-evidence",
         "world:konvergence-koali/media-network",
         "world:unesco/unesco-culture-heritage",
-        "workflow:W088",
         "workflow:W096",
-        "workflow:W097",
+        "workflow:W088",
         "pattern:M03",
-        "pattern:M22",
         "pattern:M38",
-        "pattern:M33",
-        "pattern:M26",
-        "pattern:M42",
-        "pattern:M39",
-        "pattern:M14",
-        "pattern:M58"
+        "pattern:M22",
+        "pattern:M23",
+        "pattern:M21",
+        "pattern:M36",
+        "pattern:M04",
+        "pattern:M16",
+        "pattern:M17",
+        "pattern:M09",
+        "pattern:M57",
+        "pattern:M48",
+        "pattern:M56"
       ],
       "dossiers": [
         {
-          "id": "work-record",
-          "title": "Research evidence",
+          "id": "count-evidence",
+          "title": "Counting ledger and excluded rows",
           "classification": "fictional",
-          "scope": "editorial-claim-a/research-evidence",
-          "question": "What does the revision change in the research evidence, who may accept its scoped outcome, and what remains private?",
-          "source_refs": [],
+          "scope": "context-local/research-evidence/count-evidence",
+          "question": "Which source rows count as admissions, which are tests, and how does a reviewer independently reconcile every row?",
           "freshness": "not_applicable",
-          "review_on": null
+          "review_on": null,
+          "source_refs": []
+        },
+        {
+          "id": "replication",
+          "title": "Blinded geometry replication",
+          "classification": "fictional",
+          "scope": "context-local/research-evidence/replication",
+          "question": "Can the second lab reproduce both shapes from versioned placements without seeing expected counts?",
+          "freshness": "not_applicable",
+          "review_on": null,
+          "source_refs": []
         }
       ],
       "scenarios": [
         {
-          "id": "revision-rehearsal",
-          "title": "Review and revise research evidence",
+          "id": "count-reconciliation",
+          "title": "Reconcile gate export with test log",
           "classification": "fictional_simulation",
-          "trigger": "Fictional revision notification: fictional count 18 corrected to 16 with evidence version.",
-          "outcome": "One candidate receipt for research evidence revision r2 is accepted within editorial-claim-a/research-evidence after review or remains explicitly held. Revision r1 is historical; no native effect.",
+          "trigger": "Fictional source export has 18 scan rows with two pre-opening test entries; evidence custodian supplies scoped accepted source receipt.",
+          "outcome": "16 admissions, 12 distinct ticket tokens; two test rows retained as exclusions; independent tally and candidate evidence projection to editor.",
           "steps": [
             {
-              "id": "scope-record",
-              "role": "w088",
+              "id": "define",
+              "role": "analyst",
               "pattern_ref": "pattern:M03",
               "needs": [],
-              "action": "Specify the research evidence for editorial-claim-a, baseline revision r1, audience and accepting role. Require local owner mandate check.",
-              "proof": "research-evidence/scope-r1: artifact=research evidence, owner-role=w088, audience=editorial-claim-a, revision=r1",
-              "scope": "editorial-claim-a/research-evidence"
+              "action": "Define date/event, unit admissions per valid scan and separate distinct ticket tokens; do not infer visitors.",
+              "proof": "Scope north/claim-039, source version r2, definition admits re-entry.",
+              "scope": "context-local/research-evidence"
             },
             {
-              "id": "review-source",
-              "role": "w096",
+              "id": "source",
+              "role": "depot",
               "pattern_ref": "pattern:M38",
               "needs": [
-                "scope-record"
+                "define"
               ],
-              "action": "Compare candidate revision r2 (fictional count 18 corrected to 16 with evidence version) with the r1 scope and source identity; preserve unresolved uncertainties.",
-              "proof": "research-evidence/source-check-r2: scope match or hold; source version r2; reviewer=w096",
-              "scope": "editorial-claim-a/research-evidence"
+              "action": "Verify fictional source receipt scope/version/digest and register all 18 scan rows.",
+              "proof": "18 source rows pinned; acceptance of custody receipt only in fixture.",
+              "scope": "context-local/research-evidence"
             },
             {
-              "id": "record-impact",
-              "role": "w088",
+              "id": "test-log",
+              "role": "dispatcher",
               "pattern_ref": "pattern:M22",
               "needs": [
-                "scope-record"
+                "define"
               ],
-              "action": "Record what changes in research evidence and which other records it affects. Restrict restricted source communication and contributor notes to the local record owner.",
-              "proof": "research-evidence/impact-r2: change, dependency impact, r1 history, restricted fields excluded from transfer",
-              "scope": "editorial-claim-a/research-evidence"
+              "action": "Verify separate pre-opening test log marks rows s17 and s18.",
+              "proof": "Two excluded rows by exact IDs, log r2; independent branch.",
+              "scope": "context-local/research-evidence"
             },
             {
-              "id": "input-w097",
-              "role": "w097",
-              "pattern_ref": "pattern:M22",
+              "id": "match",
+              "role": "analyst",
+              "pattern_ref": "pattern:M23",
               "needs": [
-                "scope-record"
+                "source",
+                "test-log"
               ],
-              "action": "Contribute an independent records officer-perspective note on the research evidence; no role grants inferred.",
-              "proof": "research-evidence/input-w097-r2: attributed scoped contribution or not-applicable response",
-              "scope": "editorial-claim-a/research-evidence"
+              "action": "Join exact row IDs, reject unknown labels and missing rows, do not modify originals.",
+              "proof": "18 traced rows, two test exclusions; no duplicate row IDs.",
+              "scope": "context-local/research-evidence"
             },
             {
-              "id": "review-decision",
-              "role": "w096",
-              "pattern_ref": "pattern:M33",
+              "id": "calculate",
+              "role": "analyst",
+              "pattern_ref": "pattern:M21",
               "needs": [
-                "review-source",
-                "record-impact",
-                "input-w097"
+                "match"
               ],
-              "action": "Review the combined research evidence evidence. If uncertainty persists, record the hold: old count excluded from current summary but history retained. Do not silently authorize.",
-              "proof": "research-evidence/review-r2: candidate accepted for scoped planning or held; reviewer role and reason",
-              "scope": "editorial-claim-a/research-evidence"
+              "action": "Aggregate 16 valid scans and 12 distinct ticket tokens, keep exclusion trace.",
+              "proof": "Result r2 16/12; no headcount, zero quotations.",
+              "scope": "context-local/research-evidence"
             },
             {
-              "id": "accept-receipt",
-              "role": "w088",
-              "pattern_ref": "pattern:M26",
+              "id": "review",
+              "role": "planner",
+              "pattern_ref": "pattern:M36",
               "needs": [
-                "review-decision"
+                "calculate"
               ],
-              "action": "If locally accepted, acknowledge exact research evidence revision r2. Proposed handoff excludes restricted source communication and contributor notes. Otherwise leave pending until correction and explicit acceptance.",
-              "proof": "research-evidence/receipt-r2: simulation scope, revision, review and status; not native approval",
-              "scope": "editorial-claim-a/research-evidence"
+              "action": "Independently recompute from source/log and accept exact digest and aggregate only for same scope editorial review.",
+              "proof": "Fictional count receipt r2, 16+2=18, 12 distinct, reviewed at 09:00.",
+              "scope": "context-local/research-evidence"
             }
           ],
           "interruption": {
-            "before": "review-decision",
-            "owner": "w096",
-            "condition": "old count excluded from current summary but history retained",
-            "recovery": "Hold research evidence in the affected scope; request the owner check, correct with a successor version if needed, and require new review and acceptance. Other scopes remain unchanged.",
-            "proof": "research-evidence/exception: scope, prior/revised version, discrepancy, correction evidence and review status"
+            "before": "match",
+            "owner": "dispatcher",
+            "condition": "One test log entry initially has alias instead of row ID.",
+            "recovery": "Hold join; owner confirms alias s18 using source evidence, issue corrected log r2; source and unit definition stay intact.",
+            "proof": "Original log r1 historical, corrected exact s17/s18; no untraced rows."
+          }
+        },
+        {
+          "id": "geometry-replication",
+          "title": "Blindly reproduce exposed edges",
+          "classification": "fictional_simulation",
+          "trigger": "Fictional classroom claim that each tile shares one edge; two four-tile shapes use different placement.",
+          "outcome": "Independent review reports stair 10 edges, square 8 edges and square final placement violates one-edge rule. No priority claim.",
+          "steps": [
+            {
+              "id": "pin",
+              "role": "researcher",
+              "pattern_ref": "pattern:M16",
+              "needs": [],
+              "action": "Pin rule and coordinate convention revision.",
+              "proof": "Rule r2 each added tile shares exactly one full edge.",
+              "scope": "context-local/research-evidence"
+            },
+            {
+              "id": "stair",
+              "role": "researcher",
+              "pattern_ref": "pattern:M22",
+              "needs": [
+                "pin"
+              ],
+              "action": "Record four stair placements, omit answer from reviewer input.",
+              "proof": "[(0,0),(1,0),(1,1),(2,1)], credit A.",
+              "scope": "context-local/research-evidence"
+            },
+            {
+              "id": "square",
+              "role": "assistant",
+              "pattern_ref": "pattern:M17",
+              "needs": [
+                "pin"
+              ],
+              "action": "Record square placements independently.",
+              "proof": "[(0,0),(1,0),(0,1),(1,1)], credit B.",
+              "scope": "context-local/research-evidence"
+            },
+            {
+              "id": "packet",
+              "role": "researcher",
+              "pattern_ref": "pattern:M09",
+              "needs": [
+                "stair",
+                "square"
+              ],
+              "action": "Bundle placement lists, axes and credit; no expected counts.",
+              "proof": "Blind packet r2 with two shape lists.",
+              "scope": "context-local/research-evidence"
+            },
+            {
+              "id": "replicate",
+              "role": "independent",
+              "pattern_ref": "pattern:M57",
+              "needs": [
+                "packet"
+              ],
+              "action": "Reconstruct edges and identify fourth placement two shared edges.",
+              "proof": "Stair 10; square 8; final square excluded from one-edge rule.",
+              "scope": "context-local/research-evidence"
+            },
+            {
+              "id": "record",
+              "role": "researcher",
+              "pattern_ref": "pattern:M48",
+              "needs": [
+                "replicate"
+              ],
+              "action": "Compare independent result and attach qualified classroom example to exact rule revision.",
+              "proof": "Independent receipt r2, no priority or universal factual claim.",
+              "scope": "context-local/research-evidence"
+            }
+          ],
+          "interruption": {
+            "before": "replicate",
+            "owner": "researcher",
+            "condition": "Packet grid axes reversed and ambiguous.",
+            "recovery": "Hold independent run, clarify axes/placement order in r2 without answers, preserve credits and independent shape work.",
+            "proof": "Axis convention explicit, blind r2 packet accepted."
           }
         }
       ]
@@ -355,37 +630,65 @@
     {
       "id": "library-and-documentary-access",
       "title": "Library and documentary access",
-      "summary": "Independent work boundary for documentary lineage. Review a fictional scoped change; private source content stays with its owner. Old count excluded from current summary but history retained.",
+      "summary": "Custody, retrieval, permitted projections and supervised learning access; archive originals and drafts remain distinct from release decisions.",
       "facets": {
         "spheres": [
-          "professional",
-          "institutional"
+          "institutional",
+          "civic"
         ],
         "scales": [
-          "organization"
+          "institution",
+          "community"
         ],
         "domains": [
-          "library-and-documentary-access",
-          "services-information-culture"
+          "documentary preservation",
+          "library learning"
         ],
         "capabilities": [
-          "coordinate",
-          "verify",
-          "correct",
-          "follow"
+          "version custody",
+          "restricted retrieval",
+          "appointment planning"
         ]
       },
       "roles": [
         {
-          "id": "w083",
-          "title": "Reader and witness",
+          "id": "records",
+          "title": "Records officer",
           "workflow_refs": [
-            "workflow:W083"
+            "workflow:W097"
           ]
         },
         {
-          "id": "w087",
+          "id": "clerk",
+          "title": "Committee clerk (W097 collaborator)",
+          "workflow_refs": [
+            "workflow:W097"
+          ]
+        },
+        {
+          "id": "administrator",
+          "title": "Archive administrator (W097 collaborator)",
+          "workflow_refs": [
+            "workflow:W097"
+          ]
+        },
+        {
+          "id": "librarian",
           "title": "Librarian",
+          "workflow_refs": [
+            "workflow:W087"
+          ]
+        },
+        {
+          "id": "branch",
+          "title": "Branch assistant (W087 collaborator)",
+          "workflow_refs": [
+            "workflow:W087"
+          ]
+        },
+        {
+          "id": "volunteer",
+          "title": "Volunteer lead (W087 collaborator)",
           "workflow_refs": [
             "workflow:W087"
           ]
@@ -395,99 +698,195 @@
         "world:koali-scenario-mosaic/ksm-news-evidence",
         "world:konvergence-koali/media-network",
         "world:unesco/unesco-culture-heritage",
-        "workflow:W083",
+        "workflow:W097",
         "workflow:W087",
-        "pattern:M03",
-        "pattern:M22",
+        "pattern:M09",
         "pattern:M38",
-        "pattern:M33",
-        "pattern:M26",
-        "pattern:M42",
-        "pattern:M39",
         "pattern:M14",
-        "pattern:M58"
+        "pattern:M58",
+        "pattern:M49",
+        "pattern:M32",
+        "pattern:M51",
+        "pattern:M08",
+        "pattern:M10",
+        "pattern:M26",
+        "pattern:M30",
+        "pattern:M48",
+        "pattern:M34"
       ],
       "dossiers": [
         {
-          "id": "work-record",
-          "title": "Documentary lineage",
+          "id": "document-custody",
+          "title": "Source version, rights and review access",
           "classification": "fictional",
-          "scope": "editorial-claim-a/library-and-documentary-access",
-          "question": "What does the revision change in the documentary lineage, who may accept its scoped outcome, and what remains private?",
-          "source_refs": [],
+          "scope": "context-local/library-and-documentary-access/document-custody",
+          "question": "Which immutable original, accepted revision and historical view are permitted, and which drafts must not appear?",
           "freshness": "not_applicable",
-          "review_on": null
+          "review_on": null,
+          "source_refs": []
         }
       ],
       "scenarios": [
         {
-          "id": "revision-rehearsal",
-          "title": "Review and revise documentary lineage",
+          "id": "document-custody",
+          "title": "Preserve source revisions and authorized historical claim",
           "classification": "fictional_simulation",
-          "trigger": "Fictional revision notification: fictional count 18 corrected to 16 with evidence version.",
-          "outcome": "One candidate receipt for documentary lineage revision r2 is accepted within editorial-claim-a/library-and-documentary-access after review or remains explicitly held. Revision r1 is historical; no native effect.",
+          "trigger": "Fictional gate export r1 and corrected evidence r2 need separate custody; old bookmark points to draft comments.",
+          "outcome": "Custody accepts exact r2 source plus test log digest, preserves r1 as authorized history; ordinary reader sees approved aggregate pointer only; restricted reviewer can inspect originals.",
           "steps": [
             {
-              "id": "scope-record",
-              "role": "w083",
-              "pattern_ref": "pattern:M03",
+              "id": "register",
+              "role": "records",
+              "pattern_ref": "pattern:M09",
               "needs": [],
-              "action": "Specify the documentary lineage for editorial-claim-a, baseline revision r1, audience and accepting role. Require local owner mandate check.",
-              "proof": "library-and-documentary-access/scope-r1: artifact=documentary lineage, owner-role=w083, audience=editorial-claim-a, revision=r1",
-              "scope": "editorial-claim-a/library-and-documentary-access"
+              "action": "Register immutable raw export r1 and corrected source bundle r2 with distinct digests; retain old issue reference.",
+              "proof": "Two revision identities and exact hashes; no deletion.",
+              "scope": "context-local/library-and-documentary-access"
             },
             {
-              "id": "review-source",
-              "role": "w087",
+              "id": "approval",
+              "role": "clerk",
               "pattern_ref": "pattern:M38",
               "needs": [
-                "scope-record"
+                "register"
               ],
-              "action": "Compare candidate revision r2 (fictional count 18 corrected to 16 with evidence version) with the r1 scope and source identity; preserve unresolved uncertainties.",
-              "proof": "library-and-documentary-access/source-check-r2: scope match or hold; source version r2; reviewer=w087",
-              "scope": "editorial-claim-a/library-and-documentary-access"
+              "action": "Compare fictional producer review with r2 exact references; original claim r1 remains historical authorized to reviewer.",
+              "proof": "Review packet links r2 raw export/test log; r1 history authorization separate.",
+              "scope": "context-local/library-and-documentary-access"
             },
             {
-              "id": "record-impact",
-              "role": "w083",
-              "pattern_ref": "pattern:M22",
+              "id": "scope",
+              "role": "administrator",
+              "pattern_ref": "pattern:M14",
               "needs": [
-                "scope-record"
+                "register"
               ],
-              "action": "Record what changes in documentary lineage and which other records it affects. Restrict restricted source communication and contributor notes to the local record owner.",
-              "proof": "library-and-documentary-access/impact-r2: change, dependency impact, r1 history, restricted fields excluded from transfer",
-              "scope": "editorial-claim-a/library-and-documentary-access"
+              "action": "Test reviewer source view vs reader aggregate view, never infer rights from role label.",
+              "proof": "Reader sees pointer to current r2 aggregate, not raw files or draft comments.",
+              "scope": "context-local/library-and-documentary-access"
             },
             {
-              "id": "review-decision",
-              "role": "w087",
-              "pattern_ref": "pattern:M33",
+              "id": "file",
+              "role": "records",
+              "pattern_ref": "pattern:M58",
               "needs": [
-                "review-source",
-                "record-impact"
+                "approval",
+                "scope"
               ],
-              "action": "Review the combined documentary lineage evidence. If uncertainty persists, record the hold: old count excluded from current summary but history retained. Do not silently authorize.",
-              "proof": "library-and-documentary-access/review-r2: candidate accepted for scoped planning or held; reviewer role and reason",
-              "scope": "editorial-claim-a/library-and-documentary-access"
+              "action": "File r1 history and r2 accepted custody receipt with source digest, audience, purpose and permission fixture.",
+              "proof": "Custody receipt r2 scope north/claim-039; restricted r1 retained.",
+              "scope": "context-local/library-and-documentary-access"
             },
             {
-              "id": "accept-receipt",
-              "role": "w083",
-              "pattern_ref": "pattern:M26",
+              "id": "reader-view",
+              "role": "records",
+              "pattern_ref": "pattern:M49",
               "needs": [
-                "review-decision"
+                "file"
               ],
-              "action": "If locally accepted, acknowledge exact documentary lineage revision r2. Proposed handoff excludes restricted source communication and contributor notes. Otherwise leave pending until correction and explicit acceptance.",
-              "proof": "library-and-documentary-access/receipt-r2: simulation scope, revision, review and status; not native approval",
-              "scope": "editorial-claim-a/library-and-documentary-access"
+              "action": "Offer r2 candidate source reference to research reviewer only; public reader sees approved projection.",
+              "proof": "Scoped custody reference accepted by analyst, not global read.",
+              "scope": "context-local/library-and-documentary-access"
+            },
+            {
+              "id": "check-view",
+              "role": "clerk",
+              "pattern_ref": "pattern:M32",
+              "needs": [
+                "reader-view"
+              ],
+              "action": "Inspect allowed view and old link behavior; reject stale draft bookmark.",
+              "proof": "Current receipt r2 and authorized history; ordinary reader no draft link.",
+              "scope": "context-local/library-and-documentary-access"
             }
           ],
           "interruption": {
-            "before": "review-decision",
-            "owner": "w087",
-            "condition": "old count excluded from current summary but history retained",
-            "recovery": "Hold documentary lineage in the affected scope; request the owner check, correct with a successor version if needed, and require new review and acceptance. Other scopes remain unchanged.",
-            "proof": "library-and-documentary-access/exception: scope, prior/revised version, discrepancy, correction evidence and review status"
+            "before": "reader-view",
+            "owner": "administrator",
+            "condition": "Old bookmark opens restricted draft.",
+            "recovery": "Invalidate ordinary reader bookmark, retain original in reviewer-only history, test r2 reference and scoped access.",
+            "proof": "One current approved pointer; draft and historical raw records not in public view."
+          }
+        },
+        {
+          "id": "library-clinic",
+          "title": "Allocate staffed documentary-learning appointments",
+          "classification": "fictional_simulation",
+          "trigger": "Fictional reading-room document clinic offers two desks, one volunteer works two hours and another offered duplicate hour.",
+          "outcome": "Six half-hour appointments after confirmed distinct second volunteer; calendar exposes only times and broad clinic type.",
+          "steps": [
+            {
+              "id": "rules",
+              "role": "librarian",
+              "pattern_ref": "pattern:M08",
+              "needs": [],
+              "action": "Set half-hour per staffed desk, no double-bookings.",
+              "proof": "Clinic 10–12; 30-minute slots.",
+              "scope": "context-local/library-and-documentary-access"
+            },
+            {
+              "id": "desks",
+              "role": "branch",
+              "pattern_ref": "pattern:M10",
+              "needs": [
+                "rules"
+              ],
+              "action": "Confirm desk A two hours and desk B second hour.",
+              "proof": "Three desk hours, booking r1.",
+              "scope": "context-local/library-and-documentary-access"
+            },
+            {
+              "id": "offers",
+              "role": "volunteer",
+              "pattern_ref": "pattern:M26",
+              "needs": [
+                "rules"
+              ],
+              "action": "Confirm distinct volunteer availability r2; initial duplicate held.",
+              "proof": "V1 10–12; V2 11–12.",
+              "scope": "context-local/library-and-documentary-access"
+            },
+            {
+              "id": "roster",
+              "role": "librarian",
+              "pattern_ref": "pattern:M30",
+              "needs": [
+                "desks",
+                "offers"
+              ],
+              "action": "Pair distinct volunteers and desks by half-hour.",
+              "proof": "Six appointments with opaque private roster.",
+              "scope": "context-local/library-and-documentary-access"
+            },
+            {
+              "id": "trial",
+              "role": "librarian",
+              "pattern_ref": "pattern:M32",
+              "needs": [
+                "roster"
+              ],
+              "action": "Test concurrency 1,1,2,2.",
+              "proof": "No overlaps after recovery.",
+              "scope": "context-local/library-and-documentary-access"
+            },
+            {
+              "id": "calendar",
+              "role": "librarian",
+              "pattern_ref": "pattern:M48",
+              "needs": [
+                "trial"
+              ],
+              "action": "Prepare public times and broad type only, no actual publishing.",
+              "proof": "Six slots candidate r2; contacts excluded.",
+              "scope": "context-local/library-and-documentary-access"
+            }
+          ],
+          "interruption": {
+            "before": "roster",
+            "owner": "volunteer",
+            "condition": "Same volunteer offers second hour twice.",
+            "recovery": "Hold desk B slots until distinct volunteer accepts; independent desk availability unchanged.",
+            "proof": "V2 r2 accepted; four initial to six confirmed slots."
           }
         }
       ]
@@ -495,39 +894,89 @@
     {
       "id": "cultural-event-coordination",
       "title": "Cultural event coordination",
-      "summary": "Independent work boundary for event correction. Review a fictional scoped change; private source content stays with its owner. Old count excluded from current summary but history retained.",
+      "summary": "Culture programme and limited media permissions; room/performer coordination and excerpt review remain separate from editorial count evidence.",
       "facets": {
         "spheres": [
-          "professional",
-          "institutional"
+          "institutional",
+          "civic"
         ],
         "scales": [
-          "organization"
+          "institution",
+          "community"
         ],
         "domains": [
-          "cultural-event-coordination",
-          "services-information-culture"
+          "culture",
+          "events",
+          "documentary media"
         ],
         "capabilities": [
-          "coordinate",
-          "verify",
-          "correct",
-          "follow"
+          "venue revision",
+          "performer confirmation",
+          "consent review"
         ]
       },
       "roles": [
         {
-          "id": "w084",
+          "id": "coordinator",
+          "title": "Event coordinator",
+          "workflow_refs": [
+            "workflow:W085"
+          ]
+        },
+        {
+          "id": "attendant",
+          "title": "Hall attendant (W085 collaborator)",
+          "workflow_refs": [
+            "workflow:W085"
+          ]
+        },
+        {
+          "id": "quartet",
+          "title": "Quartet leader (W085 collaborator)",
+          "workflow_refs": [
+            "workflow:W085"
+          ]
+        },
+        {
+          "id": "greeter",
+          "title": "Courtyard greeter (W085 collaborator)",
+          "workflow_refs": [
+            "workflow:W085"
+          ]
+        },
+        {
+          "id": "artist",
           "title": "Artist",
           "workflow_refs": [
             "workflow:W084"
           ]
         },
         {
-          "id": "w085",
-          "title": "Event coordinator",
+          "id": "videographer",
+          "title": "Videographer (W084 collaborator)",
           "workflow_refs": [
-            "workflow:W085"
+            "workflow:W084"
+          ]
+        },
+        {
+          "id": "video-editor",
+          "title": "Video editor (W084 collaborator)",
+          "workflow_refs": [
+            "workflow:W084"
+          ]
+        },
+        {
+          "id": "spectator",
+          "title": "Spectator",
+          "workflow_refs": [
+            "workflow:W086"
+          ]
+        },
+        {
+          "id": "archivist",
+          "title": "Archivist (W086 collaborator)",
+          "workflow_refs": [
+            "workflow:W086"
           ]
         }
       ],
@@ -535,109 +984,203 @@
         "world:koali-scenario-mosaic/ksm-news-evidence",
         "world:konvergence-koali/media-network",
         "world:unesco/unesco-culture-heritage",
-        "workflow:W084",
         "workflow:W085",
+        "workflow:W084",
+        "workflow:W086",
+        "pattern:M06",
+        "pattern:M10",
+        "pattern:M13",
+        "pattern:M29",
+        "pattern:M47",
+        "pattern:M19",
         "pattern:M03",
-        "pattern:M22",
         "pattern:M38",
-        "pattern:M33",
-        "pattern:M26",
-        "pattern:M42",
-        "pattern:M39",
-        "pattern:M14",
-        "pattern:M58"
+        "pattern:M28",
+        "pattern:M20",
+        "pattern:M07",
+        "pattern:M32",
+        "pattern:M54",
+        "pattern:M41"
       ],
       "dossiers": [
         {
-          "id": "work-record",
-          "title": "Event correction",
+          "id": "event-release",
+          "title": "Event relocation and version-limited excerpt",
           "classification": "fictional",
-          "scope": "editorial-claim-a/cultural-event-coordination",
-          "question": "What does the revision change in the event correction, who may accept its scoped outcome, and what remains private?",
-          "source_refs": [],
+          "scope": "context-local/cultural-event-coordination/event-release",
+          "question": "Which venue confirmation and exact excerpt/credit/venue permissions match the current release? Which other content stays restricted?",
           "freshness": "not_applicable",
-          "review_on": null
-        },
-        {
-          "id": "exception-review",
-          "title": "Cultural event coordination: correction and exception record",
-          "classification": "fictional",
-          "scope": "editorial-claim-a/cultural-event-coordination",
-          "question": "What evidence permits recovery from this hold: old count excluded from current summary but history retained? Which prior version stays historical?",
-          "source_refs": [],
-          "freshness": "not_applicable",
-          "review_on": null
+          "review_on": null,
+          "source_refs": []
         }
       ],
       "scenarios": [
         {
-          "id": "revision-rehearsal",
-          "title": "Review and revise event correction",
+          "id": "cultural-relocation",
+          "title": "Move a reading-room music event and prepare a restricted contextual excerpt",
           "classification": "fictional_simulation",
-          "trigger": "Fictional revision notification: fictional count 18 corrected to 16 with evidence version.",
-          "outcome": "One candidate receipt for event correction revision r2 is accepted within editorial-claim-a/cultural-event-coordination after review or remains explicitly held. Revision r1 is historical; no native effect.",
+          "trigger": "Fictional courtyard unavailable; room offer and performer layout need confirmation. Artist and archive review short contextual excerpt for foyer only.",
+          "outcome": "Venue East Room r2 accepted in simulation; candidate signs and event notice match. Independently approved 12-second foyer cut r2 with credit, no autoplay, no public web consent.",
           "steps": [
             {
-              "id": "scope-record",
-              "role": "w084",
+              "id": "compare",
+              "role": "coordinator",
+              "pattern_ref": "pattern:M06",
+              "needs": [],
+              "action": "Compare 24 visitors, two accessible places and time 18–19 with indoor room.",
+              "proof": "Room B offer 30/3, adequate in fictional review.",
+              "scope": "context-local/cultural-event-coordination"
+            },
+            {
+              "id": "room",
+              "role": "attendant",
+              "pattern_ref": "pattern:M10",
+              "needs": [
+                "compare"
+              ],
+              "action": "Confirm booking, entrance and capacity separately.",
+              "proof": "Room B east door r2; 30/3; 18–19.",
+              "scope": "context-local/cultural-event-coordination"
+            },
+            {
+              "id": "performer",
+              "role": "quartet",
+              "pattern_ref": "pattern:M13",
+              "needs": [
+                "compare"
+              ],
+              "action": "Confirm layout and same room/time.",
+              "proof": "Quartet confirms room B r2.",
+              "scope": "context-local/cultural-event-coordination"
+            },
+            {
+              "id": "plan",
+              "role": "coordinator",
+              "pattern_ref": "pattern:M29",
+              "needs": [
+                "room",
+                "performer"
+              ],
+              "action": "Accept both scoped confirmations and assign greeter.",
+              "proof": "Move plan r2, room B east.",
+              "scope": "context-local/cultural-event-coordination"
+            },
+            {
+              "id": "notice",
+              "role": "coordinator",
+              "pattern_ref": "pattern:M47",
+              "needs": [
+                "plan"
+              ],
+              "action": "Prepare page and ticket-message candidate at r2, no contact release.",
+              "proof": "Both channels room B east r2.",
+              "scope": "context-local/cultural-event-coordination"
+            },
+            {
+              "id": "sign",
+              "role": "greeter",
+              "pattern_ref": "pattern:M19",
+              "needs": [
+                "plan"
+              ],
+              "action": "Inspect old arrow and prepare successor sign.",
+              "proof": "Poster r1 stale, r2 candidate.",
+              "scope": "context-local/cultural-event-coordination"
+            },
+            {
+              "id": "credit",
+              "role": "artist",
               "pattern_ref": "pattern:M03",
               "needs": [],
-              "action": "Specify the event correction for editorial-claim-a, baseline revision r1, audience and accepting role. Require local owner mandate check.",
-              "proof": "cultural-event-coordination/scope-r1: artifact=event correction, owner-role=w084, audience=editorial-claim-a, revision=r1",
-              "scope": "editorial-claim-a/cultural-event-coordination"
+              "action": "Specify contextual credit and foyer-only destination.",
+              "proof": "Fictional Artist A, foyer only.",
+              "scope": "context-local/cultural-event-coordination"
             },
             {
-              "id": "review-source",
-              "role": "w085",
+              "id": "source",
+              "role": "videographer",
               "pattern_ref": "pattern:M38",
               "needs": [
-                "scope-record"
+                "credit"
               ],
-              "action": "Compare candidate revision r2 (fictional count 18 corrected to 16 with evidence version) with the r1 scope and source identity; preserve unresolved uncertainties.",
-              "proof": "cultural-event-coordination/source-check-r2: scope match or hold; source version r2; reviewer=w085",
-              "scope": "editorial-claim-a/cultural-event-coordination"
+              "action": "Match original sequence and permission boundaries.",
+              "proof": "Context interval 10–22 seconds, source r1 private.",
+              "scope": "context-local/cultural-event-coordination"
             },
             {
-              "id": "record-impact",
-              "role": "w084",
-              "pattern_ref": "pattern:M22",
-              "needs": [
-                "scope-record"
-              ],
-              "action": "Record what changes in event correction and which other records it affects. Restrict restricted source communication and contributor notes to the local record owner.",
-              "proof": "cultural-event-coordination/impact-r2: change, dependency impact, r1 history, restricted fields excluded from transfer",
-              "scope": "editorial-claim-a/cultural-event-coordination"
+              "id": "interval",
+              "role": "spectator",
+              "pattern_ref": "pattern:M03",
+              "needs": [],
+              "action": "Propose standalone excerpt, no crowd or duet.",
+              "proof": "Requested interval 10–22 seconds.",
+              "scope": "context-local/cultural-event-coordination"
             },
             {
-              "id": "review-decision",
-              "role": "w085",
-              "pattern_ref": "pattern:M33",
+              "id": "permit",
+              "role": "archivist",
+              "pattern_ref": "pattern:M28",
               "needs": [
-                "review-source",
-                "record-impact"
+                "interval",
+                "source"
               ],
-              "action": "Review the combined event correction evidence. If uncertainty persists, record the hold: old count excluded from current summary but history retained. Do not silently authorize.",
-              "proof": "cultural-event-coordination/review-r2: candidate accepted for scoped planning or held; reviewer role and reason",
-              "scope": "editorial-claim-a/cultural-event-coordination"
+              "action": "Review exact permitted excerpt and contributors; no further access.",
+              "proof": "Archive fixture permits only 10–22 seconds foyer.",
+              "scope": "context-local/cultural-event-coordination"
             },
             {
-              "id": "accept-receipt",
-              "role": "w084",
-              "pattern_ref": "pattern:M26",
+              "id": "edit",
+              "role": "video-editor",
+              "pattern_ref": "pattern:M20",
               "needs": [
-                "review-decision"
+                "credit",
+                "permit"
               ],
-              "action": "If locally accepted, acknowledge exact event correction revision r2. Proposed handoff excludes restricted source communication and contributor notes. Otherwise leave pending until correction and explicit acceptance.",
-              "proof": "cultural-event-coordination/receipt-r2: simulation scope, revision, review and status; not native approval",
-              "scope": "editorial-claim-a/cultural-event-coordination"
+              "action": "Prepare 12-second contextual cut with accessible credit, no autoplay.",
+              "proof": "Cut r2 duration 12 seconds.",
+              "scope": "context-local/cultural-event-coordination"
+            },
+            {
+              "id": "consent",
+              "role": "artist",
+              "pattern_ref": "pattern:M07",
+              "needs": [
+                "edit"
+              ],
+              "action": "Confirm exact cut and venue scope, no wider permission.",
+              "proof": "Fictional consent r2 foyer-only.",
+              "scope": "context-local/cultural-event-coordination"
+            },
+            {
+              "id": "excerpt-check",
+              "role": "archivist",
+              "pattern_ref": "pattern:M32",
+              "needs": [
+                "consent"
+              ],
+              "action": "Check exact scope, isolated playback and zero outside agreed interval.",
+              "proof": "Candidate release reference r2, no original or live publish.",
+              "scope": "context-local/cultural-event-coordination"
+            },
+            {
+              "id": "verify",
+              "role": "coordinator",
+              "pattern_ref": "pattern:M54",
+              "needs": [
+                "notice",
+                "sign"
+              ],
+              "action": "Verify corrected poster and other channels match room B r2; independent excerpt review remains valid.",
+              "proof": "All three channels r2; no actual notices.",
+              "scope": "context-local/cultural-event-coordination"
             }
           ],
           "interruption": {
-            "before": "review-decision",
-            "owner": "w085",
-            "condition": "old count excluded from current summary but history retained",
-            "recovery": "Hold event correction in the affected scope; request the owner check, correct with a successor version if needed, and require new review and acceptance. Other scopes remain unchanged.",
-            "proof": "cultural-event-coordination/exception: scope, prior/revised version, discrepancy, correction evidence and review status"
+            "before": "verify",
+            "owner": "greeter",
+            "condition": "Old poster directs visitors toward courtyard.",
+            "recovery": "Hold final venue verification; replace poster with r2 East door, preserve page and performer approval and independent excerpt branch.",
+            "proof": "Poster r1 superseded; page/message/poster r2 match."
           }
         }
       ]
@@ -646,8 +1189,8 @@
   "recipes": [
     {
       "id": "lean-starter",
-      "title": "Lean starter — entry and review",
-      "summary": "Fictional local work composition; roles, owners and scope remain distinct; no access granted.",
+      "title": "Lean source-to-correction composition",
+      "summary": "Local design composition with separate owner records and candidate references only.",
       "worlds": [
         {
           "key": "editorial-workflow",
@@ -656,15 +1199,31 @@
         {
           "key": "research-evidence",
           "model": "research-evidence"
+        },
+        {
+          "key": "library-and-documentary-access",
+          "model": "library-and-documentary-access"
         }
       ],
       "default_world": "editorial-workflow",
       "relations": [
         {
           "from": "research-evidence",
-          "to": "editorial-workflow",
+          "to": "library-and-documentary-access",
+          "type": "depends_on",
+          "purpose": "Research requires current scoped documentary custody candidate receipt; no shared raw source grant."
+        },
+        {
+          "from": "editorial-workflow",
+          "to": "research-evidence",
+          "type": "depends_on",
+          "purpose": "Editorial review requires independent reviewed aggregate and exact version; no truth authority by receipt."
+        },
+        {
+          "from": "editorial-workflow",
+          "to": "library-and-documentary-access",
           "type": "references",
-          "purpose": "Research evidence refers to a proposed version-pinned Editorial workflow output after separate owner review; not a read grant."
+          "purpose": "Reference historical claim and current permitted evidence pointer; preserve independent custody."
         }
       ],
       "parameters": [
@@ -675,8 +1234,8 @@
     },
     {
       "id": "full-environment",
-      "title": "Full multi-role environment",
-      "summary": "Fictional local work composition; roles, owners and scope remain distinct; no access granted.",
+      "title": "Full media, research, library and culture composition",
+      "summary": "Local design composition with separate owner records and candidate references only.",
       "worlds": [
         {
           "key": "editorial-workflow",
@@ -699,21 +1258,33 @@
       "relations": [
         {
           "from": "research-evidence",
-          "to": "editorial-workflow",
-          "type": "references",
-          "purpose": "Research evidence refers to a proposed version-pinned Editorial workflow output after separate owner review; not a read grant."
+          "to": "library-and-documentary-access",
+          "type": "depends_on",
+          "purpose": "Research requires current scoped documentary custody candidate receipt; no shared raw source grant."
         },
         {
-          "from": "library-and-documentary-access",
+          "from": "editorial-workflow",
           "to": "research-evidence",
+          "type": "depends_on",
+          "purpose": "Editorial review requires independent reviewed aggregate and exact version; no truth authority by receipt."
+        },
+        {
+          "from": "editorial-workflow",
+          "to": "library-and-documentary-access",
           "type": "references",
-          "purpose": "Library and documentary access refers to a proposed version-pinned Research evidence output after separate owner review; not a read grant."
+          "purpose": "Reference historical claim and current permitted evidence pointer; preserve independent custody."
         },
         {
           "from": "cultural-event-coordination",
           "to": "library-and-documentary-access",
           "type": "references",
-          "purpose": "Cultural event coordination refers to a proposed version-pinned Library and documentary access output after separate owner review; not a read grant."
+          "purpose": "Candidate approved excerpt custody reference; raw recording remains owner-local."
+        },
+        {
+          "from": "cultural-event-coordination",
+          "to": "editorial-workflow",
+          "type": "publishes_to",
+          "purpose": "Propose verified event notice or aggregate to separate release review; no actual publishing."
         }
       ],
       "parameters": [

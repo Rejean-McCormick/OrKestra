@@ -87,106 +87,262 @@
   "success_measure": "Minutes from the notice of restored access to the carrier’s booking receipt.",
   "privacy_boundary": "The city confirms access. Keep the load, the driver’s contact details and the shop’s staffing schedule in the private booking.",
   "initial": {
-    "scope": "fiction-a",
     "completed": [],
     "native_effect": false
   },
   "projection": {
-    "private": {
-      "source_note": "SYNTHETIC-PRIVATE-W041",
-      "restricted_receipt": "SYNTHETIC-OWNER-REVIEW-ONLY"
-    },
     "allowed_candidate_fields": [
-      "case_ref",
-      "review_status"
+      "block",
+      "entrance",
+      "mode",
+      "status",
+      "issued_at",
+      "reopens_at",
+      "version"
     ],
-    "candidate": {
-      "case_ref": "FICTION-W041",
-      "review_status": "candidate only"
-    },
-    "public_release_authorized": false
+    "private_fields": [
+      "load",
+      "driver_contact",
+      "staffing_schedule",
+      "closing_at",
+      "case_id",
+      "order",
+      "receipt"
+    ],
+    "public_release_authorized": false,
+    "policy": "Fixture-only candidate view; deny without exact city scope, exact notice version and simulated review. Never publish."
   },
   "scenarios": [
     {
       "scenario": "original",
-      "trigger": "Fictional source-pattern rehearsal: Roadwork closes the garden shop’s loading lane on the day a truck is due with clay pots.",
-      "outcome": "Expected fictional finish: The carrier accepts a delivery slot that fits the confirmed reopening and the shop’s receiving hours. Measurement: Minutes from the notice of restored access to the carrier’s booking receipt.",
+      "case_id": "fiction-original",
+      "scope": "market-private",
+      "city_scope": "market-city",
+      "initial": {
+        "completed": [],
+        "booking_status": "pending",
+        "native_effect": false
+      },
+      "private_booking": {
+        "case_id": "fiction-original",
+        "scope": "market-private",
+        "load": "24 crates of clay pots",
+        "driver_contact": "SYNTHETIC-CONTACT-ORIGINAL",
+        "staffing_schedule": [
+          {
+            "start": "2031-04-14T10:30:00Z",
+            "end": "2031-04-14T11:00:00Z",
+            "staff_count": 2
+          },
+          {
+            "start": "2031-04-14T12:00:00Z",
+            "end": "2031-04-14T13:00:00Z",
+            "staff_count": 2
+          },
+          {
+            "start": "2031-04-14T13:30:00Z",
+            "end": "2031-04-14T14:30:00Z",
+            "staff_count": 2
+          }
+        ],
+        "closing_at": "2031-04-14T17:00:00Z",
+        "unload_minutes": 40,
+        "order": {
+          "block": "market-block-a",
+          "entrance": "market-loading-gate",
+          "id": "fiction-order-original"
+        }
+      },
+      "access_notices": {
+        "initial": {
+          "fictional": true,
+          "scope": "market-city",
+          "issuer": "city-street-coordinator",
+          "version": 1,
+          "block": "market-block-a",
+          "entrance": "market-loading-gate",
+          "mode": "truck",
+          "status": "active",
+          "issued_at": "2031-04-14T09:30:00Z",
+          "reopens_at": "2031-04-14T11:30:00Z"
+        },
+        "interruption": {
+          "fictional": true,
+          "scope": "market-city",
+          "issuer": "city-street-coordinator",
+          "version": 2,
+          "block": "market-block-a",
+          "entrance": "market-loading-gate",
+          "mode": "pedestrian",
+          "status": "active",
+          "issued_at": "2031-04-14T10:00:00Z",
+          "reopens_at": "2031-04-14T11:30:00Z"
+        },
+        "recovery": {
+          "fictional": true,
+          "scope": "market-city",
+          "issuer": "city-street-coordinator",
+          "version": 3,
+          "block": "market-block-a",
+          "entrance": "market-loading-gate",
+          "mode": "truck",
+          "status": "active",
+          "issued_at": "2031-04-14T10:15:00Z",
+          "reopens_at": "2031-04-14T12:15:00Z",
+          "supersedes_version": 2
+        }
+      },
       "evidence": {
         "step-01": {
-          "token": "FIXTURE-W041-original-step-01",
-          "scope": "fiction-a",
-          "version": "fixture-v1",
-          "claim": "Candidate evidence: Block and entrance linked to the order",
+          "fictional": true,
+          "case_id": "fiction-original",
+          "scope": "market-private",
+          "version": 1,
+          "actor": "Shopkeeper",
           "guard_reviewed": true,
-          "fictional": true
+          "value": {
+            "block": "market-block-a",
+            "entrance": "market-loading-gate",
+            "id": "fiction-order-original"
+          },
+          "recorded_at": "2031-04-14T09:20:00Z"
         },
         "step-02": {
-          "token": "FIXTURE-W041-original-step-02",
-          "scope": "fiction-a",
-          "version": "fixture-v1",
-          "claim": "Candidate evidence: Dated access notice for Market Lane",
+          "fictional": true,
+          "case_id": "fiction-original",
+          "scope": "market-city",
+          "version": 1,
+          "actor": "Street coordinator",
           "guard_reviewed": true,
-          "fictional": true
+          "value": {
+            "fictional": true,
+            "scope": "market-city",
+            "issuer": "city-street-coordinator",
+            "version": 1,
+            "block": "market-block-a",
+            "entrance": "market-loading-gate",
+            "mode": "truck",
+            "status": "active",
+            "issued_at": "2031-04-14T09:30:00Z",
+            "reopens_at": "2031-04-14T11:30:00Z"
+          },
+          "recorded_at": "2031-04-14T09:30:00Z"
         },
         "step-03": {
-          "token": "FIXTURE-W041-original-step-03",
-          "scope": "fiction-a",
-          "version": "fixture-v1",
-          "claim": "Candidate evidence: Staffed receiving windows",
-          "guard_reviewed": true,
-          "fictional": true
+          "fictional": true,
+          "case_id": "fiction-original",
+          "scope": "market-private",
+          "version": 1,
+          "actor": "Receiving clerk",
+          "guard_reviewed": false,
+          "value": [
+            {
+              "start": "2031-04-14T10:30:00Z",
+              "end": "2031-04-14T11:00:00Z",
+              "staff_count": 2
+            },
+            {
+              "start": "2031-04-14T12:00:00Z",
+              "end": "2031-04-14T13:00:00Z",
+              "staff_count": 2
+            },
+            {
+              "start": "2031-04-14T13:30:00Z",
+              "end": "2031-04-14T14:30:00Z",
+              "staff_count": 2
+            }
+          ],
+          "recorded_at": "2031-04-14T09:35:00Z"
         },
         "step-04": {
-          "token": "FIXTURE-W041-original-step-04",
-          "scope": "fiction-a",
-          "version": "fixture-v1",
-          "claim": "Candidate evidence: Proposed start and end time for unloading",
-          "guard_reviewed": true,
-          "fictional": true
+          "fictional": true,
+          "case_id": "fiction-original",
+          "scope": "market-private",
+          "version": 1,
+          "actor": "Shopkeeper",
+          "guard_reviewed": false,
+          "value": {
+            "start": "2031-04-14T12:15:00Z",
+            "end": "2031-04-14T12:55:00Z",
+            "entrance": "market-loading-gate",
+            "block": "market-block-a",
+            "access_version": 3,
+            "case_id": "fiction-original"
+          },
+          "recorded_at": "2031-04-14T10:17:00Z"
         },
         "step-05": {
-          "token": "FIXTURE-W041-original-step-05",
-          "scope": "fiction-a",
-          "version": "fixture-v1",
-          "claim": "Candidate evidence: Carrier receipt for the lane and time",
+          "fictional": true,
+          "case_id": "fiction-original",
+          "scope": "market-private",
+          "version": 1,
+          "actor": "Carrier dispatcher",
           "guard_reviewed": true,
-          "fictional": true
+          "value": {
+            "id": "fiction-booking-original",
+            "status": "accepted",
+            "issued_at": "2031-04-14T10:27:00Z",
+            "start": "2031-04-14T12:15:00Z",
+            "end": "2031-04-14T12:55:00Z",
+            "entrance": "market-loading-gate",
+            "block": "market-block-a",
+            "access_version": 3,
+            "case_id": "fiction-original"
+          },
+          "recorded_at": "2031-04-14T10:27:00Z"
         },
         "step-06": {
-          "token": "FIXTURE-W041-original-step-06",
-          "scope": "fiction-a",
-          "version": "fixture-v1",
-          "claim": "Candidate evidence: Verified delivery slot on the shop calendar",
+          "fictional": true,
+          "case_id": "fiction-original",
+          "scope": "market-private",
+          "version": 1,
+          "actor": "Shopkeeper",
           "guard_reviewed": true,
-          "fictional": true
+          "value": {
+            "receipt_id": "fiction-booking-original",
+            "slot": {
+              "start": "2031-04-14T12:15:00Z",
+              "end": "2031-04-14T12:55:00Z",
+              "entrance": "market-loading-gate",
+              "block": "market-block-a",
+              "access_version": 3,
+              "case_id": "fiction-original"
+            },
+            "status": "verified"
+          },
+          "recorded_at": "2031-04-14T10:30:00Z"
         }
       },
       "interruption": {
         "before": "step-04",
-        "owner": "street-coordinator",
-        "condition": "A later notice mentions pedestrians only",
-        "recovery": "Keep the booking pending and obtain a truck access update from the crew.",
-        "proof": "Current truck access entry with a timestamp",
+        "reason": "A later notice mentions pedestrians only",
         "recovery_evidence": {
-          "token": "FIXTURE-W041-original-RECOVERY",
-          "scope": "fiction-a",
-          "version": "fixture-v2",
-          "claim": "Current truck access entry with a timestamp",
-          "reviewed": true,
-          "fictional": true
+          "fictional": true,
+          "scope": "market-city",
+          "issuer": "city-street-coordinator",
+          "version": 3,
+          "block": "market-block-a",
+          "entrance": "market-loading-gate",
+          "mode": "truck",
+          "status": "active",
+          "issued_at": "2031-04-14T10:15:00Z",
+          "reopens_at": "2031-04-14T12:15:00Z",
+          "supersedes_version": 2
         }
       },
       "expected_before_recovery": {
+        "retained": [
+          "step-01",
+          "step-02",
+          "step-03"
+        ],
         "blocked": [
           "step-04",
           "step-05",
           "step-06"
         ],
-        "retained": [
-          "step-01",
-          "step-02",
-          "step-03"
-        ]
+        "booking_status": "pending",
+        "current_access_usable": false
       },
       "expected_after_recovery": {
         "completed": [
@@ -197,95 +353,258 @@
           "step-05",
           "step-06"
         ],
-        "native_effect": false
-      },
-      "expected_negative_cases": [
-        "wrong_scope",
-        "missing_guard_evidence",
-        "missing_recovery",
-        "stale_version"
-      ]
+        "booking_status": "fixture-confirmed",
+        "slot": {
+          "start": "2031-04-14T12:15:00Z",
+          "end": "2031-04-14T12:55:00Z",
+          "entrance": "market-loading-gate",
+          "block": "market-block-a",
+          "access_version": 3,
+          "case_id": "fiction-original"
+        },
+        "minutes_from_restored_access_notice_to_receipt": 12
+      }
     },
     {
       "scenario": "transfer",
-      "trigger": "A supplier delivery booking follows a changed market route notice; reconcile the correct window.",
-      "outcome": "A reviewed local candidate addresses this trigger with an equivalent evidence route. Measurement: elapsed minutes from alternative report to reviewed candidate; original measure remains Minutes from the notice of restored access to the carrier’s booking receipt.",
+      "case_id": "fiction-transfer",
+      "scope": "pantry-private",
+      "city_scope": "pantry-city",
+      "initial": {
+        "completed": [],
+        "booking_status": "pending",
+        "native_effect": false
+      },
+      "private_booking": {
+        "case_id": "fiction-transfer",
+        "scope": "pantry-private",
+        "load": "12 sealed pantry supply crates",
+        "driver_contact": "SYNTHETIC-CONTACT-TRANSFER",
+        "staffing_schedule": [
+          {
+            "start": "2031-05-17T09:00:00Z",
+            "end": "2031-05-17T09:20:00Z",
+            "staff_count": 2
+          },
+          {
+            "start": "2031-05-17T10:00:00Z",
+            "end": "2031-05-17T10:55:00Z",
+            "staff_count": 1
+          },
+          {
+            "start": "2031-05-17T11:30:00Z",
+            "end": "2031-05-17T12:15:00Z",
+            "staff_count": 2
+          },
+          {
+            "start": "2031-05-17T12:30:00Z",
+            "end": "2031-05-17T13:15:00Z",
+            "staff_count": 2
+          }
+        ],
+        "closing_at": "2031-05-17T14:00:00Z",
+        "unload_minutes": 30,
+        "order": {
+          "block": "pantry-block-b",
+          "entrance": "pantry-side-bay",
+          "id": "fiction-order-transfer"
+        }
+      },
+      "access_notices": {
+        "initial": {
+          "fictional": true,
+          "scope": "pantry-city",
+          "issuer": "city-street-coordinator",
+          "version": 1,
+          "block": "pantry-block-b",
+          "entrance": "pantry-side-bay",
+          "mode": "truck",
+          "status": "active",
+          "issued_at": "2031-05-17T08:00:00Z",
+          "reopens_at": "2031-05-17T10:00:00Z"
+        },
+        "interruption": {
+          "fictional": true,
+          "scope": "pantry-city",
+          "issuer": "city-street-coordinator",
+          "version": 2,
+          "block": "pantry-block-b",
+          "entrance": "pantry-side-bay",
+          "mode": "pedestrian",
+          "status": "active",
+          "issued_at": "2031-05-17T08:30:00Z",
+          "reopens_at": "2031-05-17T10:00:00Z"
+        },
+        "recovery": {
+          "fictional": true,
+          "scope": "pantry-city",
+          "issuer": "city-street-coordinator",
+          "version": 3,
+          "block": "pantry-block-b",
+          "entrance": "pantry-side-bay",
+          "mode": "truck",
+          "status": "active",
+          "issued_at": "2031-05-17T09:00:00Z",
+          "reopens_at": "2031-05-17T11:00:00Z",
+          "supersedes_version": 2
+        }
+      },
       "evidence": {
         "step-01": {
-          "token": "FIXTURE-W041-transfer-step-01",
-          "scope": "fiction-a",
-          "version": "fixture-v1",
-          "claim": "Candidate evidence: Block and entrance linked to the order",
+          "fictional": true,
+          "case_id": "fiction-transfer",
+          "scope": "pantry-private",
+          "version": 1,
+          "actor": "Shopkeeper",
           "guard_reviewed": true,
-          "fictional": true
+          "value": {
+            "block": "pantry-block-b",
+            "entrance": "pantry-side-bay",
+            "id": "fiction-order-transfer"
+          },
+          "recorded_at": "2031-05-17T07:50:00Z"
         },
         "step-02": {
-          "token": "FIXTURE-W041-transfer-step-02",
-          "scope": "fiction-a",
-          "version": "fixture-v1",
-          "claim": "Candidate evidence: Dated access notice for Market Lane",
+          "fictional": true,
+          "case_id": "fiction-transfer",
+          "scope": "pantry-city",
+          "version": 1,
+          "actor": "Street coordinator",
           "guard_reviewed": true,
-          "fictional": true
+          "value": {
+            "fictional": true,
+            "scope": "pantry-city",
+            "issuer": "city-street-coordinator",
+            "version": 1,
+            "block": "pantry-block-b",
+            "entrance": "pantry-side-bay",
+            "mode": "truck",
+            "status": "active",
+            "issued_at": "2031-05-17T08:00:00Z",
+            "reopens_at": "2031-05-17T10:00:00Z"
+          },
+          "recorded_at": "2031-05-17T08:00:00Z"
         },
         "step-03": {
-          "token": "FIXTURE-W041-transfer-step-03",
-          "scope": "fiction-a",
-          "version": "fixture-v1",
-          "claim": "Candidate evidence: Staffed receiving windows",
-          "guard_reviewed": true,
-          "fictional": true
+          "fictional": true,
+          "case_id": "fiction-transfer",
+          "scope": "pantry-private",
+          "version": 1,
+          "actor": "Receiving clerk",
+          "guard_reviewed": false,
+          "value": [
+            {
+              "start": "2031-05-17T09:00:00Z",
+              "end": "2031-05-17T09:20:00Z",
+              "staff_count": 2
+            },
+            {
+              "start": "2031-05-17T10:00:00Z",
+              "end": "2031-05-17T10:55:00Z",
+              "staff_count": 1
+            },
+            {
+              "start": "2031-05-17T11:30:00Z",
+              "end": "2031-05-17T12:15:00Z",
+              "staff_count": 2
+            },
+            {
+              "start": "2031-05-17T12:30:00Z",
+              "end": "2031-05-17T13:15:00Z",
+              "staff_count": 2
+            }
+          ],
+          "recorded_at": "2031-05-17T08:05:00Z"
         },
         "step-04": {
-          "token": "FIXTURE-W041-transfer-step-04",
-          "scope": "fiction-a",
-          "version": "fixture-v1",
-          "claim": "Candidate evidence: Proposed start and end time for unloading; explicit item and revision match required.",
-          "guard_reviewed": true,
-          "fictional": true
+          "fictional": true,
+          "case_id": "fiction-transfer",
+          "scope": "pantry-private",
+          "version": 1,
+          "actor": "Shopkeeper",
+          "guard_reviewed": false,
+          "value": {
+            "start": "2031-05-17T11:30:00Z",
+            "end": "2031-05-17T12:00:00Z",
+            "entrance": "pantry-side-bay",
+            "block": "pantry-block-b",
+            "access_version": 3,
+            "case_id": "fiction-transfer"
+          },
+          "recorded_at": "2031-05-17T09:02:00Z"
         },
         "step-05": {
-          "token": "FIXTURE-W041-transfer-step-05",
-          "scope": "fiction-a",
-          "version": "fixture-v1",
-          "claim": "Candidate evidence: Carrier receipt for the lane and time",
+          "fictional": true,
+          "case_id": "fiction-transfer",
+          "scope": "pantry-private",
+          "version": 1,
+          "actor": "Carrier dispatcher",
           "guard_reviewed": true,
-          "fictional": true
+          "value": {
+            "id": "fiction-booking-transfer",
+            "status": "accepted",
+            "issued_at": "2031-05-17T09:15:00Z",
+            "start": "2031-05-17T11:30:00Z",
+            "end": "2031-05-17T12:00:00Z",
+            "entrance": "pantry-side-bay",
+            "block": "pantry-block-b",
+            "access_version": 3,
+            "case_id": "fiction-transfer"
+          },
+          "recorded_at": "2031-05-17T09:15:00Z"
         },
         "step-06": {
-          "token": "FIXTURE-W041-transfer-step-06",
-          "scope": "fiction-a",
-          "version": "fixture-v1",
-          "claim": "Candidate evidence: Verified delivery slot on the shop calendar",
+          "fictional": true,
+          "case_id": "fiction-transfer",
+          "scope": "pantry-private",
+          "version": 1,
+          "actor": "Shopkeeper",
           "guard_reviewed": true,
-          "fictional": true
+          "value": {
+            "receipt_id": "fiction-booking-transfer",
+            "slot": {
+              "start": "2031-05-17T11:30:00Z",
+              "end": "2031-05-17T12:00:00Z",
+              "entrance": "pantry-side-bay",
+              "block": "pantry-block-b",
+              "access_version": 3,
+              "case_id": "fiction-transfer"
+            },
+            "status": "verified"
+          },
+          "recorded_at": "2031-05-17T09:18:00Z"
         }
       },
       "interruption": {
         "before": "step-04",
-        "owner": "street-coordinator",
-        "condition": "The alternative record is not yet attributable to the correct item and revision. A supplier delivery booking follows a changed market route notice; reconcile the correct window.",
-        "recovery": "Adapt the source exception review to the alternate item: Keep the booking pending and obtain a truck access update from the crew. Require a locally reviewed evidence reference, never an actual owner approval.",
-        "proof": "Alternate context review note identifying item, scope and version; Current truck access entry with a timestamp is the source analogy.",
+        "reason": "A weekend pedestrian event notice lists the footpath but omits truck access to the side bay",
         "recovery_evidence": {
-          "token": "FIXTURE-W041-transfer-RECOVERY",
-          "scope": "fiction-a",
-          "version": "fixture-v2",
-          "claim": "Alternate context review note identifying item, scope and version; Current truck access entry with a timestamp is the source analogy.",
-          "reviewed": true,
-          "fictional": true
+          "fictional": true,
+          "scope": "pantry-city",
+          "issuer": "city-street-coordinator",
+          "version": 3,
+          "block": "pantry-block-b",
+          "entrance": "pantry-side-bay",
+          "mode": "truck",
+          "status": "active",
+          "issued_at": "2031-05-17T09:00:00Z",
+          "reopens_at": "2031-05-17T11:00:00Z",
+          "supersedes_version": 2
         }
       },
       "expected_before_recovery": {
+        "retained": [
+          "step-01",
+          "step-02",
+          "step-03"
+        ],
         "blocked": [
           "step-04",
           "step-05",
           "step-06"
         ],
-        "retained": [
-          "step-01",
-          "step-02",
-          "step-03"
-        ]
+        "booking_status": "pending",
+        "current_access_usable": false
       },
       "expected_after_recovery": {
         "completed": [
@@ -296,95 +615,248 @@
           "step-05",
           "step-06"
         ],
-        "native_effect": false
-      },
-      "expected_negative_cases": [
-        "wrong_scope",
-        "missing_guard_evidence",
-        "missing_recovery",
-        "stale_version"
-      ]
+        "booking_status": "fixture-confirmed",
+        "slot": {
+          "start": "2031-05-17T11:30:00Z",
+          "end": "2031-05-17T12:00:00Z",
+          "entrance": "pantry-side-bay",
+          "block": "pantry-block-b",
+          "access_version": 3,
+          "case_id": "fiction-transfer"
+        },
+        "minutes_from_restored_access_notice_to_receipt": 15
+      }
     },
     {
       "scenario": "correction",
-      "trigger": "An amended notice governs only foot traffic; do not infer permission for a delivery vehicle.",
-      "outcome": "Affected candidate remains held until the revised evidence is verified. Unaffected completed checkpoints are retained. Measure: blocked decisions before/after review and time to revised evidence; source: Minutes from the notice of restored access to the carrier’s booking receipt.",
+      "case_id": "fiction-correction",
+      "scope": "repair-private",
+      "city_scope": "repair-city",
+      "initial": {
+        "completed": [],
+        "booking_status": "pending",
+        "native_effect": false
+      },
+      "private_booking": {
+        "case_id": "fiction-correction",
+        "scope": "repair-private",
+        "load": "8 padded cartons of repaired ceramics",
+        "driver_contact": "SYNTHETIC-CONTACT-CORRECTION",
+        "staffing_schedule": [
+          {
+            "start": "2031-06-09T11:00:00Z",
+            "end": "2031-06-09T11:50:00Z",
+            "staff_count": 2
+          },
+          {
+            "start": "2031-06-09T13:00:00Z",
+            "end": "2031-06-09T13:50:00Z",
+            "staff_count": 2
+          },
+          {
+            "start": "2031-06-09T14:30:00Z",
+            "end": "2031-06-09T15:20:00Z",
+            "staff_count": 2
+          }
+        ],
+        "closing_at": "2031-06-09T16:00:00Z",
+        "unload_minutes": 35,
+        "order": {
+          "block": "repair-block-c",
+          "entrance": "repair-rear-gate",
+          "id": "fiction-order-correction"
+        }
+      },
+      "access_notices": {
+        "initial": {
+          "fictional": true,
+          "scope": "repair-city",
+          "issuer": "city-street-coordinator",
+          "version": 1,
+          "block": "repair-block-c",
+          "entrance": "repair-rear-gate",
+          "mode": "truck",
+          "status": "active",
+          "issued_at": "2031-06-09T09:00:00Z",
+          "reopens_at": "2031-06-09T11:00:00Z"
+        },
+        "interruption": {
+          "fictional": true,
+          "scope": "repair-city",
+          "issuer": "city-street-coordinator",
+          "version": 2,
+          "block": "repair-block-c",
+          "entrance": "repair-front-gate",
+          "mode": "truck",
+          "status": "withdrawn",
+          "issued_at": "2031-06-09T09:25:00Z",
+          "reopens_at": "2031-06-09T11:00:00Z"
+        },
+        "recovery": {
+          "fictional": true,
+          "scope": "repair-city",
+          "issuer": "city-street-coordinator",
+          "version": 3,
+          "block": "repair-block-c",
+          "entrance": "repair-rear-gate",
+          "mode": "truck",
+          "status": "active",
+          "issued_at": "2031-06-09T10:00:00Z",
+          "reopens_at": "2031-06-09T13:10:00Z",
+          "supersedes_version": 2
+        }
+      },
       "evidence": {
         "step-01": {
-          "token": "FIXTURE-W041-correction-step-01",
-          "scope": "fiction-a",
-          "version": "fixture-v1",
-          "claim": "Candidate evidence: Block and entrance linked to the order",
+          "fictional": true,
+          "case_id": "fiction-correction",
+          "scope": "repair-private",
+          "version": 1,
+          "actor": "Shopkeeper",
           "guard_reviewed": true,
-          "fictional": true
+          "value": {
+            "block": "repair-block-c",
+            "entrance": "repair-rear-gate",
+            "id": "fiction-order-correction"
+          },
+          "recorded_at": "2031-06-09T08:50:00Z"
         },
         "step-02": {
-          "token": "FIXTURE-W041-correction-step-02",
-          "scope": "fiction-a",
-          "version": "fixture-v1",
-          "claim": "Candidate evidence: Dated access notice for Market Lane",
+          "fictional": true,
+          "case_id": "fiction-correction",
+          "scope": "repair-city",
+          "version": 1,
+          "actor": "Street coordinator",
           "guard_reviewed": true,
-          "fictional": true
+          "value": {
+            "fictional": true,
+            "scope": "repair-city",
+            "issuer": "city-street-coordinator",
+            "version": 1,
+            "block": "repair-block-c",
+            "entrance": "repair-rear-gate",
+            "mode": "truck",
+            "status": "active",
+            "issued_at": "2031-06-09T09:00:00Z",
+            "reopens_at": "2031-06-09T11:00:00Z"
+          },
+          "recorded_at": "2031-06-09T09:00:00Z"
         },
         "step-03": {
-          "token": "FIXTURE-W041-correction-step-03",
-          "scope": "fiction-a",
-          "version": "fixture-v1",
-          "claim": "Candidate evidence: Staffed receiving windows",
-          "guard_reviewed": true,
-          "fictional": true
+          "fictional": true,
+          "case_id": "fiction-correction",
+          "scope": "repair-private",
+          "version": 1,
+          "actor": "Receiving clerk",
+          "guard_reviewed": false,
+          "value": [
+            {
+              "start": "2031-06-09T11:00:00Z",
+              "end": "2031-06-09T11:50:00Z",
+              "staff_count": 2
+            },
+            {
+              "start": "2031-06-09T13:00:00Z",
+              "end": "2031-06-09T13:50:00Z",
+              "staff_count": 2
+            },
+            {
+              "start": "2031-06-09T14:30:00Z",
+              "end": "2031-06-09T15:20:00Z",
+              "staff_count": 2
+            }
+          ],
+          "recorded_at": "2031-06-09T09:05:00Z"
         },
         "step-04": {
-          "token": "FIXTURE-W041-correction-step-04",
-          "scope": "fiction-a",
-          "version": "fixture-v1",
-          "claim": "Candidate evidence: Proposed start and end time for unloading; explicit item and revision match required.",
-          "guard_reviewed": true,
-          "fictional": true
+          "fictional": true,
+          "case_id": "fiction-correction",
+          "scope": "repair-private",
+          "version": 1,
+          "actor": "Shopkeeper",
+          "guard_reviewed": false,
+          "value": {
+            "start": "2031-06-09T13:10:00Z",
+            "end": "2031-06-09T13:45:00Z",
+            "entrance": "repair-rear-gate",
+            "block": "repair-block-c",
+            "access_version": 3,
+            "case_id": "fiction-correction"
+          },
+          "recorded_at": "2031-06-09T10:02:00Z"
         },
         "step-05": {
-          "token": "FIXTURE-W041-correction-step-05",
-          "scope": "fiction-a",
-          "version": "fixture-v1",
-          "claim": "Candidate evidence: Carrier receipt for the lane and time",
+          "fictional": true,
+          "case_id": "fiction-correction",
+          "scope": "repair-private",
+          "version": 1,
+          "actor": "Carrier dispatcher",
           "guard_reviewed": true,
-          "fictional": true
+          "value": {
+            "id": "fiction-booking-correction",
+            "status": "accepted",
+            "issued_at": "2031-06-09T10:18:00Z",
+            "start": "2031-06-09T13:10:00Z",
+            "end": "2031-06-09T13:45:00Z",
+            "entrance": "repair-rear-gate",
+            "block": "repair-block-c",
+            "access_version": 3,
+            "case_id": "fiction-correction"
+          },
+          "recorded_at": "2031-06-09T10:18:00Z"
         },
         "step-06": {
-          "token": "FIXTURE-W041-correction-step-06",
-          "scope": "fiction-a",
-          "version": "fixture-v1",
-          "claim": "Candidate evidence: Verified delivery slot on the shop calendar",
+          "fictional": true,
+          "case_id": "fiction-correction",
+          "scope": "repair-private",
+          "version": 1,
+          "actor": "Shopkeeper",
           "guard_reviewed": true,
-          "fictional": true
+          "value": {
+            "receipt_id": "fiction-booking-correction",
+            "slot": {
+              "start": "2031-06-09T13:10:00Z",
+              "end": "2031-06-09T13:45:00Z",
+              "entrance": "repair-rear-gate",
+              "block": "repair-block-c",
+              "access_version": 3,
+              "case_id": "fiction-correction"
+            },
+            "status": "verified"
+          },
+          "recorded_at": "2031-06-09T10:21:00Z"
         }
       },
       "interruption": {
         "before": "step-04",
-        "owner": "street-coordinator",
-        "condition": "An amended notice governs only foot traffic; do not infer permission for a delivery vehicle.",
-        "recovery": "Do not use withdrawn or ambiguous material; preserve permitted history and seek a current, correctly scoped owner-review proposal. Source analogue: Keep the booking pending and obtain a truck access update from the crew.",
-        "proof": "Fictional replacement evidence token, source version and review note; original evidence type: Current truck access entry with a timestamp",
+        "reason": "The city withdraws the earlier truck notice: the revised report describes the front gate, not the order rear gate",
         "recovery_evidence": {
-          "token": "FIXTURE-W041-correction-RECOVERY",
-          "scope": "fiction-a",
-          "version": "fixture-v2",
-          "claim": "Fictional replacement evidence token, source version and review note; original evidence type: Current truck access entry with a timestamp",
-          "reviewed": true,
-          "fictional": true
+          "fictional": true,
+          "scope": "repair-city",
+          "issuer": "city-street-coordinator",
+          "version": 3,
+          "block": "repair-block-c",
+          "entrance": "repair-rear-gate",
+          "mode": "truck",
+          "status": "active",
+          "issued_at": "2031-06-09T10:00:00Z",
+          "reopens_at": "2031-06-09T13:10:00Z",
+          "supersedes_version": 2
         }
       },
       "expected_before_recovery": {
+        "retained": [
+          "step-01",
+          "step-02",
+          "step-03"
+        ],
         "blocked": [
           "step-04",
           "step-05",
           "step-06"
         ],
-        "retained": [
-          "step-01",
-          "step-02",
-          "step-03"
-        ]
+        "booking_status": "pending",
+        "current_access_usable": false
       },
       "expected_after_recovery": {
         "completed": [
@@ -395,14 +867,148 @@
           "step-05",
           "step-06"
         ],
-        "native_effect": false
+        "booking_status": "fixture-confirmed",
+        "slot": {
+          "start": "2031-06-09T13:10:00Z",
+          "end": "2031-06-09T13:45:00Z",
+          "entrance": "repair-rear-gate",
+          "block": "repair-block-c",
+          "access_version": 3,
+          "case_id": "fiction-correction"
+        },
+        "minutes_from_restored_access_notice_to_receipt": 18
       },
-      "expected_negative_cases": [
-        "wrong_scope",
-        "missing_guard_evidence",
-        "missing_recovery",
-        "stale_version"
-      ]
+      "refusal_history": {
+        "fictional": true,
+        "scope": "repair-private",
+        "case_id": "fiction-correction",
+        "recorded_at": "2031-06-09T09:26:00Z",
+        "status": "refused",
+        "reason": "Notice version 1 withdrawn; version 2 names the wrong gate. No booking number was issued.",
+        "access_version": 1
+      }
     }
-  ]
+  ],
+  "source_verification": {
+    "owner_evidence": [
+      {
+        "capability_id": "konnaxion.civic-context",
+        "archive": "Konnaxion_Code_snapshot.zip",
+        "archive_sha256": "f6b1d28de266804bcbb92fc0eebe26f7d69749129eb60413a4c73b529d1cf083",
+        "evidence": [
+          {
+            "locator": "README.md",
+            "sha256": "a0638151b1ae8073e6ebccc16b0edad2e3eeb94b1255e961b4d62587423b966a"
+          }
+        ],
+        "adopted_contract": null
+      },
+      {
+        "capability_id": "orgo.operational-work",
+        "archive": "Orgo_Code_snapshot.zip",
+        "archive_sha256": "19623cc260fb0e310b4ea1f85b1d296794ebd8f575b9abb3ca333fab7bf5dec1",
+        "evidence": [
+          {
+            "locator": "README.md",
+            "sha256": "43b5050baa59d0a1068a43843bfa0e7e5065eded22b2158d142739ab37cc80cc"
+          }
+        ],
+        "adopted_contract": null
+      },
+      {
+        "capability_id": "koa-workflow.role-rehearsal",
+        "archive": "kOA-Workflow_Code_snapshot.zip",
+        "archive_sha256": "3a890166f25207e3c912606d6dd4ca2f99036948073aa6a0e8bebb953ed687eb",
+        "evidence": [
+          {
+            "locator": "docs/roles.md",
+            "sha256": "d9202a2399cee3ee74df639880ccfba90d6239adf88bff2cb89463c8dce5f1d6"
+          }
+        ],
+        "adopted_contract": null
+      },
+      {
+        "capability_id": "kontexte.mission-frames",
+        "archive": "Kontexte_Code_snapshot.zip",
+        "archive_sha256": "c55ee91b4170f4e769d3f9cdffaac5157dbbc9503d5b8868e1a5c220b06f06b8",
+        "evidence": [
+          {
+            "locator": "docs/banque-worlds/INDEX_TRAMES_EXISTANTES.md",
+            "sha256": "71cb9588dabbc226e8e08899d2cd74816e88ddfaa27e11eccc2d430de9966854"
+          },
+          {
+            "locator": "docs/ekole-orgo/03_FRAME_UNIVERSEL_ROLES_ET_MISSIONS.md",
+            "sha256": "e0196cccf2d8c219afe11af1208be8a7ce87c8f1c5514d91b11c5e2a87624da9"
+          }
+        ],
+        "adopted_contract": null
+      },
+      {
+        "capability_id": "kor.mobile-projection",
+        "archive": "Kor_Code_snapshot.zip",
+        "archive_sha256": "a37ddd035897aff22ea4fbcee7efbb08e2d5353fbe138941d0c08225be142eb7",
+        "evidence": [
+          {
+            "locator": "README.md",
+            "sha256": "e9f5d638665360c81a18385f550b9a5806588f1a2736f906fde351c92323761f"
+          }
+        ],
+        "adopted_contract": null
+      },
+      {
+        "capability_id": "keyflow.parameter-forms",
+        "archive": "KeyFlow_Code_snapshot.zip",
+        "archive_sha256": "912bb0a3f83ee51ef958b16763bcdda7af1513786e2663b4e6a3ec2f6f762052",
+        "evidence": [
+          {
+            "locator": "README.md",
+            "sha256": "0d1442e3e0de42a36d7951e96424be25d7ee1bb3f48844f807ba7bd529c806fe"
+          }
+        ],
+        "adopted_contract": null
+      }
+    ],
+    "role_analogies": [
+      {
+        "workflow_ref": "workflow:W041",
+        "role": "Shopkeeper",
+        "sha256": "b95551ad597a9c4657a4dc5a22529722c6c8a9f20f45f5f63e2970e20e3c7c9b",
+        "relationship": "exact focal record"
+      },
+      {
+        "workflow_ref": "workflow:W035",
+        "role": "Municipal project coordinator",
+        "sha256": "1c3dac8514f85f56e30e8aaeeede78482b43e6b24429af89852a8759f01d8e1b",
+        "relationship": "analogy only; actor in W041, no mandate in this W record"
+      },
+      {
+        "workflow_ref": "workflow:W076",
+        "role": "Shipping and receiving clerk",
+        "sha256": "dbc2e942fa0fdab4b8ff7f1ffde82dc36ad4f5ae848e9f086662a0bbec08b92f",
+        "relationship": "analogy only; actor in W041, no mandate in this W record"
+      },
+      {
+        "workflow_ref": "workflow:W074",
+        "role": "Transport dispatcher",
+        "sha256": "7bb541eca28d9a748f10d8058dae648951238bc369df4624c0e35c43c7276fca",
+        "relationship": "analogy only; actor in W041, no mandate in this W record"
+      }
+    ]
+  },
+  "city_model_fixture": {
+    "scenario": "notice-review",
+    "mapping_note": {
+      "query-gate": "D01/M04 analogy (access-only)",
+      "review-notice": "D02/M13 analogy; M38 interruption"
+    },
+    "source_scenario": "original",
+    "before": [
+      "query-gate"
+    ],
+    "after": [
+      "query-gate",
+      "review-notice"
+    ],
+    "native_effect": false
+  }
 }

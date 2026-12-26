@@ -14,14 +14,16 @@
     "pattern:M42",
     "pattern:M22",
     "pattern:M54",
-    "pattern:M04"
+    "pattern:M04",
+    "workflow:W044",
+    "workflow:W058"
   ],
   "source_records": [],
   "models": [
     {
       "id": "capability",
       "title": "Cashier capability: The notebook with two prices",
-      "summary": "Candidate local rehearsal boundary. The cashier can catch the mismatch while the item, the customer and the original scan are still together. Use the store’s designated reviewer for the price decision. Keep the customer’s payment details out of the shelf report.",
+      "summary": "Private checkout line query, physical barcode/edition/offer-label review, designated reviewer decision, independent receipt and scoped price-file correction evidence, and fresh test scan before closure. No payment or price-file engine.",
       "facets": {
         "spheres": [
           "professional",
@@ -32,13 +34,15 @@
           "team"
         ],
         "domains": [
-          "retail-hospitality"
+          "retail-hospitality",
+          "customer-service",
+          "inventory"
         ],
         "capabilities": [
           "coordinate",
           "verify",
           "correct",
-          "follow"
+          "decide"
         ]
       },
       "roles": [
@@ -53,14 +57,16 @@
           "id": "floor-associate",
           "title": "Floor associate",
           "workflow_refs": [
-            "workflow:W043"
+            "workflow:W043",
+            "workflow:W044"
           ]
         },
         {
           "id": "shift-lead",
           "title": "Shift lead",
           "workflow_refs": [
-            "workflow:W043"
+            "workflow:W043",
+            "workflow:W058"
           ]
         }
       ],
@@ -72,15 +78,17 @@
         "pattern:M42",
         "pattern:M22",
         "pattern:M54",
-        "pattern:M04"
+        "pattern:M04",
+        "workflow:W044",
+        "workflow:W058"
       ],
       "dossiers": [
         {
           "id": "intake",
-          "title": "Intake and context",
+          "title": "Paused line and original scan",
           "classification": "fictional",
-          "scope": "Original scenario only",
-          "question": "A customer points out that a striped notebook rings up at a different price from the shelf label.",
+          "scope": "Private checkout only; affected receipt line and item, unrelated lines retained.",
+          "question": "What barcode, edition, page count, amount and quantity were actually scanned when the customer asked?",
           "source_refs": [
             "workflow:W043"
           ],
@@ -89,24 +97,26 @@
         },
         {
           "id": "review",
-          "title": "Exception evidence",
+          "title": "Shelf evidence identity and dated offer",
           "classification": "fictional",
-          "scope": "Affected checkpoint only",
-          "question": "Two editions share the cover — which reviewed evidence resolves this?",
+          "scope": "Floor evidence and reviewer scope only; exclude shopper payment details.",
+          "question": "Does the image observation show the same barcode, edition and page count and an applicable dated offer? A missing observation is unavailable; a differing edition/expired label is contradictory.",
           "source_refs": [
-            "workflow:W043"
+            "workflow:W043",
+            "workflow:W044"
           ],
           "freshness": "not_applicable",
           "review_on": null
         },
         {
           "id": "revision",
-          "title": "Correction candidate",
+          "title": "Scoped approved price and convergence",
           "classification": "fictional",
-          "scope": "Separate correction scenario",
-          "question": "Two book editions have an identical cover; withhold price correction until edition codes match.",
+          "scope": "Designated store reviewer; separate receipt and price-file evidence, no tender details.",
+          "question": "Did one corrected line and the current price-file revision converge at a fresh non-sale test scan? Is unrelated work retained when either branch is held?",
           "source_refs": [
-            "workflow:W043"
+            "workflow:W043",
+            "workflow:W058"
           ],
           "freshness": "not_applicable",
           "review_on": null
@@ -117,8 +127,8 @@
           "id": "original",
           "title": "The notebook with two prices",
           "classification": "fictional_simulation",
-          "trigger": "Fictional source-pattern rehearsal: A customer points out that a striped notebook rings up at a different price from the shelf label.",
-          "outcome": "Expected fictional finish: The corrected receipt shows the approved amount for one notebook and the next scan agrees. Measurement: Minutes from the customer’s question to a successful test scan.",
+          "trigger": "Fictional: A customer points out that a striped notebook rings up at a different price from the shelf label.",
+          "outcome": "One item on the corrected receipt at the reviewer-approved fictional 549 CAD minor units; next fresh non-sale scan agrees with price-file revision 2. 9 minutes from customer question to successful test scan; no payment or price-file mutation.",
           "steps": [
             {
               "id": "step-01",
@@ -127,7 +137,7 @@
               "needs": [],
               "action": "Fictional checkpoint: Pause the notebook line and capture its barcode and scanned amount.",
               "proof": "Candidate evidence: Open query linked to one receipt line",
-              "scope": "original-private-context"
+              "scope": "cedar-store-checkout"
             },
             {
               "id": "step-02",
@@ -138,7 +148,7 @@
               ],
               "action": "Fictional checkpoint: Match the barcode and offer dates to the label under the striped notebooks.",
               "proof": "Candidate evidence: Dated label image for the same barcode",
-              "scope": "original-private-context"
+              "scope": "cedar-store-floor"
             },
             {
               "id": "step-03",
@@ -149,7 +159,7 @@
               ],
               "action": "Fictional checkpoint: Review both amounts and record the approved price for this item.",
               "proof": "Candidate evidence: Price decision with reviewer and barcode",
-              "scope": "original-private-context"
+              "scope": "cedar-store-review"
             },
             {
               "id": "step-04",
@@ -160,7 +170,7 @@
               ],
               "action": "Fictional checkpoint: Apply the approved correction once and show the revised line to the customer.",
               "proof": "Candidate evidence: Receipt showing one notebook at the approved price",
-              "scope": "original-private-context"
+              "scope": "cedar-store-checkout"
             },
             {
               "id": "step-05",
@@ -171,7 +181,7 @@
               ],
               "action": "Fictional checkpoint: Record the corresponding update to the store’s price file.",
               "proof": "Candidate evidence: Change entry for the striped notebook",
-              "scope": "original-private-context"
+              "scope": "cedar-store-price-file"
             },
             {
               "id": "step-06",
@@ -183,7 +193,7 @@
               ],
               "action": "Fictional checkpoint: Compare a fresh test scan with the revised receipt before closing the query.",
               "proof": "Candidate evidence: Matching amounts on test scan and receipt",
-              "scope": "original-private-context"
+              "scope": "cedar-store-checkout"
             }
           ],
           "interruption": {
@@ -196,19 +206,19 @@
         },
         {
           "id": "transfer",
-          "title": "Transfer to fictional museum shop",
+          "title": "Community museum shop guidebook offer",
           "classification": "fictional_simulation",
-          "trigger": "A souvenir book's shelf tag and checkout mock price differ; identify the edition.",
-          "outcome": "A reviewed local candidate addresses this trigger with an equivalent evidence route. Measurement: elapsed minutes from alternative report to reviewed candidate; original measure remains Minutes from the customer’s question to a successful test scan.",
+          "trigger": "Fictional: A museum volunteer cashier hears a question about a guidebook displayed at a temporary exhibition shop; two editions share artwork and their dated event offers differ. The local shop coordinator must verify the correct label.",
+          "outcome": "One item on the corrected receipt at the reviewer-approved fictional 900 CAD minor units; next fresh non-sale scan agrees with price-file revision 2. 12 minutes from customer question to successful test scan; no payment or price-file mutation.",
           "steps": [
             {
               "id": "step-01",
               "role": "cashier",
               "pattern_ref": "pattern:M40",
               "needs": [],
-              "action": "Apply the analogous checkpoint in fictional museum shop: Pause the notebook line and capture its barcode and scanned amount.",
-              "proof": "Candidate evidence: Open query linked to one receipt line",
-              "scope": "alternate-private-context"
+              "action": "Pause the single Blue exhibition guide line, capture barcode, edition, page count and scanned amount.",
+              "proof": "Paused receipt line and customer question timestamp",
+              "scope": "foundry-shop-checkout"
             },
             {
               "id": "step-02",
@@ -217,9 +227,9 @@
               "needs": [
                 "step-01"
               ],
-              "action": "Apply the analogous checkpoint in fictional museum shop: Match the barcode and offer dates to the label under the striped notebooks.",
-              "proof": "Candidate evidence: Dated label image for the same barcode",
-              "scope": "alternate-private-context"
+              "action": "Compare the edition, barcode, page count and applicable event or shelf offer dates; submit corrected evidence to designated reviewer.",
+              "proof": "Fictional observation of correct edition and dated shelf label",
+              "scope": "foundry-shop-floor"
             },
             {
               "id": "step-03",
@@ -228,9 +238,9 @@
               "needs": [
                 "step-02"
               ],
-              "action": "Apply the analogous checkpoint in fictional museum shop: Review both amounts and record the approved price for this item. Adapt the source item to the alternative trigger.",
-              "proof": "Candidate evidence: Price decision with reviewer and barcode; explicit item and revision match required.",
-              "scope": "alternate-private-context"
+              "action": "Designated local reviewer compares both amounts and records the approved exact-item price; refuse incomplete or conflicting evidence.",
+              "proof": "Reviewer designation and exact barcode/edition/decision",
+              "scope": "foundry-shop-review"
             },
             {
               "id": "step-04",
@@ -239,9 +249,9 @@
               "needs": [
                 "step-03"
               ],
-              "action": "Apply the analogous checkpoint in fictional museum shop: Apply the approved correction once and show the revised line to the customer.",
-              "proof": "Candidate evidence: Receipt showing one notebook at the approved price",
-              "scope": "alternate-private-context"
+              "action": "Apply the approved single-line fixture correction once and show it; retain unrelated lines.",
+              "proof": "Single revised receipt line, unrelated line intact",
+              "scope": "foundry-shop-checkout"
             },
             {
               "id": "step-05",
@@ -250,9 +260,9 @@
               "needs": [
                 "step-03"
               ],
-              "action": "Apply the analogous checkpoint in fictional museum shop: Record the corresponding update to the store’s price file.",
-              "proof": "Candidate evidence: Change entry for the striped notebook",
-              "scope": "alternate-private-context"
+              "action": "Record independent scoped price-file change receipt for the exact item/revision and review decision.",
+              "proof": "Version-bound price-file change",
+              "scope": "foundry-shop-price-file"
             },
             {
               "id": "step-06",
@@ -262,34 +272,34 @@
                 "step-04",
                 "step-05"
               ],
-              "action": "Apply the analogous checkpoint in fictional museum shop: Compare a fresh test scan with the revised receipt before closing the query.",
-              "proof": "Candidate evidence: Matching amounts on test scan and receipt",
-              "scope": "alternate-private-context"
+              "action": "Re-scan the exact item without a sale after both branches; close only if receipt, file version and scan agree.",
+              "proof": "Fresh matching non-sale test scan",
+              "scope": "foundry-shop-checkout"
             }
           ],
           "interruption": {
             "before": "step-03",
             "owner": "floor-associate",
-            "condition": "The alternative record is not yet attributable to the correct item and revision. A souvenir book's shelf tag and checkout mock price differ; identify the edition.",
-            "recovery": "Adapt the source exception review to the alternate item: Replace the mismatched image and submit the matching label for review. Require a locally reviewed evidence reference, never an actual owner approval.",
-            "proof": "Alternate context review note identifying item, scope and version; Photo of the correct edition and its label is the source analogy."
+            "condition": "An exhibition guide cover is reused across language editions; a volunteer submits the wrong edition and a prior event offer.",
+            "recovery": "Withdraw mismatched or expired observation, preserve the question and unrelated basket evidence, submit the matching edition and applicable label to the designated reviewer; close only after both corrections and fresh scan.",
+            "proof": "Synthetic observation with exact barcode, edition, pages, valid offer dates and replacement revision; refusal history remains non-approval."
           }
         },
         {
           "id": "correction",
-          "title": "Correction and evidence withdrawal",
+          "title": "Withdrawn shelf image and delayed price-file convergence",
           "classification": "fictional_simulation",
-          "trigger": "Two book editions have an identical cover; withhold price correction until edition codes match.",
-          "outcome": "Affected candidate remains held until the revised evidence is verified. Unaffected completed checkpoints are retained. Measure: blocked decisions before/after review and time to revised evidence; source: Minutes from the customer’s question to a successful test scan.",
+          "trigger": "Fictional: A cooperative cashier receives a price query; the first label image is withdrawn for the wrong edition and expired offer. Correct the evidence, retain the receipt branch while the price-file branch catches up, then close only after a fresh matching test scan.",
+          "outcome": "One item on the corrected receipt at the reviewer-approved fictional 899 CAD minor units; next fresh non-sale scan agrees with price-file revision 2. 18 minutes from customer question to successful test scan; no payment or price-file mutation.",
           "steps": [
             {
               "id": "step-01",
               "role": "cashier",
               "pattern_ref": "pattern:M40",
               "needs": [],
-              "action": "Re-review only the affected checkpoint: Pause the notebook line and capture its barcode and scanned amount.",
-              "proof": "Candidate evidence: Open query linked to one receipt line",
-              "scope": "correction-private-context"
+              "action": "Pause the single Grid notebook line, capture barcode, edition, page count and scanned amount.",
+              "proof": "Paused receipt line and customer question timestamp",
+              "scope": "campus-coop-checkout"
             },
             {
               "id": "step-02",
@@ -298,9 +308,9 @@
               "needs": [
                 "step-01"
               ],
-              "action": "Re-review only the affected checkpoint: Match the barcode and offer dates to the label under the striped notebooks.",
-              "proof": "Candidate evidence: Dated label image for the same barcode",
-              "scope": "correction-private-context"
+              "action": "Compare the edition, barcode, page count and applicable event or shelf offer dates; submit corrected evidence to designated reviewer.",
+              "proof": "Fictional observation of correct edition and dated shelf label",
+              "scope": "campus-coop-floor"
             },
             {
               "id": "step-03",
@@ -309,9 +319,9 @@
               "needs": [
                 "step-02"
               ],
-              "action": "Re-review only the affected checkpoint: Review both amounts and record the approved price for this item. Verify revised evidence before proposing the next action.",
-              "proof": "Candidate evidence: Price decision with reviewer and barcode; explicit item and revision match required.",
-              "scope": "correction-private-context"
+              "action": "Designated local reviewer compares both amounts and records the approved exact-item price; refuse incomplete or conflicting evidence.",
+              "proof": "Reviewer designation and exact barcode/edition/decision",
+              "scope": "campus-coop-review"
             },
             {
               "id": "step-04",
@@ -320,9 +330,9 @@
               "needs": [
                 "step-03"
               ],
-              "action": "Re-review only the affected checkpoint: Apply the approved correction once and show the revised line to the customer.",
-              "proof": "Candidate evidence: Receipt showing one notebook at the approved price",
-              "scope": "correction-private-context"
+              "action": "Apply the approved single-line fixture correction once and show it; retain unrelated lines.",
+              "proof": "Single revised receipt line, unrelated line intact",
+              "scope": "campus-coop-checkout"
             },
             {
               "id": "step-05",
@@ -331,9 +341,9 @@
               "needs": [
                 "step-03"
               ],
-              "action": "Re-review only the affected checkpoint: Record the corresponding update to the store’s price file.",
-              "proof": "Candidate evidence: Change entry for the striped notebook",
-              "scope": "correction-private-context"
+              "action": "Record independent scoped price-file change receipt for the exact item/revision and review decision.",
+              "proof": "Version-bound price-file change",
+              "scope": "campus-coop-price-file"
             },
             {
               "id": "step-06",
@@ -343,17 +353,133 @@
                 "step-04",
                 "step-05"
               ],
-              "action": "Re-review only the affected checkpoint: Compare a fresh test scan with the revised receipt before closing the query.",
-              "proof": "Candidate evidence: Matching amounts on test scan and receipt",
-              "scope": "correction-private-context"
+              "action": "Re-scan the exact item without a sale after both branches; close only if receipt, file version and scan agree.",
+              "proof": "Fresh matching non-sale test scan",
+              "scope": "campus-coop-checkout"
             }
           ],
           "interruption": {
             "before": "step-03",
             "owner": "floor-associate",
-            "condition": "Two book editions have an identical cover; withhold price correction until edition codes match.",
-            "recovery": "Do not use withdrawn or ambiguous material; preserve permitted history and seek a current, correctly scoped owner-review proposal. Source analogue: Replace the mismatched image and submit the matching label for review.",
-            "proof": "Fictional replacement evidence token, source version and review note; original evidence type: Photo of the correct edition and its label"
+            "condition": "A nearly identical cover and expired label were submitted; the designated reviewer explicitly refuses the first evidence. After correction, the receipt is revised but a stale file read still yields the old amount.",
+            "recovery": "Withdraw mismatched or expired observation, preserve the question and unrelated basket evidence, submit the matching edition and applicable label to the designated reviewer; close only after both corrections and fresh scan.",
+            "proof": "Synthetic observation with exact barcode, edition, pages, valid offer dates and replacement revision; refusal history remains non-approval."
+          }
+        }
+      ]
+    },
+    {
+      "id": "price-review",
+      "title": "Scoped price review and price-file evidence",
+      "summary": "Review label/edition/offer identity and designated price authority; independently record a proposed price-file revision receipt without checkout or payment information. Not a pricing service.",
+      "facets": {
+        "spheres": [
+          "professional",
+          "associative"
+        ],
+        "scales": [
+          "team",
+          "organization"
+        ],
+        "domains": [
+          "retail-hospitality",
+          "inventory"
+        ],
+        "capabilities": [
+          "verify",
+          "decide",
+          "correct"
+        ]
+      },
+      "roles": [
+        {
+          "id": "floor-associate",
+          "title": "Floor associate",
+          "workflow_refs": [
+            "workflow:W043",
+            "workflow:W044"
+          ]
+        },
+        {
+          "id": "shift-lead",
+          "title": "Shift lead",
+          "workflow_refs": [
+            "workflow:W043",
+            "workflow:W058"
+          ]
+        }
+      ],
+      "source_refs": [
+        "workflow:W043",
+        "workflow:W044",
+        "workflow:W058",
+        "pattern:M38",
+        "pattern:M04",
+        "pattern:M35",
+        "pattern:M22"
+      ],
+      "dossiers": [
+        {
+          "id": "label-review",
+          "title": "Offer evidence and reviewer boundary",
+          "classification": "fictional",
+          "scope": "Scoped reviewer and price-file owner; no tender or private receipt lines.",
+          "question": "Is the exact edition and applicable offer reviewed by the designated local reviewer, and does the file-change reference the same decision?",
+          "source_refs": [
+            "workflow:W043",
+            "workflow:W044",
+            "workflow:W058"
+          ],
+          "freshness": "not_applicable",
+          "review_on": null
+        }
+      ],
+      "scenarios": [
+        {
+          "id": "review-file",
+          "title": "Corrected edition and scoped price-file evidence",
+          "classification": "fictional_simulation",
+          "trigger": "A floor associate submits a wrong-edition shelf observation, and a designated reviewer refuses it.",
+          "outcome": "After the matching label is supplied, record one fictional review decision and one exact-item price-file change reference. No checkout or actual file write.",
+          "steps": [
+            {
+              "id": "check-label",
+              "role": "floor-associate",
+              "pattern_ref": "pattern:M38",
+              "needs": [],
+              "action": "Verify barcode, edition, pages and applicable offer date; exclude payment details.",
+              "proof": "Correct synthetic observation with version and identity",
+              "scope": "floor-evidence"
+            },
+            {
+              "id": "review-price",
+              "role": "shift-lead",
+              "pattern_ref": "pattern:M35",
+              "needs": [
+                "check-label"
+              ],
+              "action": "Verify local reviewer designation and approve candidate price for exact item only.",
+              "proof": "Designated reviewer and exact-item decision",
+              "scope": "store-price-review"
+            },
+            {
+              "id": "file-evidence",
+              "role": "shift-lead",
+              "pattern_ref": "pattern:M22",
+              "needs": [
+                "review-price"
+              ],
+              "action": "Record fixture price-file revision receipt bound to decision and barcode.",
+              "proof": "Scoped version-bound change record",
+              "scope": "store-price-file"
+            }
+          ],
+          "interruption": {
+            "before": "review-price",
+            "owner": "floor-associate",
+            "condition": "Similar cover; wrong edition or expired offer.",
+            "recovery": "Refuse unsupported review, replace with correct edition/label observation, preserve prior image as withdrawn.",
+            "proof": "Current matching observation and valid dates"
           }
         }
       ]
@@ -380,25 +506,25 @@
     },
     {
       "id": "review-context",
-      "title": "Laboratory and separate review context",
-      "summary": "Independent local contexts with no native grant or shared private state.",
+      "title": "Checkout query with separate price review context",
+      "summary": "Fuller design: private checkout query plus floor/reviewer/price-file boundary and candidate reference; no private payment data, shared record or native effect.",
       "worlds": [
         {
           "key": "lab",
           "model": "capability"
         },
         {
-          "key": "review",
-          "model": "capability"
+          "key": "price-review",
+          "model": "price-review"
         }
       ],
       "default_world": "lab",
       "relations": [
         {
-          "from": "review",
-          "to": "lab",
+          "from": "lab",
+          "to": "price-review",
           "type": "references",
-          "purpose": "Review may consume an owner-authorized publication receipt only; no private source access."
+          "purpose": "Candidate versioned exact-item label, designated review decision and change receipt; do not share tender details or unrelated receipt lines; no grant."
         }
       ],
       "parameters": [

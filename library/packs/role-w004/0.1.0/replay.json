@@ -74,71 +74,166 @@
   },
   "success_measure": "Count visits between the first appointment and the tenant’s successful drawer check.",
   "privacy_boundary": "Arrange a meeting through the private ticket. Keep door codes and entry instructions out of the repair log.",
-  "initial": {
-    "scope": "fiction-a",
-    "completed": [],
-    "native_effect": false
-  },
   "projection": {
-    "private": {
-      "source_note": "SYNTHETIC-PRIVATE-W004",
-      "restricted_receipt": "SYNTHETIC-OWNER-REVIEW-ONLY"
-    },
-    "allowed_candidate_fields": [
-      "case_ref",
-      "review_status"
+    "private_fields": [
+      "ticket_ref",
+      "unit_ref",
+      "visit_window",
+      "meeting_point",
+      "door_code",
+      "entry_instructions",
+      "assigned_worker",
+      "booking_ref",
+      "tenant_check"
     ],
-    "candidate": {
-      "case_ref": "FICTION-W004",
-      "review_status": "candidate only"
-    },
+    "repair_log_allowed_fields": [
+      "item_ref",
+      "record_revision",
+      "movement_checked",
+      "result",
+      "work_summary",
+      "record_state"
+    ],
     "public_release_authorized": false
   },
   "scenarios": [
     {
       "scenario": "original",
+      "scope": "rental-building",
+      "case_ref": "FIC-DRAWER-A",
+      "unit_ref": "FIC-UNIT-A",
+      "organization": "Fictional apartment building",
+      "initial": {
+        "completed": [],
+        "native_effect": false
+      },
       "trigger": "Fictional source-pattern rehearsal: The cutlery drawer sticks halfway out. The tenant can meet a repair worker on Thursday evening.",
       "outcome": "Expected fictional finish: The tenant opens and closes the drawer through its full travel and confirms the repair on the original ticket. Measurement: Count visits between the first appointment and the tenant’s successful drawer check.",
+      "expected_ticket_version": 1,
+      "expected_item": "cutlery-drawer",
+      "expected_movement": "full drawer travel",
+      "expected_normal_condition": "cutlery tray in place",
+      "expected_first_sequence": 2,
+      "expected_visit_count": 2,
+      "visits": [
+        {
+          "ref": "FIC-DRAWER-A:visit-1",
+          "scope": "rental-building",
+          "case_ref": "FIC-DRAWER-A",
+          "unit_ref": "FIC-UNIT-A",
+          "booking_ref": "FIC-DRAWER-A:booking",
+          "sequence": 2,
+          "state": "attended",
+          "fictional": true
+        },
+        {
+          "ref": "FIC-DRAWER-A:visit-2",
+          "scope": "rental-building",
+          "case_ref": "FIC-DRAWER-A",
+          "unit_ref": "FIC-UNIT-A",
+          "booking_ref": "FIC-DRAWER-A:booking",
+          "sequence": 4,
+          "state": "attended",
+          "fictional": true
+        }
+      ],
       "evidence": {
         "step-01": {
-          "token": "FIXTURE-W004-original-step-01",
-          "scope": "fiction-a",
-          "version": "fixture-v1",
-          "claim": "Candidate evidence: Ticket with drawer location and visit window",
+          "ref": "FIC-DRAWER-A:step-01",
+          "scope": "rental-building",
+          "case_ref": "FIC-DRAWER-A",
+          "unit_ref": "FIC-UNIT-A",
+          "actor": "tenant",
+          "version": 1,
+          "fictional": true,
           "guard_reviewed": true,
-          "fictional": true
+          "payload": {
+            "ticket_ref": "FIC-DRAWER-A:ticket",
+            "ticket_version": 1,
+            "item_ref": "cutlery-drawer",
+            "item_label": "Kitchen cutlery drawer",
+            "symptom": "sticks halfway out",
+            "visit_window": "Fictional Thursday evening",
+            "meeting_point": "lobby desk",
+            "door_code": "FICTIONAL-NO-ACCESS-CODE",
+            "entry_instructions": "FICTIONAL-PRIVATE-ENTRY-NOTE"
+          }
         },
         "step-02": {
-          "token": "FIXTURE-W004-original-step-02",
-          "scope": "fiction-a",
-          "version": "fixture-v1",
-          "claim": "Candidate evidence: Booking linked to the tenant’s ticket",
+          "ref": "FIC-DRAWER-A:step-02",
+          "scope": "rental-building",
+          "case_ref": "FIC-DRAWER-A",
+          "unit_ref": "FIC-UNIT-A",
+          "actor": "building-coordinator",
+          "version": 1,
+          "fictional": true,
           "guard_reviewed": true,
-          "fictional": true
+          "payload": {
+            "ticket_ref": "FIC-DRAWER-A:ticket",
+            "ticket_version": 1,
+            "booking_ref": "FIC-DRAWER-A:booking",
+            "assigned_worker": "FICTIONAL-ASSIGNED-WORKER",
+            "first_appointment_sequence": 2,
+            "visit_window": "Fictional Thursday evening"
+          }
         },
         "step-03": {
-          "token": "FIXTURE-W004-original-step-03",
-          "scope": "fiction-a",
-          "version": "fixture-v1",
-          "claim": "Candidate evidence: Lobby meeting acknowledged by the tenant",
+          "ref": "FIC-DRAWER-A:step-03",
+          "scope": "rental-building",
+          "case_ref": "FIC-DRAWER-A",
+          "unit_ref": "FIC-UNIT-A",
+          "actor": "tenant",
+          "version": 1,
+          "fictional": true,
           "guard_reviewed": true,
-          "fictional": true
+          "payload": {
+            "ticket_ref": "FIC-DRAWER-A:ticket",
+            "ticket_version": 1,
+            "booking_ref": "FIC-DRAWER-A:booking",
+            "meeting_point": "lobby desk",
+            "acknowledged": true
+          }
         },
         "step-04": {
-          "token": "FIXTURE-W004-original-step-04",
-          "scope": "fiction-a",
-          "version": "fixture-v1",
-          "claim": "Candidate evidence: Work note naming the drawer and movement checked",
+          "ref": "FIC-DRAWER-A:step-04",
+          "scope": "rental-building",
+          "case_ref": "FIC-DRAWER-A",
+          "unit_ref": "FIC-UNIT-A",
+          "actor": "repair-worker",
+          "version": 1,
+          "fictional": true,
           "guard_reviewed": true,
-          "fictional": true
+          "payload": {
+            "ticket_ref": "FIC-DRAWER-A:ticket",
+            "ticket_version": 1,
+            "item_ref": "pantry-drawer",
+            "record_revision": 1,
+            "visit_ref": "FIC-DRAWER-A:visit-1",
+            "movement_checked": "full drawer travel",
+            "result": "moves-freely",
+            "work_summary": "Fictional work observation submitted"
+          }
         },
         "step-05": {
-          "token": "FIXTURE-W004-original-step-05",
-          "scope": "fiction-a",
-          "version": "fixture-v1",
-          "claim": "Candidate evidence: Tenant’s check recorded on the original ticket",
+          "ref": "FIC-DRAWER-A:step-05",
+          "scope": "rental-building",
+          "case_ref": "FIC-DRAWER-A",
+          "unit_ref": "FIC-UNIT-A",
+          "actor": "tenant",
+          "version": 1,
+          "fictional": true,
           "guard_reviewed": true,
-          "fictional": true
+          "payload": {
+            "ticket_ref": "FIC-DRAWER-A:ticket",
+            "ticket_version": 1,
+            "item_ref": "cutlery-drawer",
+            "note_ref": "FIC-DRAWER-A:recovery",
+            "normal_condition": "cutlery tray in place",
+            "movement_checked": "full drawer travel",
+            "result": "moves-freely",
+            "tenant_confirmed": true,
+            "check_sequence": 5
+          }
         }
       },
       "interruption": {
@@ -148,23 +243,42 @@
         "recovery": "Revisit the cutlery drawer with the tenant and submit a corrected work note.",
         "proof": "Correct drawer identified on both records",
         "recovery_evidence": {
-          "token": "FIXTURE-W004-original-RECOVERY",
-          "scope": "fiction-a",
-          "version": "fixture-v2",
-          "claim": "Correct drawer identified on both records",
-          "reviewed": true,
-          "fictional": true
+          "ref": "FIC-DRAWER-A:recovery",
+          "scope": "rental-building",
+          "case_ref": "FIC-DRAWER-A",
+          "unit_ref": "FIC-UNIT-A",
+          "actor": "repair-worker",
+          "version": 2,
+          "fictional": true,
+          "guard_reviewed": true,
+          "payload": {
+            "corrected_note": {
+              "ticket_ref": "FIC-DRAWER-A:ticket",
+              "ticket_version": 1,
+              "item_ref": "cutlery-drawer",
+              "record_revision": 2,
+              "visit_ref": "FIC-DRAWER-A:visit-2",
+              "movement_checked": "full drawer travel",
+              "result": "moves-freely",
+              "work_summary": "Fictional joint revisit observation",
+              "supersedes": "FIC-DRAWER-A:step-04"
+            },
+            "joint_revisit_with_tenant": true,
+            "matching_ticket_item": "cutlery-drawer",
+            "matching_ticket_version": 1,
+            "fixture_scope_review": "allow_this_fixture_only"
+          }
         }
       },
       "expected_before_recovery": {
-        "blocked": [
-          "step-05"
-        ],
-        "retained": [
+        "completed": [
           "step-01",
           "step-02",
           "step-03",
           "step-04"
+        ],
+        "blocked": [
+          "step-05"
         ]
       },
       "expected_after_recovery": {
@@ -175,85 +289,204 @@
           "step-04",
           "step-05"
         ],
+        "blocked": [],
         "native_effect": false
       },
-      "expected_negative_cases": [
-        "wrong_scope",
-        "missing_guard_evidence",
-        "missing_recovery",
-        "stale_version"
-      ]
+      "expected_disputed_item": "pantry-drawer",
+      "expected_disputed_ticket_version": 1
     },
     {
       "scenario": "transfer",
-      "trigger": "A repaired cupboard hinge is recorded against the wrong unit room; verify the correct item before closing.",
-      "outcome": "A reviewed local candidate addresses this trigger with an equivalent evidence route. Measurement: elapsed minutes from alternative report to reviewed candidate; original measure remains Count visits between the first appointment and the tenant’s successful drawer check.",
+      "scope": "cooperative-workroom",
+      "case_ref": "FIC-DRAWER-B",
+      "unit_ref": "FIC-ROOM-B",
+      "organization": "Fictional community craft cooperative",
+      "initial": {
+        "completed": [],
+        "native_effect": false
+      },
+      "trigger": "Fictional Fictional community craft cooperative: Shared craft-supply drawer stops before closing; arrange a private meeting at the host desk.",
+      "outcome": "After the correct scoped visit and revised work note, the occupant verifies Shared craft-supply drawer with supply insert in place, links the check to the original ticket, and counts attended visits. Fictional only.",
+      "expected_ticket_version": 1,
+      "expected_item": "craft-supply-drawer",
+      "expected_movement": "full drawer travel",
+      "expected_normal_condition": "supply insert in place",
+      "expected_first_sequence": 2,
+      "expected_visit_count": 2,
+      "visits": [
+        {
+          "ref": "FIC-DRAWER-B:visit-1",
+          "scope": "cooperative-workroom",
+          "case_ref": "FIC-DRAWER-B",
+          "unit_ref": "FIC-ROOM-B",
+          "booking_ref": "FIC-DRAWER-B:booking",
+          "sequence": 2,
+          "state": "cancelled",
+          "fictional": true
+        },
+        {
+          "ref": "FIC-DRAWER-B:visit-2",
+          "scope": "cooperative-workroom",
+          "case_ref": "FIC-DRAWER-B",
+          "unit_ref": "FIC-ROOM-B",
+          "booking_ref": "FIC-DRAWER-B:booking",
+          "sequence": 3,
+          "state": "attended",
+          "fictional": true
+        },
+        {
+          "ref": "FIC-DRAWER-B:visit-3",
+          "scope": "cooperative-workroom",
+          "case_ref": "FIC-DRAWER-B",
+          "unit_ref": "FIC-ROOM-B",
+          "booking_ref": "FIC-DRAWER-B:booking",
+          "sequence": 5,
+          "state": "attended",
+          "fictional": true
+        }
+      ],
       "evidence": {
         "step-01": {
-          "token": "FIXTURE-W004-transfer-step-01",
-          "scope": "fiction-a",
-          "version": "fixture-v1",
-          "claim": "Candidate evidence: Ticket with drawer location and visit window",
+          "ref": "FIC-DRAWER-B:step-01",
+          "scope": "cooperative-workroom",
+          "case_ref": "FIC-DRAWER-B",
+          "unit_ref": "FIC-ROOM-B",
+          "actor": "tenant",
+          "version": 1,
+          "fictional": true,
           "guard_reviewed": true,
-          "fictional": true
+          "payload": {
+            "ticket_ref": "FIC-DRAWER-B:ticket",
+            "ticket_version": 1,
+            "item_ref": "craft-supply-drawer",
+            "item_label": "Shared craft-supply drawer",
+            "symptom": "stops before closing",
+            "visit_window": "Fictional Tuesday session",
+            "meeting_point": "host desk",
+            "door_code": "FICTIONAL-NO-ACCESS-CODE",
+            "entry_instructions": "FICTIONAL-PRIVATE-ENTRY-NOTE"
+          }
         },
         "step-02": {
-          "token": "FIXTURE-W004-transfer-step-02",
-          "scope": "fiction-a",
-          "version": "fixture-v1",
-          "claim": "Candidate evidence: Booking linked to the tenant’s ticket",
+          "ref": "FIC-DRAWER-B:step-02",
+          "scope": "cooperative-workroom",
+          "case_ref": "FIC-DRAWER-B",
+          "unit_ref": "FIC-ROOM-B",
+          "actor": "building-coordinator",
+          "version": 1,
+          "fictional": true,
           "guard_reviewed": true,
-          "fictional": true
+          "payload": {
+            "ticket_ref": "FIC-DRAWER-B:ticket",
+            "ticket_version": 1,
+            "booking_ref": "FIC-DRAWER-B:booking",
+            "assigned_worker": "FICTIONAL-ASSIGNED-WORKER",
+            "first_appointment_sequence": 2,
+            "visit_window": "Fictional Tuesday session"
+          }
         },
         "step-03": {
-          "token": "FIXTURE-W004-transfer-step-03",
-          "scope": "fiction-a",
-          "version": "fixture-v1",
-          "claim": "Candidate evidence: Lobby meeting acknowledged by the tenant",
+          "ref": "FIC-DRAWER-B:step-03",
+          "scope": "cooperative-workroom",
+          "case_ref": "FIC-DRAWER-B",
+          "unit_ref": "FIC-ROOM-B",
+          "actor": "tenant",
+          "version": 1,
+          "fictional": true,
           "guard_reviewed": true,
-          "fictional": true
+          "payload": {
+            "ticket_ref": "FIC-DRAWER-B:ticket",
+            "ticket_version": 1,
+            "booking_ref": "FIC-DRAWER-B:booking",
+            "meeting_point": "host desk",
+            "acknowledged": true
+          }
         },
         "step-04": {
-          "token": "FIXTURE-W004-transfer-step-04",
-          "scope": "fiction-a",
-          "version": "fixture-v1",
-          "claim": "Candidate evidence: Work note naming the drawer and movement checked",
+          "ref": "FIC-DRAWER-B:step-04",
+          "scope": "cooperative-workroom",
+          "case_ref": "FIC-DRAWER-B",
+          "unit_ref": "FIC-ROOM-B",
+          "actor": "repair-worker",
+          "version": 1,
+          "fictional": true,
           "guard_reviewed": true,
-          "fictional": true
+          "payload": {
+            "ticket_ref": "FIC-DRAWER-B:ticket",
+            "ticket_version": 1,
+            "item_ref": "display-drawer",
+            "record_revision": 1,
+            "visit_ref": "FIC-DRAWER-B:visit-2",
+            "movement_checked": "full drawer travel",
+            "result": "moves-freely",
+            "work_summary": "Fictional work observation submitted"
+          }
         },
         "step-05": {
-          "token": "FIXTURE-W004-transfer-step-05",
-          "scope": "fiction-a",
-          "version": "fixture-v1",
-          "claim": "Candidate evidence: Tenant’s check recorded on the original ticket; explicit item and revision match required.",
+          "ref": "FIC-DRAWER-B:step-05",
+          "scope": "cooperative-workroom",
+          "case_ref": "FIC-DRAWER-B",
+          "unit_ref": "FIC-ROOM-B",
+          "actor": "tenant",
+          "version": 1,
+          "fictional": true,
           "guard_reviewed": true,
-          "fictional": true
+          "payload": {
+            "ticket_ref": "FIC-DRAWER-B:ticket",
+            "ticket_version": 1,
+            "item_ref": "craft-supply-drawer",
+            "note_ref": "FIC-DRAWER-B:recovery",
+            "normal_condition": "supply insert in place",
+            "movement_checked": "full drawer travel",
+            "result": "moves-freely",
+            "tenant_confirmed": true,
+            "check_sequence": 6
+          }
         }
       },
       "interruption": {
         "before": "step-05",
         "owner": "repair-worker",
-        "condition": "The alternative record is not yet attributable to the correct item and revision. A repaired cupboard hinge is recorded against the wrong unit room; verify the correct item before closing.",
-        "recovery": "Adapt the source exception review to the alternate item: Revisit the cutlery drawer with the tenant and submit a corrected work note. Require a locally reviewed evidence reference, never an actual owner approval.",
-        "proof": "Alternate context review note identifying item, scope and version; Correct drawer identified on both records is the source analogy.",
+        "condition": "A shared cabinet label was confused with a display drawer, after the initial appointment was cancelled.",
+        "recovery": "Jointly revisit Shared craft-supply drawer with the occupant, confirm the exact item and current ticket version, append a corrected work note without deleting the disputed record.",
+        "proof": "Both original ticket and replacement note identify craft-supply-drawer at current ticket version.",
         "recovery_evidence": {
-          "token": "FIXTURE-W004-transfer-RECOVERY",
-          "scope": "fiction-a",
-          "version": "fixture-v2",
-          "claim": "Alternate context review note identifying item, scope and version; Correct drawer identified on both records is the source analogy.",
-          "reviewed": true,
-          "fictional": true
+          "ref": "FIC-DRAWER-B:recovery",
+          "scope": "cooperative-workroom",
+          "case_ref": "FIC-DRAWER-B",
+          "unit_ref": "FIC-ROOM-B",
+          "actor": "repair-worker",
+          "version": 2,
+          "fictional": true,
+          "guard_reviewed": true,
+          "payload": {
+            "corrected_note": {
+              "ticket_ref": "FIC-DRAWER-B:ticket",
+              "ticket_version": 1,
+              "item_ref": "craft-supply-drawer",
+              "record_revision": 2,
+              "visit_ref": "FIC-DRAWER-B:visit-3",
+              "movement_checked": "full drawer travel",
+              "result": "moves-freely",
+              "work_summary": "Fictional joint revisit observation",
+              "supersedes": "FIC-DRAWER-B:step-04"
+            },
+            "joint_revisit_with_tenant": true,
+            "matching_ticket_item": "craft-supply-drawer",
+            "matching_ticket_version": 1,
+            "fixture_scope_review": "allow_this_fixture_only"
+          }
         }
       },
       "expected_before_recovery": {
-        "blocked": [
-          "step-05"
-        ],
-        "retained": [
+        "completed": [
           "step-01",
           "step-02",
           "step-03",
           "step-04"
+        ],
+        "blocked": [
+          "step-05"
         ]
       },
       "expected_after_recovery": {
@@ -264,85 +497,214 @@
           "step-04",
           "step-05"
         ],
+        "blocked": [],
         "native_effect": false
       },
-      "expected_negative_cases": [
-        "wrong_scope",
-        "missing_guard_evidence",
-        "missing_recovery",
-        "stale_version"
-      ]
+      "expected_disputed_item": "display-drawer",
+      "expected_disputed_ticket_version": 1
     },
     {
       "scenario": "correction",
-      "trigger": "A reopened ticket references an older photograph; keep closure blocked until unit-room pairing is reviewed.",
-      "outcome": "Affected candidate remains held until the revised evidence is verified. Unaffected completed checkpoints are retained. Measure: blocked decisions before/after review and time to revised evidence; source: Count visits between the first appointment and the tenant’s successful drawer check.",
+      "scope": "housing-cooperative",
+      "case_ref": "FIC-DRAWER-C",
+      "unit_ref": "FIC-UNIT-C",
+      "organization": "Fictional housing cooperative",
+      "initial": {
+        "completed": [],
+        "native_effect": false
+      },
+      "trigger": "Fictional Fictional housing cooperative: Hall linen drawer catches when closing; arrange a private meeting at the community desk.",
+      "outcome": "After the correct scoped visit and revised work note, the occupant verifies Hall linen drawer with linen organizer in place, links the check to the original ticket, and counts attended visits. Fictional only.",
+      "expected_ticket_version": 2,
+      "expected_item": "linen-drawer",
+      "expected_movement": "full drawer travel",
+      "expected_normal_condition": "linen organizer in place",
+      "expected_first_sequence": 2,
+      "expected_visit_count": 3,
+      "visits": [
+        {
+          "ref": "FIC-DRAWER-C:visit-1",
+          "scope": "housing-cooperative",
+          "case_ref": "FIC-DRAWER-C",
+          "unit_ref": "FIC-UNIT-C",
+          "booking_ref": "FIC-DRAWER-C:booking",
+          "sequence": 2,
+          "state": "attended",
+          "fictional": true
+        },
+        {
+          "ref": "FIC-DRAWER-C:visit-2",
+          "scope": "housing-cooperative",
+          "case_ref": "FIC-DRAWER-C",
+          "unit_ref": "FIC-UNIT-C",
+          "booking_ref": "FIC-DRAWER-C:booking",
+          "sequence": 4,
+          "state": "attended",
+          "fictional": true
+        },
+        {
+          "ref": "FIC-DRAWER-C:visit-3",
+          "scope": "housing-cooperative",
+          "case_ref": "FIC-DRAWER-C",
+          "unit_ref": "FIC-UNIT-C",
+          "booking_ref": "FIC-DRAWER-C:booking",
+          "sequence": 6,
+          "state": "attended",
+          "fictional": true
+        }
+      ],
       "evidence": {
         "step-01": {
-          "token": "FIXTURE-W004-correction-step-01",
-          "scope": "fiction-a",
-          "version": "fixture-v1",
-          "claim": "Candidate evidence: Ticket with drawer location and visit window",
+          "ref": "FIC-DRAWER-C:step-01",
+          "scope": "housing-cooperative",
+          "case_ref": "FIC-DRAWER-C",
+          "unit_ref": "FIC-UNIT-C",
+          "actor": "tenant",
+          "version": 1,
+          "fictional": true,
           "guard_reviewed": true,
-          "fictional": true
+          "payload": {
+            "ticket_ref": "FIC-DRAWER-C:ticket",
+            "ticket_version": 2,
+            "item_ref": "linen-drawer",
+            "item_label": "Hall linen drawer",
+            "symptom": "catches when closing",
+            "visit_window": "Fictional Saturday morning",
+            "meeting_point": "community desk",
+            "door_code": "FICTIONAL-NO-ACCESS-CODE",
+            "entry_instructions": "FICTIONAL-PRIVATE-ENTRY-NOTE"
+          }
         },
         "step-02": {
-          "token": "FIXTURE-W004-correction-step-02",
-          "scope": "fiction-a",
-          "version": "fixture-v1",
-          "claim": "Candidate evidence: Booking linked to the tenant’s ticket",
+          "ref": "FIC-DRAWER-C:step-02",
+          "scope": "housing-cooperative",
+          "case_ref": "FIC-DRAWER-C",
+          "unit_ref": "FIC-UNIT-C",
+          "actor": "building-coordinator",
+          "version": 1,
+          "fictional": true,
           "guard_reviewed": true,
-          "fictional": true
+          "payload": {
+            "ticket_ref": "FIC-DRAWER-C:ticket",
+            "ticket_version": 2,
+            "booking_ref": "FIC-DRAWER-C:booking",
+            "assigned_worker": "FICTIONAL-ASSIGNED-WORKER",
+            "first_appointment_sequence": 2,
+            "visit_window": "Fictional Saturday morning"
+          }
         },
         "step-03": {
-          "token": "FIXTURE-W004-correction-step-03",
-          "scope": "fiction-a",
-          "version": "fixture-v1",
-          "claim": "Candidate evidence: Lobby meeting acknowledged by the tenant",
+          "ref": "FIC-DRAWER-C:step-03",
+          "scope": "housing-cooperative",
+          "case_ref": "FIC-DRAWER-C",
+          "unit_ref": "FIC-UNIT-C",
+          "actor": "tenant",
+          "version": 1,
+          "fictional": true,
           "guard_reviewed": true,
-          "fictional": true
+          "payload": {
+            "ticket_ref": "FIC-DRAWER-C:ticket",
+            "ticket_version": 2,
+            "booking_ref": "FIC-DRAWER-C:booking",
+            "meeting_point": "community desk",
+            "acknowledged": true
+          }
         },
         "step-04": {
-          "token": "FIXTURE-W004-correction-step-04",
-          "scope": "fiction-a",
-          "version": "fixture-v1",
-          "claim": "Candidate evidence: Work note naming the drawer and movement checked",
+          "ref": "FIC-DRAWER-C:step-04",
+          "scope": "housing-cooperative",
+          "case_ref": "FIC-DRAWER-C",
+          "unit_ref": "FIC-UNIT-C",
+          "actor": "repair-worker",
+          "version": 1,
+          "fictional": true,
           "guard_reviewed": true,
-          "fictional": true
+          "payload": {
+            "ticket_ref": "FIC-DRAWER-C:ticket",
+            "ticket_version": 1,
+            "item_ref": "linen-drawer",
+            "record_revision": 1,
+            "visit_ref": "FIC-DRAWER-C:visit-1",
+            "movement_checked": "full drawer travel",
+            "result": "moves-freely",
+            "work_summary": "Fictional work observation submitted"
+          }
         },
         "step-05": {
-          "token": "FIXTURE-W004-correction-step-05",
-          "scope": "fiction-a",
-          "version": "fixture-v1",
-          "claim": "Candidate evidence: Tenant’s check recorded on the original ticket; explicit item and revision match required.",
+          "ref": "FIC-DRAWER-C:step-05",
+          "scope": "housing-cooperative",
+          "case_ref": "FIC-DRAWER-C",
+          "unit_ref": "FIC-UNIT-C",
+          "actor": "tenant",
+          "version": 1,
+          "fictional": true,
           "guard_reviewed": true,
-          "fictional": true
+          "payload": {
+            "ticket_ref": "FIC-DRAWER-C:ticket",
+            "ticket_version": 2,
+            "item_ref": "linen-drawer",
+            "note_ref": "FIC-DRAWER-C:recovery",
+            "normal_condition": "linen organizer in place",
+            "movement_checked": "full drawer travel",
+            "result": "moves-freely",
+            "tenant_confirmed": true,
+            "check_sequence": 7
+          }
         }
       },
       "interruption": {
         "before": "step-05",
         "owner": "repair-worker",
-        "condition": "A reopened ticket references an older photograph; keep closure blocked until unit-room pairing is reviewed.",
-        "recovery": "Do not use withdrawn or ambiguous material; preserve permitted history and seek a current, correctly scoped owner-review proposal. Source analogue: Revisit the cutlery drawer with the tenant and submit a corrected work note.",
-        "proof": "Fictional replacement evidence token, source version and review note; original evidence type: Correct drawer identified on both records",
+        "condition": "The worker note names the right drawer but refers to an obsolete ticket revision. Resident refuses closure at the follow-up until current evidence is supplied.",
+        "recovery": "Jointly revisit Hall linen drawer with the occupant, confirm the exact item and current ticket version, append a corrected work note without deleting the disputed record.",
+        "proof": "Both original ticket and replacement note identify linen-drawer at current ticket version.",
         "recovery_evidence": {
-          "token": "FIXTURE-W004-correction-RECOVERY",
-          "scope": "fiction-a",
-          "version": "fixture-v2",
-          "claim": "Fictional replacement evidence token, source version and review note; original evidence type: Correct drawer identified on both records",
-          "reviewed": true,
-          "fictional": true
+          "ref": "FIC-DRAWER-C:recovery",
+          "scope": "housing-cooperative",
+          "case_ref": "FIC-DRAWER-C",
+          "unit_ref": "FIC-UNIT-C",
+          "actor": "repair-worker",
+          "version": 2,
+          "fictional": true,
+          "guard_reviewed": true,
+          "payload": {
+            "corrected_note": {
+              "ticket_ref": "FIC-DRAWER-C:ticket",
+              "ticket_version": 2,
+              "item_ref": "linen-drawer",
+              "record_revision": 2,
+              "visit_ref": "FIC-DRAWER-C:visit-3",
+              "movement_checked": "full drawer travel",
+              "result": "moves-freely",
+              "work_summary": "Fictional joint revisit observation",
+              "supersedes": "FIC-DRAWER-C:step-04"
+            },
+            "joint_revisit_with_tenant": true,
+            "matching_ticket_item": "linen-drawer",
+            "matching_ticket_version": 2,
+            "fixture_scope_review": "allow_this_fixture_only"
+          }
+        },
+        "refusal": {
+          "fictional": true,
+          "scope": "housing-cooperative",
+          "case_ref": "FIC-DRAWER-C",
+          "unit_ref": "FIC-UNIT-C",
+          "actor": "tenant",
+          "visit_ref": "FIC-DRAWER-C:visit-2",
+          "reason": "stale-ticket-revision",
+          "closure_accepted": false
         }
       },
       "expected_before_recovery": {
-        "blocked": [
-          "step-05"
-        ],
-        "retained": [
+        "completed": [
           "step-01",
           "step-02",
           "step-03",
           "step-04"
+        ],
+        "blocked": [
+          "step-05"
         ]
       },
       "expected_after_recovery": {
@@ -353,14 +715,11 @@
           "step-04",
           "step-05"
         ],
+        "blocked": [],
         "native_effect": false
       },
-      "expected_negative_cases": [
-        "wrong_scope",
-        "missing_guard_evidence",
-        "missing_recovery",
-        "stale_version"
-      ]
+      "expected_disputed_item": "linen-drawer",
+      "expected_disputed_ticket_version": 1
     }
   ]
 }

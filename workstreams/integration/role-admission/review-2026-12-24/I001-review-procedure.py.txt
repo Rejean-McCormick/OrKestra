@@ -1,0 +1,177 @@
+"""Maintainer-authored offline review. Reads contributor data; never imports their code."""
+from pathlib import Path
+import hashlib,json,zipfile,io,re,collections,ast,sys,copy
+H=lambda x:hashlib.sha256(x).hexdigest()
+J=lambda x:json.loads(x)
+base=Path('inputs'); out=Path('deliver/workstreams/integration/role-admission')
+snap=zipfile.ZipFile(base/'znapshot_OrKestra_12241344.zip')
+prior=zipfile.ZipFile(base/'OrKestra_Consolidated_118_Review_Candidates (1).zip')
+new=zipfile.ZipFile(base/'OrKestra_24_Review_Candidates_Consolidated.zip')
+ck=zipfile.ZipFile(base/'OrKestra_Implementation_Checkpoint.zip')
+sd=zipfile.ZipFile(next(base.glob('kOA_SMARTDUMP*')))
+sys.path.insert(0,str(Path('staging').resolve()))
+from orkestra.core import load_catalog, preview, ValidationError
+from orkestra.ecosystem import assembly,load_bindings
+U=J(snap.read('library/upstream/index.json')); C=J(snap.read('library/ecosystem/catalog.json'))
+UP=H(snap.read('library/upstream/index.json')); CAT=H(snap.read('library/ecosystem/catalog.json'))
+assert UP=='b5185c6e79050a05210c9f7508c788d7708b186d7a8decb2b765a561a3228a8f'
+assert CAT=='e26a3388ac1531936b3dcac4f99a3f95f057613c8c54118ba5f920cfc8615783'
+caps={c['capability_id']:c for c in C['components']}
+def source(c):return zipfile.ZipFile(io.BytesIO(sd.read('smartdump/'+c['archive'])))
+w=source(caps['koa-workflow.role-rehearsal']); k=source(caps['kontexte.mission-frames'])
+frames={f['id']:f for f in J(k.read('data/trames/catalogue-neutral-v0.2.json'))['scenarios']}
+patterns={p['id'] for p in J(w.read('data/patterns.json'))}
+norm=lambda s:re.sub(r'[^a-z0-9]+','-',str(s).lower()).strip('-')
+# Read relevant owner docs as data. Evidence locator/byte identities separately verified by full source verifier.
+owner_review=[]
+extra={
+ 'koa-workflow.role-rehearsal':['README.md','docs/contract.md','docs/studio.md'],
+ 'kontexte.mission-frames':['AGENTS.md','docs/ai/INDEX.md','docs/ai/AI_CONTEXT.md','data/trames/catalogue-neutral-v0.2.json'],
+ 'konfid.policy-binding':['AGENTS.md','docs/ai/INDEX.md','docs/ai/AI_CONTEXT.md'],
+ 'kompose.educational-rehearsal':['AGENTS.md','docs/ai/INDEX.md','docs/ai/AI_CONTEXT.md','docs/adr/0008-tandem-orgo-operational-authority.md']}
+notes={
+ 'koa-workflow.role-rehearsal':'Reference W/M exercise identities and proof/checkpoint graph; simulator does not verify identity or evidence truth and confers no mandate.',
+ 'kontexte.mission-frames':'Existing neutral frames are non-executable ideas, distinct from missions and Worlds; local rehearsal and role faculties are not server grants.',
+ 'konfid.policy-binding':'Production bridge is SPEC_DECISION_REQUIRED; raw envelopes incompatible, explicit owner decision needed for identity, expiry, obligations and correlated receipt. App-local policy remains authoritative.',
+ 'kompose.educational-rehearsal':'Local educational rehearsal only; ADR 0008 reserves operational Tandem tasks to Orgo. No school authorization or learner data.'}
+for cid,paths in extra.items():
+ c=caps[cid]; z=source(c); docs=[]
+ for p in [e['locator'] for e in c['evidence']]+paths:
+  if p in z.namelist():
+   raw=z.read(p); raw.decode('utf-8-sig'); docs.append({'locator':p,'sha256':H(raw)})
+  else:docs.append({'locator':p,'status':'missing'})
+ owner_review.append({'capability_id':cid,'repository':c['repository'],'archive_sha256':c['archive_sha256'],'documents':docs,'boundary':notes[cid],'adoption':c['adopted_contract'],'authorization':False,'native_effect':False})
+(out/'owner-source-review.json').write_text(json.dumps(owner_review,indent=2)+'\n')
+packs,_=load_catalog(); _,_,_,overlays=load_bindings(packs=packs)
+review=[]; contexts=[]; preview_results=[]
+for n in range(1,101):
+ rid=f'R{n:03}'; wid=f'W{n:03}'; pid=f'role-w{n:03}'; prefix=f'library/packs/{pid}/0.1.0/'
+ z=new if n==93 else snap; pre='payload/common/'+prefix if n==93 else prefix
+ names=[p for p in z.namelist() if p.startswith(pre) and not p.endswith('/')]
+ files={p[len(pre):]:z.read(p) for p in names}
+ p=J(files['pack.json']); b=J(files['bindings.json']); r=J(files['replay.json'])
+ source_ref=U['entries']['workflow:'+wid]; raw=w.read(source_ref['locator']); assert H(raw)==source_ref['sha256']
+ native=J(raw); native_steps={x['id']:x for x in native['steps']}; ne=native['exception']
+ mapping_data=r if 'decision_mapping' in r else J(files[r['source_mapping']])
+ maps=mapping_data['decision_mapping']; source_ids=[m.get('native_decision',m.get('source_id')) for m in maps]
+ bynative={d:m for d,m in zip(source_ids,maps)}; local={d:m['local_step'] for d,m in bynative.items()}
+ issues=[]; decision_checks=[]
+ if set(source_ids)!=set(native_steps) or len(source_ids)!=len(set(source_ids)):issues.append('incomplete_or_duplicate_source_decision_mapping')
+ for d,s in native_steps.items():
+  m=bynative.get(d,{})
+  checks={'present':bool(m),'pattern':m.get('pattern')==s['pattern'] and s['pattern'] in patterns,'actor':m.get('actor')==s['actor'],'guard':m.get('source_guard',m.get('guard'))==s['guard'],'dependency':set(m.get('needs',[])) in (set(s['needs']),{local.get(t) for t in s['needs']})}
+  place=m.get('scope_place_reference',m.get('station',m.get('source_station')))
+  checks['place_if_declared']=None if place is None else place==s['place']
+  checks['native_action_if_declared']=None if 'source_action' not in m else m['source_action']==s['action']
+  checks['native_proof_if_declared']=None if 'source_proof' not in m else m['source_proof']==s['proof']
+  decision_checks.append({'native_decision':d,'local_step':m.get('local_step'),'pattern':s['pattern'],'native_guard':s['guard'],'native_needs':s['needs'],'checks':checks,'native_reference_sha256':H(raw)})
+ if any(v is False for row in decision_checks for v in row['checks'].values()):issues.append('source_decision_mapping_mismatch')
+ ex=mapping_data.get('source_exception',mapping_data.get('exception',{}))
+ eb=ex.get('native_before',ex.get('native_decision_before',ex.get('source_before',ex.get('before'))))
+ ea=ex.get('source_actor',ex.get('actor',ex.get('owner')))
+ exception_checks={'before':eb in (ne['before'],local.get(ne['before'])),'pattern':ex.get('pattern')==ne['pattern'],'actor_if_declared':norm(ea)==norm(ne['actor']) if ea else None,'proof_exact_if_declared':ex.get('proof')==ne['proof'] if 'proof' in ex else None,'recovery_exact_if_declared':ex.get('recovery')==ne['recovery'] if 'recovery' in ex else None}
+ if not exception_checks['before'] or not exception_checks['pattern'] or exception_checks['actor_if_declared'] is False:issues.append('source_exception_identity_mismatch')
+ if not all(v is not False for k1,v in exception_checks.items() if k1.endswith('if_declared')):issues.append('source_exception_text_or_actor_requires_review')
+ sc_checks=[]; refs=set(p['source_refs'])
+ for model in p['models']:
+  rolemap={r['id']:r for r in model['roles']}
+  for sc in model['scenarios']:
+   steps={s['id']:s for s in sc['steps']}; coverage=[]
+   for d,s in native_steps.items():
+    t=steps.get(local.get(d),{})
+    if not t:continue
+    actor=rolemap.get(t['role'],{}).get('title')
+    coverage.append({'native_decision':d,'local_step':t['id'],'pattern':t['pattern_ref']=='pattern:'+s['pattern'],'needs':set(t['needs'])=={local.get(xx) for xx in s['needs']},'actor_title_exact':norm(actor)==norm(s['actor']),'action_and_proof_present':bool(t['action'].strip() and t['proof'].strip()),'scope_present':bool(t.get('scope'))})
+   it=sc['interruption']
+   sc_checks.append({'model':model['id'],'scenario':sc['id'],'fictional':sc['classification']=='fictional_simulation','source_decisions_covered':len(coverage),'source_decisions_expected':len(native_steps),'local_checks':coverage,'interruption_before_source':it['before']==local.get(ne['before']),'interruption_owner_title_exact':norm(rolemap.get(it['owner'],{}).get('title'))==norm(ne['actor']),'interruption_fields_present':all(bool(it[x].strip()) for x in ('condition','recovery','proof'))})
+ if not any(s['source_decisions_covered']==len(native_steps) and all(t['pattern'] and t['needs'] and t['action_and_proof_present'] and t['scope_present'] for t in s['local_checks']) and s['interruption_before_source'] for s in sc_checks):issues.append('no_full_local_source_graph')
+ if any(not s['fictional'] or not s['interruption_fields_present'] for s in sc_checks):issues.append('scenario_classification_or_interruption_gap')
+ all_source_refs={'workflow:'+wid}|{'pattern:'+s['pattern'] for s in native_steps.values()}|{'pattern:'+ne['pattern']}
+ if not all_source_refs<=refs:issues.append('missing_required_source_ref')
+ if b['pack_sha256']!=H(files['pack.json']) or b['ecosystem_sha256']!=CAT or p['upstream_sha256']!=UP:issues.append('pin_mismatch')
+ owner_rows=[]
+ for x in b['bindings']:
+  c=caps[x['capability_id']]; ev=next(e for e in c['evidence'] if e['locator']==x['evidence_locator'])
+  owner_rows.append({'binding_id':x['id'],'model':x['model'],'capability_id':x['capability_id'],'mode':x['mode'],'need':x['need'],'evidence':ev,'source_archive':c['archive'],'source_archive_sha256':c['archive_sha256'],'adopted_contract':None,'permission_granted':False,'native_effect':False,'review_status':'design_reference_only' if x['mode']=='reference' else 'blocked_owner_contract_unresolved'})
+ if {m['id'] for m in p['models']}-{x['model'] for x in b['bindings']}:issues.append('missing_model_binding')
+ if 'koa-workflow.role-rehearsal' not in {x['capability_id'] for x in b['bindings']}:issues.append('missing_workflow_binding')
+ framebindings=[x for x in b['bindings'] if x['capability_id']=='kontexte.mission-frames']
+ fs=set()
+ for x in framebindings:
+  for f in frames:
+   if re.search(r'(?<![\w-])'+re.escape(f)+r'(?![\w-])',x['purpose']):fs.add(f)
+ if isinstance(r.get('source_frame'),dict) and r['source_frame'].get('id') in frames:fs.add(r['source_frame']['id'])
+ if isinstance(mapping_data.get('kontexte'),dict) and mapping_data['kontexte'].get('frame_id') in frames:fs.add(mapping_data['kontexte']['frame_id'])
+ if not fs or not framebindings:issues.append('unresolved_kontexte_frame_analogy')
+ # Presence and identity only: content-specific replay assertions are not inferred.
+ sc_records=r.get('scenarios',r.get('cases',[]))
+ declared=list(sc_records) if isinstance(sc_records,dict) else [v.get('scenario',v.get('id')) for v in sc_records if isinstance(v,dict)]
+ expected={q['scenario'] for q in sc_checks}
+ if not expected<=set(declared):issues.append('replay_scenario_identifiers_need_review')
+ # Match snapshot candidates to archived predecessor bytes; any missing visual evidence remains archive-only.
+ original={q[len(prefix):]:prior.read(q) for q in prior.namelist() if q.startswith(prefix) and not q.endswith('/')} if n!=93 else files
+ archive_only={q:H(v) for q,v in original.items() if q not in files}
+ differing=[q for q,v in original.items() if q in files and files[q]!=v]
+ if differing:issues.append('snapshot_vs_predecessor_byte_conflict')
+ if archive_only:issues.append('archive_only_evidence_not_present_in_staged_snapshot')
+ programs={q:H(v) for q,v in {**original,**files}.items() if Path(q).suffix.lower() in ('.py','.js','.ps1','.bat','.sh','.patch','.exe','.dll')}
+ # Do not run or rely on branch executables. AST parse only; flag unexpected modules.
+ imports={}
+ for q in programs:
+  v=files.get(q,original.get(q))
+  if q.endswith('.py'):
+   try:
+    t=ast.parse(v.decode('utf-8-sig')); imports[q]=sorted({a.name.split('.')[0] for e in ast.walk(t) if isinstance(e,ast.Import) for a in e.names}|{(e.module or '').split('.')[0] for e in ast.walk(t) if isinstance(e,ast.ImportFrom)})
+   except (UnicodeError,SyntaxError):imports[q]=['unparsed']
+ # Limited static secret indicators, not a guarantee of anonymization or rights.
+ secret_patterns=[rb'-----BEGIN (?:RSA |EC |OPENSSH )?PRIVATE KEY-----',rb'AKIA[0-9A-Z]{16}',rb'gh[pousr]_[A-Za-z0-9]{30,}',rb'(?i)Bearer\s+[A-Za-z0-9_\-]{30,}\.[A-Za-z0-9_\-]+']
+ flagged=[q for q,v in files.items() if Path(q).suffix in ('.json','.txt','.md','.py') and any(re.search(t,v) for t in secret_patterns)]
+ if flagged:issues.append('potential_secret_indicator_requires_manual_review')
+ # Test exact received preview, using reviewed immutable core; aggregate exact assembly contexts below.
+ comp=J(files.get('composition.json',files.get('composition-request.json',b'{}')))
+ try:
+  plan=preview(comp,packs); pv={'status':'pass','preview_sha256':plan['preview_sha256'],'native_importable':plan['native_importable']}
+ except Exception as e:pv={'status':'fail','error_type':type(e).__name__,'message':str(e)};issues.append('preview_failed')
+ asname=next((q for q in ('assembly.json','assembly-request.json') if q in files),None)
+ ctxs=[]; assembly_req_pin_ok=False
+ if asname:
+  a=J(files[asname]);assembly_req_pin_ok=a.get('ecosystem_sha256')==CAT and a.get('mode')=='simulation'
+  for idx,ctx in enumerate(a['contexts']):
+   # Original scope is retained in manifest; unique aggregate test scope prevents collisions.
+   ctx2=copy.deepcopy(ctx);ctx2['scope']=f'{rid.lower()}-scope-{idx+1}';contexts.append(ctx2)
+   ctxs.append({'original_scope':ctx['scope'],'test_scope':ctx2['scope'],'recipe':ctx['recipe'],'source_request':asname})
+ else:issues.append('missing_assembly_request')
+ if not assembly_req_pin_ok:issues.append('assembly_request_pin_or_mode')
+ evidence_path=next((q for q in ['validation-evidence.json','validation.json','replay-results.json','rehearsal-results.json'] if q in files),None)
+ review.append({'assignment':rid,'status':'reviewed','admission_status':'blocked','pack_id':pid,'version':p['version'],'path':prefix.rstrip('/'),'source_bundle':Path(z.filename).name,'source_bundle_sha256':H(Path(z.filename).read_bytes()) if n==93 else 'see input_archives','pack_sha256':H(files['pack.json']),'bindings_sha256':H(files['bindings.json']),'checkpoint_pack_sha256':H(ck.read('OrKestra/'+prefix+'pack.json')),'source_pin':source_ref,'source_pins':{'upstream':UP,'ecosystem':CAT},'artifacts_sha256':{q:H(v) for q,v in sorted(files.items())},'archive_only_sha256':archive_only,'predecessor_mismatched_paths':differing,'source_decision_checks':decision_checks,'source_exception_checks':exception_checks,'model_count':len(p['models']),'recipe_count':len(p['recipes']),'scenario_checks':sc_checks,'replay_classification':r.get('classification'),'replay_case_identifiers':declared,'replay_artifact_sha256':H(files['replay.json']),'submitted_validation_evidence':evidence_path,'submitted_review_sha256':H(files['REVIEW.md']),'frame_ids':sorted(fs),'frame_catalogue_sha256':H(k.read('data/trames/catalogue-neutral-v0.2.json')),'frame_binding_purpose':[x['purpose'] for x in framebindings],'frame_reuse_review':'ID checked; documented analogy; semantic/pedagogical appropriateness requires human domain review','model_bindings':owner_rows,'quarantined_executable_artifacts':programs,'unexecuted_checker_imports_static':imports,'limited_secret_indicator_matches':flagged,'preview':pv,'assembly_contexts':ctxs,'gaps':issues+['rights_and_domain_review_pending','native_owner_contract_authorization_receipt_missing'],'native_effect':False,'prerequisites':[]})
+# Test combined plan, deterministic reversal, and fail-closed tampered pin using checkpoint-identical core.
+def request(ctxs):
+ return {'format':'orkestra.assembly-request/1.0','mode':'simulation','ecosystem_sha256':CAT,'contexts':ctxs}
+# Respect the frozen 64-context request bound; do not patch the validator.
+rq=request(contexts)
+try:assembly(rq)
+except ValidationError:oversize='pass_rejected_over_64'
+else:raise AssertionError('oversized request accepted')
+batches=[]; results={}; digests=[]
+for i in range(0,len(contexts),64):
+ batch=request(contexts[i:i+64]); batches.append(batch)
+ plan=assembly(batch); reverse=copy.deepcopy(batch); reverse['contexts'].reverse(); alt=assembly(reverse)
+ assert plan==alt, 'combined planner order drift'
+ assert plan['native_importable'] is False and plan['native_effect'] is False and plan['cross_scope_data_access'] is False
+ for c in plan['contexts']:
+  assert c['owner_approval'] is False and c['native_importable'] is False
+  assert all(b['permission_granted'] is False and b['native_effect'] is False and b['native_contract'] is None for b in c['bindings'])
+  results[c['scope']]=c
+ digests.append(plan['sha256'])
+bad=copy.deepcopy(batches[0]);bad['contexts'][0]['bindings_sha256']='0'*64
+try:assembly(bad)
+except ValidationError:negative='pass'
+else:raise AssertionError('bad overlay pin accepted')
+for v in review:
+ for c in v['assembly_contexts']:
+  t=results[c['test_scope']]; c.update({'status':'pass','handoff_state':t['handoff_state'],'required_unresolved':t['required_unresolved'],'optional_unresolved':t['optional_unresolved'],'native_effect':False,'binding_states':{b['binding_id']:b['state'] for b in t['bindings']}})
+manifest={'format':'orkestra.i001.reviewed-role-manifest/1.0','review_date':'2026-12-24','status':'blocked_admission_pending','source_pins':{'upstream':UP,'ecosystem':CAT},'prerequisites':[f'R{x:03}' for x in range(1,101)],'input_archives':J((out/'archive-inspection.json').read_bytes()),'candidate_count':len(review),'admitted_count':0,'native_qualified_count':0,'test_scope':'checkpoint-identical core; snapshot 99 plus submitted R093 data-only staging; all other branch executables unexecuted','aggregate_assembly':{'contexts':len(contexts),'batch_sha256':digests,'batch_count':len(batches),'oversize_guard':oversize,'order_reversal':'pass','bad_binding_pin':negative,'cross_scope_data_access':False,'native_effect':False,'handoff_groups':dict(collections.Counter(c['handoff_state'] for c in results.values()))},'roles':review}
+(out/'I001-reviewed-role-manifest.json').write_text(json.dumps(manifest,indent=2,ensure_ascii=False)+'\n',encoding='utf-8')
+(out/'combined-assembly-request.json').write_text(json.dumps(batches,indent=2,ensure_ascii=False)+'\n',encoding='utf-8')
+print('roles',len(review),'source decisions',sum(len(v['source_decision_checks']) for v in review),'preview results',collections.Counter(v['preview']['status'] for v in review),'contexts',len(contexts),'gaps',collections.Counter(g for v in review for g in v['gaps']))
+print('problem roles',[(v['assignment'],[g for g in v['gaps'] if g not in ('rights_and_domain_review_pending','native_owner_contract_authorization_receipt_missing','archive_only_evidence_not_present_in_staged_snapshot')]) for v in review if len(v['gaps'])>2 and set(v['gaps'])-{'rights_and_domain_review_pending','native_owner_contract_authorization_receipt_missing','archive_only_evidence_not_present_in_staged_snapshot'}])

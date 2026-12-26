@@ -4,7 +4,7 @@
   "version": "0.1.0",
   "status": "candidate_design_only",
   "title": "Electrician — A service visit behind a locked door",
-  "description": "Role laboratory for workflow:W067. Design-time candidate only; original roles, decision evidence, patterns and authority remain with their owners. The electrician can catch a gap between a confirmed appointment and actual access before a visit is wasted.",
+  "description": "Fictional service-appointment and attendance coordination: match room, booking, deadline and authorized host acceptance, retain unaffected planning after interruption, obtain admission and report receipt without entry credentials or electrical-work decisions.",
   "upstream_sha256": "b5185c6e79050a05210c9f7508c788d7708b186d7a8decb2b765a561a3228a8f",
   "source_refs": [
     "workflow:W067",
@@ -14,14 +14,17 @@
     "pattern:M29",
     "pattern:M22",
     "pattern:M36",
-    "pattern:M11"
+    "pattern:M11",
+    "workflow:W069",
+    "workflow:W085",
+    "workflow:W072"
   ],
   "source_records": [],
   "models": [
     {
       "id": "capability",
       "title": "Electrician capability: A service visit behind a locked door",
-      "summary": "Candidate local rehearsal boundary. The electrician can catch a gap between a confirmed appointment and actual access before a visit is wasted. Coordinate access and receipt of the visit report only. Keep entry credentials out of the appointment and its attachments.",
+      "summary": "Fictional service-appointment and attendance coordination: match room, booking, deadline and authorized host acceptance, retain unaffected planning after interruption, obtain admission and report receipt without entry credentials or electrical-work decisions. Coordinate access and receipt of the visit report only. Keep entry credentials out of the appointment and its attachments.",
       "facets": {
         "spheres": [
           "professional",
@@ -31,13 +34,16 @@
           "team"
         ],
         "domains": [
-          "construction-records"
+          "service-visit-coordination",
+          "facility-booking",
+          "documentary-receipts"
         ],
         "capabilities": [
           "coordinate",
           "verify",
-          "correct",
-          "follow"
+          "reschedule",
+          "confirm-receipt",
+          "protect-scope"
         ]
       },
       "roles": [
@@ -52,14 +58,18 @@
           "id": "caretaker",
           "title": "Caretaker",
           "workflow_refs": [
-            "workflow:W067"
+            "workflow:W067",
+            "workflow:W069",
+            "workflow:W085"
           ]
         },
         {
           "id": "centre-coordinator",
           "title": "Centre coordinator",
           "workflow_refs": [
-            "workflow:W067"
+            "workflow:W067",
+            "workflow:W085",
+            "workflow:W072"
           ]
         }
       ],
@@ -71,41 +81,65 @@
         "pattern:M29",
         "pattern:M22",
         "pattern:M36",
-        "pattern:M11"
+        "pattern:M11",
+        "workflow:W069",
+        "workflow:W085",
+        "workflow:W072"
       ],
       "dossiers": [
         {
-          "id": "intake",
-          "title": "Intake and context",
+          "id": "request-booking",
+          "title": "Service request and room booking",
           "classification": "fictional",
-          "scope": "Original scenario only",
-          "question": "A community centre wants a service visit before rehearsal. Only the caretaker can admit the visitor to the booked room.",
+          "scope": "One fictional organization and booked room; no entry credentials or personal contact details.",
+          "question": "Which request, room, visit deadline and signing role agree with the booking?",
           "source_refs": [
-            "workflow:W067"
+            "workflow:W067",
+            "pattern:M01",
+            "pattern:M10"
           ],
           "freshness": "not_applicable",
           "review_on": null
         },
         {
-          "id": "review",
-          "title": "Exception evidence",
+          "id": "host-coverage",
+          "title": "Host coverage and acceptance",
           "classification": "fictional",
-          "scope": "Affected checkpoint only",
-          "question": "The caretaker calls in sick — which reviewed evidence resolves this?",
+          "scope": "Facility-controlled host designation and scoped availability; no real access grants.",
+          "question": "Does an authorized named host accept the same booking and cover the complete proposed window? Which missing proof means unknown rather than contradicted?",
           "source_refs": [
-            "workflow:W067"
+            "workflow:W067",
+            "pattern:M13",
+            "pattern:M29",
+            "pattern:M11"
           ],
           "freshness": "not_applicable",
           "review_on": null
         },
         {
-          "id": "revision",
-          "title": "Correction candidate",
+          "id": "recovery",
+          "title": "Absence, rescheduling and refusal",
           "classification": "fictional",
-          "scope": "Separate correction scenario",
-          "question": "The local access contact is absent; keep visit pending without bypassing the lock.",
+          "scope": "Affected host/time acceptance only; no explanation for individual absence.",
+          "question": "Which previous acceptance was withdrawn, what remains independent, and which new host and window were confirmed?",
           "source_refs": [
-            "workflow:W067"
+            "workflow:W067",
+            "pattern:M11",
+            "pattern:M29"
+          ],
+          "freshness": "not_applicable",
+          "review_on": null
+        },
+        {
+          "id": "visit-receipt",
+          "title": "Attendance and report receipt",
+          "classification": "fictional",
+          "scope": "Exact admitted room and opaque report reference; no electrical findings or safety decision.",
+          "question": "Do the dates, admission/departure, exact appointment revision and report receipt agree?",
+          "source_refs": [
+            "workflow:W067",
+            "pattern:M22",
+            "pattern:M36"
           ],
           "freshness": "not_applicable",
           "review_on": null
@@ -116,17 +150,17 @@
           "id": "original",
           "title": "A service visit behind a locked door",
           "classification": "fictional_simulation",
-          "trigger": "Fictional source-pattern rehearsal: A community centre wants a service visit before rehearsal. Only the caretaker can admit the visitor to the booked room.",
-          "outcome": "Expected fictional finish: The centre signs the attendance record for the agreed room and receives the promised visit report. Measurement: Minutes between the scheduled appointment and confirmed admission to the booked room.",
+          "trigger": "Fictional: Community centre visit before rehearsal; caretaker is unavailable after confirmation.",
+          "outcome": "Fictional confirmed admission 6 minutes after the final accepted appointment; 6 minutes after the original slot. Exact room, attendance record and report acknowledged; no technical acceptance or work authorization.",
           "steps": [
             {
               "id": "step-01",
               "role": "electrician",
               "pattern_ref": "pattern:M01",
               "needs": [],
-              "action": "Fictional checkpoint: Confirm the room, rehearsal deadline and who will sign for the visit.",
-              "proof": "Candidate evidence: Service request with room, deadline and signing contact",
-              "scope": "original-private-context"
+              "action": "Record exact request, room, deadline and fictional report signing contact.",
+              "proof": "Fictional CC21-request in replay.json / original",
+              "scope": "community-centre-a"
             },
             {
               "id": "step-02",
@@ -135,9 +169,9 @@
               "needs": [
                 "step-01"
               ],
-              "action": "Fictional checkpoint: Reserve a 30-minute visit ending before rehearsal and send the proposed time.",
-              "proof": "Candidate evidence: Provisional visit slot with the request number",
-              "scope": "original-private-context"
+              "action": "Propose a 30-minute visit within booking and before deadline; retain initial proposal and revise only when new slot needed.",
+              "proof": "Fictional CC21-proposal-r1; CC21-proposal-r1 in replay.json / original",
+              "scope": "community-centre-a"
             },
             {
               "id": "step-03",
@@ -146,9 +180,9 @@
               "needs": [
                 "step-01"
               ],
-              "action": "Fictional checkpoint: Verify the room booking and record when an authorized host can meet the visitor.",
-              "proof": "Candidate evidence: Host availability and agreed meeting point",
-              "scope": "original-private-context"
+              "action": "Verify booking, fictional designated host and complete host window; record agreed meeting-point reference and replacement acceptance.",
+              "proof": "Fictional CC21-host-window-r1; CC21-host-window-r2 in replay.json / original",
+              "scope": "community-centre-a"
             },
             {
               "id": "step-04",
@@ -158,9 +192,9 @@
                 "step-02",
                 "step-03"
               ],
-              "action": "Fictional checkpoint: Check that the host window covers the visit and confirm the time with the centre.",
-              "proof": "Candidate evidence: One accepted appointment naming the host and room",
-              "scope": "original-private-context"
+              "action": "Confirm overlapping window with centre; preserve withdrawn appointment and require replacement acceptance.",
+              "proof": "Fictional CC21-appointment-r1; CC21-appointment-r2 in replay.json / original",
+              "scope": "community-centre-a"
             },
             {
               "id": "step-05",
@@ -169,9 +203,9 @@
               "needs": [
                 "step-04"
               ],
-              "action": "Fictional checkpoint: Log admission and departure times and attach the visit report to the appointment.",
-              "proof": "Candidate evidence: Dated attendance record and report for the booked room",
-              "scope": "original-private-context"
+              "action": "Record host-confirmed admission and departure for exact room; attach nontechnical visit report metadata only.",
+              "proof": "Fictional CC21-attendance; CC21-report in replay.json / original",
+              "scope": "community-centre-a"
             },
             {
               "id": "step-06",
@@ -180,34 +214,34 @@
               "needs": [
                 "step-05"
               ],
-              "action": "Fictional checkpoint: Compare the attendance record with the booking and sign for the report received.",
-              "proof": "Candidate evidence: Centre signature linked to the visit and report",
-              "scope": "original-private-context"
+              "action": "Coordinator compares booking and attendance, signs receipt for exact report digest only.",
+              "proof": "Fictional CC21-receipt in replay.json / original",
+              "scope": "community-centre-a"
             }
           ],
           "interruption": {
             "before": "step-05",
             "owner": "centre-coordinator",
-            "condition": "The caretaker calls in sick",
-            "recovery": "Obtain another host’s acceptance or move the appointment to a newly confirmed window.",
-            "proof": "Named authorized replacement confirms the booking"
+            "condition": "Original host becomes unavailable; another authorized host accepts the same appointment window.",
+            "recovery": "Withdraw previous host/appointment; retain independent provisional slot; require exact replacement host designation and acceptance, centre and visitor reconfirmation; no admission until confirmed.",
+            "proof": "CC21-host-acceptance; CC21-appointment-r2; CC21-appointment-r2-centre-ack"
           }
         },
         {
           "id": "transfer",
-          "title": "Transfer to fictional facilities service reception",
+          "title": "Campus archive service appointment",
           "classification": "fictional_simulation",
-          "trigger": "A scheduled authorized service entry is blocked by a locked room; record and request new access receipt.",
-          "outcome": "A reviewed local candidate addresses this trigger with an equivalent evidence route. Measurement: elapsed minutes from alternative report to reviewed candidate; original measure remains Minutes between the scheduled appointment and confirmed admission to the booked room.",
+          "trigger": "Fictional: A campus archive has a booked service visit during a short room availability period, before a scheduled session. An extended archive session prevents the originally agreed host window.",
+          "outcome": "Fictional confirmed admission 4 minutes after the final accepted appointment; 54 minutes after the original slot. Exact room, attendance record and report acknowledged; no technical acceptance or work authorization.",
           "steps": [
             {
               "id": "step-01",
               "role": "electrician",
               "pattern_ref": "pattern:M01",
               "needs": [],
-              "action": "Apply the analogous checkpoint in fictional facilities service reception: Confirm the room, rehearsal deadline and who will sign for the visit.",
-              "proof": "Candidate evidence: Service request with room, deadline and signing contact",
-              "scope": "alternate-private-context"
+              "action": "Record exact request, room, deadline and fictional report signing contact.",
+              "proof": "Fictional AR05-request in replay.json / transfer",
+              "scope": "campus-archive-b"
             },
             {
               "id": "step-02",
@@ -216,9 +250,9 @@
               "needs": [
                 "step-01"
               ],
-              "action": "Apply the analogous checkpoint in fictional facilities service reception: Reserve a 30-minute visit ending before rehearsal and send the proposed time.",
-              "proof": "Candidate evidence: Provisional visit slot with the request number",
-              "scope": "alternate-private-context"
+              "action": "Propose a 30-minute visit within booking and before deadline; retain initial proposal and revise only when new slot needed.",
+              "proof": "Fictional AR05-proposal-r1; AR05-proposal-r2 in replay.json / transfer",
+              "scope": "campus-archive-b"
             },
             {
               "id": "step-03",
@@ -227,9 +261,9 @@
               "needs": [
                 "step-01"
               ],
-              "action": "Apply the analogous checkpoint in fictional facilities service reception: Verify the room booking and record when an authorized host can meet the visitor.",
-              "proof": "Candidate evidence: Host availability and agreed meeting point",
-              "scope": "alternate-private-context"
+              "action": "Verify booking, fictional designated host and complete host window; record agreed meeting-point reference and replacement acceptance.",
+              "proof": "Fictional AR05-host-window-r1; AR05-host-window-r2 in replay.json / transfer",
+              "scope": "campus-archive-b"
             },
             {
               "id": "step-04",
@@ -239,9 +273,9 @@
                 "step-02",
                 "step-03"
               ],
-              "action": "Apply the analogous checkpoint in fictional facilities service reception: Check that the host window covers the visit and confirm the time with the centre.",
-              "proof": "Candidate evidence: One accepted appointment naming the host and room",
-              "scope": "alternate-private-context"
+              "action": "Confirm overlapping window with centre; preserve withdrawn appointment and require replacement acceptance.",
+              "proof": "Fictional AR05-appointment-r1; AR05-appointment-r2 in replay.json / transfer",
+              "scope": "campus-archive-b"
             },
             {
               "id": "step-05",
@@ -250,9 +284,9 @@
               "needs": [
                 "step-04"
               ],
-              "action": "Apply the analogous checkpoint in fictional facilities service reception: Log admission and departure times and attach the visit report to the appointment. Adapt the source item to the alternative trigger.",
-              "proof": "Candidate evidence: Dated attendance record and report for the booked room; explicit item and revision match required.",
-              "scope": "alternate-private-context"
+              "action": "Record host-confirmed admission and departure for exact room; attach nontechnical visit report metadata only.",
+              "proof": "Fictional AR05-attendance; AR05-report in replay.json / transfer",
+              "scope": "campus-archive-b"
             },
             {
               "id": "step-06",
@@ -261,34 +295,34 @@
               "needs": [
                 "step-05"
               ],
-              "action": "Apply the analogous checkpoint in fictional facilities service reception: Compare the attendance record with the booking and sign for the report received.",
-              "proof": "Candidate evidence: Centre signature linked to the visit and report",
-              "scope": "alternate-private-context"
+              "action": "Coordinator compares booking and attendance, signs receipt for exact report digest only.",
+              "proof": "Fictional AR05-receipt in replay.json / transfer",
+              "scope": "campus-archive-b"
             }
           ],
           "interruption": {
             "before": "step-05",
             "owner": "centre-coordinator",
-            "condition": "The alternative record is not yet attributable to the correct item and revision. A scheduled authorized service entry is blocked by a locked room; record and request new access receipt.",
-            "recovery": "Adapt the source exception review to the alternate item: Obtain another host’s acceptance or move the appointment to a newly confirmed window. Require a locally reviewed evidence reference, never an actual owner approval.",
-            "proof": "Alternate context review note identifying item, scope and version; Named authorized replacement confirms the booking is the source analogy."
+            "condition": "Room booking and initial window are superseded by a newly confirmed later window; no admission on stale appointment.",
+            "recovery": "Withdraw previous host/appointment; revalidate booking and propose new 30-minute window; require exact replacement host designation and acceptance, centre and visitor reconfirmation; no admission until confirmed.",
+            "proof": "AR05-host-acceptance; AR05-appointment-r2; AR05-appointment-r2-centre-ack"
           }
         },
         {
           "id": "correction",
-          "title": "Correction and evidence withdrawal",
+          "title": "Arts workshop — substitute refused",
           "classification": "fictional_simulation",
-          "trigger": "The local access contact is absent; keep visit pending without bypassing the lock.",
-          "outcome": "Affected candidate remains held until the revised evidence is verified. Unaffected completed checkpoints are retained. Measure: blocked decisions before/after review and time to revised evidence; source: Minutes between the scheduled appointment and confirmed admission to the booked room.",
+          "trigger": "Fictional: A workshop visit is confirmed, but the original host withdraws and an available volunteer offers to admit the visitor without the facility designation.",
+          "outcome": "Fictional confirmed admission 9 minutes after the final accepted appointment; 9 minutes after the original slot. Exact room, attendance record and report acknowledged; no technical acceptance or work authorization.",
           "steps": [
             {
               "id": "step-01",
               "role": "electrician",
               "pattern_ref": "pattern:M01",
               "needs": [],
-              "action": "Re-review only the affected checkpoint: Confirm the room, rehearsal deadline and who will sign for the visit.",
-              "proof": "Candidate evidence: Service request with room, deadline and signing contact",
-              "scope": "correction-private-context"
+              "action": "Record exact request, room, deadline and fictional report signing contact.",
+              "proof": "Fictional AW09-request in replay.json / correction",
+              "scope": "arts-workshop-c"
             },
             {
               "id": "step-02",
@@ -297,9 +331,9 @@
               "needs": [
                 "step-01"
               ],
-              "action": "Re-review only the affected checkpoint: Reserve a 30-minute visit ending before rehearsal and send the proposed time.",
-              "proof": "Candidate evidence: Provisional visit slot with the request number",
-              "scope": "correction-private-context"
+              "action": "Propose a 30-minute visit within booking and before deadline; retain initial proposal and revise only when new slot needed.",
+              "proof": "Fictional AW09-proposal-r1; AW09-proposal-r1 in replay.json / correction",
+              "scope": "arts-workshop-c"
             },
             {
               "id": "step-03",
@@ -308,9 +342,9 @@
               "needs": [
                 "step-01"
               ],
-              "action": "Re-review only the affected checkpoint: Verify the room booking and record when an authorized host can meet the visitor.",
-              "proof": "Candidate evidence: Host availability and agreed meeting point",
-              "scope": "correction-private-context"
+              "action": "Verify booking, fictional designated host and complete host window; record agreed meeting-point reference and replacement acceptance.",
+              "proof": "Fictional AW09-host-window-r1; AW09-host-window-r2 in replay.json / correction",
+              "scope": "arts-workshop-c"
             },
             {
               "id": "step-04",
@@ -320,9 +354,9 @@
                 "step-02",
                 "step-03"
               ],
-              "action": "Re-review only the affected checkpoint: Check that the host window covers the visit and confirm the time with the centre.",
-              "proof": "Candidate evidence: One accepted appointment naming the host and room",
-              "scope": "correction-private-context"
+              "action": "Confirm overlapping window with centre; preserve withdrawn appointment and require replacement acceptance.",
+              "proof": "Fictional AW09-appointment-r1; AW09-appointment-r2 in replay.json / correction",
+              "scope": "arts-workshop-c"
             },
             {
               "id": "step-05",
@@ -331,9 +365,9 @@
               "needs": [
                 "step-04"
               ],
-              "action": "Re-review only the affected checkpoint: Log admission and departure times and attach the visit report to the appointment. Verify revised evidence before proposing the next action.",
-              "proof": "Candidate evidence: Dated attendance record and report for the booked room; explicit item and revision match required.",
-              "scope": "correction-private-context"
+              "action": "Record host-confirmed admission and departure for exact room; attach nontechnical visit report metadata only.",
+              "proof": "Fictional AW09-attendance; AW09-report in replay.json / correction",
+              "scope": "arts-workshop-c"
             },
             {
               "id": "step-06",
@@ -342,17 +376,17 @@
               "needs": [
                 "step-05"
               ],
-              "action": "Re-review only the affected checkpoint: Compare the attendance record with the booking and sign for the report received.",
-              "proof": "Candidate evidence: Centre signature linked to the visit and report",
-              "scope": "correction-private-context"
+              "action": "Coordinator compares booking and attendance, signs receipt for exact report digest only.",
+              "proof": "Fictional AW09-receipt in replay.json / correction",
+              "scope": "arts-workshop-c"
             }
           ],
           "interruption": {
             "before": "step-05",
             "owner": "centre-coordinator",
-            "condition": "The local access contact is absent; keep visit pending without bypassing the lock.",
-            "recovery": "Do not use withdrawn or ambiguous material; preserve permitted history and seek a current, correctly scoped owner-review proposal. Source analogue: Obtain another host’s acceptance or move the appointment to a newly confirmed window.",
-            "proof": "Fictional replacement evidence token, source version and review note; original evidence type: Named authorized replacement confirms the booking"
+            "condition": "Coordinator records unavailable host and refuses the unapproved substitute. Wait for a separately designated replacement.",
+            "recovery": "Withdraw previous host/appointment; retain independent provisional slot; require exact replacement host designation and acceptance, centre and visitor reconfirmation; no admission until confirmed.",
+            "proof": "AW09-host-acceptance; AW09-appointment-r2; AW09-appointment-r2-centre-ack"
           }
         }
       ]
@@ -380,7 +414,7 @@
     {
       "id": "review-context",
       "title": "Laboratory and separate review context",
-      "summary": "Independent local contexts with no native grant or shared private state.",
+      "summary": "Multi-role rehearsal and independent review context, only scoped receipt reference if owner authorizes; no shared records.",
       "worlds": [
         {
           "key": "lab",
@@ -397,7 +431,7 @@
           "from": "review",
           "to": "lab",
           "type": "references",
-          "purpose": "Review may consume an owner-authorized publication receipt only; no private source access."
+          "purpose": "Review may consume a separately owner-authorized minimal attendance/report receipt reference; no private source or credentials."
         }
       ],
       "parameters": [

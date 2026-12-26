@@ -1,55 +1,100 @@
-# W044: Six mugs hiding at the end of the aisle
+# R044 — Shelf stocker: Six mugs hiding at the end of the aisle
 
-**Assignment R044 | role-w044@0.1.0 | Candidate design only**
+**role-w044@0.1.0 · revised candidate design only**
 
-## Capability and roles
-The shelf stocker can see temporary displays that the permanent aisle map misses. The role lab supports a bounded collaboration, not a native World per role. All participants are fictional. Each actor proposes or supplies checkpoint evidence; any real approval belongs to the designated owner.
+A reusable work capability for locating stock physically moved to a temporary display without duplicating stock, correcting location metadata only after current disjoint counts reconcile, and escalating a real shortfall to inventory control. No inventory engine, stock ledger, warehouse application, native World, accounting update or real transaction is implemented. All businesses, SKUs, locations, item references, move slips, counts and timestamps are fictional. Unit references are synthetic disjoint-count witnesses, not a proposal to invent native item serial numbers.
 
-- **Shelf stocker** (shelf-stocker): checkpoint proposals: Scan the shelf tag and record the empty facing for the speckled mug.; Count the display and reconcile shelf, reserve and display totals with the slip.; Add the display location and its removal date while retaining the home shelf.. Receives prerequisite evidence for D04, D05. Source references: workflow:W044. No role title confers owner permissions.
-- **Display coordinator** (display-coordinator): checkpoint proposals: Find the move slip for the weekend display near the tills.. Receives prerequisite evidence for D02. Source references: workflow:W044. No role title confers owner permissions.
-- **Stockroom clerk** (stockroom-clerk): checkpoint proposals: Check reserve bins for the same mug code and record the count.; Start from the corrected record and find the six mugs without asking for directions.. Receives prerequisite evidence for D03, D06. Source references: workflow:W044. No role title confers owner permissions.
+## Actors and boundaries
 
-## Source-to-local coverage
-Native references identify the source graph, not native operations implemented here. Checkpoint labels and proof descriptions refer to the source pattern only.
+| Actor | Source mapping | Sees or receives | Proposes or owns in the exercise | Accepting boundary |
+|---|---|---|---|---|
+| Shelf stocker | W044 exact focal role, D01/D04/D05/M31 | Home shelf tag, owner-recorded quantity, display moves, independent reserve count | Record empty facing; reconcile exact-item counts; recount after relocation and propose one location-only change if equal | Actual inventory owner accepts any location record; stocker cannot eliminate shortfall or alter stock quantity |
+| Display coordinator | W044 D02 actor; W085 Event coordinator is a location-change/sign/reference analogy, not exact retail mandate | Scoped move slip, source/destination, count and removal date | Supplies current dated move evidence; no stock adjustment | Stocker receives and checks move; actual owner confirms movement |
+| Stockroom clerk | W044 D03/D06 actor; W076 Shipping and receiving clerk is a scoped tag/location/handoff analogy, not exact clerk mandate | Own reserve bin and exact item, corrected owner-filtered location record | Counts reserve independently and performs timed lookup without directions | Inventory owner validates counts and lookup; no scope inheritance |
+| Inventory control (external owner/review recipient) | W044 privacy/scope boundary, no fabricated focal W ID | Specific record SKU, current disjoint counts, actual observed shortfall and evidence revision | Receives pending review proposal; no fictional adjustment or approval | Only actual authorized stock owner decides discrepancies and mutations |
 
-| Decision | Pattern | Actor | Local step | Guard review | Source prerequisites |
+W085 and W076 exact role-source file bytes match the pinned upstream registry. They are analogies and do not confer mandates. No native job, identity, store policy or cross-tenant data access is established.
+
+## Source-to-local decision coverage
+
+| Source ID | Pattern | Actor | Local step / fixture proof | Guard review | Needs |
 |---|---|---|---|---|---|
-| D01 | M17 | Shelf stocker | step-01 | False; normal fixture evidence still required | none |
-| D02 | M38 | Display coordinator | step-02 | False; normal fixture evidence still required | D01 |
-| D03 | M13 | Stockroom clerk | step-03 | Requires fictional review evidence; not permission | D01 |
-| D04 | M23 | Shelf stocker | step-04 | Requires fictional review evidence; not permission | D02, D03 |
-| D05 | M42 | Shelf stocker | step-05 | False; normal fixture evidence still required | D04 |
-| D06 | M32 | Stockroom clerk | step-06 | Requires fictional review evidence; not permission | D05 |
+| D01 | M17 | Shelf stocker | step-01: exact SKU, home shelf and physical zero count | false: requires scoped observation | — |
+| D02 | M38 | Display coordinator | step-02: dated move slip, exact SKU, source, destination, units and removal date | false: scope and time checked | D01 |
+| D03 | M13 | Stockroom clerk | step-03: exact reserve bin, disjoint count, timestamp | true: fictional clerk confirmation only | D01 |
+| D04 | M23 | Shelf stocker | step-04: display count and reconciliation against original quantity | true: fictional reviewed matching total | D02, D03 |
+| D05 | M42 | Shelf stocker | step-05: one candidate stock record retaining home and current display with removal date, unchanged quantity | false: blocked on stale evidence or shortfall | D04 |
+| D06 | M32 | Stockroom clerk | step-06: independent timed lookup from corrected revision to matching current display units | true: no directions and correct record/expiry | D05 |
 
-Original exception before D05 (step-05), pattern M31, owner Shelf stocker: The display moved again. Recovery: Recount at the new location and replace the stale location note before saving. Proof: Current display and latest count time.
+Source exception before D05: M31, Shelf stocker, “The display moved again.” Source recovery: recount at the new location and replace the stale location note before saving. Proof: current display and latest count time. The original graph, actors, guard flags, source places, exact W/M references and exception are preserved in replay.json. The local step identifiers are not native decisions.
 
-Source success measure: **Time from opening the item record to finding the mugs on display.** No numeric result is asserted from simulation.
+D02 and D03 are independent after D01. The move slip and reserve count can be retained separately; neither is authority to claim missing stock. After the initial D04 reconciliation, a second move invalidates the old display location/count as *current*, but preserves the historical evidence, home and reserve observations as independent records. The new move must reference the previous destination/revision, have a newer timestamp and include the same declared units. Independently recount zero at old display and current units at new display; do not count both positions twice. Reconciliation must use disjoint unit references. If the new observation is unavailable, do not label it a shortfall; if all relevant observations exist but total is short, request pending inventory-owner review.
 
-## Rehearsal matrix
+## Concrete rehearsal cases
 
-| Scenario | Trigger | Expected checkpoint result |
+Fictional October 2031, UTC. All data is sample material.
+
+| Scenario | Evidence and relocation | Expected result |
 |---|---|---|
-| Original | The stock screen shows six speckled mugs in aisle four. The shelf is bare. | A second stocker can locate all six mugs and the inventory still totals six. |
-| Alternative context | A group of display objects moved from a shelf; reconcile recorded and observed location. | Evidence reviewed specifically for the alternate organization, not inherited from the original. |
-| Correction/refusal | The display shifts again mid-check; retain counts but mark the location uncertain. | Hold the affected route, keep independent evidence, require revised source version and scoped recovery before local completion. |
+| original — Speckle Home Store | Owner stock record displays six speckled mugs at aisle four. Home=0, reserve=0; move slip and initial tills display=6. Latest move to entry endcap; old display=0, new display=6. | One record revision 2, home shelf retained, temporary endcap with removal date, recorded quantity still 6. Second stocker opens 09:11 and finds all six 09:14: **3 min**. |
+| transfer — Riverside Craft Library | Ten teaching/loan weaving kits; eight moved from home shelf to workshop demo table, two in staff reserve. Workshop ends, table shifts to reception. Home=0, reserve=2 independently retained, old table=0, new display=8. | One location-only record: home, existing reserve and temporary reception display, recorded total still 10. Independent lookup opens 10:11 and finds eight display kits 10:15: **4 min**. No loan or member records. |
+| correction — Market Cooperative | Six glazed mugs recorded, original seasonal display count six. Second window display move yields only five; old display and home/reserve zero. All relevant locations checked, absence of sixth remains unexplained. | Actual observed shortfall 1, recorded quantity remains 6; pending inventory control review specimen, D05/D06 blocked, no location write or quantity adjustment, **lookup measure unavailable**. |
 
-`replay.json` contains explicit fictional per-step evidence tokens and scope/version checks, interruption, retained/checkpoint-blocking expectations and final expected state. The alternative context replaces the subject but uses the same source graph as a pattern analogy, not a new verified workflow. The correction case uses explicit missing or withdrawn evidence; the original source exception is not silently discarded.
+Source success measure: **Time from opening the item record to finding the mugs on display.** The checker measures from independent lookup opening to found timestamp, not from first shelf scan. The library variant uses analogous display kits; correction has no successful lookup and therefore no invented duration. These computed values are fixture timings, not operational observations.
 
-To inspect native-source examples, authorized developers may open the supplied kOA-Workflow source's standalone Workflow Studio, select 100 roles, then W044, Brief and Rehearse the interruption. That native exercise is not executed here, and this pack offers no adapter. To check this pack locally: `python library/packs/role-w044/0.1.0/check_replay.py`, then `python -m orkestra preview library/packs/role-w044/0.1.0/composition.json` and `python -m orkestra assembly library/packs/role-w044/0.1.0/assembly.json`.
+To inspect replay.json:
+
+1. Initial owner record has one identity, recorded quantity and home location. Empty completion state and no effects.
+2. D01 home count, D02 dated move slip, D03 independently checked reserve and D04 initial disjoint comparison. Original historical evidence is retained at interruption before D05; D05 and D06 are blocked.
+3. M31 newer move plus old-display zero recount and current display count, each exact SKU/scope/revision/time. Quantity is never incremented from location evidence.
+4. Positive cases emit one unchanged-quantity candidate location record: home retained, existing reserve where applicable, latest display only, explicit removal timestamp. Verify current independent lookup of exact display units without directions, after candidate save and before expiry.
+5. Shortfall case sends a scoped fictional pending review specimen (expected six, observed five, current count timestamp, no adjustment). It intentionally remains unresolved. No stale location save, missing item fabrication or successful lookup.
+
+Native inspection, if authorized: the captured kOA-Workflow README and docs/contract.md describe standalone kOA-Workflow-Studio.html with 100 roles, Brief, plan/session and hash navigation. Open the pinned owner file locally, select W044 (e.g. the documented #W044/D05 hash convention) and rehearse M31. No native owner Studio, application runtime or effect was executed here. check_replay.py validates fixed fictitious evidence only; it is not a general workflow/inventory, scanning, concurrency or authorization engine.
 
 ## Model and recipe matrix
-| Model | Recipe | World keys | Boundary |
-|---|---|---|---|
-| capability | focused | lab (default) | Multi-actor local work context |
-| capability | review-context | lab (default), review | Independent contexts using the same reusable model; candidate reference to authorized publication receipt only. |
 
-All recipes carry organization, territory and language parameters. The second assembly fixture reuses the model in an independent fictional organization. No cross-Universe read, permission inheritance, native import or actual publication is proposed. A useful future combination is a reviewed role pack for an exact collaborating workflow (where reference matches); such reuse remains proposed.
+| Recipe | Models and default | Design boundary |
+|---|---|---|
+| focused | capability (lab, default) | Minimal multi-actor shelf/stockroom/display rehearsal with location-only candidate |
+| review-context | capability (lab, default) + inventory-review (review) | Fuller location search plus inventory control review boundary, typed candidate reference to current record/shortfall evidence, no shared inventory or native graph |
 
-## Privacy and scope
-Source-specific boundary: **A location change leaves the quantity on hand unchanged. Send any actual shortfall to inventory control for review.** The only data projected by the local checker is a fictional case reference and review state; all domain details remain private fixture evidence. The named allowed projection is a demonstration, not real authority to publish. Real editions must map permitted fields to owner policy and review before a publication receipt; no source permission is inferred from roles or translated labels.
+The separate inventory-review model uses D04/M23, M31 and D05/M42 as a scoped review analogy rather than claiming an independent inventory engine. Its scenario accepts the correction fixture's pending inventory-control evidence, not a native save. An actual store may keep home, reserve and displays within one owner scope; independent businesses or Worlds require owner-mediated references, never cross-Universe native relations. Recipe parameters organization, territory and language do not grant access. composition.json demonstrates focused and assembly.json selects focused and fuller recipes in independent fictional organizations using the exact pack/overlay pins.
 
-## Owner references and reuse
-Kontexte frame `stock-et-commande` is an existing frame ID in the catalogue's pinned index. Candidate analogy only, not a mission created or adopted by the owner.
-Selected bindings: koa-workflow.role-rehearsal; kontexte.mission-frames; orgo.operational-work. The domain handoff is required for owner-native use but remains unresolved; references never imply grants. Source evidence dates are capture dates, not live status. Omitted alternatives: Orgo-Worlds (orgo-worlds.operational-simulation): no direct dependency required for local rehearsal; owner contract unresolved.; Kor (kor.mobile-projection): no direct dependency required for local rehearsal; owner contract unresolved..
+Proposed design reuse after independent admission: R042 branch physical stock check, R043 shelf identity, R076 shipping/receiving, R085 location reference changes and R050 business coordination. None are required dependencies. R041–R043 are not merged into this branch. Real inventory policy, quantity/location mutation/version resolver and review-receipt semantics must be adopted separately.
 
-See REVIEW.md for exact source pins, tests, and qualification gaps.
+## Privacy and scope projection
+
+| Record category | Owner-filtered candidate locator view | Other owner/private data |
+|---|---|---|
+| SKU, home shelf, latest display location, removal time and record revision | Allowlist only for matching organization/record scope/revision, reviewed current unexpired candidate | Real public/sales-floor display policy belongs to owner |
+| Quantity on hand, reserve counts and unit references, internal record/case IDs, supplier note | Never projected by locator | Inventory owner and authorized workers only |
+| Observed discrepancy, shortfall review ID and pending decision | Never projected by locator | Inventory-control owner/review channel |
+| Missing, stale, denied or expired scope/version | No candidate data or denied metadata | Owner controls actual access, freshness, expiry and revocation |
+
+Location changes leave quantity on hand unchanged. Send any actual shortfall to inventory control for review. No public release authorized; shelf location data might be visible under actual owner rules, not because of this blueprint. The projection consumes a declared current fixture record rather than solving real currentness or authorization. No personal or customer data.
+
+## Owner references
+
+- Required design reference: koa-workflow.role-rehearsal for original W044 and review analogue.
+- Optional Kontexte reference: verified existing stock-et-commande frame, an analogy for stock discrepancy, not a deployed mission.
+- Required unresolved Orgo operational-work proposal for location query coordination and separate unresolved inventory-control-review evidence handoff when fuller model selected. Orgo owns Case/Task state, not necessarily actual store inventory; no direct state write. Both depend on their exact workflow references.
+- Optional Orgo-Worlds operational-simulation reference for the fuller model; captured AGENTS.md describes simulation-only data, owner Orgo effects, no shared demo IdP authority. No copied native fixture or simulation execution.
+- Kor mobile projection considered for later authorized locator surface, omitted from bindings because unnecessary to local rehearsal and no owner-filtered native path established.
+
+No active adopted contracts, native permission, external interop or actual stock-adjustment authority implied. Owner-approved inventory source, policy, revisions, actual reconciliation/adjustment, location expiry, concurrency and review receipts remain unresolved.
+
+## Reproduce from repository root
+
+```sh
+python -m orkestra validate
+python -m unittest discover -s tests -v
+node --test tests/launchpad.test.js
+python library/packs/role-w044/0.1.0/check_replay.py
+python library/packs/role-w044/0.1.0/check_assembly.py
+python -m orkestra preview library/packs/role-w044/0.1.0/composition.json
+python -m orkestra assembly library/packs/role-w044/0.1.0/assembly.json
+python workstreams/integration/role-admission/verify_roles.py PATH_TO_EXPANDED_SMARTDUMP.zip
+```
+
+See REVIEW.md for evidence, checks, remaining gaps and immutable-version admission.

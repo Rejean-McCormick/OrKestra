@@ -1,154 +1,494 @@
 {
   "assignment": "P001",
-  "slug": "registry",
-  "version": "0.1.0",
+  "dependency_ports": [
+    "P015"
+  ],
+  "failure_cases": [
+    "invalid-payload",
+    "invalid-input",
+    "unknown-operation",
+    "request-too-large",
+    "content-too-large",
+    "dependency-unavailable",
+    "invalid-fixture-port",
+    "policy-response-mismatch",
+    "policy-denied",
+    "missing-sidecar",
+    "missing-sidecar-pin",
+    "digest-mismatch",
+    "source-index-unavailable",
+    "source-index-pin-mismatch",
+    "upstream-pin-unresolved",
+    "ecosystem-pin-unresolved",
+    "namespace-mismatch",
+    "invalid-version",
+    "owner-reference-unresolved",
+    "provenance-response-mismatch",
+    "provenance-unresolved",
+    "revision-conflict",
+    "revision-unavailable",
+    "store-capacity",
+    "store-integrity-failed",
+    "store-response-mismatch",
+    "invalid-local-result",
+    "local-error"
+  ],
+  "fixture_paths": [
+    "fixtures/request-admit_candidate.json",
+    "fixtures/request-blocked.json",
+    "fixtures/request-conflict.json",
+    "fixtures/request-denied.json",
+    "fixtures/request-idempotent.json",
+    "fixtures/request-list-hidden.json",
+    "fixtures/request-list_revisions.json",
+    "fixtures/request-malformed.json",
+    "fixtures/request-missing-sidecar.json",
+    "fixtures/request-resolve_revision.json",
+    "fixtures/request-unknown-owner.json",
+    "fixtures/request-wrong-version.json",
+    "fixtures/result-admit_candidate.json",
+    "fixtures/result-blocked.json",
+    "fixtures/result-conflict.json",
+    "fixtures/result-denied.json",
+    "fixtures/result-idempotent.json",
+    "fixtures/result-list-hidden.json",
+    "fixtures/result-list_revisions.json",
+    "fixtures/result-malformed.json",
+    "fixtures/result-missing-sidecar.json",
+    "fixtures/result-resolve_revision.json",
+    "fixtures/result-unknown-owner.json",
+    "fixtures/result-wrong-version.json"
+  ],
+  "limits": {
+    "each_artifact_utf8_bytes": 524288,
+    "local_store_blob_bytes": 67108864,
+    "local_store_revisions": 1000,
+    "request_bytes": 1000000,
+    "revisions_per_scope_and_pack": 200,
+    "visible_versions": 200
+  },
+  "native_effect": false,
   "operations": {
     "admit_candidate": {
       "request": {
-        "type": "object",
+        "additionalProperties": false,
         "properties": {
+          "bindings_json": {
+            "anyOf": [
+              {
+                "maxLength": 524288,
+                "type": "string"
+              },
+              {
+                "type": "null"
+              }
+            ]
+          },
+          "bindings_sha256": {
+            "anyOf": [
+              {
+                "maxLength": 64,
+                "minLength": 64,
+                "pattern": "^[a-f0-9]{64}$",
+                "type": "string"
+              },
+              {
+                "type": "null"
+              }
+            ]
+          },
           "namespace": {
-            "type": "string",
-            "pattern": "^[a-z][a-z0-9-]{0,63}$"
+            "maxLength": 48,
+            "pattern": "^[a-z][a-z0-9-]{0,47}$",
+            "type": "string"
           },
           "pack_json": {
-            "type": "string",
-            "maxLength": 800000
+            "maxLength": 524288,
+            "type": "string"
           },
-          "bindings_json": {
-            "type": "string",
-            "maxLength": 800000
+          "pack_sha256": {
+            "maxLength": 64,
+            "minLength": 64,
+            "pattern": "^[a-f0-9]{64}$",
+            "type": "string"
+          },
+          "scope": {
+            "maxLength": 128,
+            "minLength": 1,
+            "pattern": "^[A-Za-z0-9][A-Za-z0-9._:-]{0,127}$",
+            "type": "string"
+          },
+          "version": {
+            "maxLength": 32,
+            "pattern": "^(?:0|[1-9][0-9]{0,9})\\.(?:0|[1-9][0-9]{0,9})\\.(?:0|[1-9][0-9]{0,9})$",
+            "type": "string"
           }
         },
         "required": [
+          "scope",
           "namespace",
           "pack_json",
-          "bindings_json"
+          "pack_sha256",
+          "version"
         ],
-        "additionalProperties": false
+        "type": "object"
       },
       "result": {
-        "type": "object",
+        "additionalProperties": false,
         "properties": {
-          "pack_id": {
-            "type": "string",
-            "pattern": "^[a-z][a-z0-9-]{0,63}$"
-          },
-          "version": {
-            "type": "string",
-            "pattern": "^[0-9]+\\.[0-9]+\\.[0-9]+$"
-          },
-          "pack_sha256": {
-            "type": "string",
-            "pattern": "^[a-f0-9]{64}$"
-          },
           "bindings_sha256": {
-            "type": "string",
-            "pattern": "^[a-f0-9]{64}$"
+            "maxLength": 64,
+            "minLength": 64,
+            "pattern": "^[a-f0-9]{64}$",
+            "type": "string"
+          },
+          "deployed": {
+            "const": false
+          },
+          "ecosystem_sha256": {
+            "const": "e26a3388ac1531936b3dcac4f99a3f95f057613c8c54118ba5f920cfc8615783"
           },
           "idempotent": {
             "type": "boolean"
+          },
+          "owner_admitted": {
+            "const": false
+          },
+          "pack_id": {
+            "maxLength": 48,
+            "pattern": "^[a-z][a-z0-9-]{0,47}$",
+            "type": "string"
+          },
+          "pack_sha256": {
+            "maxLength": 64,
+            "minLength": 64,
+            "pattern": "^[a-f0-9]{64}$",
+            "type": "string"
+          },
+          "review_receipt": {
+            "additionalProperties": false,
+            "properties": {
+              "evidence_level": {
+                "const": "local_schema_and_reference_checks_only"
+              },
+              "format": {
+                "const": "orkestra.registry-local-review/1.0"
+              },
+              "native_qualified": {
+                "const": false
+              },
+              "sha256": {
+                "maxLength": 64,
+                "minLength": 64,
+                "pattern": "^[a-f0-9]{64}$",
+                "type": "string"
+              }
+            },
+            "required": [
+              "format",
+              "evidence_level",
+              "sha256",
+              "native_qualified"
+            ],
+            "type": "object"
+          },
+          "scope": {
+            "maxLength": 128,
+            "minLength": 1,
+            "pattern": "^[A-Za-z0-9][A-Za-z0-9._:-]{0,127}$",
+            "type": "string"
+          },
+          "status": {
+            "const": "candidate_design_only"
+          },
+          "upstream_sha256": {
+            "const": "b5185c6e79050a05210c9f7508c788d7708b186d7a8decb2b765a561a3228a8f"
+          },
+          "version": {
+            "maxLength": 32,
+            "pattern": "^(?:0|[1-9][0-9]{0,9})\\.(?:0|[1-9][0-9]{0,9})\\.(?:0|[1-9][0-9]{0,9})$",
+            "type": "string"
           }
         },
         "required": [
+          "scope",
           "pack_id",
           "version",
           "pack_sha256",
           "bindings_sha256",
+          "upstream_sha256",
+          "ecosystem_sha256",
+          "status",
+          "owner_admitted",
+          "deployed",
+          "review_receipt",
           "idempotent"
         ],
-        "additionalProperties": false
-      }
-    },
-    "resolve_revision": {
-      "request": {
-        "type": "object",
-        "properties": {
-          "pack_id": {
-            "type": "string",
-            "pattern": "^[a-z][a-z0-9-]{0,63}$"
-          },
-          "version": {
-            "type": "string",
-            "pattern": "^[0-9]+\\.[0-9]+\\.[0-9]+$"
-          }
-        },
-        "required": [
-          "pack_id",
-          "version"
-        ],
-        "additionalProperties": false
-      },
-      "result": {
-        "type": "object",
-        "properties": {
-          "pack_id": {
-            "type": "string",
-            "pattern": "^[a-z][a-z0-9-]{0,63}$"
-          },
-          "version": {
-            "type": "string",
-            "pattern": "^[0-9]+\\.[0-9]+\\.[0-9]+$"
-          },
-          "pack_sha256": {
-            "type": "string",
-            "pattern": "^[a-f0-9]{64}$"
-          },
-          "bindings_sha256": {
-            "type": "string",
-            "pattern": "^[a-f0-9]{64}$"
-          }
-        },
-        "required": [
-          "pack_id",
-          "version",
-          "pack_sha256",
-          "bindings_sha256"
-        ],
-        "additionalProperties": false
+        "type": "object"
       }
     },
     "list_revisions": {
       "request": {
-        "type": "object",
+        "additionalProperties": false,
         "properties": {
           "pack_id": {
-            "type": "string",
-            "pattern": "^[a-z][a-z0-9-]{0,63}$"
+            "maxLength": 48,
+            "pattern": "^[a-z][a-z0-9-]{0,47}$",
+            "type": "string"
+          },
+          "scope": {
+            "maxLength": 128,
+            "minLength": 1,
+            "pattern": "^[A-Za-z0-9][A-Za-z0-9._:-]{0,127}$",
+            "type": "string"
           }
         },
         "required": [
+          "scope",
           "pack_id"
         ],
-        "additionalProperties": false
+        "type": "object"
       },
       "result": {
-        "type": "object",
+        "additionalProperties": false,
         "properties": {
           "revisions": {
-            "type": "array",
-            "maxItems": 200,
             "items": {
-              "type": "object",
-              "maxProperties": 200
-            }
+              "additionalProperties": false,
+              "properties": {
+                "bindings_sha256": {
+                  "maxLength": 64,
+                  "minLength": 64,
+                  "pattern": "^[a-f0-9]{64}$",
+                  "type": "string"
+                },
+                "deployed": {
+                  "const": false
+                },
+                "ecosystem_sha256": {
+                  "const": "e26a3388ac1531936b3dcac4f99a3f95f057613c8c54118ba5f920cfc8615783"
+                },
+                "owner_admitted": {
+                  "const": false
+                },
+                "pack_id": {
+                  "maxLength": 48,
+                  "pattern": "^[a-z][a-z0-9-]{0,47}$",
+                  "type": "string"
+                },
+                "pack_sha256": {
+                  "maxLength": 64,
+                  "minLength": 64,
+                  "pattern": "^[a-f0-9]{64}$",
+                  "type": "string"
+                },
+                "review_receipt": {
+                  "additionalProperties": false,
+                  "properties": {
+                    "evidence_level": {
+                      "const": "local_schema_and_reference_checks_only"
+                    },
+                    "format": {
+                      "const": "orkestra.registry-local-review/1.0"
+                    },
+                    "native_qualified": {
+                      "const": false
+                    },
+                    "sha256": {
+                      "maxLength": 64,
+                      "minLength": 64,
+                      "pattern": "^[a-f0-9]{64}$",
+                      "type": "string"
+                    }
+                  },
+                  "required": [
+                    "format",
+                    "evidence_level",
+                    "sha256",
+                    "native_qualified"
+                  ],
+                  "type": "object"
+                },
+                "scope": {
+                  "maxLength": 128,
+                  "minLength": 1,
+                  "pattern": "^[A-Za-z0-9][A-Za-z0-9._:-]{0,127}$",
+                  "type": "string"
+                },
+                "status": {
+                  "const": "candidate_design_only"
+                },
+                "upstream_sha256": {
+                  "const": "b5185c6e79050a05210c9f7508c788d7708b186d7a8decb2b765a561a3228a8f"
+                },
+                "version": {
+                  "maxLength": 32,
+                  "pattern": "^(?:0|[1-9][0-9]{0,9})\\.(?:0|[1-9][0-9]{0,9})\\.(?:0|[1-9][0-9]{0,9})$",
+                  "type": "string"
+                }
+              },
+              "required": [
+                "scope",
+                "pack_id",
+                "version",
+                "pack_sha256",
+                "bindings_sha256",
+                "upstream_sha256",
+                "ecosystem_sha256",
+                "status",
+                "owner_admitted",
+                "deployed",
+                "review_receipt"
+              ],
+              "type": "object"
+            },
+            "maxItems": 200,
+            "type": "array"
           }
         },
         "required": [
           "revisions"
         ],
-        "additionalProperties": false
+        "type": "object"
+      }
+    },
+    "resolve_revision": {
+      "request": {
+        "additionalProperties": false,
+        "properties": {
+          "bindings_sha256": {
+            "maxLength": 64,
+            "minLength": 64,
+            "pattern": "^[a-f0-9]{64}$",
+            "type": "string"
+          },
+          "pack_id": {
+            "maxLength": 48,
+            "pattern": "^[a-z][a-z0-9-]{0,47}$",
+            "type": "string"
+          },
+          "pack_sha256": {
+            "maxLength": 64,
+            "minLength": 64,
+            "pattern": "^[a-f0-9]{64}$",
+            "type": "string"
+          },
+          "scope": {
+            "maxLength": 128,
+            "minLength": 1,
+            "pattern": "^[A-Za-z0-9][A-Za-z0-9._:-]{0,127}$",
+            "type": "string"
+          },
+          "version": {
+            "maxLength": 32,
+            "pattern": "^(?:0|[1-9][0-9]{0,9})\\.(?:0|[1-9][0-9]{0,9})\\.(?:0|[1-9][0-9]{0,9})$",
+            "type": "string"
+          }
+        },
+        "required": [
+          "scope",
+          "pack_id",
+          "version",
+          "pack_sha256",
+          "bindings_sha256"
+        ],
+        "type": "object"
+      },
+      "result": {
+        "additionalProperties": false,
+        "properties": {
+          "bindings_sha256": {
+            "maxLength": 64,
+            "minLength": 64,
+            "pattern": "^[a-f0-9]{64}$",
+            "type": "string"
+          },
+          "deployed": {
+            "const": false
+          },
+          "ecosystem_sha256": {
+            "const": "e26a3388ac1531936b3dcac4f99a3f95f057613c8c54118ba5f920cfc8615783"
+          },
+          "owner_admitted": {
+            "const": false
+          },
+          "pack_id": {
+            "maxLength": 48,
+            "pattern": "^[a-z][a-z0-9-]{0,47}$",
+            "type": "string"
+          },
+          "pack_sha256": {
+            "maxLength": 64,
+            "minLength": 64,
+            "pattern": "^[a-f0-9]{64}$",
+            "type": "string"
+          },
+          "review_receipt": {
+            "additionalProperties": false,
+            "properties": {
+              "evidence_level": {
+                "const": "local_schema_and_reference_checks_only"
+              },
+              "format": {
+                "const": "orkestra.registry-local-review/1.0"
+              },
+              "native_qualified": {
+                "const": false
+              },
+              "sha256": {
+                "maxLength": 64,
+                "minLength": 64,
+                "pattern": "^[a-f0-9]{64}$",
+                "type": "string"
+              }
+            },
+            "required": [
+              "format",
+              "evidence_level",
+              "sha256",
+              "native_qualified"
+            ],
+            "type": "object"
+          },
+          "scope": {
+            "maxLength": 128,
+            "minLength": 1,
+            "pattern": "^[A-Za-z0-9][A-Za-z0-9._:-]{0,127}$",
+            "type": "string"
+          },
+          "status": {
+            "const": "candidate_design_only"
+          },
+          "upstream_sha256": {
+            "const": "b5185c6e79050a05210c9f7508c788d7708b186d7a8decb2b765a561a3228a8f"
+          },
+          "version": {
+            "maxLength": 32,
+            "pattern": "^(?:0|[1-9][0-9]{0,9})\\.(?:0|[1-9][0-9]{0,9})\\.(?:0|[1-9][0-9]{0,9})$",
+            "type": "string"
+          }
+        },
+        "required": [
+          "scope",
+          "pack_id",
+          "version",
+          "pack_sha256",
+          "bindings_sha256",
+          "upstream_sha256",
+          "ecosystem_sha256",
+          "status",
+          "owner_admitted",
+          "deployed",
+          "review_receipt"
+        ],
+        "type": "object"
       }
     }
   },
-  "ports": {
-    "P015": "Atomic local store: action atomic-admit, resolve_revision or list_revisions, record; response fixture_only/state/record or records. Admission must compare-and-set at pack/version."
-  },
   "owner_references": [
     {
-      "owner": "Konnaxion-Universe-Worlds-Manager",
+      "boundary": "Owner local preview/load; no automatic loader.",
       "capability_id": "konnaxion-universe-worlds-manager.world-review",
-      "source_archive": "Konnaxion-Universe-Worlds-Manager_Code_snapshot.zip",
       "evidence": [
         {
           "locator": "README_NESTED_MANAGER_V3.md",
@@ -156,16 +496,18 @@
         }
       ],
       "evidence_level": "verified_source_bytes_only",
-      "native_contract_version": null,
-      "native_contract_digest": null,
-      "permission_prerequisite": "Separate owner review and app-local authorization",
       "mode": "reference / unresolved handoff",
-      "boundary": "Owner local preview/load; no automatic loader."
+      "native_contract_digest": null,
+      "native_contract_version": null,
+      "owner": "Konnaxion-Universe-Worlds-Manager",
+      "permission_prerequisite": "Separate owner review and app-local authorization",
+      "review": "Source observation only; separate owner approval, adopted exact contract and scoped policy required for native handoff.",
+      "source_archive": "Konnaxion-Universe-Worlds-Manager_Code_snapshot.zip",
+      "source_archive_sha256": "c3ef6c50a65b5ad60ba6e114fe0009552d5a70960ce8cc480520c45fb37616d5"
     },
     {
-      "owner": "Kristal-Manager",
+      "boundary": "Private pinned federation; no canon copy; comparison is candidate.",
       "capability_id": "kristal-manager.federation-registry",
-      "source_archive": "Kristal-Manager_Code_snapshot.zip",
       "evidence": [
         {
           "locator": "docs/FEDERATION_CURRENT_R9.md",
@@ -177,16 +519,18 @@
         }
       ],
       "evidence_level": "verified_source_bytes_only",
-      "native_contract_version": null,
-      "native_contract_digest": null,
-      "permission_prerequisite": "Separate owner review and app-local authorization",
       "mode": "reference / unresolved handoff",
-      "boundary": "Private pinned federation; no canon copy; comparison is candidate."
+      "native_contract_digest": null,
+      "native_contract_version": null,
+      "owner": "Kristal-Manager",
+      "permission_prerequisite": "Separate owner review and app-local authorization",
+      "review": "Source observation only; separate owner approval, adopted exact contract and scoped policy required for native handoff.",
+      "source_archive": "Kristal-Manager_Code_snapshot.zip",
+      "source_archive_sha256": "0f09a1a0a49ab9411551d4d9917ed565fc19facd85249c139d03851ad6baac6d"
     },
     {
-      "owner": "kOA-Digital-Ecosystem",
+      "boundary": "C0 authority registry, not active deployment catalog.",
       "capability_id": "koa-digital-ecosystem.owner-contract-map",
-      "source_archive": "kOA-Digital-Ecosystem_Code_snapshot.zip",
       "evidence": [
         {
           "locator": "docs/2-Technical-Reference/10-system/authority-map.md",
@@ -202,31 +546,97 @@
         }
       ],
       "evidence_level": "verified_source_bytes_only",
-      "native_contract_version": null,
-      "native_contract_digest": null,
-      "permission_prerequisite": "Separate owner review and app-local authorization",
       "mode": "reference / unresolved handoff",
-      "boundary": "C0 authority registry, not active deployment catalog."
+      "native_contract_digest": null,
+      "native_contract_version": null,
+      "owner": "kOA-Digital-Ecosystem",
+      "permission_prerequisite": "Separate owner review and app-local authorization",
+      "review": "Source observation only; separate owner approval, adopted exact contract and scoped policy required for native handoff.",
+      "source_archive": "kOA-Digital-Ecosystem_Code_snapshot.zip",
+      "source_archive_sha256": "35e363c542117e3196bebf2c624b2d6c5d9452d73820cd260b66041ed707eae5"
     }
   ],
-  "state_ownership": "Registry admits only validated byte-pins through trusted compare-and-set store; no filesystem path accepted. The local store fixture is not C0 or a WorldRelease registry.",
-  "failure_cases": [
-    "malformed request",
-    "dependency unavailable",
-    "pin or scoped policy mismatch"
-  ],
-  "fixture_paths": [
-    "fixtures/request-admit_candidate.json",
-    "fixtures/request-blocked.json",
-    "fixtures/request-list_revisions.json",
-    "fixtures/request-malformed.json",
-    "fixtures/request-resolve_revision.json",
-    "fixtures/result-admit_candidate.json",
-    "fixtures/result-blocked.json",
-    "fixtures/result-list_revisions.json",
-    "fixtures/result-malformed.json",
-    "fixtures/result-resolve_revision.json"
-  ],
-  "native_effect": false,
-  "simulation_only": true
+  "ports": {
+    "P015": {
+      "request": "orkestra.workstream-request/1.0 workstream=provenance, operation=verify_digest or resolve_ref, exact scope and deterministic correlated request_id; only UTF-8 exact pack/binding bytes and frozen catalogue pointers",
+      "required": "admit_candidate and resolve_revision (byte checks); admit_candidate also exact capability reference checks",
+      "resolve_ref_payload": {
+        "expected_digest": "same SHA-256",
+        "reference": {
+          "digest": "catalogue member SHA-256",
+          "id": "exact evidence locator",
+          "owner": "capability_id",
+          "scope": "exact scope",
+          "version": "catalogue source_date"
+        },
+        "scope": "exact scope",
+        "verification": "catalogue_reference"
+      },
+      "response": "frozen result envelope, workstream=provenance, exact operation/request_id, simulation_only true, native_effect false, status ok, issues []; exact digest/integrity_only=true or reference/evidence_level=pinned-catalogue-member-reference-only; all mismatches block",
+      "verify_digest_payload": {
+        "content": "exact UTF-8 text",
+        "encoding": "utf-8",
+        "expected_digest": "exact raw SHA-256",
+        "scope": "exact scope"
+      }
+    },
+    "fixture-authority": {
+      "request": {
+        "namespace": "exact pack ID",
+        "operation": "exact registry operation",
+        "payload_digest": "SHA-256 of stable local JSON payload",
+        "revision": "exact requested pack version for admission or lookup; null for listing",
+        "scope": "exact scoped registry context",
+        "simulation_only": true,
+        "version": "0.1.0"
+      },
+      "required": "all operations, before source lookup or store access",
+      "response": {
+        "allowed": "boolean, independently authorized by fixture",
+        "fixture_only": true,
+        "namespace": "exact pack ID",
+        "operation": "exact registry operation",
+        "payload_digest": "SHA-256 of stable local JSON payload",
+        "revision": "exact requested pack version for admission or lookup; null for listing",
+        "revoked": "boolean, must be false",
+        "scope": "exact scoped registry context",
+        "version": "0.1.0",
+        "visible_versions": "required for list_revisions: exact per-pack allowed version list, at most 200; [] valid"
+      }
+    },
+    "registry-store": {
+      "request": {
+        "admit_candidate": "record (closed registry row), pack_json, bindings_json",
+        "list_revisions": "visible_versions (policy-authorized exact version set)",
+        "namespace": "exact pack ID",
+        "operation": "exact registry operation",
+        "payload_digest": "SHA-256 of stable local JSON payload",
+        "resolve_revision": "revision, pack_sha256, bindings_sha256",
+        "revision": "exact requested pack version for admission or lookup; null for listing",
+        "scope": "exact scoped registry context",
+        "simulation_only": true,
+        "version": "0.1.0"
+      },
+      "required": "all operations; caller supplies instance of FixtureRegistryStore or an independently reviewed equivalent implementing atomic CAS",
+      "response": {
+        "fixture_only": true,
+        "namespace": "exact pack ID",
+        "operation": "exact registry operation",
+        "pack_json and bindings_json": "only successful exact lookup: exact stored bytes in UTF-8 text; never external result",
+        "payload_digest": "SHA-256 of stable local JSON payload",
+        "record": "only inserted/existing or successful exact lookup: closed row",
+        "records": "only successful list: closed metadata rows for permitted versions only",
+        "revision": "exact requested pack version for admission or lookup; null for listing",
+        "scope": "exact scoped registry context",
+        "state": "inserted|existing|ok|missing|conflict|capacity|invalid",
+        "version": "0.1.0"
+      }
+    }
+  },
+  "revision_status": "Revised unadmitted 0.1.0 candidate; changes request/result and dependency port shapes. Maintainer/I003 review required.",
+  "security_boundary": "Scope and exact payload permit before lookup; closed schema, frozen source pins, verified bytes, compare-and-set, deny-safe list, no native effects or arbitrary paths. No signature or owner qualification from digest.",
+  "simulation_only": true,
+  "slug": "registry",
+  "state_ownership": "Only scoped OrKestra candidate revision metadata, immutable pack+binding bytes, and deterministic local validation receipt. Caller-owned process-local copy-on-write store; no native registries or deployments.",
+  "version": "0.1.0"
 }

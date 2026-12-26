@@ -1,32 +1,46 @@
-# R011 Review
+# R011 revised candidate review
 
-Status: candidate design only; locally generated and source-mapped. Native qualification unresolved.
+**Disposition:** locally tested revised candidate; awaiting maintainer review, not immutable admission or owner qualification.
 
-- Source: kOA-Workflow_Code_snapshot.zip / data/roles/W011.json, SHA-256 `1524d780c5cbec2462f3e11e81cf99f570c5999db532062b749bb76bee074eb3` matched exact source bytes and frozen index. All source decision/pattern IDs and exception mapping preserved; all roles trace to a verified authored actor or focal workflow record. No assumption of native role grant.
-- Pack SHA-256: `8c45d57c8f1fa81f09a94a096044472010375019d95272f035d43babf0df6156`; binding SHA-256: `5c4ab0e05545c43d5d8eeb4ced2cd958033393e06c75afc8e7c75afdd5bd18c2`.
-- Source index SHA-256: `b5185c6e79050a05210c9f7508c788d7708b186d7a8decb2b765a561a3228a8f`; ecosystem SHA-256: `e26a3388ac1531936b3dcac4f99a3f95f057613c8c54118ba5f920cfc8615783`.
-- Verified candidate owner evidence bytes in prompt:
-- koa-workflow.role-rehearsal: docs/roles.md SHA-256 d9202a2399cee3ee74df639880ccfba90d6239adf88bff2cb89463c8dce5f1d6
-- kontexte.mission-frames: docs/banque-worlds/INDEX_TRAMES_EXISTANTES.md SHA-256 71cb9588dabbc226e8e08899d2cd74816e88ddfaa27e11eccc2d430de9966854, docs/ekole-orgo/03_FRAME_UNIVERSEL_ROLES_ET_MISSIONS.md SHA-256 e0196cccf2d8c219afe11af1208be8a7ce87c8f1c5514d91b11c5e2a87624da9
-- ekole.learning-workspace: docs/ECOSYSTEME.md SHA-256 ddabc8aa6489615dce22c132b208a82eb78bfa8633d9b78393712429843863c0
-- ekole-quebec.quebec-curriculum: README.md SHA-256 df284938c52fc5d855d41a37b3499885d91bfbcb002506dc8ee5f49661d9f0d9
-- akor.collaborative-mission: docs/wiki/Integration-Contracts.md SHA-256 fdb60ce7b7ee5767efcb801aa154b72881b330deea02835dfeb75f27f61656ed
-- kolor.role-illustrations: README.md SHA-256 fde33190b633f198d1d4bebb17098293bf2b3439f5d0037f71cb1f6d8023dd4c
-- kompose.educational-rehearsal: README.md SHA-256 27ecbc2e07d54df8b211c6d82df57702c0c643af1ab3968a47f09cea2aa2823b
-- Rights: source references/decision labels are for the supplied private design exercise; no upstream licensing or redistribution right asserted. No external factual source or personal data used. Capture is partial and source contract versions are not adopted.
-- Scope/privacy: Keep the exercise in the classroom model. Share the drawing with classmates and leave the reason for the absence private. The replay checker uses synthetic evidence and holds unauthorized projection; no clinical, legal, financial, hiring or construction advice/decision, live credentials or actual owner data. Edge/reference semantics need owner review.
-- Remaining gap: adaptation variants are design-level analogies using the same decision pattern route and fictional evidence tokens, not validated native scenario conversions. The local checker validates the declared graph and synthetic token checks, not domain evidence authenticity, rights, or true approvals. Domain reviewer must evaluate substantive analogy and source scope before reuse.
-- Local test status: schema/semantic pack and sidecar validation passed during build. Replay, composition and scoped assembly results recorded below after execution.
+## Audit and changes
+- Checkpoint R011 had the correct original graph and reference overlay, but both variants restated bakery actions; the fixture checker accepted generic tokens and did not count actual authored hints. The fuller recipe repeated the same capability model, and its projection did not demonstrate sharing the drawing.
+- Kept six source decisions, source flags, prerequisites and exception mapping intact. Replaced variant-specific actions and proofs, added concrete grid/trial evidence and one separate teacher-feedback model, individual projection checks, exact owner handoff dependency and three isolated assembly contexts.
+- Added a source verification report, prior/checkpoint member digests, negative assembly request and reproducible local test evidence. All 1769 original archive members outside the reserved directory are byte-identical to checkpoint. Both frozen index hashes unchanged.
+- Decision: private feedback is a distinct reusable model, informed by W015, not a native W011 decision or compulsory new World. No owner runtime copied.
 
-## Executed scoped checks
+## Source / rights review
+- W011 raw SHA-256 `1524d780c5cbec2462f3e11e81cf99f570c5999db532062b749bb76bee074eb3`. W015 raw SHA-256 `c83b62a7005216640f49cd025c16c3fd3a11ab93601a22be26a9f3c434e2efad`; read and checked against frozen index. Exact pattern file digest checked against registry.
+- Source index `b5185c6e79050a05210c9f7508c788d7708b186d7a8decb2b765a561a3228a8f`; catalogue `e26a3388ac1531936b3dcac4f99a3f95f057613c8c54118ba5f920cfc8615783`. Seven selected/reviewed owner archives and all catalogue files for those owners verified. Additional owner instruction/contract locators hashed in source-verification.json. W011 source role, IDs, patterns, guard booleans, places, prerequisites, exception and measure preserved.
+- Existing frame maquette-accessible confirmed in the actual neutral catalogue. Suggested grade levels are not verified as suitable for age eight. No school-approved Québec curriculum content selected.
+- Source references only; no upstream archive redistribution, source license grant, real pupil or actual public facts. Review educational appropriateness, rights to adapted source text, consent and owner-specific retention and permission before actual use. The capture is partial and no authority/read grant is inferred.
+- Privacy: class preview current drawing and explanation only; individual feedback separately scoped. Absence reason synthetic sentinel excluded; no grade. Cross-organization, stale version, wrong peer and forged review evidence denied by fixture checker. These are not actual authentication tests.
 
-- `python check_replay.py`: PASS, 24 fixture assertions/check groups across 3 scenarios; no native effect.
-- Composition via baseline `orkestra.core.preview`: PASS with exact pack pin.
-- Assembly via baseline `orkestra.ecosystem.assembly` against isolated candidate root: PASS; two independently scoped contexts and required unresolved owner handoff blocked. Plan fingerprint `b09b8ce9b5ff10d2b38941e36a908ef4b61dd98274dc162d49dda6a55598eaa9`.
-- Negative exact sidecar pin rejection: PASS. No inherited permission/native effect/cross-scope data access.
+## Exact changed bytes
+| File | Checkpoint SHA-256 | Revised SHA-256 |
+|---|---|---|
+| pack.json | `8c45d57c8f1fa81f09a94a096044472010375019d95272f035d43babf0df6156` | `be1350c43cc3787cff94d7b33b6ae38890d025d3bd376095f5f94959166c823a` |
+| bindings.json | `5c4ab0e05545c43d5d8eeb4ced2cd958033393e06c75afc8e7c75afdd5bd18c2` | `f943563655f1951b0cb69a8e3ca3066b9042c80ead365d95a92acf910395aa70` |
 
-- Shared test on role-only integration stage: /opt/codex/runtimes/codex-primary-runtime/dependencies/python/bin/python -m orkestra validate — PASS.
+Checkpoint archive SHA-256: `70ce4adf860dab40f32a01328c13902938a73b18994d4186845bb5e7ff7b7d34`. Same reserved ID/version to satisfy R011 instructions, but changed bytes are an alternate revision requiring maintainer review, not a replace-in-place admission. Preserve original admitted bytes; maintainer must explicitly choose a successor/version or review before reconciliation.
 
-- Shared test on role-only integration stage: /opt/codex/runtimes/codex-primary-runtime/dependencies/python/bin/python -m unittest discover -s tests -v — FAIL/NOT RUN (exit 1); see central role-validation summary. Baseline tests must remain unchanged in branch work..
+## Executed checks, on the consolidated checkpoint with only R011 updated
 
-- Shared test on role-only integration stage: node --test tests/launchpad.test.js — PASS.
+| Check | Result |
+|---|---|
+| python -m orkestra validate | PASS: 143 packs, 143 binding overlays, 401 refs, 55 owner records |
+| python -m unittest discover -s tests -v | PASS: 42 tests |
+| node --test tests/launchpad.test.js | PASS: 5 tests |
+| python library/packs/role-w011/0.1.0/check_replay.py | PASS: 9 test methods with positive and negative subcases; original 0, transfer 1, correction 0 authored hint events |
+| python -m orkestra preview .../composition.json | PASS: candidate only; not native importable; fingerprint `154ff3e5a670358a956a17b70d795c0104c54bf476b8101b74033545b13bacbe` |
+| python -m orkestra assembly .../assembly.json | PASS: 3 independent scopes, all required native handoffs blocked; no permission, no native effect, no cross-scope data access; fingerprint `c7aa049abb520245b469fd23b13a2479513517369fb6ff4cea8522e27b820fd7` |
+| python -m orkestra assembly .../negative-binding-pin.json | EXPECTED REJECTION: exit 2, missing overlay or digest mismatch |
+
+Text reports and JSON outputs are in the reserved directory. Source verification is recorded at file-byte level. Local fixture checker does not certify a physical route or learner skill; hint counts are synthetic.
+
+## Remaining gates
+- Domain expert and rights review, including grade/age suitability, language adaptation, consent, access and retention policies. Real teachers, children and school records have not been used.
+- Owner adoption for exact Ekole profile, authoritative scoped identity and grants, owner validation, verifiable receipts, separate source/publication approval and lifecycle integration; native contract unresolved for all referenced products.
+- Native Workflow Studio rehearsal and owner-qualified interoperability not run. No native session format fabricated. Actual authorization/permissions and receipt verification are not implemented by this design pack. The separate feedback model uses W015 as an analogy only.
+- I001 must adjudicate the changed immutable identity and any overlaps with other education role/environment candidates. No shared schema or core changes are requested now.
+
+Native effect: false. Operational deployment: none.

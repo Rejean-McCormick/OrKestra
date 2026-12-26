@@ -1,88 +1,108 @@
-"""Fictional acceptance replay. Run from repository root."""
-import unittest, json, importlib.util, pathlib
-from orkestra.core import schema
-DIR=pathlib.Path(__file__).resolve().parents[1]
-spec=importlib.util.spec_from_file_location("workstream_under_test",DIR/"module.py")
-mod=importlib.util.module_from_spec(spec)
-spec.loader.exec_module(mod)
+"""Exact fixture registry tests; no sibling execution or real owner service."""
+import copy,json,sys,unittest
+from pathlib import Path
+from unittest.mock import patch
+HERE=Path(__file__).resolve().parents[1]
+sys.path.insert(0,str(HERE))
+from module import run,C,digest
+F=HERE/"fixtures"
+def load(n):return json.loads((F/n).read_text(encoding="utf-8"))
+DB=load("registry.json");CASES=load("cases.json")
+def ports(variant="normal"):
+    def callback(name):
+        def observe(q):
+            data=next((copy.deepcopy(x["data"]) for x in DB["rows"] if x["port"]==name and x["lookup"]==q["lookup"] and q["binding"]["subject"]==DB["subject"]),{})
+            l=q["lookup"]
+            if variant=="selective-denial" and name=="P009" and l.get("ref",{}).get("id")=="fictional-publication":data["allowed"]=False
+            if variant=="wrong-return" and name=="fixture-route" and l.get("ref",{}).get("id")=="fictional-publication":data["return_scope"]="fictional-beta"
+            if variant=="deny-first" and name in ("P009","fixture-policy") and l.get("phase")=="before":data["allowed"]=False
+            if variant=="revoke-after" and name in ("P009","fixture-policy") and l.get("phase")=="after":data["revoked"]=True
+            if variant=="missing-data" and name not in ("P009","fixture-policy"):data={}
+            if name=="fixture-custody" and variant=="rights-denied":data["rights"]="denied"
+            if name=="fixture-custody" and variant=="stale":data["observed_on"]="2026-11-01"
+            if name=="fixture-mapping" and variant=="confirmed":data["state"]="owner-confirmed-fixture"
+            if name=="fixture-mapping" and variant=="ambiguous":data["state"]="ambiguous"
+            if name=="fixture-mapping" and variant=="unsupported":data["state"]="unsupported"
+            if name=="fixture-claim":
+                if variant=="normative":data["kind"]="normative"
+                if variant=="unsupported":data["kind"]="unsupported"
+                if l.get("ref",{}).get("id")=="fictional-other-claim":
+                    if variant=="complementary":data["measure"]="duration"
+                    if variant=="consistent":data["value"]=10
+                    if variant=="different-population":data["population"]="fictional-other"
+            if name=="P016" and variant=="undecided":data["relation"]="undecided"
+            if name=="P017" and variant=="review-unresolved":data["state"]="unresolved"
+            if name=="P001" and variant=="bad-recipe":data["design"]["label"]="Tampered"
+            result={"request":copy.deepcopy(q),"fixture_only":variant!="non-fixture","data":data}
+            if variant=="forged-correlation":result["request"]["binding"]["request_id"]="fictional-forged"
+            return result
+        return observe
+    return {n:callback(n) for n in C["ports"]}
 
-import copy
-class FixturePorts:
-    def __init__(self,n):
-        self.n=n
-        self.store={}
-        self.revoked=False
-    def get(self):
-        ns=self.n
-        def fixture(q):
-            out={"fixture_only":True,**q}
-            if "operation" in q:
-                out.update(allowed=not self.revoked,revoked=self.revoked,visible_ids=["m1"],allowed_fields=["title"],expires=200,ambiguous=False,mappings=[{"scope":"school","role":"editor","native_role":"local-editor","visible":True}])
-                return out
-            if ns==1:
-                a=q["action"]; r=q["record"]
-                k=(r["pack_id"],r.get("version"))
-                if a=="atomic-admit":
-                    state="existing" if k in self.store else "inserted"
-                    self.store.setdefault(k,r)
-                    return dict(out,state=state,record=self.store[k])
-                if a=="resolve_revision": return dict(out,record=self.store.get(k))
-                return dict(out,records=list(self.store.values()))
-            if ns==5: return dict(out,fields=[{"id":"count","kind":"integer","required":True,"sensitive":False,"default":None}])
-            if ns==6: return dict(out,worlds=[{"key":"one","model":"demo"}],profile="fixture-candidate/1")
-            if ns==7: return dict(out,valid=True,revoked=self.revoked,expires=200)
-            if ns==10:
-                r=q["record"]; k=(r["scope"],r["ref"],r["version"]); a=q["action"]
-                if a=="revoke_projection":
-                    self.revoked=True
-                    return dict(out,revoked=True)
-                if a=="register_reference":
-                    state="existing" if k in self.store else "inserted"
-                    prior=r.get("supersedes")
-                    lineage=prior is None or (r["scope"],r["ref"],prior) in self.store
-                    if lineage: self.store.setdefault(k,r)
-                    return dict(out,record=self.store.get(k),state=state,lineage_valid=lineage,revoked=self.revoked)
-                return dict(out,record=self.store.get(k),revoked=self.revoked)
-            if ns==11:
-                return dict(out,revisions=[{"scope":"one","topic":"notice","version":"0.2.0","digest":"b"*64,"visible":True,"withdrawn":self.revoked}])
-            return out
-        return {f"P{i:03d}":fixture for i in range(1,25)}
-
-class Tests(unittest.TestCase):
-    def setUp(self): self.f=FixturePorts(12)
-    def example(self,op): return json.loads((DIR/"fixtures"/("request-"+op+".json")).read_text())["payload"]
-    def call(self,op,p=None,ports=None):
-        req=json.loads((DIR/"fixtures"/("request-"+op+".json")).read_text())
-        if p is not None: req["payload"]=p
-        r=mod.run(req,self.f.get() if ports is None else ports)
-        schema("workstream-result",r)
-        self.assertEqual(r["request_id"],req["request_id"]); self.assertFalse(r["native_effect"])
-        return r
-    def test_acceptance(self):
-        r=self.call("build_view")
-        self.assertEqual(r["data"]["groups"][0]["destinations"][0]["return_point"],"home")
-        q=self.example("build_view"); q["scopes"].append("other")
-        q["destinations"].append(dict(q["destinations"][0],scope="other",return_point="private"))
-        self.assertEqual(len(self.call("build_view",q)["data"]["groups"]),2)
-        self.f.revoked=True
-        self.assertEqual(self.call("build_view",q)["data"]["groups"],[])
-    def test_malformed(self):
-        for op in mod.CONTRACT["operations"]:
-            with self.subTest(operation=op):
-                self.assertEqual(self.call(op,{"unexpected":"value"})["status"],"rejected")
-    def test_all_operations(self):
-        for op in mod.CONTRACT["operations"]:
-            with self.subTest(operation=op):
-                result=self.call(op)
-                self.assertNotEqual(result["status"],"error")
-                self.assertNotEqual(result["status"],"rejected")
-    def test_unavailable_ports(self):
-        for op in mod.CONTRACT["operations"]:
-            with self.subTest(operation=op):
-                result=self.call(op,ports={})
-                self.assertIn(result["status"],["ok","blocked"])
-    def test_wrong_envelope(self):
-        req=json.loads(next((DIR/"fixtures").glob("request-*.json")).read_text())
-        req["simulation_only"]=False
-        self.assertEqual(mod.run(req,self.f.get())["status"],"rejected")
-if __name__=="__main__": unittest.main()
+def assert_behavior(t,name,result):
+    t.assertFalse(result["native_effect"]);t.assertTrue(result["simulation_only"])
+    if result["status"]!="ok":t.assertEqual(result["data"],{});return
+    d=result["data"];slug=C["slug"]
+    if slug=="personal-view":
+        t.assertFalse(d["route_executed"])
+        if name in ("denied","revoked","missing","wrong-version","non-fixture-reply"):t.assertEqual(d["groups"],[])
+        elif name=="build":
+            t.assertEqual([g["scope"] for g in d["groups"]],["fictional-alpha","fictional-beta"])
+            t.assertEqual(sum(len(g["destinations"]) for g in d["groups"]),4)
+            t.assertIsNone(d["groups"][1]["destinations"][0]["draft_ref"])
+            t.assertTrue(any(x["draft_ref"] for x in d["groups"][0]["destinations"]))
+        elif name in ("selective-denial","wrong-return"):
+            t.assertEqual(sum(len(g["destinations"]) for g in d["groups"]),3)
+            t.assertNotIn("fictional-publication",json.dumps(d))
+        elif name=="filter":
+            t.assertEqual(len(d["groups"]),1);t.assertEqual(d["groups"][0]["scope"],"fictional-beta")
+            t.assertIsNone(d["groups"][0]["destinations"][0]["draft_ref"])
+        elif name=="explain":t.assertEqual(len(d["groups"][0]["destinations"]),1)
+    elif slug=="source-refresh":
+        t.assertFalse(d["acquisition"])
+        if name=="register":t.assertEqual(d["rights"],"review-permitted")
+        else:t.assertFalse(d["canonical_replaced"]);t.assertEqual(d["change"],"unchanged" if name=="same" else "revision-changed")
+    elif slug=="semantic-alignment":
+        t.assertFalse(d["native_confirmed"]);t.assertFalse(d["truth_asserted"])
+        t.assertEqual(d["resolution"],"fixture-confirmed-reference" if name=="resolve" else "same-exact-reference" if name=="same" else "undecided")
+        if name not in ("resolve","same"):t.assertIsNone(d["canonical_ref"])
+    elif slug=="reconciliation":
+        t.assertFalse(d["truth_asserted"]);t.assertFalse(d["canonical_mutation"])
+        expect={"compare":"direct-conflict","classify":"direct-conflict","review":"direct-conflict","normative":"normative-disagreement","complementary":"complementary","consistent":"consistent","revision":"revision"}
+        t.assertEqual(d["relation"],expect.get(name,"NOT_ASSESSED"))
+        t.assertEqual(len(d["claims"]),2 if name in expect else 0)
+        if name in ("compare","classify","review"):t.assertEqual([x["value"] for x in d["claims"]],[10,15])
+    elif slug=="fork-sync":
+        t.assertTrue(d["opt_in_required"]);t.assertFalse(d["applied"]);t.assertFalse(d["native_effect"])
+        if name in ("diff","merge","review-unresolved"):
+            t.assertEqual(d["review_state"],"conflict-review-required")
+            t.assertEqual(d["conflicts"][0]["path"],"/parameters/param-size")
+            t.assertEqual(d["conflicts"][0]["local"]["value"],4)
+            t.assertEqual(d["conflicts"][0]["upstream"]["value"],3)
+        if name=="nonconflict":t.assertEqual(d["conflicts"],[])
+class TestCandidate(unittest.TestCase):
+    def test_repeat_deterministic(self):
+        q=next(iter(CASES.values()))["request"]
+        self.assertEqual(run(q,ports()),run(q,ports()))
+    def test_pin_drift(self):
+        q=next(iter(CASES.values()))["request"]
+        with patch.dict(C["pins"],{"library/upstream/index.json":"0"*64}):
+            d=run(q,ports());self.assertEqual(d["status"],"blocked");self.assertEqual(d["data"],{})
+    def test_wrong_correlation(self):
+        q=next(iter(CASES.values()))["request"];d=run(q,ports("forged-correlation"))
+        if C["slug"] in ("personal-view","reconciliation"):
+            self.assertTrue(d["data"]=={} or d["data"].get("groups")==[] or d["data"].get("claims")==[])
+        else:self.assertEqual(d["status"],"blocked")
+    def test_native_mode(self):
+        q=copy.deepcopy(next(iter(CASES.values()))["request"]);q["simulation_only"]=False
+        self.assertEqual(run(q,ports())["status"],"rejected")
+def make_test(name):
+    def test(self):
+        x=CASES[name];q=x["request"];result=run(q,ports(x["variant"]))
+        self.assertEqual(result["status"],x["status"],result)
+        self.assertEqual(result["request_id"],q["request_id"])
+        self.assertEqual(result,load("result-"+name+".json"))
+        assert_behavior(self,name,result)
+    return test
+for name in CASES:setattr(TestCandidate,"test_case_"+name.replace("-","_"),make_test(name))
+if __name__=="__main__":unittest.main()

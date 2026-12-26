@@ -4,7 +4,7 @@
   "version": "0.1.0",
   "status": "candidate_design_only",
   "title": "Plumber — The part on the quote has changed",
-  "description": "Role laboratory for workflow:W068. Design-time candidate only; original roles, decision evidence, patterns and authority remain with their owners. The plumber can identify which line changed during the visit and make that change visible before the customer decides.",
+  "description": "Fictional quote and return-appointment documentary coordination: record mismatch, consume a qualified team reference, validate supplier availability, compare quote revisions, require exact customer choice and book only after both confirmations.",
   "upstream_sha256": "b5185c6e79050a05210c9f7508c788d7708b186d7a8decb2b765a561a3228a8f",
   "source_refs": [
     "workflow:W068",
@@ -14,14 +14,18 @@
     "pattern:M07",
     "pattern:M10",
     "pattern:M37",
-    "pattern:M43"
+    "pattern:M43",
+    "workflow:W076",
+    "workflow:W060",
+    "workflow:W005",
+    "workflow:W050"
   ],
   "source_records": [],
   "models": [
     {
       "id": "capability",
       "title": "Plumber capability: The part on the quote has changed",
-      "summary": "Candidate local rehearsal boundary. The plumber can identify which line changed during the visit and make that change visible before the customer decides. The exercise covers the quote and appointment. Leave part selection and any repair decisions to the qualified service team.",
+      "summary": "Fictional quote and return-appointment documentary coordination: record mismatch, consume a qualified team reference, validate supplier availability, compare quote revisions, require exact customer choice and book only after both confirmations. The exercise covers the quote and appointment. Leave part selection and any repair decisions to the qualified service team.",
       "facets": {
         "spheres": [
           "professional",
@@ -31,13 +35,16 @@
           "team"
         ],
         "domains": [
-          "construction-records"
+          "service-quote",
+          "parts-documentation",
+          "appointment-coordination"
         ],
         "capabilities": [
           "coordinate",
           "verify",
-          "correct",
-          "follow"
+          "compare-revisions",
+          "request-acceptance",
+          "rebook"
         ]
       },
       "roles": [
@@ -52,14 +59,18 @@
           "id": "parts-coordinator",
           "title": "Parts coordinator",
           "workflow_refs": [
-            "workflow:W068"
+            "workflow:W068",
+            "workflow:W076",
+            "workflow:W060"
           ]
         },
         {
           "id": "customer",
           "title": "Customer",
           "workflow_refs": [
-            "workflow:W068"
+            "workflow:W068",
+            "workflow:W005",
+            "workflow:W050"
           ]
         }
       ],
@@ -71,41 +82,66 @@
         "pattern:M07",
         "pattern:M10",
         "pattern:M37",
-        "pattern:M43"
+        "pattern:M43",
+        "workflow:W076",
+        "workflow:W060",
+        "workflow:W005",
+        "workflow:W050"
       ],
       "dossiers": [
         {
-          "id": "intake",
-          "title": "Intake and context",
+          "id": "discrepancy",
+          "title": "Quote and slip discrepancy",
           "classification": "fictional",
-          "scope": "Original scenario only",
-          "question": "At a scheduled repair visit, the part reference on the supplier slip differs from the one the customer approved.",
+          "scope": "One visit; opaque part refs only, no technical selection.",
+          "question": "Which original accepted line and supplier slip differ? Who owns corrected part reference?",
           "source_refs": [
-            "workflow:W068"
+            "workflow:W068",
+            "pattern:M40",
+            "pattern:M38"
           ],
           "freshness": "not_applicable",
           "review_on": null
         },
         {
-          "id": "review",
-          "title": "Exception evidence",
+          "id": "availability",
+          "title": "Qualified reference and supplier availability",
           "classification": "fictional",
-          "scope": "Affected checkpoint only",
-          "question": "The supplier moves the delivery date — which reviewed evidence resolves this?",
+          "scope": "One exact part/quantity and current supplier confirmation; preserve superseded facts.",
+          "question": "Is the selected reference confirmed in full quantity on the proposed date? Is missing availability unknown rather than contradiction?",
           "source_refs": [
-            "workflow:W068"
+            "workflow:W068",
+            "pattern:M38",
+            "pattern:M43"
           ],
           "freshness": "not_applicable",
           "review_on": null
         },
         {
-          "id": "revision",
-          "title": "Correction candidate",
+          "id": "quote-choice",
+          "title": "Quote comparison and customer choice",
           "classification": "fictional",
-          "scope": "Separate correction scenario",
-          "question": "The provider revises the delivery schedule; hold dependent bookings for review.",
+          "scope": "One customer/project quote, fictional amounts and terms; no purchase or payment.",
+          "question": "Which exact revision, changed line, total and earliest date does customer accept? Has a choice been withdrawn?",
           "source_refs": [
-            "workflow:W068"
+            "workflow:W068",
+            "pattern:M18",
+            "pattern:M07"
+          ],
+          "freshness": "not_applicable",
+          "review_on": null
+        },
+        {
+          "id": "booking-audit",
+          "title": "Return slot and readback",
+          "classification": "fictional",
+          "scope": "One accepted quote, availability and appointment; proposal alone is not booking.",
+          "question": "Did any return booking occur before both confirmations, even if later cancelled? Does readback match latest quote/date?",
+          "source_refs": [
+            "workflow:W068",
+            "pattern:M10",
+            "pattern:M37",
+            "pattern:M43"
           ],
           "freshness": "not_applicable",
           "review_on": null
@@ -116,17 +152,17 @@
           "id": "original",
           "title": "The part on the quote has changed",
           "classification": "fictional_simulation",
-          "trigger": "Fictional source-pattern rehearsal: At a scheduled repair visit, the part reference on the supplier slip differs from the one the customer approved.",
-          "outcome": "Expected fictional finish: The customer accepts the revised quote and confirms a return visit tied to the corrected part reference. Measurement: Number of return appointments booked before both the revised quote and part availability are confirmed.",
+          "trigger": "Fictional: Scheduled household visit: supplier slip has a different reference from accepted Q1.",
+          "outcome": "Fictional: one return booking on day 6 after current full availability day 5 and customer acceptance of exact Q2 revision; zero prematurely booked appointments; no part selection or repair clearance.",
           "steps": [
             {
               "id": "step-01",
               "role": "plumber",
               "pattern_ref": "pattern:M40",
               "needs": [],
-              "action": "Fictional checkpoint: Record both part references and flag the original quote for review.",
-              "proof": "Candidate evidence: V8 discrepancy links the supplier slip to quote Q1",
-              "scope": "original-private-context"
+              "action": "Flag original Q1 and supplier slip mismatch on V8",
+              "proof": "Fictional V8-discrepancy in replay.json / original",
+              "scope": "household-a"
             },
             {
               "id": "step-02",
@@ -135,9 +171,9 @@
               "needs": [
                 "step-01"
               ],
-              "action": "Fictional checkpoint: Verify the service team’s corrected reference against the supplier confirmation.",
-              "proof": "Candidate evidence: Confirmed reference and earliest available date",
-              "scope": "original-private-context"
+              "action": "Verify opaque qualified-team part reference, confirmed full quantity and earliest available day.",
+              "proof": "Fictional V8-parts-review-r1; V8-parts-review-r2 in replay.json / original",
+              "scope": "household-a"
             },
             {
               "id": "step-03",
@@ -146,9 +182,9 @@
               "needs": [
                 "step-02"
               ],
-              "action": "Fictional checkpoint: Draft Q2 with the changed line, revised total and earliest return date.",
-              "proof": "Candidate evidence: Q2 comparison showing the change from Q1",
-              "scope": "original-private-context"
+              "action": "Compare quote-specific line, total and earliest return day, preserve prior revision.",
+              "proof": "Fictional V8-Q2-r1; V8-Q2-r2 in replay.json / original",
+              "scope": "household-a"
             },
             {
               "id": "step-04",
@@ -157,9 +193,9 @@
               "needs": [
                 "step-03"
               ],
-              "action": "Fictional checkpoint: Review the revised line and terms and record the choice to proceed with Q2.",
-              "proof": "Candidate evidence: Dated customer acceptance tied to Q2",
-              "scope": "original-private-context"
+              "action": "Record customer choice for exact quote bytes; obtain fresh acceptance of revised terms or timing.",
+              "proof": "Fictional V8-Q2-acceptance-r1; V8-Q2-acceptance-r2 in replay.json / original",
+              "scope": "household-a"
             },
             {
               "id": "step-05",
@@ -168,9 +204,9 @@
               "needs": [
                 "step-04"
               ],
-              "action": "Fictional checkpoint: Book a return slot after the confirmed availability date and send the Q2 link.",
-              "proof": "Candidate evidence: Return booking linked to the accepted quote and part",
-              "scope": "original-private-context"
+              "action": "Book only after current exact quote and full availability confirmed and proposed timing accepted.",
+              "proof": "Fictional V8-return-booking in replay.json / original",
+              "scope": "household-a"
             },
             {
               "id": "step-06",
@@ -179,34 +215,34 @@
               "needs": [
                 "step-05"
               ],
-              "action": "Fictional checkpoint: Read back the appointment date and the accepted quote number to the plumber.",
-              "proof": "Candidate evidence: Customer confirmation of one return visit under Q2",
-              "scope": "original-private-context"
+              "action": "Customer reads back exact accepted Q2 and visit date.",
+              "proof": "Fictional V8-customer-readback in replay.json / original",
+              "scope": "household-a"
             }
           ],
           "interruption": {
             "before": "step-05",
             "owner": "plumber",
-            "condition": "The supplier moves the delivery date",
-            "recovery": "Send the revised timing for fresh agreement and keep the return slot open until the customer replies.",
-            "proof": "Customer decision on the changed appointment window"
+            "condition": "Supplier moves the delivery date; revised timing must be accepted.",
+            "recovery": "Keep return slot unbooked; retain unaffected evidence; obtain current parts review, exact revised quote and customer decision on V8-window-offer before booking.",
+            "proof": "V8-Q2-acceptance-r2; V8-parts-review-r2; V8-return-booking"
           }
         },
         {
           "id": "transfer",
-          "title": "Transfer to fictional facilities purchasing desk",
+          "title": "Campus facilities — partial availability",
           "classification": "fictional_simulation",
-          "trigger": "A revised part reference differs from a quote; document the mismatch without installation advice.",
-          "outcome": "A reviewed local candidate addresses this trigger with an equivalent evidence route. Measurement: elapsed minutes from alternative report to reviewed candidate; original measure remains Number of return appointments booked before both the revised quote and part availability are confirmed.",
+          "trigger": "Fictional: An institutional maintenance order covers three identical opaque part references; supplier slip differs from accepted Q1.",
+          "outcome": "Fictional: one return booking on day 7 after current full availability day 6 and customer acceptance of exact Q2 revision; zero prematurely booked appointments; no part selection or repair clearance.",
           "steps": [
             {
               "id": "step-01",
               "role": "plumber",
               "pattern_ref": "pattern:M40",
               "needs": [],
-              "action": "Apply the analogous checkpoint in fictional facilities purchasing desk: Record both part references and flag the original quote for review.",
-              "proof": "Candidate evidence: V8 discrepancy links the supplier slip to quote Q1",
-              "scope": "alternate-private-context"
+              "action": "Flag original Q1 and supplier slip mismatch on CM12",
+              "proof": "Fictional CM12-discrepancy in replay.json / transfer",
+              "scope": "campus-maintenance-b"
             },
             {
               "id": "step-02",
@@ -215,9 +251,9 @@
               "needs": [
                 "step-01"
               ],
-              "action": "Apply the analogous checkpoint in fictional facilities purchasing desk: Verify the service team’s corrected reference against the supplier confirmation.",
-              "proof": "Candidate evidence: Confirmed reference and earliest available date",
-              "scope": "alternate-private-context"
+              "action": "Verify opaque qualified-team part reference, confirmed full quantity and earliest available day.",
+              "proof": "Fictional CM12-parts-review-r1; CM12-parts-review-r2 in replay.json / transfer",
+              "scope": "campus-maintenance-b"
             },
             {
               "id": "step-03",
@@ -226,9 +262,9 @@
               "needs": [
                 "step-02"
               ],
-              "action": "Apply the analogous checkpoint in fictional facilities purchasing desk: Draft Q2 with the changed line, revised total and earliest return date.",
-              "proof": "Candidate evidence: Q2 comparison showing the change from Q1",
-              "scope": "alternate-private-context"
+              "action": "Compare quote-specific line, total and earliest return day, preserve prior revision.",
+              "proof": "Fictional CM12-Q2-r1; CM12-Q2-r2 in replay.json / transfer",
+              "scope": "campus-maintenance-b"
             },
             {
               "id": "step-04",
@@ -237,9 +273,9 @@
               "needs": [
                 "step-03"
               ],
-              "action": "Apply the analogous checkpoint in fictional facilities purchasing desk: Review the revised line and terms and record the choice to proceed with Q2.",
-              "proof": "Candidate evidence: Dated customer acceptance tied to Q2",
-              "scope": "alternate-private-context"
+              "action": "Record customer choice for exact quote bytes; obtain fresh acceptance of revised terms or timing.",
+              "proof": "Fictional CM12-Q2-acceptance-r1; CM12-Q2-acceptance-r2 in replay.json / transfer",
+              "scope": "campus-maintenance-b"
             },
             {
               "id": "step-05",
@@ -248,9 +284,9 @@
               "needs": [
                 "step-04"
               ],
-              "action": "Apply the analogous checkpoint in fictional facilities purchasing desk: Book a return slot after the confirmed availability date and send the Q2 link. Adapt the source item to the alternative trigger.",
-              "proof": "Candidate evidence: Return booking linked to the accepted quote and part; explicit item and revision match required.",
-              "scope": "alternate-private-context"
+              "action": "Book only after current exact quote and full availability confirmed and proposed timing accepted.",
+              "proof": "Fictional CM12-return-booking in replay.json / transfer",
+              "scope": "campus-maintenance-b"
             },
             {
               "id": "step-06",
@@ -259,34 +295,34 @@
               "needs": [
                 "step-05"
               ],
-              "action": "Apply the analogous checkpoint in fictional facilities purchasing desk: Read back the appointment date and the accepted quote number to the plumber.",
-              "proof": "Candidate evidence: Customer confirmation of one return visit under Q2",
-              "scope": "alternate-private-context"
+              "action": "Customer reads back exact accepted Q2 and visit date.",
+              "proof": "Fictional CM12-customer-readback in replay.json / transfer",
+              "scope": "campus-maintenance-b"
             }
           ],
           "interruption": {
             "before": "step-05",
             "owner": "plumber",
-            "condition": "The alternative record is not yet attributable to the correct item and revision. A revised part reference differs from a quote; document the mismatch without installation advice.",
-            "recovery": "Adapt the source exception review to the alternate item: Send the revised timing for fresh agreement and keep the return slot open until the customer replies. Require a locally reviewed evidence reference, never an actual owner approval.",
-            "proof": "Alternate context review note identifying item, scope and version; Customer decision on the changed appointment window is the source analogy."
+            "condition": "Supplier revises availability to only one of three; complete quantity and new timing must be confirmed.",
+            "recovery": "Keep return slot unbooked; retain unaffected evidence; obtain current parts review, exact revised quote and customer decision on CM12-window-offer before booking.",
+            "proof": "CM12-Q2-acceptance-r2; CM12-parts-review-r2; CM12-return-booking"
           }
         },
         {
           "id": "correction",
-          "title": "Correction and evidence withdrawal",
+          "title": "Housing cooperative — quote withdrawal",
           "classification": "fictional_simulation",
-          "trigger": "The provider revises the delivery schedule; hold dependent bookings for review.",
-          "outcome": "Affected candidate remains held until the revised evidence is verified. Unaffected completed checkpoints are retained. Measure: blocked decisions before/after review and time to revised evidence; source: Number of return appointments booked before both the revised quote and part availability are confirmed.",
+          "trigger": "Fictional: A cooperative customer accepts a corrected reference but notices an unrelated charge on Q2 before booking.",
+          "outcome": "Fictional: one return booking on day 5 after current full availability day 4 and customer acceptance of exact Q2 revision; zero prematurely booked appointments; no part selection or repair clearance.",
           "steps": [
             {
               "id": "step-01",
               "role": "plumber",
               "pattern_ref": "pattern:M40",
               "needs": [],
-              "action": "Re-review only the affected checkpoint: Record both part references and flag the original quote for review.",
-              "proof": "Candidate evidence: V8 discrepancy links the supplier slip to quote Q1",
-              "scope": "correction-private-context"
+              "action": "Flag original Q1 and supplier slip mismatch on CO4",
+              "proof": "Fictional CO4-discrepancy in replay.json / correction",
+              "scope": "cooperative-c"
             },
             {
               "id": "step-02",
@@ -295,9 +331,9 @@
               "needs": [
                 "step-01"
               ],
-              "action": "Re-review only the affected checkpoint: Verify the service team’s corrected reference against the supplier confirmation.",
-              "proof": "Candidate evidence: Confirmed reference and earliest available date",
-              "scope": "correction-private-context"
+              "action": "Verify opaque qualified-team part reference, confirmed full quantity and earliest available day.",
+              "proof": "Fictional CO4-parts-review-r1; CO4-parts-review-r1 in replay.json / correction",
+              "scope": "cooperative-c"
             },
             {
               "id": "step-03",
@@ -306,9 +342,9 @@
               "needs": [
                 "step-02"
               ],
-              "action": "Re-review only the affected checkpoint: Draft Q2 with the changed line, revised total and earliest return date.",
-              "proof": "Candidate evidence: Q2 comparison showing the change from Q1",
-              "scope": "correction-private-context"
+              "action": "Compare quote-specific line, total and earliest return day, preserve prior revision.",
+              "proof": "Fictional CO4-Q2-r1; CO4-Q2-r2 in replay.json / correction",
+              "scope": "cooperative-c"
             },
             {
               "id": "step-04",
@@ -317,9 +353,9 @@
               "needs": [
                 "step-03"
               ],
-              "action": "Re-review only the affected checkpoint: Review the revised line and terms and record the choice to proceed with Q2.",
-              "proof": "Candidate evidence: Dated customer acceptance tied to Q2",
-              "scope": "correction-private-context"
+              "action": "Record customer choice for exact quote bytes; obtain fresh acceptance of revised terms or timing.",
+              "proof": "Fictional CO4-Q2-acceptance-r1; CO4-Q2-acceptance-r2 in replay.json / correction",
+              "scope": "cooperative-c"
             },
             {
               "id": "step-05",
@@ -328,9 +364,9 @@
               "needs": [
                 "step-04"
               ],
-              "action": "Re-review only the affected checkpoint: Book a return slot after the confirmed availability date and send the Q2 link. Verify revised evidence before proposing the next action.",
-              "proof": "Candidate evidence: Return booking linked to the accepted quote and part; explicit item and revision match required.",
-              "scope": "correction-private-context"
+              "action": "Book only after current exact quote and full availability confirmed and proposed timing accepted.",
+              "proof": "Fictional CO4-return-booking in replay.json / correction",
+              "scope": "cooperative-c"
             },
             {
               "id": "step-06",
@@ -339,17 +375,17 @@
               "needs": [
                 "step-05"
               ],
-              "action": "Re-review only the affected checkpoint: Read back the appointment date and the accepted quote number to the plumber.",
-              "proof": "Candidate evidence: Customer confirmation of one return visit under Q2",
-              "scope": "correction-private-context"
+              "action": "Customer reads back exact accepted Q2 and visit date.",
+              "proof": "Fictional CO4-customer-readback in replay.json / correction",
+              "scope": "cooperative-c"
             }
           ],
           "interruption": {
             "before": "step-05",
             "owner": "plumber",
-            "condition": "The provider revises the delivery schedule; hold dependent bookings for review.",
-            "recovery": "Do not use withdrawn or ambiguous material; preserve permitted history and seek a current, correctly scoped owner-review proposal. Source analogue: Send the revised timing for fresh agreement and keep the return slot open until the customer replies.",
-            "proof": "Fictional replacement evidence token, source version and review note; original evidence type: Customer decision on the changed appointment window"
+            "condition": "Customer withdraws Q2 acceptance and refuses unrelated charge; corrected quote requires fresh choice.",
+            "recovery": "Keep return slot unbooked; retain unaffected evidence; obtain current parts review, exact revised quote and customer decision on CO4-window-offer before booking.",
+            "proof": "CO4-Q2-acceptance-r2; CO4-parts-review-r1; CO4-return-booking"
           }
         }
       ]
@@ -377,7 +413,7 @@
     {
       "id": "review-context",
       "title": "Laboratory and separate review context",
-      "summary": "Independent local contexts with no native grant or shared private state.",
+      "summary": "Multi-role quote/appointment rehearsal plus separately scoped receipt review only.",
       "worlds": [
         {
           "key": "lab",
@@ -394,7 +430,7 @@
           "from": "review",
           "to": "lab",
           "type": "references",
-          "purpose": "Review may consume an owner-authorized publication receipt only; no private source access."
+          "purpose": "Owner-authorized minimal appointment receipt reference only; no quote, supplier or customer private record access."
         }
       ],
       "parameters": [

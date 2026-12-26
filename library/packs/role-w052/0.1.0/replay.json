@@ -75,97 +75,311 @@
   "success_measure": "Minutes the visitor waits for an authorized person to receive the prints.",
   "privacy_boundary": "Confirm the appointment privately. Keep staff schedules, absence reasons and storage locations out of the visitor’s receipt.",
   "initial": {
-    "scope": "fiction-a",
-    "completed": [],
-    "native_effect": false
+    "fictional": true,
+    "native_effect": false,
+    "note": "Independent scoped visit and appointment in every scenario; no real effect or grant."
   },
   "projection": {
-    "private": {
-      "source_note": "SYNTHETIC-PRIVATE-W052",
-      "restricted_receipt": "SYNTHETIC-OWNER-REVIEW-ONLY"
-    },
-    "allowed_candidate_fields": [
-      "case_ref",
-      "review_status"
+    "visitor_receipt_fields": [
+      "receipt_id",
+      "date",
+      "received_minute",
+      "received_count",
+      "returned_count",
+      "status"
     ],
-    "candidate": {
-      "case_ref": "FICTION-W052",
-      "review_status": "candidate only"
-    },
-    "public_release_authorized": false
+    "private_fields": [
+      "staff_schedule",
+      "absence_reason",
+      "storage_location",
+      "visitor_contact",
+      "appointment_reference",
+      "host_identity",
+      "alternate_identity",
+      "custody_ref",
+      "package_ids"
+    ],
+    "visitor_only": true,
+    "public_release_authorized": false,
+    "note": "Minimal receipt only; private curator notice and resolution proof are never returned by checker."
   },
   "scenarios": [
     {
       "scenario": "original",
-      "trigger": "Fictional source-pattern rehearsal: A visitor arrives to drop off exhibition prints and the curator is away from the office.",
-      "outcome": "Expected fictional finish: The visitor leaves with a handover receipt and the curator can locate the prints with the authorized alternate. Measurement: Minutes the visitor waits for an authorized person to receive the prints.",
+      "scope": "fiction-a",
+      "trigger": "A visitor brings three wrapped prints; the curator is away. Two are for the booked exhibition and one is labeled for another exhibition.",
+      "outcome": "Two matching prints are received by the permitted collections assistant; the other package is returned and a separate appointment agreed, the visitor receives a minimal dated receipt and the curator receives its exact internal custody reference.",
+      "initial": {
+        "fictional": true,
+        "scope": "fiction-a",
+        "visit_id": "fiction-a-visit",
+        "visitor_id": "fiction-a-visitor",
+        "appointment_id": "fiction-a-appointment",
+        "date": "2040-05-15",
+        "arrival_minute": 540,
+        "expected_exhibition": "fiction-a-exhibit",
+        "expected_count": 2,
+        "expected_host": "fiction-a-host",
+        "designated_alternate": "fiction-a-alternate-a",
+        "designated_backup": null,
+        "presented_inventory": [
+          {
+            "id": "fiction-a-package-1",
+            "kind": "wrapped-print",
+            "exhibition": "fiction-a-exhibit"
+          },
+          {
+            "id": "fiction-a-package-2",
+            "kind": "wrapped-print",
+            "exhibition": "fiction-a-exhibit"
+          },
+          {
+            "id": "fiction-a-package-3",
+            "kind": "wrapped-print",
+            "exhibition": "fiction-a-other-exhibit"
+          }
+        ],
+        "private": {
+          "staff_schedule": "FICTIONAL INTERNAL fiction-a rota",
+          "absence_reason": "FICTIONAL INTERNAL fiction-a absence detail",
+          "visitor_contact": "FICTIONAL INTERNAL fiction-a contact ref",
+          "appointment_reference": "fiction-a-appointment",
+          "storage_location": "FICTIONAL INTERNAL fiction-a shelf B",
+          "host_identity": "fiction-a-host",
+          "alternate_identity": "fiction-a-alternate-a"
+        },
+        "native_effect": false,
+        "expected_donor_reference": null
+      },
       "evidence": {
         "step-01": {
-          "token": "FIXTURE-W052-original-step-01",
+          "fictional": true,
           "scope": "fiction-a",
-          "version": "fixture-v1",
-          "claim": "Candidate evidence: Verified appointment for an exhibition drop-off",
-          "guard_reviewed": true,
-          "fictional": true
+          "visit_id": "fiction-a-visit",
+          "appointment_id": "fiction-a-appointment",
+          "actor": "Office receptionist",
+          "version": "1",
+          "payload": {
+            "appointment_id": "fiction-a-appointment",
+            "expected_exhibition": "fiction-a-exhibit",
+            "expected_count": 2,
+            "visitor_id": "fiction-a-visitor",
+            "match_private": true,
+            "guard_reviewed": true,
+            "minute": 541
+          }
         },
         "step-02": {
-          "token": "FIXTURE-W052-original-step-02",
+          "fictional": true,
           "scope": "fiction-a",
-          "version": "fixture-v1",
-          "claim": "Candidate evidence: Named alternate accepts the handover",
-          "guard_reviewed": true,
-          "fictional": true
+          "visit_id": "fiction-a-visit",
+          "appointment_id": "fiction-a-appointment",
+          "actor": "Office receptionist",
+          "version": "1",
+          "payload": {
+            "receiver": "fiction-a-alternate-a",
+            "accepted": true,
+            "policy": {
+              "fictional": true,
+              "scope": "fiction-a",
+              "appointment_id": "fiction-a-appointment",
+              "exhibition": "fiction-a-exhibit",
+              "principal": "fiction-a-alternate-a",
+              "action": "receive-prints",
+              "state": "permitted",
+              "reviewed": true,
+              "valid_from": 544,
+              "valid_until": 574,
+              "revision": "1"
+            },
+            "minute": 544
+          }
         },
         "step-03": {
-          "token": "FIXTURE-W052-original-step-03",
+          "fictional": true,
           "scope": "fiction-a",
-          "version": "fixture-v1",
-          "claim": "Candidate evidence: Visitor-confirmed package count",
-          "guard_reviewed": true,
-          "fictional": true
+          "visit_id": "fiction-a-visit",
+          "appointment_id": "fiction-a-appointment",
+          "actor": "Office receptionist",
+          "version": "1",
+          "payload": {
+            "inventory_version": "1",
+            "inventory": [
+              {
+                "id": "fiction-a-package-1",
+                "kind": "wrapped-print",
+                "exhibition": "fiction-a-exhibit"
+              },
+              {
+                "id": "fiction-a-package-2",
+                "kind": "wrapped-print",
+                "exhibition": "fiction-a-exhibit"
+              },
+              {
+                "id": "fiction-a-package-3",
+                "kind": "wrapped-print",
+                "exhibition": "fiction-a-other-exhibit"
+              }
+            ],
+            "visitor_confirmed": true,
+            "count": 3,
+            "minute": 546
+          }
         },
         "step-04": {
-          "token": "FIXTURE-W052-original-step-04",
+          "fictional": true,
           "scope": "fiction-a",
-          "version": "fixture-v1",
-          "claim": "Candidate evidence: Dated receipt and internal custody reference",
-          "guard_reviewed": true,
-          "fictional": true
+          "visit_id": "fiction-a-visit",
+          "appointment_id": "fiction-a-appointment",
+          "actor": "Collections assistant",
+          "version": "1",
+          "payload": {
+            "inventory_version": "2",
+            "custody": {
+              "ref": "fiction-a-custody-v1",
+              "scope": "fiction-a",
+              "appointment_id": "fiction-a-appointment",
+              "visit_id": "fiction-a-visit",
+              "exhibition": "fiction-a-exhibit",
+              "package_ids": [
+                "fiction-a-package-1",
+                "fiction-a-package-2"
+              ],
+              "count": 2,
+              "receiver": "fiction-a-alternate-a",
+              "received_minute": 553,
+              "date": "2040-05-15",
+              "storage_location": "FICTIONAL INTERNAL fiction-a shelf B",
+              "signed_fixture": true
+            },
+            "visitor_count_confirmed": true,
+            "guard_reviewed": true
+          }
         },
         "step-05": {
-          "token": "FIXTURE-W052-original-step-05",
+          "fictional": true,
           "scope": "fiction-a",
-          "version": "fixture-v1",
-          "claim": "Candidate evidence: Visitor copy issued and internal notice delivered",
-          "guard_reviewed": true,
-          "fictional": true
+          "visit_id": "fiction-a-visit",
+          "appointment_id": "fiction-a-appointment",
+          "actor": "Office receptionist",
+          "version": "1",
+          "payload": {
+            "visitor_receipt": {
+              "receipt_id": "fiction-a-receipt",
+              "date": "2040-05-15",
+              "received_minute": 553,
+              "received_count": 2,
+              "returned_count": 1,
+              "status": "received"
+            },
+            "visitor_copy_issued": true,
+            "visitor_recipient": {
+              "scope": "fiction-a",
+              "visit_id": "fiction-a-visit",
+              "visitor_id": "fiction-a-visitor",
+              "reviewed": true,
+              "revoked": false,
+              "fictional": true
+            },
+            "internal_notice": {
+              "scope": "fiction-a",
+              "recipient": "fiction-a-host",
+              "appointment_id": "fiction-a-appointment",
+              "custody_ref": "fiction-a-custody-v1",
+              "received_count": 2,
+              "delivered_fixture": true
+            },
+            "curator_resolution_fixture": {
+              "scope": "fiction-a",
+              "viewer": "fiction-a-host",
+              "custody_ref": "fiction-a-custody-v1",
+              "exact_package_ids": [
+                "fiction-a-package-1",
+                "fiction-a-package-2"
+              ],
+              "reviewed": true,
+              "revoked": false,
+              "fictional": true
+            },
+            "guard_reviewed": true,
+            "minute": 555
+          }
         }
       },
       "interruption": {
         "before": "step-04",
-        "owner": "collections-assistant",
-        "condition": "One package is for another exhibition",
-        "recovery": "Return the other package to the visitor and agree on a separate appointment for it.",
-        "proof": "Corrected list for this exhibition only",
+        "kind": "wrong-exhibition",
+        "hold_minute": 548,
         "recovery_evidence": {
-          "token": "FIXTURE-W052-original-RECOVERY",
+          "fictional": true,
           "scope": "fiction-a",
-          "version": "fixture-v2",
-          "claim": "Corrected list for this exhibition only",
-          "reviewed": true,
-          "fictional": true
+          "visit_id": "fiction-a-visit",
+          "appointment_id": "fiction-a-appointment",
+          "actor": "Collections assistant",
+          "version": "2",
+          "payload": {
+            "previous_inventory_version": "1",
+            "corrected_inventory_version": "2",
+            "corrected_inventory": [
+              {
+                "id": "fiction-a-package-1",
+                "kind": "wrapped-print",
+                "exhibition": "fiction-a-exhibit"
+              },
+              {
+                "id": "fiction-a-package-2",
+                "kind": "wrapped-print",
+                "exhibition": "fiction-a-exhibit"
+              }
+            ],
+            "visitor_confirmed": true,
+            "returned_package_ids": [
+              "fiction-a-package-3"
+            ],
+            "return_acknowledged": true,
+            "separate_appointment": {
+              "appointment_id": "fiction-a-separate-appointment",
+              "exhibition": "fiction-a-other-exhibit",
+              "package_ids": [
+                "fiction-a-package-3"
+              ],
+              "agreed_by_visitor": true,
+              "date": "2040-05-20",
+              "scope": "fiction-a"
+            },
+            "label_evidence": null,
+            "receiver": "fiction-a-alternate-a",
+            "policy": {
+              "fictional": true,
+              "scope": "fiction-a",
+              "appointment_id": "fiction-a-appointment",
+              "exhibition": "fiction-a-exhibit",
+              "principal": "fiction-a-alternate-a",
+              "action": "receive-prints",
+              "state": "permitted",
+              "reviewed": true,
+              "valid_from": 544,
+              "valid_until": 574,
+              "revision": "1"
+            },
+            "minute": 551,
+            "reviewed": true,
+            "replacement_acceptance": null
+          }
         }
       },
       "expected_before_recovery": {
+        "completed": [
+          "step-01",
+          "step-02",
+          "step-03"
+        ],
         "blocked": [
           "step-04",
           "step-05"
         ],
-        "retained": [
-          "step-01",
-          "step-02",
-          "step-03"
-        ]
+        "wait_minutes": null,
+        "elapsed_until_hold": 8
       },
       "expected_after_recovery": {
         "completed": [
@@ -175,86 +389,282 @@
           "step-04",
           "step-05"
         ],
-        "native_effect": false
-      },
-      "expected_negative_cases": [
-        "wrong_scope",
-        "missing_guard_evidence",
-        "missing_recovery",
-        "stale_version"
-      ]
+        "blocked": [],
+        "wait_minutes": 13,
+        "visitor_receipt": {
+          "receipt_id": "fiction-a-receipt",
+          "date": "2040-05-15",
+          "received_minute": 553,
+          "received_count": 2,
+          "returned_count": 1,
+          "status": "received"
+        },
+        "accepted_count": 2,
+        "returned_count": 1,
+        "host_reference_resolved": true
+      }
     },
     {
       "scenario": "transfer",
-      "trigger": "A visitor appointment has no host and packages lack matched exhibit references.",
-      "outcome": "A reviewed local candidate addresses this trigger with an equivalent evidence route. Measurement: elapsed minutes from alternative report to reviewed candidate; original measure remains Minutes the visitor waits for an authorized person to receive the prints.",
+      "scope": "fiction-b",
+      "trigger": "A volunteer donor arrives with two wrapped historical reproduction prints for an archive exhibit; the archivist is unavailable, and the second package label cannot be attributed to the booked exhibit from the desk inventory.",
+      "outcome": "The alternate receives both prints only after a fictional donor reference confirms the unreadable label and the visitor confirms the revised list; an archive host receives the scoped custody reference.",
+      "initial": {
+        "fictional": true,
+        "scope": "fiction-b",
+        "visit_id": "fiction-b-visit",
+        "visitor_id": "fiction-b-visitor",
+        "appointment_id": "fiction-b-appointment",
+        "date": "2040-05-16",
+        "arrival_minute": 600,
+        "expected_exhibition": "fiction-b-exhibit",
+        "expected_count": 2,
+        "expected_host": "fiction-b-host",
+        "designated_alternate": "fiction-b-alternate-a",
+        "designated_backup": null,
+        "presented_inventory": [
+          {
+            "id": "fiction-b-package-1",
+            "kind": "wrapped-reproduction",
+            "exhibition": "fiction-b-exhibit"
+          },
+          {
+            "id": "fiction-b-package-2",
+            "kind": "wrapped-reproduction",
+            "exhibition": null
+          }
+        ],
+        "private": {
+          "staff_schedule": "FICTIONAL INTERNAL fiction-b rota",
+          "absence_reason": "FICTIONAL INTERNAL fiction-b absence detail",
+          "visitor_contact": "FICTIONAL INTERNAL fiction-b contact ref",
+          "appointment_reference": "fiction-b-appointment",
+          "storage_location": "FICTIONAL INTERNAL fiction-b shelf B",
+          "host_identity": "fiction-b-host",
+          "alternate_identity": "fiction-b-alternate-a"
+        },
+        "native_effect": false,
+        "expected_donor_reference": "fiction-b-donor-ref"
+      },
       "evidence": {
         "step-01": {
-          "token": "FIXTURE-W052-transfer-step-01",
-          "scope": "fiction-a",
-          "version": "fixture-v1",
-          "claim": "Candidate evidence: Verified appointment for an exhibition drop-off",
-          "guard_reviewed": true,
-          "fictional": true
+          "fictional": true,
+          "scope": "fiction-b",
+          "visit_id": "fiction-b-visit",
+          "appointment_id": "fiction-b-appointment",
+          "actor": "Office receptionist",
+          "version": "1",
+          "payload": {
+            "appointment_id": "fiction-b-appointment",
+            "expected_exhibition": "fiction-b-exhibit",
+            "expected_count": 2,
+            "visitor_id": "fiction-b-visitor",
+            "match_private": true,
+            "guard_reviewed": true,
+            "minute": 601
+          }
         },
         "step-02": {
-          "token": "FIXTURE-W052-transfer-step-02",
-          "scope": "fiction-a",
-          "version": "fixture-v1",
-          "claim": "Candidate evidence: Named alternate accepts the handover",
-          "guard_reviewed": true,
-          "fictional": true
+          "fictional": true,
+          "scope": "fiction-b",
+          "visit_id": "fiction-b-visit",
+          "appointment_id": "fiction-b-appointment",
+          "actor": "Office receptionist",
+          "version": "1",
+          "payload": {
+            "receiver": "fiction-b-alternate-a",
+            "accepted": true,
+            "policy": {
+              "fictional": true,
+              "scope": "fiction-b",
+              "appointment_id": "fiction-b-appointment",
+              "exhibition": "fiction-b-exhibit",
+              "principal": "fiction-b-alternate-a",
+              "action": "receive-prints",
+              "state": "permitted",
+              "reviewed": true,
+              "valid_from": 603,
+              "valid_until": 633,
+              "revision": "1"
+            },
+            "minute": 603
+          }
         },
         "step-03": {
-          "token": "FIXTURE-W052-transfer-step-03",
-          "scope": "fiction-a",
-          "version": "fixture-v1",
-          "claim": "Candidate evidence: Visitor-confirmed package count",
-          "guard_reviewed": true,
-          "fictional": true
+          "fictional": true,
+          "scope": "fiction-b",
+          "visit_id": "fiction-b-visit",
+          "appointment_id": "fiction-b-appointment",
+          "actor": "Office receptionist",
+          "version": "1",
+          "payload": {
+            "inventory_version": "1",
+            "inventory": [
+              {
+                "id": "fiction-b-package-1",
+                "kind": "wrapped-reproduction",
+                "exhibition": "fiction-b-exhibit"
+              },
+              {
+                "id": "fiction-b-package-2",
+                "kind": "wrapped-reproduction",
+                "exhibition": null
+              }
+            ],
+            "visitor_confirmed": true,
+            "count": 2,
+            "minute": 605
+          }
         },
         "step-04": {
-          "token": "FIXTURE-W052-transfer-step-04",
-          "scope": "fiction-a",
-          "version": "fixture-v1",
-          "claim": "Candidate evidence: Dated receipt and internal custody reference; explicit item and revision match required.",
-          "guard_reviewed": true,
-          "fictional": true
+          "fictional": true,
+          "scope": "fiction-b",
+          "visit_id": "fiction-b-visit",
+          "appointment_id": "fiction-b-appointment",
+          "actor": "Collections assistant",
+          "version": "1",
+          "payload": {
+            "inventory_version": "2",
+            "custody": {
+              "ref": "fiction-b-custody-v1",
+              "scope": "fiction-b",
+              "appointment_id": "fiction-b-appointment",
+              "visit_id": "fiction-b-visit",
+              "exhibition": "fiction-b-exhibit",
+              "package_ids": [
+                "fiction-b-package-1",
+                "fiction-b-package-2"
+              ],
+              "count": 2,
+              "receiver": "fiction-b-alternate-a",
+              "received_minute": 612,
+              "date": "2040-05-16",
+              "storage_location": "FICTIONAL INTERNAL fiction-b shelf B",
+              "signed_fixture": true
+            },
+            "visitor_count_confirmed": true,
+            "guard_reviewed": true
+          }
         },
         "step-05": {
-          "token": "FIXTURE-W052-transfer-step-05",
-          "scope": "fiction-a",
-          "version": "fixture-v1",
-          "claim": "Candidate evidence: Visitor copy issued and internal notice delivered",
-          "guard_reviewed": true,
-          "fictional": true
+          "fictional": true,
+          "scope": "fiction-b",
+          "visit_id": "fiction-b-visit",
+          "appointment_id": "fiction-b-appointment",
+          "actor": "Office receptionist",
+          "version": "1",
+          "payload": {
+            "visitor_receipt": {
+              "receipt_id": "fiction-b-receipt",
+              "date": "2040-05-16",
+              "received_minute": 612,
+              "received_count": 2,
+              "returned_count": 0,
+              "status": "received"
+            },
+            "visitor_copy_issued": true,
+            "visitor_recipient": {
+              "scope": "fiction-b",
+              "visit_id": "fiction-b-visit",
+              "visitor_id": "fiction-b-visitor",
+              "reviewed": true,
+              "revoked": false,
+              "fictional": true
+            },
+            "internal_notice": {
+              "scope": "fiction-b",
+              "recipient": "fiction-b-host",
+              "appointment_id": "fiction-b-appointment",
+              "custody_ref": "fiction-b-custody-v1",
+              "received_count": 2,
+              "delivered_fixture": true
+            },
+            "curator_resolution_fixture": {
+              "scope": "fiction-b",
+              "viewer": "fiction-b-host",
+              "custody_ref": "fiction-b-custody-v1",
+              "exact_package_ids": [
+                "fiction-b-package-1",
+                "fiction-b-package-2"
+              ],
+              "reviewed": true,
+              "revoked": false,
+              "fictional": true
+            },
+            "guard_reviewed": true,
+            "minute": 614
+          }
         }
       },
       "interruption": {
         "before": "step-04",
-        "owner": "collections-assistant",
-        "condition": "The alternative record is not yet attributable to the correct item and revision. A visitor appointment has no host and packages lack matched exhibit references.",
-        "recovery": "Adapt the source exception review to the alternate item: Return the other package to the visitor and agree on a separate appointment for it. Require a locally reviewed evidence reference, never an actual owner approval.",
-        "proof": "Alternate context review note identifying item, scope and version; Corrected list for this exhibition only is the source analogy.",
+        "kind": "unreadable-label",
+        "hold_minute": 607,
         "recovery_evidence": {
-          "token": "FIXTURE-W052-transfer-RECOVERY",
-          "scope": "fiction-a",
-          "version": "fixture-v2",
-          "claim": "Alternate context review note identifying item, scope and version; Corrected list for this exhibition only is the source analogy.",
-          "reviewed": true,
-          "fictional": true
+          "fictional": true,
+          "scope": "fiction-b",
+          "visit_id": "fiction-b-visit",
+          "appointment_id": "fiction-b-appointment",
+          "actor": "Collections assistant",
+          "version": "2",
+          "payload": {
+            "previous_inventory_version": "1",
+            "corrected_inventory_version": "2",
+            "corrected_inventory": [
+              {
+                "id": "fiction-b-package-1",
+                "kind": "wrapped-reproduction",
+                "exhibition": "fiction-b-exhibit"
+              },
+              {
+                "id": "fiction-b-package-2",
+                "kind": "wrapped-reproduction",
+                "exhibition": "fiction-b-exhibit"
+              }
+            ],
+            "visitor_confirmed": true,
+            "returned_package_ids": [],
+            "return_acknowledged": false,
+            "separate_appointment": null,
+            "label_evidence": {
+              "package_id": "fiction-b-package-2",
+              "previous_exhibition": null,
+              "confirmed_exhibition": "fiction-b-exhibit",
+              "donor_reference": "fiction-b-donor-ref",
+              "visitor_confirmed": true
+            },
+            "receiver": "fiction-b-alternate-a",
+            "policy": {
+              "fictional": true,
+              "scope": "fiction-b",
+              "appointment_id": "fiction-b-appointment",
+              "exhibition": "fiction-b-exhibit",
+              "principal": "fiction-b-alternate-a",
+              "action": "receive-prints",
+              "state": "permitted",
+              "reviewed": true,
+              "valid_from": 603,
+              "valid_until": 633,
+              "revision": "1"
+            },
+            "minute": 610,
+            "reviewed": true,
+            "replacement_acceptance": null
+          }
         }
       },
       "expected_before_recovery": {
+        "completed": [
+          "step-01",
+          "step-02",
+          "step-03"
+        ],
         "blocked": [
           "step-04",
           "step-05"
         ],
-        "retained": [
-          "step-01",
-          "step-02",
-          "step-03"
-        ]
+        "wait_minutes": null,
+        "elapsed_until_hold": 7
       },
       "expected_after_recovery": {
         "completed": [
@@ -264,86 +674,291 @@
           "step-04",
           "step-05"
         ],
-        "native_effect": false
-      },
-      "expected_negative_cases": [
-        "wrong_scope",
-        "missing_guard_evidence",
-        "missing_recovery",
-        "stale_version"
-      ]
+        "blocked": [],
+        "wait_minutes": 12,
+        "visitor_receipt": {
+          "receipt_id": "fiction-b-receipt",
+          "date": "2040-05-16",
+          "received_minute": 612,
+          "received_count": 2,
+          "returned_count": 0,
+          "status": "received"
+        },
+        "accepted_count": 2,
+        "returned_count": 0,
+        "host_reference_resolved": true
+      }
     },
     {
       "scenario": "correction",
-      "trigger": "One parcel is destined elsewhere; isolate that item instead of sending all parcels to the same host.",
-      "outcome": "Affected candidate remains held until the revised evidence is verified. Unaffected completed checkpoints are retained. Measure: blocked decisions before/after review and time to revised evidence; source: Minutes the visitor waits for an authorized person to receive the prints.",
+      "scope": "fiction-c",
+      "trigger": "The exhibition coordinator is away. The first designated alternate accepts a two-print delivery, but their fixture authorization is withdrawn after the visitor confirms the package count and before any transfer.",
+      "outcome": "No print is transferred to the withdrawn alternate. The explicit owner-designated backup accepts under fresh fixture evidence, the same two prints are received and a minimal visitor copy and exact internal notice follow.",
+      "initial": {
+        "fictional": true,
+        "scope": "fiction-c",
+        "visit_id": "fiction-c-visit",
+        "visitor_id": "fiction-c-visitor",
+        "appointment_id": "fiction-c-appointment",
+        "date": "2040-05-17",
+        "arrival_minute": 780,
+        "expected_exhibition": "fiction-c-exhibit",
+        "expected_count": 2,
+        "expected_host": "fiction-c-host",
+        "designated_alternate": "fiction-c-alternate-a",
+        "designated_backup": "fiction-c-alternate-b",
+        "presented_inventory": [
+          {
+            "id": "fiction-c-package-1",
+            "kind": "wrapped-study-print",
+            "exhibition": "fiction-c-exhibit"
+          },
+          {
+            "id": "fiction-c-package-2",
+            "kind": "wrapped-study-print",
+            "exhibition": "fiction-c-exhibit"
+          }
+        ],
+        "private": {
+          "staff_schedule": "FICTIONAL INTERNAL fiction-c rota",
+          "absence_reason": "FICTIONAL INTERNAL fiction-c absence detail",
+          "visitor_contact": "FICTIONAL INTERNAL fiction-c contact ref",
+          "appointment_reference": "fiction-c-appointment",
+          "storage_location": "FICTIONAL INTERNAL fiction-c shelf B",
+          "host_identity": "fiction-c-host",
+          "alternate_identity": "fiction-c-alternate-a"
+        },
+        "native_effect": false,
+        "expected_donor_reference": null
+      },
       "evidence": {
         "step-01": {
-          "token": "FIXTURE-W052-correction-step-01",
-          "scope": "fiction-a",
-          "version": "fixture-v1",
-          "claim": "Candidate evidence: Verified appointment for an exhibition drop-off",
-          "guard_reviewed": true,
-          "fictional": true
+          "fictional": true,
+          "scope": "fiction-c",
+          "visit_id": "fiction-c-visit",
+          "appointment_id": "fiction-c-appointment",
+          "actor": "Office receptionist",
+          "version": "1",
+          "payload": {
+            "appointment_id": "fiction-c-appointment",
+            "expected_exhibition": "fiction-c-exhibit",
+            "expected_count": 2,
+            "visitor_id": "fiction-c-visitor",
+            "match_private": true,
+            "guard_reviewed": true,
+            "minute": 781
+          }
         },
         "step-02": {
-          "token": "FIXTURE-W052-correction-step-02",
-          "scope": "fiction-a",
-          "version": "fixture-v1",
-          "claim": "Candidate evidence: Named alternate accepts the handover",
-          "guard_reviewed": true,
-          "fictional": true
+          "fictional": true,
+          "scope": "fiction-c",
+          "visit_id": "fiction-c-visit",
+          "appointment_id": "fiction-c-appointment",
+          "actor": "Office receptionist",
+          "version": "1",
+          "payload": {
+            "receiver": "fiction-c-alternate-a",
+            "accepted": true,
+            "policy": {
+              "fictional": true,
+              "scope": "fiction-c",
+              "appointment_id": "fiction-c-appointment",
+              "exhibition": "fiction-c-exhibit",
+              "principal": "fiction-c-alternate-a",
+              "action": "receive-prints",
+              "state": "permitted",
+              "reviewed": true,
+              "valid_from": 783,
+              "valid_until": 813,
+              "revision": "1"
+            },
+            "minute": 783
+          }
         },
         "step-03": {
-          "token": "FIXTURE-W052-correction-step-03",
-          "scope": "fiction-a",
-          "version": "fixture-v1",
-          "claim": "Candidate evidence: Visitor-confirmed package count",
-          "guard_reviewed": true,
-          "fictional": true
+          "fictional": true,
+          "scope": "fiction-c",
+          "visit_id": "fiction-c-visit",
+          "appointment_id": "fiction-c-appointment",
+          "actor": "Office receptionist",
+          "version": "1",
+          "payload": {
+            "inventory_version": "1",
+            "inventory": [
+              {
+                "id": "fiction-c-package-1",
+                "kind": "wrapped-study-print",
+                "exhibition": "fiction-c-exhibit"
+              },
+              {
+                "id": "fiction-c-package-2",
+                "kind": "wrapped-study-print",
+                "exhibition": "fiction-c-exhibit"
+              }
+            ],
+            "visitor_confirmed": true,
+            "count": 2,
+            "minute": 786
+          }
         },
         "step-04": {
-          "token": "FIXTURE-W052-correction-step-04",
-          "scope": "fiction-a",
-          "version": "fixture-v1",
-          "claim": "Candidate evidence: Dated receipt and internal custody reference; explicit item and revision match required.",
-          "guard_reviewed": true,
-          "fictional": true
+          "fictional": true,
+          "scope": "fiction-c",
+          "visit_id": "fiction-c-visit",
+          "appointment_id": "fiction-c-appointment",
+          "actor": "Collections assistant",
+          "version": "1",
+          "payload": {
+            "inventory_version": "2",
+            "custody": {
+              "ref": "fiction-c-custody-v1",
+              "scope": "fiction-c",
+              "appointment_id": "fiction-c-appointment",
+              "visit_id": "fiction-c-visit",
+              "exhibition": "fiction-c-exhibit",
+              "package_ids": [
+                "fiction-c-package-1",
+                "fiction-c-package-2"
+              ],
+              "count": 2,
+              "receiver": "fiction-c-alternate-b",
+              "received_minute": 795,
+              "date": "2040-05-17",
+              "storage_location": "FICTIONAL INTERNAL fiction-c shelf B",
+              "signed_fixture": true
+            },
+            "visitor_count_confirmed": true,
+            "guard_reviewed": true
+          }
         },
         "step-05": {
-          "token": "FIXTURE-W052-correction-step-05",
-          "scope": "fiction-a",
-          "version": "fixture-v1",
-          "claim": "Candidate evidence: Visitor copy issued and internal notice delivered",
-          "guard_reviewed": true,
-          "fictional": true
+          "fictional": true,
+          "scope": "fiction-c",
+          "visit_id": "fiction-c-visit",
+          "appointment_id": "fiction-c-appointment",
+          "actor": "Office receptionist",
+          "version": "1",
+          "payload": {
+            "visitor_receipt": {
+              "receipt_id": "fiction-c-receipt",
+              "date": "2040-05-17",
+              "received_minute": 795,
+              "received_count": 2,
+              "returned_count": 0,
+              "status": "received"
+            },
+            "visitor_copy_issued": true,
+            "visitor_recipient": {
+              "scope": "fiction-c",
+              "visit_id": "fiction-c-visit",
+              "visitor_id": "fiction-c-visitor",
+              "reviewed": true,
+              "revoked": false,
+              "fictional": true
+            },
+            "internal_notice": {
+              "scope": "fiction-c",
+              "recipient": "fiction-c-host",
+              "appointment_id": "fiction-c-appointment",
+              "custody_ref": "fiction-c-custody-v1",
+              "received_count": 2,
+              "delivered_fixture": true
+            },
+            "curator_resolution_fixture": {
+              "scope": "fiction-c",
+              "viewer": "fiction-c-host",
+              "custody_ref": "fiction-c-custody-v1",
+              "exact_package_ids": [
+                "fiction-c-package-1",
+                "fiction-c-package-2"
+              ],
+              "reviewed": true,
+              "revoked": false,
+              "fictional": true
+            },
+            "guard_reviewed": true,
+            "minute": 798
+          }
         }
       },
       "interruption": {
         "before": "step-04",
-        "owner": "collections-assistant",
-        "condition": "One parcel is destined elsewhere; isolate that item instead of sending all parcels to the same host.",
-        "recovery": "Do not use withdrawn or ambiguous material; preserve permitted history and seek a current, correctly scoped owner-review proposal. Source analogue: Return the other package to the visitor and agree on a separate appointment for it.",
-        "proof": "Fictional replacement evidence token, source version and review note; original evidence type: Corrected list for this exhibition only",
+        "kind": "alternate-withdrawn",
+        "hold_minute": 787,
         "recovery_evidence": {
-          "token": "FIXTURE-W052-correction-RECOVERY",
-          "scope": "fiction-a",
-          "version": "fixture-v2",
-          "claim": "Fictional replacement evidence token, source version and review note; original evidence type: Corrected list for this exhibition only",
-          "reviewed": true,
-          "fictional": true
+          "fictional": true,
+          "scope": "fiction-c",
+          "visit_id": "fiction-c-visit",
+          "appointment_id": "fiction-c-appointment",
+          "actor": "Collections assistant",
+          "version": "2",
+          "payload": {
+            "previous_inventory_version": "1",
+            "corrected_inventory_version": "2",
+            "corrected_inventory": [
+              {
+                "id": "fiction-c-package-1",
+                "kind": "wrapped-study-print",
+                "exhibition": "fiction-c-exhibit"
+              },
+              {
+                "id": "fiction-c-package-2",
+                "kind": "wrapped-study-print",
+                "exhibition": "fiction-c-exhibit"
+              }
+            ],
+            "visitor_confirmed": true,
+            "returned_package_ids": [],
+            "return_acknowledged": false,
+            "separate_appointment": null,
+            "label_evidence": null,
+            "receiver": "fiction-c-alternate-b",
+            "policy": {
+              "fictional": true,
+              "scope": "fiction-c",
+              "appointment_id": "fiction-c-appointment",
+              "exhibition": "fiction-c-exhibit",
+              "principal": "fiction-c-alternate-b",
+              "action": "receive-prints",
+              "state": "permitted",
+              "reviewed": true,
+              "valid_from": 792,
+              "valid_until": 822,
+              "revision": "2"
+            },
+            "minute": 792,
+            "reviewed": true,
+            "replacement_acceptance": {
+              "prior_receiver": "fiction-c-alternate-a",
+              "prior_revoked": true,
+              "new_receiver": "fiction-c-alternate-b",
+              "designated_by_owner_fixture": true,
+              "accepted": true,
+              "minute": 792
+            }
+          }
+        },
+        "withdrawal": {
+          "scope": "fiction-c",
+          "appointment_id": "fiction-c-appointment",
+          "principal": "fiction-c-alternate-a",
+          "withdrawn_at": 787,
+          "revision": "1",
+          "reviewed": true
         }
       },
       "expected_before_recovery": {
+        "completed": [
+          "step-01",
+          "step-02",
+          "step-03"
+        ],
         "blocked": [
           "step-04",
           "step-05"
         ],
-        "retained": [
-          "step-01",
-          "step-02",
-          "step-03"
-        ]
+        "wait_minutes": null,
+        "elapsed_until_hold": 7
       },
       "expected_after_recovery": {
         "completed": [
@@ -353,14 +968,20 @@
           "step-04",
           "step-05"
         ],
-        "native_effect": false
-      },
-      "expected_negative_cases": [
-        "wrong_scope",
-        "missing_guard_evidence",
-        "missing_recovery",
-        "stale_version"
-      ]
+        "blocked": [],
+        "wait_minutes": 15,
+        "visitor_receipt": {
+          "receipt_id": "fiction-c-receipt",
+          "date": "2040-05-17",
+          "received_minute": 795,
+          "received_count": 2,
+          "returned_count": 0,
+          "status": "received"
+        },
+        "accepted_count": 2,
+        "returned_count": 0,
+        "host_reference_resolved": true
+      }
     }
   ]
 }

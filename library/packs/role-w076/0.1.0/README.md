@@ -1,55 +1,93 @@
-# W076: The blank line on packing slip B24
+# W076 — The blank line on packing slip B24
 
-**Assignment R076 | role-w076@0.1.0 | Candidate design only**
+R076 | role-w076@0.1.0 | candidate_design_only | English | entirely fictional
 
-## Capability and roles
-The clerk can keep a packing slip useful while one line is open and catch a room mix-up before dispatch. The role lab supports a bounded collaboration, not a native World per role. All participants are fictional. Each actor proposes or supplies checkpoint evidence; any real approval belongs to the designated owner.
+## Capability and collaborator coverage
 
-- **Shipping and receiving clerk** (shipping-and-receiving-clerk): checkpoint proposals: Gather the room list, packing records and release status under the library order.; List 16 packed tables for the hall and seven for the mezzanine. Leave line 17 open.; Add 17, match every tag to its room and assign both groups to the one booking.; Obtain the library’s signed counts by room and verify tag 17 on the mezzanine list.. Receives prerequisite evidence for D02, D05, D06. Source references: workflow:W076. No role title confers owner permissions.
-- **Library coordinator** (library-coordinator): checkpoint proposals: Confirm one dock appointment for both rooms against the complete order.. Receives prerequisite evidence for D03. Source references: workflow:W076. No role title confers owner permissions.
-- **Quality inspector** (quality-inspector): checkpoint proposals: Check the signed reinspection result and send the release for tag 17 to shipping.. Receives prerequisite evidence for D04. Source references: workflow:W076, workflow:W080. No role title confers owner permissions.
+The clerk can keep an order's packing slip useful even when one line is open and catch a room mix-up before delivery receipt. This model joins a room plan, packing evidence, one complete booking, exact quality clearance, a final slip and a signed room-specific receipt. It never releases goods, runs an inspection, controls shipping, mutates inventory, makes a booking or grants rights in an owner system.
 
-## Source-to-local coverage
-Native references identify the source graph, not native operations implemented here. Checkpoint labels and proof descriptions refer to the source pattern only.
-
-| Decision | Pattern | Actor | Local step | Guard review | Source prerequisites |
-|---|---|---|---|---|---|
-| D01 | M09 | Shipping and receiving clerk | step-01 | False; normal fixture evidence still required | none |
-| D02 | M22 | Shipping and receiving clerk | step-02 | Requires fictional review evidence; not permission | D01 |
-| D03 | M10 | Library coordinator | step-03 | False; normal fixture evidence still required | D01 |
-| D04 | M35 | Quality inspector | step-04 | Requires fictional review evidence; not permission | D01 |
-| D05 | M23 | Shipping and receiving clerk | step-05 | Requires fictional review evidence; not permission | D02, D03, D04 |
-| D06 | M53 | Shipping and receiving clerk | step-06 | Requires fictional review evidence; not permission | D05 |
-
-Original exception before D06 (step-06), pattern M42, owner Shipping and receiving clerk: A hall label appears on table 17. Recovery: Replace the wrong label and repeat both room counts with the library coordinator before signing. Proof: Corrected label for 17 matches the mezzanine entry.
-
-Source success measure: **Number of missing, repeated or misrouted tags when the 24 entries are checked by room.** No numeric result is asserted from simulation.
-
-## Rehearsal matrix
-
-| Scenario | Trigger | Expected checkpoint result |
+| Local role | Native source and mapping | Receives, sees, proposes, accepts and hands off in this lab |
 |---|---|---|
-| Original | The library expects 24 tables in one delivery. The shop can pack 23 while table 17 awaits its release. | A signed receipt accounts for tags 01–16 in the main hall and 17–24 on the mezzanine, including table 17. |
-| Alternative context | A packing slip lacks one display-table reference; reconcile receipt and label. | Evidence reviewed specifically for the alternate organization, not inherited from the original. |
-| Correction/refusal | A label belongs to another room; hold the affected entry and preserve other verified receipt lines. | Hold the affected route, keep independent evidence, require revised source version and scoped recovery before local completion. |
+| shipping-and-receiving-clerk | W076 focal actor D01/D02/D05/D06 and M42 interruption | Sees plan, physical tag and packing status; records draft gap, receives exact clearance from quality and complete appointment from coordinator, proposes final slip only when all tags clear, owns label correction, obtains and reconciles recipient's signed counts; no quality clearance or recipient signature on their behalf. |
+| library-coordinator | W076 exact D03 actor; also source interruption's receiving collaborator | Supplies room plan for fictional order, confirms one dock appointment for both rooms, confirms fresh counts by room and signs fictional receipt; receives cleared assignments, never shop repair photos. In the theatre variant the role is analogous recipient coordinator, not a verified native theatre role or appointment authority. |
+| quality-inspector | W076 exact D04 actor; W080 exact focal role in a separate quality workflow, no live mandate inferred | Checks dated, signed fictional reinspection, ties release to order, plan and held tag, sends the exact release to shipping and retains repair evidence at shop. Not the clerk or recipient. |
 
-`replay.json` contains explicit fictional per-step evidence tokens and scope/version checks, interruption, retained/checkpoint-blocking expectations and final expected state. The alternative context replaces the subject but uses the same source graph as a pattern analogy, not a new verified workflow. The correction case uses explicit missing or withdrawn evidence; the original source exception is not silently discarded.
+Role references are verified archive members, not app identities or owner-issued grants. The W080 reference is an analogous source workflow, not a native dependency. A role lab groups collaborators and work boundaries, not a separate native World for every role.
 
-To inspect native-source examples, authorized developers may open the supplied kOA-Workflow source's standalone Workflow Studio, select 100 roles, then W076, Brief and Rehearse the interruption. That native exercise is not executed here, and this pack offers no adapter. To check this pack locally: `python library/packs/role-w076/0.1.0/check_replay.py`, then `python -m orkestra preview library/packs/role-w076/0.1.0/composition.json` and `python -m orkestra assembly library/packs/role-w076/0.1.0/assembly.json`.
+## Source-to-local decision coverage
 
-## Model and recipe matrix
-| Model | Recipe | World keys | Boundary |
+Source archive: `kOA-Workflow_Code_snapshot.zip / data/roles/W076.json`; SHA-256 `dbc2e942fa0fdab4b8ff7f1ffde82dc36ad4f5ae848e9f086662a0bbec08b92f`. The native ID mapping in replay.json preserves actor, source place, pattern, actual prerequisites and guard flags. Local step identifiers remain independent of native IDs. The variants reuse the graph as design analogy, not native conversion.
+
+| Decision | Pattern | Actor | Local proof (replay.json, scenarios[*].evidence) | Source guard / prerequisites |
+|---|---|---|---|---|
+| D01 | M09 | Shipping and receiving clerk | step-01: 24 scoped assigned tags under B24 and plan B, 23 packed, one open quality release | false; none |
+| D02 | M22 | Shipping and receiving clerk | step-02: draft revision 1, hall 01–16, mezzanine 18–24 packed, line 17 open | true; D01 |
+| D03 | M10 | Library coordinator | step-03: one confirmed booking for all 24 tags including 17, both rooms, 08:00–09:00 | false; D01 |
+| D04 | M35 | Quality inspector | step-04: signed fictional reinspection and exact release for tag 17/B24/plan B, acknowledged by shipping | true; D01 |
+| D05 | M23 | Shipping and receiving clerk | step-05: final revision 2, every assigned tag exactly once, same booking; linked draft, booking, release, plan | true; D02, D03, D04 |
+| D06 | M53 | Shipping and receiving clerk | step-06: receipt signed by coordinator after both corrected counts; all 24 tags in expected rooms, 17 mezzanine | true; D05 |
+
+A source guard is not a real authorization. The checker requires local scoped evidence for every step, even the false guard steps; true guard flags are recorded and checked. D02, D03 and D04 are independent siblings: if quality release is missing, retain the draft and booking but block D05 and D06. Original source exception before D06, M42, clerk: hall label appears on table 17. Preserve original conflicting printed label and unsigned receipt, replace label and repeat both room counts with coordinator before signing. Proof: corrected 17 matches mezzanine. Independent D01–D05 evidence remains complete; the final slip is a record of the cleared planned assignment, not proof that printed labels or receipt are already correct.
+
+## Fully populated fictional rehearsals
+
+**Source success measure: Number of missing, repeated or misrouted tags when the 24 entries are checked by room.**
+
+Local metric: count the distinct expected tag IDs involved in any of these categories (union; not double-counted if one ID has multiple defects). Unknown identities or foreign order/plan/scope produce invalid evidence instead of an apparent low metric. The alternate context uses the same measure for its own expected set size; source wording remains unchanged. These are computed fixture results, not live KPIs.
+
+| Scenario | Trigger, source concern and proof | Before recovery | After recovery |
 |---|---|---|---|
-| capability | focused | lab (default) | Multi-actor local work context |
-| capability | review-context | lab (default), review | Independent contexts using the same reusable model; candidate reference to authorized publication receipt only. |
+| original | Fictional Alder Library/shop B24, 24 tables, 17 open. Quality release to exact plan B. Printed 17 incorrectly says main hall. | 1 misrouted tag; 17/7 physical label counts, receipt blocked | Correct 17; coordinator repeats both room lists; 16 main hall, 8 mezzanine. 0 discrepant IDs, receipt signed in fixture. |
+| community | Fictional Cedar Theatre Cooperative CT12, 12 display stands, 09 open, two spaces stage/store-room. Local tag 09 also exists on independent CT13 with a different plan and room. | 1 misrouted tag, independent CT13 not used; no signed receipt | Correct 09 within CT12; 8 stage, 4 store-room, 0 discrepant IDs, one booking, CT13 unchanged. |
+| correction | Fictional Birch Reading Pavilion BP24, 24 tables, 17 open. Printed 04 and 17 have swapped room labels after clearance. Aggregate label counts still equal 16 and 8. | 2 misrouted tags despite apparently correct room totals; receipt blocked | Replace both affected label IDs; recount both room lists; 16 reading hall, 8 upper gallery with correct exact identities, 0 discrepancies. |
 
-All recipes carry organization, territory and language parameters. The second assembly fixture reuses the model in an independent fictional organization. No cross-Universe read, permission inheritance, native import or actual publication is proposed. A useful future combination is a reviewed role pack for an exact collaborating workflow (where reference matches); such reuse remains proposed.
+Each fixture has initial expected assignments, held tag, step data with scope/order/plan and authorized-in-fixture actor, guard markers, draft packed/open rows, exact booking, signed reinspection and release, final slip with digest linkage, interruption with unverified receipt, original and replacement labels, repeat counts and signed receipt. Only the exact record set for the current scope/order/plan is considered. The source route is exercised; fictional signers and consent booleans are not identities or cryptographic signatures. Three shop-private synthetic PNG repair cards stand in for a private photo reference; none depicts a real repair, physical product, inspection or safety judgment.
 
-## Privacy and scope
-Source-specific boundary: **Keep the slip in draft until all 24 tags are cleared. Share room assignments with the library and keep repair photos at the shop.** The only data projected by the local checker is a fictional case reference and review state; all domain details remain private fixture evidence. The named allowed projection is a demonstration, not real authority to publish. Real editions must map permitted fields to owner policy and review before a publication receipt; no source permission is inferred from roles or translated labels.
+## Reproduce and inspect
 
-## Owner references and reuse
-Kontexte frame `colis-egare` is an existing frame ID in the catalogue's pinned index. Candidate analogy only, not a mission created or adopted by the owner.
-Selected bindings: koa-workflow.role-rehearsal; kontexte.mission-frames; orgo.operational-work. The domain handoff is required for owner-native use but remains unresolved; references never imply grants. Source evidence dates are capture dates, not live status. Omitted alternatives: Orgo-Worlds (orgo-worlds.operational-simulation): no direct dependency required for local rehearsal; owner contract unresolved.; KeyFlow (keyflow.parameter-forms): no direct dependency required for local rehearsal; owner contract unresolved..
+From repository root:
 
-See REVIEW.md for exact source pins, tests, and qualification gaps.
+```sh
+python library/packs/role-w076/0.1.0/check_replay.py
+python library/packs/role-w076/0.1.0/check_evidence.py /path/to/expanded-SmartDump.zip
+python -m orkestra preview library/packs/role-w076/0.1.0/composition.json
+python -m orkestra assembly library/packs/role-w076/0.1.0/assembly.json
+```
+
+Read replay-result.json for observed pre/post results and negative cases. Inspect original D02 state draft with open line 17. D04 accepts only an exact signed reinspection/clearance for that order/plan/tag. The historical draft is not changed to a final slip by a booking alone. D05 pins the separate proofs; before D06 examine observed_labels and unsigned_receipt; after recovery compare original and corrected label records plus both coordinator-confirmed recounts and signed receipt. Compare correction fixture's matching totals with the explicit misrouted tag set. The negative examples exercise release absence, wrong scope/order/plan, incomplete booking, premature finalization, duplicate final tags, corrupted evidence, missing recount, early signature and both cleared assignment and receipt projection denial. A missing or repeated tag cannot be repaired just by changing a room label.
+
+For authorized source inspection, consult kOA-Workflow docs/roles.md. Open the supplied local kOA-Workflow-Studio.html, choose **100 roles**, select W076, then **Brief** and **Rehearse the interruption**. Inspect the original decision route and R1 exception checkpoint in native tooling only if qualified. No native exercise or import was executed; the included Python script is a reviewer-invoked, read-only test of fixed fictional artifacts, not an executor or app runtime. Local hashes establish consistency, not provenance or authority.
+
+## Model and scope recipes
+
+| Model | Recipe | World keys | Purpose |
+|---|---|---|---|
+| capability | focused | lab (default) | Local multi-actor order documentation/rehearsal |
+| capability | review-context | lab (default), recipient | Separate candidate shop and receiving contexts; a typed reference to an owner-approved cleared room list or receipt only |
+
+Recipes have organization, territory and language parameters and use only this pack's model. composition.json selects focused for Alder Library/shop. assembly.json selects the focused and fuller recipes in independently scoped fictional Alder and Cedar contexts (both exact pack and overlay digests); data is not shared by model reuse, language or relationship.
+
+In an actual environment, manufacturing/inventory, quality review and shipping may share an organization context where the owner permits it; the receiving institution may retain its own calendar and receipt context. All handoffs need scoped identity, exact order/plan/tag/booking, an authorized minimal projection and receipt. A cross-Universe reference is design only; no native relation, shared business record, grant or synchronization. Candidate combinations: W075 warehouse material handler (exact label count and exception), W080 quality inspector (reinspection/release analogy), W071 driver and W074 dispatcher (appointment and transport analogies). They are verified source IDs, not sibling runtime dependencies or pack admission claims.
+
+## Privacy and publication boundary
+
+**Keep the slip in draft until all 24 tags are cleared. Share room assignments with the library and keep repair photos at the shop.**
+
+| Classification | Fields and audience |
+|---|---|
+| Shop private | Repair photo/card, repair observations, reinspection detail, private packing records, provisional draft, original label history, private signer or signature details. Only scoped owner-authorized staff; no receiving/public projection. |
+| Fictional receiving-coordinator projections | After D05: order_id, booking_id, room_assignments (tag and room only), slip_status; exact cleared-slip digest, explicit same-scope approval and coordinator acknowledgment. After D06: order_id, booking_id, room_assignments, room_counts, receipt_status; separate exact final-slip and signed receipt hashes and approval/audience. No real entitlement. |
+| Public fields authorized | None. No public publication, disclosure or native release authorized. |
+| Unresolved | Actual inspection conclusions, receipt authenticity, wearer/signatory identity authority, shipment or inventory status; absent evidence stays unavailable, not a contradiction. |
+
+The room-assignment handoff is a design proposal. A separately approved fictional receiving projection after D05 provides the cleared plan (including tag 17) even when the wrong physical label holds the receipt at D06. A separate approval after D06 permits the signed-receipt summary. Neither is a release of repair evidence. Denied, foreign or stale scope/approval blocks the corresponding projection while preserving independent valid work; a draft never projects. Real sharing requires owner-authorized contracts. The four dossiers are fictional/not_applicable questions, no public claims or source rights established.
+
+## Owner references and selected bindings
+
+- **Required reference** koa-workflow.role-rehearsal, docs/roles.md: verified W/M source graph and rehearsal guidance; no competing Workflow Studio.
+- **Optional reference** kontexte.mission-frames, docs/banque-worlds/INDEX_TRAMES_EXISTANTES.md: archived frame `colis-egare` is a tracking/accounting analogy only; not the B24 mission, native adoption or replacement mission bank.
+- **Required handoff proposal** orgo.operational-work, README.md: exact proposal for owner review of order-related work, release and receipt. Depends on workflow reference. Orgo Work owns canonical Case/Task state and lifecycle; native library calendar/receipt authority remains with its actual owner (source points to Konnaxion), no exact adopted interface, permissions or receipts established. No direct owner writes or invented adapters.
+- **Omitted Orgo-Worlds** orgo-worlds.operational-simulation: fixture-only scenario reference; unnecessary for this local rehearsal. Actual activation/IdP/task authority not established.
+- **Omitted KeyFlow** keyflow.parameter-forms: a future scoped form preview might help draft/receipt data collection, but local JSON is enough here; no general form engine, native version/profile, publication or owner grant is established. Owner's later local candidate Web evidence is not deployment proof.
+
+All five assignment owner references have verified catalogue source evidence; none has an adopted connection in the capture index. No DaaT, IK, global permission, live network or owner-native activation. Owner authority, data access, exact supported operations and qualification remain separate. See REVIEW.md, validation/evidence.json and REVISION.json.

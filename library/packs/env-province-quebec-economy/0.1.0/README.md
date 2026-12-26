@@ -1,33 +1,44 @@
 # E020 — Quebec economy and workforce
 
-Workforce and industry support, economic evidence, programme coordination and public accountability. Local fictional composition base, not deployed software or a statement of institutional authority.
+Design-only reusable work base: workforce/training, industry demand, economic evidence and programme accountability. All rehearsal data are fictional. The pack does not make actual programme, employment, political or financial decisions, individual recommendations, grants or publications.
 
-## Scope and reuse
-Primary work scope: economic-series-a. Each model is a distinct data/work boundary within a candidate assembly; participating roles have proposed responsibilities only, subject to local owner permission checks. A second organization/territory uses a separate scope even when selecting the same recipe. Role IDs are never grants. Existing apps own their source records and lifecycle; OrKestra owns recipe metadata, design plans and references.
+## Model boundaries and proposed responsibilities
 
-| Model ID | Dossier/work record | Role analogies | Proposed owner | Local scope |
-|---|---|---|---|---|
-| workforce-and-training | training programme | W009, W020, W032 | ekole.learning-workspace | economic-series-a/workforce-and-training |
-| industry-support | industry request | W050, W056 | konnaxion.civic-context | economic-series-a/industry-support |
-| economic-evidence | economic method card | W094, W096 | skope.source-discovery | economic-series-a/economic-evidence |
-| programme-tracking | programme report | W031, W054 | konnaxion.civic-context | economic-series-a/programme-tracking |
+| Model | Roles | Owner-local records and acceptance |
+|---|---|---|
+| workforce-and-training | W009 raises scoped request; W020 reviews criteria; W032 voices an aggregate question | Training provider owns records and delegate policy; Ekole owns local learning state where adopted. W032 has no learner access. Only reviewed accepted aggregates are proposed for transfer. |
+| industry-support | W050 describes demand; W056 checks consent, duplicates and receipt | Employer/support institution owns request and restricted commercial/personnel records. Orgo may coordinate cases after owner adoption. No entitlement, grant, evaluation or hiring outcome. |
+| economic-evidence | W094 recomputes; W096 checks method and reconciles | Statistical owner retains source and methodology; Skope proposes acquisition, Katalyse may return reviewed candidate evidence from authorized context. No native scan, authoritative source copy or factual adjudication. |
+| programme-tracking | W031 coordinates proposed report; W054 reconciles evidence and correction | Programme institution owns reporting evidence and editorial authority, Konnaxion owns civic state in its scope, Orgo owns operational task state where adopted. Neither role grants actual office authority. |
 
-## Recipes
-- Lean starter: workforce-and-training + industry-support; default workforce-and-training, bounded entry and review.
-- Full environment: workforce-and-training + industry-support + economic-evidence + programme-tracking; default workforce-and-training; typed references carry proposed scoped version references, not data.
-- Variant: independent organization/territory B uses the lean recipe; configure actual mandates, scope, language and owner policy separately. Assembly fixture selects A/full and B/lean. The French parameter is a locale request, not a translated dataset.
+case-alpha represents fictional economic-series-a; case-beta is a separate organization, territory, owner instance, members and policies. Private training records, commercial details, source-private group keys and individual guidance never leave their owners. A denied request exposes neither source identifiers, counts, versions nor existence metadata. Local diagnostic reasons in fixture results are intended for the authorized fictional reviewer, not public output. Cross-Universe reads require a future explicitly authorized versioned publication reference, never a native edge or shared data.
 
-## End-to-end fictional scenario
-A public figure is revised due to an updated dataset; source version and method are visible; no individualized financial guidance.
+## Recipes and scenario map
 
-Entry: candidate revision r2 in economic-series-a with r1 historical baseline. Input: figure 42 in dataset v1 corrected to 39 in v2 with method recorded.
-Each model scopes its relevant artifact, records evidence and checks source identity in parallel, reviews evidence and acknowledges exact scoped revision. The next owner may consume at most a proposed candidate receipt, not private data. Expected candidate projection after scope/version match and explicit simulated review: **aggregate 39, exact fictional definition and version**.
-Measure: one accepted or held receipt per affected model, zero unaccepted native effects, no restricted field in any proposed cross-context handoff. Scope and revision explicit.
+- Lean starter: workforce-and-training + industry-support; default workforce-and-training. Compare needs and training scope without sharing records or inferring eligibility. An independent small training consortium may start here with separate policy, organization, territory and requested locale.
+- Full environment: includes all four models. Training aggregate and industry contextual reference remain separate; only reviewed evidence is proposed for report correction. Default workforce-and-training. The typed planning prerequisite and publication proposal do not grant access or effects.
+- Variant: case-beta uses lean starter with French locale parameter; no translated facts or automatic membership across contexts.
 
-Exception: v1 withdrawn from current view but preserved historically. Affected review stays held until independently reviewed correction; unrelated evidence unchanged and history retained. Private owner-local: individual training records. No publication or transfer authorized. The rehearsal fixture specifies receipt references and expected positive/negative cases, not an executed native replay.
+| Model | W analogies | Local pattern sequence | Scenario |
+|---|---|---|---|
+| workforce-and-training | W009, W020, W032 | M03, M57, M14, M01, M58, M26 | Training capacity and consent |
+| industry-support | W050, W056 | M08, M07, M38, M14, M32, M26 | Industry support request triage |
+| economic-evidence | W094, W096 | M38, M42, M22, M23, M32, M26 | Recompute and reconcile aggregate |
+| programme-tracking | W031, W054 | M09, M38, M24, M33, M35, M51 | Accountability correction and publication review |
+
+## Mandatory rehearsal — aggregate correction
+
+1. Entry: a fictional version v1 for period fictional-P1 counts three pre-aggregated groups: 14 + 13 + 15 = 42 eligible completed training places. It is not an economic statistic for Quebec. Training owner checks the corrected completion count and permits only the aggregate; W032 can ask a public question, not inspect records.
+2. Industry task checks duplicate demand and permission in a separate context. Its signal is contextual; demand count is never added to completed training places.
+3. Version v2 corrects a duplicate: 14 + 13 + 12 = 39, delta -3. Analyst verifies exact dataset bytes/digest, period, unit, source revision, scope and count-sum/1 method. Sources and method card are visible in the allowlisted candidate projection; accepted training receipt and independent analyst review must match v2.
+4. Programme owner checks evidence receipt and editorial reviewer/recipient acceptance; prior v1 cannot serve the current projection. On denied or withdrawn source, suppress output. With matching current fictional review, candidate report shows 39, previous 42, difference -3, source version/digest, period, unit, method and superseded version. No publication authorization or native effect.
+5. A further v3 corrects count to 38; requires fresh review, permission and recipient acceptance, not inherited v2 approval. Old historical versions remain owner-local where permitted.
+6. The fictional disclosure limit of 10 per contributing group is a demonstration guard only, not a real privacy threshold or statistical standard. Any actual release requires appropriate disclosure and methodology review (including differencing, small cells, sampling uncertainty and rights).
+
+Three exact fictional datasets and 24 replay cases/results are provided; inspect rehearsal.json, rehearsal-results.json and dataset-v*.json. Tests evaluate the authored local decision table outside the data-only pack, not any native owner process. The fictional computation never uses real figures or actual Labour Force Survey methods.
 
 ## Role and pattern mapping
-Native source IDs are consulted as analogies. Local scenarios use M03 scope, M38 source verification, M22 documentation, M33 second review and M26 acknowledgement. These are fresh local design scenarios, not verbatim native workflow runs.
+Native source IDs are consulted as analogies. Local scenarios select M patterns individually as mapped below. Source IDs are design analogies, never native grants. These are fresh local design scenarios, not verbatim native workflow runs.
 
 | Model | Source role | Source locator | Observed native decision/pattern IDs | Mapping |
 |---|---|---|---|---|
@@ -43,42 +54,44 @@ Native source IDs are consulted as analogies. Local scenarios use M03 scope, M38
 
 World/dossier references: legacy:canada-quebec-public-debates-2026, dossier:tech_sovereignty, dossier:wealth_inequality. Kontexte frames and source Worlds are candidate reuse, not installed dependencies. Role labs R009, R020, R031, R032, R050, R054, R056, R094, R096 may be considered after I001, never assumed now.
 
-## Binding matrix
-| Model | Binding | Need | Mode | Capability |
-|---|---|---|---|---|
-| workforce-and-training | workforce-and-training-patterns | required | reference | koa-workflow.role-rehearsal |
-| workforce-and-training | workforce-and-training-frames | optional | reference | kontexte.mission-frames |
-| workforce-and-training | workforce-and-training-owner | required | handoff_proposal | ekole.learning-workspace |
-| workforce-and-training | workforce-and-training-optional | optional | handoff_proposal | konnaxion.civic-context |
-| industry-support | industry-support-patterns | required | reference | koa-workflow.role-rehearsal |
-| industry-support | industry-support-frames | optional | reference | kontexte.mission-frames |
-| industry-support | industry-support-owner | optional | handoff_proposal | konnaxion.civic-context |
-| economic-evidence | economic-evidence-patterns | required | reference | koa-workflow.role-rehearsal |
-| economic-evidence | economic-evidence-frames | optional | reference | kontexte.mission-frames |
-| economic-evidence | economic-evidence-owner | optional | handoff_proposal | skope.source-discovery |
-| programme-tracking | programme-tracking-patterns | required | reference | koa-workflow.role-rehearsal |
-| programme-tracking | programme-tracking-frames | optional | reference | kontexte.mission-frames |
-| programme-tracking | programme-tracking-owner | optional | handoff_proposal | konnaxion.civic-context |
 
-All owner handoff proposals unresolved; no endpoint, actual data access, adopted contract or native receipt inferred. Proposed receipt fields are owner identity, scoped immutable revision, operation, separate consent/policy decision, correlation. Native contract must be owner-qualified.
+## Model-to-capability binding matrix
 
-| Capability | Evidence pointer | SHA-256 | Boundary |
-|---|---|---|---|
-| koa-workflow.role-rehearsal | kOA-Workflow_Code_snapshot.zip / docs/roles.md | d9202a2399cee3ee74df639880ccfba90d6239adf88bff2cb89463c8dce5f1d6 | Native decision/pattern IDs; do not recreate Workflow Studio. |
-| kontexte.mission-frames | Kontexte_Code_snapshot.zip / docs/banque-worlds/INDEX_TRAMES_EXISTANTES.md | 71cb9588dabbc226e8e08899d2cd74816e88ddfaa27e11eccc2d430de9966854 | Reference existing frames; no replacement mission bank. |
-| kontexte.mission-frames | Kontexte_Code_snapshot.zip / docs/ekole-orgo/03_FRAME_UNIVERSEL_ROLES_ET_MISSIONS.md | e0196cccf2d8c219afe11af1208be8a7ce87c8f1c5514d91b11c5e2a87624da9 | Reference existing frames; no replacement mission bank. |
-| konnaxion.civic-context | Konnaxion_Code_snapshot.zip / README.md | a0638151b1ae8073e6ebccc16b0edad2e3eeb94b1255e961b4d62587423b966a | No finalized civic decision or native state write. |
-| orgo.operational-work | Orgo_Code_snapshot.zip / README.md | 43b5050baa59d0a1068a43843bfa0e7e5065eded22b2158d142739ab37cc80cc | Orgo owns case/task/effect; no direct state write. |
-| katalyse.research-return | Katalyse_Code_snapshot.zip / README.md | 7b700aadb5272e4606faafdadd00976236c9c6e479cf6add775d7a5d5be6175a | Authorized context and reviewed candidate return; Keen Konnect authority retained. |
-| skope.source-discovery | Skope_Code_snapshot.zip / README.md | 93cda79cda277b98fd5ba1bf075b91f914bcbd5a370113e8edad565d2a7b605d | Source acquisition candidates only; no unsanctioned scans. |
-| ekole.learning-workspace | Ekole_Code_snapshot.zip / docs/ECOSYSTEME.md | ddabc8aa6489615dce22c132b208a82eb78bfa8633d9b78393712429843863c0 | Neutral pedagogical engine; owner local learning state. |
+| Model | Binding | Need | Mode | Capability | Exact locator |
+|---|---|---|---|---|---|
+| workforce-and-training | workforce-and-training-patterns | required | reference | koa-workflow.role-rehearsal | docs/roles.md |
+| workforce-and-training | workforce-and-training-frames | optional | reference | kontexte.mission-frames | docs/banque-worlds/INDEX_TRAMES_EXISTANTES.md |
+| workforce-and-training | workforce-and-training-owner | required | handoff_proposal | ekole.learning-workspace | docs/ECOSYSTEME.md |
+| workforce-and-training | workforce-and-training-optional | optional | handoff_proposal | konnaxion.civic-context | README.md |
+| industry-support | industry-support-patterns | required | reference | koa-workflow.role-rehearsal | docs/roles.md |
+| industry-support | industry-support-frames | optional | reference | kontexte.mission-frames | docs/banque-worlds/INDEX_TRAMES_EXISTANTES.md |
+| industry-support | industry-support-owner | optional | handoff_proposal | konnaxion.civic-context | README.md |
+| economic-evidence | economic-evidence-patterns | required | reference | koa-workflow.role-rehearsal | docs/roles.md |
+| economic-evidence | economic-evidence-frames | optional | reference | kontexte.mission-frames | docs/banque-worlds/INDEX_TRAMES_EXISTANTES.md |
+| economic-evidence | economic-evidence-owner | optional | handoff_proposal | skope.source-discovery | README.md |
+| programme-tracking | programme-tracking-patterns | required | reference | koa-workflow.role-rehearsal | docs/roles.md |
+| programme-tracking | programme-tracking-frames | optional | reference | kontexte.mission-frames | docs/banque-worlds/INDEX_TRAMES_EXISTANTES.md |
+| programme-tracking | programme-tracking-owner | required | handoff_proposal | konnaxion.civic-context | README.md |
+| workforce-and-training | workforce-and-training-orgo | optional | handoff_proposal | orgo.operational-work | README.md |
+| industry-support | industry-support-orgo | required | handoff_proposal | orgo.operational-work | README.md |
+| economic-evidence | economic-evidence-katalyse | required | handoff_proposal | katalyse.research-return | README.md |
+| programme-tracking | programme-tracking-orgo | optional | handoff_proposal | orgo.operational-work | README.md |
+| programme-tracking | programme-tracking-katalyse | optional | reference | katalyse.research-return | README.md |
 
-## Provenance and rights
-Fictional inputs and receipt expectations. Source hashes verify identity, not rights or current factual accuracy. Actual mandates, responsible office, policy, data definitions, source freshness/issuer, retention and access require context-specific owner review. No current primary-source candidate added.
+All handoff proposals unresolved. Required owner paths block planning; optional discovery, coordination and civic support remain separately unavailable. Katalyse's stable core return loop requires authorized context and reviewed structured candidate return; Keen Konnect retains authority. Skope discovery is not persistent custody or semantic identity. Source evidence handoff documents preserve separate custody; exact scope/mode adoption by relevant owners is not established. Ekole learning state is local; course/pack owners retain content rights. Kontexte frame reuse and Workflow pattern mapping are analogies only. Orgo owns task lifecycle and local policy; Konnaxion owns civic decisions, and target IK profiles require separate qualification. No endpoints or credentials proposed. Future receipt expectations: source and receiver instance, exact scope and source revision/digest, period/unit/method, action, purpose, authorized audience, separate policy decision and expiry, review and accepting owner, correlation and withdrawal/replacement reference. Native contract versions and actual permissions remain required.
 
-## Reproduction
-From repository root:
-    python -m orkestra preview library/packs/env-province-quebec-economy/0.1.0/composition-request.json
-    python -m orkestra assembly library/packs/env-province-quebec-economy/0.1.0/assembly-request.json
+## Public-source candidate dossier map
 
-Inspect no native effect, no native import, independently scoped plans and both required and optional unresolved owner paths. Review.md describes results and limits.
+Four actual official sources were inspected on 2026-12-24. Next suggested owner review 2027-01-24. Each source is reference-only; no public figures or copied text inserted into the simulation. Where exact publication day is not established, closed schema uses null and source-evidence.json records verified report-year/month or coverage. Actual applicability, revised release, field meanings, statistical quality, methodology, confidentiality, rights and competent owner must be reviewed. Legacy tech_sovereignty and wealth_inequality references are archival analogies only, never factual or current political claims.
+
+| Candidate | Exact source | Date/coverage and applicability |
+|---|---|---|
+| quebec-labour-october | https://statistique.quebec.ca/fr/produit/publication/resultats-enquete-population-active-quebec-octobre-2026 | Reference week 2026-10-11 to 2026-10-17; no legal effective date. Observed dated release. Survey estimates are not participant counts; confirm revision, sampling limitations and territorial scope. |
+| industry-annual-report | https://cdn-contenu.quebec.ca/cdn-contenu/adm/min/economie/publications-adm/rapport-annuel-de-gestion/RA-rapport_annuel_MEIE_25-26.pdf | Report period 2025-04-01 to 2026-03-31; legal deposit 2026; transmittal December 2026; exact publication day not evidenced. All rights reserved. Historical issuer accountability; verify applicable programmes and revisions separately. |
+| lfs-revision-method | https://www150.statcan.gc.ca/n1/pub/71f0031x/71f0031x2025001-eng.htm | Methodological update for January 2025 release. Federal source relevant to Quebec survey estimates; verify subsequent revisions and comparability. Not the fictional count method. |
+| employment-annual-report | https://cdn-contenu.quebec.ca/cdn-contenu/adm/min/emploi-solidarite-sociale/publications-adm/rapport/RAG_MESS_2025-2026_VF.pdf | Fiscal period through 2026-03-31; legal deposit December 2026; exact publication day not evidenced. All rights reserved. Historical report, not current programme eligibility or ministry organization. |
+
+## Reproduce
+
+Run from repository root: python -m orkestra validate; python -m orkestra preview library/packs/env-province-quebec-economy/0.1.0/composition-request.json; python -m orkestra assembly library/packs/env-province-quebec-economy/0.1.0/assembly-request.json; python -m unittest discover -s tests -v; node --test tests/launchpad.test.js.
+Inspect both independently scoped assembly outputs (blocked required owner proposals, explicit optional gaps), no native import/effect or cross-scope data access. The synthetic fixture results are separate from these shared tests. Maintainer approval is required before replacing changed bytes at the existing candidate version.

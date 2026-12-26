@@ -1,317 +1,1422 @@
 {
+  "compatibility": "Frozen envelopes preserved. Operation payloads intentionally tightened: request-supplied workflow graph, generic allow stubs and incomplete replay inputs removed. I003 must review revised local contract, fixture policy and predecessor pins; no actual owner qualification.",
   "dependency_ports": [
     "P001",
     "P015",
     "P003"
   ],
   "failure_cases": [
+    "invalid-envelope",
+    "unknown-operation",
+    "invalid-input",
     "invalid-payload",
-    "reference-unavailable",
+    "source-unavailable",
+    "source-pin-mismatch",
+    "source-reference-unresolved",
+    "source-graph-unresolved",
+    "source-pattern-unresolved",
     "port-unavailable",
-    "port-denied-or-unqualified",
+    "invalid-local-port",
+    "fixture-response-invalid",
+    "fixture-policy-unresolved",
+    "dependency-unresolved",
+    "dependency-response-invalid",
+    "dependency-response-mismatch",
+    "dependency-request-incompatible",
+    "selection-unresolved",
+    "binding-unresolved",
+    "owner-reference-unresolved",
+    "frame-unresolved",
+    "graph-unresolved",
+    "coverage-unresolved",
+    "mapping-unresolved",
+    "actor-mapping-unresolved",
+    "evidence-unresolved",
+    "interruption-unresolved",
+    "abi-unresolved",
+    "plan-pin-mismatch",
+    "prerequisite-unresolved",
+    "fixture-evidence-pin-mismatch",
+    "guard-unresolved",
+    "invalid-local-result",
     "controlled-error"
   ],
   "fixtures": [
-    "fixtures/request-resolve_workflow.json",
-    "fixtures/result-resolve_workflow.json",
-    "fixtures/result-resolve_workflow-blocked.json",
     "fixtures/request-compile_rehearsal.json",
-    "fixtures/result-compile_rehearsal.json",
-    "fixtures/result-compile_rehearsal-blocked.json",
+    "fixtures/request-coverage-blocked.json",
+    "fixtures/request-dependency-blocked.json",
+    "fixtures/request-duplicate-mapping.json",
+    "fixtures/request-frame-blocked.json",
+    "fixtures/request-guard-blocked.json",
+    "fixtures/request-malformed.json",
+    "fixtures/request-policy-blocked.json",
+    "fixtures/request-replay-completed.json",
+    "fixtures/request-replay-second-workflow.json",
     "fixtures/request-replay_fixture.json",
+    "fixtures/request-resolve_workflow.json",
+    "fixtures/request-scope-denied.json",
+    "fixtures/request-trace-denied.json",
+    "fixtures/request-unknown-abi.json",
+    "fixtures/request-wrong-dependency-proof.json",
+    "fixtures/request-wrong-source-version.json",
+    "fixtures/result-compile_rehearsal.json",
+    "fixtures/result-coverage-blocked.json",
+    "fixtures/result-dependency-blocked.json",
+    "fixtures/result-duplicate-mapping.json",
+    "fixtures/result-frame-blocked.json",
+    "fixtures/result-guard-blocked.json",
+    "fixtures/result-malformed.json",
+    "fixtures/result-policy-blocked.json",
+    "fixtures/result-replay-completed.json",
+    "fixtures/result-replay-second-workflow.json",
     "fixtures/result-replay_fixture.json",
-    "fixtures/result-replay_fixture-blocked.json",
+    "fixtures/result-resolve_workflow.json",
+    "fixtures/result-scope-denied.json",
+    "fixtures/result-trace-denied.json",
+    "fixtures/result-unknown-abi.json",
+    "fixtures/result-wrong-dependency-proof.json",
+    "fixtures/result-wrong-source-version.json",
+    "fixtures/scenarios.json",
     "fixtures/source-graph-lock.json"
   ],
+  "frozen_source_pins": {
+    "ecosystem_sha256": "e26a3388ac1531936b3dcac4f99a3f95f057613c8c54118ba5f920cfc8615783",
+    "smartdump_sha256": "d3ed7545efe9d3caf6f46755e1acaa8d8bb6f474fc60beefcd333f1b0d73f526",
+    "source_graph_lock_sha256": "6a470619866b7a762ecadb2d24ae814a45661ffa53b8f0c367379383b1d78c3c",
+    "upstream_sha256": "b5185c6e79050a05210c9f7508c788d7708b186d7a8decb2b765a561a3228a8f"
+  },
+  "limits": {
+    "json_bytes": 1500000,
+    "json_depth": 24,
+    "json_nodes": 100000,
+    "max_artifact_bytes": 524288,
+    "max_decisions": 32
+  },
+  "native_effect": false,
   "operations": {
     "compile_rehearsal": {
-      "expected_key": "rehearsal",
+      "expected_key": "plan",
       "request_schema": {
         "additionalProperties": false,
         "properties": {
-          "covered": {
-            "items": {
-              "maxLength": 4096,
-              "minLength": 1,
-              "type": "string"
-            },
-            "maxItems": 1000,
-            "type": "array"
-          },
-          "scope": {
-            "maxLength": 4096,
-            "minLength": 1,
-            "type": "string"
-          },
-          "workflow": {
-            "additionalProperties": false,
-            "properties": {
-              "decisions": {
-                "items": {
-                  "additionalProperties": false,
-                  "properties": {
-                    "guard": {
-                      "type": "boolean"
-                    },
-                    "id": {
-                      "maxLength": 4096,
-                      "minLength": 1,
-                      "type": "string"
-                    },
-                    "pattern": {
-                      "maxLength": 4096,
-                      "minLength": 1,
-                      "type": "string"
-                    },
-                    "proof": {
-                      "maxLength": 4096,
-                      "minLength": 1,
-                      "type": "string"
-                    },
-                    "requires": {
-                      "items": {},
-                      "maxItems": 1000,
-                      "type": "array"
-                    }
-                  },
-                  "required": [
-                    "id",
-                    "pattern",
-                    "requires",
-                    "guard",
-                    "proof"
-                  ],
-                  "type": "object"
-                },
-                "maxItems": 1000,
-                "type": "array"
-              },
-              "digest": {
-                "maxLength": 4096,
-                "minLength": 1,
-                "type": "string"
-              },
-              "id": {
-                "maxLength": 4096,
-                "minLength": 1,
-                "type": "string"
-              },
-              "interruption": {
+          "abi": {
+            "anyOf": [
+              {
                 "additionalProperties": false,
                 "properties": {
-                  "owner": {
-                    "maxLength": 4096,
+                  "sha256": {
+                    "maxLength": 64,
                     "minLength": 1,
+                    "pattern": "^[a-f0-9]{64}$",
                     "type": "string"
                   },
-                  "recovery": {
-                    "maxLength": 4096,
-                    "minLength": 1,
-                    "type": "string"
-                  },
-                  "step": {
-                    "maxLength": 4096,
+                  "version": {
+                    "maxLength": 64,
                     "minLength": 1,
                     "type": "string"
                   }
                 },
                 "required": [
-                  "step",
-                  "owner",
-                  "recovery"
+                  "version",
+                  "sha256"
                 ],
                 "type": "object"
+              },
+              {
+                "type": "null"
+              }
+            ]
+          },
+          "frame": {
+            "anyOf": [
+              {
+                "additionalProperties": false,
+                "properties": {
+                  "catalogue_sha256": {
+                    "maxLength": 64,
+                    "minLength": 1,
+                    "pattern": "^[a-f0-9]{64}$",
+                    "type": "string"
+                  },
+                  "id": {
+                    "maxLength": 64,
+                    "minLength": 1,
+                    "pattern": "^[a-z][a-z0-9-]{0,63}$",
+                    "type": "string"
+                  },
+                  "version": {
+                    "maxLength": 64,
+                    "minLength": 1,
+                    "type": "string"
+                  }
+                },
+                "required": [
+                  "id",
+                  "version",
+                  "catalogue_sha256"
+                ],
+                "type": "object"
+              },
+              {
+                "type": "null"
+              }
+            ]
+          },
+          "mapping": {
+            "items": {
+              "additionalProperties": false,
+              "properties": {
+                "decision_id": {
+                  "maxLength": 16,
+                  "minLength": 1,
+                  "pattern": "^D[0-9]{2}$",
+                  "type": "string"
+                },
+                "step_id": {
+                  "maxLength": 64,
+                  "minLength": 1,
+                  "pattern": "^[a-z][a-z0-9-]{0,63}$",
+                  "type": "string"
+                }
+              },
+              "required": [
+                "decision_id",
+                "step_id"
+              ],
+              "type": "object"
+            },
+            "maxItems": 32,
+            "type": "array",
+            "uniqueItems": true
+          },
+          "scope": {
+            "maxLength": 128,
+            "minLength": 1,
+            "pattern": "^[A-Za-z0-9][A-Za-z0-9._:-]{0,127}$",
+            "type": "string"
+          },
+          "selection": {
+            "additionalProperties": false,
+            "properties": {
+              "bindings_sha256": {
+                "maxLength": 64,
+                "minLength": 1,
+                "pattern": "^[a-f0-9]{64}$",
+                "type": "string"
+              },
+              "model_id": {
+                "maxLength": 64,
+                "minLength": 1,
+                "pattern": "^[a-z][a-z0-9-]{0,63}$",
+                "type": "string"
+              },
+              "pack_id": {
+                "maxLength": 48,
+                "minLength": 1,
+                "pattern": "^[a-z][a-z0-9-]{0,47}$",
+                "type": "string"
+              },
+              "pack_sha256": {
+                "maxLength": 64,
+                "minLength": 1,
+                "pattern": "^[a-f0-9]{64}$",
+                "type": "string"
+              },
+              "recipe_id": {
+                "maxLength": 48,
+                "minLength": 1,
+                "pattern": "^[a-z][a-z0-9-]{0,47}$",
+                "type": "string"
+              },
+              "scenario_id": {
+                "maxLength": 64,
+                "minLength": 1,
+                "pattern": "^[a-z][a-z0-9-]{0,63}$",
+                "type": "string"
+              },
+              "version": {
+                "maxLength": 32,
+                "minLength": 1,
+                "pattern": "^(?:0|[1-9][0-9]{0,9})\\.(?:0|[1-9][0-9]{0,9})\\.(?:0|[1-9][0-9]{0,9})$",
+                "type": "string"
+              }
+            },
+            "required": [
+              "pack_id",
+              "version",
+              "pack_sha256",
+              "bindings_sha256",
+              "recipe_id",
+              "model_id",
+              "scenario_id"
+            ],
+            "type": "object"
+          },
+          "subject": {
+            "maxLength": 128,
+            "minLength": 1,
+            "pattern": "^[A-Za-z0-9][A-Za-z0-9._:-]{0,127}$",
+            "type": "string"
+          },
+          "workflow": {
+            "additionalProperties": false,
+            "properties": {
+              "id": {
+                "maxLength": 16,
+                "minLength": 1,
+                "pattern": "^W[0-9]{3}$",
+                "type": "string"
+              },
+              "sha256": {
+                "maxLength": 64,
+                "minLength": 1,
+                "pattern": "^[a-f0-9]{64}$",
+                "type": "string"
+              },
+              "version": {
+                "maxLength": 64,
+                "minLength": 1,
+                "type": "string"
               }
             },
             "required": [
               "id",
-              "digest",
-              "decisions",
-              "interruption"
+              "version",
+              "sha256"
             ],
             "type": "object"
           }
         },
         "required": [
           "scope",
+          "subject",
           "workflow",
-          "covered"
+          "selection",
+          "frame",
+          "mapping",
+          "abi"
         ],
         "type": "object"
       },
       "result_schema": {
         "additionalProperties": false,
         "properties": {
-          "native_run": {
-            "type": "boolean"
+          "abi_state": {
+            "enum": [
+              "not_requested",
+              "fixture-review-only"
+            ]
           },
-          "rehearsal": {
+          "native_qualification": {
+            "const": "blocked"
+          },
+          "native_run": {
+            "const": false
+          },
+          "plan": {
+            "additionalProperties": false,
+            "properties": {
+              "abi": {
+                "anyOf": [
+                  {
+                    "additionalProperties": false,
+                    "properties": {
+                      "sha256": {
+                        "maxLength": 64,
+                        "minLength": 1,
+                        "pattern": "^[a-f0-9]{64}$",
+                        "type": "string"
+                      },
+                      "version": {
+                        "maxLength": 64,
+                        "minLength": 1,
+                        "type": "string"
+                      }
+                    },
+                    "required": [
+                      "version",
+                      "sha256"
+                    ],
+                    "type": "object"
+                  },
+                  {
+                    "type": "null"
+                  }
+                ]
+              },
+              "decisions": {
+                "items": {
+                  "additionalProperties": false,
+                  "properties": {
+                    "action_sha256": {
+                      "maxLength": 64,
+                      "minLength": 1,
+                      "pattern": "^[a-f0-9]{64}$",
+                      "type": "string"
+                    },
+                    "actor_sha256": {
+                      "maxLength": 64,
+                      "minLength": 1,
+                      "pattern": "^[a-f0-9]{64}$",
+                      "type": "string"
+                    },
+                    "guard": {
+                      "type": "boolean"
+                    },
+                    "id": {
+                      "maxLength": 16,
+                      "minLength": 1,
+                      "pattern": "^D[0-9]{2}$",
+                      "type": "string"
+                    },
+                    "local_proof_sha256": {
+                      "maxLength": 64,
+                      "minLength": 1,
+                      "pattern": "^[a-f0-9]{64}$",
+                      "type": "string"
+                    },
+                    "local_role_id": {
+                      "maxLength": 64,
+                      "minLength": 1,
+                      "pattern": "^[a-z][a-z0-9-]{0,63}$",
+                      "type": "string"
+                    },
+                    "local_step_id": {
+                      "maxLength": 64,
+                      "minLength": 1,
+                      "pattern": "^[a-z][a-z0-9-]{0,63}$",
+                      "type": "string"
+                    },
+                    "pattern": {
+                      "maxLength": 16,
+                      "minLength": 1,
+                      "pattern": "^M[0-9]{2}$",
+                      "type": "string"
+                    },
+                    "proof_sha256": {
+                      "maxLength": 64,
+                      "minLength": 1,
+                      "pattern": "^[a-f0-9]{64}$",
+                      "type": "string"
+                    },
+                    "requires": {
+                      "items": {
+                        "maxLength": 16,
+                        "minLength": 1,
+                        "pattern": "^D[0-9]{2}$",
+                        "type": "string"
+                      },
+                      "maxItems": 32,
+                      "type": "array",
+                      "uniqueItems": true
+                    }
+                  },
+                  "required": [
+                    "id",
+                    "pattern",
+                    "actor_sha256",
+                    "requires",
+                    "guard",
+                    "action_sha256",
+                    "proof_sha256",
+                    "local_step_id",
+                    "local_role_id",
+                    "local_proof_sha256"
+                  ],
+                  "type": "object"
+                },
+                "maxItems": 32,
+                "type": "array"
+              },
+              "frame": {
+                "anyOf": [
+                  {
+                    "additionalProperties": false,
+                    "properties": {
+                      "association": {
+                        "const": "fixture-reference-only"
+                      },
+                      "catalogue_sha256": {
+                        "maxLength": 64,
+                        "minLength": 1,
+                        "pattern": "^[a-f0-9]{64}$",
+                        "type": "string"
+                      },
+                      "id": {
+                        "maxLength": 64,
+                        "minLength": 1,
+                        "pattern": "^[a-z][a-z0-9-]{0,63}$",
+                        "type": "string"
+                      },
+                      "locator": {
+                        "const": "data/trames/catalogue-neutral-v0.2.json"
+                      },
+                      "version": {
+                        "maxLength": 64,
+                        "minLength": 1,
+                        "type": "string"
+                      }
+                    },
+                    "required": [
+                      "id",
+                      "version",
+                      "catalogue_sha256",
+                      "locator",
+                      "association"
+                    ],
+                    "type": "object"
+                  },
+                  {
+                    "type": "null"
+                  }
+                ]
+              },
+              "graph_state": {
+                "enum": [
+                  "blocked",
+                  "reference_plan_only"
+                ]
+              },
+              "interruption": {
+                "additionalProperties": false,
+                "properties": {
+                  "action_sha256": {
+                    "maxLength": 64,
+                    "minLength": 1,
+                    "pattern": "^[a-f0-9]{64}$",
+                    "type": "string"
+                  },
+                  "actor_sha256": {
+                    "maxLength": 64,
+                    "minLength": 1,
+                    "pattern": "^[a-f0-9]{64}$",
+                    "type": "string"
+                  },
+                  "before": {
+                    "maxLength": 16,
+                    "minLength": 1,
+                    "pattern": "^D[0-9]{2}$",
+                    "type": "string"
+                  },
+                  "condition_sha256": {
+                    "maxLength": 64,
+                    "minLength": 1,
+                    "pattern": "^[a-f0-9]{64}$",
+                    "type": "string"
+                  },
+                  "local_before": {
+                    "maxLength": 64,
+                    "minLength": 1,
+                    "pattern": "^[a-z][a-z0-9-]{0,63}$",
+                    "type": "string"
+                  },
+                  "local_proof_sha256": {
+                    "maxLength": 64,
+                    "minLength": 1,
+                    "pattern": "^[a-f0-9]{64}$",
+                    "type": "string"
+                  },
+                  "local_recovery_sha256": {
+                    "maxLength": 64,
+                    "minLength": 1,
+                    "pattern": "^[a-f0-9]{64}$",
+                    "type": "string"
+                  },
+                  "local_role_id": {
+                    "maxLength": 64,
+                    "minLength": 1,
+                    "pattern": "^[a-z][a-z0-9-]{0,63}$",
+                    "type": "string"
+                  },
+                  "pattern": {
+                    "maxLength": 16,
+                    "minLength": 1,
+                    "pattern": "^M[0-9]{2}$",
+                    "type": "string"
+                  },
+                  "proof_sha256": {
+                    "maxLength": 64,
+                    "minLength": 1,
+                    "pattern": "^[a-f0-9]{64}$",
+                    "type": "string"
+                  },
+                  "recovery_sha256": {
+                    "maxLength": 64,
+                    "minLength": 1,
+                    "pattern": "^[a-f0-9]{64}$",
+                    "type": "string"
+                  }
+                },
+                "required": [
+                  "before",
+                  "pattern",
+                  "actor_sha256",
+                  "condition_sha256",
+                  "action_sha256",
+                  "proof_sha256",
+                  "recovery_sha256",
+                  "local_before",
+                  "local_role_id",
+                  "local_proof_sha256",
+                  "local_recovery_sha256"
+                ],
+                "type": "object"
+              },
+              "native_qualification": {
+                "const": "blocked"
+              },
+              "native_run": {
+                "const": false
+              },
+              "patterns": {
+                "items": {
+                  "additionalProperties": false,
+                  "properties": {
+                    "id": {
+                      "maxLength": 16,
+                      "minLength": 1,
+                      "pattern": "^M[0-9]{2}$",
+                      "type": "string"
+                    },
+                    "locator": {
+                      "maxLength": 512,
+                      "minLength": 1,
+                      "type": "string"
+                    },
+                    "sha256": {
+                      "maxLength": 64,
+                      "minLength": 1,
+                      "pattern": "^[a-f0-9]{64}$",
+                      "type": "string"
+                    },
+                    "version": {
+                      "maxLength": 64,
+                      "minLength": 1,
+                      "type": "string"
+                    }
+                  },
+                  "required": [
+                    "id",
+                    "version",
+                    "sha256",
+                    "locator"
+                  ],
+                  "type": "object"
+                },
+                "maxItems": 60,
+                "type": "array",
+                "uniqueItems": true
+              },
+              "scope": {
+                "maxLength": 128,
+                "minLength": 1,
+                "pattern": "^[A-Za-z0-9][A-Za-z0-9._:-]{0,127}$",
+                "type": "string"
+              },
+              "selection": {
+                "additionalProperties": false,
+                "properties": {
+                  "bindings_sha256": {
+                    "maxLength": 64,
+                    "minLength": 1,
+                    "pattern": "^[a-f0-9]{64}$",
+                    "type": "string"
+                  },
+                  "model_id": {
+                    "maxLength": 64,
+                    "minLength": 1,
+                    "pattern": "^[a-z][a-z0-9-]{0,63}$",
+                    "type": "string"
+                  },
+                  "pack_id": {
+                    "maxLength": 48,
+                    "minLength": 1,
+                    "pattern": "^[a-z][a-z0-9-]{0,47}$",
+                    "type": "string"
+                  },
+                  "pack_sha256": {
+                    "maxLength": 64,
+                    "minLength": 1,
+                    "pattern": "^[a-f0-9]{64}$",
+                    "type": "string"
+                  },
+                  "recipe_id": {
+                    "maxLength": 48,
+                    "minLength": 1,
+                    "pattern": "^[a-z][a-z0-9-]{0,47}$",
+                    "type": "string"
+                  },
+                  "scenario_id": {
+                    "maxLength": 64,
+                    "minLength": 1,
+                    "pattern": "^[a-z][a-z0-9-]{0,63}$",
+                    "type": "string"
+                  },
+                  "version": {
+                    "maxLength": 32,
+                    "minLength": 1,
+                    "pattern": "^(?:0|[1-9][0-9]{0,9})\\.(?:0|[1-9][0-9]{0,9})\\.(?:0|[1-9][0-9]{0,9})$",
+                    "type": "string"
+                  }
+                },
+                "required": [
+                  "pack_id",
+                  "version",
+                  "pack_sha256",
+                  "bindings_sha256",
+                  "recipe_id",
+                  "model_id",
+                  "scenario_id"
+                ],
+                "type": "object"
+              },
+              "subject": {
+                "maxLength": 128,
+                "minLength": 1,
+                "pattern": "^[A-Za-z0-9][A-Za-z0-9._:-]{0,127}$",
+                "type": "string"
+              },
+              "workflow": {
+                "additionalProperties": false,
+                "properties": {
+                  "id": {
+                    "maxLength": 16,
+                    "minLength": 1,
+                    "pattern": "^W[0-9]{3}$",
+                    "type": "string"
+                  },
+                  "sha256": {
+                    "maxLength": 64,
+                    "minLength": 1,
+                    "pattern": "^[a-f0-9]{64}$",
+                    "type": "string"
+                  },
+                  "version": {
+                    "maxLength": 64,
+                    "minLength": 1,
+                    "type": "string"
+                  }
+                },
+                "required": [
+                  "id",
+                  "version",
+                  "sha256"
+                ],
+                "type": "object"
+              }
+            },
+            "required": [
+              "scope",
+              "subject",
+              "selection",
+              "workflow",
+              "patterns",
+              "frame",
+              "decisions",
+              "interruption",
+              "graph_state",
+              "abi",
+              "native_qualification",
+              "native_run"
+            ],
             "type": "object"
+          },
+          "plan_sha256": {
+            "maxLength": 64,
+            "minLength": 1,
+            "pattern": "^[a-f0-9]{64}$",
+            "type": "string"
           }
         },
         "required": [
-          "native_run",
-          "rehearsal"
+          "plan",
+          "plan_sha256",
+          "abi_state",
+          "native_qualification",
+          "native_run"
         ],
         "type": "object"
       }
     },
     "replay_fixture": {
-      "expected_key": "remaining",
+      "expected_key": "trace_state",
       "request_schema": {
         "additionalProperties": false,
         "properties": {
-          "completed": {
-            "items": {
-              "maxLength": 4096,
-              "minLength": 1,
-              "type": "string"
-            },
-            "maxItems": 1000,
-            "type": "array"
-          },
-          "interrupted": {
-            "maxLength": 4096,
-            "minLength": 1,
-            "type": "string"
-          },
-          "scope": {
-            "maxLength": 4096,
-            "minLength": 1,
-            "type": "string"
-          },
-          "workflow": {
-            "additionalProperties": false,
-            "properties": {
-              "decisions": {
-                "items": {
-                  "additionalProperties": false,
-                  "properties": {
-                    "guard": {
-                      "type": "boolean"
-                    },
-                    "id": {
-                      "maxLength": 4096,
-                      "minLength": 1,
-                      "type": "string"
-                    },
-                    "pattern": {
-                      "maxLength": 4096,
-                      "minLength": 1,
-                      "type": "string"
-                    },
-                    "proof": {
-                      "maxLength": 4096,
-                      "minLength": 1,
-                      "type": "string"
-                    },
-                    "requires": {
-                      "items": {},
-                      "maxItems": 1000,
-                      "type": "array"
-                    }
-                  },
-                  "required": [
-                    "id",
-                    "pattern",
-                    "requires",
-                    "guard",
-                    "proof"
-                  ],
-                  "type": "object"
-                },
-                "maxItems": 1000,
-                "type": "array"
-              },
-              "digest": {
-                "maxLength": 4096,
-                "minLength": 1,
-                "type": "string"
-              },
-              "id": {
-                "maxLength": 4096,
-                "minLength": 1,
-                "type": "string"
-              },
-              "interruption": {
+          "abi": {
+            "anyOf": [
+              {
                 "additionalProperties": false,
                 "properties": {
-                  "owner": {
-                    "maxLength": 4096,
+                  "sha256": {
+                    "maxLength": 64,
                     "minLength": 1,
+                    "pattern": "^[a-f0-9]{64}$",
                     "type": "string"
                   },
-                  "recovery": {
-                    "maxLength": 4096,
-                    "minLength": 1,
-                    "type": "string"
-                  },
-                  "step": {
-                    "maxLength": 4096,
+                  "version": {
+                    "maxLength": 64,
                     "minLength": 1,
                     "type": "string"
                   }
                 },
                 "required": [
-                  "step",
-                  "owner",
-                  "recovery"
+                  "version",
+                  "sha256"
                 ],
                 "type": "object"
+              },
+              {
+                "type": "null"
+              }
+            ]
+          },
+          "completed": {
+            "items": {
+              "additionalProperties": false,
+              "properties": {
+                "decision_id": {
+                  "maxLength": 16,
+                  "minLength": 1,
+                  "pattern": "^D[0-9]{2}$",
+                  "type": "string"
+                },
+                "evidence_id": {
+                  "maxLength": 64,
+                  "minLength": 1,
+                  "pattern": "^[a-z][a-z0-9-]{0,63}$",
+                  "type": "string"
+                },
+                "evidence_sha256": {
+                  "maxLength": 64,
+                  "minLength": 1,
+                  "pattern": "^[a-f0-9]{64}$",
+                  "type": "string"
+                },
+                "guard_state": {
+                  "enum": [
+                    "not_required",
+                    "fixture_pass",
+                    "fixture_denied"
+                  ]
+                }
+              },
+              "required": [
+                "decision_id",
+                "evidence_id",
+                "evidence_sha256",
+                "guard_state"
+              ],
+              "type": "object"
+            },
+            "maxItems": 32,
+            "type": "array",
+            "uniqueItems": true
+          },
+          "expected_plan_sha256": {
+            "maxLength": 64,
+            "minLength": 1,
+            "pattern": "^[a-f0-9]{64}$",
+            "type": "string"
+          },
+          "frame": {
+            "anyOf": [
+              {
+                "additionalProperties": false,
+                "properties": {
+                  "catalogue_sha256": {
+                    "maxLength": 64,
+                    "minLength": 1,
+                    "pattern": "^[a-f0-9]{64}$",
+                    "type": "string"
+                  },
+                  "id": {
+                    "maxLength": 64,
+                    "minLength": 1,
+                    "pattern": "^[a-z][a-z0-9-]{0,63}$",
+                    "type": "string"
+                  },
+                  "version": {
+                    "maxLength": 64,
+                    "minLength": 1,
+                    "type": "string"
+                  }
+                },
+                "required": [
+                  "id",
+                  "version",
+                  "catalogue_sha256"
+                ],
+                "type": "object"
+              },
+              {
+                "type": "null"
+              }
+            ]
+          },
+          "interrupt_before": {
+            "anyOf": [
+              {
+                "maxLength": 16,
+                "minLength": 1,
+                "pattern": "^D[0-9]{2}$",
+                "type": "string"
+              },
+              {
+                "type": "null"
+              }
+            ]
+          },
+          "mapping": {
+            "items": {
+              "additionalProperties": false,
+              "properties": {
+                "decision_id": {
+                  "maxLength": 16,
+                  "minLength": 1,
+                  "pattern": "^D[0-9]{2}$",
+                  "type": "string"
+                },
+                "step_id": {
+                  "maxLength": 64,
+                  "minLength": 1,
+                  "pattern": "^[a-z][a-z0-9-]{0,63}$",
+                  "type": "string"
+                }
+              },
+              "required": [
+                "decision_id",
+                "step_id"
+              ],
+              "type": "object"
+            },
+            "maxItems": 32,
+            "type": "array",
+            "uniqueItems": true
+          },
+          "scope": {
+            "maxLength": 128,
+            "minLength": 1,
+            "pattern": "^[A-Za-z0-9][A-Za-z0-9._:-]{0,127}$",
+            "type": "string"
+          },
+          "selection": {
+            "additionalProperties": false,
+            "properties": {
+              "bindings_sha256": {
+                "maxLength": 64,
+                "minLength": 1,
+                "pattern": "^[a-f0-9]{64}$",
+                "type": "string"
+              },
+              "model_id": {
+                "maxLength": 64,
+                "minLength": 1,
+                "pattern": "^[a-z][a-z0-9-]{0,63}$",
+                "type": "string"
+              },
+              "pack_id": {
+                "maxLength": 48,
+                "minLength": 1,
+                "pattern": "^[a-z][a-z0-9-]{0,47}$",
+                "type": "string"
+              },
+              "pack_sha256": {
+                "maxLength": 64,
+                "minLength": 1,
+                "pattern": "^[a-f0-9]{64}$",
+                "type": "string"
+              },
+              "recipe_id": {
+                "maxLength": 48,
+                "minLength": 1,
+                "pattern": "^[a-z][a-z0-9-]{0,47}$",
+                "type": "string"
+              },
+              "scenario_id": {
+                "maxLength": 64,
+                "minLength": 1,
+                "pattern": "^[a-z][a-z0-9-]{0,63}$",
+                "type": "string"
+              },
+              "version": {
+                "maxLength": 32,
+                "minLength": 1,
+                "pattern": "^(?:0|[1-9][0-9]{0,9})\\.(?:0|[1-9][0-9]{0,9})\\.(?:0|[1-9][0-9]{0,9})$",
+                "type": "string"
+              }
+            },
+            "required": [
+              "pack_id",
+              "version",
+              "pack_sha256",
+              "bindings_sha256",
+              "recipe_id",
+              "model_id",
+              "scenario_id"
+            ],
+            "type": "object"
+          },
+          "subject": {
+            "maxLength": 128,
+            "minLength": 1,
+            "pattern": "^[A-Za-z0-9][A-Za-z0-9._:-]{0,127}$",
+            "type": "string"
+          },
+          "workflow": {
+            "additionalProperties": false,
+            "properties": {
+              "id": {
+                "maxLength": 16,
+                "minLength": 1,
+                "pattern": "^W[0-9]{3}$",
+                "type": "string"
+              },
+              "sha256": {
+                "maxLength": 64,
+                "minLength": 1,
+                "pattern": "^[a-f0-9]{64}$",
+                "type": "string"
+              },
+              "version": {
+                "maxLength": 64,
+                "minLength": 1,
+                "type": "string"
               }
             },
             "required": [
               "id",
-              "digest",
-              "decisions",
-              "interruption"
+              "version",
+              "sha256"
             ],
             "type": "object"
           }
         },
         "required": [
           "scope",
+          "subject",
           "workflow",
+          "selection",
+          "frame",
+          "mapping",
+          "abi",
+          "expected_plan_sha256",
           "completed",
-          "interrupted"
+          "interrupt_before"
         ],
         "type": "object"
       },
       "result_schema": {
         "additionalProperties": false,
         "properties": {
+          "abi_state": {
+            "enum": [
+              "not_requested",
+              "fixture-review-only"
+            ]
+          },
+          "completed": {
+            "items": {
+              "maxLength": 16,
+              "minLength": 1,
+              "pattern": "^D[0-9]{2}$",
+              "type": "string"
+            },
+            "maxItems": 32,
+            "type": "array",
+            "uniqueItems": true
+          },
+          "eligible_if_reviewed": {
+            "items": {
+              "maxLength": 16,
+              "minLength": 1,
+              "pattern": "^D[0-9]{2}$",
+              "type": "string"
+            },
+            "maxItems": 32,
+            "type": "array",
+            "uniqueItems": true
+          },
           "interruption": {
-            "type": "object"
+            "anyOf": [
+              {
+                "additionalProperties": false,
+                "properties": {
+                  "action_sha256": {
+                    "maxLength": 64,
+                    "minLength": 1,
+                    "pattern": "^[a-f0-9]{64}$",
+                    "type": "string"
+                  },
+                  "actor_sha256": {
+                    "maxLength": 64,
+                    "minLength": 1,
+                    "pattern": "^[a-f0-9]{64}$",
+                    "type": "string"
+                  },
+                  "before": {
+                    "maxLength": 16,
+                    "minLength": 1,
+                    "pattern": "^D[0-9]{2}$",
+                    "type": "string"
+                  },
+                  "condition_sha256": {
+                    "maxLength": 64,
+                    "minLength": 1,
+                    "pattern": "^[a-f0-9]{64}$",
+                    "type": "string"
+                  },
+                  "local_before": {
+                    "maxLength": 64,
+                    "minLength": 1,
+                    "pattern": "^[a-z][a-z0-9-]{0,63}$",
+                    "type": "string"
+                  },
+                  "local_proof_sha256": {
+                    "maxLength": 64,
+                    "minLength": 1,
+                    "pattern": "^[a-f0-9]{64}$",
+                    "type": "string"
+                  },
+                  "local_recovery_sha256": {
+                    "maxLength": 64,
+                    "minLength": 1,
+                    "pattern": "^[a-f0-9]{64}$",
+                    "type": "string"
+                  },
+                  "local_role_id": {
+                    "maxLength": 64,
+                    "minLength": 1,
+                    "pattern": "^[a-z][a-z0-9-]{0,63}$",
+                    "type": "string"
+                  },
+                  "pattern": {
+                    "maxLength": 16,
+                    "minLength": 1,
+                    "pattern": "^M[0-9]{2}$",
+                    "type": "string"
+                  },
+                  "proof_sha256": {
+                    "maxLength": 64,
+                    "minLength": 1,
+                    "pattern": "^[a-f0-9]{64}$",
+                    "type": "string"
+                  },
+                  "recovery_sha256": {
+                    "maxLength": 64,
+                    "minLength": 1,
+                    "pattern": "^[a-f0-9]{64}$",
+                    "type": "string"
+                  }
+                },
+                "required": [
+                  "before",
+                  "pattern",
+                  "actor_sha256",
+                  "condition_sha256",
+                  "action_sha256",
+                  "proof_sha256",
+                  "recovery_sha256",
+                  "local_before",
+                  "local_role_id",
+                  "local_proof_sha256",
+                  "local_recovery_sha256"
+                ],
+                "type": "object"
+              },
+              {
+                "type": "null"
+              }
+            ]
+          },
+          "native_qualification": {
+            "const": "blocked"
           },
           "native_run": {
-            "type": "boolean"
+            "const": false
+          },
+          "plan_sha256": {
+            "maxLength": 64,
+            "minLength": 1,
+            "pattern": "^[a-f0-9]{64}$",
+            "type": "string"
           },
           "remaining": {
-            "type": "array"
+            "items": {
+              "maxLength": 16,
+              "minLength": 1,
+              "pattern": "^D[0-9]{2}$",
+              "type": "string"
+            },
+            "maxItems": 32,
+            "type": "array",
+            "uniqueItems": true
+          },
+          "trace_state": {
+            "enum": [
+              "paused_fixture",
+              "partial_fixture",
+              "completed_fixture"
+            ]
           }
         },
         "required": [
+          "plan_sha256",
+          "completed",
+          "remaining",
+          "eligible_if_reviewed",
           "interruption",
-          "native_run",
-          "remaining"
+          "trace_state",
+          "abi_state",
+          "native_qualification",
+          "native_run"
         ],
         "type": "object"
       }
     },
     "resolve_workflow": {
-      "expected_key": "workflow_ref",
+      "expected_key": "workflow",
       "request_schema": {
         "additionalProperties": false,
         "properties": {
-          "expected_digest": {
-            "maxLength": 4096,
-            "minLength": 1,
-            "type": "string"
+          "frame": {
+            "anyOf": [
+              {
+                "additionalProperties": false,
+                "properties": {
+                  "catalogue_sha256": {
+                    "maxLength": 64,
+                    "minLength": 1,
+                    "pattern": "^[a-f0-9]{64}$",
+                    "type": "string"
+                  },
+                  "id": {
+                    "maxLength": 64,
+                    "minLength": 1,
+                    "pattern": "^[a-z][a-z0-9-]{0,63}$",
+                    "type": "string"
+                  },
+                  "version": {
+                    "maxLength": 64,
+                    "minLength": 1,
+                    "type": "string"
+                  }
+                },
+                "required": [
+                  "id",
+                  "version",
+                  "catalogue_sha256"
+                ],
+                "type": "object"
+              },
+              {
+                "type": "null"
+              }
+            ]
           },
           "scope": {
-            "maxLength": 4096,
+            "maxLength": 128,
             "minLength": 1,
+            "pattern": "^[A-Za-z0-9][A-Za-z0-9._:-]{0,127}$",
             "type": "string"
+          },
+          "selection": {
+            "additionalProperties": false,
+            "properties": {
+              "bindings_sha256": {
+                "maxLength": 64,
+                "minLength": 1,
+                "pattern": "^[a-f0-9]{64}$",
+                "type": "string"
+              },
+              "model_id": {
+                "maxLength": 64,
+                "minLength": 1,
+                "pattern": "^[a-z][a-z0-9-]{0,63}$",
+                "type": "string"
+              },
+              "pack_id": {
+                "maxLength": 48,
+                "minLength": 1,
+                "pattern": "^[a-z][a-z0-9-]{0,47}$",
+                "type": "string"
+              },
+              "pack_sha256": {
+                "maxLength": 64,
+                "minLength": 1,
+                "pattern": "^[a-f0-9]{64}$",
+                "type": "string"
+              },
+              "recipe_id": {
+                "maxLength": 48,
+                "minLength": 1,
+                "pattern": "^[a-z][a-z0-9-]{0,47}$",
+                "type": "string"
+              },
+              "scenario_id": {
+                "maxLength": 64,
+                "minLength": 1,
+                "pattern": "^[a-z][a-z0-9-]{0,63}$",
+                "type": "string"
+              },
+              "version": {
+                "maxLength": 32,
+                "minLength": 1,
+                "pattern": "^(?:0|[1-9][0-9]{0,9})\\.(?:0|[1-9][0-9]{0,9})\\.(?:0|[1-9][0-9]{0,9})$",
+                "type": "string"
+              }
+            },
+            "required": [
+              "pack_id",
+              "version",
+              "pack_sha256",
+              "bindings_sha256",
+              "recipe_id",
+              "model_id",
+              "scenario_id"
+            ],
+            "type": "object"
+          },
+          "subject": {
+            "maxLength": 128,
+            "minLength": 1,
+            "pattern": "^[A-Za-z0-9][A-Za-z0-9._:-]{0,127}$",
+            "type": "string"
+          },
+          "workflow": {
+            "additionalProperties": false,
+            "properties": {
+              "id": {
+                "maxLength": 16,
+                "minLength": 1,
+                "pattern": "^W[0-9]{3}$",
+                "type": "string"
+              },
+              "sha256": {
+                "maxLength": 64,
+                "minLength": 1,
+                "pattern": "^[a-f0-9]{64}$",
+                "type": "string"
+              },
+              "version": {
+                "maxLength": 64,
+                "minLength": 1,
+                "type": "string"
+              }
+            },
+            "required": [
+              "id",
+              "version",
+              "sha256"
+            ],
+            "type": "object"
+          }
+        },
+        "required": [
+          "scope",
+          "subject",
+          "workflow",
+          "selection",
+          "frame"
+        ],
+        "type": "object"
+      },
+      "result_schema": {
+        "additionalProperties": false,
+        "properties": {
+          "frame": {
+            "anyOf": [
+              {
+                "additionalProperties": false,
+                "properties": {
+                  "association": {
+                    "const": "fixture-reference-only"
+                  },
+                  "catalogue_sha256": {
+                    "maxLength": 64,
+                    "minLength": 1,
+                    "pattern": "^[a-f0-9]{64}$",
+                    "type": "string"
+                  },
+                  "id": {
+                    "maxLength": 64,
+                    "minLength": 1,
+                    "pattern": "^[a-z][a-z0-9-]{0,63}$",
+                    "type": "string"
+                  },
+                  "locator": {
+                    "const": "data/trames/catalogue-neutral-v0.2.json"
+                  },
+                  "version": {
+                    "maxLength": 64,
+                    "minLength": 1,
+                    "type": "string"
+                  }
+                },
+                "required": [
+                  "id",
+                  "version",
+                  "catalogue_sha256",
+                  "locator",
+                  "association"
+                ],
+                "type": "object"
+              },
+              {
+                "type": "null"
+              }
+            ]
+          },
+          "graph_state": {
+            "enum": [
+              "blocked",
+              "reference_plan_only"
+            ]
+          },
+          "native_qualification": {
+            "const": "blocked"
+          },
+          "native_run": {
+            "const": false
+          },
+          "patterns": {
+            "items": {
+              "additionalProperties": false,
+              "properties": {
+                "id": {
+                  "maxLength": 16,
+                  "minLength": 1,
+                  "pattern": "^M[0-9]{2}$",
+                  "type": "string"
+                },
+                "locator": {
+                  "maxLength": 512,
+                  "minLength": 1,
+                  "type": "string"
+                },
+                "sha256": {
+                  "maxLength": 64,
+                  "minLength": 1,
+                  "pattern": "^[a-f0-9]{64}$",
+                  "type": "string"
+                },
+                "version": {
+                  "maxLength": 64,
+                  "minLength": 1,
+                  "type": "string"
+                }
+              },
+              "required": [
+                "id",
+                "version",
+                "sha256",
+                "locator"
+              ],
+              "type": "object"
+            },
+            "maxItems": 60,
+            "type": "array",
+            "uniqueItems": true
           },
           "workflow": {
             "additionalProperties": false,
@@ -320,82 +1425,150 @@
                 "items": {
                   "additionalProperties": false,
                   "properties": {
+                    "action_sha256": {
+                      "maxLength": 64,
+                      "minLength": 1,
+                      "pattern": "^[a-f0-9]{64}$",
+                      "type": "string"
+                    },
+                    "actor_sha256": {
+                      "maxLength": 64,
+                      "minLength": 1,
+                      "pattern": "^[a-f0-9]{64}$",
+                      "type": "string"
+                    },
                     "guard": {
                       "type": "boolean"
                     },
                     "id": {
-                      "maxLength": 4096,
+                      "maxLength": 16,
                       "minLength": 1,
+                      "pattern": "^D[0-9]{2}$",
                       "type": "string"
                     },
                     "pattern": {
-                      "maxLength": 4096,
+                      "maxLength": 16,
                       "minLength": 1,
+                      "pattern": "^M[0-9]{2}$",
                       "type": "string"
                     },
-                    "proof": {
-                      "maxLength": 4096,
+                    "proof_sha256": {
+                      "maxLength": 64,
                       "minLength": 1,
+                      "pattern": "^[a-f0-9]{64}$",
                       "type": "string"
                     },
                     "requires": {
-                      "items": {},
-                      "maxItems": 1000,
-                      "type": "array"
+                      "items": {
+                        "maxLength": 16,
+                        "minLength": 1,
+                        "pattern": "^D[0-9]{2}$",
+                        "type": "string"
+                      },
+                      "maxItems": 32,
+                      "type": "array",
+                      "uniqueItems": true
                     }
                   },
                   "required": [
                     "id",
                     "pattern",
+                    "actor_sha256",
                     "requires",
                     "guard",
-                    "proof"
+                    "action_sha256",
+                    "proof_sha256"
                   ],
                   "type": "object"
                 },
-                "maxItems": 1000,
+                "maxItems": 32,
                 "type": "array"
               },
-              "digest": {
-                "maxLength": 4096,
-                "minLength": 1,
-                "type": "string"
-              },
               "id": {
-                "maxLength": 4096,
+                "maxLength": 16,
                 "minLength": 1,
+                "pattern": "^W[0-9]{3}$",
                 "type": "string"
               },
               "interruption": {
                 "additionalProperties": false,
                 "properties": {
-                  "owner": {
-                    "maxLength": 4096,
+                  "action_sha256": {
+                    "maxLength": 64,
                     "minLength": 1,
+                    "pattern": "^[a-f0-9]{64}$",
                     "type": "string"
                   },
-                  "recovery": {
-                    "maxLength": 4096,
+                  "actor_sha256": {
+                    "maxLength": 64,
                     "minLength": 1,
+                    "pattern": "^[a-f0-9]{64}$",
                     "type": "string"
                   },
-                  "step": {
-                    "maxLength": 4096,
+                  "before": {
+                    "maxLength": 16,
                     "minLength": 1,
+                    "pattern": "^D[0-9]{2}$",
+                    "type": "string"
+                  },
+                  "condition_sha256": {
+                    "maxLength": 64,
+                    "minLength": 1,
+                    "pattern": "^[a-f0-9]{64}$",
+                    "type": "string"
+                  },
+                  "pattern": {
+                    "maxLength": 16,
+                    "minLength": 1,
+                    "pattern": "^M[0-9]{2}$",
+                    "type": "string"
+                  },
+                  "proof_sha256": {
+                    "maxLength": 64,
+                    "minLength": 1,
+                    "pattern": "^[a-f0-9]{64}$",
+                    "type": "string"
+                  },
+                  "recovery_sha256": {
+                    "maxLength": 64,
+                    "minLength": 1,
+                    "pattern": "^[a-f0-9]{64}$",
                     "type": "string"
                   }
                 },
                 "required": [
-                  "step",
-                  "owner",
-                  "recovery"
+                  "before",
+                  "pattern",
+                  "actor_sha256",
+                  "condition_sha256",
+                  "action_sha256",
+                  "proof_sha256",
+                  "recovery_sha256"
                 ],
                 "type": "object"
+              },
+              "locator": {
+                "maxLength": 512,
+                "minLength": 1,
+                "type": "string"
+              },
+              "sha256": {
+                "maxLength": 64,
+                "minLength": 1,
+                "pattern": "^[a-f0-9]{64}$",
+                "type": "string"
+              },
+              "version": {
+                "maxLength": 64,
+                "minLength": 1,
+                "type": "string"
               }
             },
             "required": [
               "id",
-              "digest",
+              "version",
+              "sha256",
+              "locator",
               "decisions",
               "interruption"
             ],
@@ -403,25 +1576,12 @@
           }
         },
         "required": [
-          "scope",
           "workflow",
-          "expected_digest"
-        ],
-        "type": "object"
-      },
-      "result_schema": {
-        "additionalProperties": false,
-        "properties": {
-          "decisions": {
-            "type": "array"
-          },
-          "workflow_ref": {
-            "type": "object"
-          }
-        },
-        "required": [
-          "decisions",
-          "workflow_ref"
+          "patterns",
+          "frame",
+          "graph_state",
+          "native_qualification",
+          "native_run"
         ],
         "type": "object"
       }
@@ -429,23 +1589,69 @@
   },
   "owner_dependencies": [
     {
+      "archive_sha256": "3a890166f25207e3c912606d6dd4ca2f99036948073aa6a0e8bebb953ed687eb",
+      "boundary": "Native decision/pattern IDs and AND prerequisites; Workflow Studio owns semantics and simulation.",
       "capability_id": "koa-workflow.role-rehearsal",
+      "consulted_sources": [
+        {
+          "locator": "README.md",
+          "sha256": "ab33fcd7e491470078a69a6c09c0562beded0a819a53de9a195a35a8bc9317d5"
+        },
+        {
+          "locator": "docs/contract.md",
+          "sha256": "58346703a6a81f974dad0799c3a46bcf9e4e104a324951d238206573ec823e79"
+        }
+      ],
       "evidence": [
         {
           "locator": "docs/roles.md",
           "sha256": "d9202a2399cee3ee74df639880ccfba90d6239adf88bff2cb89463c8dce5f1d6"
         }
       ],
-      "evidence_level": "pinned-source-reference",
-      "mode": "injected-fixture-only",
+      "evidence_level": "verified_source_bytes_only",
+      "expected_review": "Native decision/pattern IDs and AND prerequisites; Workflow Studio owns semantics and simulation. I003 contract review; I004 owner qualification for any future native handoff.",
+      "mode": "reference_only, explicit injected fictional fixture ports; no native effect",
       "native_contract_digest": null,
+      "native_contract_status": "exact P019 owner interface unresolved",
       "native_contract_version": null,
-      "owner_boundary": "Native decision/pattern IDs; do not recreate Workflow Studio.",
-      "permission_prerequisite": "Separate owner adoption and exact scoped grant",
-      "review": "Owner review pending"
+      "observed_related_contract": null,
+      "permission_prerequisite": "Independent owner-approved exact subject/scope, operation, source version, mode, policy and qualification; no role/translation grant.",
+      "repository": "kOA-Workflow"
     },
     {
+      "archive_sha256": "c55ee91b4170f4e769d3f9cdffaac5157dbbc9503d5b8868e1a5c220b06f06b8",
+      "boundary": "Existing neutral frames and reusable role/mission definitions; not deployed missions or permissions.",
       "capability_id": "kontexte.mission-frames",
+      "consulted_sources": [
+        {
+          "locator": "AGENTS.md",
+          "sha256": "06813a610437bad409fd291763c62d76f39d3d63cd9bc17692b020b2c8da2c96"
+        },
+        {
+          "locator": "README.md",
+          "sha256": "e2042287abfd22f29bf5743890a5b04db32af32d6b7bf906bc9a6f1351c3371d"
+        },
+        {
+          "locator": "docs/ai/INDEX.md",
+          "sha256": "d92244e88d9de3cbafe4d6415c9e6ce948cf60a4e7855b863569290d567130e7"
+        },
+        {
+          "locator": "docs/ai/AI_CONTEXT.md",
+          "sha256": "fc4d1989eeb5a2be91b1c2b74fce63ab79d1415f7891c8c17427c1ff1b1f9010"
+        },
+        {
+          "locator": "docs/ekole-orgo/annexes/schemas/EKOLE_MISSION_FRAME_V1.schema.json",
+          "sha256": "4fee26ebd20ebd65a8771ff3eb61306f70ba95b67eed1ca85d60b44429f08230"
+        },
+        {
+          "locator": "docs/ekole-orgo/annexes/schemas/EKOLE_ROLE_FRAME_V1.schema.json",
+          "sha256": "70fcc5b8a15eb9dde63d676558f6f1ca92cf6f00a90504f7beee63b02b86633d"
+        },
+        {
+          "locator": "data/trames/catalogue-neutral-v0.2.json",
+          "sha256": "b475de9ede688045dc1bff76b0ded1ebeec5fda121327f8dfc5d0eb37d45367e"
+        }
+      ],
       "evidence": [
         {
           "locator": "docs/banque-worlds/INDEX_TRAMES_EXISTANTES.md",
@@ -456,32 +1662,112 @@
           "sha256": "e0196cccf2d8c219afe11af1208be8a7ce87c8f1c5514d91b11c5e2a87624da9"
         }
       ],
-      "evidence_level": "pinned-source-reference",
-      "mode": "injected-fixture-only",
+      "evidence_level": "verified_source_bytes_only",
+      "expected_review": "Existing neutral frames and reusable role/mission definitions; not deployed missions or permissions. I003 contract review; I004 owner qualification for any future native handoff.",
+      "mode": "reference_only, explicit injected fictional fixture ports; no native effect",
       "native_contract_digest": null,
+      "native_contract_status": "exact P019 owner interface unresolved",
       "native_contract_version": null,
-      "owner_boundary": "Reference existing frames; no replacement mission bank.",
-      "permission_prerequisite": "Separate owner adoption and exact scoped grant",
-      "review": "Owner review pending"
+      "observed_related_contract": null,
+      "observed_related_proposals": [
+        {
+          "locator": "docs/ekole-orgo/annexes/schemas/EKOLE_MISSION_FRAME_V1.schema.json",
+          "sha256": "4fee26ebd20ebd65a8771ff3eb61306f70ba95b67eed1ca85d60b44429f08230",
+          "status": "proposal only; not P019 interface",
+          "version": "ekole.mission-frame/1.0-proposal"
+        },
+        {
+          "locator": "docs/ekole-orgo/annexes/schemas/EKOLE_ROLE_FRAME_V1.schema.json",
+          "sha256": "70fcc5b8a15eb9dde63d676558f6f1ca92cf6f00a90504f7beee63b02b86633d",
+          "status": "proposal only; not P019 interface",
+          "version": "ekole.role-frame/1.0-proposal"
+        }
+      ],
+      "permission_prerequisite": "Independent owner-approved exact subject/scope, operation, source version, mode, policy and qualification; no role/translation grant.",
+      "repository": "Kontexte"
     },
     {
+      "archive_sha256": "4d1232c96889f3a22ca808bd212859b559a84b7cf1e501e64bac433f662f1e0e",
+      "boundary": "Educational capsule local simulation only; Orgo sole operational Tandem authority.",
       "capability_id": "kompose.educational-rehearsal",
+      "consulted_sources": [
+        {
+          "locator": "AGENTS.md",
+          "sha256": "48eac70e45212060dcf3f913a391f3da9fc3179b93e3980546fc7e44324aad53"
+        },
+        {
+          "locator": "README.md",
+          "sha256": "27ecbc2e07d54df8b211c6d82df57702c0c643af1ab3968a47f09cea2aa2823b"
+        },
+        {
+          "locator": "docs/ai/INDEX.md",
+          "sha256": "e26009a13469dbf2e44421c79f36666965d6d6676c9c692356b2ee5d89976c64"
+        },
+        {
+          "locator": "docs/ai/AI_CONTEXT.md",
+          "sha256": "ff5e0da71d0c2410f51d9a263383c0ef8ec2ee20c26f3c068b7034cf716506f5"
+        },
+        {
+          "locator": "contracts/README.md",
+          "sha256": "b73a2cacd10f1be55f1fc9e65efc76aaf4c4e4ceb6c1da08ecccf13aced1bc67"
+        },
+        {
+          "locator": "contracts/events.md",
+          "sha256": "ae2b093acbe59832669c7f26863ed484d42397a38e1782322a6121c1da7b998b"
+        },
+        {
+          "locator": "contracts/schemas/kontexte-preview.schema.json",
+          "sha256": "5009f63b328532f6f6903aa45563e14f1491895f377afe79d43fa63aa87b05b9"
+        }
+      ],
       "evidence": [
         {
           "locator": "README.md",
           "sha256": "27ecbc2e07d54df8b211c6d82df57702c0c643af1ab3968a47f09cea2aa2823b"
         }
       ],
-      "evidence_level": "pinned-source-reference",
-      "mode": "injected-fixture-only",
-      "native_contract_digest": null,
-      "native_contract_version": null,
-      "owner_boundary": "Local educational rehearsal; Orgo owns operational Tandem.",
-      "permission_prerequisite": "Separate owner adoption and exact scoped grant",
-      "review": "Owner review pending"
+      "evidence_level": "verified_source_bytes_only",
+      "expected_review": "Educational capsule local simulation only; Orgo sole operational Tandem authority. I003 contract review; I004 owner qualification for any future native handoff.",
+      "mode": "reference_only, explicit injected fictional fixture ports; no native effect",
+      "native_contract_digest": "5009f63b328532f6f6903aa45563e14f1491895f377afe79d43fa63aa87b05b9",
+      "native_contract_status": "observed related owner schema only; exact P019 resolver/handoff not adopted or qualified",
+      "native_contract_version": "kompose.kontexte-preview/1",
+      "observed_related_contract": {
+        "locator": "contracts/schemas/kontexte-preview.schema.json",
+        "schema_id": "https://kompose.invalid/schemas/kontexte-preview.schema.json",
+        "sha256": "5009f63b328532f6f6903aa45563e14f1491895f377afe79d43fa63aa87b05b9",
+        "status": "related_reference_not_adopted_by_P019",
+        "version": "kompose.kontexte-preview/1"
+      },
+      "permission_prerequisite": "Independent owner-approved exact subject/scope, operation, source version, mode, policy and qualification; no role/translation grant.",
+      "repository": "Kompose"
     },
     {
+      "archive_sha256": "4ec884f725a15b834e40cf91023b9ca1e32112ffb38c21321984a173234f3225",
+      "boundary": "Owner ABI and transitions; no run, effect ledger, dispatch or owner qualification.",
       "capability_id": "konductor.agent-run",
+      "consulted_sources": [
+        {
+          "locator": "AGENTS.md",
+          "sha256": "1ad49993e9bf805db5481c1bb068fc0b672a872e693d46db236cece57f141a93"
+        },
+        {
+          "locator": "README.md",
+          "sha256": "05b688094ef465d29dbf8bae5d6b028eadcbe63d36cf248d5b99251c872a23ce"
+        },
+        {
+          "locator": "docs/ai/INDEX.md",
+          "sha256": "2f0db83be6f1166f17295fc468dee47dab5e34e660cc22ac2c71224ba8e4dd4a"
+        },
+        {
+          "locator": "docs/ai/AI_CONTEXT.md",
+          "sha256": "cfde491c73bdde65e22338694f560011395236319d6115593c8b372742dd15a6"
+        },
+        {
+          "locator": "contracts/TRANSITIONS.json",
+          "sha256": "6766aadfa652bed91dbdb93a6341a05538b53b3aa239dd2b642c605c6e275975"
+        }
+      ],
       "evidence": [
         {
           "locator": "docs/architecture/01_DECISIONS_ARCHITECTURE.md",
@@ -492,109 +1778,898 @@
           "sha256": "7faddf8aa566f85d552637b48ad2ef500cdc88a1f8cf843344181d987e4bd06b"
         }
       ],
-      "evidence_level": "pinned-source-reference",
-      "mode": "injected-fixture-only",
-      "native_contract_digest": null,
-      "native_contract_version": null,
-      "owner_boundary": "No run/external effects; owner ABI and qualification required.",
-      "permission_prerequisite": "Separate owner adoption and exact scoped grant",
-      "review": "Owner review pending"
+      "evidence_level": "verified_source_bytes_only",
+      "expected_review": "Owner ABI and transitions; no run, effect ledger, dispatch or owner qualification. I003 contract review; I004 owner qualification for any future native handoff.",
+      "mode": "reference_only, explicit injected fictional fixture ports; no native effect",
+      "native_contract_digest": "7faddf8aa566f85d552637b48ad2ef500cdc88a1f8cf843344181d987e4bd06b",
+      "native_contract_status": "observed related owner schema only; exact P019 resolver/handoff not adopted or qualified",
+      "native_contract_version": "2.0",
+      "observed_related_contract": {
+        "locator": "contracts/KONDUCTOR_ABI.schema.json",
+        "schema_id": "https://konductor.invalid/contracts/abi-2.0.schema.json",
+        "sha256": "7faddf8aa566f85d552637b48ad2ef500cdc88a1f8cf843344181d987e4bd06b",
+        "status": "observed_documentation_structural_reference_only_not_adopted",
+        "version": "2.0"
+      },
+      "permission_prerequisite": "Independent owner-approved exact subject/scope, operation, source version, mode, policy and qualification; no role/translation grant.",
+      "repository": "Konductor"
     },
     {
+      "archive_sha256": "e6293ff6b55bd21bf2dfcc71ffb6437357f6aede5193946153903771a921791d",
+      "boundary": "Learning participation and proposed contract designs; no automatic learner, role or teacher grant.",
       "capability_id": "akor.collaborative-mission",
+      "consulted_sources": [
+        {
+          "locator": "AGENTS.md",
+          "sha256": "71d82ca3c92b8886ed3cb61b93a343b627636d88a39efb9b9f2caa921e75daee"
+        },
+        {
+          "locator": "README.md",
+          "sha256": "6c4c6dc063ecc42f1d35aed60ac8302f73f36bf48717a60c0589d2ff89af400c"
+        },
+        {
+          "locator": "docs/ai/INDEX.md",
+          "sha256": "a8b308bd59dbae002c00db2844ce9e15de4b74f6c9beb667bae7abd98cc79bbd"
+        },
+        {
+          "locator": "docs/ai/AI_CONTEXT.md",
+          "sha256": "01305c5c6c73264c1e8f697c1fcfcce68a5ab6ce0dd0b4426b2025869dff2bb9"
+        }
+      ],
       "evidence": [
         {
           "locator": "docs/wiki/Integration-Contracts.md",
           "sha256": "fdb60ce7b7ee5767efcb801aa154b72881b330deea02835dfeb75f27f61656ed"
         }
       ],
-      "evidence_level": "pinned-source-reference",
-      "mode": "injected-fixture-only",
+      "evidence_level": "verified_source_bytes_only",
+      "expected_review": "Learning participation and proposed contract designs; no automatic learner, role or teacher grant. I003 contract review; I004 owner qualification for any future native handoff.",
+      "mode": "reference_only, explicit injected fictional fixture ports; no native effect",
       "native_contract_digest": null,
+      "native_contract_status": "exact P019 owner interface unresolved",
       "native_contract_version": null,
-      "owner_boundary": "Learning participation, no automatic role/teacher grants.",
-      "permission_prerequisite": "Separate owner adoption and exact scoped grant",
-      "review": "Owner review pending"
+      "observed_related_contract": null,
+      "permission_prerequisite": "Independent owner-approved exact subject/scope, operation, source version, mode, policy and qualification; no role/translation grant.",
+      "repository": "Akor"
     }
   ],
   "ports": {
     "P001": {
-      "request": {
-        "operation": "string",
-        "scope": "string",
-        "simulation_only": true,
-        "version": "0.1.0"
-      },
-      "response": {
-        "allowed": "boolean",
-        "scope": "exact scope",
-        "simulation_only": true,
-        "version": "0.1.0"
-      }
+      "contract_sha256": "a58b6a0c71ee304a391d7187f7d1669b91ea79318e76e9ffe9b01b7c31d48c85",
+      "operation": "resolve_revision",
+      "request": "Frozen workstream-request; scope, pack_id, version, pack_sha256, bindings_sha256. Correlation hashes parent and exact dependency payload.",
+      "response": "Frozen workstream-result exact operation/workstream/request_id, status ok, issues []; exact candidate-only revision metadata and deterministic local review receipt; owner_admitted=false, deployed=false, native_qualified=false. No real receipt.",
+      "schema_path": "workstreams/platform/registry/contract.json"
     },
     "P003": {
-      "request": {
-        "operation": "string",
-        "scope": "string",
-        "simulation_only": true,
-        "version": "0.1.0"
-      },
-      "response": {
-        "allowed": "boolean",
-        "scope": "exact scope",
-        "simulation_only": true,
-        "version": "0.1.0"
-      }
+      "contract_sha256": "49ac084de5e9f60b9c87b48d461da9784facffc75b16320ebbbd357a5953093a",
+      "operation": "check_compatibility",
+      "request": "Frozen workstream-request; scope, one exact pack artifact with UTF-8 pack/bindings bytes and hashes, one rehearsal node with exact recipe pin, empty edges.",
+      "response": "Frozen workstream-result exact correlation; ok and empty issues; same scope, compatible true, no conflicts, handoff_blocked_nodes [] or [rehearsal], evidence local-candidate-design-only, native_qualified=false, permission_granted=false.",
+      "schema_path": "workstreams/platform/model-graph/contract.json"
     },
     "P015": {
-      "request": {
-        "operation": "string",
-        "scope": "string",
-        "simulation_only": true,
-        "version": "0.1.0"
-      },
-      "response": {
-        "allowed": "boolean",
-        "scope": "exact scope",
-        "simulation_only": true,
-        "version": "0.1.0"
-      }
+      "contract_sha256": "252315b936c7d3d7cc89344188b026bbdf24c45109c09434ed36295402ebf01a",
+      "operation": "resolve_ref",
+      "request": "Frozen workstream-request; scope, exact catalogue capability/member locator, capture version 2026-12-23, reference digest and expected_digest, catalogue_reference mode.",
+      "response": "Frozen workstream-result exact correlation; ok, empty issues; exact reference and pinned-catalogue-member-reference-only. P015 does not expose upstream W/M members through this operation; projection lock holds independently verified W/M file-byte pins.",
+      "schema_path": "workstreams/platform/provenance/contract.json"
     },
     "fixture-authority": {
-      "request": {
-        "operation": "string",
-        "payload_digest": "SHA-256 fingerprint of exact local JSON payload",
-        "scope": "string",
-        "simulation_only": true,
-        "version": "0.1.0"
+      "request_schema": {
+        "additionalProperties": false,
+        "properties": {
+          "operation": {
+            "enum": [
+              "resolve_workflow",
+              "compile_rehearsal",
+              "replay_fixture"
+            ]
+          },
+          "payload_sha256": {
+            "maxLength": 64,
+            "minLength": 1,
+            "pattern": "^[a-f0-9]{64}$",
+            "type": "string"
+          },
+          "phase": {
+            "enum": [
+              "before",
+              "after"
+            ]
+          },
+          "port_version": {
+            "const": "0.1.0"
+          },
+          "request_id": {
+            "maxLength": 128,
+            "minLength": 1,
+            "type": "string"
+          },
+          "scope": {
+            "maxLength": 128,
+            "minLength": 1,
+            "pattern": "^[A-Za-z0-9][A-Za-z0-9._:-]{0,127}$",
+            "type": "string"
+          },
+          "simulation_only": {
+            "const": true
+          },
+          "subject": {
+            "maxLength": 128,
+            "minLength": 1,
+            "pattern": "^[A-Za-z0-9][A-Za-z0-9._:-]{0,127}$",
+            "type": "string"
+          }
+        },
+        "required": [
+          "scope",
+          "subject",
+          "operation",
+          "request_id",
+          "payload_sha256",
+          "port_version",
+          "simulation_only",
+          "phase"
+        ],
+        "type": "object"
       },
-      "response": {
-        "allowed": "boolean",
-        "payload_digest": "Same digest, scoped fixture acknowledgement only",
-        "scope": "exact scope",
-        "simulation_only": true,
-        "version": "0.1.0"
+      "required": "all operations, before lookups and after all fixture results; independent subject/scope and exact payload digest",
+      "response_schema": {
+        "additionalProperties": false,
+        "properties": {
+          "allowed": {
+            "type": "boolean"
+          },
+          "echo": {
+            "additionalProperties": false,
+            "properties": {
+              "operation": {
+                "enum": [
+                  "resolve_workflow",
+                  "compile_rehearsal",
+                  "replay_fixture"
+                ]
+              },
+              "payload_sha256": {
+                "maxLength": 64,
+                "minLength": 1,
+                "pattern": "^[a-f0-9]{64}$",
+                "type": "string"
+              },
+              "phase": {
+                "enum": [
+                  "before",
+                  "after"
+                ]
+              },
+              "port_version": {
+                "const": "0.1.0"
+              },
+              "request_id": {
+                "maxLength": 128,
+                "minLength": 1,
+                "type": "string"
+              },
+              "scope": {
+                "maxLength": 128,
+                "minLength": 1,
+                "pattern": "^[A-Za-z0-9][A-Za-z0-9._:-]{0,127}$",
+                "type": "string"
+              },
+              "simulation_only": {
+                "const": true
+              },
+              "subject": {
+                "maxLength": 128,
+                "minLength": 1,
+                "pattern": "^[A-Za-z0-9][A-Za-z0-9._:-]{0,127}$",
+                "type": "string"
+              }
+            },
+            "required": [
+              "scope",
+              "subject",
+              "operation",
+              "request_id",
+              "payload_sha256",
+              "port_version",
+              "simulation_only",
+              "phase"
+            ],
+            "type": "object"
+          },
+          "fixture_only": {
+            "const": true
+          },
+          "native_effect": {
+            "const": false
+          },
+          "revoked": {
+            "type": "boolean"
+          },
+          "state": {
+            "const": "fixture_policy"
+          }
+        },
+        "required": [
+          "fixture_only",
+          "echo",
+          "allowed",
+          "revoked",
+          "state",
+          "native_effect"
+        ],
+        "type": "object"
       }
     },
-    "workflow-source": {
-      "request": {
-        "scope": "string",
-        "simulation_only": true,
-        "source_digest": "verified source digest",
-        "version": "0.1.0",
-        "workflow_id": "pinned W ID"
+    "frame-review": {
+      "request_schema": {
+        "additionalProperties": false,
+        "properties": {
+          "frame": {
+            "additionalProperties": false,
+            "properties": {
+              "catalogue_sha256": {
+                "maxLength": 64,
+                "minLength": 1,
+                "pattern": "^[a-f0-9]{64}$",
+                "type": "string"
+              },
+              "id": {
+                "maxLength": 64,
+                "minLength": 1,
+                "pattern": "^[a-z][a-z0-9-]{0,63}$",
+                "type": "string"
+              },
+              "version": {
+                "maxLength": 64,
+                "minLength": 1,
+                "type": "string"
+              }
+            },
+            "required": [
+              "id",
+              "version",
+              "catalogue_sha256"
+            ],
+            "type": "object"
+          },
+          "operation": {
+            "enum": [
+              "resolve_workflow",
+              "compile_rehearsal",
+              "replay_fixture"
+            ]
+          },
+          "payload_sha256": {
+            "maxLength": 64,
+            "minLength": 1,
+            "pattern": "^[a-f0-9]{64}$",
+            "type": "string"
+          },
+          "port_version": {
+            "const": "0.1.0"
+          },
+          "request_id": {
+            "maxLength": 128,
+            "minLength": 1,
+            "type": "string"
+          },
+          "scope": {
+            "maxLength": 128,
+            "minLength": 1,
+            "pattern": "^[A-Za-z0-9][A-Za-z0-9._:-]{0,127}$",
+            "type": "string"
+          },
+          "selection": {
+            "additionalProperties": false,
+            "properties": {
+              "bindings_sha256": {
+                "maxLength": 64,
+                "minLength": 1,
+                "pattern": "^[a-f0-9]{64}$",
+                "type": "string"
+              },
+              "model_id": {
+                "maxLength": 64,
+                "minLength": 1,
+                "pattern": "^[a-z][a-z0-9-]{0,63}$",
+                "type": "string"
+              },
+              "pack_id": {
+                "maxLength": 48,
+                "minLength": 1,
+                "pattern": "^[a-z][a-z0-9-]{0,47}$",
+                "type": "string"
+              },
+              "pack_sha256": {
+                "maxLength": 64,
+                "minLength": 1,
+                "pattern": "^[a-f0-9]{64}$",
+                "type": "string"
+              },
+              "recipe_id": {
+                "maxLength": 48,
+                "minLength": 1,
+                "pattern": "^[a-z][a-z0-9-]{0,47}$",
+                "type": "string"
+              },
+              "scenario_id": {
+                "maxLength": 64,
+                "minLength": 1,
+                "pattern": "^[a-z][a-z0-9-]{0,63}$",
+                "type": "string"
+              },
+              "version": {
+                "maxLength": 32,
+                "minLength": 1,
+                "pattern": "^(?:0|[1-9][0-9]{0,9})\\.(?:0|[1-9][0-9]{0,9})\\.(?:0|[1-9][0-9]{0,9})$",
+                "type": "string"
+              }
+            },
+            "required": [
+              "pack_id",
+              "version",
+              "pack_sha256",
+              "bindings_sha256",
+              "recipe_id",
+              "model_id",
+              "scenario_id"
+            ],
+            "type": "object"
+          },
+          "simulation_only": {
+            "const": true
+          },
+          "subject": {
+            "maxLength": 128,
+            "minLength": 1,
+            "pattern": "^[A-Za-z0-9][A-Za-z0-9._:-]{0,127}$",
+            "type": "string"
+          }
+        },
+        "required": [
+          "scope",
+          "subject",
+          "operation",
+          "request_id",
+          "payload_sha256",
+          "port_version",
+          "simulation_only",
+          "frame",
+          "selection"
+        ],
+        "type": "object"
       },
-      "response": {
-        "allowed": "boolean",
-        "graph_digest": "independent reduced source graph pin",
-        "scope": "exact scope",
-        "simulation_only": true,
-        "version": "0.1.0"
+      "required": "only explicit frame request; scoped fictional association, no native mapping or authority",
+      "response_schema": {
+        "additionalProperties": false,
+        "properties": {
+          "allowed": {
+            "type": "boolean"
+          },
+          "echo": {
+            "additionalProperties": false,
+            "properties": {
+              "frame": {
+                "additionalProperties": false,
+                "properties": {
+                  "catalogue_sha256": {
+                    "maxLength": 64,
+                    "minLength": 1,
+                    "pattern": "^[a-f0-9]{64}$",
+                    "type": "string"
+                  },
+                  "id": {
+                    "maxLength": 64,
+                    "minLength": 1,
+                    "pattern": "^[a-z][a-z0-9-]{0,63}$",
+                    "type": "string"
+                  },
+                  "version": {
+                    "maxLength": 64,
+                    "minLength": 1,
+                    "type": "string"
+                  }
+                },
+                "required": [
+                  "id",
+                  "version",
+                  "catalogue_sha256"
+                ],
+                "type": "object"
+              },
+              "operation": {
+                "enum": [
+                  "resolve_workflow",
+                  "compile_rehearsal",
+                  "replay_fixture"
+                ]
+              },
+              "payload_sha256": {
+                "maxLength": 64,
+                "minLength": 1,
+                "pattern": "^[a-f0-9]{64}$",
+                "type": "string"
+              },
+              "port_version": {
+                "const": "0.1.0"
+              },
+              "request_id": {
+                "maxLength": 128,
+                "minLength": 1,
+                "type": "string"
+              },
+              "scope": {
+                "maxLength": 128,
+                "minLength": 1,
+                "pattern": "^[A-Za-z0-9][A-Za-z0-9._:-]{0,127}$",
+                "type": "string"
+              },
+              "selection": {
+                "additionalProperties": false,
+                "properties": {
+                  "bindings_sha256": {
+                    "maxLength": 64,
+                    "minLength": 1,
+                    "pattern": "^[a-f0-9]{64}$",
+                    "type": "string"
+                  },
+                  "model_id": {
+                    "maxLength": 64,
+                    "minLength": 1,
+                    "pattern": "^[a-z][a-z0-9-]{0,63}$",
+                    "type": "string"
+                  },
+                  "pack_id": {
+                    "maxLength": 48,
+                    "minLength": 1,
+                    "pattern": "^[a-z][a-z0-9-]{0,47}$",
+                    "type": "string"
+                  },
+                  "pack_sha256": {
+                    "maxLength": 64,
+                    "minLength": 1,
+                    "pattern": "^[a-f0-9]{64}$",
+                    "type": "string"
+                  },
+                  "recipe_id": {
+                    "maxLength": 48,
+                    "minLength": 1,
+                    "pattern": "^[a-z][a-z0-9-]{0,47}$",
+                    "type": "string"
+                  },
+                  "scenario_id": {
+                    "maxLength": 64,
+                    "minLength": 1,
+                    "pattern": "^[a-z][a-z0-9-]{0,63}$",
+                    "type": "string"
+                  },
+                  "version": {
+                    "maxLength": 32,
+                    "minLength": 1,
+                    "pattern": "^(?:0|[1-9][0-9]{0,9})\\.(?:0|[1-9][0-9]{0,9})\\.(?:0|[1-9][0-9]{0,9})$",
+                    "type": "string"
+                  }
+                },
+                "required": [
+                  "pack_id",
+                  "version",
+                  "pack_sha256",
+                  "bindings_sha256",
+                  "recipe_id",
+                  "model_id",
+                  "scenario_id"
+                ],
+                "type": "object"
+              },
+              "simulation_only": {
+                "const": true
+              },
+              "subject": {
+                "maxLength": 128,
+                "minLength": 1,
+                "pattern": "^[A-Za-z0-9][A-Za-z0-9._:-]{0,127}$",
+                "type": "string"
+              }
+            },
+            "required": [
+              "scope",
+              "subject",
+              "operation",
+              "request_id",
+              "payload_sha256",
+              "port_version",
+              "simulation_only",
+              "frame",
+              "selection"
+            ],
+            "type": "object"
+          },
+          "fixture_only": {
+            "const": true
+          },
+          "native_effect": {
+            "const": false
+          },
+          "revoked": {
+            "type": "boolean"
+          },
+          "state": {
+            "const": "reference_reviewed_fixture"
+          }
+        },
+        "required": [
+          "fixture_only",
+          "echo",
+          "allowed",
+          "revoked",
+          "state",
+          "native_effect"
+        ],
+        "type": "object"
+      }
+    },
+    "konductor-fixture": {
+      "request_schema": {
+        "additionalProperties": false,
+        "properties": {
+          "abi": {
+            "additionalProperties": false,
+            "properties": {
+              "sha256": {
+                "maxLength": 64,
+                "minLength": 1,
+                "pattern": "^[a-f0-9]{64}$",
+                "type": "string"
+              },
+              "version": {
+                "maxLength": 64,
+                "minLength": 1,
+                "type": "string"
+              }
+            },
+            "required": [
+              "version",
+              "sha256"
+            ],
+            "type": "object"
+          },
+          "operation": {
+            "enum": [
+              "resolve_workflow",
+              "compile_rehearsal",
+              "replay_fixture"
+            ]
+          },
+          "payload_sha256": {
+            "maxLength": 64,
+            "minLength": 1,
+            "pattern": "^[a-f0-9]{64}$",
+            "type": "string"
+          },
+          "plan_sha256": {
+            "maxLength": 64,
+            "minLength": 1,
+            "pattern": "^[a-f0-9]{64}$",
+            "type": "string"
+          },
+          "port_version": {
+            "const": "0.1.0"
+          },
+          "request_id": {
+            "maxLength": 128,
+            "minLength": 1,
+            "type": "string"
+          },
+          "scope": {
+            "maxLength": 128,
+            "minLength": 1,
+            "pattern": "^[A-Za-z0-9][A-Za-z0-9._:-]{0,127}$",
+            "type": "string"
+          },
+          "simulation_only": {
+            "const": true
+          },
+          "subject": {
+            "maxLength": 128,
+            "minLength": 1,
+            "pattern": "^[A-Za-z0-9][A-Za-z0-9._:-]{0,127}$",
+            "type": "string"
+          }
+        },
+        "required": [
+          "scope",
+          "subject",
+          "operation",
+          "request_id",
+          "payload_sha256",
+          "port_version",
+          "simulation_only",
+          "abi",
+          "plan_sha256"
+        ],
+        "type": "object"
+      },
+      "required": "only explicit ABI reference review; mock structural-reference handoff, not native MissionRequest or dispatch",
+      "response_schema": {
+        "additionalProperties": false,
+        "properties": {
+          "allowed": {
+            "type": "boolean"
+          },
+          "echo": {
+            "additionalProperties": false,
+            "properties": {
+              "abi": {
+                "additionalProperties": false,
+                "properties": {
+                  "sha256": {
+                    "maxLength": 64,
+                    "minLength": 1,
+                    "pattern": "^[a-f0-9]{64}$",
+                    "type": "string"
+                  },
+                  "version": {
+                    "maxLength": 64,
+                    "minLength": 1,
+                    "type": "string"
+                  }
+                },
+                "required": [
+                  "version",
+                  "sha256"
+                ],
+                "type": "object"
+              },
+              "operation": {
+                "enum": [
+                  "resolve_workflow",
+                  "compile_rehearsal",
+                  "replay_fixture"
+                ]
+              },
+              "payload_sha256": {
+                "maxLength": 64,
+                "minLength": 1,
+                "pattern": "^[a-f0-9]{64}$",
+                "type": "string"
+              },
+              "plan_sha256": {
+                "maxLength": 64,
+                "minLength": 1,
+                "pattern": "^[a-f0-9]{64}$",
+                "type": "string"
+              },
+              "port_version": {
+                "const": "0.1.0"
+              },
+              "request_id": {
+                "maxLength": 128,
+                "minLength": 1,
+                "type": "string"
+              },
+              "scope": {
+                "maxLength": 128,
+                "minLength": 1,
+                "pattern": "^[A-Za-z0-9][A-Za-z0-9._:-]{0,127}$",
+                "type": "string"
+              },
+              "simulation_only": {
+                "const": true
+              },
+              "subject": {
+                "maxLength": 128,
+                "minLength": 1,
+                "pattern": "^[A-Za-z0-9][A-Za-z0-9._:-]{0,127}$",
+                "type": "string"
+              }
+            },
+            "required": [
+              "scope",
+              "subject",
+              "operation",
+              "request_id",
+              "payload_sha256",
+              "port_version",
+              "simulation_only",
+              "abi",
+              "plan_sha256"
+            ],
+            "type": "object"
+          },
+          "fixture_only": {
+            "const": true
+          },
+          "native_effect": {
+            "const": false
+          },
+          "revoked": {
+            "type": "boolean"
+          },
+          "state": {
+            "const": "fixture_review_only"
+          }
+        },
+        "required": [
+          "fixture_only",
+          "echo",
+          "allowed",
+          "revoked",
+          "state",
+          "native_effect"
+        ],
+        "type": "object"
+      }
+    },
+    "replay-evidence": {
+      "request_schema": {
+        "additionalProperties": false,
+        "properties": {
+          "operation": {
+            "enum": [
+              "resolve_workflow",
+              "compile_rehearsal",
+              "replay_fixture"
+            ]
+          },
+          "payload_sha256": {
+            "maxLength": 64,
+            "minLength": 1,
+            "pattern": "^[a-f0-9]{64}$",
+            "type": "string"
+          },
+          "plan_sha256": {
+            "maxLength": 64,
+            "minLength": 1,
+            "pattern": "^[a-f0-9]{64}$",
+            "type": "string"
+          },
+          "port_version": {
+            "const": "0.1.0"
+          },
+          "request_id": {
+            "maxLength": 128,
+            "minLength": 1,
+            "type": "string"
+          },
+          "scope": {
+            "maxLength": 128,
+            "minLength": 1,
+            "pattern": "^[A-Za-z0-9][A-Za-z0-9._:-]{0,127}$",
+            "type": "string"
+          },
+          "simulation_only": {
+            "const": true
+          },
+          "subject": {
+            "maxLength": 128,
+            "minLength": 1,
+            "pattern": "^[A-Za-z0-9][A-Za-z0-9._:-]{0,127}$",
+            "type": "string"
+          },
+          "trace_sha256": {
+            "maxLength": 64,
+            "minLength": 1,
+            "pattern": "^[a-f0-9]{64}$",
+            "type": "string"
+          }
+        },
+        "required": [
+          "scope",
+          "subject",
+          "operation",
+          "request_id",
+          "payload_sha256",
+          "port_version",
+          "simulation_only",
+          "plan_sha256",
+          "trace_sha256"
+        ],
+        "type": "object"
+      },
+      "required": "replay_fixture; independently approve exact fictional trace/evidence markers, no real receipt",
+      "response_schema": {
+        "additionalProperties": false,
+        "properties": {
+          "allowed": {
+            "type": "boolean"
+          },
+          "echo": {
+            "additionalProperties": false,
+            "properties": {
+              "operation": {
+                "enum": [
+                  "resolve_workflow",
+                  "compile_rehearsal",
+                  "replay_fixture"
+                ]
+              },
+              "payload_sha256": {
+                "maxLength": 64,
+                "minLength": 1,
+                "pattern": "^[a-f0-9]{64}$",
+                "type": "string"
+              },
+              "plan_sha256": {
+                "maxLength": 64,
+                "minLength": 1,
+                "pattern": "^[a-f0-9]{64}$",
+                "type": "string"
+              },
+              "port_version": {
+                "const": "0.1.0"
+              },
+              "request_id": {
+                "maxLength": 128,
+                "minLength": 1,
+                "type": "string"
+              },
+              "scope": {
+                "maxLength": 128,
+                "minLength": 1,
+                "pattern": "^[A-Za-z0-9][A-Za-z0-9._:-]{0,127}$",
+                "type": "string"
+              },
+              "simulation_only": {
+                "const": true
+              },
+              "subject": {
+                "maxLength": 128,
+                "minLength": 1,
+                "pattern": "^[A-Za-z0-9][A-Za-z0-9._:-]{0,127}$",
+                "type": "string"
+              },
+              "trace_sha256": {
+                "maxLength": 64,
+                "minLength": 1,
+                "pattern": "^[a-f0-9]{64}$",
+                "type": "string"
+              }
+            },
+            "required": [
+              "scope",
+              "subject",
+              "operation",
+              "request_id",
+              "payload_sha256",
+              "port_version",
+              "simulation_only",
+              "plan_sha256",
+              "trace_sha256"
+            ],
+            "type": "object"
+          },
+          "fixture_only": {
+            "const": true
+          },
+          "native_effect": {
+            "const": false
+          },
+          "revoked": {
+            "type": "boolean"
+          },
+          "state": {
+            "const": "fictional_trace_verified"
+          }
+        },
+        "required": [
+          "fixture_only",
+          "echo",
+          "allowed",
+          "revoked",
+          "state",
+          "native_effect"
+        ],
+        "type": "object"
       }
     }
   },
-  "security_boundary": "Fictional scope, explicit injected fixture port only, no network or native effects",
-  "state_ownership": "Caller-provided data-only candidate state; no owner records persisted",
+  "revision_status": "validated_review_candidate_only",
+  "security_boundary": "Independent fixture policy before/after, exact scoped predecessor results, reviewed source projection and pinned local files, strict mappings. No access to arbitrary paths or denied outputs. Fictional event digest demonstrates integrity only.",
+  "simulation_only": true,
+  "state_ownership": "Stateless data-only references and deterministic fictional replay evidence; no runtime workflow, task state, native run, grant, receipt or mission bank.",
   "task_id": "P019",
   "version": "0.1.0",
   "workstream": "workflow-bridge"

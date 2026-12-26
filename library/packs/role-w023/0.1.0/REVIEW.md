@@ -1,31 +1,40 @@
-# R023 Review
+# R023 candidate review
 
-Status: candidate design only; locally generated and source-mapped. Native qualification unresolved.
+## Disposition
+Revised local design candidate for role-w023@0.1.0, not admitted immutable bytes. The checkpoint's generic decision/proof descriptions were retained as source references but replaced with scoped concrete fixtures and a focused static evidence checker. No earlier contribution was merged. Maintainer review is required before replacement.
 
-- Source: kOA-Workflow_Code_snapshot.zip / data/roles/W023.json, SHA-256 `f623c42a0708eb478477e9f297b8c7314c940b18f2fd3923e8b3f93b0f871b83` matched exact source bytes and frozen index. All source decision/pattern IDs and exception mapping preserved; all roles trace to a verified authored actor or focal workflow record. No assumption of native role grant.
-- Pack SHA-256: `780bfeea56185e45f4e53b2e457937a31693dcbddf75522f1c64cb8c0b0d64c3`; binding SHA-256: `1a84501852247ad9e3d0dd47909eb202af38440cba0abbf01a9e3284493fac15`.
-- Source index SHA-256: `b5185c6e79050a05210c9f7508c788d7708b186d7a8decb2b765a561a3228a8f`; ecosystem SHA-256: `e26a3388ac1531936b3dcac4f99a3f95f057613c8c54118ba5f920cfc8615783`.
-- Verified candidate owner evidence bytes in prompt:
-- koa-workflow.role-rehearsal: docs/roles.md SHA-256 d9202a2399cee3ee74df639880ccfba90d6239adf88bff2cb89463c8dce5f1d6
-- kontexte.mission-frames: docs/banque-worlds/INDEX_TRAMES_EXISTANTES.md SHA-256 71cb9588dabbc226e8e08899d2cd74816e88ddfaa27e11eccc2d430de9966854, docs/ekole-orgo/03_FRAME_UNIVERSEL_ROLES_ET_MISSIONS.md SHA-256 e0196cccf2d8c219afe11af1208be8a7ce87c8f1c5514d91b11c5e2a87624da9
-- klinik.clinical-simulation: docs/PATHOS_INTEGRATION.md SHA-256 e3b5c5e0bd20b833b8c083020d253141a082532beb72fcd9cb4c0306a7632d69
-- pathos.pathology-reference: README.md SHA-256 013d2b3c67c2fa53fbf043d57f28903d91b8d882fdcaed5bf1c3e8bff87ad93c
-- konfid.policy-binding: docs/BRANCH08_POLICY_BRIDGE.md SHA-256 c1d599a6fa5874a5b205e61b88618c422abe859e5ce9d4e8439c35647d636825
-- mediatheque.evidence-custody: README.md SHA-256 985c98fae169eb68d6788958501435ade478cebb2b2645298bd79c8fc72a8990
-- Rights: source references/decision labels are for the supplied private design exercise; no upstream licensing or redistribution right asserted. No external factual source or personal data used. Capture is partial and source contract versions are not adopted.
-- Scope/privacy: Use fictional report references. Only the cover sheet routing changes. Keep report content inside Klinik. The replay checker uses synthetic evidence and holds unauthorized projection; no clinical, legal, financial, hiring or construction advice/decision, live credentials or actual owner data. Edge/reference semantics need owner review.
-- Remaining gap: adaptation variants are design-level analogies using the same decision pattern route and fictional evidence tokens, not validated native scenario conversions. The local checker validates the declared graph and synthetic token checks, not domain evidence authenticity, rights, or true approvals. Domain reviewer must evaluate substantive analogy and source scope before reuse.
-- Local test status: schema/semantic pack and sidecar validation passed during build. Replay, composition and scoped assembly results recorded below after execution.
+## Sources and rights
+- W023 source member, exact SHA-256 f623c42a0708eb478477e9f297b8c7314c940b18f2fd3923e8b3f93b0f871b83, five decisions, six M refs including M32; independently inspected native graph and source guards.
+- Both frozen indices match the supplied pins; 401/401 upstream entries (196 unique files); 55/55 ecosystem components and 62/62 selected evidence files verified from the expanded SmartDump. Seven relevant owners consulted, including Orgo for source D02; all selected catalogue evidence entries matched, no adopted contracts. See source-verification.json for exact refs, locators and hashes.
+- Source records are design references, not authority or permission to redistribute owner material. No external source records, public facts or reuse of actual clinical/report data; no owner snapshot files are packaged. The pack's fictional example text and artifacts are newly authored. Any future expansion must review source rights, access and applicability with owners; byte verification proves neither rights nor clinical truth.
 
-## Executed scoped checks
+## Tests executed
+| Check | Actual result |
+|---|---|
+| python -m orkestra validate | PASS; 143 packs, 143 overlays, 401 refs, 55 components |
+| python -m unittest discover -s tests -v | PASS; 42/42 |
+| node --test tests/launchpad.test.js | PASS; 5/5 |
+| python tools/verify_upstream.py SMARTDUMP | PASS; 401 refs, 196 unique files, no mismatches |
+| python tools/verify_ecosystem.py SMARTDUMP | PASS; 55 owners, 62 evidence files, no mismatches |
+| python library/packs/role-w023/0.1.0/check_replay.py | PASS; 3 positive scenarios, 63 deliberate negative checks rejected; elapsed 13, 19, 26 simulated minutes |
+| python -m orkestra preview library/packs/role-w023/0.1.0/composition.json | PASS; candidate only, not native-importable |
+| python -m orkestra assembly library/packs/role-w023/0.1.0/assembly.json | PASS as local preview; 2 independent contexts, both BLOCKED on required owner handoffs; no cross-scope access, approval or native effect |
+| Modified pack / overlay digest | PASS; each rejected with CLI exit 2 |
+| Scope | PASS; all 1,769 checkpoint files outside reserved directory unchanged, both frozen indices preserved |
 
-- `python check_replay.py`: PASS, 27 fixture assertions/check groups across 3 scenarios; no native effect.
-- Composition via baseline `orkestra.core.preview`: PASS with exact pack pin.
-- Assembly via baseline `orkestra.ecosystem.assembly` against isolated candidate root: PASS; two independently scoped contexts and required unresolved owner handoff blocked. Plan fingerprint `528a326b3032b7062194efba4075632feb58b3f15cf2e7551336977886613a96`.
-- Negative exact sidecar pin rejection: PASS. No inherited permission/native effect/cross-scope data access.
+Full machine-readable outputs are in test-results.json. Native Studio, owner runtime and real signature/release/receipt checks were not run; no qualification or deployment. Checker compares synthetic JSON page markers, not actual PDF rendering, cryptographic signatures or native data.
 
-- Shared test on role-only integration stage: /opt/codex/runtimes/codex-primary-runtime/dependencies/python/bin/python -m orkestra validate — PASS.
+## Revision digest comparison (raw bytes)
+| Artifact | Checkpoint SHA-256 | Revised SHA-256 |
+|---|---|---|
+| pack.json | 780bfeea56185e45f4e53b2e457937a31693dcbddf75522f1c64cb8c0b0d64c3 | 6d8d8e6855afe1113b5edf848234ac68a77f94bae66dad99abd06ea6030fdc13 |
+| bindings.json | 1a84501852247ad9e3d0dd47909eb202af38440cba0abbf01a9e3284493fac15 | 389424b8c80919eaa57fe5f98436987fb9fa6ac6e21bb217ea88fc5261d450b0 |
+| replay.json | 14361f01d59c3610427def994677dc8f8103f502f3cb0fc5e8e92832860ebbb1 | 1e22f6ee7f05d5e566f5c83f7bfbc21a9a1dedf55fb44ef08864121a4ff4b3eb |
 
-- Shared test on role-only integration stage: /opt/codex/runtimes/codex-primary-runtime/dependencies/python/bin/python -m unittest discover -s tests -v — FAIL/NOT RUN (exit 1); see central role-validation summary. Baseline tests must remain unchanged in branch work..
+All prior file digests and the new artifact digests (except the self-referential digest manifest) appear in digest-changes.json. Revised pack and overlay pins are reflected in composition and assembly fixtures.
 
-- Shared test on role-only integration stage: node --test tests/launchpad.test.js — PASS.
+## Authority and privacy gaps
+- Orgo directory and Klinik document revision/acknowledgment interfaces, exact adopted version and digest, scope-aware identity and app-local policy, real receipt and permission evidence, and supported execution mode remain unqualified. Both required handoff proposals block. The private Klinik candidate boundary is not clinical use; no actual report or patient content.
+- Konfid policies do not grant universal access. Pathos and Mediatheque are intentionally not dependencies; private clinical evidence and shared custody have no legitimate use in this fixture. No cross-Universe edge, public projection, IK adoption or DaaT connection asserted.
+- W026/W022/W097 are verified role analogies only. Exact native clerk/referring specialist mandate and any sibling pack review remain unresolved. No shared schema/core changes proposed or applied.
+- Local fixture role/principal strings and simulated permission flag are only test inputs. Actual document contents stay inside Klinik; no deployed security boundary, real clock data or operational metrics inferred.

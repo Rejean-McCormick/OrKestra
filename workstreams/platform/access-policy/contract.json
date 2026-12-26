@@ -2,6 +2,7 @@
   "assignment": "P009",
   "slug": "access-policy",
   "version": "0.1.0",
+  "revision_status": "revised-local-candidate-not-admitted",
   "operations": {
     "authorize_read": {
       "request": {
@@ -9,36 +10,81 @@
         "properties": {
           "scope": {
             "type": "string",
+            "minLength": 1,
+            "maxLength": 64,
             "pattern": "^[a-z][a-z0-9-]{0,63}$"
           },
           "subject": {
             "type": "string",
+            "minLength": 1,
+            "maxLength": 64,
             "pattern": "^[a-z][a-z0-9-]{0,63}$"
+          },
+          "owner": {
+            "enum": [
+              "konnaxion.civic-context",
+              "orgo.operational-work",
+              "koali-spaces.host-surfaces",
+              "kor.mobile-projection",
+              "konfid.policy-binding"
+            ]
           },
           "resource": {
             "type": "string",
+            "minLength": 1,
+            "maxLength": 64,
             "pattern": "^[a-z][a-z0-9-]{0,63}$"
           },
           "version": {
             "type": "string",
-            "pattern": "^[0-9]+\\.[0-9]+\\.[0-9]+$"
+            "minLength": 1,
+            "maxLength": 20,
+            "pattern": "^[0-9]{1,6}\\.[0-9]{1,6}\\.[0-9]{1,6}$"
           },
-          "now": {
-            "type": "integer",
-            "minimum": 0,
-            "maximum": 100000000000
+          "resource_digest": {
+            "type": "string",
+            "minLength": 1,
+            "maxLength": 64,
+            "pattern": "^[a-f0-9]{64}$"
+          },
+          "identity_version": {
+            "type": "string",
+            "minLength": 1,
+            "maxLength": 20,
+            "pattern": "^[0-9]{1,6}\\.[0-9]{1,6}\\.[0-9]{1,6}$"
+          },
+          "source_version": {
+            "type": "string",
+            "minLength": 1,
+            "maxLength": 10,
+            "pattern": "^[0-9]{4}-[0-9]{2}-[0-9]{2}$"
+          },
+          "role": {
+            "type": "string",
+            "minLength": 1,
+            "maxLength": 64,
+            "pattern": "^[a-z][a-z0-9-]{0,63}$"
           },
           "projection": {
             "type": "object",
-            "maxProperties": 200
+            "maxProperties": 64,
+            "propertyNames": {
+              "type": "string",
+              "maxLength": 64
+            },
+            "additionalProperties": true
           }
         },
         "required": [
           "scope",
           "subject",
+          "owner",
           "resource",
           "version",
-          "now",
+          "resource_digest",
+          "identity_version",
+          "source_version",
+          "role",
           "projection"
         ],
         "additionalProperties": false
@@ -48,19 +94,47 @@
         "properties": {
           "view": {
             "type": "object",
-            "maxProperties": 200
+            "properties": {
+              "title": {
+                "type": "string",
+                "minLength": 1,
+                "maxLength": 160
+              },
+              "summary": {
+                "type": "string",
+                "minLength": 1,
+                "maxLength": 320
+              },
+              "state": {
+                "enum": [
+                  "draft",
+                  "review-pending",
+                  "reference-only"
+                ]
+              }
+            },
+            "required": [],
+            "additionalProperties": false
           },
           "fixture_allow": {
-            "type": "boolean"
+            "const": true
           },
           "native_action_approved": {
-            "type": "boolean"
+            "const": false
+          },
+          "native_handoff_state": {
+            "const": "blocked"
+          },
+          "native_qualification": {
+            "const": "unresolved"
           }
         },
         "required": [
           "view",
           "fixture_allow",
-          "native_action_approved"
+          "native_action_approved",
+          "native_handoff_state",
+          "native_qualification"
         ],
         "additionalProperties": false
       }
@@ -71,37 +145,84 @@
         "properties": {
           "scope": {
             "type": "string",
+            "minLength": 1,
+            "maxLength": 64,
             "pattern": "^[a-z][a-z0-9-]{0,63}$"
           },
           "subject": {
             "type": "string",
+            "minLength": 1,
+            "maxLength": 64,
             "pattern": "^[a-z][a-z0-9-]{0,63}$"
+          },
+          "owner": {
+            "enum": [
+              "konnaxion.civic-context",
+              "orgo.operational-work",
+              "koali-spaces.host-surfaces",
+              "kor.mobile-projection",
+              "konfid.policy-binding"
+            ]
           },
           "resource": {
             "type": "string",
+            "minLength": 1,
+            "maxLength": 64,
             "pattern": "^[a-z][a-z0-9-]{0,63}$"
           },
           "version": {
             "type": "string",
-            "pattern": "^[0-9]+\\.[0-9]+\\.[0-9]+$"
+            "minLength": 1,
+            "maxLength": 20,
+            "pattern": "^[0-9]{1,6}\\.[0-9]{1,6}\\.[0-9]{1,6}$"
           },
-          "now": {
-            "type": "integer",
-            "minimum": 0,
-            "maximum": 100000000000
+          "resource_digest": {
+            "type": "string",
+            "minLength": 1,
+            "maxLength": 64,
+            "pattern": "^[a-f0-9]{64}$"
+          },
+          "identity_version": {
+            "type": "string",
+            "minLength": 1,
+            "maxLength": 20,
+            "pattern": "^[0-9]{1,6}\\.[0-9]{1,6}\\.[0-9]{1,6}$"
+          },
+          "source_version": {
+            "type": "string",
+            "minLength": 1,
+            "maxLength": 10,
+            "pattern": "^[0-9]{4}-[0-9]{2}-[0-9]{2}$"
+          },
+          "role": {
+            "type": "string",
+            "minLength": 1,
+            "maxLength": 64,
+            "pattern": "^[a-z][a-z0-9-]{0,63}$"
           },
           "projection": {
             "type": "object",
-            "maxProperties": 200
+            "maxProperties": 0
+          },
+          "intent": {
+            "type": "string",
+            "minLength": 1,
+            "maxLength": 64,
+            "pattern": "^[a-z][a-z0-9-]{0,63}$"
           }
         },
         "required": [
           "scope",
           "subject",
+          "owner",
           "resource",
           "version",
-          "now",
-          "projection"
+          "resource_digest",
+          "identity_version",
+          "source_version",
+          "role",
+          "projection",
+          "intent"
         ],
         "additionalProperties": false
       },
@@ -110,19 +231,29 @@
         "properties": {
           "view": {
             "type": "object",
-            "maxProperties": 200
+            "properties": {},
+            "required": [],
+            "additionalProperties": false
           },
           "fixture_allow": {
-            "type": "boolean"
+            "const": true
           },
           "native_action_approved": {
-            "type": "boolean"
+            "const": false
+          },
+          "native_handoff_state": {
+            "const": "blocked"
+          },
+          "native_qualification": {
+            "const": "unresolved"
           }
         },
         "required": [
           "view",
           "fixture_allow",
-          "native_action_approved"
+          "native_action_approved",
+          "native_handoff_state",
+          "native_qualification"
         ],
         "additionalProperties": false
       }
@@ -133,36 +264,81 @@
         "properties": {
           "scope": {
             "type": "string",
+            "minLength": 1,
+            "maxLength": 64,
             "pattern": "^[a-z][a-z0-9-]{0,63}$"
           },
           "subject": {
             "type": "string",
+            "minLength": 1,
+            "maxLength": 64,
             "pattern": "^[a-z][a-z0-9-]{0,63}$"
+          },
+          "owner": {
+            "enum": [
+              "konnaxion.civic-context",
+              "orgo.operational-work",
+              "koali-spaces.host-surfaces",
+              "kor.mobile-projection",
+              "konfid.policy-binding"
+            ]
           },
           "resource": {
             "type": "string",
+            "minLength": 1,
+            "maxLength": 64,
             "pattern": "^[a-z][a-z0-9-]{0,63}$"
           },
           "version": {
             "type": "string",
-            "pattern": "^[0-9]+\\.[0-9]+\\.[0-9]+$"
+            "minLength": 1,
+            "maxLength": 20,
+            "pattern": "^[0-9]{1,6}\\.[0-9]{1,6}\\.[0-9]{1,6}$"
           },
-          "now": {
-            "type": "integer",
-            "minimum": 0,
-            "maximum": 100000000000
+          "resource_digest": {
+            "type": "string",
+            "minLength": 1,
+            "maxLength": 64,
+            "pattern": "^[a-f0-9]{64}$"
+          },
+          "identity_version": {
+            "type": "string",
+            "minLength": 1,
+            "maxLength": 20,
+            "pattern": "^[0-9]{1,6}\\.[0-9]{1,6}\\.[0-9]{1,6}$"
+          },
+          "source_version": {
+            "type": "string",
+            "minLength": 1,
+            "maxLength": 10,
+            "pattern": "^[0-9]{4}-[0-9]{2}-[0-9]{2}$"
+          },
+          "role": {
+            "type": "string",
+            "minLength": 1,
+            "maxLength": 64,
+            "pattern": "^[a-z][a-z0-9-]{0,63}$"
           },
           "projection": {
             "type": "object",
-            "maxProperties": 200
+            "maxProperties": 64,
+            "propertyNames": {
+              "type": "string",
+              "maxLength": 64
+            },
+            "additionalProperties": true
           }
         },
         "required": [
           "scope",
           "subject",
+          "owner",
           "resource",
           "version",
-          "now",
+          "resource_digest",
+          "identity_version",
+          "source_version",
+          "role",
           "projection"
         ],
         "additionalProperties": false
@@ -172,67 +348,173 @@
         "properties": {
           "view": {
             "type": "object",
-            "maxProperties": 200
+            "properties": {
+              "title": {
+                "type": "string",
+                "minLength": 1,
+                "maxLength": 160
+              },
+              "summary": {
+                "type": "string",
+                "minLength": 1,
+                "maxLength": 320
+              },
+              "state": {
+                "enum": [
+                  "draft",
+                  "review-pending",
+                  "reference-only"
+                ]
+              }
+            },
+            "required": [],
+            "additionalProperties": false
           },
           "fixture_allow": {
-            "type": "boolean"
+            "const": true
           },
           "native_action_approved": {
-            "type": "boolean"
+            "const": false
+          },
+          "native_handoff_state": {
+            "const": "blocked"
+          },
+          "native_qualification": {
+            "const": "unresolved"
           }
         },
         "required": [
           "view",
           "fixture_allow",
-          "native_action_approved"
+          "native_action_approved",
+          "native_handoff_state",
+          "native_qualification"
         ],
         "additionalProperties": false
       }
     }
   },
-  "ports": {
-    "P008": "Future identity mapping; no identity trusted from request alone.",
-    "P015": "exact scoped subject operation resource version -> matching receipt, expires, allowed_fields; revoked false."
+  "dependency_ports": [
+    "P008",
+    "P015"
+  ],
+  "predecessor_pins": {
+    "P008": {
+      "path": "workstreams/platform/identity",
+      "version": "0.1.0",
+      "contract_sha256": "4eb06ef84eb0f0047d3287f6695ba196562e2dea128295f6df0d3e618e74502a",
+      "module_sha256": "d6af58b40f2627fbacb56d80261b52de1125f717a71e8a1e8ac1e77ecdadd6cd",
+      "status": "received-review-candidate-not-admitted"
+    },
+    "P015": {
+      "path": "workstreams/platform/provenance",
+      "version": "0.1.0",
+      "contract_sha256": "252315b936c7d3d7cc89344188b026bbdf24c45109c09434ed36295402ebf01a",
+      "module_sha256": "b60e7bd790eeef007759280b0fddae42f1f8eede4f1d315c8fc4c38e7c285204",
+      "status": "received-review-candidate-not-admitted"
+    }
   },
+  "frozen_pins": {
+    "library/upstream/index.json": "b5185c6e79050a05210c9f7508c788d7708b186d7a8decb2b765a561a3228a8f",
+    "library/ecosystem/catalog.json": "e26a3388ac1531936b3dcac4f99a3f95f057613c8c54118ba5f920cfc8615783"
+  },
+  "source_snapshot_sha256": "d3ed7545efe9d3caf6f46755e1acaa8d8bb6f474fc60beefcd333f1b0d73f526",
+  "source_date": "2026-12-23",
   "owner_references": [
     {
       "owner": "Konnaxion",
       "capability_id": "konnaxion.civic-context",
       "source_archive": "Konnaxion_Code_snapshot.zip",
+      "source_archive_sha256": "f6b1d28de266804bcbb92fc0eebe26f7d69749129eb60413a4c73b529d1cf083",
+      "source_capture_date": "2026-12-23",
       "evidence": [
         {
           "locator": "README.md",
           "sha256": "a0638151b1ae8073e6ebccc16b0edad2e3eeb94b1255e961b4d62587423b966a"
         }
       ],
-      "evidence_level": "verified_source_bytes_only",
+      "consulted_source_files": [
+        {
+          "locator": "AGENTS.md",
+          "sha256": "b32131edbe236d41cff2bd018d2af90f6ae504944e7ce4d2aa15a6d2f7151889"
+        },
+        {
+          "locator": "docs/Technical-Reference/AUTH_COMMON_IDENTITY_IMPLEMENTATION.md",
+          "sha256": "34d3e4a04d8b6e6332341956253f7ec573ac4f1f8aa7725979dafc63a0a833e2"
+        },
+        {
+          "locator": "docs/Technical-Reference/Kintsugi_Kompendio/ethiKos_Kintsugi_Update/27_EKOH_RATING_VISIBILITY_AND_ACCESS_CONTRACT.md",
+          "sha256": "c7df0e8bc0735da99e97b1b309b9703cb1e81c8d84b6e5e865fc920e0519c3ba"
+        }
+      ],
+      "evidence_level": "verified-source-bytes-only",
       "native_contract_version": null,
       "native_contract_digest": null,
-      "permission_prerequisite": "Separate owner review and app-local authorization",
-      "mode": "reference / unresolved handoff",
-      "boundary": "No finalized civic decision or native state write."
+      "native_contract_status": "unresolved for P009; no adopted owner adapter in capture",
+      "permission_prerequisite": "Independent authenticated application-local principal, exact tenant/resource/action/version, fresh policy and owner enforcement; explicit bilateral adoption.",
+      "mode": "design_reference_only / unresolved handoff",
+      "expected_review": "I003 review fixture port shapes and digest pins; I004/I005 independently qualify owner security, revocation, disclosure, expiry, obligations and exact native contract.",
+      "boundary": "No finalized civic decision or native state write.",
+      "ports": [
+        "P015",
+        "fixture-policy",
+        "fixture-policy-state",
+        "P008"
+      ],
+      "identity_support": "fixture mapping available"
     },
     {
       "owner": "Orgo",
       "capability_id": "orgo.operational-work",
       "source_archive": "Orgo_Code_snapshot.zip",
+      "source_archive_sha256": "19623cc260fb0e310b4ea1f85b1d296794ebd8f575b9abb3ca333fab7bf5dec1",
+      "source_capture_date": "2026-12-23",
       "evidence": [
         {
           "locator": "README.md",
           "sha256": "43b5050baa59d0a1068a43843bfa0e7e5065eded22b2158d142739ab37cc80cc"
         }
       ],
-      "evidence_level": "verified_source_bytes_only",
+      "consulted_source_files": [
+        {
+          "locator": "AGENTS.md",
+          "sha256": "8093a98da9de8e473662da6e297d4b17f2074d95ecdd0691e1298bd60775d240"
+        },
+        {
+          "locator": "docs/Technical-Reference/COMMON_IDENTITY.md",
+          "sha256": "04446cad891d8d01055b5aafc89d8e54ca8e5e5c8c057fe7ee7c613b12125f76"
+        },
+        {
+          "locator": "docs/Technical-Reference/CONTRACTS.md",
+          "sha256": "67299c88cf0a93f7b276e3397635e1c19d6838692b995f32d8df94c3a73e664c"
+        },
+        {
+          "locator": "docs/Technical-Reference/TANDEM_EDUCATION_P3_AUTHORITY_PREREQUISITES.md",
+          "sha256": "ba4ee684d24f22766ed74390ccb1ffedf4c72ccaf0a6311c9566830ea0a7a2d0"
+        }
+      ],
+      "evidence_level": "verified-source-bytes-only",
       "native_contract_version": null,
       "native_contract_digest": null,
-      "permission_prerequisite": "Separate owner review and app-local authorization",
-      "mode": "reference / unresolved handoff",
-      "boundary": "Orgo owns case/task/effect; no direct state write."
+      "native_contract_status": "unresolved for P009; no adopted owner adapter in capture",
+      "permission_prerequisite": "Independent authenticated application-local principal, exact tenant/resource/action/version, fresh policy and owner enforcement; explicit bilateral adoption.",
+      "mode": "design_reference_only / unresolved handoff",
+      "expected_review": "I003 review fixture port shapes and digest pins; I004/I005 independently qualify owner security, revocation, disclosure, expiry, obligations and exact native contract.",
+      "boundary": "Orgo owns case/task/effect; no direct state write.",
+      "ports": [
+        "P015",
+        "fixture-policy",
+        "fixture-policy-state",
+        "P008"
+      ],
+      "identity_support": "fixture mapping available"
     },
     {
       "owner": "Koali-Spaces",
       "capability_id": "koali-spaces.host-surfaces",
       "source_archive": "Koali-Spaces_Code_snapshot.zip",
+      "source_archive_sha256": "13e5b99f1fd901345da8221c0445c78c8736ed93187c7bdcc0a9abe6b3f83d00",
+      "source_capture_date": "2026-12-23",
       "evidence": [
         {
           "locator": "docs/02-architecture/01-authority-boundaries.md",
@@ -243,66 +525,1012 @@
           "sha256": "1a7df65aee752f9f9bc486bdc4c70b2d3ceb3fd8a5c9fbe5747ee15a797d1471"
         }
       ],
-      "evidence_level": "verified_source_bytes_only",
+      "consulted_source_files": [
+        {
+          "locator": "AGENTS.md",
+          "sha256": "25159f30fb44140845a4e22bb59a2c6f82b66c48d9ac4486e544c0a9a83ce57b"
+        },
+        {
+          "locator": "docs/09-security/01-authorization-boundary.md",
+          "sha256": "3a124074e0a29c21c9071989d6c5ad298dfe89f4a072dd588fc17ddf620bb9e8"
+        }
+      ],
+      "evidence_level": "verified-source-bytes-only",
       "native_contract_version": null,
       "native_contract_digest": null,
-      "permission_prerequisite": "Separate owner review and app-local authorization",
-      "mode": "reference / unresolved handoff",
-      "boundary": "Host owns admitted routes/Space lifecycle; no duplicate shell."
+      "native_contract_status": "unresolved for P009; no adopted owner adapter in capture",
+      "permission_prerequisite": "Independent authenticated application-local principal, exact tenant/resource/action/version, fresh policy and owner enforcement; explicit bilateral adoption.",
+      "mode": "design_reference_only / unresolved handoff",
+      "expected_review": "I003 review fixture port shapes and digest pins; I004/I005 independently qualify owner security, revocation, disclosure, expiry, obligations and exact native contract.",
+      "boundary": "Host owns admitted routes/Space lifecycle; no duplicate shell.",
+      "ports": [
+        "P015",
+        "fixture-policy",
+        "fixture-policy-state",
+        "P008"
+      ],
+      "identity_support": "fixture mapping available"
     },
     {
       "owner": "Kor",
       "capability_id": "kor.mobile-projection",
       "source_archive": "Kor_Code_snapshot.zip",
+      "source_archive_sha256": "a37ddd035897aff22ea4fbcee7efbb08e2d5353fbe138941d0c08225be142eb7",
+      "source_capture_date": "2026-12-23",
       "evidence": [
         {
           "locator": "README.md",
           "sha256": "e9f5d638665360c81a18385f550b9a5806588f1a2736f906fde351c92323761f"
         }
       ],
-      "evidence_level": "verified_source_bytes_only",
+      "consulted_source_files": [
+        {
+          "locator": "AGENTS.md",
+          "sha256": "9ea894093857468be825df81dee9c332f648b5b356c8fd0ec542f110020b5093"
+        },
+        {
+          "locator": "docs/07_AUTH_IDENTITY.md",
+          "sha256": "9d66979cdd02c682c4b161269081701ebfe21d1282877e765eadcb4aabd0a592"
+        },
+        {
+          "locator": "docs/43_LOCAL_AUTHORITY_AND_RECONCILIATION.md",
+          "sha256": "1e8cb61a0890dcf7ffdbf883dec9d19cc729635b17c7875f1ee1e809b96d5f9e"
+        }
+      ],
+      "evidence_level": "verified-source-bytes-only",
       "native_contract_version": null,
       "native_contract_digest": null,
-      "permission_prerequisite": "Separate owner review and app-local authorization",
-      "mode": "reference / unresolved handoff",
-      "boundary": "Owner-filtered projection; no cross-tenant inbox."
+      "native_contract_status": "unresolved for P009; no adopted owner adapter in capture",
+      "permission_prerequisite": "Independent authenticated application-local principal, exact tenant/resource/action/version, fresh policy and owner enforcement; explicit bilateral adoption.",
+      "mode": "design_reference_only / unresolved handoff",
+      "expected_review": "I003 review fixture port shapes and digest pins; I004/I005 independently qualify owner security, revocation, disclosure, expiry, obligations and exact native contract.",
+      "boundary": "Owner-filtered projection; no cross-tenant inbox.",
+      "ports": [
+        "P015",
+        "fixture-policy",
+        "fixture-policy-state"
+      ],
+      "identity_support": "unsupported direct owner target in installed P008"
     },
     {
       "owner": "Konfid",
       "capability_id": "konfid.policy-binding",
       "source_archive": "Konfid_Code_snapshot.zip",
+      "source_archive_sha256": "617acf5fc20110fd876cb3f655aa392e59af5a65e700f682dac0f013872944da",
+      "source_capture_date": "2026-12-23",
       "evidence": [
         {
           "locator": "docs/BRANCH08_POLICY_BRIDGE.md",
           "sha256": "c1d599a6fa5874a5b205e61b88618c422abe859e5ce9d4e8439c35647d636825"
         }
       ],
-      "evidence_level": "verified_source_bytes_only",
+      "consulted_source_files": [
+        {
+          "locator": "AGENTS.md",
+          "sha256": "49fbcab1c536f28c3ccffdddb3def4839c07e31cd3fc282e4bfe941372527ee6"
+        },
+        {
+          "locator": "docs/AUTH.md",
+          "sha256": "5e33928501cceb076fe48b03f538ccc059eceeeaf3b60c23fcc51f753bcf4449"
+        },
+        {
+          "locator": "src/konfid/adapters/policy.py",
+          "sha256": "58eff16ab7376392101ee5a43ea9209544171580889ac19cce9ff879c20faed4"
+        }
+      ],
+      "evidence_level": "verified-source-bytes-only",
       "native_contract_version": null,
       "native_contract_digest": null,
-      "permission_prerequisite": "Separate owner review and app-local authorization",
-      "mode": "reference / unresolved handoff",
-      "boundary": "No universal app grants; app-local policy authoritative."
+      "native_contract_status": "unresolved for P009; no adopted owner adapter in capture",
+      "permission_prerequisite": "Independent authenticated application-local principal, exact tenant/resource/action/version, fresh policy and owner enforcement; explicit bilateral adoption.",
+      "mode": "design_reference_only / unresolved handoff",
+      "expected_review": "I003 review fixture port shapes and digest pins; I004/I005 independently qualify owner security, revocation, disclosure, expiry, obligations and exact native contract.",
+      "boundary": "No universal app grants; app-local policy authoritative.",
+      "ports": [
+        "P015",
+        "fixture-policy",
+        "fixture-policy-state"
+      ],
+      "identity_support": "unsupported direct owner target in installed P008"
     }
   ],
-  "state_ownership": "Fresh exact scoped allow receipts, flat whitelisted values only, no denied-field metadata. TTL compared against explicit synthetic test clock.",
+  "ports": {
+    "P008": {
+      "operation": "resolve_context",
+      "request_payload": {
+        "type": "object",
+        "properties": {
+          "scope": {
+            "type": "string",
+            "pattern": "^[a-z][a-z0-9-]{0,63}$",
+            "minLength": 1,
+            "maxLength": 64
+          },
+          "subject": {
+            "type": "string",
+            "pattern": "^[a-z][a-z0-9-]{0,63}$",
+            "minLength": 1,
+            "maxLength": 64
+          },
+          "owner": {
+            "enum": [
+              "konnaxion.civic-context",
+              "orgo.operational-work",
+              "koali-spaces.host-surfaces"
+            ]
+          },
+          "version": {
+            "type": "string",
+            "pattern": "^[0-9]{1,6}\\.[0-9]{1,6}\\.[0-9]{1,6}$",
+            "maxLength": 20
+          },
+          "source_version": {
+            "type": "string",
+            "pattern": "^[0-9]{4}-[0-9]{2}-[0-9]{2}$",
+            "maxLength": 10
+          },
+          "role": {
+            "type": "string",
+            "pattern": "^[a-z][a-z0-9-]{0,63}$",
+            "minLength": 1,
+            "maxLength": 64
+          }
+        },
+        "required": [
+          "scope",
+          "subject",
+          "owner",
+          "version",
+          "source_version",
+          "role"
+        ],
+        "additionalProperties": false
+      },
+      "success_payload": {
+        "type": "object",
+        "properties": {
+          "scope": {
+            "type": "string",
+            "pattern": "^[a-z][a-z0-9-]{0,63}$",
+            "minLength": 1,
+            "maxLength": 64
+          },
+          "owner": {
+            "enum": [
+              "konnaxion.civic-context",
+              "orgo.operational-work",
+              "koali-spaces.host-surfaces"
+            ]
+          },
+          "authority_granted": {
+            "const": false
+          },
+          "native_handoff_state": {
+            "const": "blocked"
+          },
+          "native_qualification": {
+            "const": "unresolved"
+          },
+          "account_ref": {
+            "type": "string",
+            "pattern": "^[a-z][a-z0-9-]{0,63}$",
+            "minLength": 1,
+            "maxLength": 64
+          },
+          "proposal": {
+            "type": "object",
+            "properties": {
+              "affiliation_ref": {
+                "type": "string",
+                "pattern": "^[a-z][a-z0-9-]{0,63}$",
+                "minLength": 1,
+                "maxLength": 64
+              },
+              "functional_role": {
+                "type": "string",
+                "pattern": "^[a-z][a-z0-9-]{0,63}$",
+                "minLength": 1,
+                "maxLength": 64
+              },
+              "native_role_proposal": {
+                "type": "string",
+                "pattern": "^[a-z][a-z0-9-]{0,63}$",
+                "minLength": 1,
+                "maxLength": 64
+              }
+            },
+            "required": [
+              "affiliation_ref",
+              "functional_role",
+              "native_role_proposal"
+            ],
+            "additionalProperties": false
+          }
+        },
+        "required": [
+          "scope",
+          "owner",
+          "authority_granted",
+          "native_handoff_state",
+          "native_qualification",
+          "account_ref",
+          "proposal"
+        ],
+        "additionalProperties": false
+      },
+      "expectation": "Frozen envelope; exact scope and owner, functional role proposal, local account/affiliation; no authority granted; native blocked. Inject reviewed fixture only."
+    },
+    "P015": {
+      "operation": "resolve_ref",
+      "request_payload": {
+        "additionalProperties": false,
+        "properties": {
+          "expected_digest": {
+            "maxLength": 64,
+            "minLength": 64,
+            "pattern": "^[0-9a-f]{64}$",
+            "type": "string"
+          },
+          "reference": {
+            "additionalProperties": false,
+            "properties": {
+              "digest": {
+                "maxLength": 64,
+                "minLength": 64,
+                "pattern": "^[0-9a-f]{64}$",
+                "type": "string"
+              },
+              "id": {
+                "maxLength": 512,
+                "minLength": 1,
+                "type": "string"
+              },
+              "owner": {
+                "maxLength": 129,
+                "pattern": "^[a-z][a-z0-9-]{0,63}\\.[a-z][a-z0-9-]{0,63}$",
+                "type": "string"
+              },
+              "scope": {
+                "maxLength": 128,
+                "minLength": 1,
+                "pattern": "^[A-Za-z0-9][A-Za-z0-9._:-]{0,127}$",
+                "type": "string"
+              },
+              "version": {
+                "maxLength": 64,
+                "minLength": 1,
+                "type": "string"
+              }
+            },
+            "required": [
+              "owner",
+              "id",
+              "version",
+              "digest",
+              "scope"
+            ],
+            "type": "object"
+          },
+          "scope": {
+            "maxLength": 128,
+            "minLength": 1,
+            "pattern": "^[A-Za-z0-9][A-Za-z0-9._:-]{0,127}$",
+            "type": "string"
+          },
+          "verification": {
+            "default": "catalogue_reference",
+            "enum": [
+              "catalogue_reference",
+              "archive_member"
+            ]
+          }
+        },
+        "required": [
+          "scope",
+          "reference",
+          "expected_digest"
+        ],
+        "type": "object"
+      },
+      "success_payload": {
+        "additionalProperties": false,
+        "properties": {
+          "evidence_level": {
+            "enum": [
+              "pinned-catalogue-member-reference-only",
+              "verified-pinned-archive-member-bytes"
+            ]
+          },
+          "reference": {
+            "additionalProperties": false,
+            "properties": {
+              "digest": {
+                "maxLength": 64,
+                "minLength": 64,
+                "pattern": "^[0-9a-f]{64}$",
+                "type": "string"
+              },
+              "id": {
+                "maxLength": 512,
+                "minLength": 1,
+                "type": "string"
+              },
+              "owner": {
+                "maxLength": 129,
+                "pattern": "^[a-z][a-z0-9-]{0,63}\\.[a-z][a-z0-9-]{0,63}$",
+                "type": "string"
+              },
+              "scope": {
+                "maxLength": 128,
+                "minLength": 1,
+                "pattern": "^[A-Za-z0-9][A-Za-z0-9._:-]{0,127}$",
+                "type": "string"
+              },
+              "version": {
+                "maxLength": 64,
+                "minLength": 1,
+                "type": "string"
+              }
+            },
+            "required": [
+              "owner",
+              "id",
+              "version",
+              "digest",
+              "scope"
+            ],
+            "type": "object"
+          }
+        },
+        "required": [
+          "reference",
+          "evidence_level"
+        ],
+        "type": "object"
+      },
+      "expectation": "Frozen envelope; exact catalogue source pointer for each target owner and Konfid, scope and capture date, correlation; no policy or grant inferred."
+    },
+    "fixture-policy-state": {
+      "request": {
+        "type": "object",
+        "properties": {
+          "scope": {
+            "type": "string",
+            "minLength": 1,
+            "maxLength": 64,
+            "pattern": "^[a-z][a-z0-9-]{0,63}$"
+          },
+          "subject": {
+            "type": "string",
+            "minLength": 1,
+            "maxLength": 64,
+            "pattern": "^[a-z][a-z0-9-]{0,63}$"
+          },
+          "owner": {
+            "enum": [
+              "konnaxion.civic-context",
+              "orgo.operational-work",
+              "koali-spaces.host-surfaces",
+              "kor.mobile-projection",
+              "konfid.policy-binding"
+            ]
+          },
+          "resource": {
+            "type": "string",
+            "minLength": 1,
+            "maxLength": 64,
+            "pattern": "^[a-z][a-z0-9-]{0,63}$"
+          },
+          "version": {
+            "type": "string",
+            "minLength": 1,
+            "maxLength": 20,
+            "pattern": "^[0-9]{1,6}\\.[0-9]{1,6}\\.[0-9]{1,6}$"
+          },
+          "resource_digest": {
+            "type": "string",
+            "minLength": 1,
+            "maxLength": 64,
+            "pattern": "^[a-f0-9]{64}$"
+          },
+          "identity_version": {
+            "type": "string",
+            "minLength": 1,
+            "maxLength": 20,
+            "pattern": "^[0-9]{1,6}\\.[0-9]{1,6}\\.[0-9]{1,6}$"
+          },
+          "source_version": {
+            "type": "string",
+            "minLength": 1,
+            "maxLength": 10,
+            "pattern": "^[0-9]{4}-[0-9]{2}-[0-9]{2}$"
+          },
+          "role": {
+            "type": "string",
+            "minLength": 1,
+            "maxLength": 64,
+            "pattern": "^[a-z][a-z0-9-]{0,63}$"
+          },
+          "account_ref": {
+            "type": "string",
+            "minLength": 1,
+            "maxLength": 64,
+            "pattern": "^[a-z][a-z0-9-]{0,63}$"
+          },
+          "affiliation_ref": {
+            "type": "string",
+            "minLength": 1,
+            "maxLength": 64,
+            "pattern": "^[a-z][a-z0-9-]{0,63}$"
+          },
+          "request_id": {
+            "type": "string",
+            "minLength": 1,
+            "maxLength": 128
+          },
+          "operation": {
+            "enum": [
+              "authorize_read",
+              "authorize_action_intent",
+              "redact_projection"
+            ]
+          },
+          "payload_sha256": {
+            "type": "string",
+            "minLength": 1,
+            "maxLength": 64,
+            "pattern": "^[a-f0-9]{64}$"
+          },
+          "simulation_only": {
+            "const": true
+          }
+        },
+        "required": [
+          "scope",
+          "subject",
+          "owner",
+          "resource",
+          "version",
+          "resource_digest",
+          "identity_version",
+          "source_version",
+          "role",
+          "account_ref",
+          "affiliation_ref",
+          "request_id",
+          "operation",
+          "payload_sha256",
+          "simulation_only"
+        ],
+        "additionalProperties": false
+      },
+      "response": {
+        "type": "object",
+        "properties": {
+          "fixture_only": {
+            "const": true
+          },
+          "binding": {
+            "type": "object",
+            "properties": {
+              "scope": {
+                "type": "string",
+                "minLength": 1,
+                "maxLength": 64,
+                "pattern": "^[a-z][a-z0-9-]{0,63}$"
+              },
+              "subject": {
+                "type": "string",
+                "minLength": 1,
+                "maxLength": 64,
+                "pattern": "^[a-z][a-z0-9-]{0,63}$"
+              },
+              "owner": {
+                "enum": [
+                  "konnaxion.civic-context",
+                  "orgo.operational-work",
+                  "koali-spaces.host-surfaces",
+                  "kor.mobile-projection",
+                  "konfid.policy-binding"
+                ]
+              },
+              "resource": {
+                "type": "string",
+                "minLength": 1,
+                "maxLength": 64,
+                "pattern": "^[a-z][a-z0-9-]{0,63}$"
+              },
+              "version": {
+                "type": "string",
+                "minLength": 1,
+                "maxLength": 20,
+                "pattern": "^[0-9]{1,6}\\.[0-9]{1,6}\\.[0-9]{1,6}$"
+              },
+              "resource_digest": {
+                "type": "string",
+                "minLength": 1,
+                "maxLength": 64,
+                "pattern": "^[a-f0-9]{64}$"
+              },
+              "identity_version": {
+                "type": "string",
+                "minLength": 1,
+                "maxLength": 20,
+                "pattern": "^[0-9]{1,6}\\.[0-9]{1,6}\\.[0-9]{1,6}$"
+              },
+              "source_version": {
+                "type": "string",
+                "minLength": 1,
+                "maxLength": 10,
+                "pattern": "^[0-9]{4}-[0-9]{2}-[0-9]{2}$"
+              },
+              "role": {
+                "type": "string",
+                "minLength": 1,
+                "maxLength": 64,
+                "pattern": "^[a-z][a-z0-9-]{0,63}$"
+              },
+              "account_ref": {
+                "type": "string",
+                "minLength": 1,
+                "maxLength": 64,
+                "pattern": "^[a-z][a-z0-9-]{0,63}$"
+              },
+              "affiliation_ref": {
+                "type": "string",
+                "minLength": 1,
+                "maxLength": 64,
+                "pattern": "^[a-z][a-z0-9-]{0,63}$"
+              },
+              "request_id": {
+                "type": "string",
+                "minLength": 1,
+                "maxLength": 128
+              },
+              "operation": {
+                "enum": [
+                  "authorize_read",
+                  "authorize_action_intent",
+                  "redact_projection"
+                ]
+              },
+              "payload_sha256": {
+                "type": "string",
+                "minLength": 1,
+                "maxLength": 64,
+                "pattern": "^[a-f0-9]{64}$"
+              },
+              "simulation_only": {
+                "const": true
+              }
+            },
+            "required": [
+              "scope",
+              "subject",
+              "owner",
+              "resource",
+              "version",
+              "resource_digest",
+              "identity_version",
+              "source_version",
+              "role",
+              "account_ref",
+              "affiliation_ref",
+              "request_id",
+              "operation",
+              "payload_sha256",
+              "simulation_only"
+            ],
+            "additionalProperties": false
+          },
+          "now": {
+            "type": "integer",
+            "minimum": 0,
+            "maximum": 100000000000
+          },
+          "policy_revision": {
+            "type": "string",
+            "minLength": 1,
+            "maxLength": 20,
+            "pattern": "^[0-9]{1,6}\\.[0-9]{1,6}\\.[0-9]{1,6}$"
+          },
+          "policy_digest": {
+            "type": "string",
+            "minLength": 1,
+            "maxLength": 64,
+            "pattern": "^[a-f0-9]{64}$"
+          },
+          "grant_epoch": {
+            "type": "integer",
+            "minimum": 0,
+            "maximum": 2147483647
+          },
+          "revoked": {
+            "type": "boolean"
+          }
+        },
+        "required": [
+          "fixture_only",
+          "binding",
+          "now",
+          "policy_revision",
+          "policy_digest",
+          "grant_epoch",
+          "revoked"
+        ],
+        "additionalProperties": false
+      },
+      "expectation": "Trusted local snapshot and clock, current policy pin and grant epoch; re-read before and after fixture decision; same epoch/policy or fail closed."
+    },
+    "fixture-policy": {
+      "request": {
+        "type": "object",
+        "properties": {
+          "scope": {
+            "type": "string",
+            "minLength": 1,
+            "maxLength": 64,
+            "pattern": "^[a-z][a-z0-9-]{0,63}$"
+          },
+          "subject": {
+            "type": "string",
+            "minLength": 1,
+            "maxLength": 64,
+            "pattern": "^[a-z][a-z0-9-]{0,63}$"
+          },
+          "owner": {
+            "enum": [
+              "konnaxion.civic-context",
+              "orgo.operational-work",
+              "koali-spaces.host-surfaces",
+              "kor.mobile-projection",
+              "konfid.policy-binding"
+            ]
+          },
+          "resource": {
+            "type": "string",
+            "minLength": 1,
+            "maxLength": 64,
+            "pattern": "^[a-z][a-z0-9-]{0,63}$"
+          },
+          "version": {
+            "type": "string",
+            "minLength": 1,
+            "maxLength": 20,
+            "pattern": "^[0-9]{1,6}\\.[0-9]{1,6}\\.[0-9]{1,6}$"
+          },
+          "resource_digest": {
+            "type": "string",
+            "minLength": 1,
+            "maxLength": 64,
+            "pattern": "^[a-f0-9]{64}$"
+          },
+          "identity_version": {
+            "type": "string",
+            "minLength": 1,
+            "maxLength": 20,
+            "pattern": "^[0-9]{1,6}\\.[0-9]{1,6}\\.[0-9]{1,6}$"
+          },
+          "source_version": {
+            "type": "string",
+            "minLength": 1,
+            "maxLength": 10,
+            "pattern": "^[0-9]{4}-[0-9]{2}-[0-9]{2}$"
+          },
+          "role": {
+            "type": "string",
+            "minLength": 1,
+            "maxLength": 64,
+            "pattern": "^[a-z][a-z0-9-]{0,63}$"
+          },
+          "account_ref": {
+            "type": "string",
+            "minLength": 1,
+            "maxLength": 64,
+            "pattern": "^[a-z][a-z0-9-]{0,63}$"
+          },
+          "affiliation_ref": {
+            "type": "string",
+            "minLength": 1,
+            "maxLength": 64,
+            "pattern": "^[a-z][a-z0-9-]{0,63}$"
+          },
+          "request_id": {
+            "type": "string",
+            "minLength": 1,
+            "maxLength": 128
+          },
+          "operation": {
+            "enum": [
+              "authorize_read",
+              "authorize_action_intent",
+              "redact_projection"
+            ]
+          },
+          "payload_sha256": {
+            "type": "string",
+            "minLength": 1,
+            "maxLength": 64,
+            "pattern": "^[a-f0-9]{64}$"
+          },
+          "simulation_only": {
+            "const": true
+          }
+        },
+        "required": [
+          "scope",
+          "subject",
+          "owner",
+          "resource",
+          "version",
+          "resource_digest",
+          "identity_version",
+          "source_version",
+          "role",
+          "account_ref",
+          "affiliation_ref",
+          "request_id",
+          "operation",
+          "payload_sha256",
+          "simulation_only"
+        ],
+        "additionalProperties": false
+      },
+      "response": {
+        "type": "object",
+        "properties": {
+          "fixture_only": {
+            "const": true
+          },
+          "binding": {
+            "type": "object",
+            "properties": {
+              "scope": {
+                "type": "string",
+                "minLength": 1,
+                "maxLength": 64,
+                "pattern": "^[a-z][a-z0-9-]{0,63}$"
+              },
+              "subject": {
+                "type": "string",
+                "minLength": 1,
+                "maxLength": 64,
+                "pattern": "^[a-z][a-z0-9-]{0,63}$"
+              },
+              "owner": {
+                "enum": [
+                  "konnaxion.civic-context",
+                  "orgo.operational-work",
+                  "koali-spaces.host-surfaces",
+                  "kor.mobile-projection",
+                  "konfid.policy-binding"
+                ]
+              },
+              "resource": {
+                "type": "string",
+                "minLength": 1,
+                "maxLength": 64,
+                "pattern": "^[a-z][a-z0-9-]{0,63}$"
+              },
+              "version": {
+                "type": "string",
+                "minLength": 1,
+                "maxLength": 20,
+                "pattern": "^[0-9]{1,6}\\.[0-9]{1,6}\\.[0-9]{1,6}$"
+              },
+              "resource_digest": {
+                "type": "string",
+                "minLength": 1,
+                "maxLength": 64,
+                "pattern": "^[a-f0-9]{64}$"
+              },
+              "identity_version": {
+                "type": "string",
+                "minLength": 1,
+                "maxLength": 20,
+                "pattern": "^[0-9]{1,6}\\.[0-9]{1,6}\\.[0-9]{1,6}$"
+              },
+              "source_version": {
+                "type": "string",
+                "minLength": 1,
+                "maxLength": 10,
+                "pattern": "^[0-9]{4}-[0-9]{2}-[0-9]{2}$"
+              },
+              "role": {
+                "type": "string",
+                "minLength": 1,
+                "maxLength": 64,
+                "pattern": "^[a-z][a-z0-9-]{0,63}$"
+              },
+              "account_ref": {
+                "type": "string",
+                "minLength": 1,
+                "maxLength": 64,
+                "pattern": "^[a-z][a-z0-9-]{0,63}$"
+              },
+              "affiliation_ref": {
+                "type": "string",
+                "minLength": 1,
+                "maxLength": 64,
+                "pattern": "^[a-z][a-z0-9-]{0,63}$"
+              },
+              "request_id": {
+                "type": "string",
+                "minLength": 1,
+                "maxLength": 128
+              },
+              "operation": {
+                "enum": [
+                  "authorize_read",
+                  "authorize_action_intent",
+                  "redact_projection"
+                ]
+              },
+              "payload_sha256": {
+                "type": "string",
+                "minLength": 1,
+                "maxLength": 64,
+                "pattern": "^[a-f0-9]{64}$"
+              },
+              "simulation_only": {
+                "const": true
+              }
+            },
+            "required": [
+              "scope",
+              "subject",
+              "owner",
+              "resource",
+              "version",
+              "resource_digest",
+              "identity_version",
+              "source_version",
+              "role",
+              "account_ref",
+              "affiliation_ref",
+              "request_id",
+              "operation",
+              "payload_sha256",
+              "simulation_only"
+            ],
+            "additionalProperties": false
+          },
+          "policy_revision": {
+            "type": "string",
+            "minLength": 1,
+            "maxLength": 20,
+            "pattern": "^[0-9]{1,6}\\.[0-9]{1,6}\\.[0-9]{1,6}$"
+          },
+          "policy_digest": {
+            "type": "string",
+            "minLength": 1,
+            "maxLength": 64,
+            "pattern": "^[a-f0-9]{64}$"
+          },
+          "grant_epoch": {
+            "type": "integer",
+            "minimum": 0,
+            "maximum": 2147483647
+          },
+          "revoked": {
+            "type": "boolean"
+          },
+          "decision": {
+            "enum": [
+              "allow",
+              "deny",
+              "unknown"
+            ]
+          },
+          "issued_at": {
+            "type": "integer",
+            "minimum": 0,
+            "maximum": 100000000000
+          },
+          "expires_at": {
+            "type": "integer",
+            "minimum": 0,
+            "maximum": 100000000000
+          },
+          "allowed_fields": {
+            "type": "array",
+            "items": {
+              "enum": [
+                "title",
+                "summary",
+                "state"
+              ]
+            },
+            "maxItems": 3,
+            "uniqueItems": true
+          },
+          "obligations": {
+            "type": "array",
+            "items": {
+              "type": "string",
+              "minLength": 1,
+              "maxLength": 128
+            },
+            "maxItems": 16
+          }
+        },
+        "required": [
+          "fixture_only",
+          "binding",
+          "policy_revision",
+          "policy_digest",
+          "grant_epoch",
+          "revoked",
+          "decision",
+          "issued_at",
+          "expires_at",
+          "allowed_fields",
+          "obligations"
+        ],
+        "additionalProperties": false
+      },
+      "expectation": "Fictional owner decision bound to complete payload digest and exact identity, operation, scope and resource revision; strict expiry no more than 60 seconds; deny/unknown/revoked/nonempty obligations block. No issued native receipt."
+    }
+  },
+  "state_ownership": "Transient fixture preflight only; owner owns authentication, current policy, grant epoch, disclosure and native effect. No cache, grants, global identity, persistence or network.",
+  "security_boundary": "Read only fixed pinned files; no sibling import; exact injected port responses; no denied metadata, no counts; closed minimal view; native effect always false.",
   "failure_cases": [
     "malformed request",
-    "dependency unavailable",
-    "pin or scoped policy mismatch"
+    "missing or invalid port",
+    "changed pins",
+    "unsupported identity target",
+    "unresolved source",
+    "stale/revoked/unknown/denied grant",
+    "expired or future receipt",
+    "unhandled obligation",
+    "policy epoch drift",
+    "wrong owner/scope/account/version/correlation",
+    "invalid projected value"
   ],
+  "limits": {
+    "request_bytes": 16384,
+    "response_bytes": 65536,
+    "depth": 12,
+    "array_items": 128,
+    "object_properties": 128,
+    "policy_ttl_seconds": 60
+  },
   "fixture_paths": [
+    "fixtures/fictional-policy-scenario.json",
+    "fixtures/fixture-cases.json",
     "fixtures/request-authorize_action_intent.json",
     "fixtures/request-authorize_read.json",
     "fixtures/request-blocked.json",
+    "fixtures/request-denied.json",
+    "fixtures/request-expired.json",
+    "fixtures/request-hidden-field.json",
     "fixtures/request-malformed.json",
+    "fixtures/request-no-policy.json",
+    "fixtures/request-policy-drift.json",
     "fixtures/request-redact_projection.json",
+    "fixtures/request-revoked.json",
+    "fixtures/request-scope-denied.json",
+    "fixtures/request-unknown.json",
+    "fixtures/request-unsupported-owner.json",
+    "fixtures/request-wrong-version.json",
     "fixtures/result-authorize_action_intent.json",
     "fixtures/result-authorize_read.json",
     "fixtures/result-blocked.json",
+    "fixtures/result-denied.json",
+    "fixtures/result-expired.json",
+    "fixtures/result-hidden-field.json",
     "fixtures/result-malformed.json",
-    "fixtures/result-redact_projection.json"
+    "fixtures/result-no-policy.json",
+    "fixtures/result-policy-drift.json",
+    "fixtures/result-redact_projection.json",
+    "fixtures/result-revoked.json",
+    "fixtures/result-scope-denied.json",
+    "fixtures/result-unknown.json",
+    "fixtures/result-unsupported-owner.json",
+    "fixtures/result-wrong-version.json",
+    "fixtures/validation-evidence.json"
   ],
+  "simulation_only": true,
   "native_effect": false,
-  "simulation_only": true
+  "integration_note": "Frozen envelope unchanged; revised closed request/result shapes and explicit scoped fixture ports require I003 caller/schema/manifest review; no native contract adopted."
 }

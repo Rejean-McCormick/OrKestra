@@ -1,20 +1,14 @@
 {
-  "classification": "fictional_simulation",
-  "assignment": "R025",
-  "workflow_ref": "workflow:W025",
-  "workflow_sha256": "100cbb4fee16c2a0c16b760d3cd3337434c10841c90681bfb79b4aa7560f8eae",
-  "source_frame": {
-    "id": "salle-a-configurer",
-    "evidence_locator": "docs/banque-worlds/INDEX_TRAMES_EXISTANTES.md",
-    "relationship": "candidate analogy only"
-  },
+  "classification": "fictional_administrative_room_ride_notice_only",
+  "native_effect": false,
+  "measure": "Count bookings still missing either a room or a ride when the revised notices go out.",
   "decision_mapping": [
     {
       "native_decision": "D01",
       "local_step": "step-01",
       "pattern": "M12",
       "actor": "Hospital administrator",
-      "scope_place_reference": "HospitalOps · Delays → Clinic C6",
+      "station": "HospitalOps · Delays → Clinic C6",
       "source_guard": false,
       "needs": []
     },
@@ -23,7 +17,7 @@
       "local_step": "step-02",
       "pattern": "M10",
       "actor": "Room scheduler",
-      "scope_place_reference": "HospitalOps · Room calendar → C6",
+      "station": "HospitalOps · Room calendar → C6",
       "source_guard": false,
       "needs": [
         "step-01"
@@ -34,7 +28,7 @@
       "local_step": "step-03",
       "pattern": "M10",
       "actor": "Transport coordinator",
-      "scope_place_reference": "Orgo · Return trips → Van roster",
+      "station": "Orgo · Return trips → Van roster",
       "source_guard": false,
       "needs": [
         "step-01"
@@ -45,7 +39,7 @@
       "local_step": "step-04",
       "pattern": "M30",
       "actor": "Hospital administrator",
-      "scope_place_reference": "HospitalOps · C6 → Revised schedule",
+      "station": "HospitalOps · C6 → Revised schedule",
       "source_guard": true,
       "needs": [
         "step-02",
@@ -57,7 +51,7 @@
       "local_step": "step-05",
       "pattern": "M47",
       "actor": "Booking clerk",
-      "scope_place_reference": "HospitalOps · C6 → Private notices",
+      "station": "HospitalOps · C6 → Private notices",
       "source_guard": false,
       "needs": [
         "step-04"
@@ -68,7 +62,7 @@
       "local_step": "step-06",
       "pattern": "M59",
       "actor": "Hospital administrator",
-      "scope_place_reference": "Orgo · Clinic moves → C6 review",
+      "station": "Orgo · Clinic moves → C6 review",
       "source_guard": true,
       "needs": [
         "step-05"
@@ -76,119 +70,142 @@
     }
   ],
   "source_exception": {
-    "before": "step-04",
-    "native_before": "D04",
+    "before": "D04",
     "pattern": "M04",
-    "owner": "room-scheduler",
-    "condition": "The room calendar uses a temporary alias",
+    "actor": "Room scheduler",
+    "station": "HospitalOps · Room U2 → Building map",
+    "action": "Compare the temporary room label with the permanent number and floor.",
     "recovery": "Ask the floor desk to confirm the door label and correct the room reservation.",
     "proof": "Verified cross-reference for both room labels"
   },
-  "success_measure": "Count bookings still missing either a room or a ride when the revised notices go out.",
-  "privacy_boundary": "Share booking codes and time windows with transport. Keep individual contact details with the booking desk.",
-  "initial": {
-    "scope": "fiction-a",
-    "completed": [],
-    "native_effect": false
-  },
-  "projection": {
-    "private": {
-      "source_note": "SYNTHETIC-PRIVATE-W025",
-      "restricted_receipt": "SYNTHETIC-OWNER-REVIEW-ONLY"
-    },
-    "allowed_candidate_fields": [
-      "case_ref",
-      "review_status"
-    ],
-    "candidate": {
-      "case_ref": "FICTION-W025",
-      "review_status": "candidate only"
-    },
-    "public_release_authorized": false
-  },
   "scenarios": [
     {
-      "scenario": "original",
-      "trigger": "Fictional source-pattern rehearsal: A delayed clinic needs a room for six bookings after its ground-floor reservation ends. The last community van leaves at 5 pm.",
-      "outcome": "Expected fictional finish: All six bookings have a confirmed room and return plan. Each affected person has received the change. Measurement: Count bookings still missing either a room or a ride when the revised notices go out.",
-      "evidence": {
-        "step-01": {
-          "token": "FIXTURE-W025-original-step-01",
-          "scope": "fiction-a",
-          "version": "fixture-v1",
-          "claim": "Candidate evidence: C6 timing sheet with six booking codes",
-          "guard_reviewed": true,
-          "fictional": true
-        },
-        "step-02": {
-          "token": "FIXTURE-W025-original-step-02",
-          "scope": "fiction-a",
-          "version": "fixture-v1",
-          "claim": "Candidate evidence: Room U2 reserved for all six bookings",
-          "guard_reviewed": true,
-          "fictional": true
-        },
-        "step-03": {
-          "token": "FIXTURE-W025-original-step-03",
-          "scope": "fiction-a",
-          "version": "fixture-v1",
-          "claim": "Candidate evidence: Return seat and pickup window for each code",
-          "guard_reviewed": true,
-          "fictional": true
-        },
-        "step-04": {
-          "token": "FIXTURE-W025-original-step-04",
-          "scope": "fiction-a",
-          "version": "fixture-v1",
-          "claim": "Candidate evidence: Six matched room and ride entries",
-          "guard_reviewed": true,
-          "fictional": true
-        },
-        "step-05": {
-          "token": "FIXTURE-W025-original-step-05",
-          "scope": "fiction-a",
-          "version": "fixture-v1",
-          "claim": "Candidate evidence: Six individual delivery records with replies",
-          "guard_reviewed": true,
-          "fictional": true
-        },
-        "step-06": {
-          "token": "FIXTURE-W025-original-step-06",
-          "scope": "fiction-a",
-          "version": "fixture-v1",
-          "claim": "Candidate evidence: Six confirmations and no unmatched bookings",
-          "guard_reviewed": true,
-          "fictional": true
-        }
+      "id": "original",
+      "scope": "fiction-clinic-a",
+      "batch_ref": "C6",
+      "principals": {
+        "booking-clerk": "fiction-clinic-a:booking-clerk",
+        "hospital-administrator": "fiction-clinic-a:hospital-administrator",
+        "transport-coordinator": "fiction-clinic-a:transport-coordinator",
+        "floor-desk": "fiction-clinic-a:floor-desk",
+        "room-scheduler": "fiction-clinic-a:room-scheduler"
       },
+      "initial": {
+        "codes": [
+          "C6-01",
+          "C6-02",
+          "C6-03",
+          "C6-04",
+          "C6-05",
+          "C6-06"
+        ],
+        "room": "U2",
+        "floor": "upper-floor",
+        "alias": "TEMP-UPSTAIRS",
+        "last_regular_departure": 1020,
+        "completed": [],
+        "native_effect": false
+      },
+      "transport_request": {
+        "path": "fixtures/original-transport-projection.json",
+        "sha256": "a68dc009d1444f668bcced318c4b28841cb9ad880d7f10680cf1fa85e5cd247f"
+      },
+      "evidence": [
+        {
+          "step": "step-01",
+          "role": "hospital-administrator",
+          "principal": "fiction-clinic-a:hospital-administrator",
+          "artifact": {
+            "path": "fixtures/original-timing.json",
+            "sha256": "b710562772efbd7b27132c7cbc4a2e935bec6fa87f8b7185e738d5c447353801"
+          },
+          "source_guard": false,
+          "scope": "fiction-clinic-a"
+        },
+        {
+          "step": "step-02",
+          "role": "room-scheduler",
+          "principal": "fiction-clinic-a:room-scheduler",
+          "artifact": {
+            "path": "fixtures/original-room-current.json",
+            "sha256": "7eab9de4fae67b43101faf3cdb4516676d2d98f7fa6ef42e80f912d65b95a3d5"
+          },
+          "source_guard": false,
+          "scope": "fiction-clinic-a"
+        },
+        {
+          "step": "step-03",
+          "role": "transport-coordinator",
+          "principal": "fiction-clinic-a:transport-coordinator",
+          "artifact": {
+            "path": "fixtures/original-rides-current.json",
+            "sha256": "4d0555f904278aa677f0886ee41af93432fcd8b2938a0b6d478e75569cc32bf5"
+          },
+          "source_guard": false,
+          "scope": "fiction-clinic-a"
+        },
+        {
+          "step": "step-04",
+          "role": "hospital-administrator",
+          "principal": "fiction-clinic-a:hospital-administrator",
+          "artifact": {
+            "path": "fixtures/original-plan-current.json",
+            "sha256": "b7d969551c842646a73a7ba2fd88fd2ed513903cbcd725445e2669c929395ebc"
+          },
+          "source_guard": true,
+          "scope": "fiction-clinic-a"
+        },
+        {
+          "step": "step-05",
+          "role": "booking-clerk",
+          "principal": "fiction-clinic-a:booking-clerk",
+          "artifact": {
+            "path": "fixtures/original-notice-replies.json",
+            "sha256": "0e41a235a95ac9640016ab55545b0f1758314c415e9319fba6a0db99fb947caa"
+          },
+          "source_guard": false,
+          "scope": "fiction-clinic-a"
+        },
+        {
+          "step": "step-06",
+          "role": "hospital-administrator",
+          "principal": "fiction-clinic-a:hospital-administrator",
+          "artifact": {
+            "path": "fixtures/original-closure.json",
+            "sha256": "8497bf42302fe7de076f9b562627e648d148ecb9fc8b4468b715f89236bb94f6"
+          },
+          "source_guard": true,
+          "scope": "fiction-clinic-a"
+        }
+      ],
       "interruption": {
+        "kind": "alias",
         "before": "step-04",
         "owner": "room-scheduler",
-        "condition": "The room calendar uses a temporary alias",
-        "recovery": "Ask the floor desk to confirm the door label and correct the room reservation.",
-        "proof": "Verified cross-reference for both room labels",
-        "recovery_evidence": {
-          "token": "FIXTURE-W025-original-RECOVERY",
-          "scope": "fiction-a",
-          "version": "fixture-v2",
-          "claim": "Verified cross-reference for both room labels",
-          "reviewed": true,
-          "fictional": true
-        }
-      },
-      "expected_before_recovery": {
+        "condition": "The room calendar identifies the reservation by a temporary alias with no verified door mapping.",
+        "rejected_artifact": {
+          "path": "fixtures/original-room-unverified.json",
+          "sha256": "506fd3f38bcb4bd89fdc56fdcacab6ada3e30f775f341f19bbab9672c20e54c6"
+        },
+        "recovery_artifact": {
+          "path": "fixtures/original-room-current.json",
+          "sha256": "7eab9de4fae67b43101faf3cdb4516676d2d98f7fa6ef42e80f912d65b95a3d5"
+        },
+        "prior_rides": null,
+        "withdrawal": null,
+        "retained": [
+          "step-01",
+          "step-03"
+        ],
+        "invalidated": [],
         "blocked": [
           "step-04",
           "step-05",
           "step-06"
         ],
-        "retained": [
-          "step-01",
-          "step-02",
-          "step-03"
-        ]
+        "recovery": "Floor desk verifies the temporary label and permanent U2 door and floor; scheduler issues corrected reservation for same slots. Preserve confirmed transport evidence."
       },
-      "expected_after_recovery": {
+      "expected": {
         "completed": [
           "step-01",
           "step-02",
@@ -197,97 +214,186 @@
           "step-05",
           "step-06"
         ],
+        "missing_at_dispatch": 0,
+        "confirmed_count": 6,
+        "notices_sent_fixture": 6,
+        "pre_recovery_missing": 6,
+        "public_or_foreign_projection": [],
+        "transport_projection": [
+          {
+            "code": "C6-01",
+            "time_window": [
+              905,
+              1120
+            ]
+          },
+          {
+            "code": "C6-02",
+            "time_window": [
+              930,
+              1120
+            ]
+          },
+          {
+            "code": "C6-03",
+            "time_window": [
+              955,
+              1120
+            ]
+          },
+          {
+            "code": "C6-04",
+            "time_window": [
+              980,
+              1120
+            ]
+          },
+          {
+            "code": "C6-05",
+            "time_window": [
+              1005,
+              1120
+            ]
+          },
+          {
+            "code": "C6-06",
+            "time_window": [
+              1030,
+              1120
+            ]
+          }
+        ],
         "native_effect": false
-      },
-      "expected_negative_cases": [
-        "wrong_scope",
-        "missing_guard_evidence",
-        "missing_recovery",
-        "stale_version"
-      ]
+      }
     },
     {
-      "scenario": "transfer",
-      "trigger": "Six anonymous appointment slots move to another room; verify updated administrative notices.",
-      "outcome": "A reviewed local candidate addresses this trigger with an equivalent evidence route. Measurement: elapsed minutes from alternative report to reviewed candidate; original measure remains Count bookings still missing either a room or a ride when the revised notices go out.",
-      "evidence": {
-        "step-01": {
-          "token": "FIXTURE-W025-transfer-step-01",
-          "scope": "fiction-a",
-          "version": "fixture-v1",
-          "claim": "Candidate evidence: C6 timing sheet with six booking codes",
-          "guard_reviewed": true,
-          "fictional": true
-        },
-        "step-02": {
-          "token": "FIXTURE-W025-transfer-step-02",
-          "scope": "fiction-a",
-          "version": "fixture-v1",
-          "claim": "Candidate evidence: Room U2 reserved for all six bookings",
-          "guard_reviewed": true,
-          "fictional": true
-        },
-        "step-03": {
-          "token": "FIXTURE-W025-transfer-step-03",
-          "scope": "fiction-a",
-          "version": "fixture-v1",
-          "claim": "Candidate evidence: Return seat and pickup window for each code",
-          "guard_reviewed": true,
-          "fictional": true
-        },
-        "step-04": {
-          "token": "FIXTURE-W025-transfer-step-04",
-          "scope": "fiction-a",
-          "version": "fixture-v1",
-          "claim": "Candidate evidence: Six matched room and ride entries; explicit item and revision match required.",
-          "guard_reviewed": true,
-          "fictional": true
-        },
-        "step-05": {
-          "token": "FIXTURE-W025-transfer-step-05",
-          "scope": "fiction-a",
-          "version": "fixture-v1",
-          "claim": "Candidate evidence: Six individual delivery records with replies",
-          "guard_reviewed": true,
-          "fictional": true
-        },
-        "step-06": {
-          "token": "FIXTURE-W025-transfer-step-06",
-          "scope": "fiction-a",
-          "version": "fixture-v1",
-          "claim": "Candidate evidence: Six confirmations and no unmatched bookings",
-          "guard_reviewed": true,
-          "fictional": true
-        }
+      "id": "alternative-context",
+      "scope": "fiction-community-b",
+      "batch_ref": "A6",
+      "principals": {
+        "booking-clerk": "fiction-community-b:booking-clerk",
+        "hospital-administrator": "fiction-community-b:hospital-administrator",
+        "transport-coordinator": "fiction-community-b:transport-coordinator",
+        "floor-desk": "fiction-community-b:floor-desk",
+        "room-scheduler": "fiction-community-b:room-scheduler"
       },
+      "initial": {
+        "codes": [
+          "A6-01",
+          "A6-02",
+          "A6-03",
+          "A6-04",
+          "A6-05",
+          "A6-06"
+        ],
+        "room": "Workshop-B",
+        "floor": "level-two",
+        "alias": "Workshop-B",
+        "last_regular_departure": 960,
+        "completed": [],
+        "native_effect": false
+      },
+      "transport_request": {
+        "path": "fixtures/alternative-context-transport-projection.json",
+        "sha256": "56cd68b2c3d56a2996886e4a09bfc913a38b6949c127addc29a6f52189b09eb8"
+      },
+      "evidence": [
+        {
+          "step": "step-01",
+          "role": "hospital-administrator",
+          "principal": "fiction-community-b:hospital-administrator",
+          "artifact": {
+            "path": "fixtures/alternative-context-timing.json",
+            "sha256": "698b36107c0ea9978383b3a18174c944f9c125665c88b61f7d007b5efc27050d"
+          },
+          "source_guard": false,
+          "scope": "fiction-community-b"
+        },
+        {
+          "step": "step-02",
+          "role": "room-scheduler",
+          "principal": "fiction-community-b:room-scheduler",
+          "artifact": {
+            "path": "fixtures/alternative-context-room-current.json",
+            "sha256": "b2cd39ab127df162c28062c16b9d0e8f34a4da7503dcd0cba3baaae95f6e311b"
+          },
+          "source_guard": false,
+          "scope": "fiction-community-b"
+        },
+        {
+          "step": "step-03",
+          "role": "transport-coordinator",
+          "principal": "fiction-community-b:transport-coordinator",
+          "artifact": {
+            "path": "fixtures/alternative-context-rides-current.json",
+            "sha256": "a1d0ef99cab28276fa5d50452d99ae6827b4f4eedf03e4830d214a2a360bc8bd"
+          },
+          "source_guard": false,
+          "scope": "fiction-community-b"
+        },
+        {
+          "step": "step-04",
+          "role": "hospital-administrator",
+          "principal": "fiction-community-b:hospital-administrator",
+          "artifact": {
+            "path": "fixtures/alternative-context-plan-current.json",
+            "sha256": "f84731f6f7e74b71a58fa35071727de867d8ba3789967d8b6932f564f12ff8d7"
+          },
+          "source_guard": true,
+          "scope": "fiction-community-b"
+        },
+        {
+          "step": "step-05",
+          "role": "booking-clerk",
+          "principal": "fiction-community-b:booking-clerk",
+          "artifact": {
+            "path": "fixtures/alternative-context-notice-replies.json",
+            "sha256": "94e24e32fe4ede9d23c1f4b0315476e744dc771a4c52f060e933f15eda511f45"
+          },
+          "source_guard": false,
+          "scope": "fiction-community-b"
+        },
+        {
+          "step": "step-06",
+          "role": "hospital-administrator",
+          "principal": "fiction-community-b:hospital-administrator",
+          "artifact": {
+            "path": "fixtures/alternative-context-closure.json",
+            "sha256": "85468a1710063da55452962fc81c85c40e72ecc05533405bac9e9dd55398b063"
+          },
+          "source_guard": true,
+          "scope": "fiction-community-b"
+        }
+      ],
       "interruption": {
-        "before": "step-04",
-        "owner": "room-scheduler",
-        "condition": "The alternative record is not yet attributable to the correct item and revision. Six anonymous appointment slots move to another room; verify updated administrative notices.",
-        "recovery": "Adapt the source exception review to the alternate item: Ask the floor desk to confirm the door label and correct the room reservation. Require a locally reviewed evidence reference, never an actual owner approval.",
-        "proof": "Alternate context review note identifying item, scope and version; Verified cross-reference for both room labels is the source analogy.",
-        "recovery_evidence": {
-          "token": "FIXTURE-W025-transfer-RECOVERY",
-          "scope": "fiction-a",
-          "version": "fixture-v2",
-          "claim": "Alternate context review note identifying item, scope and version; Verified cross-reference for both room labels is the source analogy.",
-          "reviewed": true,
-          "fictional": true
-        }
-      },
-      "expected_before_recovery": {
+        "kind": "missing-ride",
+        "before": "step-03",
+        "owner": "transport-coordinator",
+        "condition": "Initial transport proposal has no seat for the sixth code; missing evidence must not be treated as approval.",
+        "rejected_artifact": {
+          "path": "fixtures/alternative-context-rides-incomplete.json",
+          "sha256": "4f0bb6eed86c0dae9cbf4e811e087980502f8efa69bad19812a332d3908e9e0e"
+        },
+        "recovery_artifact": {
+          "path": "fixtures/alternative-context-rides-current.json",
+          "sha256": "a1d0ef99cab28276fa5d50452d99ae6827b4f4eedf03e4830d214a2a360bc8bd"
+        },
+        "prior_rides": null,
+        "withdrawal": null,
+        "retained": [
+          "step-01",
+          "step-02"
+        ],
+        "invalidated": [],
         "blocked": [
+          "step-03",
           "step-04",
           "step-05",
           "step-06"
         ],
-        "retained": [
-          "step-01",
-          "step-02",
-          "step-03"
-        ]
+        "recovery": "Retain D01 and D02, request exact missing ride commitment for same code; validate capacity and windows; hold notices until all six match."
       },
-      "expected_after_recovery": {
+      "expected": {
         "completed": [
           "step-01",
           "step-02",
@@ -296,97 +402,193 @@
           "step-05",
           "step-06"
         ],
+        "missing_at_dispatch": 0,
+        "confirmed_count": 6,
+        "notices_sent_fixture": 6,
+        "pre_recovery_missing": 1,
+        "public_or_foreign_projection": [],
+        "transport_projection": [
+          {
+            "code": "A6-01",
+            "time_window": [
+              845,
+              1060
+            ]
+          },
+          {
+            "code": "A6-02",
+            "time_window": [
+              870,
+              1060
+            ]
+          },
+          {
+            "code": "A6-03",
+            "time_window": [
+              895,
+              1060
+            ]
+          },
+          {
+            "code": "A6-04",
+            "time_window": [
+              920,
+              1060
+            ]
+          },
+          {
+            "code": "A6-05",
+            "time_window": [
+              945,
+              1060
+            ]
+          },
+          {
+            "code": "A6-06",
+            "time_window": [
+              970,
+              1060
+            ]
+          }
+        ],
         "native_effect": false
-      },
-      "expected_negative_cases": [
-        "wrong_scope",
-        "missing_guard_evidence",
-        "missing_recovery",
-        "stale_version"
-      ]
+      }
     },
     {
-      "scenario": "correction",
-      "trigger": "A room alias conflicts with a different booking; retain unaffected slots and hold the ambiguous ones.",
-      "outcome": "Affected candidate remains held until the revised evidence is verified. Unaffected completed checkpoints are retained. Measure: blocked decisions before/after review and time to revised evidence; source: Count bookings still missing either a room or a ride when the revised notices go out.",
-      "evidence": {
-        "step-01": {
-          "token": "FIXTURE-W025-correction-step-01",
-          "scope": "fiction-a",
-          "version": "fixture-v1",
-          "claim": "Candidate evidence: C6 timing sheet with six booking codes",
-          "guard_reviewed": true,
-          "fictional": true
-        },
-        "step-02": {
-          "token": "FIXTURE-W025-correction-step-02",
-          "scope": "fiction-a",
-          "version": "fixture-v1",
-          "claim": "Candidate evidence: Room U2 reserved for all six bookings",
-          "guard_reviewed": true,
-          "fictional": true
-        },
-        "step-03": {
-          "token": "FIXTURE-W025-correction-step-03",
-          "scope": "fiction-a",
-          "version": "fixture-v1",
-          "claim": "Candidate evidence: Return seat and pickup window for each code",
-          "guard_reviewed": true,
-          "fictional": true
-        },
-        "step-04": {
-          "token": "FIXTURE-W025-correction-step-04",
-          "scope": "fiction-a",
-          "version": "fixture-v1",
-          "claim": "Candidate evidence: Six matched room and ride entries; explicit item and revision match required.",
-          "guard_reviewed": true,
-          "fictional": true
-        },
-        "step-05": {
-          "token": "FIXTURE-W025-correction-step-05",
-          "scope": "fiction-a",
-          "version": "fixture-v1",
-          "claim": "Candidate evidence: Six individual delivery records with replies",
-          "guard_reviewed": true,
-          "fictional": true
-        },
-        "step-06": {
-          "token": "FIXTURE-W025-correction-step-06",
-          "scope": "fiction-a",
-          "version": "fixture-v1",
-          "claim": "Candidate evidence: Six confirmations and no unmatched bookings",
-          "guard_reviewed": true,
-          "fictional": true
-        }
+      "id": "correction",
+      "scope": "fiction-clinic-c",
+      "batch_ref": "C6",
+      "principals": {
+        "booking-clerk": "fiction-clinic-c:booking-clerk",
+        "hospital-administrator": "fiction-clinic-c:hospital-administrator",
+        "transport-coordinator": "fiction-clinic-c:transport-coordinator",
+        "floor-desk": "fiction-clinic-c:floor-desk",
+        "room-scheduler": "fiction-clinic-c:room-scheduler"
       },
+      "initial": {
+        "codes": [
+          "C6-01",
+          "C6-02",
+          "C6-03",
+          "C6-04",
+          "C6-05",
+          "C6-06"
+        ],
+        "room": "R3",
+        "floor": "level-two",
+        "alias": "R3",
+        "last_regular_departure": 1020,
+        "completed": [],
+        "native_effect": false
+      },
+      "transport_request": {
+        "path": "fixtures/correction-transport-projection.json",
+        "sha256": "8a77150b1e5174bc25f222cc5d7cf5da1d0899f20c97c0e4241fa603e2b342ca"
+      },
+      "evidence": [
+        {
+          "step": "step-01",
+          "role": "hospital-administrator",
+          "principal": "fiction-clinic-c:hospital-administrator",
+          "artifact": {
+            "path": "fixtures/correction-timing.json",
+            "sha256": "765ef9feb7295ddab118edd22304982f9cdc177d0caac1cfe0a09ecee073d311"
+          },
+          "source_guard": false,
+          "scope": "fiction-clinic-c"
+        },
+        {
+          "step": "step-02",
+          "role": "room-scheduler",
+          "principal": "fiction-clinic-c:room-scheduler",
+          "artifact": {
+            "path": "fixtures/correction-room-current.json",
+            "sha256": "ab27e7f059d035ca66bcaa76c79459ff2a7c63917c3dafd93935176b8e658aa0"
+          },
+          "source_guard": false,
+          "scope": "fiction-clinic-c"
+        },
+        {
+          "step": "step-03",
+          "role": "transport-coordinator",
+          "principal": "fiction-clinic-c:transport-coordinator",
+          "artifact": {
+            "path": "fixtures/correction-rides-current.json",
+            "sha256": "98c2807e6471211edf23121e6f1b80a2aa570bb37e9836ba3ed85061613d2cd1"
+          },
+          "source_guard": false,
+          "scope": "fiction-clinic-c"
+        },
+        {
+          "step": "step-04",
+          "role": "hospital-administrator",
+          "principal": "fiction-clinic-c:hospital-administrator",
+          "artifact": {
+            "path": "fixtures/correction-plan-current.json",
+            "sha256": "587440d3bcd9e0827f8b4cb7f1cb39ddca165b22d87711a53e41ece1cc0f5741"
+          },
+          "source_guard": true,
+          "scope": "fiction-clinic-c"
+        },
+        {
+          "step": "step-05",
+          "role": "booking-clerk",
+          "principal": "fiction-clinic-c:booking-clerk",
+          "artifact": {
+            "path": "fixtures/correction-notice-replies.json",
+            "sha256": "9279af329c912216cf76618b83055b6619016cbbe714f364d7e0f44ea842479b"
+          },
+          "source_guard": false,
+          "scope": "fiction-clinic-c"
+        },
+        {
+          "step": "step-06",
+          "role": "hospital-administrator",
+          "principal": "fiction-clinic-c:hospital-administrator",
+          "artifact": {
+            "path": "fixtures/correction-closure.json",
+            "sha256": "7a6664c3c1ebb2f382c2ea0e61c2d47acc6e95406e1e88872e37cbf650f181aa"
+          },
+          "source_guard": true,
+          "scope": "fiction-clinic-c"
+        }
+      ],
       "interruption": {
-        "before": "step-04",
-        "owner": "room-scheduler",
-        "condition": "A room alias conflicts with a different booking; retain unaffected slots and hold the ambiguous ones.",
-        "recovery": "Do not use withdrawn or ambiguous material; preserve permitted history and seek a current, correctly scoped owner-review proposal. Source analogue: Ask the floor desk to confirm the door label and correct the room reservation.",
-        "proof": "Fictional replacement evidence token, source version and review note; original evidence type: Verified cross-reference for both room labels",
-        "recovery_evidence": {
-          "token": "FIXTURE-W025-correction-RECOVERY",
-          "scope": "fiction-a",
-          "version": "fixture-v2",
-          "claim": "Fictional replacement evidence token, source version and review note; original evidence type: Verified cross-reference for both room labels",
-          "reviewed": true,
-          "fictional": true
-        }
-      },
-      "expected_before_recovery": {
+        "kind": "withdrawn-seat",
+        "before": "step-05",
+        "owner": "booking-clerk",
+        "condition": "The previously matched sixth ride is withdrawn; stale matching plan no longer qualifies for private notices.",
+        "rejected_artifact": {
+          "path": "fixtures/correction-plan-stale.json",
+          "sha256": "66641c22ebffa638d689b7be89f0d47724d6cd09fdadedb35524b80aeb7be047"
+        },
+        "recovery_artifact": {
+          "path": "fixtures/correction-plan-current.json",
+          "sha256": "587440d3bcd9e0827f8b4cb7f1cb39ddca165b22d87711a53e41ece1cc0f5741"
+        },
+        "prior_rides": {
+          "path": "fixtures/correction-rides-prior.json",
+          "sha256": "c41611a3298cd6c14f5a8441182596347967b39ce4d2e39ae52cec3fc9abf16e"
+        },
+        "withdrawal": {
+          "path": "fixtures/correction-seat-withdrawal.json",
+          "sha256": "bb8363dbd250ea5a20b142fa2f16d9de5fada295b34977284b9212418956ee3e"
+        },
+        "retained": [
+          "step-01",
+          "step-02"
+        ],
+        "invalidated": [
+          "step-03",
+          "step-04"
+        ],
         "blocked": [
-          "step-04",
           "step-05",
           "step-06"
         ],
-        "retained": [
-          "step-01",
-          "step-02",
-          "step-03"
-        ]
+        "recovery": "Keep D01/D02 and five unchanged ride rows, invalidate D03/D04, verify withdrawal and replacement seat, then recompute exact matching before any individual notices."
       },
-      "expected_after_recovery": {
+      "expected": {
         "completed": [
           "step-01",
           "step-02",
@@ -395,14 +597,57 @@
           "step-05",
           "step-06"
         ],
+        "missing_at_dispatch": 0,
+        "confirmed_count": 6,
+        "notices_sent_fixture": 6,
+        "pre_recovery_missing": 1,
+        "public_or_foreign_projection": [],
+        "transport_projection": [
+          {
+            "code": "C6-01",
+            "time_window": [
+              905,
+              1120
+            ]
+          },
+          {
+            "code": "C6-02",
+            "time_window": [
+              930,
+              1120
+            ]
+          },
+          {
+            "code": "C6-03",
+            "time_window": [
+              955,
+              1120
+            ]
+          },
+          {
+            "code": "C6-04",
+            "time_window": [
+              980,
+              1120
+            ]
+          },
+          {
+            "code": "C6-05",
+            "time_window": [
+              1005,
+              1120
+            ]
+          },
+          {
+            "code": "C6-06",
+            "time_window": [
+              1030,
+              1120
+            ]
+          }
+        ],
         "native_effect": false
-      },
-      "expected_negative_cases": [
-        "wrong_scope",
-        "missing_guard_evidence",
-        "missing_recovery",
-        "stale_version"
-      ]
+      }
     }
   ]
 }

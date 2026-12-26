@@ -1,169 +1,1969 @@
 {
   "assignment": "P006",
-  "slug": "native-compiler",
-  "version": "0.1.0",
+  "failure_cases": [
+    "Malformed or unsupported fields",
+    "Wrong observed format/version or dependency pin",
+    "Missing, denied, revoked or unqualified port",
+    "Foreign scope/subject, inconsistent composition or rehearsal source",
+    "Missing native owner contract or scenario conversion blocks preflight"
+  ],
+  "fixture_paths": [
+    "fixtures/port-fixtures.json",
+    "fixtures/request-compile_candidate.json",
+    "fixtures/request-foreign-rehearsal.json",
+    "fixtures/request-malformed.json",
+    "fixtures/request-missing-dependency.json",
+    "fixtures/request-native_preflight_report.json",
+    "fixtures/request-owner-source-unresolved.json",
+    "fixtures/request-policy-denied.json",
+    "fixtures/request-revoked-mid-review.json",
+    "fixtures/request-unsupported-field.json",
+    "fixtures/request-wrong-format.json",
+    "fixtures/request-wrong-plan.json",
+    "fixtures/result-compile_candidate.json",
+    "fixtures/result-foreign-rehearsal.json",
+    "fixtures/result-malformed.json",
+    "fixtures/result-missing-dependency.json",
+    "fixtures/result-native_preflight_report.json",
+    "fixtures/result-owner-source-unresolved.json",
+    "fixtures/result-policy-denied.json",
+    "fixtures/result-revoked-mid-review.json",
+    "fixtures/result-unsupported-field.json",
+    "fixtures/result-wrong-format.json",
+    "fixtures/result-wrong-plan.json"
+  ],
+  "frozen_source_pins": {
+    "ecosystem": "e26a3388ac1531936b3dcac4f99a3f95f057613c8c54118ba5f920cfc8615783",
+    "upstream": "b5185c6e79050a05210c9f7508c788d7708b186d7a8decb2b765a561a3228a8f"
+  },
+  "limits": {
+    "contexts": 1,
+    "json_depth": 28,
+    "json_nodes": 100000,
+    "rehearsals": 32,
+    "request_and_port_utf8_bytes": 2000000,
+    "worlds": 200
+  },
+  "native_effect": false,
   "operations": {
     "compile_candidate": {
       "request": {
-        "type": "object",
+        "additionalProperties": false,
         "properties": {
-          "scope": {
-            "type": "string",
-            "pattern": "^[a-z][a-z0-9-]{0,63}$"
+          "classification": {
+            "const": "fictional"
           },
-          "plan_digest": {
-            "type": "string",
-            "pattern": "^[a-f0-9]{64}$"
-          },
-          "contract_version": {
-            "type": "string",
-            "pattern": "^[0-9]+\\.[0-9]+\\.[0-9]+$"
-          },
-          "contract_digest": {
-            "type": "string",
-            "pattern": "^[a-f0-9]{64}$"
-          },
-          "worlds": {
-            "type": "array",
-            "maxItems": 200,
-            "items": {
-              "type": "object",
-              "properties": {
-                "key": {
-                  "type": "string",
-                  "pattern": "^[a-z][a-z0-9-]{0,63}$"
+          "composition": {
+            "additionalProperties": false,
+            "properties": {
+              "assembly": {
+                "additionalProperties": false,
+                "properties": {
+                  "contexts": {
+                    "items": {
+                      "additionalProperties": false,
+                      "properties": {
+                        "default_selection": {
+                          "maxLength": 48,
+                          "minLength": 1,
+                          "pattern": "^[a-z][a-z0-9-]{0,47}$(?![\\s\\S])",
+                          "type": "string"
+                        },
+                        "edges": {
+                          "items": {
+                            "oneOf": [
+                              {
+                                "additionalProperties": false,
+                                "properties": {
+                                  "kind": {
+                                    "enum": [
+                                      "requires_recipe",
+                                      "references_recipe"
+                                    ]
+                                  },
+                                  "source": {
+                                    "maxLength": 64,
+                                    "minLength": 1,
+                                    "pattern": "^[a-z][a-z0-9-]{0,63}$",
+                                    "type": "string"
+                                  },
+                                  "target": {
+                                    "maxLength": 64,
+                                    "minLength": 1,
+                                    "pattern": "^[a-z][a-z0-9-]{0,63}$",
+                                    "type": "string"
+                                  },
+                                  "target_pin": {
+                                    "additionalProperties": false,
+                                    "properties": {
+                                      "bindings_sha256": {
+                                        "maxLength": 64,
+                                        "minLength": 64,
+                                        "pattern": "^[a-f0-9]{64}$",
+                                        "type": "string"
+                                      },
+                                      "pack_id": {
+                                        "maxLength": 48,
+                                        "minLength": 1,
+                                        "pattern": "^[a-z][a-z0-9-]{0,47}$",
+                                        "type": "string"
+                                      },
+                                      "pack_sha256": {
+                                        "maxLength": 64,
+                                        "minLength": 64,
+                                        "pattern": "^[a-f0-9]{64}$",
+                                        "type": "string"
+                                      },
+                                      "recipe_id": {
+                                        "maxLength": 48,
+                                        "minLength": 1,
+                                        "pattern": "^[a-z][a-z0-9-]{0,47}$",
+                                        "type": "string"
+                                      },
+                                      "version": {
+                                        "maxLength": 32,
+                                        "minLength": 1,
+                                        "pattern": "^(?:0|[1-9][0-9]{0,9})\\.(?:0|[1-9][0-9]{0,9})\\.(?:0|[1-9][0-9]{0,9})$",
+                                        "type": "string"
+                                      }
+                                    },
+                                    "required": [
+                                      "pack_id",
+                                      "version",
+                                      "pack_sha256",
+                                      "bindings_sha256",
+                                      "recipe_id"
+                                    ],
+                                    "type": "object"
+                                  }
+                                },
+                                "required": [
+                                  "source",
+                                  "target",
+                                  "target_pin",
+                                  "kind"
+                                ],
+                                "type": "object"
+                              },
+                              {
+                                "additionalProperties": false,
+                                "properties": {
+                                  "kind": {
+                                    "const": "requires_model"
+                                  },
+                                  "model": {
+                                    "additionalProperties": false,
+                                    "properties": {
+                                      "binding_id": {
+                                        "maxLength": 64,
+                                        "minLength": 1,
+                                        "pattern": "^[a-z][a-z0-9-]{0,63}$",
+                                        "type": "string"
+                                      },
+                                      "capability_id": {
+                                        "maxLength": 129,
+                                        "minLength": 1,
+                                        "pattern": "^[a-z][a-z0-9-]{0,63}\\.[a-z][a-z0-9-]{0,63}$",
+                                        "type": "string"
+                                      },
+                                      "mode": {
+                                        "enum": [
+                                          "reference",
+                                          "handoff_proposal"
+                                        ]
+                                      },
+                                      "model_id": {
+                                        "maxLength": 64,
+                                        "minLength": 1,
+                                        "pattern": "^[a-z][a-z0-9-]{0,63}$",
+                                        "type": "string"
+                                      },
+                                      "need": {
+                                        "enum": [
+                                          "required",
+                                          "optional"
+                                        ]
+                                      }
+                                    },
+                                    "required": [
+                                      "model_id",
+                                      "binding_id",
+                                      "capability_id",
+                                      "mode",
+                                      "need"
+                                    ],
+                                    "type": "object"
+                                  },
+                                  "source": {
+                                    "maxLength": 64,
+                                    "minLength": 1,
+                                    "pattern": "^[a-z][a-z0-9-]{0,63}$",
+                                    "type": "string"
+                                  },
+                                  "target": {
+                                    "maxLength": 64,
+                                    "minLength": 1,
+                                    "pattern": "^[a-z][a-z0-9-]{0,63}$",
+                                    "type": "string"
+                                  },
+                                  "target_pin": {
+                                    "additionalProperties": false,
+                                    "properties": {
+                                      "bindings_sha256": {
+                                        "maxLength": 64,
+                                        "minLength": 64,
+                                        "pattern": "^[a-f0-9]{64}$",
+                                        "type": "string"
+                                      },
+                                      "pack_id": {
+                                        "maxLength": 48,
+                                        "minLength": 1,
+                                        "pattern": "^[a-z][a-z0-9-]{0,47}$",
+                                        "type": "string"
+                                      },
+                                      "pack_sha256": {
+                                        "maxLength": 64,
+                                        "minLength": 64,
+                                        "pattern": "^[a-f0-9]{64}$",
+                                        "type": "string"
+                                      },
+                                      "recipe_id": {
+                                        "maxLength": 48,
+                                        "minLength": 1,
+                                        "pattern": "^[a-z][a-z0-9-]{0,47}$",
+                                        "type": "string"
+                                      },
+                                      "version": {
+                                        "maxLength": 32,
+                                        "minLength": 1,
+                                        "pattern": "^(?:0|[1-9][0-9]{0,9})\\.(?:0|[1-9][0-9]{0,9})\\.(?:0|[1-9][0-9]{0,9})$",
+                                        "type": "string"
+                                      }
+                                    },
+                                    "required": [
+                                      "pack_id",
+                                      "version",
+                                      "pack_sha256",
+                                      "bindings_sha256",
+                                      "recipe_id"
+                                    ],
+                                    "type": "object"
+                                  }
+                                },
+                                "required": [
+                                  "source",
+                                  "target",
+                                  "target_pin",
+                                  "kind",
+                                  "model"
+                                ],
+                                "type": "object"
+                              }
+                            ]
+                          },
+                          "maxItems": 64,
+                          "minItems": 0,
+                          "type": "array"
+                        },
+                        "forms": {
+                          "additionalProperties": {
+                            "additionalProperties": false,
+                            "properties": {
+                              "form_id": {
+                                "maxLength": 128,
+                                "minLength": 1,
+                                "pattern": "^[A-Za-z0-9][A-Za-z0-9_.:-]{0,127}$(?![\\s\\S])",
+                                "type": "string"
+                              },
+                              "locale": {
+                                "maxLength": 6,
+                                "minLength": 1,
+                                "pattern": "^[a-z]{2,3}(?:-[A-Z]{2})?$(?![\\s\\S])",
+                                "type": "string"
+                              },
+                              "schema_digest": {
+                                "maxLength": 64,
+                                "minLength": 1,
+                                "pattern": "^[a-f0-9]{64}$(?![\\s\\S])",
+                                "type": "string"
+                              },
+                              "translation_digest": {
+                                "maxLength": 64,
+                                "minLength": 1,
+                                "pattern": "^[a-f0-9]{64}$(?![\\s\\S])",
+                                "type": "string"
+                              },
+                              "translation_version": {
+                                "maxLength": 29,
+                                "minLength": 1,
+                                "pattern": "^(?:0|[1-9][0-9]{0,8})\\.(?:0|[1-9][0-9]{0,8})\\.(?:0|[1-9][0-9]{0,8})$(?![\\s\\S])",
+                                "type": "string"
+                              },
+                              "values": {
+                                "additionalProperties": false,
+                                "properties": {
+                                  "language": {
+                                    "maxLength": 32,
+                                    "minLength": 1,
+                                    "pattern": "^[a-z]{2,3}(-[A-Za-z0-9]{2,8})*$",
+                                    "type": "string"
+                                  },
+                                  "organization": {
+                                    "maxLength": 150,
+                                    "minLength": 1,
+                                    "type": "string"
+                                  },
+                                  "territory": {
+                                    "maxLength": 150,
+                                    "minLength": 1,
+                                    "type": "string"
+                                  }
+                                },
+                                "type": "object"
+                              },
+                              "version": {
+                                "maxLength": 29,
+                                "minLength": 1,
+                                "pattern": "^(?:0|[1-9][0-9]{0,8})\\.(?:0|[1-9][0-9]{0,8})\\.(?:0|[1-9][0-9]{0,8})$(?![\\s\\S])",
+                                "type": "string"
+                              }
+                            },
+                            "required": [
+                              "form_id",
+                              "version",
+                              "schema_digest",
+                              "locale",
+                              "translation_version",
+                              "translation_digest",
+                              "values"
+                            ],
+                            "type": "object"
+                          },
+                          "maxProperties": 8,
+                          "minProperties": 1,
+                          "propertyNames": {
+                            "maxLength": 48,
+                            "minLength": 1,
+                            "pattern": "^[a-z][a-z0-9-]{0,47}$(?![\\s\\S])",
+                            "type": "string"
+                          },
+                          "type": "object"
+                        },
+                        "scope": {
+                          "maxLength": 48,
+                          "minLength": 1,
+                          "pattern": "^[a-z][a-z0-9-]{0,47}$(?![\\s\\S])",
+                          "type": "string"
+                        },
+                        "selections": {
+                          "items": {
+                            "additionalProperties": false,
+                            "properties": {
+                              "id": {
+                                "maxLength": 48,
+                                "minLength": 1,
+                                "pattern": "^[a-z][a-z0-9-]{0,47}$(?![\\s\\S])",
+                                "type": "string"
+                              },
+                              "pin": {
+                                "additionalProperties": false,
+                                "properties": {
+                                  "bindings_sha256": {
+                                    "maxLength": 64,
+                                    "minLength": 64,
+                                    "pattern": "^[a-f0-9]{64}$",
+                                    "type": "string"
+                                  },
+                                  "pack_id": {
+                                    "maxLength": 48,
+                                    "minLength": 1,
+                                    "pattern": "^[a-z][a-z0-9-]{0,47}$",
+                                    "type": "string"
+                                  },
+                                  "pack_sha256": {
+                                    "maxLength": 64,
+                                    "minLength": 64,
+                                    "pattern": "^[a-f0-9]{64}$",
+                                    "type": "string"
+                                  },
+                                  "recipe_id": {
+                                    "maxLength": 48,
+                                    "minLength": 1,
+                                    "pattern": "^[a-z][a-z0-9-]{0,47}$",
+                                    "type": "string"
+                                  },
+                                  "version": {
+                                    "maxLength": 32,
+                                    "minLength": 1,
+                                    "pattern": "^(?:0|[1-9][0-9]{0,9})\\.(?:0|[1-9][0-9]{0,9})\\.(?:0|[1-9][0-9]{0,9})$",
+                                    "type": "string"
+                                  }
+                                },
+                                "required": [
+                                  "pack_id",
+                                  "version",
+                                  "pack_sha256",
+                                  "bindings_sha256",
+                                  "recipe_id"
+                                ],
+                                "type": "object"
+                              }
+                            },
+                            "required": [
+                              "id",
+                              "pin"
+                            ],
+                            "type": "object"
+                          },
+                          "maxItems": 8,
+                          "minItems": 1,
+                          "type": "array"
+                        },
+                        "subject": {
+                          "maxLength": 128,
+                          "minLength": 1,
+                          "pattern": "^[A-Za-z0-9][A-Za-z0-9_.:-]{0,127}$(?![\\s\\S])",
+                          "type": "string"
+                        }
+                      },
+                      "required": [
+                        "scope",
+                        "subject",
+                        "selections",
+                        "edges",
+                        "default_selection",
+                        "forms"
+                      ],
+                      "type": "object"
+                    },
+                    "maxItems": 8,
+                    "minItems": 1,
+                    "type": "array"
+                  },
+                  "ecosystem_sha256": {
+                    "maxLength": 64,
+                    "minLength": 1,
+                    "pattern": "^[0-9a-f]{64}$(?![\\s\\S])",
+                    "type": "string"
+                  },
+                  "format": {
+                    "const": "orkestra.composer-request/0.1"
+                  },
+                  "mode": {
+                    "const": "simulation"
+                  }
                 },
-                "model": {
-                  "type": "string",
-                  "pattern": "^[a-z][a-z0-9-]{0,63}$"
+                "required": [
+                  "format",
+                  "mode",
+                  "ecosystem_sha256",
+                  "contexts"
+                ],
+                "type": "object"
+              }
+            },
+            "required": [
+              "assembly"
+            ],
+            "type": "object"
+          },
+          "expected_plan_sha256": {
+            "maxLength": 64,
+            "minLength": 1,
+            "pattern": "^[a-f0-9]{64}$",
+            "type": "string"
+          },
+          "rehearsals": {
+            "items": {
+              "additionalProperties": false,
+              "properties": {
+                "expected_plan_sha256": {
+                  "maxLength": 64,
+                  "minLength": 1,
+                  "pattern": "^[a-f0-9]{64}$",
+                  "type": "string"
+                },
+                "request": {
+                  "additionalProperties": false,
+                  "properties": {
+                    "abi": {
+                      "anyOf": [
+                        {
+                          "additionalProperties": false,
+                          "properties": {
+                            "sha256": {
+                              "maxLength": 64,
+                              "minLength": 1,
+                              "pattern": "^[a-f0-9]{64}$",
+                              "type": "string"
+                            },
+                            "version": {
+                              "maxLength": 64,
+                              "minLength": 1,
+                              "type": "string"
+                            }
+                          },
+                          "required": [
+                            "version",
+                            "sha256"
+                          ],
+                          "type": "object"
+                        },
+                        {
+                          "type": "null"
+                        }
+                      ]
+                    },
+                    "frame": {
+                      "anyOf": [
+                        {
+                          "additionalProperties": false,
+                          "properties": {
+                            "catalogue_sha256": {
+                              "maxLength": 64,
+                              "minLength": 1,
+                              "pattern": "^[a-f0-9]{64}$",
+                              "type": "string"
+                            },
+                            "id": {
+                              "maxLength": 64,
+                              "minLength": 1,
+                              "pattern": "^[a-z][a-z0-9-]{0,63}$",
+                              "type": "string"
+                            },
+                            "version": {
+                              "maxLength": 64,
+                              "minLength": 1,
+                              "type": "string"
+                            }
+                          },
+                          "required": [
+                            "id",
+                            "version",
+                            "catalogue_sha256"
+                          ],
+                          "type": "object"
+                        },
+                        {
+                          "type": "null"
+                        }
+                      ]
+                    },
+                    "mapping": {
+                      "items": {
+                        "additionalProperties": false,
+                        "properties": {
+                          "decision_id": {
+                            "maxLength": 16,
+                            "minLength": 1,
+                            "pattern": "^D[0-9]{2}$",
+                            "type": "string"
+                          },
+                          "step_id": {
+                            "maxLength": 64,
+                            "minLength": 1,
+                            "pattern": "^[a-z][a-z0-9-]{0,63}$",
+                            "type": "string"
+                          }
+                        },
+                        "required": [
+                          "decision_id",
+                          "step_id"
+                        ],
+                        "type": "object"
+                      },
+                      "maxItems": 32,
+                      "type": "array",
+                      "uniqueItems": true
+                    },
+                    "scope": {
+                      "maxLength": 128,
+                      "minLength": 1,
+                      "pattern": "^[A-Za-z0-9][A-Za-z0-9._:-]{0,127}$",
+                      "type": "string"
+                    },
+                    "selection": {
+                      "additionalProperties": false,
+                      "properties": {
+                        "bindings_sha256": {
+                          "maxLength": 64,
+                          "minLength": 1,
+                          "pattern": "^[a-f0-9]{64}$",
+                          "type": "string"
+                        },
+                        "model_id": {
+                          "maxLength": 64,
+                          "minLength": 1,
+                          "pattern": "^[a-z][a-z0-9-]{0,63}$",
+                          "type": "string"
+                        },
+                        "pack_id": {
+                          "maxLength": 48,
+                          "minLength": 1,
+                          "pattern": "^[a-z][a-z0-9-]{0,47}$",
+                          "type": "string"
+                        },
+                        "pack_sha256": {
+                          "maxLength": 64,
+                          "minLength": 1,
+                          "pattern": "^[a-f0-9]{64}$",
+                          "type": "string"
+                        },
+                        "recipe_id": {
+                          "maxLength": 48,
+                          "minLength": 1,
+                          "pattern": "^[a-z][a-z0-9-]{0,47}$",
+                          "type": "string"
+                        },
+                        "scenario_id": {
+                          "maxLength": 64,
+                          "minLength": 1,
+                          "pattern": "^[a-z][a-z0-9-]{0,63}$",
+                          "type": "string"
+                        },
+                        "version": {
+                          "maxLength": 32,
+                          "minLength": 1,
+                          "pattern": "^(?:0|[1-9][0-9]{0,9})\\.(?:0|[1-9][0-9]{0,9})\\.(?:0|[1-9][0-9]{0,9})$",
+                          "type": "string"
+                        }
+                      },
+                      "required": [
+                        "pack_id",
+                        "version",
+                        "pack_sha256",
+                        "bindings_sha256",
+                        "recipe_id",
+                        "model_id",
+                        "scenario_id"
+                      ],
+                      "type": "object"
+                    },
+                    "subject": {
+                      "maxLength": 128,
+                      "minLength": 1,
+                      "pattern": "^[A-Za-z0-9][A-Za-z0-9._:-]{0,127}$",
+                      "type": "string"
+                    },
+                    "workflow": {
+                      "additionalProperties": false,
+                      "properties": {
+                        "id": {
+                          "maxLength": 16,
+                          "minLength": 1,
+                          "pattern": "^W[0-9]{3}$",
+                          "type": "string"
+                        },
+                        "sha256": {
+                          "maxLength": 64,
+                          "minLength": 1,
+                          "pattern": "^[a-f0-9]{64}$",
+                          "type": "string"
+                        },
+                        "version": {
+                          "maxLength": 64,
+                          "minLength": 1,
+                          "type": "string"
+                        }
+                      },
+                      "required": [
+                        "id",
+                        "version",
+                        "sha256"
+                      ],
+                      "type": "object"
+                    }
+                  },
+                  "required": [
+                    "scope",
+                    "subject",
+                    "workflow",
+                    "selection",
+                    "frame",
+                    "mapping",
+                    "abi"
+                  ],
+                  "type": "object"
                 }
               },
               "required": [
-                "key",
-                "model"
+                "request",
+                "expected_plan_sha256"
               ],
-              "additionalProperties": false
-            }
+              "type": "object"
+            },
+            "maxItems": 32,
+            "minItems": 1,
+            "type": "array"
+          },
+          "target": {
+            "additionalProperties": false,
+            "properties": {
+              "engine_version": {
+                "maxLength": 64,
+                "minLength": 1,
+                "pattern": "^[A-Za-z0-9./-]+$",
+                "type": "string"
+              },
+              "layout": {
+                "maxLength": 64,
+                "minLength": 1,
+                "pattern": "^[A-Za-z0-9./-]+$",
+                "type": "string"
+              },
+              "universe_contract": {
+                "maxLength": 64,
+                "minLength": 1,
+                "pattern": "^[A-Za-z0-9./-]+$",
+                "type": "string"
+              },
+              "universe_contract_sha256": {
+                "maxLength": 64,
+                "minLength": 1,
+                "pattern": "^[a-f0-9]{64}$",
+                "type": "string"
+              },
+              "universe_parser_sha256": {
+                "maxLength": 64,
+                "minLength": 1,
+                "pattern": "^[a-f0-9]{64}$",
+                "type": "string"
+              },
+              "world_contract": {
+                "maxLength": 64,
+                "minLength": 1,
+                "pattern": "^[A-Za-z0-9./-]+$",
+                "type": "string"
+              },
+              "world_parser_sha256": {
+                "maxLength": 64,
+                "minLength": 1,
+                "pattern": "^[a-f0-9]{64}$",
+                "type": "string"
+              }
+            },
+            "required": [
+              "layout",
+              "engine_version",
+              "universe_contract",
+              "world_contract",
+              "universe_contract_sha256",
+              "world_parser_sha256",
+              "universe_parser_sha256"
+            ],
+            "type": "object"
           }
         },
         "required": [
-          "scope",
-          "plan_digest",
-          "contract_version",
-          "contract_digest",
-          "worlds"
+          "classification",
+          "target",
+          "composition",
+          "expected_plan_sha256",
+          "rehearsals"
         ],
-        "additionalProperties": false
+        "type": "object"
       },
       "result": {
-        "type": "object",
+        "additionalProperties": false,
         "properties": {
           "candidate": {
-            "type": "object",
-            "maxProperties": 200
+            "additionalProperties": false,
+            "properties": {
+              "classification": {
+                "const": "fictional"
+              },
+              "format": {
+                "const": "orkestra.native-candidate/0.2"
+              },
+              "import_performed": {
+                "const": false
+              },
+              "native_importable": {
+                "const": false
+              },
+              "owner_review_required": {
+                "const": true
+              },
+              "scope": {
+                "maxLength": 120,
+                "minLength": 1,
+                "pattern": "^[a-z0-9](?:[a-z0-9-]{0,118}[a-z0-9])?$",
+                "type": "string"
+              },
+              "source_plan_sha256": {
+                "maxLength": 64,
+                "minLength": 1,
+                "pattern": "^[a-f0-9]{64}$",
+                "type": "string"
+              },
+              "source_references": {
+                "items": {
+                  "additionalProperties": false,
+                  "properties": {
+                    "capability_id": {
+                      "maxLength": 129,
+                      "minLength": 1,
+                      "pattern": "^[a-z0-9-]+\\.[a-z0-9-]+$",
+                      "type": "string"
+                    },
+                    "evidence_level": {
+                      "const": "pinned-catalogue-member-reference-only"
+                    },
+                    "locator": {
+                      "maxLength": 512,
+                      "minLength": 1,
+                      "type": "string"
+                    },
+                    "sha256": {
+                      "maxLength": 64,
+                      "minLength": 1,
+                      "pattern": "^[a-f0-9]{64}$",
+                      "type": "string"
+                    }
+                  },
+                  "required": [
+                    "capability_id",
+                    "locator",
+                    "sha256",
+                    "evidence_level"
+                  ],
+                  "type": "object"
+                },
+                "maxItems": 100,
+                "minItems": 1,
+                "type": "array"
+              },
+              "target": {
+                "additionalProperties": false,
+                "properties": {
+                  "engine_version": {
+                    "const": "0.3.7"
+                  },
+                  "layout": {
+                    "const": "nested-v3"
+                  },
+                  "universe_contract": {
+                    "const": "kx-universe-pack/v1"
+                  },
+                  "universe_contract_sha256": {
+                    "const": "c2494d7c3ff356dd521daf2db20790e731727a9b01b9ac1d05a6be3bc01310ee"
+                  },
+                  "universe_parser_sha256": {
+                    "const": "bf1b4392bbed0fde3e02941d29c14e37a4b9340d8a7a5b691071d6f33ddaef7d"
+                  },
+                  "world_contract": {
+                    "const": "kx-world-pack/v1"
+                  },
+                  "world_parser_sha256": {
+                    "const": "910da724d00b6c3f9c1f197edf56d6d0495b154e6aa9b8229a08addda1c8ef49"
+                  }
+                },
+                "required": [
+                  "layout",
+                  "engine_version",
+                  "universe_contract",
+                  "world_contract",
+                  "universe_contract_sha256",
+                  "world_parser_sha256",
+                  "universe_parser_sha256"
+                ],
+                "type": "object"
+              },
+              "universe_fields": {
+                "additionalProperties": false,
+                "properties": {
+                  "default_world": {
+                    "maxLength": 120,
+                    "minLength": 1,
+                    "pattern": "^[a-z0-9](?:[a-z0-9-]{0,118}[a-z0-9])?$",
+                    "type": "string"
+                  },
+                  "title": {
+                    "maxLength": 120,
+                    "minLength": 1,
+                    "pattern": "^[a-z0-9](?:[a-z0-9-]{0,118}[a-z0-9])?$",
+                    "type": "string"
+                  },
+                  "universe_contract": {
+                    "const": "kx-universe-pack/v1"
+                  },
+                  "universe_key": {
+                    "maxLength": 120,
+                    "minLength": 1,
+                    "pattern": "^[a-z0-9](?:[a-z0-9-]{0,118}[a-z0-9])?$",
+                    "type": "string"
+                  },
+                  "visibility": {
+                    "const": "private"
+                  }
+                },
+                "required": [
+                  "universe_contract",
+                  "universe_key",
+                  "title",
+                  "visibility",
+                  "default_world"
+                ],
+                "type": "object"
+              },
+              "worlds": {
+                "items": {
+                  "additionalProperties": false,
+                  "properties": {
+                    "native_scenario_schema": {
+                      "type": "null"
+                    },
+                    "native_seed_version": {
+                      "type": "null"
+                    },
+                    "scenario_references": {
+                      "items": {
+                        "additionalProperties": false,
+                        "properties": {
+                          "rehearsal_sha256": {
+                            "anyOf": [
+                              {
+                                "maxLength": 64,
+                                "minLength": 1,
+                                "pattern": "^[a-f0-9]{64}$",
+                                "type": "string"
+                              },
+                              {
+                                "type": "null"
+                              }
+                            ]
+                          },
+                          "scenario_id": {
+                            "maxLength": 120,
+                            "minLength": 1,
+                            "pattern": "^[a-z0-9](?:[a-z0-9-]{0,118}[a-z0-9])?$",
+                            "type": "string"
+                          },
+                          "status": {
+                            "enum": [
+                              "fixture_reference_only",
+                              "unconverted"
+                            ]
+                          }
+                        },
+                        "required": [
+                          "scenario_id",
+                          "status",
+                          "rehearsal_sha256"
+                        ],
+                        "type": "object"
+                      },
+                      "maxItems": 200,
+                      "minItems": 1,
+                      "type": "array"
+                    },
+                    "source": {
+                      "additionalProperties": false,
+                      "properties": {
+                        "bindings_sha256": {
+                          "maxLength": 64,
+                          "minLength": 1,
+                          "pattern": "^[a-f0-9]{64}$",
+                          "type": "string"
+                        },
+                        "model_id": {
+                          "maxLength": 120,
+                          "minLength": 1,
+                          "pattern": "^[a-z0-9](?:[a-z0-9-]{0,118}[a-z0-9])?$",
+                          "type": "string"
+                        },
+                        "pack_id": {
+                          "maxLength": 120,
+                          "minLength": 1,
+                          "pattern": "^[a-z0-9](?:[a-z0-9-]{0,118}[a-z0-9])?$",
+                          "type": "string"
+                        },
+                        "pack_sha256": {
+                          "maxLength": 64,
+                          "minLength": 1,
+                          "pattern": "^[a-f0-9]{64}$",
+                          "type": "string"
+                        },
+                        "recipe_id": {
+                          "maxLength": 120,
+                          "minLength": 1,
+                          "pattern": "^[a-z0-9](?:[a-z0-9-]{0,118}[a-z0-9])?$",
+                          "type": "string"
+                        },
+                        "version": {
+                          "maxLength": 32,
+                          "minLength": 1,
+                          "pattern": "^[0-9]+\\.[0-9]+\\.[0-9]+$",
+                          "type": "string"
+                        }
+                      },
+                      "required": [
+                        "pack_id",
+                        "version",
+                        "pack_sha256",
+                        "bindings_sha256",
+                        "recipe_id",
+                        "model_id"
+                      ],
+                      "type": "object"
+                    },
+                    "world_fields": {
+                      "additionalProperties": false,
+                      "properties": {
+                        "title": {
+                          "maxLength": 2048,
+                          "minLength": 1,
+                          "type": "string"
+                        },
+                        "world_contract": {
+                          "const": "kx-world-pack/v1"
+                        },
+                        "world_key": {
+                          "maxLength": 120,
+                          "minLength": 1,
+                          "pattern": "^[a-z0-9](?:[a-z0-9-]{0,118}[a-z0-9])?$",
+                          "type": "string"
+                        }
+                      },
+                      "required": [
+                        "world_contract",
+                        "world_key",
+                        "title"
+                      ],
+                      "type": "object"
+                    },
+                    "world_key": {
+                      "maxLength": 120,
+                      "minLength": 1,
+                      "pattern": "^[a-z0-9](?:[a-z0-9-]{0,118}[a-z0-9])?$",
+                      "type": "string"
+                    }
+                  },
+                  "required": [
+                    "world_key",
+                    "world_fields",
+                    "source",
+                    "scenario_references",
+                    "native_seed_version",
+                    "native_scenario_schema"
+                  ],
+                  "type": "object"
+                },
+                "maxItems": 200,
+                "minItems": 1,
+                "type": "array"
+              }
+            },
+            "required": [
+              "format",
+              "classification",
+              "scope",
+              "source_plan_sha256",
+              "target",
+              "universe_fields",
+              "worlds",
+              "source_references",
+              "native_importable",
+              "owner_review_required",
+              "import_performed"
+            ],
+            "type": "object"
+          },
+          "preflight": {
+            "additionalProperties": false,
+            "properties": {
+              "blockers": {
+                "items": {
+                  "additionalProperties": false,
+                  "properties": {
+                    "code": {
+                      "enum": [
+                        "owner-native-contract-unresolved",
+                        "native-seed-version-unassigned",
+                        "native-scenario-schema-unqualified",
+                        "native-scenario-conversion-unimplemented",
+                        "native-topology-not-converted",
+                        "required-binding-unresolved",
+                        "unconverted-scenario-reference"
+                      ]
+                    },
+                    "state": {
+                      "const": "blocked"
+                    }
+                  },
+                  "required": [
+                    "code",
+                    "state"
+                  ],
+                  "type": "object"
+                },
+                "maxItems": 16,
+                "minItems": 1,
+                "type": "array"
+              },
+              "candidate_sha256": {
+                "maxLength": 64,
+                "minLength": 1,
+                "pattern": "^[a-f0-9]{64}$",
+                "type": "string"
+              },
+              "classification": {
+                "const": "fictional"
+              },
+              "format": {
+                "const": "orkestra.native-preflight/0.1"
+              },
+              "import_performed": {
+                "const": false
+              },
+              "manifest_subset_validation": {
+                "const": "passed-local-projection-only"
+              },
+              "native_handoff": {
+                "const": "blocked"
+              },
+              "native_importable": {
+                "const": false
+              },
+              "native_schema_validation": {
+                "const": "not-qualified"
+              }
+            },
+            "required": [
+              "format",
+              "classification",
+              "candidate_sha256",
+              "manifest_subset_validation",
+              "native_schema_validation",
+              "native_handoff",
+              "native_importable",
+              "import_performed",
+              "blockers"
+            ],
+            "type": "object"
           },
           "sha256": {
-            "type": "string",
-            "pattern": "^[a-f0-9]{64}$"
-          },
-          "owner_review_required": {
-            "type": "boolean"
+            "maxLength": 64,
+            "minLength": 1,
+            "pattern": "^[a-f0-9]{64}$",
+            "type": "string"
           }
         },
         "required": [
           "candidate",
           "sha256",
-          "owner_review_required"
+          "preflight"
         ],
-        "additionalProperties": false
+        "type": "object"
       }
     },
     "native_preflight_report": {
       "request": {
-        "type": "object",
+        "additionalProperties": false,
         "properties": {
-          "scope": {
-            "type": "string",
-            "pattern": "^[a-z][a-z0-9-]{0,63}$"
+          "classification": {
+            "const": "fictional"
           },
-          "plan_digest": {
-            "type": "string",
-            "pattern": "^[a-f0-9]{64}$"
-          },
-          "contract_version": {
-            "type": "string",
-            "pattern": "^[0-9]+\\.[0-9]+\\.[0-9]+$"
-          },
-          "contract_digest": {
-            "type": "string",
-            "pattern": "^[a-f0-9]{64}$"
-          },
-          "worlds": {
-            "type": "array",
-            "maxItems": 200,
-            "items": {
-              "type": "object",
-              "properties": {
-                "key": {
-                  "type": "string",
-                  "pattern": "^[a-z][a-z0-9-]{0,63}$"
+          "composition": {
+            "additionalProperties": false,
+            "properties": {
+              "assembly": {
+                "additionalProperties": false,
+                "properties": {
+                  "contexts": {
+                    "items": {
+                      "additionalProperties": false,
+                      "properties": {
+                        "default_selection": {
+                          "maxLength": 48,
+                          "minLength": 1,
+                          "pattern": "^[a-z][a-z0-9-]{0,47}$(?![\\s\\S])",
+                          "type": "string"
+                        },
+                        "edges": {
+                          "items": {
+                            "oneOf": [
+                              {
+                                "additionalProperties": false,
+                                "properties": {
+                                  "kind": {
+                                    "enum": [
+                                      "requires_recipe",
+                                      "references_recipe"
+                                    ]
+                                  },
+                                  "source": {
+                                    "maxLength": 64,
+                                    "minLength": 1,
+                                    "pattern": "^[a-z][a-z0-9-]{0,63}$",
+                                    "type": "string"
+                                  },
+                                  "target": {
+                                    "maxLength": 64,
+                                    "minLength": 1,
+                                    "pattern": "^[a-z][a-z0-9-]{0,63}$",
+                                    "type": "string"
+                                  },
+                                  "target_pin": {
+                                    "additionalProperties": false,
+                                    "properties": {
+                                      "bindings_sha256": {
+                                        "maxLength": 64,
+                                        "minLength": 64,
+                                        "pattern": "^[a-f0-9]{64}$",
+                                        "type": "string"
+                                      },
+                                      "pack_id": {
+                                        "maxLength": 48,
+                                        "minLength": 1,
+                                        "pattern": "^[a-z][a-z0-9-]{0,47}$",
+                                        "type": "string"
+                                      },
+                                      "pack_sha256": {
+                                        "maxLength": 64,
+                                        "minLength": 64,
+                                        "pattern": "^[a-f0-9]{64}$",
+                                        "type": "string"
+                                      },
+                                      "recipe_id": {
+                                        "maxLength": 48,
+                                        "minLength": 1,
+                                        "pattern": "^[a-z][a-z0-9-]{0,47}$",
+                                        "type": "string"
+                                      },
+                                      "version": {
+                                        "maxLength": 32,
+                                        "minLength": 1,
+                                        "pattern": "^(?:0|[1-9][0-9]{0,9})\\.(?:0|[1-9][0-9]{0,9})\\.(?:0|[1-9][0-9]{0,9})$",
+                                        "type": "string"
+                                      }
+                                    },
+                                    "required": [
+                                      "pack_id",
+                                      "version",
+                                      "pack_sha256",
+                                      "bindings_sha256",
+                                      "recipe_id"
+                                    ],
+                                    "type": "object"
+                                  }
+                                },
+                                "required": [
+                                  "source",
+                                  "target",
+                                  "target_pin",
+                                  "kind"
+                                ],
+                                "type": "object"
+                              },
+                              {
+                                "additionalProperties": false,
+                                "properties": {
+                                  "kind": {
+                                    "const": "requires_model"
+                                  },
+                                  "model": {
+                                    "additionalProperties": false,
+                                    "properties": {
+                                      "binding_id": {
+                                        "maxLength": 64,
+                                        "minLength": 1,
+                                        "pattern": "^[a-z][a-z0-9-]{0,63}$",
+                                        "type": "string"
+                                      },
+                                      "capability_id": {
+                                        "maxLength": 129,
+                                        "minLength": 1,
+                                        "pattern": "^[a-z][a-z0-9-]{0,63}\\.[a-z][a-z0-9-]{0,63}$",
+                                        "type": "string"
+                                      },
+                                      "mode": {
+                                        "enum": [
+                                          "reference",
+                                          "handoff_proposal"
+                                        ]
+                                      },
+                                      "model_id": {
+                                        "maxLength": 64,
+                                        "minLength": 1,
+                                        "pattern": "^[a-z][a-z0-9-]{0,63}$",
+                                        "type": "string"
+                                      },
+                                      "need": {
+                                        "enum": [
+                                          "required",
+                                          "optional"
+                                        ]
+                                      }
+                                    },
+                                    "required": [
+                                      "model_id",
+                                      "binding_id",
+                                      "capability_id",
+                                      "mode",
+                                      "need"
+                                    ],
+                                    "type": "object"
+                                  },
+                                  "source": {
+                                    "maxLength": 64,
+                                    "minLength": 1,
+                                    "pattern": "^[a-z][a-z0-9-]{0,63}$",
+                                    "type": "string"
+                                  },
+                                  "target": {
+                                    "maxLength": 64,
+                                    "minLength": 1,
+                                    "pattern": "^[a-z][a-z0-9-]{0,63}$",
+                                    "type": "string"
+                                  },
+                                  "target_pin": {
+                                    "additionalProperties": false,
+                                    "properties": {
+                                      "bindings_sha256": {
+                                        "maxLength": 64,
+                                        "minLength": 64,
+                                        "pattern": "^[a-f0-9]{64}$",
+                                        "type": "string"
+                                      },
+                                      "pack_id": {
+                                        "maxLength": 48,
+                                        "minLength": 1,
+                                        "pattern": "^[a-z][a-z0-9-]{0,47}$",
+                                        "type": "string"
+                                      },
+                                      "pack_sha256": {
+                                        "maxLength": 64,
+                                        "minLength": 64,
+                                        "pattern": "^[a-f0-9]{64}$",
+                                        "type": "string"
+                                      },
+                                      "recipe_id": {
+                                        "maxLength": 48,
+                                        "minLength": 1,
+                                        "pattern": "^[a-z][a-z0-9-]{0,47}$",
+                                        "type": "string"
+                                      },
+                                      "version": {
+                                        "maxLength": 32,
+                                        "minLength": 1,
+                                        "pattern": "^(?:0|[1-9][0-9]{0,9})\\.(?:0|[1-9][0-9]{0,9})\\.(?:0|[1-9][0-9]{0,9})$",
+                                        "type": "string"
+                                      }
+                                    },
+                                    "required": [
+                                      "pack_id",
+                                      "version",
+                                      "pack_sha256",
+                                      "bindings_sha256",
+                                      "recipe_id"
+                                    ],
+                                    "type": "object"
+                                  }
+                                },
+                                "required": [
+                                  "source",
+                                  "target",
+                                  "target_pin",
+                                  "kind",
+                                  "model"
+                                ],
+                                "type": "object"
+                              }
+                            ]
+                          },
+                          "maxItems": 64,
+                          "minItems": 0,
+                          "type": "array"
+                        },
+                        "forms": {
+                          "additionalProperties": {
+                            "additionalProperties": false,
+                            "properties": {
+                              "form_id": {
+                                "maxLength": 128,
+                                "minLength": 1,
+                                "pattern": "^[A-Za-z0-9][A-Za-z0-9_.:-]{0,127}$(?![\\s\\S])",
+                                "type": "string"
+                              },
+                              "locale": {
+                                "maxLength": 6,
+                                "minLength": 1,
+                                "pattern": "^[a-z]{2,3}(?:-[A-Z]{2})?$(?![\\s\\S])",
+                                "type": "string"
+                              },
+                              "schema_digest": {
+                                "maxLength": 64,
+                                "minLength": 1,
+                                "pattern": "^[a-f0-9]{64}$(?![\\s\\S])",
+                                "type": "string"
+                              },
+                              "translation_digest": {
+                                "maxLength": 64,
+                                "minLength": 1,
+                                "pattern": "^[a-f0-9]{64}$(?![\\s\\S])",
+                                "type": "string"
+                              },
+                              "translation_version": {
+                                "maxLength": 29,
+                                "minLength": 1,
+                                "pattern": "^(?:0|[1-9][0-9]{0,8})\\.(?:0|[1-9][0-9]{0,8})\\.(?:0|[1-9][0-9]{0,8})$(?![\\s\\S])",
+                                "type": "string"
+                              },
+                              "values": {
+                                "additionalProperties": false,
+                                "properties": {
+                                  "language": {
+                                    "maxLength": 32,
+                                    "minLength": 1,
+                                    "pattern": "^[a-z]{2,3}(-[A-Za-z0-9]{2,8})*$",
+                                    "type": "string"
+                                  },
+                                  "organization": {
+                                    "maxLength": 150,
+                                    "minLength": 1,
+                                    "type": "string"
+                                  },
+                                  "territory": {
+                                    "maxLength": 150,
+                                    "minLength": 1,
+                                    "type": "string"
+                                  }
+                                },
+                                "type": "object"
+                              },
+                              "version": {
+                                "maxLength": 29,
+                                "minLength": 1,
+                                "pattern": "^(?:0|[1-9][0-9]{0,8})\\.(?:0|[1-9][0-9]{0,8})\\.(?:0|[1-9][0-9]{0,8})$(?![\\s\\S])",
+                                "type": "string"
+                              }
+                            },
+                            "required": [
+                              "form_id",
+                              "version",
+                              "schema_digest",
+                              "locale",
+                              "translation_version",
+                              "translation_digest",
+                              "values"
+                            ],
+                            "type": "object"
+                          },
+                          "maxProperties": 8,
+                          "minProperties": 1,
+                          "propertyNames": {
+                            "maxLength": 48,
+                            "minLength": 1,
+                            "pattern": "^[a-z][a-z0-9-]{0,47}$(?![\\s\\S])",
+                            "type": "string"
+                          },
+                          "type": "object"
+                        },
+                        "scope": {
+                          "maxLength": 48,
+                          "minLength": 1,
+                          "pattern": "^[a-z][a-z0-9-]{0,47}$(?![\\s\\S])",
+                          "type": "string"
+                        },
+                        "selections": {
+                          "items": {
+                            "additionalProperties": false,
+                            "properties": {
+                              "id": {
+                                "maxLength": 48,
+                                "minLength": 1,
+                                "pattern": "^[a-z][a-z0-9-]{0,47}$(?![\\s\\S])",
+                                "type": "string"
+                              },
+                              "pin": {
+                                "additionalProperties": false,
+                                "properties": {
+                                  "bindings_sha256": {
+                                    "maxLength": 64,
+                                    "minLength": 64,
+                                    "pattern": "^[a-f0-9]{64}$",
+                                    "type": "string"
+                                  },
+                                  "pack_id": {
+                                    "maxLength": 48,
+                                    "minLength": 1,
+                                    "pattern": "^[a-z][a-z0-9-]{0,47}$",
+                                    "type": "string"
+                                  },
+                                  "pack_sha256": {
+                                    "maxLength": 64,
+                                    "minLength": 64,
+                                    "pattern": "^[a-f0-9]{64}$",
+                                    "type": "string"
+                                  },
+                                  "recipe_id": {
+                                    "maxLength": 48,
+                                    "minLength": 1,
+                                    "pattern": "^[a-z][a-z0-9-]{0,47}$",
+                                    "type": "string"
+                                  },
+                                  "version": {
+                                    "maxLength": 32,
+                                    "minLength": 1,
+                                    "pattern": "^(?:0|[1-9][0-9]{0,9})\\.(?:0|[1-9][0-9]{0,9})\\.(?:0|[1-9][0-9]{0,9})$",
+                                    "type": "string"
+                                  }
+                                },
+                                "required": [
+                                  "pack_id",
+                                  "version",
+                                  "pack_sha256",
+                                  "bindings_sha256",
+                                  "recipe_id"
+                                ],
+                                "type": "object"
+                              }
+                            },
+                            "required": [
+                              "id",
+                              "pin"
+                            ],
+                            "type": "object"
+                          },
+                          "maxItems": 8,
+                          "minItems": 1,
+                          "type": "array"
+                        },
+                        "subject": {
+                          "maxLength": 128,
+                          "minLength": 1,
+                          "pattern": "^[A-Za-z0-9][A-Za-z0-9_.:-]{0,127}$(?![\\s\\S])",
+                          "type": "string"
+                        }
+                      },
+                      "required": [
+                        "scope",
+                        "subject",
+                        "selections",
+                        "edges",
+                        "default_selection",
+                        "forms"
+                      ],
+                      "type": "object"
+                    },
+                    "maxItems": 8,
+                    "minItems": 1,
+                    "type": "array"
+                  },
+                  "ecosystem_sha256": {
+                    "maxLength": 64,
+                    "minLength": 1,
+                    "pattern": "^[0-9a-f]{64}$(?![\\s\\S])",
+                    "type": "string"
+                  },
+                  "format": {
+                    "const": "orkestra.composer-request/0.1"
+                  },
+                  "mode": {
+                    "const": "simulation"
+                  }
                 },
-                "model": {
-                  "type": "string",
-                  "pattern": "^[a-z][a-z0-9-]{0,63}$"
+                "required": [
+                  "format",
+                  "mode",
+                  "ecosystem_sha256",
+                  "contexts"
+                ],
+                "type": "object"
+              }
+            },
+            "required": [
+              "assembly"
+            ],
+            "type": "object"
+          },
+          "expected_plan_sha256": {
+            "maxLength": 64,
+            "minLength": 1,
+            "pattern": "^[a-f0-9]{64}$",
+            "type": "string"
+          },
+          "rehearsals": {
+            "items": {
+              "additionalProperties": false,
+              "properties": {
+                "expected_plan_sha256": {
+                  "maxLength": 64,
+                  "minLength": 1,
+                  "pattern": "^[a-f0-9]{64}$",
+                  "type": "string"
+                },
+                "request": {
+                  "additionalProperties": false,
+                  "properties": {
+                    "abi": {
+                      "anyOf": [
+                        {
+                          "additionalProperties": false,
+                          "properties": {
+                            "sha256": {
+                              "maxLength": 64,
+                              "minLength": 1,
+                              "pattern": "^[a-f0-9]{64}$",
+                              "type": "string"
+                            },
+                            "version": {
+                              "maxLength": 64,
+                              "minLength": 1,
+                              "type": "string"
+                            }
+                          },
+                          "required": [
+                            "version",
+                            "sha256"
+                          ],
+                          "type": "object"
+                        },
+                        {
+                          "type": "null"
+                        }
+                      ]
+                    },
+                    "frame": {
+                      "anyOf": [
+                        {
+                          "additionalProperties": false,
+                          "properties": {
+                            "catalogue_sha256": {
+                              "maxLength": 64,
+                              "minLength": 1,
+                              "pattern": "^[a-f0-9]{64}$",
+                              "type": "string"
+                            },
+                            "id": {
+                              "maxLength": 64,
+                              "minLength": 1,
+                              "pattern": "^[a-z][a-z0-9-]{0,63}$",
+                              "type": "string"
+                            },
+                            "version": {
+                              "maxLength": 64,
+                              "minLength": 1,
+                              "type": "string"
+                            }
+                          },
+                          "required": [
+                            "id",
+                            "version",
+                            "catalogue_sha256"
+                          ],
+                          "type": "object"
+                        },
+                        {
+                          "type": "null"
+                        }
+                      ]
+                    },
+                    "mapping": {
+                      "items": {
+                        "additionalProperties": false,
+                        "properties": {
+                          "decision_id": {
+                            "maxLength": 16,
+                            "minLength": 1,
+                            "pattern": "^D[0-9]{2}$",
+                            "type": "string"
+                          },
+                          "step_id": {
+                            "maxLength": 64,
+                            "minLength": 1,
+                            "pattern": "^[a-z][a-z0-9-]{0,63}$",
+                            "type": "string"
+                          }
+                        },
+                        "required": [
+                          "decision_id",
+                          "step_id"
+                        ],
+                        "type": "object"
+                      },
+                      "maxItems": 32,
+                      "type": "array",
+                      "uniqueItems": true
+                    },
+                    "scope": {
+                      "maxLength": 128,
+                      "minLength": 1,
+                      "pattern": "^[A-Za-z0-9][A-Za-z0-9._:-]{0,127}$",
+                      "type": "string"
+                    },
+                    "selection": {
+                      "additionalProperties": false,
+                      "properties": {
+                        "bindings_sha256": {
+                          "maxLength": 64,
+                          "minLength": 1,
+                          "pattern": "^[a-f0-9]{64}$",
+                          "type": "string"
+                        },
+                        "model_id": {
+                          "maxLength": 64,
+                          "minLength": 1,
+                          "pattern": "^[a-z][a-z0-9-]{0,63}$",
+                          "type": "string"
+                        },
+                        "pack_id": {
+                          "maxLength": 48,
+                          "minLength": 1,
+                          "pattern": "^[a-z][a-z0-9-]{0,47}$",
+                          "type": "string"
+                        },
+                        "pack_sha256": {
+                          "maxLength": 64,
+                          "minLength": 1,
+                          "pattern": "^[a-f0-9]{64}$",
+                          "type": "string"
+                        },
+                        "recipe_id": {
+                          "maxLength": 48,
+                          "minLength": 1,
+                          "pattern": "^[a-z][a-z0-9-]{0,47}$",
+                          "type": "string"
+                        },
+                        "scenario_id": {
+                          "maxLength": 64,
+                          "minLength": 1,
+                          "pattern": "^[a-z][a-z0-9-]{0,63}$",
+                          "type": "string"
+                        },
+                        "version": {
+                          "maxLength": 32,
+                          "minLength": 1,
+                          "pattern": "^(?:0|[1-9][0-9]{0,9})\\.(?:0|[1-9][0-9]{0,9})\\.(?:0|[1-9][0-9]{0,9})$",
+                          "type": "string"
+                        }
+                      },
+                      "required": [
+                        "pack_id",
+                        "version",
+                        "pack_sha256",
+                        "bindings_sha256",
+                        "recipe_id",
+                        "model_id",
+                        "scenario_id"
+                      ],
+                      "type": "object"
+                    },
+                    "subject": {
+                      "maxLength": 128,
+                      "minLength": 1,
+                      "pattern": "^[A-Za-z0-9][A-Za-z0-9._:-]{0,127}$",
+                      "type": "string"
+                    },
+                    "workflow": {
+                      "additionalProperties": false,
+                      "properties": {
+                        "id": {
+                          "maxLength": 16,
+                          "minLength": 1,
+                          "pattern": "^W[0-9]{3}$",
+                          "type": "string"
+                        },
+                        "sha256": {
+                          "maxLength": 64,
+                          "minLength": 1,
+                          "pattern": "^[a-f0-9]{64}$",
+                          "type": "string"
+                        },
+                        "version": {
+                          "maxLength": 64,
+                          "minLength": 1,
+                          "type": "string"
+                        }
+                      },
+                      "required": [
+                        "id",
+                        "version",
+                        "sha256"
+                      ],
+                      "type": "object"
+                    }
+                  },
+                  "required": [
+                    "scope",
+                    "subject",
+                    "workflow",
+                    "selection",
+                    "frame",
+                    "mapping",
+                    "abi"
+                  ],
+                  "type": "object"
                 }
               },
               "required": [
-                "key",
-                "model"
+                "request",
+                "expected_plan_sha256"
               ],
-              "additionalProperties": false
-            }
+              "type": "object"
+            },
+            "maxItems": 32,
+            "minItems": 1,
+            "type": "array"
+          },
+          "target": {
+            "additionalProperties": false,
+            "properties": {
+              "engine_version": {
+                "maxLength": 64,
+                "minLength": 1,
+                "pattern": "^[A-Za-z0-9./-]+$",
+                "type": "string"
+              },
+              "layout": {
+                "maxLength": 64,
+                "minLength": 1,
+                "pattern": "^[A-Za-z0-9./-]+$",
+                "type": "string"
+              },
+              "universe_contract": {
+                "maxLength": 64,
+                "minLength": 1,
+                "pattern": "^[A-Za-z0-9./-]+$",
+                "type": "string"
+              },
+              "universe_contract_sha256": {
+                "maxLength": 64,
+                "minLength": 1,
+                "pattern": "^[a-f0-9]{64}$",
+                "type": "string"
+              },
+              "universe_parser_sha256": {
+                "maxLength": 64,
+                "minLength": 1,
+                "pattern": "^[a-f0-9]{64}$",
+                "type": "string"
+              },
+              "world_contract": {
+                "maxLength": 64,
+                "minLength": 1,
+                "pattern": "^[A-Za-z0-9./-]+$",
+                "type": "string"
+              },
+              "world_parser_sha256": {
+                "maxLength": 64,
+                "minLength": 1,
+                "pattern": "^[a-f0-9]{64}$",
+                "type": "string"
+              }
+            },
+            "required": [
+              "layout",
+              "engine_version",
+              "universe_contract",
+              "world_contract",
+              "universe_contract_sha256",
+              "world_parser_sha256",
+              "universe_parser_sha256"
+            ],
+            "type": "object"
           }
         },
         "required": [
-          "scope",
-          "plan_digest",
-          "contract_version",
-          "contract_digest",
-          "worlds"
+          "classification",
+          "target",
+          "composition",
+          "expected_plan_sha256",
+          "rehearsals"
         ],
-        "additionalProperties": false
+        "type": "object"
       },
       "result": {
-        "type": "object",
+        "additionalProperties": false,
         "properties": {
-          "candidate": {
-            "type": "object",
-            "maxProperties": 200
-          },
-          "sha256": {
-            "type": "string",
-            "pattern": "^[a-f0-9]{64}$"
-          },
-          "owner_review_required": {
-            "type": "boolean"
+          "preflight": {
+            "additionalProperties": false,
+            "properties": {
+              "blockers": {
+                "items": {
+                  "additionalProperties": false,
+                  "properties": {
+                    "code": {
+                      "enum": [
+                        "owner-native-contract-unresolved",
+                        "native-seed-version-unassigned",
+                        "native-scenario-schema-unqualified",
+                        "native-scenario-conversion-unimplemented",
+                        "native-topology-not-converted",
+                        "required-binding-unresolved",
+                        "unconverted-scenario-reference"
+                      ]
+                    },
+                    "state": {
+                      "const": "blocked"
+                    }
+                  },
+                  "required": [
+                    "code",
+                    "state"
+                  ],
+                  "type": "object"
+                },
+                "maxItems": 16,
+                "minItems": 1,
+                "type": "array"
+              },
+              "candidate_sha256": {
+                "maxLength": 64,
+                "minLength": 1,
+                "pattern": "^[a-f0-9]{64}$",
+                "type": "string"
+              },
+              "classification": {
+                "const": "fictional"
+              },
+              "format": {
+                "const": "orkestra.native-preflight/0.1"
+              },
+              "import_performed": {
+                "const": false
+              },
+              "manifest_subset_validation": {
+                "const": "passed-local-projection-only"
+              },
+              "native_handoff": {
+                "const": "blocked"
+              },
+              "native_importable": {
+                "const": false
+              },
+              "native_schema_validation": {
+                "const": "not-qualified"
+              }
+            },
+            "required": [
+              "format",
+              "classification",
+              "candidate_sha256",
+              "manifest_subset_validation",
+              "native_schema_validation",
+              "native_handoff",
+              "native_importable",
+              "import_performed",
+              "blockers"
+            ],
+            "type": "object"
           }
         },
         "required": [
-          "candidate",
-          "sha256",
-          "owner_review_required"
+          "preflight"
         ],
-        "additionalProperties": false
+        "type": "object"
       }
     }
   },
-  "ports": {
-    "P004": "scope/plan_digest -> exact echo and worlds list.",
-    "P015": "version,digest -> exact echo and fixture-candidate profile; never adopted.",
-    "P019": "Future profile admission check; no native contract accepted."
-  },
   "owner_references": [
     {
-      "owner": "Konnaxion-Worlds",
+      "adopted_contract": null,
+      "archive_sha256": "874bec17e3c01d920d8acea9c2ab29cdaca5194b8bcf3942a5443dd034ee7f34",
+      "boundary": "Owner accepts and assigns WorldRelease; preview never activates.",
       "capability_id": "konnaxion-worlds.world-pack",
-      "source_archive": "Konnaxion-Worlds_Code_snapshot.zip",
       "evidence": [
         {
           "locator": "README_UNIVERSES_NESTED_V3.md",
@@ -171,16 +1971,37 @@
         }
       ],
       "evidence_level": "verified_source_bytes_only",
-      "native_contract_version": null,
-      "native_contract_digest": null,
-      "permission_prerequisite": "Separate owner review and app-local authorization",
+      "expected_review": "I004 owner-reviewed interface, scope, exact version, authorization, independent qualification and effect receipt; no adoption inferred.",
       "mode": "reference / unresolved handoff",
-      "boundary": "Owner accepts and assigns WorldRelease; preview never activates."
+      "native_contract_digest": "c2494d7c3ff356dd521daf2db20790e731727a9b01b9ac1d05a6be3bc01310ee",
+      "native_contract_digest_kind": "raw documentation bytes; observed format only; adopted adapter contract unresolved",
+      "native_contract_version": "kx-universe-pack/v1",
+      "observed_format_contracts": [
+        {
+          "locator": "docs/Technical-Reference/Worlds/21_UNIVERSE_PACKS.md",
+          "sha256": "c2494d7c3ff356dd521daf2db20790e731727a9b01b9ac1d05a6be3bc01310ee",
+          "version": "kx-universe-pack/v1"
+        },
+        {
+          "locator": "backend/konnaxion/worlds/services/seed_packs.py",
+          "sha256": "910da724d00b6c3f9c1f197edf56d6d0495b154e6aa9b8229a08addda1c8ef49",
+          "version": "kx-world-pack/v1"
+        },
+        {
+          "locator": "backend/konnaxion/worlds/services/universe_packs.py",
+          "sha256": "bf1b4392bbed0fde3e02941d29c14e37a4b9340d8a7a5b691071d6f33ddaef7d",
+          "version": "kx-universe-pack/v1"
+        }
+      ],
+      "owner": "Konnaxion-Worlds",
+      "permission_prerequisite": "Separate owner review and app-local authorization",
+      "source_archive": "Konnaxion-Worlds_Code_snapshot.zip"
     },
     {
-      "owner": "Konnaxion-Universe-Worlds-Manager",
+      "adopted_contract": null,
+      "archive_sha256": "c3ef6c50a65b5ad60ba6e114fe0009552d5a70960ce8cc480520c45fb37616d5",
+      "boundary": "Owner local preview/load; no automatic loader.",
       "capability_id": "konnaxion-universe-worlds-manager.world-review",
-      "source_archive": "Konnaxion-Universe-Worlds-Manager_Code_snapshot.zip",
       "evidence": [
         {
           "locator": "README_NESTED_MANAGER_V3.md",
@@ -188,16 +2009,19 @@
         }
       ],
       "evidence_level": "verified_source_bytes_only",
-      "native_contract_version": null,
-      "native_contract_digest": null,
-      "permission_prerequisite": "Separate owner review and app-local authorization",
+      "expected_review": "I004 owner-reviewed interface, scope, exact version, authorization, independent qualification and effect receipt; no adoption inferred.",
       "mode": "reference / unresolved handoff",
-      "boundary": "Owner local preview/load; no automatic loader."
+      "native_contract_digest": null,
+      "native_contract_version": null,
+      "owner": "Konnaxion-Universe-Worlds-Manager",
+      "permission_prerequisite": "Separate owner review and app-local authorization",
+      "source_archive": "Konnaxion-Universe-Worlds-Manager_Code_snapshot.zip"
     },
     {
-      "owner": "Orgo-Worlds",
+      "adopted_contract": null,
+      "archive_sha256": "1a8e974c0647c33d77d0e609b7a88d6687cc7adb326eeddf00fe4a2aa6954f67",
+      "boundary": "Fixture only; not real task/IdP authority.",
       "capability_id": "orgo-worlds.operational-simulation",
-      "source_archive": "Orgo-Worlds_Code_snapshot.zip",
       "evidence": [
         {
           "locator": "AGENTS.md",
@@ -205,16 +2029,27 @@
         }
       ],
       "evidence_level": "verified_source_bytes_only",
-      "native_contract_version": null,
-      "native_contract_digest": null,
-      "permission_prerequisite": "Separate owner review and app-local authorization",
+      "expected_review": "I004 owner-reviewed interface, scope, exact version, authorization, independent qualification and effect receipt; no adoption inferred.",
       "mode": "reference / unresolved handoff",
-      "boundary": "Fixture only; not real task/IdP authority."
+      "native_contract_digest": null,
+      "native_contract_version": null,
+      "owner": "Orgo-Worlds",
+      "permission_prerequisite": "Separate owner review and app-local authorization",
+      "source_archive": "Orgo-Worlds_Code_snapshot.zip",
+      "supplementary_evidence": [
+        {
+          "locator": "docs/TANDEM_EDU_P6_P12_BRIDGE_CONTRACT.md",
+          "note": "Server-side proposed bridge; no transport or P006 adoption",
+          "sha256": "54b653fab02175d5da34493cde6f9859c569172105fe20ec3f8f2815c7b87e88",
+          "version": null
+        }
+      ]
     },
     {
-      "owner": "Interaction-Kernel",
+      "adopted_contract": null,
+      "archive_sha256": "f022e56e813a9ee4f830a0757eac945d05bc042857a90d27894d72e2162b6887",
+      "boundary": "Exact adopted bilateral profile and TCK; no universal bus.",
       "capability_id": "interaction-kernel.adopted-profile",
-      "source_archive": "Interaction-Kernel_Code_snapshot.zip",
       "evidence": [
         {
           "locator": "README.md",
@@ -222,16 +2057,26 @@
         }
       ],
       "evidence_level": "verified_source_bytes_only",
-      "native_contract_version": null,
-      "native_contract_digest": null,
-      "permission_prerequisite": "Separate owner review and app-local authorization",
+      "expected_review": "I004 owner-reviewed interface, scope, exact version, authorization, independent qualification and effect receipt; no adoption inferred.",
       "mode": "reference / unresolved handoff",
-      "boundary": "Exact adopted bilateral profile and TCK; no universal bus."
+      "native_contract_digest": null,
+      "native_contract_version": null,
+      "owner": "Interaction-Kernel",
+      "permission_prerequisite": "Separate owner review and app-local authorization",
+      "source_archive": "Interaction-Kernel_Code_snapshot.zip",
+      "supplementary_evidence": [
+        {
+          "locator": "contracts/profiles/index.json",
+          "sha256": "577dfccaca33d131c4feb0a87841a964e53a6af4660630995dcc640c561ea6ef",
+          "version": "ik.profile-index/1; no P006 bilateral profile"
+        }
+      ]
     },
     {
-      "owner": "Konnaxion-Capsule-Manager",
+      "adopted_contract": null,
+      "archive_sha256": "eb9617981d15a862164bc91340d2fa28c91ffdd3e7dac9839fad44d2f5d4d7cc",
+      "boundary": "Planning / nonprivileged owner manager, no deployment.",
       "capability_id": "konnaxion-capsule-manager.capsule-plan",
-      "source_archive": "Konnaxion-Capsule-Manager_Code_snapshot.zip",
       "evidence": [
         {
           "locator": "README_UNIVERSES_NESTED_V3_CAPSULE.md",
@@ -239,29 +2084,2138 @@
         }
       ],
       "evidence_level": "verified_source_bytes_only",
-      "native_contract_version": null,
-      "native_contract_digest": null,
-      "permission_prerequisite": "Separate owner review and app-local authorization",
+      "expected_review": "I004 owner-reviewed interface, scope, exact version, authorization, independent qualification and effect receipt; no adoption inferred.",
       "mode": "reference / unresolved handoff",
-      "boundary": "Planning / nonprivileged owner manager, no deployment."
+      "native_contract_digest": null,
+      "native_contract_version": null,
+      "owner": "Konnaxion-Capsule-Manager",
+      "permission_prerequisite": "Separate owner review and app-local authorization",
+      "source_archive": "Konnaxion-Capsule-Manager_Code_snapshot.zip",
+      "supplementary_evidence": [
+        {
+          "locator": "docs/DOC-23_Capsule_Installed_Artifact_and_Composition_Contract.md",
+          "sha256": "7151839bcedd8407562ce67c5cb36e39a78e8aa2911c3195f38e0aadbb6236d0",
+          "version": "v14; not a P006 conversion contract"
+        }
+      ]
     }
   ],
-  "state_ownership": "Nested v3 owner requires universe.yaml and per-world world.yaml and scenario layout; this generator emits OrKestra mapping proposal only. Actual native schema validation and serialization remain unresolved pending exact adopted owner contract.",
-  "failure_cases": [
-    "malformed request",
-    "dependency unavailable",
-    "pin or scoped policy mismatch"
-  ],
-  "fixture_paths": [
-    "fixtures/request-blocked.json",
-    "fixtures/request-compile_candidate.json",
-    "fixtures/request-malformed.json",
-    "fixtures/request-native_preflight_report.json",
-    "fixtures/result-blocked.json",
-    "fixtures/result-compile_candidate.json",
-    "fixtures/result-malformed.json",
-    "fixtures/result-native_preflight_report.json"
-  ],
-  "native_effect": false,
-  "simulation_only": true
+  "ports": {
+    "P004": {
+      "contract_path": "workstreams/platform/composer/contract.json",
+      "contract_sha256": "d14e66dffef3645c5ccfebbbfeff511c7214cba62c0bdec73078c034438b4e7b",
+      "mode": "injected_fixture_envelope_only",
+      "module_sha256": "974efd17d5982b2600f8bc5cd71eff4b00172ade9ad758c742e4bbb87686a3e5",
+      "native_qualification": "unresolved",
+      "operation": "compose",
+      "request_schema": {
+        "additionalProperties": false,
+        "properties": {
+          "assembly": {
+            "additionalProperties": false,
+            "properties": {
+              "contexts": {
+                "items": {
+                  "additionalProperties": false,
+                  "properties": {
+                    "default_selection": {
+                      "maxLength": 48,
+                      "minLength": 1,
+                      "pattern": "^[a-z][a-z0-9-]{0,47}$(?![\\s\\S])",
+                      "type": "string"
+                    },
+                    "edges": {
+                      "items": {
+                        "oneOf": [
+                          {
+                            "additionalProperties": false,
+                            "properties": {
+                              "kind": {
+                                "enum": [
+                                  "requires_recipe",
+                                  "references_recipe"
+                                ]
+                              },
+                              "source": {
+                                "maxLength": 64,
+                                "minLength": 1,
+                                "pattern": "^[a-z][a-z0-9-]{0,63}$",
+                                "type": "string"
+                              },
+                              "target": {
+                                "maxLength": 64,
+                                "minLength": 1,
+                                "pattern": "^[a-z][a-z0-9-]{0,63}$",
+                                "type": "string"
+                              },
+                              "target_pin": {
+                                "additionalProperties": false,
+                                "properties": {
+                                  "bindings_sha256": {
+                                    "maxLength": 64,
+                                    "minLength": 64,
+                                    "pattern": "^[a-f0-9]{64}$",
+                                    "type": "string"
+                                  },
+                                  "pack_id": {
+                                    "maxLength": 48,
+                                    "minLength": 1,
+                                    "pattern": "^[a-z][a-z0-9-]{0,47}$",
+                                    "type": "string"
+                                  },
+                                  "pack_sha256": {
+                                    "maxLength": 64,
+                                    "minLength": 64,
+                                    "pattern": "^[a-f0-9]{64}$",
+                                    "type": "string"
+                                  },
+                                  "recipe_id": {
+                                    "maxLength": 48,
+                                    "minLength": 1,
+                                    "pattern": "^[a-z][a-z0-9-]{0,47}$",
+                                    "type": "string"
+                                  },
+                                  "version": {
+                                    "maxLength": 32,
+                                    "minLength": 1,
+                                    "pattern": "^(?:0|[1-9][0-9]{0,9})\\.(?:0|[1-9][0-9]{0,9})\\.(?:0|[1-9][0-9]{0,9})$",
+                                    "type": "string"
+                                  }
+                                },
+                                "required": [
+                                  "pack_id",
+                                  "version",
+                                  "pack_sha256",
+                                  "bindings_sha256",
+                                  "recipe_id"
+                                ],
+                                "type": "object"
+                              }
+                            },
+                            "required": [
+                              "source",
+                              "target",
+                              "target_pin",
+                              "kind"
+                            ],
+                            "type": "object"
+                          },
+                          {
+                            "additionalProperties": false,
+                            "properties": {
+                              "kind": {
+                                "const": "requires_model"
+                              },
+                              "model": {
+                                "additionalProperties": false,
+                                "properties": {
+                                  "binding_id": {
+                                    "maxLength": 64,
+                                    "minLength": 1,
+                                    "pattern": "^[a-z][a-z0-9-]{0,63}$",
+                                    "type": "string"
+                                  },
+                                  "capability_id": {
+                                    "maxLength": 129,
+                                    "minLength": 1,
+                                    "pattern": "^[a-z][a-z0-9-]{0,63}\\.[a-z][a-z0-9-]{0,63}$",
+                                    "type": "string"
+                                  },
+                                  "mode": {
+                                    "enum": [
+                                      "reference",
+                                      "handoff_proposal"
+                                    ]
+                                  },
+                                  "model_id": {
+                                    "maxLength": 64,
+                                    "minLength": 1,
+                                    "pattern": "^[a-z][a-z0-9-]{0,63}$",
+                                    "type": "string"
+                                  },
+                                  "need": {
+                                    "enum": [
+                                      "required",
+                                      "optional"
+                                    ]
+                                  }
+                                },
+                                "required": [
+                                  "model_id",
+                                  "binding_id",
+                                  "capability_id",
+                                  "mode",
+                                  "need"
+                                ],
+                                "type": "object"
+                              },
+                              "source": {
+                                "maxLength": 64,
+                                "minLength": 1,
+                                "pattern": "^[a-z][a-z0-9-]{0,63}$",
+                                "type": "string"
+                              },
+                              "target": {
+                                "maxLength": 64,
+                                "minLength": 1,
+                                "pattern": "^[a-z][a-z0-9-]{0,63}$",
+                                "type": "string"
+                              },
+                              "target_pin": {
+                                "additionalProperties": false,
+                                "properties": {
+                                  "bindings_sha256": {
+                                    "maxLength": 64,
+                                    "minLength": 64,
+                                    "pattern": "^[a-f0-9]{64}$",
+                                    "type": "string"
+                                  },
+                                  "pack_id": {
+                                    "maxLength": 48,
+                                    "minLength": 1,
+                                    "pattern": "^[a-z][a-z0-9-]{0,47}$",
+                                    "type": "string"
+                                  },
+                                  "pack_sha256": {
+                                    "maxLength": 64,
+                                    "minLength": 64,
+                                    "pattern": "^[a-f0-9]{64}$",
+                                    "type": "string"
+                                  },
+                                  "recipe_id": {
+                                    "maxLength": 48,
+                                    "minLength": 1,
+                                    "pattern": "^[a-z][a-z0-9-]{0,47}$",
+                                    "type": "string"
+                                  },
+                                  "version": {
+                                    "maxLength": 32,
+                                    "minLength": 1,
+                                    "pattern": "^(?:0|[1-9][0-9]{0,9})\\.(?:0|[1-9][0-9]{0,9})\\.(?:0|[1-9][0-9]{0,9})$",
+                                    "type": "string"
+                                  }
+                                },
+                                "required": [
+                                  "pack_id",
+                                  "version",
+                                  "pack_sha256",
+                                  "bindings_sha256",
+                                  "recipe_id"
+                                ],
+                                "type": "object"
+                              }
+                            },
+                            "required": [
+                              "source",
+                              "target",
+                              "target_pin",
+                              "kind",
+                              "model"
+                            ],
+                            "type": "object"
+                          }
+                        ]
+                      },
+                      "maxItems": 64,
+                      "minItems": 0,
+                      "type": "array"
+                    },
+                    "forms": {
+                      "additionalProperties": {
+                        "additionalProperties": false,
+                        "properties": {
+                          "form_id": {
+                            "maxLength": 128,
+                            "minLength": 1,
+                            "pattern": "^[A-Za-z0-9][A-Za-z0-9_.:-]{0,127}$(?![\\s\\S])",
+                            "type": "string"
+                          },
+                          "locale": {
+                            "maxLength": 6,
+                            "minLength": 1,
+                            "pattern": "^[a-z]{2,3}(?:-[A-Z]{2})?$(?![\\s\\S])",
+                            "type": "string"
+                          },
+                          "schema_digest": {
+                            "maxLength": 64,
+                            "minLength": 1,
+                            "pattern": "^[a-f0-9]{64}$(?![\\s\\S])",
+                            "type": "string"
+                          },
+                          "translation_digest": {
+                            "maxLength": 64,
+                            "minLength": 1,
+                            "pattern": "^[a-f0-9]{64}$(?![\\s\\S])",
+                            "type": "string"
+                          },
+                          "translation_version": {
+                            "maxLength": 29,
+                            "minLength": 1,
+                            "pattern": "^(?:0|[1-9][0-9]{0,8})\\.(?:0|[1-9][0-9]{0,8})\\.(?:0|[1-9][0-9]{0,8})$(?![\\s\\S])",
+                            "type": "string"
+                          },
+                          "values": {
+                            "additionalProperties": false,
+                            "properties": {
+                              "language": {
+                                "maxLength": 32,
+                                "minLength": 1,
+                                "pattern": "^[a-z]{2,3}(-[A-Za-z0-9]{2,8})*$",
+                                "type": "string"
+                              },
+                              "organization": {
+                                "maxLength": 150,
+                                "minLength": 1,
+                                "type": "string"
+                              },
+                              "territory": {
+                                "maxLength": 150,
+                                "minLength": 1,
+                                "type": "string"
+                              }
+                            },
+                            "type": "object"
+                          },
+                          "version": {
+                            "maxLength": 29,
+                            "minLength": 1,
+                            "pattern": "^(?:0|[1-9][0-9]{0,8})\\.(?:0|[1-9][0-9]{0,8})\\.(?:0|[1-9][0-9]{0,8})$(?![\\s\\S])",
+                            "type": "string"
+                          }
+                        },
+                        "required": [
+                          "form_id",
+                          "version",
+                          "schema_digest",
+                          "locale",
+                          "translation_version",
+                          "translation_digest",
+                          "values"
+                        ],
+                        "type": "object"
+                      },
+                      "maxProperties": 8,
+                      "minProperties": 1,
+                      "propertyNames": {
+                        "maxLength": 48,
+                        "minLength": 1,
+                        "pattern": "^[a-z][a-z0-9-]{0,47}$(?![\\s\\S])",
+                        "type": "string"
+                      },
+                      "type": "object"
+                    },
+                    "scope": {
+                      "maxLength": 48,
+                      "minLength": 1,
+                      "pattern": "^[a-z][a-z0-9-]{0,47}$(?![\\s\\S])",
+                      "type": "string"
+                    },
+                    "selections": {
+                      "items": {
+                        "additionalProperties": false,
+                        "properties": {
+                          "id": {
+                            "maxLength": 48,
+                            "minLength": 1,
+                            "pattern": "^[a-z][a-z0-9-]{0,47}$(?![\\s\\S])",
+                            "type": "string"
+                          },
+                          "pin": {
+                            "additionalProperties": false,
+                            "properties": {
+                              "bindings_sha256": {
+                                "maxLength": 64,
+                                "minLength": 64,
+                                "pattern": "^[a-f0-9]{64}$",
+                                "type": "string"
+                              },
+                              "pack_id": {
+                                "maxLength": 48,
+                                "minLength": 1,
+                                "pattern": "^[a-z][a-z0-9-]{0,47}$",
+                                "type": "string"
+                              },
+                              "pack_sha256": {
+                                "maxLength": 64,
+                                "minLength": 64,
+                                "pattern": "^[a-f0-9]{64}$",
+                                "type": "string"
+                              },
+                              "recipe_id": {
+                                "maxLength": 48,
+                                "minLength": 1,
+                                "pattern": "^[a-z][a-z0-9-]{0,47}$",
+                                "type": "string"
+                              },
+                              "version": {
+                                "maxLength": 32,
+                                "minLength": 1,
+                                "pattern": "^(?:0|[1-9][0-9]{0,9})\\.(?:0|[1-9][0-9]{0,9})\\.(?:0|[1-9][0-9]{0,9})$",
+                                "type": "string"
+                              }
+                            },
+                            "required": [
+                              "pack_id",
+                              "version",
+                              "pack_sha256",
+                              "bindings_sha256",
+                              "recipe_id"
+                            ],
+                            "type": "object"
+                          }
+                        },
+                        "required": [
+                          "id",
+                          "pin"
+                        ],
+                        "type": "object"
+                      },
+                      "maxItems": 8,
+                      "minItems": 1,
+                      "type": "array"
+                    },
+                    "subject": {
+                      "maxLength": 128,
+                      "minLength": 1,
+                      "pattern": "^[A-Za-z0-9][A-Za-z0-9_.:-]{0,127}$(?![\\s\\S])",
+                      "type": "string"
+                    }
+                  },
+                  "required": [
+                    "scope",
+                    "subject",
+                    "selections",
+                    "edges",
+                    "default_selection",
+                    "forms"
+                  ],
+                  "type": "object"
+                },
+                "maxItems": 8,
+                "minItems": 1,
+                "type": "array"
+              },
+              "ecosystem_sha256": {
+                "maxLength": 64,
+                "minLength": 1,
+                "pattern": "^[0-9a-f]{64}$(?![\\s\\S])",
+                "type": "string"
+              },
+              "format": {
+                "const": "orkestra.composer-request/0.1"
+              },
+              "mode": {
+                "const": "simulation"
+              }
+            },
+            "required": [
+              "format",
+              "mode",
+              "ecosystem_sha256",
+              "contexts"
+            ],
+            "type": "object"
+          }
+        },
+        "required": [
+          "assembly"
+        ],
+        "type": "object"
+      },
+      "result_schema": {
+        "additionalProperties": false,
+        "properties": {
+          "plan": {
+            "additionalProperties": false,
+            "properties": {
+              "contexts": {
+                "items": {
+                  "additionalProperties": false,
+                  "properties": {
+                    "cross_scope_data_access": {
+                      "const": false
+                    },
+                    "edges": {
+                      "items": {
+                        "oneOf": [
+                          {
+                            "additionalProperties": false,
+                            "properties": {
+                              "kind": {
+                                "enum": [
+                                  "requires_recipe",
+                                  "references_recipe"
+                                ]
+                              },
+                              "source": {
+                                "maxLength": 64,
+                                "minLength": 1,
+                                "pattern": "^[a-z][a-z0-9-]{0,63}$",
+                                "type": "string"
+                              },
+                              "target": {
+                                "maxLength": 64,
+                                "minLength": 1,
+                                "pattern": "^[a-z][a-z0-9-]{0,63}$",
+                                "type": "string"
+                              },
+                              "target_pin": {
+                                "additionalProperties": false,
+                                "properties": {
+                                  "bindings_sha256": {
+                                    "maxLength": 64,
+                                    "minLength": 64,
+                                    "pattern": "^[a-f0-9]{64}$",
+                                    "type": "string"
+                                  },
+                                  "pack_id": {
+                                    "maxLength": 48,
+                                    "minLength": 1,
+                                    "pattern": "^[a-z][a-z0-9-]{0,47}$",
+                                    "type": "string"
+                                  },
+                                  "pack_sha256": {
+                                    "maxLength": 64,
+                                    "minLength": 64,
+                                    "pattern": "^[a-f0-9]{64}$",
+                                    "type": "string"
+                                  },
+                                  "recipe_id": {
+                                    "maxLength": 48,
+                                    "minLength": 1,
+                                    "pattern": "^[a-z][a-z0-9-]{0,47}$",
+                                    "type": "string"
+                                  },
+                                  "version": {
+                                    "maxLength": 32,
+                                    "minLength": 1,
+                                    "pattern": "^(?:0|[1-9][0-9]{0,9})\\.(?:0|[1-9][0-9]{0,9})\\.(?:0|[1-9][0-9]{0,9})$",
+                                    "type": "string"
+                                  }
+                                },
+                                "required": [
+                                  "pack_id",
+                                  "version",
+                                  "pack_sha256",
+                                  "bindings_sha256",
+                                  "recipe_id"
+                                ],
+                                "type": "object"
+                              }
+                            },
+                            "required": [
+                              "source",
+                              "target",
+                              "target_pin",
+                              "kind"
+                            ],
+                            "type": "object"
+                          },
+                          {
+                            "additionalProperties": false,
+                            "properties": {
+                              "kind": {
+                                "const": "requires_model"
+                              },
+                              "model": {
+                                "additionalProperties": false,
+                                "properties": {
+                                  "binding_id": {
+                                    "maxLength": 64,
+                                    "minLength": 1,
+                                    "pattern": "^[a-z][a-z0-9-]{0,63}$",
+                                    "type": "string"
+                                  },
+                                  "capability_id": {
+                                    "maxLength": 129,
+                                    "minLength": 1,
+                                    "pattern": "^[a-z][a-z0-9-]{0,63}\\.[a-z][a-z0-9-]{0,63}$",
+                                    "type": "string"
+                                  },
+                                  "mode": {
+                                    "enum": [
+                                      "reference",
+                                      "handoff_proposal"
+                                    ]
+                                  },
+                                  "model_id": {
+                                    "maxLength": 64,
+                                    "minLength": 1,
+                                    "pattern": "^[a-z][a-z0-9-]{0,63}$",
+                                    "type": "string"
+                                  },
+                                  "need": {
+                                    "enum": [
+                                      "required",
+                                      "optional"
+                                    ]
+                                  }
+                                },
+                                "required": [
+                                  "model_id",
+                                  "binding_id",
+                                  "capability_id",
+                                  "mode",
+                                  "need"
+                                ],
+                                "type": "object"
+                              },
+                              "source": {
+                                "maxLength": 64,
+                                "minLength": 1,
+                                "pattern": "^[a-z][a-z0-9-]{0,63}$",
+                                "type": "string"
+                              },
+                              "target": {
+                                "maxLength": 64,
+                                "minLength": 1,
+                                "pattern": "^[a-z][a-z0-9-]{0,63}$",
+                                "type": "string"
+                              },
+                              "target_pin": {
+                                "additionalProperties": false,
+                                "properties": {
+                                  "bindings_sha256": {
+                                    "maxLength": 64,
+                                    "minLength": 64,
+                                    "pattern": "^[a-f0-9]{64}$",
+                                    "type": "string"
+                                  },
+                                  "pack_id": {
+                                    "maxLength": 48,
+                                    "minLength": 1,
+                                    "pattern": "^[a-z][a-z0-9-]{0,47}$",
+                                    "type": "string"
+                                  },
+                                  "pack_sha256": {
+                                    "maxLength": 64,
+                                    "minLength": 64,
+                                    "pattern": "^[a-f0-9]{64}$",
+                                    "type": "string"
+                                  },
+                                  "recipe_id": {
+                                    "maxLength": 48,
+                                    "minLength": 1,
+                                    "pattern": "^[a-z][a-z0-9-]{0,47}$",
+                                    "type": "string"
+                                  },
+                                  "version": {
+                                    "maxLength": 32,
+                                    "minLength": 1,
+                                    "pattern": "^(?:0|[1-9][0-9]{0,9})\\.(?:0|[1-9][0-9]{0,9})\\.(?:0|[1-9][0-9]{0,9})$",
+                                    "type": "string"
+                                  }
+                                },
+                                "required": [
+                                  "pack_id",
+                                  "version",
+                                  "pack_sha256",
+                                  "bindings_sha256",
+                                  "recipe_id"
+                                ],
+                                "type": "object"
+                              }
+                            },
+                            "required": [
+                              "source",
+                              "target",
+                              "target_pin",
+                              "kind",
+                              "model"
+                            ],
+                            "type": "object"
+                          }
+                        ]
+                      },
+                      "maxItems": 64,
+                      "minItems": 0,
+                      "type": "array"
+                    },
+                    "handoff_state": {
+                      "enum": [
+                        "blocked",
+                        "reference_plan_only"
+                      ]
+                    },
+                    "model_preview": {
+                      "additionalProperties": false,
+                      "properties": {
+                        "candidate_only": {
+                          "const": true
+                        },
+                        "default_world": {
+                          "maxLength": 120,
+                          "minLength": 1,
+                          "type": "string"
+                        },
+                        "format": {
+                          "const": "orkestra.composition-preview/1.0"
+                        },
+                        "native_importable": {
+                          "const": false
+                        },
+                        "parameters": {
+                          "additionalProperties": false,
+                          "properties": {
+                            "language": {
+                              "maxLength": 32,
+                              "minLength": 1,
+                              "pattern": "^[a-z]{2,3}(-[A-Za-z0-9]{2,8})*$",
+                              "type": "string"
+                            },
+                            "organization": {
+                              "maxLength": 150,
+                              "minLength": 1,
+                              "type": "string"
+                            },
+                            "territory": {
+                              "maxLength": 150,
+                              "minLength": 1,
+                              "type": "string"
+                            }
+                          },
+                          "required": [
+                            "organization",
+                            "territory",
+                            "language"
+                          ],
+                          "type": "object"
+                        },
+                        "preview_sha256": {
+                          "maxLength": 64,
+                          "minLength": 1,
+                          "pattern": "^[0-9a-f]{64}$(?![\\s\\S])",
+                          "type": "string"
+                        },
+                        "relations": {
+                          "items": {
+                            "additionalProperties": false,
+                            "properties": {
+                              "from": {
+                                "maxLength": 120,
+                                "minLength": 1,
+                                "type": "string"
+                              },
+                              "purpose": {
+                                "maxLength": 2048,
+                                "minLength": 1,
+                                "type": "string"
+                              },
+                              "to": {
+                                "maxLength": 120,
+                                "minLength": 1,
+                                "type": "string"
+                              },
+                              "type": {
+                                "enum": [
+                                  "coordinates",
+                                  "depends_on",
+                                  "references",
+                                  "publishes_to"
+                                ]
+                              }
+                            },
+                            "required": [
+                              "from",
+                              "to",
+                              "type",
+                              "purpose"
+                            ],
+                            "type": "object"
+                          },
+                          "maxItems": 2000,
+                          "minItems": 0,
+                          "type": "array"
+                        },
+                        "requires_review": {
+                          "items": {
+                            "maxLength": 256,
+                            "minLength": 1,
+                            "type": "string"
+                          },
+                          "maxItems": 16,
+                          "minItems": 0,
+                          "type": "array"
+                        },
+                        "selections": {
+                          "items": {
+                            "additionalProperties": false,
+                            "properties": {
+                              "alias": {
+                                "maxLength": 48,
+                                "minLength": 1,
+                                "pattern": "^[a-z][a-z0-9-]{0,47}$(?![\\s\\S])",
+                                "type": "string"
+                              },
+                              "pack_id": {
+                                "maxLength": 48,
+                                "minLength": 1,
+                                "pattern": "^[a-z][a-z0-9-]{0,47}$(?![\\s\\S])",
+                                "type": "string"
+                              },
+                              "path": {
+                                "maxLength": 256,
+                                "minLength": 1,
+                                "type": "string"
+                              },
+                              "recipe": {
+                                "maxLength": 48,
+                                "minLength": 1,
+                                "pattern": "^[a-z][a-z0-9-]{0,47}$(?![\\s\\S])",
+                                "type": "string"
+                              },
+                              "sha256": {
+                                "maxLength": 64,
+                                "minLength": 1,
+                                "pattern": "^[0-9a-f]{64}$(?![\\s\\S])",
+                                "type": "string"
+                              },
+                              "version": {
+                                "maxLength": 32,
+                                "minLength": 1,
+                                "type": "string"
+                              }
+                            },
+                            "required": [
+                              "alias",
+                              "pack_id",
+                              "version",
+                              "sha256",
+                              "recipe",
+                              "path"
+                            ],
+                            "type": "object"
+                          },
+                          "maxItems": 8,
+                          "minItems": 0,
+                          "type": "array"
+                        },
+                        "simulation_only": {
+                          "const": true
+                        },
+                        "universe_key": {
+                          "maxLength": 48,
+                          "minLength": 1,
+                          "pattern": "^[a-z][a-z0-9-]{0,47}$(?![\\s\\S])",
+                          "type": "string"
+                        },
+                        "worlds": {
+                          "items": {
+                            "additionalProperties": false,
+                            "properties": {
+                              "candidate_world_key": {
+                                "maxLength": 120,
+                                "minLength": 1,
+                                "type": "string"
+                              },
+                              "dossier_ids": {
+                                "items": {
+                                  "maxLength": 64,
+                                  "minLength": 1,
+                                  "type": "string"
+                                },
+                                "maxItems": 2000,
+                                "minItems": 0,
+                                "type": "array"
+                              },
+                              "model": {
+                                "maxLength": 64,
+                                "minLength": 1,
+                                "type": "string"
+                              },
+                              "role_ids": {
+                                "items": {
+                                  "maxLength": 64,
+                                  "minLength": 1,
+                                  "type": "string"
+                                },
+                                "maxItems": 2000,
+                                "minItems": 0,
+                                "type": "array"
+                              },
+                              "scenario_ids": {
+                                "items": {
+                                  "maxLength": 64,
+                                  "minLength": 1,
+                                  "type": "string"
+                                },
+                                "maxItems": 2000,
+                                "minItems": 0,
+                                "type": "array"
+                              },
+                              "selection": {
+                                "maxLength": 48,
+                                "minLength": 1,
+                                "pattern": "^[a-z][a-z0-9-]{0,47}$(?![\\s\\S])",
+                                "type": "string"
+                              },
+                              "source_pack": {
+                                "additionalProperties": false,
+                                "properties": {
+                                  "id": {
+                                    "maxLength": 48,
+                                    "minLength": 1,
+                                    "pattern": "^[a-z][a-z0-9-]{0,47}$(?![\\s\\S])",
+                                    "type": "string"
+                                  },
+                                  "sha256": {
+                                    "maxLength": 64,
+                                    "minLength": 1,
+                                    "pattern": "^[0-9a-f]{64}$(?![\\s\\S])",
+                                    "type": "string"
+                                  },
+                                  "version": {
+                                    "maxLength": 32,
+                                    "minLength": 1,
+                                    "type": "string"
+                                  }
+                                },
+                                "required": [
+                                  "id",
+                                  "version",
+                                  "sha256"
+                                ],
+                                "type": "object"
+                              },
+                              "status": {
+                                "const": "design_only"
+                              },
+                              "title": {
+                                "maxLength": 2048,
+                                "minLength": 1,
+                                "type": "string"
+                              }
+                            },
+                            "required": [
+                              "candidate_world_key",
+                              "selection",
+                              "model",
+                              "title",
+                              "source_pack",
+                              "role_ids",
+                              "dossier_ids",
+                              "scenario_ids",
+                              "status"
+                            ],
+                            "type": "object"
+                          },
+                          "maxItems": 2000,
+                          "minItems": 0,
+                          "type": "array"
+                        }
+                      },
+                      "required": [
+                        "format",
+                        "candidate_only",
+                        "native_importable",
+                        "universe_key",
+                        "simulation_only",
+                        "parameters",
+                        "selections",
+                        "worlds",
+                        "relations",
+                        "default_world",
+                        "requires_review",
+                        "preview_sha256"
+                      ],
+                      "type": "object"
+                    },
+                    "native_importable": {
+                      "const": false
+                    },
+                    "owner_approval": {
+                      "const": false
+                    },
+                    "parameter_pins": {
+                      "additionalProperties": {
+                        "additionalProperties": false,
+                        "properties": {
+                          "form_id": {
+                            "maxLength": 128,
+                            "minLength": 1,
+                            "pattern": "^[A-Za-z0-9][A-Za-z0-9_.:-]{0,127}$(?![\\s\\S])",
+                            "type": "string"
+                          },
+                          "locale": {
+                            "maxLength": 6,
+                            "minLength": 1,
+                            "pattern": "^[a-z]{2,3}(?:-[A-Z]{2})?$(?![\\s\\S])",
+                            "type": "string"
+                          },
+                          "schema_digest": {
+                            "maxLength": 64,
+                            "minLength": 1,
+                            "pattern": "^[a-f0-9]{64}$(?![\\s\\S])",
+                            "type": "string"
+                          },
+                          "translation_digest": {
+                            "maxLength": 64,
+                            "minLength": 1,
+                            "pattern": "^[a-f0-9]{64}$(?![\\s\\S])",
+                            "type": "string"
+                          },
+                          "translation_version": {
+                            "maxLength": 29,
+                            "minLength": 1,
+                            "pattern": "^(?:0|[1-9][0-9]{0,8})\\.(?:0|[1-9][0-9]{0,8})\\.(?:0|[1-9][0-9]{0,8})$(?![\\s\\S])",
+                            "type": "string"
+                          },
+                          "version": {
+                            "maxLength": 29,
+                            "minLength": 1,
+                            "pattern": "^(?:0|[1-9][0-9]{0,8})\\.(?:0|[1-9][0-9]{0,8})\\.(?:0|[1-9][0-9]{0,8})$(?![\\s\\S])",
+                            "type": "string"
+                          }
+                        },
+                        "required": [
+                          "form_id",
+                          "version",
+                          "schema_digest",
+                          "locale",
+                          "translation_version",
+                          "translation_digest"
+                        ],
+                        "type": "object"
+                      },
+                      "maxProperties": 8,
+                      "propertyNames": {
+                        "maxLength": 48,
+                        "minLength": 1,
+                        "pattern": "^[a-z][a-z0-9-]{0,47}$(?![\\s\\S])",
+                        "type": "string"
+                      },
+                      "type": "object"
+                    },
+                    "recipe_order": {
+                      "items": {
+                        "maxLength": 48,
+                        "minLength": 1,
+                        "pattern": "^[a-z][a-z0-9-]{0,47}$(?![\\s\\S])",
+                        "type": "string"
+                      },
+                      "maxItems": 8,
+                      "minItems": 0,
+                      "type": "array"
+                    },
+                    "scope": {
+                      "maxLength": 48,
+                      "minLength": 1,
+                      "pattern": "^[a-z][a-z0-9-]{0,47}$(?![\\s\\S])",
+                      "type": "string"
+                    },
+                    "selections": {
+                      "items": {
+                        "additionalProperties": false,
+                        "properties": {
+                          "binding_order": {
+                            "items": {
+                              "maxLength": 64,
+                              "minLength": 1,
+                              "type": "string"
+                            },
+                            "maxItems": 2000,
+                            "minItems": 0,
+                            "type": "array"
+                          },
+                          "bindings": {
+                            "items": {
+                              "additionalProperties": false,
+                              "properties": {
+                                "capability_id": {
+                                  "maxLength": 129,
+                                  "minLength": 1,
+                                  "type": "string"
+                                },
+                                "depends_on": {
+                                  "items": {
+                                    "maxLength": 64,
+                                    "minLength": 1,
+                                    "type": "string"
+                                  },
+                                  "maxItems": 2000,
+                                  "minItems": 0,
+                                  "type": "array"
+                                },
+                                "evidence_locator": {
+                                  "maxLength": 512,
+                                  "minLength": 1,
+                                  "type": "string"
+                                },
+                                "evidence_sha256": {
+                                  "maxLength": 64,
+                                  "minLength": 1,
+                                  "pattern": "^[0-9a-f]{64}$(?![\\s\\S])",
+                                  "type": "string"
+                                },
+                                "id": {
+                                  "maxLength": 64,
+                                  "minLength": 1,
+                                  "type": "string"
+                                },
+                                "live_available": {
+                                  "const": null
+                                },
+                                "mode": {
+                                  "enum": [
+                                    "reference",
+                                    "handoff_proposal"
+                                  ]
+                                },
+                                "model": {
+                                  "maxLength": 64,
+                                  "minLength": 1,
+                                  "type": "string"
+                                },
+                                "native_contract": {
+                                  "const": null
+                                },
+                                "need": {
+                                  "enum": [
+                                    "required",
+                                    "optional"
+                                  ]
+                                },
+                                "permission_granted": {
+                                  "const": false
+                                },
+                                "state": {
+                                  "enum": [
+                                    "design_reference_only",
+                                    "owner_contract_unresolved",
+                                    "dependency_unresolved"
+                                  ]
+                                }
+                              },
+                              "required": [
+                                "id",
+                                "model",
+                                "capability_id",
+                                "need",
+                                "mode",
+                                "state",
+                                "depends_on",
+                                "evidence_locator",
+                                "evidence_sha256",
+                                "native_contract",
+                                "live_available",
+                                "permission_granted"
+                              ],
+                              "type": "object"
+                            },
+                            "maxItems": 2000,
+                            "minItems": 0,
+                            "type": "array"
+                          },
+                          "handoff_state": {
+                            "enum": [
+                              "blocked",
+                              "reference_plan_only"
+                            ]
+                          },
+                          "id": {
+                            "maxLength": 48,
+                            "minLength": 1,
+                            "pattern": "^[a-z][a-z0-9-]{0,47}$(?![\\s\\S])",
+                            "type": "string"
+                          },
+                          "models": {
+                            "items": {
+                              "maxLength": 64,
+                              "minLength": 1,
+                              "type": "string"
+                            },
+                            "maxItems": 2000,
+                            "minItems": 0,
+                            "type": "array"
+                          },
+                          "optional_unresolved": {
+                            "items": {
+                              "maxLength": 64,
+                              "minLength": 1,
+                              "type": "string"
+                            },
+                            "maxItems": 2000,
+                            "minItems": 0,
+                            "type": "array"
+                          },
+                          "pin": {
+                            "additionalProperties": false,
+                            "properties": {
+                              "bindings_sha256": {
+                                "maxLength": 64,
+                                "minLength": 64,
+                                "pattern": "^[a-f0-9]{64}$",
+                                "type": "string"
+                              },
+                              "pack_id": {
+                                "maxLength": 48,
+                                "minLength": 1,
+                                "pattern": "^[a-z][a-z0-9-]{0,47}$",
+                                "type": "string"
+                              },
+                              "pack_sha256": {
+                                "maxLength": 64,
+                                "minLength": 64,
+                                "pattern": "^[a-f0-9]{64}$",
+                                "type": "string"
+                              },
+                              "recipe_id": {
+                                "maxLength": 48,
+                                "minLength": 1,
+                                "pattern": "^[a-z][a-z0-9-]{0,47}$",
+                                "type": "string"
+                              },
+                              "version": {
+                                "maxLength": 32,
+                                "minLength": 1,
+                                "pattern": "^(?:0|[1-9][0-9]{0,9})\\.(?:0|[1-9][0-9]{0,9})\\.(?:0|[1-9][0-9]{0,9})$",
+                                "type": "string"
+                              }
+                            },
+                            "required": [
+                              "pack_id",
+                              "version",
+                              "pack_sha256",
+                              "bindings_sha256",
+                              "recipe_id"
+                            ],
+                            "type": "object"
+                          },
+                          "required_recipe_dependencies_unresolved": {
+                            "items": {
+                              "maxLength": 48,
+                              "minLength": 1,
+                              "pattern": "^[a-z][a-z0-9-]{0,47}$(?![\\s\\S])",
+                              "type": "string"
+                            },
+                            "maxItems": 8,
+                            "minItems": 0,
+                            "type": "array"
+                          },
+                          "required_unresolved": {
+                            "items": {
+                              "maxLength": 64,
+                              "minLength": 1,
+                              "type": "string"
+                            },
+                            "maxItems": 2000,
+                            "minItems": 0,
+                            "type": "array"
+                          },
+                          "world_order": {
+                            "items": {
+                              "maxLength": 64,
+                              "minLength": 1,
+                              "type": "string"
+                            },
+                            "maxItems": 2000,
+                            "type": "array"
+                          }
+                        },
+                        "required": [
+                          "id",
+                          "pin",
+                          "models",
+                          "binding_order",
+                          "bindings",
+                          "required_unresolved",
+                          "optional_unresolved",
+                          "required_recipe_dependencies_unresolved",
+                          "handoff_state",
+                          "world_order"
+                        ],
+                        "type": "object"
+                      },
+                      "maxItems": 8,
+                      "minItems": 0,
+                      "type": "array"
+                    },
+                    "subject": {
+                      "maxLength": 128,
+                      "minLength": 1,
+                      "pattern": "^[A-Za-z0-9][A-Za-z0-9_.:-]{0,127}$(?![\\s\\S])",
+                      "type": "string"
+                    }
+                  },
+                  "required": [
+                    "scope",
+                    "subject",
+                    "recipe_order",
+                    "selections",
+                    "edges",
+                    "parameter_pins",
+                    "model_preview",
+                    "handoff_state",
+                    "native_importable",
+                    "owner_approval",
+                    "cross_scope_data_access"
+                  ],
+                  "type": "object"
+                },
+                "maxItems": 8,
+                "minItems": 1,
+                "type": "array"
+              },
+              "cross_scope_data_access": {
+                "const": false
+              },
+              "ecosystem_sha256": {
+                "maxLength": 64,
+                "minLength": 1,
+                "pattern": "^[0-9a-f]{64}$(?![\\s\\S])",
+                "type": "string"
+              },
+              "format": {
+                "const": "orkestra.composer-preview/0.1"
+              },
+              "native_effect": {
+                "const": false
+              },
+              "native_importable": {
+                "const": false
+              },
+              "sha256": {
+                "maxLength": 64,
+                "minLength": 1,
+                "pattern": "^[0-9a-f]{64}$(?![\\s\\S])",
+                "type": "string"
+              },
+              "simulation_only": {
+                "const": true
+              },
+              "upstream_sha256": {
+                "maxLength": 64,
+                "minLength": 1,
+                "pattern": "^[0-9a-f]{64}$(?![\\s\\S])",
+                "type": "string"
+              }
+            },
+            "required": [
+              "format",
+              "ecosystem_sha256",
+              "upstream_sha256",
+              "contexts",
+              "simulation_only",
+              "native_effect",
+              "native_importable",
+              "cross_scope_data_access",
+              "sha256"
+            ],
+            "type": "object"
+          }
+        },
+        "required": [
+          "plan"
+        ],
+        "type": "object"
+      },
+      "version": "0.1.0",
+      "workstream": "composer"
+    },
+    "P015": {
+      "contract_path": "workstreams/platform/provenance/contract.json",
+      "contract_sha256": "252315b936c7d3d7cc89344188b026bbdf24c45109c09434ed36295402ebf01a",
+      "mode": "injected_fixture_envelope_only",
+      "module_sha256": "b60e7bd790eeef007759280b0fddae42f1f8eede4f1d315c8fc4c38e7c285204",
+      "native_qualification": "unresolved",
+      "operation": "resolve_ref",
+      "request_schema": {
+        "additionalProperties": false,
+        "properties": {
+          "expected_digest": {
+            "maxLength": 64,
+            "minLength": 64,
+            "pattern": "^[0-9a-f]{64}$",
+            "type": "string"
+          },
+          "reference": {
+            "additionalProperties": false,
+            "properties": {
+              "digest": {
+                "maxLength": 64,
+                "minLength": 64,
+                "pattern": "^[0-9a-f]{64}$",
+                "type": "string"
+              },
+              "id": {
+                "maxLength": 512,
+                "minLength": 1,
+                "type": "string"
+              },
+              "owner": {
+                "maxLength": 129,
+                "pattern": "^[a-z][a-z0-9-]{0,63}\\.[a-z][a-z0-9-]{0,63}$",
+                "type": "string"
+              },
+              "scope": {
+                "maxLength": 128,
+                "minLength": 1,
+                "pattern": "^[A-Za-z0-9][A-Za-z0-9._:-]{0,127}$",
+                "type": "string"
+              },
+              "version": {
+                "maxLength": 64,
+                "minLength": 1,
+                "type": "string"
+              }
+            },
+            "required": [
+              "owner",
+              "id",
+              "version",
+              "digest",
+              "scope"
+            ],
+            "type": "object"
+          },
+          "scope": {
+            "maxLength": 128,
+            "minLength": 1,
+            "pattern": "^[A-Za-z0-9][A-Za-z0-9._:-]{0,127}$",
+            "type": "string"
+          },
+          "verification": {
+            "default": "catalogue_reference",
+            "enum": [
+              "catalogue_reference",
+              "archive_member"
+            ]
+          }
+        },
+        "required": [
+          "scope",
+          "reference",
+          "expected_digest"
+        ],
+        "type": "object"
+      },
+      "result_schema": {
+        "additionalProperties": false,
+        "properties": {
+          "evidence_level": {
+            "enum": [
+              "pinned-catalogue-member-reference-only",
+              "verified-pinned-archive-member-bytes"
+            ]
+          },
+          "reference": {
+            "additionalProperties": false,
+            "properties": {
+              "digest": {
+                "maxLength": 64,
+                "minLength": 64,
+                "pattern": "^[0-9a-f]{64}$",
+                "type": "string"
+              },
+              "id": {
+                "maxLength": 512,
+                "minLength": 1,
+                "type": "string"
+              },
+              "owner": {
+                "maxLength": 129,
+                "pattern": "^[a-z][a-z0-9-]{0,63}\\.[a-z][a-z0-9-]{0,63}$",
+                "type": "string"
+              },
+              "scope": {
+                "maxLength": 128,
+                "minLength": 1,
+                "pattern": "^[A-Za-z0-9][A-Za-z0-9._:-]{0,127}$",
+                "type": "string"
+              },
+              "version": {
+                "maxLength": 64,
+                "minLength": 1,
+                "type": "string"
+              }
+            },
+            "required": [
+              "owner",
+              "id",
+              "version",
+              "digest",
+              "scope"
+            ],
+            "type": "object"
+          }
+        },
+        "required": [
+          "reference",
+          "evidence_level"
+        ],
+        "type": "object"
+      },
+      "version": "0.1.0",
+      "workstream": "provenance"
+    },
+    "P019": {
+      "contract_path": "workstreams/platform/workflow-bridge/contract.json",
+      "contract_sha256": "e7e23af2a5817bbd4ed1194a245f0a08d5ac740395a0ee10f41a503d18c03b34",
+      "mode": "injected_fixture_envelope_only",
+      "module_sha256": "e6ea39335dc941512dd3131fac811f4596ebfdde950497b8e4d660cb9d4b8a41",
+      "native_qualification": "unresolved",
+      "operation": "compile_rehearsal",
+      "request_schema": {
+        "additionalProperties": false,
+        "properties": {
+          "abi": {
+            "anyOf": [
+              {
+                "additionalProperties": false,
+                "properties": {
+                  "sha256": {
+                    "maxLength": 64,
+                    "minLength": 1,
+                    "pattern": "^[a-f0-9]{64}$",
+                    "type": "string"
+                  },
+                  "version": {
+                    "maxLength": 64,
+                    "minLength": 1,
+                    "type": "string"
+                  }
+                },
+                "required": [
+                  "version",
+                  "sha256"
+                ],
+                "type": "object"
+              },
+              {
+                "type": "null"
+              }
+            ]
+          },
+          "frame": {
+            "anyOf": [
+              {
+                "additionalProperties": false,
+                "properties": {
+                  "catalogue_sha256": {
+                    "maxLength": 64,
+                    "minLength": 1,
+                    "pattern": "^[a-f0-9]{64}$",
+                    "type": "string"
+                  },
+                  "id": {
+                    "maxLength": 64,
+                    "minLength": 1,
+                    "pattern": "^[a-z][a-z0-9-]{0,63}$",
+                    "type": "string"
+                  },
+                  "version": {
+                    "maxLength": 64,
+                    "minLength": 1,
+                    "type": "string"
+                  }
+                },
+                "required": [
+                  "id",
+                  "version",
+                  "catalogue_sha256"
+                ],
+                "type": "object"
+              },
+              {
+                "type": "null"
+              }
+            ]
+          },
+          "mapping": {
+            "items": {
+              "additionalProperties": false,
+              "properties": {
+                "decision_id": {
+                  "maxLength": 16,
+                  "minLength": 1,
+                  "pattern": "^D[0-9]{2}$",
+                  "type": "string"
+                },
+                "step_id": {
+                  "maxLength": 64,
+                  "minLength": 1,
+                  "pattern": "^[a-z][a-z0-9-]{0,63}$",
+                  "type": "string"
+                }
+              },
+              "required": [
+                "decision_id",
+                "step_id"
+              ],
+              "type": "object"
+            },
+            "maxItems": 32,
+            "type": "array",
+            "uniqueItems": true
+          },
+          "scope": {
+            "maxLength": 128,
+            "minLength": 1,
+            "pattern": "^[A-Za-z0-9][A-Za-z0-9._:-]{0,127}$",
+            "type": "string"
+          },
+          "selection": {
+            "additionalProperties": false,
+            "properties": {
+              "bindings_sha256": {
+                "maxLength": 64,
+                "minLength": 1,
+                "pattern": "^[a-f0-9]{64}$",
+                "type": "string"
+              },
+              "model_id": {
+                "maxLength": 64,
+                "minLength": 1,
+                "pattern": "^[a-z][a-z0-9-]{0,63}$",
+                "type": "string"
+              },
+              "pack_id": {
+                "maxLength": 48,
+                "minLength": 1,
+                "pattern": "^[a-z][a-z0-9-]{0,47}$",
+                "type": "string"
+              },
+              "pack_sha256": {
+                "maxLength": 64,
+                "minLength": 1,
+                "pattern": "^[a-f0-9]{64}$",
+                "type": "string"
+              },
+              "recipe_id": {
+                "maxLength": 48,
+                "minLength": 1,
+                "pattern": "^[a-z][a-z0-9-]{0,47}$",
+                "type": "string"
+              },
+              "scenario_id": {
+                "maxLength": 64,
+                "minLength": 1,
+                "pattern": "^[a-z][a-z0-9-]{0,63}$",
+                "type": "string"
+              },
+              "version": {
+                "maxLength": 32,
+                "minLength": 1,
+                "pattern": "^(?:0|[1-9][0-9]{0,9})\\.(?:0|[1-9][0-9]{0,9})\\.(?:0|[1-9][0-9]{0,9})$",
+                "type": "string"
+              }
+            },
+            "required": [
+              "pack_id",
+              "version",
+              "pack_sha256",
+              "bindings_sha256",
+              "recipe_id",
+              "model_id",
+              "scenario_id"
+            ],
+            "type": "object"
+          },
+          "subject": {
+            "maxLength": 128,
+            "minLength": 1,
+            "pattern": "^[A-Za-z0-9][A-Za-z0-9._:-]{0,127}$",
+            "type": "string"
+          },
+          "workflow": {
+            "additionalProperties": false,
+            "properties": {
+              "id": {
+                "maxLength": 16,
+                "minLength": 1,
+                "pattern": "^W[0-9]{3}$",
+                "type": "string"
+              },
+              "sha256": {
+                "maxLength": 64,
+                "minLength": 1,
+                "pattern": "^[a-f0-9]{64}$",
+                "type": "string"
+              },
+              "version": {
+                "maxLength": 64,
+                "minLength": 1,
+                "type": "string"
+              }
+            },
+            "required": [
+              "id",
+              "version",
+              "sha256"
+            ],
+            "type": "object"
+          }
+        },
+        "required": [
+          "scope",
+          "subject",
+          "workflow",
+          "selection",
+          "frame",
+          "mapping",
+          "abi"
+        ],
+        "type": "object"
+      },
+      "result_schema": {
+        "additionalProperties": false,
+        "properties": {
+          "abi_state": {
+            "enum": [
+              "not_requested",
+              "fixture-review-only"
+            ]
+          },
+          "native_qualification": {
+            "const": "blocked"
+          },
+          "native_run": {
+            "const": false
+          },
+          "plan": {
+            "additionalProperties": false,
+            "properties": {
+              "abi": {
+                "anyOf": [
+                  {
+                    "additionalProperties": false,
+                    "properties": {
+                      "sha256": {
+                        "maxLength": 64,
+                        "minLength": 1,
+                        "pattern": "^[a-f0-9]{64}$",
+                        "type": "string"
+                      },
+                      "version": {
+                        "maxLength": 64,
+                        "minLength": 1,
+                        "type": "string"
+                      }
+                    },
+                    "required": [
+                      "version",
+                      "sha256"
+                    ],
+                    "type": "object"
+                  },
+                  {
+                    "type": "null"
+                  }
+                ]
+              },
+              "decisions": {
+                "items": {
+                  "additionalProperties": false,
+                  "properties": {
+                    "action_sha256": {
+                      "maxLength": 64,
+                      "minLength": 1,
+                      "pattern": "^[a-f0-9]{64}$",
+                      "type": "string"
+                    },
+                    "actor_sha256": {
+                      "maxLength": 64,
+                      "minLength": 1,
+                      "pattern": "^[a-f0-9]{64}$",
+                      "type": "string"
+                    },
+                    "guard": {
+                      "type": "boolean"
+                    },
+                    "id": {
+                      "maxLength": 16,
+                      "minLength": 1,
+                      "pattern": "^D[0-9]{2}$",
+                      "type": "string"
+                    },
+                    "local_proof_sha256": {
+                      "maxLength": 64,
+                      "minLength": 1,
+                      "pattern": "^[a-f0-9]{64}$",
+                      "type": "string"
+                    },
+                    "local_role_id": {
+                      "maxLength": 64,
+                      "minLength": 1,
+                      "pattern": "^[a-z][a-z0-9-]{0,63}$",
+                      "type": "string"
+                    },
+                    "local_step_id": {
+                      "maxLength": 64,
+                      "minLength": 1,
+                      "pattern": "^[a-z][a-z0-9-]{0,63}$",
+                      "type": "string"
+                    },
+                    "pattern": {
+                      "maxLength": 16,
+                      "minLength": 1,
+                      "pattern": "^M[0-9]{2}$",
+                      "type": "string"
+                    },
+                    "proof_sha256": {
+                      "maxLength": 64,
+                      "minLength": 1,
+                      "pattern": "^[a-f0-9]{64}$",
+                      "type": "string"
+                    },
+                    "requires": {
+                      "items": {
+                        "maxLength": 16,
+                        "minLength": 1,
+                        "pattern": "^D[0-9]{2}$",
+                        "type": "string"
+                      },
+                      "maxItems": 32,
+                      "type": "array",
+                      "uniqueItems": true
+                    }
+                  },
+                  "required": [
+                    "id",
+                    "pattern",
+                    "actor_sha256",
+                    "requires",
+                    "guard",
+                    "action_sha256",
+                    "proof_sha256",
+                    "local_step_id",
+                    "local_role_id",
+                    "local_proof_sha256"
+                  ],
+                  "type": "object"
+                },
+                "maxItems": 32,
+                "type": "array"
+              },
+              "frame": {
+                "anyOf": [
+                  {
+                    "additionalProperties": false,
+                    "properties": {
+                      "association": {
+                        "const": "fixture-reference-only"
+                      },
+                      "catalogue_sha256": {
+                        "maxLength": 64,
+                        "minLength": 1,
+                        "pattern": "^[a-f0-9]{64}$",
+                        "type": "string"
+                      },
+                      "id": {
+                        "maxLength": 64,
+                        "minLength": 1,
+                        "pattern": "^[a-z][a-z0-9-]{0,63}$",
+                        "type": "string"
+                      },
+                      "locator": {
+                        "const": "data/trames/catalogue-neutral-v0.2.json"
+                      },
+                      "version": {
+                        "maxLength": 64,
+                        "minLength": 1,
+                        "type": "string"
+                      }
+                    },
+                    "required": [
+                      "id",
+                      "version",
+                      "catalogue_sha256",
+                      "locator",
+                      "association"
+                    ],
+                    "type": "object"
+                  },
+                  {
+                    "type": "null"
+                  }
+                ]
+              },
+              "graph_state": {
+                "enum": [
+                  "blocked",
+                  "reference_plan_only"
+                ]
+              },
+              "interruption": {
+                "additionalProperties": false,
+                "properties": {
+                  "action_sha256": {
+                    "maxLength": 64,
+                    "minLength": 1,
+                    "pattern": "^[a-f0-9]{64}$",
+                    "type": "string"
+                  },
+                  "actor_sha256": {
+                    "maxLength": 64,
+                    "minLength": 1,
+                    "pattern": "^[a-f0-9]{64}$",
+                    "type": "string"
+                  },
+                  "before": {
+                    "maxLength": 16,
+                    "minLength": 1,
+                    "pattern": "^D[0-9]{2}$",
+                    "type": "string"
+                  },
+                  "condition_sha256": {
+                    "maxLength": 64,
+                    "minLength": 1,
+                    "pattern": "^[a-f0-9]{64}$",
+                    "type": "string"
+                  },
+                  "local_before": {
+                    "maxLength": 64,
+                    "minLength": 1,
+                    "pattern": "^[a-z][a-z0-9-]{0,63}$",
+                    "type": "string"
+                  },
+                  "local_proof_sha256": {
+                    "maxLength": 64,
+                    "minLength": 1,
+                    "pattern": "^[a-f0-9]{64}$",
+                    "type": "string"
+                  },
+                  "local_recovery_sha256": {
+                    "maxLength": 64,
+                    "minLength": 1,
+                    "pattern": "^[a-f0-9]{64}$",
+                    "type": "string"
+                  },
+                  "local_role_id": {
+                    "maxLength": 64,
+                    "minLength": 1,
+                    "pattern": "^[a-z][a-z0-9-]{0,63}$",
+                    "type": "string"
+                  },
+                  "pattern": {
+                    "maxLength": 16,
+                    "minLength": 1,
+                    "pattern": "^M[0-9]{2}$",
+                    "type": "string"
+                  },
+                  "proof_sha256": {
+                    "maxLength": 64,
+                    "minLength": 1,
+                    "pattern": "^[a-f0-9]{64}$",
+                    "type": "string"
+                  },
+                  "recovery_sha256": {
+                    "maxLength": 64,
+                    "minLength": 1,
+                    "pattern": "^[a-f0-9]{64}$",
+                    "type": "string"
+                  }
+                },
+                "required": [
+                  "before",
+                  "pattern",
+                  "actor_sha256",
+                  "condition_sha256",
+                  "action_sha256",
+                  "proof_sha256",
+                  "recovery_sha256",
+                  "local_before",
+                  "local_role_id",
+                  "local_proof_sha256",
+                  "local_recovery_sha256"
+                ],
+                "type": "object"
+              },
+              "native_qualification": {
+                "const": "blocked"
+              },
+              "native_run": {
+                "const": false
+              },
+              "patterns": {
+                "items": {
+                  "additionalProperties": false,
+                  "properties": {
+                    "id": {
+                      "maxLength": 16,
+                      "minLength": 1,
+                      "pattern": "^M[0-9]{2}$",
+                      "type": "string"
+                    },
+                    "locator": {
+                      "maxLength": 512,
+                      "minLength": 1,
+                      "type": "string"
+                    },
+                    "sha256": {
+                      "maxLength": 64,
+                      "minLength": 1,
+                      "pattern": "^[a-f0-9]{64}$",
+                      "type": "string"
+                    },
+                    "version": {
+                      "maxLength": 64,
+                      "minLength": 1,
+                      "type": "string"
+                    }
+                  },
+                  "required": [
+                    "id",
+                    "version",
+                    "sha256",
+                    "locator"
+                  ],
+                  "type": "object"
+                },
+                "maxItems": 60,
+                "type": "array",
+                "uniqueItems": true
+              },
+              "scope": {
+                "maxLength": 128,
+                "minLength": 1,
+                "pattern": "^[A-Za-z0-9][A-Za-z0-9._:-]{0,127}$",
+                "type": "string"
+              },
+              "selection": {
+                "additionalProperties": false,
+                "properties": {
+                  "bindings_sha256": {
+                    "maxLength": 64,
+                    "minLength": 1,
+                    "pattern": "^[a-f0-9]{64}$",
+                    "type": "string"
+                  },
+                  "model_id": {
+                    "maxLength": 64,
+                    "minLength": 1,
+                    "pattern": "^[a-z][a-z0-9-]{0,63}$",
+                    "type": "string"
+                  },
+                  "pack_id": {
+                    "maxLength": 48,
+                    "minLength": 1,
+                    "pattern": "^[a-z][a-z0-9-]{0,47}$",
+                    "type": "string"
+                  },
+                  "pack_sha256": {
+                    "maxLength": 64,
+                    "minLength": 1,
+                    "pattern": "^[a-f0-9]{64}$",
+                    "type": "string"
+                  },
+                  "recipe_id": {
+                    "maxLength": 48,
+                    "minLength": 1,
+                    "pattern": "^[a-z][a-z0-9-]{0,47}$",
+                    "type": "string"
+                  },
+                  "scenario_id": {
+                    "maxLength": 64,
+                    "minLength": 1,
+                    "pattern": "^[a-z][a-z0-9-]{0,63}$",
+                    "type": "string"
+                  },
+                  "version": {
+                    "maxLength": 32,
+                    "minLength": 1,
+                    "pattern": "^(?:0|[1-9][0-9]{0,9})\\.(?:0|[1-9][0-9]{0,9})\\.(?:0|[1-9][0-9]{0,9})$",
+                    "type": "string"
+                  }
+                },
+                "required": [
+                  "pack_id",
+                  "version",
+                  "pack_sha256",
+                  "bindings_sha256",
+                  "recipe_id",
+                  "model_id",
+                  "scenario_id"
+                ],
+                "type": "object"
+              },
+              "subject": {
+                "maxLength": 128,
+                "minLength": 1,
+                "pattern": "^[A-Za-z0-9][A-Za-z0-9._:-]{0,127}$",
+                "type": "string"
+              },
+              "workflow": {
+                "additionalProperties": false,
+                "properties": {
+                  "id": {
+                    "maxLength": 16,
+                    "minLength": 1,
+                    "pattern": "^W[0-9]{3}$",
+                    "type": "string"
+                  },
+                  "sha256": {
+                    "maxLength": 64,
+                    "minLength": 1,
+                    "pattern": "^[a-f0-9]{64}$",
+                    "type": "string"
+                  },
+                  "version": {
+                    "maxLength": 64,
+                    "minLength": 1,
+                    "type": "string"
+                  }
+                },
+                "required": [
+                  "id",
+                  "version",
+                  "sha256"
+                ],
+                "type": "object"
+              }
+            },
+            "required": [
+              "scope",
+              "subject",
+              "selection",
+              "workflow",
+              "patterns",
+              "frame",
+              "decisions",
+              "interruption",
+              "graph_state",
+              "abi",
+              "native_qualification",
+              "native_run"
+            ],
+            "type": "object"
+          },
+          "plan_sha256": {
+            "maxLength": 64,
+            "minLength": 1,
+            "pattern": "^[a-f0-9]{64}$",
+            "type": "string"
+          }
+        },
+        "required": [
+          "plan",
+          "plan_sha256",
+          "abi_state",
+          "native_qualification",
+          "native_run"
+        ],
+        "type": "object"
+      },
+      "version": "0.1.0",
+      "workstream": "workflow-bridge"
+    },
+    "policy-fixture": {
+      "request": "Exact scope, subject, operation, request_id, payload_sha256, simulation_only; rechecked before disclosure.",
+      "response": "Exact request echo plus fixture_only=true, allowed=true, revoked=false. No real permission."
+    }
+  },
+  "revision_status": "review_candidate_payload_change_I003_required",
+  "simulation_only": true,
+  "slug": "native-compiler",
+  "state_ownership": "Stateless in-memory field projection and evidence only. No native file emission, import, receipt, owner or lifecycle changes.",
+  "target_pin": {
+    "engine_version": "0.3.7",
+    "layout": "nested-v3",
+    "universe_contract": "kx-universe-pack/v1",
+    "universe_contract_sha256": "c2494d7c3ff356dd521daf2db20790e731727a9b01b9ac1d05a6be3bc01310ee",
+    "universe_parser_sha256": "bf1b4392bbed0fde3e02941d29c14e37a4b9340d8a7a5b691071d6f33ddaef7d",
+    "world_contract": "kx-world-pack/v1",
+    "world_parser_sha256": "910da724d00b6c3f9c1f197edf56d6d0495b154e6aa9b8229a08addda1c8ef49"
+  },
+  "version": "0.1.0"
 }

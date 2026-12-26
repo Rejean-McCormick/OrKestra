@@ -1,90 +1,63 @@
-# E030 — Manufacturing enterprise — FakePlant-inspired
+# E030 — Manufacturing enterprise, FakePlant-inspired
 
-Multifunction factory simulation, production, quality, maintenance and management. Local fictional composition base, not deployed software or a statement of institutional authority.
+Candidate design only; all records and identifiers are fictional. This is administrative/documentary rehearsal, never machinery operation, technical safety clearance, actual assignment, contractual commitment, payroll or shipment. No native execution or authorization.
 
-## Scope and reuse
-Primary work scope: batch-a. Each model is a distinct data/work boundary within a candidate assembly; participating roles have proposed responsibilities only, subject to local owner permission checks. A second organization/territory uses a separate scope even when selecting the same recipe. Role IDs are never grants. Existing apps own their source records and lifecycle; OrKestra owns recipe metadata, design plans and references.
-
-| Model ID | Dossier/work record | Role analogies | Proposed owner | Local scope |
-|---|---|---|---|---|
-| production-operations | batch production record | W079, W075, W056 | orgo.operational-work | batch-a/production-operations |
-| maintenance-coordination | maintenance request | W077, W076, W078 | orgo.operational-work | batch-a/maintenance-coordination |
-| quality-review | quality disposition | W080, W059 | orgo.operational-work | batch-a/quality-review |
-| sales-and-administration | shipment scope | W050, W060 | orgo.operational-work | batch-a/sales-and-administration |
-| people-and-coverage | coverage acceptance | W055, W058 | orgo.operational-work | batch-a/people-and-coverage |
-
-## Recipes
-- Lean starter: production-operations + maintenance-coordination; default production-operations, bounded entry and review.
-- Full environment: production-operations + maintenance-coordination + quality-review + sales-and-administration + people-and-coverage; default production-operations; typed references carry proposed scoped version references, not data.
-- Variant: independent organization/territory B uses the lean recipe; configure actual mandates, scope, language and owner policy separately. Assembly fixture selects A/full and B/lean. The French parameter is a locale request, not a translated dataset.
-
-## End-to-end fictional scenario
-One batch fails review and holds only affected shipment; an alternate shift must accept before reassignment.
-
-Entry: candidate revision r2 in batch-a with r1 historical baseline. Input: batch A fails review; replacement coverage candidate B.
-Each model scopes its relevant artifact, records evidence and checks source identity in parallel, reviews evidence and acknowledges exact scoped revision. The next owner may consume at most a proposed candidate receipt, not private data. Expected candidate projection after scope/version match and explicit simulated review: **affected shipment status and accepted shift coverage**.
-Measure: one accepted or held receipt per affected model, zero unaccepted native effects, no restricted field in any proposed cross-context handoff. Scope and revision explicit.
-
-Exception: batch A held; batch B independent; shift not reassigned before acceptance. Affected review stays held until independently reviewed correction; unrelated evidence unchanged and history retained. Private owner-local: personnel and maintenance diagnostics. No publication or transfer authorized. The rehearsal fixture specifies receipt references and expected positive/negative cases, not an executed native replay.
-
-## Role and pattern mapping
-Native source IDs are consulted as analogies. Local scenarios use M03 scope, M38 source verification, M22 documentation, M33 second review and M26 acknowledgement. These are fresh local design scenarios, not verbatim native workflow runs.
-
-| Model | Source role | Source locator | Observed native decision/pattern IDs | Mapping |
-|---|---|---|---|---|
-| production-operations | W079 — Production machine operator | data/roles/W079.json | D01:M40, D02:M38, D03:M22, D04:M42, D05:M32, D06:M35 | analogy only |
-| production-operations | W075 — Warehouse material handler | data/roles/W075.json | D01:M17, D02:M41, D03:M11, D04:M36, D05:M23 | analogy only |
-| production-operations | W056 — Human resources adviser | data/roles/W056.json | D01:M01, D02:M07, D03:M14, D04:M10, D05:M55, D06:M54 | analogy only |
-| maintenance-coordination | W077 — Automotive mechanic | data/roles/W077.json | D01:M04, D02:M38, D03:M09, D04:M23, D05:M33, D06:M52 | analogy only |
-| maintenance-coordination | W076 — Shipping and receiving clerk | data/roles/W076.json | D01:M09, D02:M22, D03:M10, D04:M35, D05:M23, D06:M53 | analogy only |
-| maintenance-coordination | W078 — Trade apprentice | data/roles/W078.json | D01:M04, D02:M38, D03:M22, D04:M49, D05:M32, D06:M58 | analogy only |
-| quality-review | W080 — Quality inspector | data/roles/W080.json | D01:M41, D02:M35, D03:M42, D04:M32, D05:M35, D06:M23 | analogy only |
-| quality-review | W059 — Project manager | data/roles/W059.json | D01:M04, D02:M12, D03:M13, D04:M29, D05:M07, D06:M48 | analogy only |
-| sales-and-administration | W050 — Small business owner | data/roles/W050.json | D01:M08, D02:M38, D03:M13, D04:M12, D05:M32, D06:M29 | analogy only |
-| sales-and-administration | W060 — Procurement officer | data/roles/W060.json | D01:M16, D02:M38, D03:M35, D04:M06, D05:M33, D06:M25 | analogy only |
-| people-and-coverage | W055 — Payroll clerk | data/roles/W055.json | D01:M01, D02:M38, D03:M04, D04:M42, D05:M35, D06:M52 | analogy only |
-| people-and-coverage | W058 — Team supervisor | data/roles/W058.json | D01:M17, D02:M05, D03:M13, D04:M11, D05:M54, D06:M27 | analogy only |
-
-World/dossier references: universe:fakeplant, world:fakeplant/fp-electromecanique-informatique, world:fakeplant/fp-direction-management-hr. Kontexte frames and source Worlds are candidate reuse, not installed dependencies. Role labs R050, R055, R056, R058, R059, R060, R075, R076, R077, R078, R079, R080 may be considered after I001, never assumed now.
-
-## Binding matrix
-| Model | Binding | Need | Mode | Capability |
-|---|---|---|---|---|
-| production-operations | production-operations-patterns | required | reference | koa-workflow.role-rehearsal |
-| production-operations | production-operations-frames | optional | reference | kontexte.mission-frames |
-| production-operations | production-operations-owner | required | handoff_proposal | orgo.operational-work |
-| production-operations | production-operations-optional | optional | handoff_proposal | orgo-worlds.operational-simulation |
-| maintenance-coordination | maintenance-coordination-patterns | required | reference | koa-workflow.role-rehearsal |
-| maintenance-coordination | maintenance-coordination-frames | optional | reference | kontexte.mission-frames |
-| maintenance-coordination | maintenance-coordination-owner | optional | handoff_proposal | orgo.operational-work |
-| quality-review | quality-review-patterns | required | reference | koa-workflow.role-rehearsal |
-| quality-review | quality-review-frames | optional | reference | kontexte.mission-frames |
-| quality-review | quality-review-owner | optional | handoff_proposal | orgo.operational-work |
-| sales-and-administration | sales-and-administration-patterns | required | reference | koa-workflow.role-rehearsal |
-| sales-and-administration | sales-and-administration-frames | optional | reference | kontexte.mission-frames |
-| sales-and-administration | sales-and-administration-owner | optional | handoff_proposal | orgo.operational-work |
-| people-and-coverage | people-and-coverage-patterns | required | reference | koa-workflow.role-rehearsal |
-| people-and-coverage | people-and-coverage-frames | optional | reference | kontexte.mission-frames |
-| people-and-coverage | people-and-coverage-owner | optional | handoff_proposal | orgo.operational-work |
-
-All owner handoff proposals unresolved; no endpoint, actual data access, adopted contract or native receipt inferred. Proposed receipt fields are owner identity, scoped immutable revision, operation, separate consent/policy decision, correlation. Native contract must be owner-qualified.
-
-| Capability | Evidence pointer | SHA-256 | Boundary |
+## Reusable work boundaries
+| Model | Separate owner responsibility | Role workflow analogies | Dossier/scenario |
 |---|---|---|---|
-| koa-workflow.role-rehearsal | kOA-Workflow_Code_snapshot.zip / docs/roles.md | d9202a2399cee3ee74df639880ccfba90d6239adf88bff2cb89463c8dce5f1d6 | Native decision/pattern IDs; do not recreate Workflow Studio. |
-| kontexte.mission-frames | Kontexte_Code_snapshot.zip / docs/banque-worlds/INDEX_TRAMES_EXISTANTES.md | 71cb9588dabbc226e8e08899d2cd74816e88ddfaa27e11eccc2d430de9966854 | Reference existing frames; no replacement mission bank. |
-| kontexte.mission-frames | Kontexte_Code_snapshot.zip / docs/ekole-orgo/03_FRAME_UNIVERSEL_ROLES_ET_MISSIONS.md | e0196cccf2d8c219afe11af1208be8a7ce87c8f1c5514d91b11c5e2a87624da9 | Reference existing frames; no replacement mission bank. |
-| orgo.operational-work | Orgo_Code_snapshot.zip / README.md | 43b5050baa59d0a1068a43843bfa0e7e5065eded22b2158d142739ab37cc80cc | Orgo owns case/task/effect; no direct state write. |
-| orgo-worlds.operational-simulation | Orgo-Worlds_Code_snapshot.zip / AGENTS.md | 1e42483589a47f7bea7828f4b72dcba71e2fd5789b46def0f0f0eea768ff957d | Fixture only; not real task/IdP authority. |
-| keyflow.parameter-forms | KeyFlow_Code_snapshot.zip / README.md | 0d1442e3e0de42a36d7951e96424be25d7ee1bb3f48844f807ba7bd529c806fe | Local form preview; no independent form engine or implicit grants. |
-| levelupdiag-orgo.orgo-qualification | LevelUpDiag-Orgo_Code_snapshot.zip / README.md | d259af72a26a5ef5d84691475f7e10a545c42e53fa88de9860a3bc7a9b3befe4 | Independent scoped diagnostic evidence. |
+| production-operations | Production owns sample/batch observations; warehouse owns inventory isolation; quality owns disposition | W079 operator, W075 warehouse, W056 HR (minimal coverage category), W058 supervisor, W080 quality | Batch isolation / review-task acknowledgement |
+| maintenance-coordination | Maintenance owns request/evidence; designated reviewer accepts review task, not equipment clearance | W077 mechanic (documentary analogy), W078 apprentice, W076 shipping, W058 supervisor | Exact request and stale acknowledgement |
+| quality-review | Independent quality disposition, not project timeline or shipment owner | W080 inspector, W059 project manager, W076 shipping, W079 operator | Batch disposition and correction/refusal |
+| sales-and-administration | Sales owns provisional commitment, procurement comparison, shipping exact acknowledgement | W050 small business owner, W060 procurement, W076 shipping, W080 quality | Separate shipment commitments |
+| people-and-coverage | Supervisor coverage offer, incoming relief acceptance; HR and payroll retain their source records | W055 payroll, W058 supervisor, W056 HR, W079 operator | Coverage decision/acceptance |
 
-## Provenance and rights
-Fictional inputs and receipt expectations. Source hashes verify identity, not rights or current factual accuracy. Actual mandates, responsible office, policy, data definitions, source freshness/issuer, retention and access require context-specific owner review. No current primary-source candidate added.
+The lean recipe binds production, quality and shipping/administration; default production; quality depends on production evidence and shipment proposal depends on quality disposition. Full recipe adds maintenance request references and coverage coordination. A small workshop can choose lean and use an independent maintenance contractor; any cross-Universe communication would require separately authorized versioned publication references, never a native edge. Organization, territory, language are parameters, not memberships; a multilingual variant needs owner-reviewed labels, never translation-based authority. Two assembly contexts (Alpha full and Beta lean) remain separate, no shared records.
+
+## Source-native inspirations and role mapping
+
+The version 1.0.1 FakePlant Universe is synthetic, a derived projection. Its 1.0.0 fp-electromecanique-informatique and fp-direction-management-hr Worlds are documentary candidates, not active production or HR authority. Their archived authorized-summary relation intentions inspire scoped references, not automatic reads. We do not copy the legacy six Worlds or migrate the data. The two read-only World locators and universe locator are pinned in source-verification.json. Workflow Codex W050, W055, W056, W058, W059, W060, W075–W080 are exact references. The role-pattern matrix maps all 29 local steps to exact upstream decisions and pattern IDs. Some source actors are supporting roles (e.g. W058/D03 relief sorter, W079/D04 content editor); the local mappings are design analogies only. Separate incoming/outgoing and independent reviewer instances must be owner-assigned. Candidate R contributions are ledger evidence only, not an imported pack or permission.
+
+Kontexte index includes mecanisme-en-panne, colis-egare and tuteurs-temporaires, reusable educational analogies for documentary exception/coverage design, not a manufacturing native frame or operational safety process. The RoleFrame and mission-frame source separates collaboration, ambiguity and role responsibilities from permissions. Exact actual industry frame/adopted contract gaps require owner review.
+
+## Capability and least privilege matrix
+| Binding capability | Models | Need/mode and limitation |
+|---|---|---|
+| koa-workflow.role-rehearsal | all five | Required reference, exact role and pattern design |
+| kontexte.mission-frames | all five | Optional reference, no replacement mission bank |
+| orgo-worlds.operational-simulation | all five | Optional reference, synthetic only, no identity or operational authority |
+| konfid.policy-binding | all five | Required unresolved handoff proposal, app-local enforcement |
+| orgo.operational-work | all five | Required unresolved handoff proposal dependent on policy; Orgo owns Case/Task/effect |
+| keyflow.parameter-forms | quality and people | Optional unresolved handoff proposal, local fictional preview only |
+| levelupdiag-orgo.orgo-qualification | maintenance | Optional independent evidence reference only, not test or qualification |
+
+Bindings contain exact catalogue IDs, paths, need/mode and local dependencies. Owner references establish no runtime connectivity. Proposal for a future receipt: issuing owner and instance/Universe/World, exact scoped work or source ref/version/digest, recipient and separate actor mandate, policy decision with expiry, acceptance/refusal, correlation and independent evidence; owner verification required. No real endpoint, token, grant, adopted profile or publication. Scope before filtering, suppress denied metadata. Private raw quality/technical evidence remains with assigned reviewers, personnel/payroll and procurement data in independent owner scopes. Data sharing is not implied by topology, role labels or acceptance.
+
+## Mandatory rehearsal
+
+Entry: separate BATCH-A/r1 failed and BATCH-B/r1 accepted, with separate SHIP-A and SHIP-B. SHIFT-A/r1 still assigned to outgoing-A; alternate relief-B is offered r2. MT-A has a stale request acknowledgement.
+
+1. Production records exact A sample failure; warehouse isolates A, leaves B untouched. Quality review-task acceptance is not disposition.
+2. Maintenance keeps MT-A on documentary hold until exact current review-task acknowledgement; cannot release quality.
+3. Independent quality reviewer retains failing Q-A/r1 and accepted Q-B/r1. A successor A/r2 needs matching source and new independent quality acceptance.
+4. Shipping checks both scopes separately: mandatory result SHIP-A held, SHIP-B candidate-ready with exact Q-B/r1 and matching shipping acknowledgement. Sales cannot override. A hold is not a factory-wide stop and B is not implicitly approved by A.
+5. Incoming relief supervisor instance must explicitly accept exact SHIFT-A/r2, receiver and work reference under separate fixture policy before a reassignment proposal may be considered. If refused/stale/denied, outgoing remains accountable, no actual reassignment. Coverage does not clear quality.
+Exit: one affected shipment held, one unaffected candidate shipment, one accepted alternate proposal, zero native effects; no dispatch or actual assignment. See rehearsal.json and rehearsal-results.json. All receipts fictional expectations, no actual owner calls. Independent Beta has no access.
+
+### Replaying test vectors
+Run each case independently. For each shipment, check policy, institution, named shipping receiver; denial/unknown yields unavailable with no metadata. Then compare batch-to-shipment pairing, exact current source/request/review/ack revisions, recomputed sorted compact JSON source SHA-256, pin and review/ack digests, qualified fixture reviewer and receiver, accepted source/review/ack states and no pending correction. Mismatch means held with no projection; pass gives shipment/batch/revision only. Evaluate each shipment independently. Correction preserves the r1 failing record and requires current re-review and acknowledgement for r2. For coverage check fixture policy/scope, exact offer digest and revisions, accepted named relief receiver different from outgoing and current assignment match. Otherwise hold (outgoing remains accountable) or unavailable without metadata. On accept, produce only a proposed receiving shift and explicitly leave actual assignment unchanged. No current assignment mutation, clinical, industrial or personnel effects.
+
+Fixture cases were evaluated with a temporary local decision-table harness outside the delivered directory. Data inputs, exact outputs and manual evaluation rules are included; no executable payloads in the pack. Complete end-to-end checkpoint sequence is documentary; native owner execution is not tested.
+
+## Source review and local adaptation
+
+No public-source assertions: six original fictional dossier seeds, no actual regulations, safety procedures or business values. Snapshot date 2026-12-23; digest confirms source bytes, not permission, rights or current truth. Reference only, no underlying source files copied. Actual operating policies, product criteria, batch/shipment keys, reviewer mandate, employee privacy/consent, shift and payroll contracts, authority, local safety requirements, source freshness and redistribution rights must be independently confirmed. Unknown evidence is not proof of failure or pass.
 
 ## Reproduction
-From repository root:
     python -m orkestra preview library/packs/env-enterprise-factory/0.1.0/composition-request.json
     python -m orkestra assembly library/packs/env-enterprise-factory/0.1.0/assembly-request.json
-
-Inspect no native effect, no native import, independently scoped plans and both required and optional unresolved owner paths. Review.md describes results and limits.
+    python -m orkestra assembly library/packs/env-enterprise-factory/0.1.0/assembly-reversed.json
+    python -m orkestra assembly library/packs/env-enterprise-factory/0.1.0/assembly-bad-pin.json
+    python -m orkestra validate
+    python -m unittest discover -s tests -v
+    node --test tests/launchpad.test.js
+Bad pin deliberately rejected. Windows: set PYTHONUTF8=1. Both independent contexts block required handoffs and list optional unavailable paths. No native effect.

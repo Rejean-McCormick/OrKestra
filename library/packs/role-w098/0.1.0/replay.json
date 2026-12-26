@@ -6,7 +6,7 @@
   "source_frame": {
     "id": "horaires-contradictoires",
     "evidence_locator": "docs/banque-worlds/INDEX_TRAMES_EXISTANTES.md",
-    "relationship": "candidate analogy only"
+    "relationship": "Optional scheduling analogy (Le calendrier des groupes), not a banking mission or authority."
   },
   "decision_mapping": [
     {
@@ -85,109 +85,344 @@
   },
   "success_measure": "Count unwanted reminders still queued after the customer confirms the appointment.",
   "privacy_boundary": "Simulate scheduling only. Use appointment references and times. Leave account details and financial decisions outside the exercise.",
-  "initial": {
-    "scope": "fiction-a",
-    "completed": [],
-    "native_effect": false
-  },
-  "projection": {
-    "private": {
-      "source_note": "SYNTHETIC-PRIVATE-W098",
-      "restricted_receipt": "SYNTHETIC-OWNER-REVIEW-ONLY"
-    },
-    "allowed_candidate_fields": [
-      "case_ref",
-      "review_status"
-    ],
-    "candidate": {
-      "case_ref": "FICTION-W098",
-      "review_status": "candidate only"
-    },
-    "public_release_authorized": false
-  },
   "scenarios": [
     {
       "scenario": "original",
-      "trigger": "Fictional source-pattern rehearsal: A customer receives reminders for Tuesday morning and Thursday afternoon after moving a single branch appointment.",
-      "outcome": "Expected fictional finish: The customer sees only Thursday’s visit and the branch has released Tuesday’s slot. Measurement: Count unwanted reminders still queued after the customer confirms the appointment.",
+      "scope": "fiction-a",
+      "organization": "Fictional bank branch service desk",
+      "case": "FICTION-ORIGINAL-VISIT",
+      "request": "FICTION-ORIGINAL-VISIT-CHANGE",
+      "trigger": "Customer receives Tuesday and Thursday reminders after moving one branch visit. Booking desk disconnects before the clerk releases Tuesday.",
+      "actors": {
+        "bank-customer-adviser": "fiction-a:adviser",
+        "booking-clerk": "fiction-a:clerk",
+        "customer": "fiction-a:customer"
+      },
+      "initial": {
+        "completed": [],
+        "bookings": [
+          {
+            "reference": "FICTION-ORIGINAL-VISIT-BOOKING-1",
+            "scope": "fiction-a",
+            "case": "FICTION-ORIGINAL-VISIT",
+            "branch": "branch-a",
+            "time": "2026-01-13T09:00:00-05:00",
+            "version": 1,
+            "status": "reserved"
+          },
+          {
+            "reference": "FICTION-ORIGINAL-VISIT-BOOKING-2",
+            "scope": "fiction-a",
+            "case": "FICTION-ORIGINAL-VISIT",
+            "branch": "branch-a",
+            "time": "2026-01-15T14:00:00-05:00",
+            "version": 1,
+            "status": "reserved"
+          }
+        ],
+        "queue": [
+          {
+            "notice_id": "FICTION-ORIGINAL-VISIT-NOTICE-1",
+            "scope": "fiction-a",
+            "case": "FICTION-ORIGINAL-VISIT",
+            "booking_ref": "FICTION-ORIGINAL-VISIT-BOOKING-1",
+            "branch": "branch-a",
+            "time": "2026-01-13T09:00:00-05:00",
+            "status": "queued"
+          },
+          {
+            "notice_id": "FICTION-ORIGINAL-VISIT-NOTICE-2",
+            "scope": "fiction-a",
+            "case": "FICTION-ORIGINAL-VISIT",
+            "booking_ref": "FICTION-ORIGINAL-VISIT-BOOKING-2",
+            "branch": "branch-a",
+            "time": "2026-01-15T14:00:00-05:00",
+            "status": "queued"
+          }
+        ],
+        "unrelated_control": {
+          "booking_reference": "fiction-a:UNRELATED-BOOKING",
+          "booking_version": 7,
+          "notice_id": "fiction-a:UNRELATED-NOTICE",
+          "notice_status": "queued"
+        },
+        "pending_release": [],
+        "native_effect": false
+      },
       "evidence": {
         "step-01": {
-          "token": "FIXTURE-W098-original-step-01",
+          "fictional": true,
           "scope": "fiction-a",
-          "version": "fixture-v1",
-          "claim": "Candidate evidence: One requested visit with two reminder references",
-          "guard_reviewed": true,
-          "fictional": true
+          "case": "FICTION-ORIGINAL-VISIT",
+          "actor": "fiction-a:adviser",
+          "body": {
+            "requested_visits": 1,
+            "customer": "fiction-a:customer",
+            "booking_refs": [
+              "FICTION-ORIGINAL-VISIT-BOOKING-1",
+              "FICTION-ORIGINAL-VISIT-BOOKING-2"
+            ],
+            "notice_ids": [
+              "FICTION-ORIGINAL-VISIT-NOTICE-1",
+              "FICTION-ORIGINAL-VISIT-NOTICE-2"
+            ]
+          }
         },
         "step-02": {
-          "token": "FIXTURE-W098-original-step-02",
+          "fictional": true,
           "scope": "fiction-a",
-          "version": "fixture-v1",
-          "claim": "Candidate evidence: One change record connecting the two visits",
-          "guard_reviewed": true,
-          "fictional": true
+          "case": "FICTION-ORIGINAL-VISIT",
+          "actor": "fiction-a:clerk",
+          "body": {
+            "change_id": "FICTION-ORIGINAL-VISIT-CHANGE",
+            "scope": "fiction-a",
+            "case": "FICTION-ORIGINAL-VISIT",
+            "version": 1,
+            "from_ref": "FICTION-ORIGINAL-VISIT-BOOKING-1",
+            "to_ref": "FICTION-ORIGINAL-VISIT-BOOKING-2",
+            "customer": "fiction-a:customer",
+            "status": "rescheduled-pending-release",
+            "booking_sha256s": [
+              "c5dff7af5e79b86a847c4a5e592ce19b406a5e116b9451bf6b083d80321baa53",
+              "9c62cafdfbf0c8673f788d7f76653cb50baaa4eae00ba4c50decd869bf8979f3"
+            ]
+          }
         },
         "step-03": {
-          "token": "FIXTURE-W098-original-step-03",
+          "fictional": true,
           "scope": "fiction-a",
-          "version": "fixture-v1",
-          "claim": "Candidate evidence: Private reply naming the visit to keep and the slot to release",
-          "guard_reviewed": true,
-          "fictional": true
+          "case": "FICTION-ORIGINAL-VISIT",
+          "actor": "fiction-a:adviser",
+          "body": {
+            "reply": {
+              "version": 1,
+              "scope": "fiction-a",
+              "case": "FICTION-ORIGINAL-VISIT",
+              "change_id": "FICTION-ORIGINAL-VISIT-CHANGE",
+              "customer": "fiction-a:customer",
+              "keep_ref": "FICTION-ORIGINAL-VISIT-BOOKING-2",
+              "release_ref": "FICTION-ORIGINAL-VISIT-BOOKING-1",
+              "keep_sha256": "9c62cafdfbf0c8673f788d7f76653cb50baaa4eae00ba4c50decd869bf8979f3",
+              "release_sha256": "c5dff7af5e79b86a847c4a5e592ce19b406a5e116b9451bf6b083d80321baa53",
+              "confirmed_at": "2026-01-05T09:10:00Z",
+              "decision": "confirm-one-visit",
+              "readers": [
+                "fiction-a:customer",
+                "fiction-a:adviser",
+                "fiction-a:clerk"
+              ]
+            },
+            "reply_sha256": "be39887444931eced9856b4b909560d423eeb39579a59d0ca011696294609d5c"
+          }
         },
         "step-04": {
-          "token": "FIXTURE-W098-original-step-04",
+          "fictional": true,
           "scope": "fiction-a",
-          "version": "fixture-v1",
-          "claim": "Candidate evidence: Tuesday available again with Thursday still reserved",
-          "guard_reviewed": true,
-          "fictional": true
+          "case": "FICTION-ORIGINAL-VISIT",
+          "actor": "fiction-a:clerk",
+          "body": {
+            "release_receipt": {
+              "request_id": "FICTION-ORIGINAL-VISIT-CHANGE-RELEASE-V2",
+              "choice_sha256": "5f8fc63fbce3ccfc5ce09e26ba101eb51b5055dbea7b201e1c0561819ada0854",
+              "released_reference": "FICTION-ORIGINAL-VISIT-BOOKING-1",
+              "previous_sha256": "c5dff7af5e79b86a847c4a5e592ce19b406a5e116b9451bf6b083d80321baa53",
+              "released_booking_sha256": "416c29246cf016e47eb3571b9061ba9542e361da592db2e552167ee3a40f7b70",
+              "kept_booking_sha256": "9c62cafdfbf0c8673f788d7f76653cb50baaa4eae00ba4c50decd869bf8979f3",
+              "change_history_sha256": "56d218b812d779d4ab0673c88e9ccaca7c0121e779755088306c71a777004e11",
+              "released_at": "2026-01-05T09:40:00Z",
+              "status": "released"
+            },
+            "bookings_after": [
+              {
+                "reference": "FICTION-ORIGINAL-VISIT-BOOKING-1",
+                "scope": "fiction-a",
+                "case": "FICTION-ORIGINAL-VISIT",
+                "branch": "branch-a",
+                "time": "2026-01-13T09:00:00-05:00",
+                "version": 2,
+                "status": "available"
+              },
+              {
+                "reference": "FICTION-ORIGINAL-VISIT-BOOKING-2",
+                "scope": "fiction-a",
+                "case": "FICTION-ORIGINAL-VISIT",
+                "branch": "branch-a",
+                "time": "2026-01-15T14:00:00-05:00",
+                "version": 1,
+                "status": "reserved"
+              }
+            ],
+            "unrelated_after": {
+              "booking_reference": "fiction-a:UNRELATED-BOOKING",
+              "booking_version": 7,
+              "notice_id": "fiction-a:UNRELATED-NOTICE",
+              "notice_status": "queued"
+            }
+          }
         },
         "step-05": {
-          "token": "FIXTURE-W098-original-step-05",
+          "fictional": true,
           "scope": "fiction-a",
-          "version": "fixture-v1",
-          "claim": "Candidate evidence: Single queued notice with the correct branch, day and time",
-          "guard_reviewed": true,
-          "fictional": true
+          "case": "FICTION-ORIGINAL-VISIT",
+          "actor": "fiction-a:adviser",
+          "body": {
+            "release_receipt_sha256": "b40cdd8a3edff8e045ee05a20930013b75ae467583a461d8cd0fd8c87bfca0c2",
+            "queue_after": [
+              {
+                "notice_id": "FICTION-ORIGINAL-VISIT-NOTICE-1",
+                "scope": "fiction-a",
+                "case": "FICTION-ORIGINAL-VISIT",
+                "booking_ref": "FICTION-ORIGINAL-VISIT-BOOKING-1",
+                "branch": "branch-a",
+                "time": "2026-01-13T09:00:00-05:00",
+                "status": "cancelled"
+              },
+              {
+                "notice_id": "FICTION-ORIGINAL-VISIT-NOTICE-2",
+                "scope": "fiction-a",
+                "case": "FICTION-ORIGINAL-VISIT",
+                "booking_ref": "FICTION-ORIGINAL-VISIT-BOOKING-2",
+                "branch": "branch-a",
+                "time": "2026-01-15T14:00:00-05:00",
+                "status": "queued"
+              }
+            ],
+            "cancelled_notice_ids": [
+              "FICTION-ORIGINAL-VISIT-NOTICE-1"
+            ],
+            "active_notice_id": "FICTION-ORIGINAL-VISIT-NOTICE-2",
+            "verified_at": "2026-01-05T09:45:00Z",
+            "unrelated_after": {
+              "booking_reference": "fiction-a:UNRELATED-BOOKING",
+              "booking_version": 7,
+              "notice_id": "fiction-a:UNRELATED-NOTICE",
+              "notice_status": "queued"
+            }
+          }
         },
         "step-06": {
-          "token": "FIXTURE-W098-original-step-06",
+          "fictional": true,
           "scope": "fiction-a",
-          "version": "fixture-v1",
-          "claim": "Candidate evidence: Customer acknowledgement tied to the Thursday reference",
-          "guard_reviewed": true,
-          "fictional": true
+          "case": "FICTION-ORIGINAL-VISIT",
+          "actor": "fiction-a:customer",
+          "body": {
+            "schedule_view": [
+              {
+                "reference": "FICTION-ORIGINAL-VISIT-BOOKING-2",
+                "branch": "branch-a",
+                "time": "2026-01-15T14:00:00-05:00"
+              }
+            ],
+            "kept_ref": "FICTION-ORIGINAL-VISIT-BOOKING-2",
+            "choice_sha256": "5f8fc63fbce3ccfc5ce09e26ba101eb51b5055dbea7b201e1c0561819ada0854",
+            "queue_sha256": "92dcc3c107ae36701913e204764fd26a5884f9959570529814f650ed3d92ca49",
+            "acknowledged_at": "2026-01-05T09:50:00Z",
+            "status": "confirmed",
+            "readers": [
+              "fiction-a:customer",
+              "fiction-a:adviser"
+            ]
+          }
         }
       },
       "interruption": {
+        "fictional": true,
+        "scope": "fiction-a",
+        "case": "FICTION-ORIGINAL-VISIT",
+        "owner": "fiction-a:clerk",
         "before": "step-04",
-        "owner": "booking-clerk",
-        "condition": "The booking desk goes offline",
-        "recovery": "Set aside any conflicting entry and have the adviser reconfirm the latest choice before releasing a slot.",
-        "proof": "One pending release for Tuesday and no later change to Thursday",
-        "recovery_evidence": {
-          "token": "FIXTURE-W098-original-RECOVERY",
+        "kind": "offline-conflict",
+        "offline_at": "2026-01-05T09:15:00Z",
+        "reconnected_at": "2026-01-05T09:30:00Z",
+        "offline_entry": {
+          "entry_id": "FICTION-ORIGINAL-VISIT-OFFLINE-ENTRY",
           "scope": "fiction-a",
-          "version": "fixture-v2",
-          "claim": "One pending release for Tuesday and no later change to Thursday",
-          "reviewed": true,
-          "fictional": true
+          "case": "FICTION-ORIGINAL-VISIT",
+          "source": "fictional-offline-note",
+          "action": "release",
+          "target_ref": "FICTION-ORIGINAL-VISIT-BOOKING-2",
+          "based_on_choice_version": 1,
+          "status": "quarantined"
+        },
+        "reconnected_bookings": [
+          {
+            "reference": "FICTION-ORIGINAL-VISIT-BOOKING-1",
+            "scope": "fiction-a",
+            "case": "FICTION-ORIGINAL-VISIT",
+            "branch": "branch-a",
+            "time": "2026-01-13T09:00:00-05:00",
+            "version": 1,
+            "status": "reserved"
+          },
+          {
+            "reference": "FICTION-ORIGINAL-VISIT-BOOKING-2",
+            "scope": "fiction-a",
+            "case": "FICTION-ORIGINAL-VISIT",
+            "branch": "branch-a",
+            "time": "2026-01-15T14:00:00-05:00",
+            "version": 1,
+            "status": "reserved"
+          }
+        ],
+        "history_sha256": "56d218b812d779d4ab0673c88e9ccaca7c0121e779755088306c71a777004e11",
+        "latest_choice": {
+          "version": 2,
+          "scope": "fiction-a",
+          "case": "FICTION-ORIGINAL-VISIT",
+          "change_id": "FICTION-ORIGINAL-VISIT-CHANGE",
+          "customer": "fiction-a:customer",
+          "keep_ref": "FICTION-ORIGINAL-VISIT-BOOKING-2",
+          "release_ref": "FICTION-ORIGINAL-VISIT-BOOKING-1",
+          "keep_sha256": "9c62cafdfbf0c8673f788d7f76653cb50baaa4eae00ba4c50decd869bf8979f3",
+          "release_sha256": "c5dff7af5e79b86a847c4a5e592ce19b406a5e116b9451bf6b083d80321baa53",
+          "confirmed_at": "2026-01-05T09:35:00Z",
+          "decision": "confirm-one-visit",
+          "readers": [
+            "fiction-a:customer",
+            "fiction-a:adviser",
+            "fiction-a:clerk"
+          ]
+        },
+        "reconfirmed_by": "fiction-a:adviser",
+        "pending_release": [
+          {
+            "reference": "FICTION-ORIGINAL-VISIT-BOOKING-1",
+            "booking_sha256": "c5dff7af5e79b86a847c4a5e592ce19b406a5e116b9451bf6b083d80321baa53",
+            "choice_sha256": "5f8fc63fbce3ccfc5ce09e26ba101eb51b5055dbea7b201e1c0561819ada0854",
+            "status": "pending",
+            "request_id": "FICTION-ORIGINAL-VISIT-CHANGE-RELEASE-V2"
+          }
+        ],
+        "kept_booking_sha256": "9c62cafdfbf0c8673f788d7f76653cb50baaa4eae00ba4c50decd869bf8979f3",
+        "no_later_change_to_kept": true,
+        "unrelated_before": {
+          "booking_reference": "fiction-a:UNRELATED-BOOKING",
+          "booking_version": 7,
+          "notice_id": "fiction-a:UNRELATED-NOTICE",
+          "notice_status": "queued"
         }
       },
-      "expected_before_recovery": {
+      "customer_projection": [
+        {
+          "reference": "FICTION-ORIGINAL-VISIT-BOOKING-2",
+          "branch": "branch-a",
+          "time": "2026-01-15T14:00:00-05:00"
+        }
+      ],
+      "expected_before": {
+        "completed": [
+          "step-01",
+          "step-02",
+          "step-03"
+        ],
         "blocked": [
           "step-04",
           "step-05",
           "step-06"
         ],
-        "retained": [
-          "step-01",
-          "step-02",
-          "step-03"
-        ]
+        "measure_unwanted_reminders": null
       },
-      "expected_after_recovery": {
+      "expected_after": {
         "completed": [
           "step-01",
           "step-02",
@@ -196,97 +431,372 @@
           "step-05",
           "step-06"
         ],
+        "kept_ref": "FICTION-ORIGINAL-VISIT-BOOKING-2",
+        "released_ref": "FICTION-ORIGINAL-VISIT-BOOKING-1",
+        "unwanted_before_cleanup": 1,
+        "active_notices": 1,
+        "measure_unwanted_reminders": 0,
+        "unrelated_unchanged": true,
         "native_effect": false
-      },
-      "expected_negative_cases": [
-        "wrong_scope",
-        "missing_guard_evidence",
-        "missing_recovery",
-        "stale_version"
-      ]
+      }
     },
     {
       "scenario": "transfer",
-      "trigger": "One mock branch appointment produces duplicate administrative reminders; reconcile the booking only.",
-      "outcome": "A reviewed local candidate addresses this trigger with an equivalent evidence route. Measurement: elapsed minutes from alternative report to reviewed candidate; original measure remains Count unwanted reminders still queued after the customer confirms the appointment.",
+      "scope": "fiction-b",
+      "organization": "Fictional municipal appointment desk",
+      "case": "FICTION-TRANSFER-VISIT",
+      "request": "FICTION-TRANSFER-VISIT-CHANGE",
+      "trigger": "A resident moves a records-counter appointment between service locations; an offline replay duplicates the old reminder, while the new visit remains confirmed.",
+      "actors": {
+        "bank-customer-adviser": "fiction-b:adviser",
+        "booking-clerk": "fiction-b:clerk",
+        "customer": "fiction-b:customer"
+      },
+      "initial": {
+        "completed": [],
+        "bookings": [
+          {
+            "reference": "FICTION-TRANSFER-VISIT-BOOKING-1",
+            "scope": "fiction-b",
+            "case": "FICTION-TRANSFER-VISIT",
+            "branch": "counter-a",
+            "time": "2026-02-04T10:30:00-05:00",
+            "version": 1,
+            "status": "reserved"
+          },
+          {
+            "reference": "FICTION-TRANSFER-VISIT-BOOKING-2",
+            "scope": "fiction-b",
+            "case": "FICTION-TRANSFER-VISIT",
+            "branch": "counter-b",
+            "time": "2026-02-06T13:15:00-05:00",
+            "version": 1,
+            "status": "reserved"
+          }
+        ],
+        "queue": [
+          {
+            "notice_id": "FICTION-TRANSFER-VISIT-NOTICE-1",
+            "scope": "fiction-b",
+            "case": "FICTION-TRANSFER-VISIT",
+            "booking_ref": "FICTION-TRANSFER-VISIT-BOOKING-1",
+            "branch": "counter-a",
+            "time": "2026-02-04T10:30:00-05:00",
+            "status": "queued"
+          },
+          {
+            "notice_id": "FICTION-TRANSFER-VISIT-NOTICE-2",
+            "scope": "fiction-b",
+            "case": "FICTION-TRANSFER-VISIT",
+            "booking_ref": "FICTION-TRANSFER-VISIT-BOOKING-2",
+            "branch": "counter-b",
+            "time": "2026-02-06T13:15:00-05:00",
+            "status": "queued"
+          },
+          {
+            "notice_id": "FICTION-TRANSFER-VISIT-NOTICE-3",
+            "scope": "fiction-b",
+            "case": "FICTION-TRANSFER-VISIT",
+            "booking_ref": "FICTION-TRANSFER-VISIT-BOOKING-1",
+            "branch": "counter-a",
+            "time": "2026-02-04T10:30:00-05:00",
+            "status": "queued"
+          }
+        ],
+        "unrelated_control": {
+          "booking_reference": "fiction-b:UNRELATED-BOOKING",
+          "booking_version": 7,
+          "notice_id": "fiction-b:UNRELATED-NOTICE",
+          "notice_status": "queued"
+        },
+        "pending_release": [],
+        "native_effect": false
+      },
       "evidence": {
         "step-01": {
-          "token": "FIXTURE-W098-transfer-step-01",
-          "scope": "fiction-a",
-          "version": "fixture-v1",
-          "claim": "Candidate evidence: One requested visit with two reminder references",
-          "guard_reviewed": true,
-          "fictional": true
+          "fictional": true,
+          "scope": "fiction-b",
+          "case": "FICTION-TRANSFER-VISIT",
+          "actor": "fiction-b:adviser",
+          "body": {
+            "requested_visits": 1,
+            "customer": "fiction-b:customer",
+            "booking_refs": [
+              "FICTION-TRANSFER-VISIT-BOOKING-1",
+              "FICTION-TRANSFER-VISIT-BOOKING-2"
+            ],
+            "notice_ids": [
+              "FICTION-TRANSFER-VISIT-NOTICE-1",
+              "FICTION-TRANSFER-VISIT-NOTICE-2",
+              "FICTION-TRANSFER-VISIT-NOTICE-3"
+            ]
+          }
         },
         "step-02": {
-          "token": "FIXTURE-W098-transfer-step-02",
-          "scope": "fiction-a",
-          "version": "fixture-v1",
-          "claim": "Candidate evidence: One change record connecting the two visits",
-          "guard_reviewed": true,
-          "fictional": true
+          "fictional": true,
+          "scope": "fiction-b",
+          "case": "FICTION-TRANSFER-VISIT",
+          "actor": "fiction-b:clerk",
+          "body": {
+            "change_id": "FICTION-TRANSFER-VISIT-CHANGE",
+            "scope": "fiction-b",
+            "case": "FICTION-TRANSFER-VISIT",
+            "version": 1,
+            "from_ref": "FICTION-TRANSFER-VISIT-BOOKING-1",
+            "to_ref": "FICTION-TRANSFER-VISIT-BOOKING-2",
+            "customer": "fiction-b:customer",
+            "status": "rescheduled-pending-release",
+            "booking_sha256s": [
+              "88490a3688f3759d645f8d36c239b40a8d11265fdfdf90dd68eac66d198768aa",
+              "979b6c5ecda7febdbc4dc875f46e70d16a819889ba8a6f8c13c3f7e5871f57ba"
+            ]
+          }
         },
         "step-03": {
-          "token": "FIXTURE-W098-transfer-step-03",
-          "scope": "fiction-a",
-          "version": "fixture-v1",
-          "claim": "Candidate evidence: Private reply naming the visit to keep and the slot to release",
-          "guard_reviewed": true,
-          "fictional": true
+          "fictional": true,
+          "scope": "fiction-b",
+          "case": "FICTION-TRANSFER-VISIT",
+          "actor": "fiction-b:adviser",
+          "body": {
+            "reply": {
+              "version": 1,
+              "scope": "fiction-b",
+              "case": "FICTION-TRANSFER-VISIT",
+              "change_id": "FICTION-TRANSFER-VISIT-CHANGE",
+              "customer": "fiction-b:customer",
+              "keep_ref": "FICTION-TRANSFER-VISIT-BOOKING-2",
+              "release_ref": "FICTION-TRANSFER-VISIT-BOOKING-1",
+              "keep_sha256": "979b6c5ecda7febdbc4dc875f46e70d16a819889ba8a6f8c13c3f7e5871f57ba",
+              "release_sha256": "88490a3688f3759d645f8d36c239b40a8d11265fdfdf90dd68eac66d198768aa",
+              "confirmed_at": "2026-01-05T09:10:00Z",
+              "decision": "confirm-one-visit",
+              "readers": [
+                "fiction-b:customer",
+                "fiction-b:adviser",
+                "fiction-b:clerk"
+              ]
+            },
+            "reply_sha256": "817d4c732449875459c0088267e9c73f37872cd33af91aa617d1a5a4e24acd92"
+          }
         },
         "step-04": {
-          "token": "FIXTURE-W098-transfer-step-04",
-          "scope": "fiction-a",
-          "version": "fixture-v1",
-          "claim": "Candidate evidence: Tuesday available again with Thursday still reserved; explicit item and revision match required.",
-          "guard_reviewed": true,
-          "fictional": true
+          "fictional": true,
+          "scope": "fiction-b",
+          "case": "FICTION-TRANSFER-VISIT",
+          "actor": "fiction-b:clerk",
+          "body": {
+            "release_receipt": {
+              "request_id": "FICTION-TRANSFER-VISIT-CHANGE-RELEASE-V2",
+              "choice_sha256": "bcd020b248ffbce1dbf0d003f1e620329d9a40d0c0f621b4c67333ae9db59765",
+              "released_reference": "FICTION-TRANSFER-VISIT-BOOKING-1",
+              "previous_sha256": "88490a3688f3759d645f8d36c239b40a8d11265fdfdf90dd68eac66d198768aa",
+              "released_booking_sha256": "7053f3fa08de8044199479f1d7c63db98feab1e393355ad2b6501ffecb542ccf",
+              "kept_booking_sha256": "979b6c5ecda7febdbc4dc875f46e70d16a819889ba8a6f8c13c3f7e5871f57ba",
+              "change_history_sha256": "70173b558cdad3a311e7f0170b86125e55bbd9524bf3cac829e84e60571f459e",
+              "released_at": "2026-01-05T09:40:00Z",
+              "status": "released"
+            },
+            "bookings_after": [
+              {
+                "reference": "FICTION-TRANSFER-VISIT-BOOKING-1",
+                "scope": "fiction-b",
+                "case": "FICTION-TRANSFER-VISIT",
+                "branch": "counter-a",
+                "time": "2026-02-04T10:30:00-05:00",
+                "version": 2,
+                "status": "available"
+              },
+              {
+                "reference": "FICTION-TRANSFER-VISIT-BOOKING-2",
+                "scope": "fiction-b",
+                "case": "FICTION-TRANSFER-VISIT",
+                "branch": "counter-b",
+                "time": "2026-02-06T13:15:00-05:00",
+                "version": 1,
+                "status": "reserved"
+              }
+            ],
+            "unrelated_after": {
+              "booking_reference": "fiction-b:UNRELATED-BOOKING",
+              "booking_version": 7,
+              "notice_id": "fiction-b:UNRELATED-NOTICE",
+              "notice_status": "queued"
+            }
+          }
         },
         "step-05": {
-          "token": "FIXTURE-W098-transfer-step-05",
-          "scope": "fiction-a",
-          "version": "fixture-v1",
-          "claim": "Candidate evidence: Single queued notice with the correct branch, day and time",
-          "guard_reviewed": true,
-          "fictional": true
+          "fictional": true,
+          "scope": "fiction-b",
+          "case": "FICTION-TRANSFER-VISIT",
+          "actor": "fiction-b:adviser",
+          "body": {
+            "release_receipt_sha256": "6104de4337209d5fcef4ead39945128e0fab66b3f44df35cd609f501137bf662",
+            "queue_after": [
+              {
+                "notice_id": "FICTION-TRANSFER-VISIT-NOTICE-1",
+                "scope": "fiction-b",
+                "case": "FICTION-TRANSFER-VISIT",
+                "booking_ref": "FICTION-TRANSFER-VISIT-BOOKING-1",
+                "branch": "counter-a",
+                "time": "2026-02-04T10:30:00-05:00",
+                "status": "cancelled"
+              },
+              {
+                "notice_id": "FICTION-TRANSFER-VISIT-NOTICE-2",
+                "scope": "fiction-b",
+                "case": "FICTION-TRANSFER-VISIT",
+                "booking_ref": "FICTION-TRANSFER-VISIT-BOOKING-2",
+                "branch": "counter-b",
+                "time": "2026-02-06T13:15:00-05:00",
+                "status": "queued"
+              },
+              {
+                "notice_id": "FICTION-TRANSFER-VISIT-NOTICE-3",
+                "scope": "fiction-b",
+                "case": "FICTION-TRANSFER-VISIT",
+                "booking_ref": "FICTION-TRANSFER-VISIT-BOOKING-1",
+                "branch": "counter-a",
+                "time": "2026-02-04T10:30:00-05:00",
+                "status": "cancelled"
+              }
+            ],
+            "cancelled_notice_ids": [
+              "FICTION-TRANSFER-VISIT-NOTICE-1",
+              "FICTION-TRANSFER-VISIT-NOTICE-3"
+            ],
+            "active_notice_id": "FICTION-TRANSFER-VISIT-NOTICE-2",
+            "verified_at": "2026-01-05T09:45:00Z",
+            "unrelated_after": {
+              "booking_reference": "fiction-b:UNRELATED-BOOKING",
+              "booking_version": 7,
+              "notice_id": "fiction-b:UNRELATED-NOTICE",
+              "notice_status": "queued"
+            }
+          }
         },
         "step-06": {
-          "token": "FIXTURE-W098-transfer-step-06",
-          "scope": "fiction-a",
-          "version": "fixture-v1",
-          "claim": "Candidate evidence: Customer acknowledgement tied to the Thursday reference",
-          "guard_reviewed": true,
-          "fictional": true
+          "fictional": true,
+          "scope": "fiction-b",
+          "case": "FICTION-TRANSFER-VISIT",
+          "actor": "fiction-b:customer",
+          "body": {
+            "schedule_view": [
+              {
+                "reference": "FICTION-TRANSFER-VISIT-BOOKING-2",
+                "branch": "counter-b",
+                "time": "2026-02-06T13:15:00-05:00"
+              }
+            ],
+            "kept_ref": "FICTION-TRANSFER-VISIT-BOOKING-2",
+            "choice_sha256": "bcd020b248ffbce1dbf0d003f1e620329d9a40d0c0f621b4c67333ae9db59765",
+            "queue_sha256": "f502c779ed358e1c4735faaaa8f0f5cf63e2926350c394f9cda7e11660503be5",
+            "acknowledged_at": "2026-01-05T09:50:00Z",
+            "status": "confirmed",
+            "readers": [
+              "fiction-b:customer",
+              "fiction-b:adviser"
+            ]
+          }
         }
       },
       "interruption": {
+        "fictional": true,
+        "scope": "fiction-b",
+        "case": "FICTION-TRANSFER-VISIT",
+        "owner": "fiction-b:clerk",
         "before": "step-04",
-        "owner": "booking-clerk",
-        "condition": "The alternative record is not yet attributable to the correct item and revision. One mock branch appointment produces duplicate administrative reminders; reconcile the booking only.",
-        "recovery": "Adapt the source exception review to the alternate item: Set aside any conflicting entry and have the adviser reconfirm the latest choice before releasing a slot. Require a locally reviewed evidence reference, never an actual owner approval.",
-        "proof": "Alternate context review note identifying item, scope and version; One pending release for Tuesday and no later change to Thursday is the source analogy.",
-        "recovery_evidence": {
-          "token": "FIXTURE-W098-transfer-RECOVERY",
-          "scope": "fiction-a",
-          "version": "fixture-v2",
-          "claim": "Alternate context review note identifying item, scope and version; One pending release for Tuesday and no later change to Thursday is the source analogy.",
-          "reviewed": true,
-          "fictional": true
+        "kind": "duplicate-queue",
+        "offline_at": "2026-01-05T09:15:00Z",
+        "reconnected_at": "2026-01-05T09:30:00Z",
+        "offline_entry": {
+          "entry_id": "FICTION-TRANSFER-VISIT-OFFLINE-ENTRY",
+          "scope": "fiction-b",
+          "case": "FICTION-TRANSFER-VISIT",
+          "source": "fictional-offline-note",
+          "action": "release",
+          "target_ref": "FICTION-TRANSFER-VISIT-BOOKING-2",
+          "based_on_choice_version": 1,
+          "status": "quarantined"
+        },
+        "reconnected_bookings": [
+          {
+            "reference": "FICTION-TRANSFER-VISIT-BOOKING-1",
+            "scope": "fiction-b",
+            "case": "FICTION-TRANSFER-VISIT",
+            "branch": "counter-a",
+            "time": "2026-02-04T10:30:00-05:00",
+            "version": 1,
+            "status": "reserved"
+          },
+          {
+            "reference": "FICTION-TRANSFER-VISIT-BOOKING-2",
+            "scope": "fiction-b",
+            "case": "FICTION-TRANSFER-VISIT",
+            "branch": "counter-b",
+            "time": "2026-02-06T13:15:00-05:00",
+            "version": 1,
+            "status": "reserved"
+          }
+        ],
+        "history_sha256": "70173b558cdad3a311e7f0170b86125e55bbd9524bf3cac829e84e60571f459e",
+        "latest_choice": {
+          "version": 2,
+          "scope": "fiction-b",
+          "case": "FICTION-TRANSFER-VISIT",
+          "change_id": "FICTION-TRANSFER-VISIT-CHANGE",
+          "customer": "fiction-b:customer",
+          "keep_ref": "FICTION-TRANSFER-VISIT-BOOKING-2",
+          "release_ref": "FICTION-TRANSFER-VISIT-BOOKING-1",
+          "keep_sha256": "979b6c5ecda7febdbc4dc875f46e70d16a819889ba8a6f8c13c3f7e5871f57ba",
+          "release_sha256": "88490a3688f3759d645f8d36c239b40a8d11265fdfdf90dd68eac66d198768aa",
+          "confirmed_at": "2026-01-05T09:35:00Z",
+          "decision": "confirm-one-visit",
+          "readers": [
+            "fiction-b:customer",
+            "fiction-b:adviser",
+            "fiction-b:clerk"
+          ]
+        },
+        "reconfirmed_by": "fiction-b:adviser",
+        "pending_release": [
+          {
+            "reference": "FICTION-TRANSFER-VISIT-BOOKING-1",
+            "booking_sha256": "88490a3688f3759d645f8d36c239b40a8d11265fdfdf90dd68eac66d198768aa",
+            "choice_sha256": "bcd020b248ffbce1dbf0d003f1e620329d9a40d0c0f621b4c67333ae9db59765",
+            "status": "pending",
+            "request_id": "FICTION-TRANSFER-VISIT-CHANGE-RELEASE-V2"
+          }
+        ],
+        "kept_booking_sha256": "979b6c5ecda7febdbc4dc875f46e70d16a819889ba8a6f8c13c3f7e5871f57ba",
+        "no_later_change_to_kept": true,
+        "unrelated_before": {
+          "booking_reference": "fiction-b:UNRELATED-BOOKING",
+          "booking_version": 7,
+          "notice_id": "fiction-b:UNRELATED-NOTICE",
+          "notice_status": "queued"
         }
       },
-      "expected_before_recovery": {
+      "customer_projection": [
+        {
+          "reference": "FICTION-TRANSFER-VISIT-BOOKING-2",
+          "branch": "counter-b",
+          "time": "2026-02-06T13:15:00-05:00"
+        }
+      ],
+      "expected_before": {
+        "completed": [
+          "step-01",
+          "step-02",
+          "step-03"
+        ],
         "blocked": [
           "step-04",
           "step-05",
           "step-06"
         ],
-        "retained": [
-          "step-01",
-          "step-02",
-          "step-03"
-        ]
+        "measure_unwanted_reminders": null
       },
-      "expected_after_recovery": {
+      "expected_after": {
         "completed": [
           "step-01",
           "step-02",
@@ -295,97 +805,352 @@
           "step-05",
           "step-06"
         ],
+        "kept_ref": "FICTION-TRANSFER-VISIT-BOOKING-2",
+        "released_ref": "FICTION-TRANSFER-VISIT-BOOKING-1",
+        "unwanted_before_cleanup": 2,
+        "active_notices": 1,
+        "measure_unwanted_reminders": 0,
+        "unrelated_unchanged": true,
         "native_effect": false
-      },
-      "expected_negative_cases": [
-        "wrong_scope",
-        "missing_guard_evidence",
-        "missing_recovery",
-        "stale_version"
-      ]
+      }
     },
     {
       "scenario": "correction",
-      "trigger": "The booking desk is unavailable; suspend rematching until an authoritative appointment receipt returns.",
-      "outcome": "Affected candidate remains held until the revised evidence is verified. Unaffected completed checkpoints are retained. Measure: blocked decisions before/after review and time to revised evidence; source: Count unwanted reminders still queued after the customer confirms the appointment.",
+      "scope": "fiction-c",
+      "organization": "Fictional bank satellite branch",
+      "case": "FICTION-CORRECTION-VISIT",
+      "request": "FICTION-CORRECTION-VISIT-CHANGE",
+      "trigger": "The customer initially keeps Thursday but changes their mind during the offline hold and now requests Tuesday. A stale offline release targets Tuesday.",
+      "actors": {
+        "bank-customer-adviser": "fiction-c:adviser",
+        "booking-clerk": "fiction-c:clerk",
+        "customer": "fiction-c:customer"
+      },
+      "initial": {
+        "completed": [],
+        "bookings": [
+          {
+            "reference": "FICTION-CORRECTION-VISIT-BOOKING-1",
+            "scope": "fiction-c",
+            "case": "FICTION-CORRECTION-VISIT",
+            "branch": "branch-c",
+            "time": "2026-03-10T09:30:00-04:00",
+            "version": 1,
+            "status": "reserved"
+          },
+          {
+            "reference": "FICTION-CORRECTION-VISIT-BOOKING-2",
+            "scope": "fiction-c",
+            "case": "FICTION-CORRECTION-VISIT",
+            "branch": "branch-c",
+            "time": "2026-03-12T14:30:00-04:00",
+            "version": 1,
+            "status": "reserved"
+          }
+        ],
+        "queue": [
+          {
+            "notice_id": "FICTION-CORRECTION-VISIT-NOTICE-1",
+            "scope": "fiction-c",
+            "case": "FICTION-CORRECTION-VISIT",
+            "booking_ref": "FICTION-CORRECTION-VISIT-BOOKING-1",
+            "branch": "branch-c",
+            "time": "2026-03-10T09:30:00-04:00",
+            "status": "queued"
+          },
+          {
+            "notice_id": "FICTION-CORRECTION-VISIT-NOTICE-2",
+            "scope": "fiction-c",
+            "case": "FICTION-CORRECTION-VISIT",
+            "booking_ref": "FICTION-CORRECTION-VISIT-BOOKING-2",
+            "branch": "branch-c",
+            "time": "2026-03-12T14:30:00-04:00",
+            "status": "queued"
+          }
+        ],
+        "unrelated_control": {
+          "booking_reference": "fiction-c:UNRELATED-BOOKING",
+          "booking_version": 7,
+          "notice_id": "fiction-c:UNRELATED-NOTICE",
+          "notice_status": "queued"
+        },
+        "pending_release": [],
+        "native_effect": false
+      },
       "evidence": {
         "step-01": {
-          "token": "FIXTURE-W098-correction-step-01",
-          "scope": "fiction-a",
-          "version": "fixture-v1",
-          "claim": "Candidate evidence: One requested visit with two reminder references",
-          "guard_reviewed": true,
-          "fictional": true
+          "fictional": true,
+          "scope": "fiction-c",
+          "case": "FICTION-CORRECTION-VISIT",
+          "actor": "fiction-c:adviser",
+          "body": {
+            "requested_visits": 1,
+            "customer": "fiction-c:customer",
+            "booking_refs": [
+              "FICTION-CORRECTION-VISIT-BOOKING-1",
+              "FICTION-CORRECTION-VISIT-BOOKING-2"
+            ],
+            "notice_ids": [
+              "FICTION-CORRECTION-VISIT-NOTICE-1",
+              "FICTION-CORRECTION-VISIT-NOTICE-2"
+            ]
+          }
         },
         "step-02": {
-          "token": "FIXTURE-W098-correction-step-02",
-          "scope": "fiction-a",
-          "version": "fixture-v1",
-          "claim": "Candidate evidence: One change record connecting the two visits",
-          "guard_reviewed": true,
-          "fictional": true
+          "fictional": true,
+          "scope": "fiction-c",
+          "case": "FICTION-CORRECTION-VISIT",
+          "actor": "fiction-c:clerk",
+          "body": {
+            "change_id": "FICTION-CORRECTION-VISIT-CHANGE",
+            "scope": "fiction-c",
+            "case": "FICTION-CORRECTION-VISIT",
+            "version": 1,
+            "from_ref": "FICTION-CORRECTION-VISIT-BOOKING-1",
+            "to_ref": "FICTION-CORRECTION-VISIT-BOOKING-2",
+            "customer": "fiction-c:customer",
+            "status": "rescheduled-pending-release",
+            "booking_sha256s": [
+              "b81b1e842338ccc36ed4a0c4599e50553114b9a1ae442c9024e5b31395d1cddf",
+              "7e1542b0cd819b05e513dc4167bafc1662369fed81c1b772d2f15f981e14adc8"
+            ]
+          }
         },
         "step-03": {
-          "token": "FIXTURE-W098-correction-step-03",
-          "scope": "fiction-a",
-          "version": "fixture-v1",
-          "claim": "Candidate evidence: Private reply naming the visit to keep and the slot to release",
-          "guard_reviewed": true,
-          "fictional": true
+          "fictional": true,
+          "scope": "fiction-c",
+          "case": "FICTION-CORRECTION-VISIT",
+          "actor": "fiction-c:adviser",
+          "body": {
+            "reply": {
+              "version": 1,
+              "scope": "fiction-c",
+              "case": "FICTION-CORRECTION-VISIT",
+              "change_id": "FICTION-CORRECTION-VISIT-CHANGE",
+              "customer": "fiction-c:customer",
+              "keep_ref": "FICTION-CORRECTION-VISIT-BOOKING-2",
+              "release_ref": "FICTION-CORRECTION-VISIT-BOOKING-1",
+              "keep_sha256": "7e1542b0cd819b05e513dc4167bafc1662369fed81c1b772d2f15f981e14adc8",
+              "release_sha256": "b81b1e842338ccc36ed4a0c4599e50553114b9a1ae442c9024e5b31395d1cddf",
+              "confirmed_at": "2026-01-05T09:10:00Z",
+              "decision": "confirm-one-visit",
+              "readers": [
+                "fiction-c:customer",
+                "fiction-c:adviser",
+                "fiction-c:clerk"
+              ]
+            },
+            "reply_sha256": "e2d6ea9fca31329bf40703f51b6e9af5acfa1dd6b63ef7ab67d9ee7ca7ea6f4d"
+          }
         },
         "step-04": {
-          "token": "FIXTURE-W098-correction-step-04",
-          "scope": "fiction-a",
-          "version": "fixture-v1",
-          "claim": "Candidate evidence: Tuesday available again with Thursday still reserved; explicit item and revision match required.",
-          "guard_reviewed": true,
-          "fictional": true
+          "fictional": true,
+          "scope": "fiction-c",
+          "case": "FICTION-CORRECTION-VISIT",
+          "actor": "fiction-c:clerk",
+          "body": {
+            "release_receipt": {
+              "request_id": "FICTION-CORRECTION-VISIT-CHANGE-RELEASE-V2",
+              "choice_sha256": "773500bada9ec2651a2e5bf3e96ec9209c9d2bb83731c9865f93ee86f3c64327",
+              "released_reference": "FICTION-CORRECTION-VISIT-BOOKING-2",
+              "previous_sha256": "7e1542b0cd819b05e513dc4167bafc1662369fed81c1b772d2f15f981e14adc8",
+              "released_booking_sha256": "5d2c5f1736923cf4276e8b30b95667683613f5e185ed3deb0eed876f5748851f",
+              "kept_booking_sha256": "b81b1e842338ccc36ed4a0c4599e50553114b9a1ae442c9024e5b31395d1cddf",
+              "change_history_sha256": "6c2c804fa780185822080f135eb5f5cefd78ef31d041b6502303e45bec36a384",
+              "released_at": "2026-01-05T09:40:00Z",
+              "status": "released"
+            },
+            "bookings_after": [
+              {
+                "reference": "FICTION-CORRECTION-VISIT-BOOKING-1",
+                "scope": "fiction-c",
+                "case": "FICTION-CORRECTION-VISIT",
+                "branch": "branch-c",
+                "time": "2026-03-10T09:30:00-04:00",
+                "version": 1,
+                "status": "reserved"
+              },
+              {
+                "reference": "FICTION-CORRECTION-VISIT-BOOKING-2",
+                "scope": "fiction-c",
+                "case": "FICTION-CORRECTION-VISIT",
+                "branch": "branch-c",
+                "time": "2026-03-12T14:30:00-04:00",
+                "version": 2,
+                "status": "available"
+              }
+            ],
+            "unrelated_after": {
+              "booking_reference": "fiction-c:UNRELATED-BOOKING",
+              "booking_version": 7,
+              "notice_id": "fiction-c:UNRELATED-NOTICE",
+              "notice_status": "queued"
+            }
+          }
         },
         "step-05": {
-          "token": "FIXTURE-W098-correction-step-05",
-          "scope": "fiction-a",
-          "version": "fixture-v1",
-          "claim": "Candidate evidence: Single queued notice with the correct branch, day and time",
-          "guard_reviewed": true,
-          "fictional": true
+          "fictional": true,
+          "scope": "fiction-c",
+          "case": "FICTION-CORRECTION-VISIT",
+          "actor": "fiction-c:adviser",
+          "body": {
+            "release_receipt_sha256": "c2db3cdf711a4d5d6ab4714f840af39e5e7ecc62dc7cdd06c138871c45b55007",
+            "queue_after": [
+              {
+                "notice_id": "FICTION-CORRECTION-VISIT-NOTICE-1",
+                "scope": "fiction-c",
+                "case": "FICTION-CORRECTION-VISIT",
+                "booking_ref": "FICTION-CORRECTION-VISIT-BOOKING-1",
+                "branch": "branch-c",
+                "time": "2026-03-10T09:30:00-04:00",
+                "status": "queued"
+              },
+              {
+                "notice_id": "FICTION-CORRECTION-VISIT-NOTICE-2",
+                "scope": "fiction-c",
+                "case": "FICTION-CORRECTION-VISIT",
+                "booking_ref": "FICTION-CORRECTION-VISIT-BOOKING-2",
+                "branch": "branch-c",
+                "time": "2026-03-12T14:30:00-04:00",
+                "status": "cancelled"
+              }
+            ],
+            "cancelled_notice_ids": [
+              "FICTION-CORRECTION-VISIT-NOTICE-2"
+            ],
+            "active_notice_id": "FICTION-CORRECTION-VISIT-NOTICE-1",
+            "verified_at": "2026-01-05T09:45:00Z",
+            "unrelated_after": {
+              "booking_reference": "fiction-c:UNRELATED-BOOKING",
+              "booking_version": 7,
+              "notice_id": "fiction-c:UNRELATED-NOTICE",
+              "notice_status": "queued"
+            }
+          }
         },
         "step-06": {
-          "token": "FIXTURE-W098-correction-step-06",
-          "scope": "fiction-a",
-          "version": "fixture-v1",
-          "claim": "Candidate evidence: Customer acknowledgement tied to the Thursday reference",
-          "guard_reviewed": true,
-          "fictional": true
+          "fictional": true,
+          "scope": "fiction-c",
+          "case": "FICTION-CORRECTION-VISIT",
+          "actor": "fiction-c:customer",
+          "body": {
+            "schedule_view": [
+              {
+                "reference": "FICTION-CORRECTION-VISIT-BOOKING-1",
+                "branch": "branch-c",
+                "time": "2026-03-10T09:30:00-04:00"
+              }
+            ],
+            "kept_ref": "FICTION-CORRECTION-VISIT-BOOKING-1",
+            "choice_sha256": "773500bada9ec2651a2e5bf3e96ec9209c9d2bb83731c9865f93ee86f3c64327",
+            "queue_sha256": "4d069eeb6e712ed6e1e4b50b7970c83c011ecce90d2f71b4d72f2d0c6b9e8243",
+            "acknowledged_at": "2026-01-05T09:50:00Z",
+            "status": "confirmed",
+            "readers": [
+              "fiction-c:customer",
+              "fiction-c:adviser"
+            ]
+          }
         }
       },
       "interruption": {
+        "fictional": true,
+        "scope": "fiction-c",
+        "case": "FICTION-CORRECTION-VISIT",
+        "owner": "fiction-c:clerk",
         "before": "step-04",
-        "owner": "booking-clerk",
-        "condition": "The booking desk is unavailable; suspend rematching until an authoritative appointment receipt returns.",
-        "recovery": "Do not use withdrawn or ambiguous material; preserve permitted history and seek a current, correctly scoped owner-review proposal. Source analogue: Set aside any conflicting entry and have the adviser reconfirm the latest choice before releasing a slot.",
-        "proof": "Fictional replacement evidence token, source version and review note; original evidence type: One pending release for Tuesday and no later change to Thursday",
-        "recovery_evidence": {
-          "token": "FIXTURE-W098-correction-RECOVERY",
-          "scope": "fiction-a",
-          "version": "fixture-v2",
-          "claim": "Fictional replacement evidence token, source version and review note; original evidence type: One pending release for Tuesday and no later change to Thursday",
-          "reviewed": true,
-          "fictional": true
+        "kind": "changed-choice",
+        "offline_at": "2026-01-05T09:15:00Z",
+        "reconnected_at": "2026-01-05T09:30:00Z",
+        "offline_entry": {
+          "entry_id": "FICTION-CORRECTION-VISIT-OFFLINE-ENTRY",
+          "scope": "fiction-c",
+          "case": "FICTION-CORRECTION-VISIT",
+          "source": "fictional-offline-note",
+          "action": "release",
+          "target_ref": "FICTION-CORRECTION-VISIT-BOOKING-1",
+          "based_on_choice_version": 1,
+          "status": "quarantined"
+        },
+        "reconnected_bookings": [
+          {
+            "reference": "FICTION-CORRECTION-VISIT-BOOKING-1",
+            "scope": "fiction-c",
+            "case": "FICTION-CORRECTION-VISIT",
+            "branch": "branch-c",
+            "time": "2026-03-10T09:30:00-04:00",
+            "version": 1,
+            "status": "reserved"
+          },
+          {
+            "reference": "FICTION-CORRECTION-VISIT-BOOKING-2",
+            "scope": "fiction-c",
+            "case": "FICTION-CORRECTION-VISIT",
+            "branch": "branch-c",
+            "time": "2026-03-12T14:30:00-04:00",
+            "version": 1,
+            "status": "reserved"
+          }
+        ],
+        "history_sha256": "6c2c804fa780185822080f135eb5f5cefd78ef31d041b6502303e45bec36a384",
+        "latest_choice": {
+          "version": 2,
+          "scope": "fiction-c",
+          "case": "FICTION-CORRECTION-VISIT",
+          "change_id": "FICTION-CORRECTION-VISIT-CHANGE",
+          "customer": "fiction-c:customer",
+          "keep_ref": "FICTION-CORRECTION-VISIT-BOOKING-1",
+          "release_ref": "FICTION-CORRECTION-VISIT-BOOKING-2",
+          "keep_sha256": "b81b1e842338ccc36ed4a0c4599e50553114b9a1ae442c9024e5b31395d1cddf",
+          "release_sha256": "7e1542b0cd819b05e513dc4167bafc1662369fed81c1b772d2f15f981e14adc8",
+          "confirmed_at": "2026-01-05T09:35:00Z",
+          "decision": "confirm-one-visit",
+          "readers": [
+            "fiction-c:customer",
+            "fiction-c:adviser",
+            "fiction-c:clerk"
+          ]
+        },
+        "reconfirmed_by": "fiction-c:adviser",
+        "pending_release": [
+          {
+            "reference": "FICTION-CORRECTION-VISIT-BOOKING-2",
+            "booking_sha256": "7e1542b0cd819b05e513dc4167bafc1662369fed81c1b772d2f15f981e14adc8",
+            "choice_sha256": "773500bada9ec2651a2e5bf3e96ec9209c9d2bb83731c9865f93ee86f3c64327",
+            "status": "pending",
+            "request_id": "FICTION-CORRECTION-VISIT-CHANGE-RELEASE-V2"
+          }
+        ],
+        "kept_booking_sha256": "b81b1e842338ccc36ed4a0c4599e50553114b9a1ae442c9024e5b31395d1cddf",
+        "no_later_change_to_kept": true,
+        "unrelated_before": {
+          "booking_reference": "fiction-c:UNRELATED-BOOKING",
+          "booking_version": 7,
+          "notice_id": "fiction-c:UNRELATED-NOTICE",
+          "notice_status": "queued"
         }
       },
-      "expected_before_recovery": {
+      "customer_projection": [
+        {
+          "reference": "FICTION-CORRECTION-VISIT-BOOKING-1",
+          "branch": "branch-c",
+          "time": "2026-03-10T09:30:00-04:00"
+        }
+      ],
+      "expected_before": {
+        "completed": [
+          "step-01",
+          "step-02",
+          "step-03"
+        ],
         "blocked": [
           "step-04",
           "step-05",
           "step-06"
         ],
-        "retained": [
-          "step-01",
-          "step-02",
-          "step-03"
-        ]
+        "measure_unwanted_reminders": null
       },
-      "expected_after_recovery": {
+      "expected_after": {
         "completed": [
           "step-01",
           "step-02",
@@ -394,14 +1159,21 @@
           "step-05",
           "step-06"
         ],
+        "kept_ref": "FICTION-CORRECTION-VISIT-BOOKING-1",
+        "released_ref": "FICTION-CORRECTION-VISIT-BOOKING-2",
+        "unwanted_before_cleanup": 1,
+        "active_notices": 1,
+        "measure_unwanted_reminders": 0,
+        "unrelated_unchanged": true,
         "native_effect": false
-      },
-      "expected_negative_cases": [
-        "wrong_scope",
-        "missing_guard_evidence",
-        "missing_recovery",
-        "stale_version"
-      ]
+      }
     }
-  ]
+  ],
+  "limits": {
+    "native_effect": false,
+    "actual_authorization": false,
+    "public_release_authorized": false,
+    "scheduling_only": true,
+    "financial_decisions": false
+  }
 }

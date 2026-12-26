@@ -8,6 +8,9 @@
   "upstream_sha256": "b5185c6e79050a05210c9f7508c788d7708b186d7a8decb2b765a561a3228a8f",
   "source_refs": [
     "workflow:W026",
+    "workflow:W025",
+    "workflow:W007",
+    "workflow:W052",
     "pattern:M01",
     "pattern:M04",
     "pattern:M10",
@@ -21,17 +24,22 @@
     {
       "id": "capability",
       "title": "Medical receptionist capability: Two bookings under the same surname",
-      "summary": "Candidate local rehearsal boundary. The receptionist can keep a rescheduling request attached to one appointment through every calendar change. Use invented booking codes and dates. Keep the other person’s name and time out of the caller’s view.",
+      "summary": "Fictional scoped appointment change using exact code and original date, site-specific temporary holds, explicit caller acceptance, targeted revision and unchanged adjacent entry comparison. No live appointments, identity system, clinical data or owner effects.",
       "facets": {
         "spheres": [
           "institutional",
+          "professional",
           "personal"
         ],
         "scales": [
-          "team"
+          "individual",
+          "team",
+          "organization"
         ],
         "domains": [
-          "health-support-administration"
+          "administrative-booking",
+          "appointment-change",
+          "privacy"
         ],
         "capabilities": [
           "coordinate",
@@ -52,19 +60,24 @@
           "id": "scheduling-clerk",
           "title": "Scheduling clerk",
           "workflow_refs": [
-            "workflow:W026"
+            "workflow:W026",
+            "workflow:W025"
           ]
         },
         {
           "id": "caller",
           "title": "Caller",
           "workflow_refs": [
-            "workflow:W026"
+            "workflow:W026",
+            "workflow:W007"
           ]
         }
       ],
       "source_refs": [
         "workflow:W026",
+        "workflow:W025",
+        "workflow:W007",
+        "workflow:W052",
         "pattern:M01",
         "pattern:M04",
         "pattern:M10",
@@ -76,10 +89,10 @@
       "dossiers": [
         {
           "id": "intake",
-          "title": "Intake and context",
+          "title": "Wrong-site hold",
           "classification": "fictional",
-          "scope": "Original scenario only",
-          "question": "A caller wants to move a morning appointment. Two people with the same surname have bookings ten minutes apart.",
+          "scope": "fiction-reception-a",
+          "question": "Does the held site match original booking, and was the wrong hold retired without changing the adjacent entry?",
           "source_refs": [
             "workflow:W026"
           ],
@@ -88,10 +101,10 @@
         },
         {
           "id": "review",
-          "title": "Exception evidence",
+          "title": "Declined workshop offer",
           "classification": "fictional",
-          "scope": "Affected checkpoint only",
-          "question": "The afternoon spans two sites — which reviewed evidence resolves this?",
+          "scope": "fiction-learning-b",
+          "question": "Which explicit refusal prevents move, and how can a current replacement offer remain linked to the identified booking?",
           "source_refs": [
             "workflow:W026"
           ],
@@ -100,10 +113,10 @@
         },
         {
           "id": "revision",
-          "title": "Correction candidate",
+          "title": "Expired accepted hold",
           "classification": "fictional",
-          "scope": "Separate correction scenario",
-          "question": "The same booking token appears in both locations; stop changes and ask the owner for a resolved ID.",
+          "scope": "fiction-reception-c",
+          "question": "Which prior acceptance is stale, and what fresh hold/response is required without re-opening the full list?",
           "source_refs": [
             "workflow:W026"
           ],
@@ -116,17 +129,17 @@
           "id": "original",
           "title": "Two bookings under the same surname",
           "classification": "fictional_simulation",
-          "trigger": "Fictional source-pattern rehearsal: A caller wants to move a morning appointment. Two people with the same surname have bookings ten minutes apart.",
-          "outcome": "Expected fictional finish: The caller confirms the new appointment and a second check shows the neighbouring booking is unchanged. Measurement: Count returns to the full appointment list after the clerk identifies the right booking.",
+          "trigger": "Fictional caller wants to move A46 from morning to afternoon, but the adjacent A47 has the same invented surname token and is ten minutes later.",
+          "outcome": "Wrong-site hold released; A46 moves to 15:00 at its original site after exact caller acceptance; A47 bytes unchanged, zero full-list returns after D02. Source measure: Count returns to the full appointment list after the clerk identifies the right booking.",
           "steps": [
             {
               "id": "step-01",
               "role": "medical-receptionist",
               "pattern_ref": "pattern:M01",
               "needs": [],
-              "action": "Fictional checkpoint: Record the preferred afternoon and the booking reference supplied by the caller.",
-              "proof": "Candidate evidence: One change request quoting booking A46",
-              "scope": "original-private-context"
+              "action": "Record caller supplied unique code and original date, preferred afternoon and intended site.",
+              "proof": "Fictional raw-byte-pinned artifact: fixtures/original-change-request.json.",
+              "scope": "fiction-reception-a"
             },
             {
               "id": "step-02",
@@ -135,9 +148,9 @@
               "needs": [
                 "step-01"
               ],
-              "action": "Fictional checkpoint: Match the booking code and original date before selecting a calendar entry.",
-              "proof": "Candidate evidence: One matching appointment with its original slot",
-              "scope": "original-private-context"
+              "action": "Verify exact code+date against scoped target, preserving unique original slot and selection.",
+              "proof": "Fictional raw-byte-pinned artifact: fixtures/original-selection.json.",
+              "scope": "fiction-reception-a"
             },
             {
               "id": "step-03",
@@ -146,9 +159,9 @@
               "needs": [
                 "step-02"
               ],
-              "action": "Fictional checkpoint: Hold an afternoon opening while keeping the original booking reserved.",
-              "proof": "Candidate evidence: Temporary hold linked only to A46",
-              "scope": "original-private-context"
+              "action": "Issue temporary hold for exact selected booking, original site and requested time; original slot stays reserved.",
+              "proof": "Fictional raw-byte-pinned artifact: fixtures/original-hold-current.json.",
+              "scope": "fiction-reception-a"
             },
             {
               "id": "step-04",
@@ -157,9 +170,9 @@
               "needs": [
                 "step-03"
               ],
-              "action": "Fictional checkpoint: Check the proposed time and agree to move the appointment.",
-              "proof": "Candidate evidence: Accepted afternoon offer for A46",
-              "scope": "original-private-context"
+              "action": "Verify scoped caller response to exact hold, date, time and site while hold remains current.",
+              "proof": "Fictional raw-byte-pinned artifact: fixtures/original-response-current.json.",
+              "scope": "fiction-reception-a"
             },
             {
               "id": "step-05",
@@ -168,9 +181,9 @@
               "needs": [
                 "step-04"
               ],
-              "action": "Fictional checkpoint: Apply the move and ask the scheduling desk to check the adjacent entry.",
-              "proof": "Candidate evidence: Updated A46 receipt with the former slot released",
-              "scope": "original-private-context"
+              "action": "Inspect fictional move receipt linked to exact selection and acceptance; release former target slot only after acceptance, never neighbor.",
+              "proof": "Fictional raw-byte-pinned artifact: fixtures/original-change-receipt.json.",
+              "scope": "fiction-reception-a"
             },
             {
               "id": "step-06",
@@ -179,34 +192,34 @@
               "needs": [
                 "step-05"
               ],
-              "action": "Fictional checkpoint: Compare both calendar entries and verify the caller’s receipt against the new time.",
-              "proof": "Candidate evidence: Only A46 changed and its receipt matches the agreed slot",
-              "scope": "original-private-context"
+              "action": "Compare exact original/revised target and unchanged neighbor bytes; verify current receipt and count full-list returns after selection.",
+              "proof": "Fictional raw-byte-pinned artifact: fixtures/original-adjacent-check.json.",
+              "scope": "fiction-reception-a"
             }
           ],
           "interruption": {
             "before": "step-03",
             "owner": "scheduling-clerk",
-            "condition": "The afternoon spans two sites",
-            "recovery": "Release the wrong-site hold and find an opening at the requested site.",
-            "proof": "Proposed slot and original booking share a site code"
+            "condition": "Afternoon search spans two sites; proposed temporary hold is at the wrong site.",
+            "recovery": "Release the exact wrong-site hold without touching original or adjacent reservation; obtain new hold linked to A46 at requested/original site. Preserve exact selection.",
+            "proof": "Exact hold retirement fixtures/original-hold-release.json, replacement fixtures/original-hold-current.json and fresh response fixtures/original-response-current.json."
           }
         },
         {
-          "id": "transfer",
-          "title": "Transfer to fictional wellness reception",
+          "id": "alternative-context",
+          "title": "Community learning registration: declined first offer",
           "classification": "fictional_simulation",
-          "trigger": "Two placeholder bookings share a surname; match a booking token before proposing a move.",
-          "outcome": "A reviewed local candidate addresses this trigger with an equivalent evidence route. Measurement: elapsed minutes from alternative report to reviewed candidate; original measure remains Count returns to the full appointment list after the clerk identifies the right booking.",
+          "trigger": "Two fictional workshop registration interviews share an invented surname token. The T21 participant declines the first afternoon opening because it conflicts with a private commitment.",
+          "outcome": "Declined offer and released first hold retained; same T21 selection leads to accepted replacement at 15:15. Neighbor T22 unchanged; zero full-list returns. Source measure: Count returns to the full appointment list after the clerk identifies the right booking.",
           "steps": [
             {
               "id": "step-01",
               "role": "medical-receptionist",
               "pattern_ref": "pattern:M01",
               "needs": [],
-              "action": "Apply the analogous checkpoint in fictional wellness reception: Record the preferred afternoon and the booking reference supplied by the caller.",
-              "proof": "Candidate evidence: One change request quoting booking A46",
-              "scope": "alternate-private-context"
+              "action": "Record caller supplied unique code and original date, preferred afternoon and intended site.",
+              "proof": "Fictional raw-byte-pinned artifact: fixtures/alternative-context-change-request.json.",
+              "scope": "fiction-learning-b"
             },
             {
               "id": "step-02",
@@ -215,9 +228,9 @@
               "needs": [
                 "step-01"
               ],
-              "action": "Apply the analogous checkpoint in fictional wellness reception: Match the booking code and original date before selecting a calendar entry.",
-              "proof": "Candidate evidence: One matching appointment with its original slot",
-              "scope": "alternate-private-context"
+              "action": "Verify exact code+date against scoped target, preserving unique original slot and selection.",
+              "proof": "Fictional raw-byte-pinned artifact: fixtures/alternative-context-selection.json.",
+              "scope": "fiction-learning-b"
             },
             {
               "id": "step-03",
@@ -226,9 +239,9 @@
               "needs": [
                 "step-02"
               ],
-              "action": "Apply the analogous checkpoint in fictional wellness reception: Hold an afternoon opening while keeping the original booking reserved. Adapt the source item to the alternative trigger.",
-              "proof": "Candidate evidence: Temporary hold linked only to A46; explicit item and revision match required.",
-              "scope": "alternate-private-context"
+              "action": "Issue temporary hold for exact selected booking, original site and requested time; original slot stays reserved.",
+              "proof": "Fictional raw-byte-pinned artifact: fixtures/alternative-context-hold-current.json.",
+              "scope": "fiction-learning-b"
             },
             {
               "id": "step-04",
@@ -237,9 +250,9 @@
               "needs": [
                 "step-03"
               ],
-              "action": "Apply the analogous checkpoint in fictional wellness reception: Check the proposed time and agree to move the appointment.",
-              "proof": "Candidate evidence: Accepted afternoon offer for A46",
-              "scope": "alternate-private-context"
+              "action": "Verify scoped caller response to exact hold, date, time and site while hold remains current.",
+              "proof": "Fictional raw-byte-pinned artifact: fixtures/alternative-context-response-current.json.",
+              "scope": "fiction-learning-b"
             },
             {
               "id": "step-05",
@@ -248,9 +261,9 @@
               "needs": [
                 "step-04"
               ],
-              "action": "Apply the analogous checkpoint in fictional wellness reception: Apply the move and ask the scheduling desk to check the adjacent entry.",
-              "proof": "Candidate evidence: Updated A46 receipt with the former slot released",
-              "scope": "alternate-private-context"
+              "action": "Inspect fictional move receipt linked to exact selection and acceptance; release former target slot only after acceptance, never neighbor.",
+              "proof": "Fictional raw-byte-pinned artifact: fixtures/alternative-context-change-receipt.json.",
+              "scope": "fiction-learning-b"
             },
             {
               "id": "step-06",
@@ -259,34 +272,34 @@
               "needs": [
                 "step-05"
               ],
-              "action": "Apply the analogous checkpoint in fictional wellness reception: Compare both calendar entries and verify the caller’s receipt against the new time.",
-              "proof": "Candidate evidence: Only A46 changed and its receipt matches the agreed slot",
-              "scope": "alternate-private-context"
+              "action": "Compare exact original/revised target and unchanged neighbor bytes; verify current receipt and count full-list returns after selection.",
+              "proof": "Fictional raw-byte-pinned artifact: fixtures/alternative-context-adjacent-check.json.",
+              "scope": "fiction-learning-b"
             }
           ],
           "interruption": {
-            "before": "step-03",
-            "owner": "scheduling-clerk",
-            "condition": "The alternative record is not yet attributable to the correct item and revision. Two placeholder bookings share a surname; match a booking token before proposing a move.",
-            "recovery": "Adapt the source exception review to the alternate item: Release the wrong-site hold and find an opening at the requested site. Require a locally reviewed evidence reference, never an actual owner approval.",
-            "proof": "Alternate context review note identifying item, scope and version; Proposed slot and original booking share a site code is the source analogy."
+            "before": "step-04",
+            "owner": "caller",
+            "condition": "Caller explicitly rejects the 13:00 offer; no agreement to move.",
+            "recovery": "Preserve original booking and D01/D02, release first hold, revise D03 with another exact same-site opening and obtain fresh acceptance; no reason collected.",
+            "proof": "Exact hold retirement fixtures/alternative-context-hold-release.json, replacement fixtures/alternative-context-hold-current.json and fresh response fixtures/alternative-context-response-current.json."
           }
         },
         {
           "id": "correction",
-          "title": "Correction and evidence withdrawal",
+          "title": "Accepted hold expires before application",
           "classification": "fictional_simulation",
-          "trigger": "The same booking token appears in both locations; stop changes and ask the owner for a resolved ID.",
-          "outcome": "Affected candidate remains held until the revised evidence is verified. Unaffected completed checkpoints are retained. Measure: blocked decisions before/after review and time to revised evidence; source: Count returns to the full appointment list after the clerk identifies the right booking.",
+          "trigger": "Independent reception context deliberately reuses A46/A47 display labels. An accepted first afternoon hold expires before the mock change is applied.",
+          "outcome": "Expired hold and stale acceptance cannot move A46; new exact hold and fresh acceptance at 16:00, neighbor bytes unchanged; zero full-list returns. Source measure: Count returns to the full appointment list after the clerk identifies the right booking.",
           "steps": [
             {
               "id": "step-01",
               "role": "medical-receptionist",
               "pattern_ref": "pattern:M01",
               "needs": [],
-              "action": "Re-review only the affected checkpoint: Record the preferred afternoon and the booking reference supplied by the caller.",
-              "proof": "Candidate evidence: One change request quoting booking A46",
-              "scope": "correction-private-context"
+              "action": "Record caller supplied unique code and original date, preferred afternoon and intended site.",
+              "proof": "Fictional raw-byte-pinned artifact: fixtures/correction-change-request.json.",
+              "scope": "fiction-reception-c"
             },
             {
               "id": "step-02",
@@ -295,9 +308,9 @@
               "needs": [
                 "step-01"
               ],
-              "action": "Re-review only the affected checkpoint: Match the booking code and original date before selecting a calendar entry.",
-              "proof": "Candidate evidence: One matching appointment with its original slot",
-              "scope": "correction-private-context"
+              "action": "Verify exact code+date against scoped target, preserving unique original slot and selection.",
+              "proof": "Fictional raw-byte-pinned artifact: fixtures/correction-selection.json.",
+              "scope": "fiction-reception-c"
             },
             {
               "id": "step-03",
@@ -306,9 +319,9 @@
               "needs": [
                 "step-02"
               ],
-              "action": "Re-review only the affected checkpoint: Hold an afternoon opening while keeping the original booking reserved. Verify revised evidence before proposing the next action.",
-              "proof": "Candidate evidence: Temporary hold linked only to A46; explicit item and revision match required.",
-              "scope": "correction-private-context"
+              "action": "Issue temporary hold for exact selected booking, original site and requested time; original slot stays reserved.",
+              "proof": "Fictional raw-byte-pinned artifact: fixtures/correction-hold-current.json.",
+              "scope": "fiction-reception-c"
             },
             {
               "id": "step-04",
@@ -317,9 +330,9 @@
               "needs": [
                 "step-03"
               ],
-              "action": "Re-review only the affected checkpoint: Check the proposed time and agree to move the appointment.",
-              "proof": "Candidate evidence: Accepted afternoon offer for A46",
-              "scope": "correction-private-context"
+              "action": "Verify scoped caller response to exact hold, date, time and site while hold remains current.",
+              "proof": "Fictional raw-byte-pinned artifact: fixtures/correction-response-current.json.",
+              "scope": "fiction-reception-c"
             },
             {
               "id": "step-05",
@@ -328,9 +341,9 @@
               "needs": [
                 "step-04"
               ],
-              "action": "Re-review only the affected checkpoint: Apply the move and ask the scheduling desk to check the adjacent entry.",
-              "proof": "Candidate evidence: Updated A46 receipt with the former slot released",
-              "scope": "correction-private-context"
+              "action": "Inspect fictional move receipt linked to exact selection and acceptance; release former target slot only after acceptance, never neighbor.",
+              "proof": "Fictional raw-byte-pinned artifact: fixtures/correction-change-receipt.json.",
+              "scope": "fiction-reception-c"
             },
             {
               "id": "step-06",
@@ -339,17 +352,17 @@
               "needs": [
                 "step-05"
               ],
-              "action": "Re-review only the affected checkpoint: Compare both calendar entries and verify the caller’s receipt against the new time.",
-              "proof": "Candidate evidence: Only A46 changed and its receipt matches the agreed slot",
-              "scope": "correction-private-context"
+              "action": "Compare exact original/revised target and unchanged neighbor bytes; verify current receipt and count full-list returns after selection.",
+              "proof": "Fictional raw-byte-pinned artifact: fixtures/correction-adjacent-check.json.",
+              "scope": "fiction-reception-c"
             }
           ],
           "interruption": {
-            "before": "step-03",
-            "owner": "scheduling-clerk",
-            "condition": "The same booking token appears in both locations; stop changes and ask the owner for a resolved ID.",
-            "recovery": "Do not use withdrawn or ambiguous material; preserve permitted history and seek a current, correctly scoped owner-review proposal. Source analogue: Release the wrong-site hold and find an opening at the requested site.",
-            "proof": "Fictional replacement evidence token, source version and review note; original evidence type: Proposed slot and original booking share a site code"
+            "before": "step-05",
+            "owner": "medical-receptionist",
+            "condition": "The accepted hold expires before D05.",
+            "recovery": "Preserve D01/D02 and original slot, retire expired hold, invalidate D03/D04, obtain fresh same-site hold and caller acceptance; apply only exact current offer.",
+            "proof": "Exact hold retirement fixtures/correction-hold-release.json, replacement fixtures/correction-hold-current.json and fresh response fixtures/correction-response-current.json."
           }
         }
       ]
@@ -358,8 +371,8 @@
   "recipes": [
     {
       "id": "focused",
-      "title": "Focused role laboratory",
-      "summary": "Focused multi-actor laboratory in one bounded candidate model.",
+      "title": "One bounded booking-change rehearsal",
+      "summary": "Receptionist, scheduling clerk and caller with scoped target selection and adjacent-entry review.",
       "worlds": [
         {
           "key": "lab",
@@ -376,8 +389,8 @@
     },
     {
       "id": "review-context",
-      "title": "Laboratory and separate review context",
-      "summary": "Independent local contexts with no native grant or shared private state.",
+      "title": "Independent booking change and review context",
+      "summary": "Independent instances; proposed owner-authorized minimum status receipt only; no shared appointments or contacts.",
       "worlds": [
         {
           "key": "lab",
@@ -394,7 +407,7 @@
           "from": "review",
           "to": "lab",
           "type": "references",
-          "purpose": "Review may consume an owner-authorized publication receipt only; no private source access."
+          "purpose": "Candidate reference to separately authorized minimum status receipt only; no booking list, neighbor, identity, time or permission crosses relation."
         }
       ],
       "parameters": [

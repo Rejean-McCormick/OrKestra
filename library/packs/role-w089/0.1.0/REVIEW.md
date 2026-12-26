@@ -1,30 +1,40 @@
-# R089 Review
+# R089 review — revised candidate, not admitted
 
-Status: candidate design only; locally generated and source-mapped. Native qualification unresolved.
+Audit based on consolidated checkpoint branch prompt branch-prompts/089-role-w089.md (2026-12-23). Initial candidate included one model, three generic token scenarios, two recipes selecting the same model and three dossiers. Verified original source mapping; improved concrete anonymous paper/tablet evidence, explicit torn/stub/conflict dispositions, separate aggregate-only review boundary, and executable fixed fixture checks. Maintainer review mandatory before replacing version 0.1.0.
 
-- Source: kOA-Workflow_Code_snapshot.zip / data/roles/W089.json, SHA-256 `579630a6541c893dd61a6873d31ec7993194c1d119f3d8f5ee16677f51cb2a31` matched exact source bytes and frozen index. All source decision/pattern IDs and exception mapping preserved; all roles trace to a verified authored actor or focal workflow record. No assumption of native role grant.
-- Pack SHA-256: `df25c8baa5e89b4b9e3a90d54d3ea721e34a8d2c1145e274d0e5e2b3acc66a49`; binding SHA-256: `2cb4bab92b9f73ff6d1e8c715c68859d851e54b394ebc90a8281147e80ec5e4e`.
-- Source index SHA-256: `b5185c6e79050a05210c9f7508c788d7708b186d7a8decb2b765a561a3228a8f`; ecosystem SHA-256: `e26a3388ac1531936b3dcac4f99a3f95f057613c8c54118ba5f920cfc8615783`.
-- Verified candidate owner evidence bytes in prompt:
-- koa-workflow.role-rehearsal: docs/roles.md SHA-256 d9202a2399cee3ee74df639880ccfba90d6239adf88bff2cb89463c8dce5f1d6
-- kontexte.mission-frames: docs/banque-worlds/INDEX_TRAMES_EXISTANTES.md SHA-256 71cb9588dabbc226e8e08899d2cd74816e88ddfaa27e11eccc2d430de9966854, docs/ekole-orgo/03_FRAME_UNIVERSEL_ROLES_ET_MISSIONS.md SHA-256 e0196cccf2d8c219afe11af1208be8a7ce87c8f1c5514d91b11c5e2a87624da9
-- konnaxion.civic-context: README.md SHA-256 a0638151b1ae8073e6ebccc16b0edad2e3eeb94b1255e961b4d62587423b966a
-- akor.collaborative-mission: docs/wiki/Integration-Contracts.md SHA-256 fdb60ce7b7ee5767efcb801aa154b72881b330deea02835dfeb75f27f61656ed
-- kompose.educational-rehearsal: README.md SHA-256 27ecbc2e07d54df8b211c6d82df57702c0c643af1ab3968a47f09cea2aa2823b
-- Rights: source references/decision labels are for the supplied private design exercise; no upstream licensing or redistribution right asserted. No external factual source or personal data used. Capture is partial and source contract versions are not adopted.
-- Scope/privacy: Use one anonymous slip per participant. Never attach a name to a choice. Share only totals by design and the count of unresolved slips. The replay checker uses synthetic evidence and holds unauthorized projection; no clinical, legal, financial, hiring or construction advice/decision, live credentials or actual owner data. Edge/reference semantics need owner review.
-- Remaining gap: adaptation variants are design-level analogies using the same decision pattern route and fictional evidence tokens, not validated native scenario conversions. The local checker validates the declared graph and synthetic token checks, not domain evidence authenticity, rights, or true approvals. Domain reviewer must evaluate substantive analogy and source scope before reuse.
-- Local test status: schema/semantic pack and sidecar validation passed during build. Replay, composition and scoped assembly results recorded below after execution.
+## Source and rights
 
-## Executed scoped checks
+- W089 source bytes matched 579630a6541c893dd61a6873d31ec7993194c1d119f3d8f5ee16677f51cb2a31. Verified all seven D IDs, actors, patterns, native stations, prerequisites, guards, M04 interruption/recovery and proof; eight M refs and five W refs verified against index and actual owner snapshot bytes. W010/W001/W085/W083 are role analogies, not additional native authority or IDs.
+- Both frozen indices matched exact pins. Five prompt owners plus Orgo selected for operational source-station proposal: six archive digests and seven catalogue file evidence pins verified. Supplemental instruction and owner contract evidence pins in source-verification.json. Kontexte vote-projet-commun exists in neutral frame index, analogy only.
+- Workflow role/session and Kontexte frame contracts preserve reference boundaries. Orgo v3 owner-scoped Work contract and Konnaxion civic-context/World authority/IK status reviewed; no adopted W089 operational or aggregate release profile. Akor draft integration guide and Kompose 0.2.0 educational preview omitted: no actual school/learning task or Tandem here. No invented live connection.
+- All slips, choices, motifs, dates, stubs, receipts, approvals and outcomes fictional and anonymous, no actual choice-to-identity link. No real private data, political/civic finalization, persuasion, binding vote, real issue/collection/publication or native activation. Source references reference-only, no license or real public source asserted, no permission from source hash.
 
-- `python check_replay.py`: PASS, 30 fixture assertions/check groups across 3 scenarios; no native effect.
-- Composition via baseline `orkestra.core.preview`: PASS with exact pack pin.
-- Assembly via baseline `orkestra.ecosystem.assembly` against isolated candidate root: PASS; two independently scoped contexts and required unresolved owner handoff blocked. Plan fingerprint `30606f0c09df9152220943567ab1c94e0dd6ba02d22e53cb47b2db7b39ed795e`.
-- Negative exact sidecar pin rejection: PASS. No inherited permission/native effect/cross-scope data access.
+## Scope and acceptance
 
-- Shared test on role-only integration stage: /opt/codex/runtimes/codex-primary-runtime/dependencies/python/bin/python -m orkestra validate — PASS.
+- Two models, two recipes, four fictional scenarios, four fictional dossiers. W089 D01–D07 + M04 before D05. D02 and D03+D04 capture branches preserved; D05–D07 withheld until explicit recovery. Original paper torn number unavailable: unresolved, not guessed; duplicate same-choice slip counted once. Museum transfer proves dedicated same-scope stub and fragment, then identical repeat counted once. Corrected export conflict: two differing choices remain unresolved, no channel priority; identical repeated tablet row counted once. Independent aggregate receipt review rejects unrelated/stale data.
+- W089 source measure preserved: original 1 unmatched/unresolved and 0 counted twice; transfer 0/0; correction 1/0. Exact aggregate candidate totals: river/trees/sun 2/2/2; stars/waves/leaves 2/1/2; circles/stripes/dots 1/1/2. Unidentified unresolved row is an accounting unit, not known person or exact turnout. All completed input rows explicitly represented in private register or unresolved records. Exact public projection totals by design and unresolved count only. Cross-scope reused numeric range denied.
+- Actual anonymity/one-person-one-slip, issuance, consent/eligibility, receipt authenticity, privacy/differencing risks, retention, real concurrent collection, actual owner/native publication and any binding decision remain unresolved. Local checker is deliberately fixed to supplied fictional evidence, not a vote engine or deployment. Native Workflow Studio not executed; authorized offline inspection instructions included. All actual handoffs blocked. No real authorization, cross-scope access or effects.
 
-- Shared test on role-only integration stage: /opt/codex/runtimes/codex-primary-runtime/dependencies/python/bin/python -m unittest discover -s tests -v — FAIL/NOT RUN (exit 1); see central role-validation summary. Baseline tests must remain unchanged in branch work..
+## Executed local verification
 
-- Shared test on role-only integration stage: node --test tests/launchpad.test.js — PASS.
+| Check | Result |
+|---|---|
+| python -m orkestra validate | PASS (143 packs, 143 overlays, 401 upstream references, 55 owners) |
+| python -m unittest discover -s tests -v | PASS (42 tests) |
+| node --test tests/launchpad.test.js | PASS (5 tests) |
+| check_replay.py | PASS (142 fixture checks, four scenarios) |
+| CLI exact-pin composition preview | PASS (two design-only models; native_importable=false) |
+| CLI exact-pin assembly | PASS (fiction-a and fiction-b blocked; native_effect=false, cross_scope_data_access=false, owner_approval=false) |
+| Wrong pack and wrong overlay digest | PASS (both rejected) |
+| Unrelated checkpoint members | PASS (1769 files byte-identical, including both frozen indices) |
+
+Assembly fingerprint: 7f12992a422fdcb5fba960c0f5c911d289b4b72f98632962646ff2f38e59085d. Preview fingerprint: 81fdf9f3134b16c18e97bebafe7a5c7a71dc56d08d3932d062ca6e61f6b5191e. Full local command outputs and case evidence in test-results.json. Local tests do not establish owner-qualified interoperability or real voting.
+
+## Digest changes and handoff
+
+| Artifact | Checkpoint SHA-256 | Revised SHA-256 |
+|---|---|---|
+| pack.json | df25c8baa5e89b4b9e3a90d54d3ea721e34a8d2c1145e274d0e5e2b3acc66a49 | f599a03fd98771541dc38ef55899e5503b7f635e6310252426a4ea1acd311925 |
+| bindings.json | 2cb4bab92b9f73ff6d1e8c715c68859d851e54b394ebc90a8281147e80ec5e4e | 326949e5e16b004c981e8fbfe437be85c92fd268cf553aba6544f6e46226b2da |
+
+Changed bytes are revised candidate, not admitted immutable version. File pins in checkpoint-digests.json. ZIP contains only library/packs/role-w089/0.1.0/. No earlier branch imported or merged, no shared core/schema/index edit. Maintainer must review before replacing.

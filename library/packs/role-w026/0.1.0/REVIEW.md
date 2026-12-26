@@ -1,30 +1,40 @@
-# R026 Review
+# R026 candidate review
 
-Status: candidate design only; locally generated and source-mapped. Native qualification unresolved.
+## Disposition
+Revised local design candidate for role-w026@0.1.0, not admitted immutable bytes. The exact W026 prompt was read from the checkpoint branch-prompts/026-role-w026.md; no newer R026 prompt was supplied separately. Generic checkpoint evidence was audited and replaced with concrete synthetic target/neighbor, exact request/selection, wrong-site hold retirement, declined response and expiry cases, fresh hold/acceptance, targeted move receipt and neighbor verification, trace and scoped caller projection. No earlier contributions changed or merged in the individual candidate. Maintainer review required before replacement.
 
-- Source: kOA-Workflow_Code_snapshot.zip / data/roles/W026.json, SHA-256 `44d0185454be3db9d03e3db9e4068cb676baeebb21a81a2dda4025cb7089d916` matched exact source bytes and frozen index. All source decision/pattern IDs and exception mapping preserved; all roles trace to a verified authored actor or focal workflow record. No assumption of native role grant.
-- Pack SHA-256: `cadc48994b136b08bfed6c1bb567bff4b51f051e88a0e3891df6bf76e1b22de6`; binding SHA-256: `5cd5aa286a899a8a2216524d80c12bddc7b06cd347fcc608fe1b3c8311d45877`.
-- Source index SHA-256: `b5185c6e79050a05210c9f7508c788d7708b186d7a8decb2b765a561a3228a8f`; ecosystem SHA-256: `e26a3388ac1531936b3dcac4f99a3f95f057613c8c54118ba5f920cfc8615783`.
-- Verified candidate owner evidence bytes in prompt:
-- koa-workflow.role-rehearsal: docs/roles.md SHA-256 d9202a2399cee3ee74df639880ccfba90d6239adf88bff2cb89463c8dce5f1d6
-- kontexte.mission-frames: docs/banque-worlds/INDEX_TRAMES_EXISTANTES.md SHA-256 71cb9588dabbc226e8e08899d2cd74816e88ddfaa27e11eccc2d430de9966854, docs/ekole-orgo/03_FRAME_UNIVERSEL_ROLES_ET_MISSIONS.md SHA-256 e0196cccf2d8c219afe11af1208be8a7ce87c8f1c5514d91b11c5e2a87624da9
-- keyflow.parameter-forms: README.md SHA-256 0d1442e3e0de42a36d7951e96424be25d7ee1bb3f48844f807ba7bd529c806fe
-- orgo.operational-work: README.md SHA-256 43b5050baa59d0a1068a43843bfa0e7e5065eded22b2158d142739ab37cc80cc
-- konfid.policy-binding: docs/BRANCH08_POLICY_BRIDGE.md SHA-256 c1d599a6fa5874a5b205e61b88618c422abe859e5ce9d4e8439c35647d636825
-- Rights: source references/decision labels are for the supplied private design exercise; no upstream licensing or redistribution right asserted. No external factual source or personal data used. Capture is partial and source contract versions are not adopted.
-- Scope/privacy: Use invented booking codes and dates. Keep the other person’s name and time out of the caller’s view. The replay checker uses synthetic evidence and holds unauthorized projection; no clinical, legal, financial, hiring or construction advice/decision, live credentials or actual owner data. Edge/reference semantics need owner review.
-- Remaining gap: adaptation variants are design-level analogies using the same decision pattern route and fictional evidence tokens, not validated native scenario conversions. The local checker validates the declared graph and synthetic token checks, not domain evidence authenticity, rights, or true approvals. Domain reviewer must evaluate substantive analogy and source scope before reuse.
-- Local test status: schema/semantic pack and sidecar validation passed during build. Replay, composition and scoped assembly results recorded below after execution.
+## Sources and rights
+- Verified W026 source member SHA-256 44d0185454be3db9d03e3db9e4068cb676baeebb21a81a2dda4025cb7089d916, six native decisions and seven distinct patterns including M13, guards and prerequisites. W025/W007/W052 verified analogies only.
+- Both frozen index hashes match. 401 upstream refs (196 unique source files), 55 observed owners, 62 evidence members verified. Six relevant owners consulted, including Kor because W026 D04 names Kor's My bookings station. All selected catalogue evidence entries match, no adopted contracts. source-verification.json records exact pins and supplementary source docs, Kontexte existing frame.
+- No public-source or real appointment data, no external source records or redistributed owner source files. Newly authored fictional documentation and fixtures use source identifiers for traceability; byte verification does not qualify source truth, rights or runtime. Future reuse of owner content requires rights/authority review.
 
-## Executed scoped checks
+## Executed tests
+| Check | Actual result |
+|---|---|
+| python -m orkestra validate | PASS; 143 packs, 143 overlays, 401 refs, 55 components |
+| python -m unittest discover -s tests -v | PASS; 42/42 |
+| node --test tests/launchpad.test.js | PASS; 5/5 |
+| python tools/verify_upstream.py SMARTDUMP | PASS; 401 refs, 196 unique files, no mismatches |
+| python tools/verify_ecosystem.py SMARTDUMP | PASS; 55 owners, 62 evidence files, no mismatches |
+| python library/packs/role-w026/0.1.0/check_replay.py | PASS; 3 positive scenarios, 84 deliberate rejection checks, each 0 full-list returns after identification, adjacent entry byte pin unchanged |
+| python -m orkestra preview library/packs/role-w026/0.1.0/composition.json | PASS; candidate only, not native-importable |
+| python -m orkestra assembly library/packs/role-w026/0.1.0/assembly.json | PASS as local preview; 2 independent contexts BLOCKED by required Orgo proposal; optional Kor proposal unresolved; no owner approval/native effect/cross-scope access |
+| Modified pack / overlay SHA-256 | PASS; each rejected with CLI exit 2 |
+| Scope | PASS; 1,769 checkpoint files outside reserved namespace unchanged; both frozen indices preserved |
 
-- `python check_replay.py`: PASS, 27 fixture assertions/check groups across 3 scenarios; no native effect.
-- Composition via baseline `orkestra.core.preview`: PASS with exact pack pin.
-- Assembly via baseline `orkestra.ecosystem.assembly` against isolated candidate root: PASS; two independently scoped contexts and required unresolved owner handoff blocked. Plan fingerprint `473338d0cbb90347c507e8281b6b802e8b26c892a046263591abfccb346c7494`.
-- Negative exact sidecar pin rejection: PASS. No inherited permission/native effect/cross-scope data access.
+Full observed outputs in test-results.json. Native Studio, KeyFlow preview, owner booking calendar and Kor runtime not executed. Checker is static evidence inspection of synthetic JSON, not a real permission, identity, booking, hold, messaging, workflow or clinical engine; trace authored, not runtime telemetry. No real release, confirmation or deployment.
 
-- Shared test on role-only integration stage: /opt/codex/runtimes/codex-primary-runtime/dependencies/python/bin/python -m orkestra validate — PASS.
+## Raw-byte digest comparison
+| Artifact | Checkpoint SHA-256 | Revised SHA-256 |
+|---|---|---|
+| pack.json | cadc48994b136b08bfed6c1bb567bff4b51f051e88a0e3891df6bf76e1b22de6 | 11c1bfaf35d73a25441574a90627ca4899183315d0ae4842362ed16308edc6dd |
+| bindings.json | 5cd5aa286a899a8a2216524d80c12bddc7b06cd347fcc608fe1b3c8311d45877 | ff52a8662392de9d261ac9aa01532cf6c3fe622fddf0fde9033fb18bb135eb6a |
+| replay.json | 571d478f60e7c8ea9ad7d44b58a501adb45789410be6726b5723d27da0fb0b19 | 8044f8578b868b2142b3a63e4945a3f1102434fbaf2b3517f1e2cb8404eeafec |
 
-- Shared test on role-only integration stage: /opt/codex/runtimes/codex-primary-runtime/dependencies/python/bin/python -m unittest discover -s tests -v — FAIL/NOT RUN (exit 1); see central role-validation summary. Baseline tests must remain unchanged in branch work..
+Complete per-file changes in digest-changes.json (manifest excludes itself). Exact revised pins in preview and assembly requests.
 
-- Shared test on role-only integration stage: node --test tests/launchpad.test.js — PASS.
+## Authority and privacy gaps
+- Required Orgo change-request handoff unresolved; exact adopted version/interface, supported effect mode, owner grant, receipt verification and native task/appointment correlation required. HospitalOps is a W026 source station label, not a separately established booking capability; no Klinik/Pathos mapping asserted.
+- Optional Kor own-booking projection and KeyFlow form reference unqualified; no actual native projection or form implemented. Konfid production bridge and app-local policy remain unresolved. No universal grants, cross-Universe data, DaaT or IK assumptions.
+- Exact selected code/date and fictional response evidence are not real identity/authentication. Private adjacent-entry data and internal trace stay outside the allowlisted own caller projection. Explicit scope/principal/fictional permission checks are not security for actual data; all packaged evidence is synthetic reviewer material.
+- Actual owner concurrency/atomic move, hold lifetime/freshness policies, authentication, audit and privacy protections remain unresolved. Fixture uses predetermined time/receipt values, not live scheduling or owner state. No sibling admissions assumed and no shared schema/core changes.

@@ -1,13 +1,19 @@
-# E018 — Candidate review
+# E018 review candidate
 
-- Pack SHA-256: a022877dc9252df1a35fc1377ddf02e4eed2c9f6f1ad87997d1b1948eee62f89
-- Binding SHA-256: 8a7c2bb8abc270d38a4489c2f6e77fcec42d362b1a684beeb4233acebe911857
-- Model/scenario count: 4; dossier count: 5; recipes: 2; capability bindings: 13.
-- Source evidence: verified both frozen index pins, referenced workflow/World/pattern archive member hashes and listed catalogue owner archive/member hashes against the supplied SmartDump.
-- Scope/privacy: fictional items only; each model scoped record and multi-role decision DAG; no role-to-grant inference. Proposed cross-context receipts contain no private payload.
-- Rights/freshness: no reuse license or public validity inferred; no current-source verification. Native owner contracts and permissions unresolved, including role/frame mapping.
-- Executed checks: baseline schema and semantic pack check, exact binding pin validation, baseline composition preview, baseline two-scope assembly, required and optional unresolved paths, repeated assembly with reversed context ordering identical, no native effect/approval. Hashes and checks in validation.json.
-- Test environment: isolated E001–E040 stage with frozen planner/schemas/indexes. The original supplied baseline was also tested in an independent clean extraction: 42/42 Python unittest checks and 5/5 Node launchpad checks passed, without any contributed packs. Global combined tests are maintainer integration responsibility.
-- Limitations: rehearsal specifies design-time fixture cases, not executed role decisions, receipts, source refresh, withdrawals or actual authorization. Native owner behavior not tested. Actual mandates, source research, role/pattern applicability and frame reuse require human domain/owner review.
-- Gate: candidate local implementation and validation; not owner qualification or operational deployment.
+Checkpoint pack digest: a022877dc9252df1a35fc1377ddf02e4eed2c9f6f1ad87997d1b1948eee62f89
+Revised pack digest: 1712ec66e8d3e5cf1803522afbc1bd4843dbfe5fd2a9d3f828467263973020a8
+Checkpoint binding digest: 8a7c2bb8abc270d38a4489c2f6e77fcec42d362b1a684beeb4233acebe911857
+Revised binding digest: 20261cff79c6d8dbcecc9944c49acf572c6f71d4693a6cdc4c4de52f8ab6f6f9
 
+## Audit and decisions
+The checkpoint used near-identical revision scenarios, generic mapping, one required form handoff, and no verified public source candidates. This revision keeps stable pack/model/recipe identities and separates intake, programme scope, appointment continuity and public accountability with independent acceptance. Konfid/local policy resolution is a required proposal; KeyFlow remains optional. Klinik and Pathos are private documentary candidates only, excluded from bindings. Role labs remain potential reuse after review, not required inputs. The 118-candidate archive hash was verified but it was not merged or executed.
+
+## Evidence and rights
+Both pinned indices verified against expanded SmartDump. Owner and W/M locators provide byte evidence only. Konfid documented production transport requires specification decision; Konnaxion IK cross-product qualification is pending, Orgo owns task/case state, KeyFlow local preview does not qualify a service, Kontexte and Workflow are design analogies. Four government pages were researched on 2026-12-24 and recorded reference-only; update dates are not publication or effective dates. Effective dates unknown; proposed review 2027-01-24. No copied programme text, actual private facts, real decisions or eligibility inference.
+1769 unrelated checkpoint files byte-identical. No native source files included.
+
+## Checks and limits
+See validation.json, test-results.txt and CLI outputs. Four fictional scenario DAGs were schema/semantic validated; 21 documentary input/result cases separately evaluated by a local scratch-only oracle (not a native replay or actual permission engine). Full and lean contexts remain blocked on required handoffs; optional missing capabilities explicitly listed. No effect or cross-scope access.
+
+## Admission gap
+Maintainer must review changed bytes as a candidate, not an immutable version replacement. Confirm owner mandate, supported mode, contract/version/digest, allowed field and recipient policy, revocation, expiry, idempotency and verified receipt/withdrawal; obtain owner qualification and rights review. No production integration or publication.

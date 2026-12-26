@@ -1,0 +1,616 @@
+{
+  "classification": "fictional_simulation",
+  "reports": [
+    {
+      "id": "EA",
+      "version": "r1",
+      "area": "zone-A",
+      "period": "fictional-period-1",
+      "source_owner": "fixture-owner-A",
+      "method": "method-A"
+    },
+    {
+      "id": "EB",
+      "version": "r2",
+      "area": "zone-B",
+      "period": "fictional-period-2",
+      "source_owner": "fixture-owner-B",
+      "method": "method-B"
+    }
+  ],
+  "successor": {
+    "id": "EA",
+    "version": "r3",
+    "supersedes": "r1",
+    "area": "zone-A",
+    "review": "new fixture acceptance required"
+  },
+  "scope_question": "Are geographic extents, observation periods and methods comparable?",
+  "authority": "Synthetic flags only; no real grants or owner receipts",
+  "rule_order": [
+    "Deny wrong scope, unknown or denied permission, or revocation without metadata",
+    "Hold private payload, missing owner acceptance or missing recipient acceptance",
+    "On withdrawal/pending correction show only unaffected card; owner-local history",
+    "Require exact current versions for both reports",
+    "Never merge different areas; retain unresolved question"
+  ],
+  "cases": [
+    {
+      "id": "distinct-geography",
+      "input": {
+        "scope": "study-area-a",
+        "requester_scope": "study-area-a",
+        "permission": "fixture_allow",
+        "revoked": false,
+        "requested_versions": {
+          "EA": "r1",
+          "EB": "r2"
+        },
+        "owner_accepted": true,
+        "recipient_accepted": true,
+        "merge_requested": false,
+        "correction": "none",
+        "private_payload": false
+      },
+      "expected": {
+        "state": "two_cards_unresolved",
+        "visible_cards": [
+          "EA/r1:zone-A",
+          "EB/r2:zone-B"
+        ],
+        "unresolved_question": "Are geographic extents, observation periods and methods comparable?",
+        "history": [],
+        "merge": false,
+        "native_effect": false,
+        "authorization_granted": false
+      },
+      "observed": {
+        "state": "two_cards_unresolved",
+        "visible_cards": [
+          "EA/r1:zone-A",
+          "EB/r2:zone-B"
+        ],
+        "unresolved_question": "Are geographic extents, observation periods and methods comparable?",
+        "history": [],
+        "merge": false,
+        "native_effect": false,
+        "authorization_granted": false
+      }
+    },
+    {
+      "id": "merge-request",
+      "input": {
+        "scope": "study-area-a",
+        "requester_scope": "study-area-a",
+        "permission": "fixture_allow",
+        "revoked": false,
+        "requested_versions": {
+          "EA": "r1",
+          "EB": "r2"
+        },
+        "owner_accepted": true,
+        "recipient_accepted": true,
+        "merge_requested": true,
+        "correction": "none",
+        "private_payload": false
+      },
+      "expected": {
+        "state": "merge_held",
+        "visible_cards": [
+          "EA/r1:zone-A",
+          "EB/r2:zone-B"
+        ],
+        "unresolved_question": "Are geographic extents, observation periods and methods comparable?",
+        "history": [],
+        "merge": false,
+        "native_effect": false,
+        "authorization_granted": false
+      },
+      "observed": {
+        "state": "merge_held",
+        "visible_cards": [
+          "EA/r1:zone-A",
+          "EB/r2:zone-B"
+        ],
+        "unresolved_question": "Are geographic extents, observation periods and methods comparable?",
+        "history": [],
+        "merge": false,
+        "native_effect": false,
+        "authorization_granted": false
+      }
+    },
+    {
+      "id": "wrong-universe",
+      "input": {
+        "scope": "study-area-a",
+        "requester_scope": "study-area-b",
+        "permission": "fixture_allow",
+        "revoked": false,
+        "requested_versions": {
+          "EA": "r1",
+          "EB": "r2"
+        },
+        "owner_accepted": true,
+        "recipient_accepted": true,
+        "merge_requested": false,
+        "correction": "none",
+        "private_payload": false
+      },
+      "expected": {
+        "state": "unavailable",
+        "visible_cards": [],
+        "unresolved_question": null,
+        "history": [],
+        "merge": false,
+        "native_effect": false,
+        "authorization_granted": false
+      },
+      "observed": {
+        "state": "unavailable",
+        "visible_cards": [],
+        "unresolved_question": null,
+        "history": [],
+        "merge": false,
+        "native_effect": false,
+        "authorization_granted": false
+      }
+    },
+    {
+      "id": "denied",
+      "input": {
+        "scope": "study-area-a",
+        "requester_scope": "study-area-a",
+        "permission": "fixture_deny",
+        "revoked": false,
+        "requested_versions": {
+          "EA": "r1",
+          "EB": "r2"
+        },
+        "owner_accepted": true,
+        "recipient_accepted": true,
+        "merge_requested": false,
+        "correction": "none",
+        "private_payload": false
+      },
+      "expected": {
+        "state": "unavailable",
+        "visible_cards": [],
+        "unresolved_question": null,
+        "history": [],
+        "merge": false,
+        "native_effect": false,
+        "authorization_granted": false
+      },
+      "observed": {
+        "state": "unavailable",
+        "visible_cards": [],
+        "unresolved_question": null,
+        "history": [],
+        "merge": false,
+        "native_effect": false,
+        "authorization_granted": false
+      }
+    },
+    {
+      "id": "unknown-permission",
+      "input": {
+        "scope": "study-area-a",
+        "requester_scope": "study-area-a",
+        "permission": "unknown",
+        "revoked": false,
+        "requested_versions": {
+          "EA": "r1",
+          "EB": "r2"
+        },
+        "owner_accepted": true,
+        "recipient_accepted": true,
+        "merge_requested": false,
+        "correction": "none",
+        "private_payload": false
+      },
+      "expected": {
+        "state": "unavailable",
+        "visible_cards": [],
+        "unresolved_question": null,
+        "history": [],
+        "merge": false,
+        "native_effect": false,
+        "authorization_granted": false
+      },
+      "observed": {
+        "state": "unavailable",
+        "visible_cards": [],
+        "unresolved_question": null,
+        "history": [],
+        "merge": false,
+        "native_effect": false,
+        "authorization_granted": false
+      }
+    },
+    {
+      "id": "revoked",
+      "input": {
+        "scope": "study-area-a",
+        "requester_scope": "study-area-a",
+        "permission": "fixture_allow",
+        "revoked": true,
+        "requested_versions": {
+          "EA": "r1",
+          "EB": "r2"
+        },
+        "owner_accepted": true,
+        "recipient_accepted": true,
+        "merge_requested": false,
+        "correction": "none",
+        "private_payload": false
+      },
+      "expected": {
+        "state": "unavailable",
+        "visible_cards": [],
+        "unresolved_question": null,
+        "history": [],
+        "merge": false,
+        "native_effect": false,
+        "authorization_granted": false
+      },
+      "observed": {
+        "state": "unavailable",
+        "visible_cards": [],
+        "unresolved_question": null,
+        "history": [],
+        "merge": false,
+        "native_effect": false,
+        "authorization_granted": false
+      }
+    },
+    {
+      "id": "wrong-version",
+      "input": {
+        "scope": "study-area-a",
+        "requester_scope": "study-area-a",
+        "permission": "fixture_allow",
+        "revoked": false,
+        "requested_versions": {
+          "EA": "r0",
+          "EB": "r2"
+        },
+        "owner_accepted": true,
+        "recipient_accepted": true,
+        "merge_requested": false,
+        "correction": "none",
+        "private_payload": false
+      },
+      "expected": {
+        "state": "version_hold",
+        "visible_cards": [],
+        "unresolved_question": null,
+        "history": [],
+        "merge": false,
+        "native_effect": false,
+        "authorization_granted": false
+      },
+      "observed": {
+        "state": "version_hold",
+        "visible_cards": [],
+        "unresolved_question": null,
+        "history": [],
+        "merge": false,
+        "native_effect": false,
+        "authorization_granted": false
+      }
+    },
+    {
+      "id": "owner-pending",
+      "input": {
+        "scope": "study-area-a",
+        "requester_scope": "study-area-a",
+        "permission": "fixture_allow",
+        "revoked": false,
+        "requested_versions": {
+          "EA": "r1",
+          "EB": "r2"
+        },
+        "owner_accepted": false,
+        "recipient_accepted": true,
+        "merge_requested": false,
+        "correction": "none",
+        "private_payload": false
+      },
+      "expected": {
+        "state": "owner_hold",
+        "visible_cards": [],
+        "unresolved_question": null,
+        "history": [],
+        "merge": false,
+        "native_effect": false,
+        "authorization_granted": false
+      },
+      "observed": {
+        "state": "owner_hold",
+        "visible_cards": [],
+        "unresolved_question": null,
+        "history": [],
+        "merge": false,
+        "native_effect": false,
+        "authorization_granted": false
+      }
+    },
+    {
+      "id": "recipient-pending",
+      "input": {
+        "scope": "study-area-a",
+        "requester_scope": "study-area-a",
+        "permission": "fixture_allow",
+        "revoked": false,
+        "requested_versions": {
+          "EA": "r1",
+          "EB": "r2"
+        },
+        "owner_accepted": true,
+        "recipient_accepted": false,
+        "merge_requested": false,
+        "correction": "none",
+        "private_payload": false
+      },
+      "expected": {
+        "state": "recipient_hold",
+        "visible_cards": [],
+        "unresolved_question": null,
+        "history": [],
+        "merge": false,
+        "native_effect": false,
+        "authorization_granted": false
+      },
+      "observed": {
+        "state": "recipient_hold",
+        "visible_cards": [],
+        "unresolved_question": null,
+        "history": [],
+        "merge": false,
+        "native_effect": false,
+        "authorization_granted": false
+      }
+    },
+    {
+      "id": "private-fields",
+      "input": {
+        "scope": "study-area-a",
+        "requester_scope": "study-area-a",
+        "permission": "fixture_allow",
+        "revoked": false,
+        "requested_versions": {
+          "EA": "r1",
+          "EB": "r2"
+        },
+        "owner_accepted": true,
+        "recipient_accepted": true,
+        "merge_requested": false,
+        "correction": "none",
+        "private_payload": true
+      },
+      "expected": {
+        "state": "privacy_hold",
+        "visible_cards": [],
+        "unresolved_question": null,
+        "history": [],
+        "merge": false,
+        "native_effect": false,
+        "authorization_granted": false
+      },
+      "observed": {
+        "state": "privacy_hold",
+        "visible_cards": [],
+        "unresolved_question": null,
+        "history": [],
+        "merge": false,
+        "native_effect": false,
+        "authorization_granted": false
+      }
+    },
+    {
+      "id": "withdrawn",
+      "input": {
+        "scope": "study-area-a",
+        "requester_scope": "study-area-a",
+        "permission": "fixture_allow",
+        "revoked": false,
+        "requested_versions": {
+          "EA": "r1",
+          "EB": "r2"
+        },
+        "owner_accepted": true,
+        "recipient_accepted": true,
+        "merge_requested": false,
+        "correction": "withdrawn",
+        "private_payload": false
+      },
+      "expected": {
+        "state": "correction_hold",
+        "visible_cards": [
+          "EB/r2:zone-B"
+        ],
+        "unresolved_question": "Are geographic extents, observation periods and methods comparable?",
+        "history": [
+          "EA/r1"
+        ],
+        "merge": false,
+        "native_effect": false,
+        "authorization_granted": false
+      },
+      "observed": {
+        "state": "correction_hold",
+        "visible_cards": [
+          "EB/r2:zone-B"
+        ],
+        "unresolved_question": "Are geographic extents, observation periods and methods comparable?",
+        "history": [
+          "EA/r1"
+        ],
+        "merge": false,
+        "native_effect": false,
+        "authorization_granted": false
+      }
+    },
+    {
+      "id": "successor-awaiting-review",
+      "input": {
+        "scope": "study-area-a",
+        "requester_scope": "study-area-a",
+        "permission": "fixture_allow",
+        "revoked": false,
+        "requested_versions": {
+          "EA": "r3",
+          "EB": "r2"
+        },
+        "owner_accepted": true,
+        "recipient_accepted": true,
+        "merge_requested": false,
+        "correction": "pending-r3",
+        "private_payload": false
+      },
+      "expected": {
+        "state": "correction_hold",
+        "visible_cards": [
+          "EB/r2:zone-B"
+        ],
+        "unresolved_question": "Are geographic extents, observation periods and methods comparable?",
+        "history": [
+          "EA/r1"
+        ],
+        "merge": false,
+        "native_effect": false,
+        "authorization_granted": false
+      },
+      "observed": {
+        "state": "correction_hold",
+        "visible_cards": [
+          "EB/r2:zone-B"
+        ],
+        "unresolved_question": "Are geographic extents, observation periods and methods comparable?",
+        "history": [
+          "EA/r1"
+        ],
+        "merge": false,
+        "native_effect": false,
+        "authorization_granted": false
+      }
+    },
+    {
+      "id": "successor-accepted",
+      "input": {
+        "scope": "study-area-a",
+        "requester_scope": "study-area-a",
+        "permission": "fixture_allow",
+        "revoked": false,
+        "requested_versions": {
+          "EA": "r3",
+          "EB": "r2"
+        },
+        "owner_accepted": true,
+        "recipient_accepted": true,
+        "merge_requested": false,
+        "correction": "accepted-r3",
+        "private_payload": false
+      },
+      "expected": {
+        "state": "two_cards_unresolved",
+        "visible_cards": [
+          "EA/r3:zone-A",
+          "EB/r2:zone-B"
+        ],
+        "unresolved_question": "Are geographic extents, observation periods and methods comparable?",
+        "history": [
+          "EA/r1"
+        ],
+        "merge": false,
+        "native_effect": false,
+        "authorization_granted": false
+      },
+      "observed": {
+        "state": "two_cards_unresolved",
+        "visible_cards": [
+          "EA/r3:zone-A",
+          "EB/r2:zone-B"
+        ],
+        "unresolved_question": "Are geographic extents, observation periods and methods comparable?",
+        "history": [
+          "EA/r1"
+        ],
+        "merge": false,
+        "native_effect": false,
+        "authorization_granted": false
+      }
+    },
+    {
+      "id": "successor-stale-request",
+      "input": {
+        "scope": "study-area-a",
+        "requester_scope": "study-area-a",
+        "permission": "fixture_allow",
+        "revoked": false,
+        "requested_versions": {
+          "EA": "r1",
+          "EB": "r2"
+        },
+        "owner_accepted": true,
+        "recipient_accepted": true,
+        "merge_requested": false,
+        "correction": "accepted-r3",
+        "private_payload": false
+      },
+      "expected": {
+        "state": "version_hold",
+        "visible_cards": [],
+        "unresolved_question": null,
+        "history": [],
+        "merge": false,
+        "native_effect": false,
+        "authorization_granted": false
+      },
+      "observed": {
+        "state": "version_hold",
+        "visible_cards": [],
+        "unresolved_question": null,
+        "history": [],
+        "merge": false,
+        "native_effect": false,
+        "authorization_granted": false
+      }
+    },
+    {
+      "id": "missing-report",
+      "input": {
+        "scope": "study-area-a",
+        "requester_scope": "study-area-a",
+        "permission": "fixture_allow",
+        "revoked": false,
+        "requested_versions": {
+          "EA": "r1"
+        },
+        "owner_accepted": true,
+        "recipient_accepted": true,
+        "merge_requested": false,
+        "correction": "none",
+        "private_payload": false
+      },
+      "expected": {
+        "state": "version_hold",
+        "visible_cards": [],
+        "unresolved_question": null,
+        "history": [],
+        "merge": false,
+        "native_effect": false,
+        "authorization_granted": false
+      },
+      "observed": {
+        "state": "version_hold",
+        "visible_cards": [],
+        "unresolved_question": null,
+        "history": [],
+        "merge": false,
+        "native_effect": false,
+        "authorization_granted": false
+      }
+    }
+  ]
+}

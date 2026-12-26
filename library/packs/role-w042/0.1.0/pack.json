@@ -13,14 +13,16 @@
     "pattern:M10",
     "pattern:M47",
     "pattern:M53",
-    "pattern:M43"
+    "pattern:M43",
+    "workflow:W044",
+    "workflow:W076"
   ],
   "source_records": [],
   "models": [
     {
       "id": "capability",
       "title": "Retail salesperson capability: The last pair of blue skates",
-      "summary": "Candidate local rehearsal boundary. The salesperson can turn a stock estimate into a promise backed by a pair someone has actually found. Give the pickup desk a reservation code and item details. Keep the shopper’s contact information in the original request.",
+      "summary": "Private customer-desk request, physical branch stock verification, exactly one scoped hold, notice revision, exception/recovery and single collection receipt. Stock estimate is not availability; no real sale, loan or inventory mutation.",
       "facets": {
         "spheres": [
           "professional",
@@ -31,13 +33,15 @@
           "team"
         ],
         "domains": [
-          "retail-hospitality"
+          "retail-hospitality",
+          "inventory",
+          "customer-service"
         ],
         "capabilities": [
           "coordinate",
           "verify",
-          "correct",
-          "follow"
+          "plan",
+          "correct"
         ]
       },
       "roles": [
@@ -52,7 +56,9 @@
           "id": "branch-associate",
           "title": "Branch associate",
           "workflow_refs": [
-            "workflow:W042"
+            "workflow:W042",
+            "workflow:W044",
+            "workflow:W076"
           ]
         }
       ],
@@ -63,15 +69,17 @@
         "pattern:M10",
         "pattern:M47",
         "pattern:M53",
-        "pattern:M43"
+        "pattern:M43",
+        "workflow:W044",
+        "workflow:W076"
       ],
       "dossiers": [
         {
           "id": "intake",
-          "title": "Intake and context",
+          "title": "Request and locator estimate",
           "classification": "fictional",
-          "scope": "Original scenario only",
-          "question": "A shopper needs size six blue skates today. The store locator lists one pair across town.",
+          "scope": "Original private request; locator count is a claim only.",
+          "question": "What exact size, colour, model and latest arrival were requested, and which estimate needs physical confirmation?",
           "source_refs": [
             "workflow:W042"
           ],
@@ -80,24 +88,26 @@
         },
         {
           "id": "review",
-          "title": "Exception evidence",
+          "title": "Physical pair and reservation revisions",
           "classification": "fictional",
-          "scope": "Affected checkpoint only",
-          "question": "The shopper needs a later pickup — which reviewed evidence resolves this?",
+          "scope": "Pickup branch may match both item sides and opaque reservation code; no shopper contact.",
+          "question": "Are both sides matched to the requested item and carton, and is the hold current? Missing inspection is unavailable evidence; a differing size/model is contradiction.",
           "source_refs": [
-            "workflow:W042"
+            "workflow:W042",
+            "workflow:W044"
           ],
           "freshness": "not_applicable",
           "review_on": null
         },
         {
           "id": "revision",
-          "title": "Correction candidate",
+          "title": "Extension, release and collection receipts",
           "classification": "fictional",
-          "scope": "Separate correction scenario",
-          "question": "A requested pickup changes date; recheck the same item before offering a reservation proposal.",
+          "scope": "Private origin and owner-scoped desk records; separate organization/case scopes.",
+          "question": "Was the extension granted or refused? If refused, did release precede a new verified carton/hold and notice before travel? Was collection recorded once?",
           "source_refs": [
-            "workflow:W042"
+            "workflow:W042",
+            "workflow:W076"
           ],
           "freshness": "not_applicable",
           "review_on": null
@@ -108,8 +118,8 @@
           "id": "original",
           "title": "The last pair of blue skates",
           "classification": "fictional_simulation",
-          "trigger": "Fictional source-pattern rehearsal: A shopper needs size six blue skates today. The store locator lists one pair across town.",
-          "outcome": "Expected fictional finish: The shopper collects the right pair at the second branch and the hold clears once. Measurement: Number of branch visits the shopper makes after receiving the pickup notice.",
+          "trigger": "Fictional: A shopper needs size six blue skates today. The store locator lists one pair across town.",
+          "outcome": "Fictional expected result: one branch visit after the first delivered pickup notice, correct pair collected with exactly one receipt, no active hold. Same carton and code with revised expiry; earlier notice superseded.",
           "steps": [
             {
               "id": "step-01",
@@ -118,7 +128,7 @@
               "needs": [],
               "action": "Fictional checkpoint: Capture size, colour, model and the latest time the shopper can collect.",
               "proof": "Candidate evidence: Request for one blue pair in size six",
-              "scope": "original-private-context"
+              "scope": "northline-origin"
             },
             {
               "id": "step-02",
@@ -129,7 +139,7 @@
               ],
               "action": "Fictional checkpoint: Find the carton and check the size and model on both skates.",
               "proof": "Candidate evidence: Matched pair with carton code",
-              "scope": "original-private-context"
+              "scope": "northline-east"
             },
             {
               "id": "step-03",
@@ -140,7 +150,7 @@
               ],
               "action": "Fictional checkpoint: Reserve that carton until the agreed pickup time and issue one code.",
               "proof": "Candidate evidence: Dated hold linked to the carton",
-              "scope": "original-private-context"
+              "scope": "northline-origin"
             },
             {
               "id": "step-04",
@@ -151,7 +161,7 @@
               ],
               "action": "Fictional checkpoint: Send the shopper the branch address, desk hours, code and expiry.",
               "proof": "Candidate evidence: Delivered pickup notice",
-              "scope": "original-private-context"
+              "scope": "northline-origin"
             },
             {
               "id": "step-05",
@@ -162,7 +172,7 @@
               ],
               "action": "Fictional checkpoint: Match the code to the carton, hand over the pair and mark the hold collected.",
               "proof": "Candidate evidence: One collection receipt and no active hold",
-              "scope": "original-private-context"
+              "scope": "northline-east"
             }
           ],
           "interruption": {
@@ -175,19 +185,19 @@
         },
         {
           "id": "transfer",
-          "title": "Transfer to community equipment library",
+          "title": "Community equipment library with volunteer desk hours",
           "classification": "fictional_simulation",
-          "trigger": "The last pair of loan skates can be reserved from another branch; require its confirmed availability.",
-          "outcome": "A reviewed local candidate addresses this trigger with an equivalent evidence route. Measurement: elapsed minutes from alternative report to reviewed candidate; original measure remains Number of branch visits the shopper makes after receiving the pickup notice.",
+          "trigger": "Fictional: A member requests a matched pair of loan skates at another library location before an evening activity. The volunteer desk closes early and cannot extend the first hold; the member agrees to a next-day checkout instead. No sale or payment is assumed.",
+          "outcome": "Fictional expected result: one branch visit after the first delivered pickup notice, correct pair collected with exactly one receipt, no active hold. Old hold released, one fresh reservation issued and confirmed before travel; prior code cannot collect.",
           "steps": [
             {
               "id": "step-01",
               "role": "retail-salesperson",
               "pattern_ref": "pattern:M01",
               "needs": [],
-              "action": "Apply the analogous checkpoint in community equipment library: Capture size, colour, model and the latest time the shopper can collect.",
-              "proof": "Candidate evidence: Request for one blue pair in size six",
-              "scope": "alternate-private-context"
+              "action": "Record the exact green size 5 pair, model and latest collection time in the private Fictional Shared Gear Library request.",
+              "proof": "Private request, desired item and arrival",
+              "scope": "library-origin"
             },
             {
               "id": "step-02",
@@ -196,9 +206,9 @@
               "needs": [
                 "step-01"
               ],
-              "action": "Apply the analogous checkpoint in community equipment library: Find the carton and check the size and model on both skates.",
-              "proof": "Candidate evidence: Matched pair with carton code",
-              "scope": "alternate-private-context"
+              "action": "Physically find the carton and inspect both sides against the item request; locator estimate alone cannot reserve.",
+              "proof": "Branch-scoped physical scan of both sides and carton",
+              "scope": "library-park"
             },
             {
               "id": "step-03",
@@ -207,9 +217,9 @@
               "needs": [
                 "step-02"
               ],
-              "action": "Apply the analogous checkpoint in community equipment library: Reserve that carton until the agreed pickup time and issue one code.",
-              "proof": "Candidate evidence: Dated hold linked to the carton",
-              "scope": "alternate-private-context"
+              "action": "Record one dated carton hold and one code for the agreed arrival.",
+              "proof": "Scoped hold ID and code, issue and expiry",
+              "scope": "library-origin"
             },
             {
               "id": "step-04",
@@ -218,9 +228,9 @@
               "needs": [
                 "step-03"
               ],
-              "action": "Apply the analogous checkpoint in community equipment library: Send the shopper the branch address, desk hours, code and expiry.",
-              "proof": "Candidate evidence: Delivered pickup notice",
-              "scope": "alternate-private-context"
+              "action": "Send private pickup notice with exact branch, hours, code and expiry; confirm delivered.",
+              "proof": "Delivered notice and correct scope",
+              "scope": "library-origin"
             },
             {
               "id": "step-05",
@@ -229,34 +239,34 @@
               "needs": [
                 "step-04"
               ],
-              "action": "Apply the analogous checkpoint in community equipment library: Match the code to the carton, hand over the pair and mark the hold collected. Adapt the source item to the alternative trigger.",
-              "proof": "Candidate evidence: One collection receipt and no active hold; explicit item and revision match required.",
-              "scope": "alternate-private-context"
+              "action": "At current branch match the current code, carton, both sides and expiry; record a single receipt and no active hold.",
+              "proof": "Exactly one receipt and terminal hold status",
+              "scope": "library-park"
             }
           ],
           "interruption": {
             "before": "step-05",
             "owner": "retail-salesperson",
-            "condition": "The alternative record is not yet attributable to the correct item and revision. The last pair of loan skates can be reserved from another branch; require its confirmed availability.",
-            "recovery": "Adapt the source exception review to the alternate item: If the extension is declined, release the hold and agree on a fresh reservation before travel. Require a locally reviewed evidence reference, never an actual owner approval.",
-            "proof": "Alternate context review note identifying item, scope and version; Branch response with a new expiry if granted is the source analogy."
+            "condition": "Volunteer desk is closed at revised arrival; old hold released, member accepts next-day reservation after fresh physical inspection.",
+            "recovery": "Obtain branch refusal, release the old hold, verify current physical stock, agree a fresh dated reservation, and deliver its new notice before travel. Never use the old code.",
+            "proof": "Scoped refusal, release receipt, physical recheck, fresh hold and delivered notice."
           }
         },
         {
           "id": "correction",
-          "title": "Correction and evidence withdrawal",
+          "title": "Carton correction and replacement at a different branch",
           "classification": "fictional_simulation",
-          "trigger": "A requested pickup changes date; recheck the same item before offering a reservation proposal.",
-          "outcome": "Affected candidate remains held until the revised evidence is verified. Unaffected completed checkpoints are retained. Measure: blocked decisions before/after review and time to revised evidence; source: Number of branch visits the shopper makes after receiving the pickup notice.",
+          "trigger": "Fictional: A shopper requests a later time after the first pickup notice. The river branch revision reports a mismatched right skate after the original scan; extension is refused. The shopper accepts a newly checked matching pair at the hill branch before travel.",
+          "outcome": "Fictional expected result: one branch visit after the first delivered pickup notice, correct pair collected with exactly one receipt, no active hold. Old hold released, one fresh reservation issued and confirmed before travel; prior code cannot collect.",
           "steps": [
             {
               "id": "step-01",
               "role": "retail-salesperson",
               "pattern_ref": "pattern:M01",
               "needs": [],
-              "action": "Re-review only the affected checkpoint: Capture size, colour, model and the latest time the shopper can collect.",
-              "proof": "Candidate evidence: Request for one blue pair in size six",
-              "scope": "correction-private-context"
+              "action": "Record the exact blue size 6 pair, model and latest collection time in the private Fictional Ice Trail Retail request.",
+              "proof": "Private request, desired item and arrival",
+              "scope": "trail-origin"
             },
             {
               "id": "step-02",
@@ -265,9 +275,9 @@
               "needs": [
                 "step-01"
               ],
-              "action": "Re-review only the affected checkpoint: Find the carton and check the size and model on both skates.",
-              "proof": "Candidate evidence: Matched pair with carton code",
-              "scope": "correction-private-context"
+              "action": "Physically find the carton and inspect both sides against the item request; locator estimate alone cannot reserve.",
+              "proof": "Branch-scoped physical scan of both sides and carton",
+              "scope": "trail-river"
             },
             {
               "id": "step-03",
@@ -276,9 +286,9 @@
               "needs": [
                 "step-02"
               ],
-              "action": "Re-review only the affected checkpoint: Reserve that carton until the agreed pickup time and issue one code.",
-              "proof": "Candidate evidence: Dated hold linked to the carton",
-              "scope": "correction-private-context"
+              "action": "Record one dated carton hold and one code for the agreed arrival.",
+              "proof": "Scoped hold ID and code, issue and expiry",
+              "scope": "trail-origin"
             },
             {
               "id": "step-04",
@@ -287,9 +297,9 @@
               "needs": [
                 "step-03"
               ],
-              "action": "Re-review only the affected checkpoint: Send the shopper the branch address, desk hours, code and expiry.",
-              "proof": "Candidate evidence: Delivered pickup notice",
-              "scope": "correction-private-context"
+              "action": "Send private pickup notice with exact branch, hours, code and expiry; confirm delivered.",
+              "proof": "Delivered notice and correct scope",
+              "scope": "trail-origin"
             },
             {
               "id": "step-05",
@@ -298,17 +308,121 @@
               "needs": [
                 "step-04"
               ],
-              "action": "Re-review only the affected checkpoint: Match the code to the carton, hand over the pair and mark the hold collected. Verify revised evidence before proposing the next action.",
-              "proof": "Candidate evidence: One collection receipt and no active hold; explicit item and revision match required.",
-              "scope": "correction-private-context"
+              "action": "At current branch match the current code, carton, both sides and expiry; record a single receipt and no active hold.",
+              "proof": "Exactly one receipt and terminal hold status",
+              "scope": "trail-hill"
             }
           ],
           "interruption": {
             "before": "step-05",
             "owner": "retail-salesperson",
-            "condition": "A requested pickup changes date; recheck the same item before offering a reservation proposal.",
-            "recovery": "Do not use withdrawn or ambiguous material; preserve permitted history and seek a current, correctly scoped owner-review proposal. Source analogue: If the extension is declined, release the hold and agree on a fresh reservation before travel.",
-            "proof": "Fictional replacement evidence token, source version and review note; original evidence type: Branch response with a new expiry if granted"
+            "condition": "Revised stock report contradicts the first matched inspection; wrong right-skate size. Refuse extension, release first hold, recheck different carton at another branch.",
+            "recovery": "Obtain branch refusal, release the old hold, verify current physical stock, agree a fresh dated reservation, and deliver its new notice before travel. Never use the old code.",
+            "proof": "Scoped refusal, release receipt, physical recheck, fresh hold and delivered notice."
+          }
+        }
+      ]
+    },
+    {
+      "id": "pickup-desk",
+      "title": "Physical pickup and scoped collection receipt",
+      "summary": "Pickup desk confirms exact carton and code using owner-filtered item evidence, handles revised or invalid code and returns one receipt, without access to original contact information. Reusable sub-boundary, not a separate native application.",
+      "facets": {
+        "spheres": [
+          "professional",
+          "associative"
+        ],
+        "scales": [
+          "team",
+          "organization"
+        ],
+        "domains": [
+          "retail-hospitality",
+          "inventory"
+        ],
+        "capabilities": [
+          "verify",
+          "coordinate",
+          "correct"
+        ]
+      },
+      "roles": [
+        {
+          "id": "retail-salesperson",
+          "title": "Retail salesperson",
+          "workflow_refs": [
+            "workflow:W042"
+          ]
+        },
+        {
+          "id": "branch-associate",
+          "title": "Branch associate",
+          "workflow_refs": [
+            "workflow:W042",
+            "workflow:W044",
+            "workflow:W076"
+          ]
+        }
+      ],
+      "source_refs": [
+        "workflow:W042",
+        "workflow:W044",
+        "workflow:W076",
+        "pattern:M17",
+        "pattern:M43",
+        "pattern:M53"
+      ],
+      "dossiers": [
+        {
+          "id": "pickup-check",
+          "title": "Current code and physical pair",
+          "classification": "fictional",
+          "scope": "Pickup branch only; code, matched carton and item; no origin request or contact.",
+          "question": "Is the presented code tied to the current unexpired reservation and the physically matching carton? Is there already a collection receipt?",
+          "source_refs": [
+            "workflow:W042",
+            "workflow:W044",
+            "workflow:W076"
+          ],
+          "freshness": "not_applicable",
+          "review_on": null
+        }
+      ],
+      "scenarios": [
+        {
+          "id": "desk-collection",
+          "title": "Desk verifies a revised reservation",
+          "classification": "fictional_simulation",
+          "trigger": "A pickup desk receives an opaque code and item details after an extension refusal and replacement hold; the old code is presented in a rehearsal before travel.",
+          "outcome": "Old code remains rejected; only the current code and matching carton yield one fictional collection receipt. No contact data crosses into the desk projection.",
+          "steps": [
+            {
+              "id": "desk-check-carton",
+              "role": "branch-associate",
+              "pattern_ref": "pattern:M17",
+              "needs": [],
+              "action": "Check both sides against owner-filtered item details and matched carton.",
+              "proof": "Branch-scoped physical check record",
+              "scope": "pickup-branch"
+            },
+            {
+              "id": "desk-receipt",
+              "role": "branch-associate",
+              "pattern_ref": "pattern:M53",
+              "needs": [
+                "desk-check-carton"
+              ],
+              "action": "Match current code and carton, confirm unexpired hold and no prior collection, record one fictional receipt.",
+              "proof": "Single version-bound receipt; no active hold",
+              "scope": "pickup-branch"
+            }
+          ],
+          "interruption": {
+            "before": "desk-receipt",
+            "owner": "retail-salesperson",
+            "condition": "Previously issued code was released when extension failed; it is no longer current.",
+            "recovery": "Obtain fresh reservation and delivered notice from origin; only current branch/code/version can be checked, without contact details.",
+            "proof": "Fresh hold reference, exact carton and code, matching receipt"
           }
         }
       ]
@@ -335,25 +449,25 @@
     },
     {
       "id": "review-context",
-      "title": "Laboratory and separate review context",
-      "summary": "Independent local contexts with no native grant or shared private state.",
+      "title": "Customer request with scoped pickup desk",
+      "summary": "Fuller design: private origin/customer request plus separate pickup-desk capability; only scoped code/item handoff and receipt references, no shared records or native connection.",
       "worlds": [
         {
           "key": "lab",
           "model": "capability"
         },
         {
-          "key": "review",
-          "model": "capability"
+          "key": "pickup",
+          "model": "pickup-desk"
         }
       ],
       "default_world": "lab",
       "relations": [
         {
-          "from": "review",
+          "from": "pickup",
           "to": "lab",
           "type": "references",
-          "purpose": "Review may consume an owner-authorized publication receipt only; no private source access."
+          "purpose": "Candidate owner-filtered code/item/carton handoff and scoped receipt; private shopper contact never crosses; no native edge or grant."
         }
       ],
       "parameters": [

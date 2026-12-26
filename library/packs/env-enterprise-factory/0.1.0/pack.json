@@ -13,31 +13,39 @@
     "workflow:W079",
     "workflow:W075",
     "workflow:W056",
+    "workflow:W080",
+    "workflow:W058",
+    "pattern:M40",
+    "pattern:M41",
+    "pattern:M14",
+    "pattern:M22",
+    "pattern:M27",
     "workflow:W077",
     "workflow:W076",
     "workflow:W078",
-    "workflow:W080",
-    "workflow:W059",
-    "workflow:W050",
-    "workflow:W060",
-    "workflow:W055",
-    "workflow:W058",
-    "pattern:M03",
-    "pattern:M22",
+    "pattern:M04",
     "pattern:M38",
     "pattern:M33",
-    "pattern:M26",
+    "workflow:W059",
+    "pattern:M35",
+    "pattern:M29",
     "pattern:M42",
-    "pattern:M39",
-    "pattern:M14",
-    "pattern:M58"
+    "pattern:M32",
+    "pattern:M23",
+    "workflow:W050",
+    "workflow:W060",
+    "pattern:M08",
+    "pattern:M09",
+    "workflow:W055",
+    "pattern:M17",
+    "pattern:M13"
   ],
   "source_records": [],
   "models": [
     {
       "id": "production-operations",
       "title": "Production operations",
-      "summary": "Independent work boundary for batch production record. Review a fictional scoped change; private source content stays with its owner. Batch a held; batch b independent; shift not reassigned before acceptance.",
+      "summary": "Production records scoped batch sample and inventory identity; review and authorization belong to quality; warehouse holds only affected items. Administrative personnel fields remain separate.",
       "facets": {
         "spheres": [
           "professional"
@@ -46,8 +54,8 @@
           "organization"
         ],
         "domains": [
-          "production-operations",
-          "enterprise-factory"
+          "manufacturing",
+          "batch-traceability"
         ],
         "capabilities": [
           "coordinate",
@@ -77,6 +85,20 @@
           "workflow_refs": [
             "workflow:W056"
           ]
+        },
+        {
+          "id": "w080",
+          "title": "Quality inspector",
+          "workflow_refs": [
+            "workflow:W080"
+          ]
+        },
+        {
+          "id": "w058",
+          "title": "Team supervisor",
+          "workflow_refs": [
+            "workflow:W058"
+          ]
         }
       ],
       "source_refs": [
@@ -86,23 +108,21 @@
         "workflow:W079",
         "workflow:W075",
         "workflow:W056",
-        "pattern:M03",
-        "pattern:M22",
-        "pattern:M38",
-        "pattern:M33",
-        "pattern:M26",
-        "pattern:M42",
-        "pattern:M39",
+        "workflow:W080",
+        "workflow:W058",
+        "pattern:M40",
+        "pattern:M41",
         "pattern:M14",
-        "pattern:M58"
+        "pattern:M22",
+        "pattern:M27"
       ],
       "dossiers": [
         {
           "id": "work-record",
-          "title": "Batch production record",
+          "title": "Batch isolation and evidence",
           "classification": "fictional",
-          "scope": "batch-a/production-operations",
-          "question": "What does the revision change in the batch production record, who may accept its scoped outcome, and what remains private?",
+          "scope": "plant-demo-a/production-operations; production and assigned warehouse only",
+          "question": "Which sample and tag set failed review, and which distinct accepted batch is unaffected?",
           "source_refs": [],
           "freshness": "not_applicable",
           "review_on": null
@@ -111,84 +131,83 @@
       "scenarios": [
         {
           "id": "revision-rehearsal",
-          "title": "Review and revise batch production record",
+          "title": "Flag a fictional failed batch",
           "classification": "fictional_simulation",
-          "trigger": "Fictional revision notification: batch A fails review; replacement coverage candidate B.",
-          "outcome": "One candidate receipt for batch production record revision r2 is accepted within batch-a/production-operations after review or remains explicitly held. Revision r1 is historical; no native effect.",
+          "trigger": "Flag a fictional failed batch. BATCH-A sample r1 fails review, BATCH-B has independent accepted evidence.",
+          "outcome": "One scoped A hold, B unchanged; one versioned correction proposal sent to quality; no release, machine action or reassignment.",
           "steps": [
             {
-              "id": "scope-record",
+              "id": "flag",
               "role": "w079",
-              "pattern_ref": "pattern:M03",
+              "pattern_ref": "pattern:M40",
               "needs": [],
-              "action": "Specify the batch production record for batch-a, baseline revision r1, audience and accepting role. Require local owner mandate check.",
-              "proof": "production-operations/scope-r1: artifact=batch production record, owner-role=w079, audience=batch-a, revision=r1",
-              "scope": "batch-a/production-operations"
+              "action": "Flag fictional failed sample A-01; record issue and place only BATCH-A in documentary hold. No operating instruction.",
+              "proof": "A-01 hold r1, B untouched.",
+              "scope": "plant-demo-a/production-operations"
             },
             {
-              "id": "review-source",
+              "id": "isolate",
               "role": "w075",
-              "pattern_ref": "pattern:M38",
+              "pattern_ref": "pattern:M41",
               "needs": [
-                "scope-record"
+                "flag"
               ],
-              "action": "Compare candidate revision r2 (batch A fails review; replacement coverage candidate B) with the r1 scope and source identity; preserve unresolved uncertainties.",
-              "proof": "production-operations/source-check-r2: scope match or hold; source version r2; reviewer=w075",
-              "scope": "batch-a/production-operations"
+              "action": "Match A carton identifiers to affected scope; exclude A only from candidate selection.",
+              "proof": "A excluded; B inventory unchanged.",
+              "scope": "plant-demo-a/production-operations"
             },
             {
-              "id": "record-impact",
-              "role": "w079",
-              "pattern_ref": "pattern:M22",
-              "needs": [
-                "scope-record"
-              ],
-              "action": "Record what changes in batch production record and which other records it affects. Restrict personnel and maintenance diagnostics to the local record owner.",
-              "proof": "production-operations/impact-r2: change, dependency impact, r1 history, restricted fields excluded from transfer",
-              "scope": "batch-a/production-operations"
-            },
-            {
-              "id": "input-w056",
+              "id": "coverage",
               "role": "w056",
+              "pattern_ref": "pattern:M14",
+              "needs": [
+                "flag"
+              ],
+              "action": "Independently provide minimum coverage availability category only; no personnel reason or grant.",
+              "proof": "Redacted availability category.",
+              "scope": "plant-demo-a/production-operations"
+            },
+            {
+              "id": "log",
+              "role": "w079",
               "pattern_ref": "pattern:M22",
               "needs": [
-                "scope-record"
+                "isolate"
               ],
-              "action": "Contribute an independent human resources adviser-perspective note on the batch production record; no role grants inferred.",
-              "proof": "production-operations/input-w056-r2: attributed scoped contribution or not-applicable response",
-              "scope": "batch-a/production-operations"
+              "action": "Record exact sample, batch, check-sheet version and counts; preserve original failing record.",
+              "proof": "A/r1 failed, no overwrite.",
+              "scope": "plant-demo-a/production-operations"
             },
             {
-              "id": "review-decision",
-              "role": "w075",
-              "pattern_ref": "pattern:M33",
+              "id": "offer",
+              "role": "w058",
+              "pattern_ref": "pattern:M27",
               "needs": [
-                "review-source",
-                "record-impact",
-                "input-w056"
+                "log",
+                "coverage"
               ],
-              "action": "Review the combined batch production record evidence. If uncertainty persists, record the hold: batch A held; batch B independent; shift not reassigned before acceptance. Do not silently authorize.",
-              "proof": "production-operations/review-r2: candidate accepted for scoped planning or held; reviewer role and reason",
-              "scope": "batch-a/production-operations"
+              "action": "Propose review task with exact source version to quality desk; receiving desk must acknowledge, not assume review complete.",
+              "proof": "Candidate offer A/r1.",
+              "scope": "plant-demo-a/production-operations"
             },
             {
-              "id": "accept-receipt",
-              "role": "w079",
-              "pattern_ref": "pattern:M26",
+              "id": "accept-review",
+              "role": "w080",
+              "pattern_ref": "pattern:M41",
               "needs": [
-                "review-decision"
+                "offer"
               ],
-              "action": "If locally accepted, acknowledge exact batch production record revision r2. Proposed handoff excludes personnel and maintenance diagnostics. Otherwise leave pending until correction and explicit acceptance.",
-              "proof": "production-operations/receipt-r2: simulation scope, revision, review and status; not native approval",
-              "scope": "batch-a/production-operations"
+              "action": "Designated quality desk checks source, scope and simulated local permission; acknowledge review task, not approval of batch.",
+              "proof": "Review-task acceptance A/r1; shipment A still held.",
+              "scope": "plant-demo-a/production-operations"
             }
           ],
           "interruption": {
-            "before": "review-decision",
+            "before": "isolate",
             "owner": "w075",
-            "condition": "batch A held; batch B independent; shift not reassigned before acceptance",
-            "recovery": "Hold batch production record in the affected scope; request the owner check, correct with a successor version if needed, and require new review and acceptance. Other scopes remain unchanged.",
-            "proof": "production-operations/exception: scope, prior/revised version, discrepancy, correction evidence and review status"
+            "condition": "Duplicate tag or ambiguous batch key.",
+            "recovery": "Hold only ambiguous affected scope; compare source identity; correct with successor and repeat review. Do not widen to B without evidence.",
+            "proof": "Exact A mapping or unresolved hold; B unchanged."
           }
         }
       ]
@@ -196,7 +215,7 @@
     {
       "id": "maintenance-coordination",
       "title": "Maintenance coordination",
-      "summary": "Independent work boundary for maintenance request. Review a fictional scoped change; private source content stays with its owner. Batch a held; batch b independent; shift not reassigned before acceptance.",
+      "summary": "Maintenance liaison owns administrative request evidence; receiving technical reviewer checks exact request; no equipment repair, configuration, physical procedure or technical clearance.",
       "facets": {
         "spheres": [
           "professional"
@@ -206,7 +225,7 @@
         ],
         "domains": [
           "maintenance-coordination",
-          "enterprise-factory"
+          "documentary-review"
         ],
         "capabilities": [
           "coordinate",
@@ -236,6 +255,13 @@
           "workflow_refs": [
             "workflow:W078"
           ]
+        },
+        {
+          "id": "w058",
+          "title": "Team supervisor",
+          "workflow_refs": [
+            "workflow:W058"
+          ]
         }
       ],
       "source_refs": [
@@ -245,23 +271,20 @@
         "workflow:W077",
         "workflow:W076",
         "workflow:W078",
-        "pattern:M03",
-        "pattern:M22",
+        "workflow:W058",
+        "pattern:M04",
         "pattern:M38",
+        "pattern:M22",
         "pattern:M33",
-        "pattern:M26",
-        "pattern:M42",
-        "pattern:M39",
-        "pattern:M14",
-        "pattern:M58"
+        "pattern:M27"
       ],
       "dossiers": [
         {
           "id": "work-record",
-          "title": "Maintenance request",
+          "title": "Maintenance request and stale receipt",
           "classification": "fictional",
-          "scope": "batch-a/maintenance-coordination",
-          "question": "What does the revision change in the maintenance request, who may accept its scoped outcome, and what remains private?",
+          "scope": "plant-demo-a/maintenance-coordination; maintenance and designated reviewer",
+          "question": "Which request version and evidence need review; why does acknowledgement not establish repair or clearance?",
           "source_refs": [],
           "freshness": "not_applicable",
           "review_on": null
@@ -270,84 +293,72 @@
       "scenarios": [
         {
           "id": "revision-rehearsal",
-          "title": "Review and revise maintenance request",
+          "title": "Review the documentary maintenance request",
           "classification": "fictional_simulation",
-          "trigger": "Fictional revision notification: batch A fails review; replacement coverage candidate B.",
-          "outcome": "One candidate receipt for maintenance request revision r2 is accepted within batch-a/maintenance-coordination after review or remains explicitly held. Revision r1 is historical; no native effect.",
+          "trigger": "Review the documentary maintenance request. Old MT-A acknowledgement points to a different request revision.",
+          "outcome": "One exact MT-A/r2 review-task acknowledgement or hold; no repair performed and no quality hold cleared.",
           "steps": [
             {
-              "id": "scope-record",
+              "id": "match",
               "role": "w077",
-              "pattern_ref": "pattern:M03",
+              "pattern_ref": "pattern:M04",
               "needs": [],
-              "action": "Specify the maintenance request for batch-a, baseline revision r1, audience and accepting role. Require local owner mandate check.",
-              "proof": "maintenance-coordination/scope-r1: artifact=maintenance request, owner-role=w077, audience=batch-a, revision=r1",
-              "scope": "batch-a/maintenance-coordination"
+              "action": "Match request identifier and source version to current fictional issue record without machine details.",
+              "proof": "MT-A/r1 identified.",
+              "scope": "plant-demo-a/maintenance-coordination"
             },
             {
-              "id": "review-source",
-              "role": "w076",
+              "id": "evidence",
+              "role": "w078",
               "pattern_ref": "pattern:M38",
               "needs": [
-                "scope-record"
+                "match"
               ],
-              "action": "Compare candidate revision r2 (batch A fails review; replacement coverage candidate B) with the r1 scope and source identity; preserve unresolved uncertainties.",
-              "proof": "maintenance-coordination/source-check-r2: scope match or hold; source version r2; reviewer=w076",
-              "scope": "batch-a/maintenance-coordination"
+              "action": "Retrieve synthetic original observation and version; exclude unrelated apprentice evidence.",
+              "proof": "Exact original evidence or unavailable.",
+              "scope": "plant-demo-a/maintenance-coordination"
             },
             {
-              "id": "record-impact",
-              "role": "w077",
-              "pattern_ref": "pattern:M22",
-              "needs": [
-                "scope-record"
-              ],
-              "action": "Record what changes in maintenance request and which other records it affects. Restrict personnel and maintenance diagnostics to the local record owner.",
-              "proof": "maintenance-coordination/impact-r2: change, dependency impact, r1 history, restricted fields excluded from transfer",
-              "scope": "batch-a/maintenance-coordination"
-            },
-            {
-              "id": "input-w078",
-              "role": "w078",
-              "pattern_ref": "pattern:M22",
-              "needs": [
-                "scope-record"
-              ],
-              "action": "Contribute an independent trade apprentice-perspective note on the maintenance request; no role grants inferred.",
-              "proof": "maintenance-coordination/input-w078-r2: attributed scoped contribution or not-applicable response",
-              "scope": "batch-a/maintenance-coordination"
-            },
-            {
-              "id": "review-decision",
+              "id": "log",
               "role": "w076",
+              "pattern_ref": "pattern:M22",
+              "needs": [
+                "match"
+              ],
+              "action": "Independently record versioned delivery availability category for review; no purchase or inventory change.",
+              "proof": "Logistics availability note.",
+              "scope": "plant-demo-a/maintenance-coordination"
+            },
+            {
+              "id": "review",
+              "role": "w077",
               "pattern_ref": "pattern:M33",
               "needs": [
-                "review-source",
-                "record-impact",
-                "input-w078"
+                "evidence",
+                "log"
               ],
-              "action": "Review the combined maintenance request evidence. If uncertainty persists, record the hold: batch A held; batch B independent; shift not reassigned before acceptance. Do not silently authorize.",
-              "proof": "maintenance-coordination/review-r2: candidate accepted for scoped planning or held; reviewer role and reason",
-              "scope": "batch-a/maintenance-coordination"
+              "action": "Separate nominated reviewer instance verifies current request vs stale acknowledgement.",
+              "proof": "MT-A/r2 documentation comparison.",
+              "scope": "plant-demo-a/maintenance-coordination"
             },
             {
-              "id": "accept-receipt",
-              "role": "w077",
-              "pattern_ref": "pattern:M26",
+              "id": "accept",
+              "role": "w058",
+              "pattern_ref": "pattern:M27",
               "needs": [
-                "review-decision"
+                "review"
               ],
-              "action": "If locally accepted, acknowledge exact maintenance request revision r2. Proposed handoff excludes personnel and maintenance diagnostics. Otherwise leave pending until correction and explicit acceptance.",
-              "proof": "maintenance-coordination/receipt-r2: simulation scope, revision, review and status; not native approval",
-              "scope": "batch-a/maintenance-coordination"
+              "action": "Designated receiving reviewer acknowledges exact MT-A/r2 review task and remaining work; no technical release.",
+              "proof": "Acceptance scoped to review only.",
+              "scope": "plant-demo-a/maintenance-coordination"
             }
           ],
           "interruption": {
-            "before": "review-decision",
-            "owner": "w076",
-            "condition": "batch A held; batch B independent; shift not reassigned before acceptance",
-            "recovery": "Hold maintenance request in the affected scope; request the owner check, correct with a successor version if needed, and require new review and acceptance. Other scopes remain unchanged.",
-            "proof": "maintenance-coordination/exception: scope, prior/revised version, discrepancy, correction evidence and review status"
+            "before": "accept",
+            "owner": "w077",
+            "condition": "Acknowledgement points to an obsolete request.",
+            "recovery": "Hold MT-A; confirm exact revision and recipient, correct document with successor; require fresh acceptance.",
+            "proof": "New acknowledgement or unresolved hold."
           }
         }
       ]
@@ -355,7 +366,7 @@
     {
       "id": "quality-review",
       "title": "Quality review",
-      "summary": "Independent work boundary for quality disposition. Review a fictional scoped change; private source content stays with its owner. Batch a held; batch b independent; shift not reassigned before acceptance.",
+      "summary": "Quality reviewer alone owns fictional disposition; project manager coordinates timing, not release; shipping accepts only exact approved batch reference. An unavailable source is not a passing finding.",
       "facets": {
         "spheres": [
           "professional"
@@ -365,7 +376,7 @@
         ],
         "domains": [
           "quality-review",
-          "enterprise-factory"
+          "product-traceability"
         ],
         "capabilities": [
           "coordinate",
@@ -388,6 +399,20 @@
           "workflow_refs": [
             "workflow:W059"
           ]
+        },
+        {
+          "id": "w076",
+          "title": "Shipping and receiving clerk",
+          "workflow_refs": [
+            "workflow:W076"
+          ]
+        },
+        {
+          "id": "w079",
+          "title": "Production machine operator",
+          "workflow_refs": [
+            "workflow:W079"
+          ]
         }
       ],
       "source_refs": [
@@ -396,23 +421,32 @@
         "world:fakeplant/fp-direction-management-hr",
         "workflow:W080",
         "workflow:W059",
-        "pattern:M03",
-        "pattern:M22",
-        "pattern:M38",
-        "pattern:M33",
-        "pattern:M26",
+        "workflow:W076",
+        "workflow:W079",
+        "pattern:M41",
+        "pattern:M35",
+        "pattern:M29",
         "pattern:M42",
-        "pattern:M39",
-        "pattern:M14",
-        "pattern:M58"
+        "pattern:M32",
+        "pattern:M23"
       ],
       "dossiers": [
         {
           "id": "work-record",
-          "title": "Quality disposition",
+          "title": "Batch disposition",
           "classification": "fictional",
-          "scope": "batch-a/quality-review",
-          "question": "What does the revision change in the quality disposition, who may accept its scoped outcome, and what remains private?",
+          "scope": "plant-demo-a/quality-review; quality desk",
+          "question": "Which exact batch and source revision failed or passed; who owns the disposition?",
+          "source_refs": [],
+          "freshness": "not_applicable",
+          "review_on": null
+        },
+        {
+          "id": "exception-review",
+          "title": "Correction and isolated hold",
+          "classification": "fictional",
+          "scope": "plant-demo-a/quality-review; quality reviewer only",
+          "question": "What successor evidence and independent approval would lift A only?",
           "source_refs": [],
           "freshness": "not_applicable",
           "review_on": null
@@ -421,72 +455,82 @@
       "scenarios": [
         {
           "id": "revision-rehearsal",
-          "title": "Review and revise quality disposition",
+          "title": "Review two independently scoped batches",
           "classification": "fictional_simulation",
-          "trigger": "Fictional revision notification: batch A fails review; replacement coverage candidate B.",
-          "outcome": "One candidate receipt for quality disposition revision r2 is accepted within batch-a/quality-review after review or remains explicitly held. Revision r1 is historical; no native effect.",
+          "trigger": "Review two independently scoped batches. BATCH-A failed r1; BATCH-B passed r1.",
+          "outcome": "A remains held until independent re-review of successor r2; B eligible for separate shipment proposal; no actual release.",
           "steps": [
             {
-              "id": "scope-record",
+              "id": "hold",
               "role": "w080",
-              "pattern_ref": "pattern:M03",
+              "pattern_ref": "pattern:M41",
               "needs": [],
-              "action": "Specify the quality disposition for batch-a, baseline revision r1, audience and accepting role. Require local owner mandate check.",
-              "proof": "quality-review/scope-r1: artifact=quality disposition, owner-role=w080, audience=batch-a, revision=r1",
-              "scope": "batch-a/quality-review"
+              "action": "Record simulated failed finding Q-A/r1 and exclude A from candidate shipping; do not conflate task acceptance with disposition.",
+              "proof": "Q-A/r1 failed; scope SHIP-A only.",
+              "scope": "plant-demo-a/quality-review"
             },
             {
-              "id": "review-source",
-              "role": "w059",
-              "pattern_ref": "pattern:M38",
-              "needs": [
-                "scope-record"
-              ],
-              "action": "Compare candidate revision r2 (batch A fails review; replacement coverage candidate B) with the r1 scope and source identity; preserve unresolved uncertainties.",
-              "proof": "quality-review/source-check-r2: scope match or hold; source version r2; reviewer=w059",
-              "scope": "batch-a/quality-review"
-            },
-            {
-              "id": "record-impact",
+              "id": "verify-b",
               "role": "w080",
-              "pattern_ref": "pattern:M22",
-              "needs": [
-                "scope-record"
-              ],
-              "action": "Record what changes in quality disposition and which other records it affects. Restrict personnel and maintenance diagnostics to the local record owner.",
-              "proof": "quality-review/impact-r2: change, dependency impact, r1 history, restricted fields excluded from transfer",
-              "scope": "batch-a/quality-review"
+              "pattern_ref": "pattern:M35",
+              "needs": [],
+              "action": "Independently verify BATCH-B r1 has exact accepted fixture evidence and distinct shipment.",
+              "proof": "Q-B/r1 accepted; B unchanged.",
+              "scope": "plant-demo-a/quality-review"
             },
             {
-              "id": "review-decision",
+              "id": "plan",
               "role": "w059",
-              "pattern_ref": "pattern:M33",
+              "pattern_ref": "pattern:M29",
               "needs": [
-                "review-source",
-                "record-impact"
+                "hold"
               ],
-              "action": "Review the combined quality disposition evidence. If uncertainty persists, record the hold: batch A held; batch B independent; shift not reassigned before acceptance. Do not silently authorize.",
-              "proof": "quality-review/review-r2: candidate accepted for scoped planning or held; reviewer role and reason",
-              "scope": "batch-a/quality-review"
+              "action": "Update tentative timeline for A review and communicate only approved schedule projection.",
+              "proof": "A revised review window, B schedule unaffected.",
+              "scope": "plant-demo-a/quality-review"
             },
             {
-              "id": "accept-receipt",
-              "role": "w080",
-              "pattern_ref": "pattern:M26",
+              "id": "correction",
+              "role": "w079",
+              "pattern_ref": "pattern:M42",
               "needs": [
-                "review-decision"
+                "hold"
               ],
-              "action": "If locally accepted, acknowledge exact quality disposition revision r2. Proposed handoff excludes personnel and maintenance diagnostics. Otherwise leave pending until correction and explicit acceptance.",
-              "proof": "quality-review/receipt-r2: simulation scope, revision, review and status; not native approval",
-              "scope": "batch-a/quality-review"
+              "action": "Attach fictional corrected sample proof A/r2 linked to original failed record, without changing original.",
+              "proof": "Candidate correction r2; still held.",
+              "scope": "plant-demo-a/quality-review"
+            },
+            {
+              "id": "rereview",
+              "role": "w080",
+              "pattern_ref": "pattern:M32",
+              "needs": [
+                "correction",
+                "plan"
+              ],
+              "action": "Review same batch and exact revised evidence. If match and pass, separate simulated quality disposition needed; otherwise hold.",
+              "proof": "Q-A/r2 independent finding, not automatic release.",
+              "scope": "plant-demo-a/quality-review"
+            },
+            {
+              "id": "ack",
+              "role": "w076",
+              "pattern_ref": "pattern:M23",
+              "needs": [
+                "rereview",
+                "verify-b"
+              ],
+              "action": "Shipping acknowledges B exact accepted reference; A only if separately accepted Q-A/r2 and no stale/denied evidence.",
+              "proof": "Per-shipment acknowledgement; A held in mandatory case.",
+              "scope": "plant-demo-a/quality-review"
             }
           ],
           "interruption": {
-            "before": "review-decision",
-            "owner": "w059",
-            "condition": "batch A held; batch B independent; shift not reassigned before acceptance",
-            "recovery": "Hold quality disposition in the affected scope; request the owner check, correct with a successor version if needed, and require new review and acceptance. Other scopes remain unchanged.",
-            "proof": "quality-review/exception: scope, prior/revised version, discrepancy, correction evidence and review status"
+            "before": "rereview",
+            "owner": "w080",
+            "condition": "Evidence points to another batch or old revision.",
+            "recovery": "Keep A held; request exact successor and independent quality decision, leave B unaffected.",
+            "proof": "Correct source or documented missing/contradictory evidence."
           }
         }
       ]
@@ -494,7 +538,7 @@
     {
       "id": "sales-and-administration",
       "title": "Sales and administration",
-      "summary": "Independent work boundary for shipment scope. Review a fictional scoped change; private source content stays with its owner. Batch a held; batch b independent; shift not reassigned before acceptance.",
+      "summary": "Sales/administration owns customer commitment and administrative order records; procurement owns supplier comparison; shipping owns separate shipment acknowledgements. None may override quality.",
       "facets": {
         "spheres": [
           "professional"
@@ -503,8 +547,8 @@
           "organization"
         ],
         "domains": [
-          "sales-and-administration",
-          "enterprise-factory"
+          "sales-administration",
+          "shipment-coordination"
         ],
         "capabilities": [
           "coordinate",
@@ -527,6 +571,20 @@
           "workflow_refs": [
             "workflow:W060"
           ]
+        },
+        {
+          "id": "w076",
+          "title": "Shipping and receiving clerk",
+          "workflow_refs": [
+            "workflow:W076"
+          ]
+        },
+        {
+          "id": "w080",
+          "title": "Quality inspector",
+          "workflow_refs": [
+            "workflow:W080"
+          ]
         }
       ],
       "source_refs": [
@@ -535,23 +593,22 @@
         "world:fakeplant/fp-direction-management-hr",
         "workflow:W050",
         "workflow:W060",
-        "pattern:M03",
-        "pattern:M22",
+        "workflow:W076",
+        "workflow:W080",
+        "pattern:M08",
         "pattern:M38",
-        "pattern:M33",
-        "pattern:M26",
-        "pattern:M42",
-        "pattern:M39",
-        "pattern:M14",
-        "pattern:M58"
+        "pattern:M09",
+        "pattern:M35",
+        "pattern:M23",
+        "pattern:M29"
       ],
       "dossiers": [
         {
           "id": "work-record",
-          "title": "Shipment scope",
+          "title": "Separate shipment commitments",
           "classification": "fictional",
-          "scope": "batch-a/sales-and-administration",
-          "question": "What does the revision change in the shipment scope, who may accept its scoped outcome, and what remains private?",
+          "scope": "plant-demo-a/sales-and-administration; sales and assigned shipping desk",
+          "question": "Does each shipment refer to exactly its own batch release and version; which commitment remains on hold?",
           "source_refs": [],
           "freshness": "not_applicable",
           "review_on": null
@@ -560,72 +617,83 @@
       "scenarios": [
         {
           "id": "revision-rehearsal",
-          "title": "Review and revise shipment scope",
+          "title": "Prepare the unaffected shipment proposal",
           "classification": "fictional_simulation",
-          "trigger": "Fictional revision notification: batch A fails review; replacement coverage candidate B.",
-          "outcome": "One candidate receipt for shipment scope revision r2 is accepted within batch-a/sales-and-administration after review or remains explicitly held. Revision r1 is historical; no native effect.",
+          "trigger": "Prepare the unaffected shipment proposal. A remains held; B carries accepted Q-B/r1.",
+          "outcome": "SHIP-A held; SHIP-B candidate ready after exact separate acknowledgement; procurement note speculative and private; no actual shipment.",
           "steps": [
             {
-              "id": "scope-record",
+              "id": "criteria",
               "role": "w050",
-              "pattern_ref": "pattern:M03",
+              "pattern_ref": "pattern:M08",
               "needs": [],
-              "action": "Specify the shipment scope for batch-a, baseline revision r1, audience and accepting role. Require local owner mandate check.",
-              "proof": "sales-and-administration/scope-r1: artifact=shipment scope, owner-role=w050, audience=batch-a, revision=r1",
-              "scope": "batch-a/sales-and-administration"
+              "action": "Define fictional delivery scope A/B and due windows, no actual order or contract.",
+              "proof": "Separate SHIP-A and SHIP-B keys.",
+              "scope": "plant-demo-a/sales-and-administration"
             },
             {
-              "id": "review-source",
+              "id": "source",
               "role": "w060",
               "pattern_ref": "pattern:M38",
               "needs": [
-                "scope-record"
+                "criteria"
               ],
-              "action": "Compare candidate revision r2 (batch A fails review; replacement coverage candidate B) with the r1 scope and source identity; preserve unresolved uncertainties.",
-              "proof": "sales-and-administration/source-check-r2: scope match or hold; source version r2; reviewer=w060",
-              "scope": "batch-a/sales-and-administration"
+              "action": "Independently verify supplier note source/version and keep commercial detail local.",
+              "proof": "Restricted comparison note.",
+              "scope": "plant-demo-a/sales-and-administration"
             },
             {
-              "id": "record-impact",
+              "id": "release-check",
+              "role": "w076",
+              "pattern_ref": "pattern:M09",
+              "needs": [
+                "criteria"
+              ],
+              "action": "Match shipment to batch and exact quality disposition; unavailable or stale is hold on affected shipment.",
+              "proof": "A held, B exact Q-B/r1.",
+              "scope": "plant-demo-a/sales-and-administration"
+            },
+            {
+              "id": "confirm",
+              "role": "w080",
+              "pattern_ref": "pattern:M35",
+              "needs": [
+                "release-check"
+              ],
+              "action": "Quality reviewer confirms B accepted disposition only; A not included.",
+              "proof": "Q-B/r1 reference, Q-A still failed.",
+              "scope": "plant-demo-a/sales-and-administration"
+            },
+            {
+              "id": "prepare",
+              "role": "w076",
+              "pattern_ref": "pattern:M23",
+              "needs": [
+                "confirm",
+                "source"
+              ],
+              "action": "Build separate minimal B shipment proposal; record A as held; no mixed batch selection.",
+              "proof": "Candidate SHIP-B; SHIP-A held.",
+              "scope": "plant-demo-a/sales-and-administration"
+            },
+            {
+              "id": "receipt",
               "role": "w050",
-              "pattern_ref": "pattern:M22",
+              "pattern_ref": "pattern:M29",
               "needs": [
-                "scope-record"
+                "prepare"
               ],
-              "action": "Record what changes in shipment scope and which other records it affects. Restrict personnel and maintenance diagnostics to the local record owner.",
-              "proof": "sales-and-administration/impact-r2: change, dependency impact, r1 history, restricted fields excluded from transfer",
-              "scope": "batch-a/sales-and-administration"
-            },
-            {
-              "id": "review-decision",
-              "role": "w060",
-              "pattern_ref": "pattern:M33",
-              "needs": [
-                "review-source",
-                "record-impact"
-              ],
-              "action": "Review the combined shipment scope evidence. If uncertainty persists, record the hold: batch A held; batch B independent; shift not reassigned before acceptance. Do not silently authorize.",
-              "proof": "sales-and-administration/review-r2: candidate accepted for scoped planning or held; reviewer role and reason",
-              "scope": "batch-a/sales-and-administration"
-            },
-            {
-              "id": "accept-receipt",
-              "role": "w050",
-              "pattern_ref": "pattern:M26",
-              "needs": [
-                "review-decision"
-              ],
-              "action": "If locally accepted, acknowledge exact shipment scope revision r2. Proposed handoff excludes personnel and maintenance diagnostics. Otherwise leave pending until correction and explicit acceptance.",
-              "proof": "sales-and-administration/receipt-r2: simulation scope, revision, review and status; not native approval",
-              "scope": "batch-a/sales-and-administration"
+              "action": "Acknowledge revised commitment as conditional demo proposal; actual authorization/receipt unresolved.",
+              "proof": "One candidate B status; no dispatch.",
+              "scope": "plant-demo-a/sales-and-administration"
             }
           ],
           "interruption": {
-            "before": "review-decision",
-            "owner": "w060",
-            "condition": "batch A held; batch B independent; shift not reassigned before acceptance",
-            "recovery": "Hold shipment scope in the affected scope; request the owner check, correct with a successor version if needed, and require new review and acceptance. Other scopes remain unchanged.",
-            "proof": "sales-and-administration/exception: scope, prior/revised version, discrepancy, correction evidence and review status"
+            "before": "prepare",
+            "owner": "w076",
+            "condition": "Packing reference contains A or wrong B source version.",
+            "recovery": "Hold affected proposal, split scopes, verify exact quality and recipient before fresh acknowledgement.",
+            "proof": "No A entry in B proposal."
           }
         }
       ]
@@ -633,7 +701,7 @@
     {
       "id": "people-and-coverage",
       "title": "People and coverage",
-      "summary": "Independent work boundary for coverage acceptance. Review a fictional scoped change; private source content stays with its owner. Batch a held; batch b independent; shift not reassigned before acceptance.",
+      "summary": "Supervisor owns proposed coverage, incoming relief must accept exact scope; HR owns private accommodation information, payroll owns time records. No automatic reassignment or pay computation.",
       "facets": {
         "spheres": [
           "professional"
@@ -642,8 +710,8 @@
           "organization"
         ],
         "domains": [
-          "people-and-coverage",
-          "enterprise-factory"
+          "people-coverage",
+          "shift-coordination"
         ],
         "capabilities": [
           "coordinate",
@@ -666,6 +734,20 @@
           "workflow_refs": [
             "workflow:W058"
           ]
+        },
+        {
+          "id": "w056",
+          "title": "Human resources adviser",
+          "workflow_refs": [
+            "workflow:W056"
+          ]
+        },
+        {
+          "id": "w079",
+          "title": "Production machine operator",
+          "workflow_refs": [
+            "workflow:W079"
+          ]
         }
       ],
       "source_refs": [
@@ -674,33 +756,22 @@
         "world:fakeplant/fp-direction-management-hr",
         "workflow:W055",
         "workflow:W058",
-        "pattern:M03",
-        "pattern:M22",
-        "pattern:M38",
-        "pattern:M33",
-        "pattern:M26",
-        "pattern:M42",
-        "pattern:M39",
+        "workflow:W056",
+        "workflow:W079",
+        "pattern:M17",
         "pattern:M14",
-        "pattern:M58"
+        "pattern:M04",
+        "pattern:M13",
+        "pattern:M27",
+        "pattern:M22"
       ],
       "dossiers": [
         {
           "id": "work-record",
-          "title": "Coverage acceptance",
+          "title": "Coverage decision and acknowledgement",
           "classification": "fictional",
-          "scope": "batch-a/people-and-coverage",
-          "question": "What does the revision change in the coverage acceptance, who may accept its scoped outcome, and what remains private?",
-          "source_refs": [],
-          "freshness": "not_applicable",
-          "review_on": null
-        },
-        {
-          "id": "exception-review",
-          "title": "People and coverage: correction and exception record",
-          "classification": "fictional",
-          "scope": "batch-a/people-and-coverage",
-          "question": "What evidence permits recovery from this hold: batch A held; batch B independent; shift not reassigned before acceptance? Which prior version stays historical?",
+          "scope": "plant-demo-a/people-and-coverage; supervisor and nominated relief; payroll/HR separate",
+          "question": "Which exact shift and receiving role accepted, or who remains accountable if no valid receipt?",
           "source_refs": [],
           "freshness": "not_applicable",
           "review_on": null
@@ -709,72 +780,83 @@
       "scenarios": [
         {
           "id": "revision-rehearsal",
-          "title": "Review and revise coverage acceptance",
+          "title": "Resolve a fictional absence in the affected shift",
           "classification": "fictional_simulation",
-          "trigger": "Fictional revision notification: batch A fails review; replacement coverage candidate B.",
-          "outcome": "One candidate receipt for coverage acceptance revision r2 is accepted within batch-a/people-and-coverage after review or remains explicitly held. Revision r1 is historical; no native effect.",
+          "trigger": "Resolve a fictional absence in the affected shift. SHIFT-A/r1 remains assigned to outgoing role until RELIEF-B accepts r2.",
+          "outcome": "One accepted alternate shift proposal for SHIFT-A only, or outgoing remains accountable; no changed payroll or production clearance.",
           "steps": [
             {
-              "id": "scope-record",
-              "role": "w055",
-              "pattern_ref": "pattern:M03",
-              "needs": [],
-              "action": "Specify the coverage acceptance for batch-a, baseline revision r1, audience and accepting role. Require local owner mandate check.",
-              "proof": "people-and-coverage/scope-r1: artifact=coverage acceptance, owner-role=w055, audience=batch-a, revision=r1",
-              "scope": "batch-a/people-and-coverage"
-            },
-            {
-              "id": "review-source",
+              "id": "gap",
               "role": "w058",
-              "pattern_ref": "pattern:M38",
-              "needs": [
-                "scope-record"
-              ],
-              "action": "Compare candidate revision r2 (batch A fails review; replacement coverage candidate B) with the r1 scope and source identity; preserve unresolved uncertainties.",
-              "proof": "people-and-coverage/source-check-r2: scope match or hold; source version r2; reviewer=w058",
-              "scope": "batch-a/people-and-coverage"
+              "pattern_ref": "pattern:M17",
+              "needs": [],
+              "action": "Record fictional coverage gap and open administrative task for SHIFT-A.",
+              "proof": "SHIFT-A/r1 remains assigned.",
+              "scope": "plant-demo-a/people-and-coverage"
             },
             {
-              "id": "record-impact",
+              "id": "availability",
+              "role": "w056",
+              "pattern_ref": "pattern:M14",
+              "needs": [
+                "gap"
+              ],
+              "action": "Share only permitted availability category; no absence reason, pay or private accommodation note.",
+              "proof": "Minimal coverage proposal.",
+              "scope": "plant-demo-a/people-and-coverage"
+            },
+            {
+              "id": "time",
               "role": "w055",
+              "pattern_ref": "pattern:M04",
+              "needs": [
+                "gap"
+              ],
+              "action": "Independently identify original fictional roster/time record; do not alter payroll.",
+              "proof": "Time record r1 retained.",
+              "scope": "plant-demo-a/people-and-coverage"
+            },
+            {
+              "id": "offer",
+              "role": "w058",
+              "pattern_ref": "pattern:M13",
+              "needs": [
+                "availability",
+                "time"
+              ],
+              "action": "Propose alternate RELIEF-B for exact role, shift scope and revision; confirm local mandate and availability.",
+              "proof": "Offer SHIFT-A/r2; no reassignment yet.",
+              "scope": "plant-demo-a/people-and-coverage"
+            },
+            {
+              "id": "accept",
+              "role": "w058",
+              "pattern_ref": "pattern:M27",
+              "needs": [
+                "offer"
+              ],
+              "action": "Separate incoming relief supervisor instance explicitly accepts exact r2/remaining work/authority; actor instance differs from outgoing.",
+              "proof": "Acceptance RELIEF-B/r2 or refusal; outgoing accountability persists until accepted.",
+              "scope": "plant-demo-a/people-and-coverage"
+            },
+            {
+              "id": "reconcile",
+              "role": "w079",
               "pattern_ref": "pattern:M22",
               "needs": [
-                "scope-record"
+                "accept"
               ],
-              "action": "Record what changes in coverage acceptance and which other records it affects. Restrict personnel and maintenance diagnostics to the local record owner.",
-              "proof": "people-and-coverage/impact-r2: change, dependency impact, r1 history, restricted fields excluded from transfer",
-              "scope": "batch-a/people-and-coverage"
-            },
-            {
-              "id": "review-decision",
-              "role": "w058",
-              "pattern_ref": "pattern:M33",
-              "needs": [
-                "review-source",
-                "record-impact"
-              ],
-              "action": "Review the combined coverage acceptance evidence. If uncertainty persists, record the hold: batch A held; batch B independent; shift not reassigned before acceptance. Do not silently authorize.",
-              "proof": "people-and-coverage/review-r2: candidate accepted for scoped planning or held; reviewer role and reason",
-              "scope": "batch-a/people-and-coverage"
-            },
-            {
-              "id": "accept-receipt",
-              "role": "w055",
-              "pattern_ref": "pattern:M26",
-              "needs": [
-                "review-decision"
-              ],
-              "action": "If locally accepted, acknowledge exact coverage acceptance revision r2. Proposed handoff excludes personnel and maintenance diagnostics. Otherwise leave pending until correction and explicit acceptance.",
-              "proof": "people-and-coverage/receipt-r2: simulation scope, revision, review and status; not native approval",
-              "scope": "batch-a/people-and-coverage"
+              "action": "Record candidate handoff acknowledgement in production planning, not permission, actual assignment or batch release.",
+              "proof": "Coverage proposal accepted; both shipment dispositions unchanged.",
+              "scope": "plant-demo-a/people-and-coverage"
             }
           ],
           "interruption": {
-            "before": "review-decision",
+            "before": "accept",
             "owner": "w058",
-            "condition": "batch A held; batch B independent; shift not reassigned before acceptance",
-            "recovery": "Hold coverage acceptance in the affected scope; request the owner check, correct with a successor version if needed, and require new review and acceptance. Other scopes remain unchanged.",
-            "proof": "people-and-coverage/exception: scope, prior/revised version, discrepancy, correction evidence and review status"
+            "condition": "Relief refuses, wrong instance, scope or stale roster.",
+            "recovery": "Keep outgoing accountable; defer affected work; ask supervisor for a fresh permitted offer and explicit acceptance. Do not change pay or quality holds.",
+            "proof": "No reassignment until acceptance."
           }
         }
       ]
@@ -784,24 +866,34 @@
     {
       "id": "lean-starter",
       "title": "Lean starter — entry and review",
-      "summary": "Fictional local work composition; roles, owners and scope remain distinct; no access granted.",
+      "summary": "Small workshop: production, quality and shipping are distinct work boundaries; maintenance and relief proposals remain external unresolved references.",
       "worlds": [
         {
           "key": "production-operations",
           "model": "production-operations"
         },
         {
-          "key": "maintenance-coordination",
-          "model": "maintenance-coordination"
+          "key": "quality-review",
+          "model": "quality-review"
+        },
+        {
+          "key": "sales-and-administration",
+          "model": "sales-and-administration"
         }
       ],
       "default_world": "production-operations",
       "relations": [
         {
-          "from": "maintenance-coordination",
+          "type": "depends_on",
           "to": "production-operations",
-          "type": "references",
-          "purpose": "Maintenance coordination refers to a proposed version-pinned Production operations output after separate owner review; not a read grant."
+          "purpose": "Review requires exact production evidence; no access grant.",
+          "from": "quality-review"
+        },
+        {
+          "type": "depends_on",
+          "to": "quality-review",
+          "purpose": "Separate shipment proposal requires exact quality disposition.",
+          "from": "sales-and-administration"
         }
       ],
       "parameters": [
@@ -813,7 +905,7 @@
     {
       "id": "full-environment",
       "title": "Full multi-role environment",
-      "summary": "Fictional local work composition; roles, owners and scope remain distinct; no access granted.",
+      "summary": "One fictional factory, five distinct concerns with minimal documentary handoff references; no shared data authority.",
       "worlds": [
         {
           "key": "production-operations",
@@ -839,28 +931,28 @@
       "default_world": "production-operations",
       "relations": [
         {
-          "from": "maintenance-coordination",
+          "type": "depends_on",
           "to": "production-operations",
-          "type": "references",
-          "purpose": "Maintenance coordination refers to a proposed version-pinned Production operations output after separate owner review; not a read grant."
+          "purpose": "Review requires exact production evidence; no access grant.",
+          "from": "quality-review"
         },
         {
-          "from": "quality-review",
-          "to": "maintenance-coordination",
-          "type": "references",
-          "purpose": "Quality review refers to a proposed version-pinned Maintenance coordination output after separate owner review; not a read grant."
-        },
-        {
-          "from": "sales-and-administration",
+          "type": "depends_on",
           "to": "quality-review",
-          "type": "references",
-          "purpose": "Sales and administration refers to a proposed version-pinned Quality review output after separate owner review; not a read grant."
+          "purpose": "Separate shipment proposal requires exact quality disposition.",
+          "from": "sales-and-administration"
         },
         {
-          "from": "people-and-coverage",
-          "to": "sales-and-administration",
           "type": "references",
-          "purpose": "People and coverage refers to a proposed version-pinned Sales and administration output after separate owner review; not a read grant."
+          "to": "production-operations",
+          "purpose": "Documentary request reference; no machine operation.",
+          "from": "maintenance-coordination"
+        },
+        {
+          "type": "coordinates",
+          "to": "production-operations",
+          "purpose": "Coverage proposal accepted separately, never a quality release.",
+          "from": "people-and-coverage"
         }
       ],
       "parameters": [

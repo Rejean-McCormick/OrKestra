@@ -1,13 +1,11 @@
 # E026 — Candidate review
 
-- Pack SHA-256: f10d0ddfd0cede8c374d960133fa7539ad2be46dd7e18b798ba623dec1672b1d
-- Binding SHA-256: cc32d874f67c403ddbe6cc702a3f1901f01a78937d32758145b41aa55cd5d630
-- Model/scenario count: 4; dossier count: 5; recipes: 2; capability bindings: 13.
-- Source evidence: verified both frozen index pins, referenced workflow/World/pattern archive member hashes and listed catalogue owner archive/member hashes against the supplied SmartDump.
-- Scope/privacy: fictional items only; each model scoped record and multi-role decision DAG; no role-to-grant inference. Proposed cross-context receipts contain no private payload.
-- Rights/freshness: no reuse license or public validity inferred; no current-source verification. Native owner contracts and permissions unresolved, including role/frame mapping.
-- Executed checks: baseline schema and semantic pack check, exact binding pin validation, baseline composition preview, baseline two-scope assembly, required and optional unresolved paths, repeated assembly with reversed context ordering identical, no native effect/approval. Hashes and checks in validation.json.
-- Test environment: isolated E001–E040 stage with frozen planner/schemas/indexes. The original supplied baseline was also tested in an independent clean extraction: 42/42 Python unittest checks and 5/5 Node launchpad checks passed, without any contributed packs. Global combined tests are maintainer integration responsibility.
-- Limitations: rehearsal specifies design-time fixture cases, not executed role decisions, receipts, source refresh, withdrawals or actual authorization. Native owner behavior not tested. Actual mandates, source research, role/pattern applicability and frame reuse require human domain/owner review.
-- Gate: candidate local implementation and validation; not owner qualification or operational deployment.
-
+- Checkpoint pack SHA-256: f10d0ddfd0cede8c374d960133fa7539ad2be46dd7e18b798ba623dec1672b1d
+- Revised pack SHA-256: d7ee742100e5cef22ba666d47882001411605ce6622dc564f6ebf870234caa83
+- Binding SHA-256: 1ae69ee771eeaa58bf29ebdfe6e53dd79769c66e6503c7457cf8c3d2621a9975
+- 4 models, 4 distinct scenarios / 20 steps, 8 dossiers (4 public-source candidates), 2 recipes, 17 capability bindings.
+- Audit correction: initial scenarios were generic repetitions; school principal now accepts the education/access pilot, a librarian acknowledges source custody, and translation requires separately reviewed source/locale/recipient evidence. All role mandates are fixture analogies. No native owner is qualified.
+- Validation: 143 packs and overlays valid, 42/42 shared Python tests, 5/5 Node tests, 20/20 local decision-table cases, 401/401 upstream references and 55/55 ecosystem components. Deterministic preview and two assembly requests verified; no native effect, import or cross-scope access. 1769 unrelated checkpoint files byte-identical.
+- Source: authoritative public metadata reviewed 2026-12-24; all four source candidates reference_only and review_required. See source-review.md and owner-contracts.md.
+- Limits: replay uses explicit fixture booleans and receipt assertions, not actual access enforcement, native runs or automatic fidelity verification. Cross-scope publication, role/frame mapping, rights, local applicability, versioned interfaces and owner permissions unresolved. Independent bilingual reviewer and actual owner acceptance remain required.
+- Gate: candidate design only; changed bytes are not an admitted immutable release. Maintainer must review before installation/admission. No other assignments merged.

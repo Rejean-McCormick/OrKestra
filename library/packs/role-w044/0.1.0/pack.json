@@ -14,14 +14,16 @@
     "pattern:M23",
     "pattern:M42",
     "pattern:M32",
-    "pattern:M31"
+    "pattern:M31",
+    "workflow:W085",
+    "workflow:W076"
   ],
   "source_records": [],
   "models": [
     {
       "id": "capability",
       "title": "Shelf stocker capability: Six mugs hiding at the end of the aisle",
-      "summary": "Candidate local rehearsal boundary. The shelf stocker can see temporary displays that the permanent aisle map misses. A location change leaves the quantity on hand unchanged. Send any actual shortfall to inventory control for review.",
+      "summary": "Exact-item home/reserve/display counts, move slip and relocation revision, reconcile disjoint observations to unchanged owner-recorded quantity, save one location-only candidate record and verify independent lookup; escalate shortfall without adjustment.",
       "facets": {
         "spheres": [
           "professional",
@@ -32,7 +34,9 @@
           "team"
         ],
         "domains": [
-          "retail-hospitality"
+          "retail-hospitality",
+          "inventory",
+          "logistics"
         ],
         "capabilities": [
           "coordinate",
@@ -53,14 +57,16 @@
           "id": "display-coordinator",
           "title": "Display coordinator",
           "workflow_refs": [
-            "workflow:W044"
+            "workflow:W044",
+            "workflow:W085"
           ]
         },
         {
           "id": "stockroom-clerk",
           "title": "Stockroom clerk",
           "workflow_refs": [
-            "workflow:W044"
+            "workflow:W044",
+            "workflow:W076"
           ]
         }
       ],
@@ -72,15 +78,17 @@
         "pattern:M23",
         "pattern:M42",
         "pattern:M32",
-        "pattern:M31"
+        "pattern:M31",
+        "workflow:W085",
+        "workflow:W076"
       ],
       "dossiers": [
         {
           "id": "intake",
-          "title": "Intake and context",
+          "title": "Home shelf and expected quantity",
           "classification": "fictional",
-          "scope": "Original scenario only",
-          "question": "The stock screen shows six speckled mugs in aisle four. The shelf is bare.",
+          "scope": "Store/collection-specific item record only; no cross-organization data.",
+          "question": "Is the shelf observation for the exact item and recorded home location? An empty facing is not evidence that stock is lost.",
           "source_refs": [
             "workflow:W044"
           ],
@@ -89,24 +97,27 @@
         },
         {
           "id": "review",
-          "title": "Exception evidence",
+          "title": "Move slip, reserve and display counts",
           "classification": "fictional",
-          "scope": "Affected checkpoint only",
-          "question": "The display moved again — which reviewed evidence resolves this?",
+          "scope": "Owner-scoped physical count evidence, independent reserve count, move history.",
+          "question": "Is the move slip for this SKU, destination, date and count? Are observed home/reserve/display units disjoint, current and reconciled? Missing evidence is not contradiction.",
           "source_refs": [
-            "workflow:W044"
+            "workflow:W044",
+            "workflow:W085",
+            "workflow:W076"
           ],
           "freshness": "not_applicable",
           "review_on": null
         },
         {
           "id": "revision",
-          "title": "Correction candidate",
+          "title": "Location-only update versus count discrepancy",
           "classification": "fictional",
-          "scope": "Separate correction scenario",
-          "question": "The display shifts again mid-check; retain counts but mark the location uncertain.",
+          "scope": "Location record and independent inventory review boundary.",
+          "question": "After relocation, is there current observed count at the new display and zero at old display? Does observed total equal recorded quantity? If not, route shortfall to inventory control and do not adjust stock.",
           "source_refs": [
-            "workflow:W044"
+            "workflow:W044",
+            "workflow:W076"
           ],
           "freshness": "not_applicable",
           "review_on": null
@@ -117,8 +128,8 @@
           "id": "original",
           "title": "Six mugs hiding at the end of the aisle",
           "classification": "fictional_simulation",
-          "trigger": "Fictional source-pattern rehearsal: The stock screen shows six speckled mugs in aisle four. The shelf is bare.",
-          "outcome": "Expected fictional finish: A second stocker can locate all six mugs and the inventory still totals six. Measurement: Time from opening the item record to finding the mugs on display.",
+          "trigger": "Fictional: The stock screen shows six speckled mugs in aisle four. The shelf is bare.",
+          "outcome": "Fictional expected result: all 6 display units located independently, unchanged recorded total 6, lookup 3 minutes.",
           "steps": [
             {
               "id": "step-01",
@@ -127,7 +138,7 @@
               "needs": [],
               "action": "Fictional checkpoint: Scan the shelf tag and record the empty facing for the speckled mug.",
               "proof": "Candidate evidence: Zero mugs at the tagged shelf position",
-              "scope": "original-private-context"
+              "scope": "speckle-store-shelf"
             },
             {
               "id": "step-02",
@@ -138,7 +149,7 @@
               ],
               "action": "Fictional checkpoint: Find the move slip for the weekend display near the tills.",
               "proof": "Candidate evidence: Slip showing six mugs moved from aisle four",
-              "scope": "original-private-context"
+              "scope": "speckle-store-display"
             },
             {
               "id": "step-03",
@@ -149,7 +160,7 @@
               ],
               "action": "Fictional checkpoint: Check reserve bins for the same mug code and record the count.",
               "proof": "Candidate evidence: Zero matching mugs in reserve",
-              "scope": "original-private-context"
+              "scope": "speckle-store-reserve"
             },
             {
               "id": "step-04",
@@ -161,7 +172,7 @@
               ],
               "action": "Fictional checkpoint: Count the display and reconcile shelf, reserve and display totals with the slip.",
               "proof": "Candidate evidence: Six on display and six in total",
-              "scope": "original-private-context"
+              "scope": "speckle-store-shelf"
             },
             {
               "id": "step-05",
@@ -172,7 +183,7 @@
               ],
               "action": "Fictional checkpoint: Add the display location and its removal date while retaining the home shelf.",
               "proof": "Candidate evidence: One stock record with two named locations",
-              "scope": "original-private-context"
+              "scope": "speckle-store-inventory-record"
             },
             {
               "id": "step-06",
@@ -183,7 +194,7 @@
               ],
               "action": "Fictional checkpoint: Start from the corrected record and find the six mugs without asking for directions.",
               "proof": "Candidate evidence: Timed lookup ending at the correct display",
-              "scope": "original-private-context"
+              "scope": "speckle-store-reserve"
             }
           ],
           "interruption": {
@@ -196,19 +207,19 @@
         },
         {
           "id": "transfer",
-          "title": "Transfer to library exhibition storeroom",
+          "title": "Community craft library teaching kits",
           "classification": "fictional_simulation",
-          "trigger": "A group of display objects moved from a shelf; reconcile recorded and observed location.",
-          "outcome": "A reviewed local candidate addresses this trigger with an equivalent evidence route. Measurement: elapsed minutes from alternative report to reviewed candidate; original measure remains Time from opening the item record to finding the mugs on display.",
+          "trigger": "Fictional: A volunteer-run craft library lists ten teaching kits; eight were moved from the home shelf to a demonstration table and two remain in reserve. The table shifts to reception before the record can be updated.",
+          "outcome": "Fictional expected result: all 8 display units located independently, unchanged recorded total 10, lookup 4 minutes.",
           "steps": [
             {
               "id": "step-01",
               "role": "shelf-stocker",
               "pattern_ref": "pattern:M17",
               "needs": [],
-              "action": "Apply the analogous checkpoint in library exhibition storeroom: Scan the shelf tag and record the empty facing for the speckled mug.",
-              "proof": "Candidate evidence: Zero mugs at the tagged shelf position",
-              "scope": "alternate-private-context"
+              "action": "Check exact Weaving kit SKU at its home shelf and record the empty location.",
+              "proof": "Exact-item empty shelf observation",
+              "scope": "craft-library-shelf"
             },
             {
               "id": "step-02",
@@ -217,9 +228,9 @@
               "needs": [
                 "step-01"
               ],
-              "action": "Apply the analogous checkpoint in library exhibition storeroom: Find the move slip for the weekend display near the tills.",
-              "proof": "Candidate evidence: Slip showing six mugs moved from aisle four",
-              "scope": "alternate-private-context"
+              "action": "Review the dated move slip with exact SKU, count, source, destination and removal date.",
+              "proof": "Dated source/destination move slip",
+              "scope": "craft-library-display"
             },
             {
               "id": "step-03",
@@ -228,9 +239,9 @@
               "needs": [
                 "step-01"
               ],
-              "action": "Apply the analogous checkpoint in library exhibition storeroom: Check reserve bins for the same mug code and record the count.",
-              "proof": "Candidate evidence: Zero matching mugs in reserve",
-              "scope": "alternate-private-context"
+              "action": "Count exact matching reserve units separately; preserve independent evidence.",
+              "proof": "Independent matching reserve count",
+              "scope": "craft-library-reserve"
             },
             {
               "id": "step-04",
@@ -240,9 +251,9 @@
                 "step-02",
                 "step-03"
               ],
-              "action": "Apply the analogous checkpoint in library exhibition storeroom: Count the display and reconcile shelf, reserve and display totals with the slip.",
-              "proof": "Candidate evidence: Six on display and six in total",
-              "scope": "alternate-private-context"
+              "action": "Reconcile disjoint home, reserve and display unit refs to recorded quantity without adjusting it.",
+              "proof": "Disjoint item-location count and reconciliation",
+              "scope": "craft-library-shelf"
             },
             {
               "id": "step-05",
@@ -251,9 +262,9 @@
               "needs": [
                 "step-04"
               ],
-              "action": "Apply the analogous checkpoint in library exhibition storeroom: Add the display location and its removal date while retaining the home shelf. Adapt the source item to the alternative trigger.",
-              "proof": "Candidate evidence: One stock record with two named locations; explicit item and revision match required.",
-              "scope": "alternate-private-context"
+              "action": "Only on current reconciled evidence, propose a location-only update retaining home and existing reserve; if actual shortfall, route for owner review and keep save pending.",
+              "proof": "One unchanged-quantity candidate location record, or blocked awaiting actual shortfall review",
+              "scope": "craft-library-inventory-record"
             },
             {
               "id": "step-06",
@@ -262,34 +273,34 @@
               "needs": [
                 "step-05"
               ],
-              "action": "Apply the analogous checkpoint in library exhibition storeroom: Start from the corrected record and find the six mugs without asking for directions.",
-              "proof": "Candidate evidence: Timed lookup ending at the correct display",
-              "scope": "alternate-private-context"
+              "action": "Independent clerk opens the corrected record and locates display units without directions; no successful lookup if unresolved.",
+              "proof": "Timed matching lookup of current record and display, or no receipt while blocked",
+              "scope": "craft-library-reserve"
             }
           ],
           "interruption": {
             "before": "step-05",
             "owner": "shelf-stocker",
-            "condition": "The alternative record is not yet attributable to the correct item and revision. A group of display objects moved from a shelf; reconcile recorded and observed location.",
-            "recovery": "Adapt the source exception review to the alternate item: Recount at the new location and replace the stale location note before saving. Require a locally reviewed evidence reference, never an actual owner approval.",
-            "proof": "Alternate context review note identifying item, scope and version; Current display and latest count time is the source analogy."
+            "condition": "A workshop ends and the demonstration table moves to reception while the count is being reviewed.",
+            "recovery": "Recount old and new display locations against the current move; retain home/reserve evidence. If observed total is short, defer save and request inventory control review; never change recorded stock quantity.",
+            "proof": "Current display count timestamp and move revision; actual shortfall review proposal if unresolved."
           }
         },
         {
           "id": "correction",
-          "title": "Correction and evidence withdrawal",
+          "title": "Shortfall after a second display move",
           "classification": "fictional_simulation",
-          "trigger": "The display shifts again mid-check; retain counts but mark the location uncertain.",
-          "outcome": "Affected candidate remains held until the revised evidence is verified. Unaffected completed checkpoints are retained. Measure: blocked decisions before/after review and time to revised evidence; source: Time from opening the item record to finding the mugs on display.",
+          "trigger": "Fictional: A cooperative lists six mugs. Initial display count agrees, but a second move leaves only five at the new display; a checked empty reserve and empty old display cannot account for the missing unit.",
+          "outcome": "Fictional expected result: observed five versus six recorded; actual shortfall candidate routed to inventory control for pending review, no location save or count adjustment, no successful lookup measure.",
           "steps": [
             {
               "id": "step-01",
               "role": "shelf-stocker",
               "pattern_ref": "pattern:M17",
               "needs": [],
-              "action": "Re-review only the affected checkpoint: Scan the shelf tag and record the empty facing for the speckled mug.",
-              "proof": "Candidate evidence: Zero mugs at the tagged shelf position",
-              "scope": "correction-private-context"
+              "action": "Check exact Glazed mug SKU at its home shelf and record the empty location.",
+              "proof": "Exact-item empty shelf observation",
+              "scope": "market-coop-shelf"
             },
             {
               "id": "step-02",
@@ -298,9 +309,9 @@
               "needs": [
                 "step-01"
               ],
-              "action": "Re-review only the affected checkpoint: Find the move slip for the weekend display near the tills.",
-              "proof": "Candidate evidence: Slip showing six mugs moved from aisle four",
-              "scope": "correction-private-context"
+              "action": "Review the dated move slip with exact SKU, count, source, destination and removal date.",
+              "proof": "Dated source/destination move slip",
+              "scope": "market-coop-display"
             },
             {
               "id": "step-03",
@@ -309,9 +320,9 @@
               "needs": [
                 "step-01"
               ],
-              "action": "Re-review only the affected checkpoint: Check reserve bins for the same mug code and record the count.",
-              "proof": "Candidate evidence: Zero matching mugs in reserve",
-              "scope": "correction-private-context"
+              "action": "Count exact matching reserve units separately; preserve independent evidence.",
+              "proof": "Independent matching reserve count",
+              "scope": "market-coop-reserve"
             },
             {
               "id": "step-04",
@@ -321,9 +332,9 @@
                 "step-02",
                 "step-03"
               ],
-              "action": "Re-review only the affected checkpoint: Count the display and reconcile shelf, reserve and display totals with the slip.",
-              "proof": "Candidate evidence: Six on display and six in total",
-              "scope": "correction-private-context"
+              "action": "Reconcile disjoint home, reserve and display unit refs to recorded quantity without adjusting it.",
+              "proof": "Disjoint item-location count and reconciliation",
+              "scope": "market-coop-shelf"
             },
             {
               "id": "step-05",
@@ -332,9 +343,9 @@
               "needs": [
                 "step-04"
               ],
-              "action": "Re-review only the affected checkpoint: Add the display location and its removal date while retaining the home shelf. Verify revised evidence before proposing the next action.",
-              "proof": "Candidate evidence: One stock record with two named locations; explicit item and revision match required.",
-              "scope": "correction-private-context"
+              "action": "Only on current reconciled evidence, propose a location-only update retaining home and existing reserve; if actual shortfall, route for owner review and keep save pending.",
+              "proof": "One unchanged-quantity candidate location record, or blocked awaiting actual shortfall review",
+              "scope": "market-coop-inventory-record"
             },
             {
               "id": "step-06",
@@ -343,17 +354,127 @@
               "needs": [
                 "step-05"
               ],
-              "action": "Re-review only the affected checkpoint: Start from the corrected record and find the six mugs without asking for directions.",
-              "proof": "Candidate evidence: Timed lookup ending at the correct display",
-              "scope": "correction-private-context"
+              "action": "Independent clerk opens the corrected record and locates display units without directions; no successful lookup if unresolved.",
+              "proof": "Timed matching lookup of current record and display, or no receipt while blocked",
+              "scope": "market-coop-reserve"
             }
           ],
           "interruption": {
             "before": "step-05",
             "owner": "shelf-stocker",
-            "condition": "The display shifts again mid-check; retain counts but mark the location uncertain.",
-            "recovery": "Do not use withdrawn or ambiguous material; preserve permitted history and seek a current, correctly scoped owner-review proposal. Source analogue: Recount at the new location and replace the stale location note before saving.",
-            "proof": "Fictional replacement evidence token, source version and review note; original evidence type: Current display and latest count time"
+            "condition": "The display moves again and the new count is five rather than six; no verified explanation of the shortfall.",
+            "recovery": "Recount old and new display locations against the current move; retain home/reserve evidence. If observed total is short, defer save and request inventory control review; never change recorded stock quantity.",
+            "proof": "Current display count timestamp and move revision; actual shortfall review proposal if unresolved."
+          }
+        }
+      ]
+    },
+    {
+      "id": "inventory-review",
+      "title": "Scoped stock-count and location review",
+      "summary": "Verify move revision, disjoint observed count and unchanged owner quantity; route true shortfall to inventory control for separate owner review; no quantity write or duplicate inventory service.",
+      "facets": {
+        "spheres": [
+          "professional",
+          "associative"
+        ],
+        "scales": [
+          "team",
+          "organization"
+        ],
+        "domains": [
+          "inventory",
+          "logistics"
+        ],
+        "capabilities": [
+          "verify",
+          "correct",
+          "coordinate"
+        ]
+      },
+      "roles": [
+        {
+          "id": "shelf-stocker",
+          "title": "Shelf stocker",
+          "workflow_refs": [
+            "workflow:W044"
+          ]
+        },
+        {
+          "id": "display-coordinator",
+          "title": "Display coordinator",
+          "workflow_refs": [
+            "workflow:W044",
+            "workflow:W085"
+          ]
+        },
+        {
+          "id": "stockroom-clerk",
+          "title": "Stockroom clerk",
+          "workflow_refs": [
+            "workflow:W044",
+            "workflow:W076"
+          ]
+        }
+      ],
+      "source_refs": [
+        "workflow:W044",
+        "workflow:W076",
+        "workflow:W085",
+        "pattern:M23",
+        "pattern:M31",
+        "pattern:M42"
+      ],
+      "dossiers": [
+        {
+          "id": "shortfall-review",
+          "title": "Latest movement and unresolved shortage",
+          "classification": "fictional",
+          "scope": "Inventory control review only; no display/customer projection of discrepancy or internal counts.",
+          "question": "Is there a location-only move with equal counts, or an actual observed shortfall to escalate? Is a new count current and non-duplicated?",
+          "source_refs": [
+            "workflow:W044",
+            "workflow:W076"
+          ],
+          "freshness": "not_applicable",
+          "review_on": null
+        }
+      ],
+      "scenarios": [
+        {
+          "id": "count-review",
+          "title": "Latest display evidence and shortage review",
+          "classification": "fictional_simulation",
+          "trigger": "An apparent relocation resolves initially, but a second move reveals five mugs rather than six in the recorded quantity.",
+          "outcome": "Record a fictional pending review proposal for inventory control; location save remains blocked, quantity unchanged, no successful timed lookup claimed.",
+          "steps": [
+            {
+              "id": "review-count",
+              "role": "shelf-stocker",
+              "pattern_ref": "pattern:M23",
+              "needs": [],
+              "action": "Reconcile disjoint current home/reserve/display observations against unchanged quantity.",
+              "proof": "Actual observed total and record revision",
+              "scope": "inventory-review"
+            },
+            {
+              "id": "review-handoff",
+              "role": "shelf-stocker",
+              "pattern_ref": "pattern:M42",
+              "needs": [
+                "review-count"
+              ],
+              "action": "If shortfall, route evidence to inventory control without saving or adjusting quantity; otherwise propose location-only metadata update.",
+              "proof": "Pending owner review reference or unchanged-quantity location proposal",
+              "scope": "inventory-review"
+            }
+          ],
+          "interruption": {
+            "before": "review-handoff",
+            "owner": "shelf-stocker",
+            "condition": "Move happened after first count; current location and quantity evidence is stale.",
+            "recovery": "Recount new and old positions; preserve independent reserve evidence, distinguish actual shortage and hold any save.",
+            "proof": "Current move and observation timestamps, pending inventory-control review if discrepancy"
           }
         }
       ]
@@ -380,8 +501,8 @@
     },
     {
       "id": "review-context",
-      "title": "Laboratory and separate review context",
-      "summary": "Independent local contexts with no native grant or shared private state.",
+      "title": "Shelf search with separate inventory review context",
+      "summary": "Fuller design: locator plus separate inventory review boundary, owner-filtered exact-item evidence references, no stock ledger mutation.",
       "worlds": [
         {
           "key": "lab",
@@ -389,16 +510,16 @@
         },
         {
           "key": "review",
-          "model": "capability"
+          "model": "inventory-review"
         }
       ],
       "default_world": "lab",
       "relations": [
         {
-          "from": "review",
-          "to": "lab",
+          "from": "lab",
+          "to": "review",
           "type": "references",
-          "purpose": "Review may consume an owner-authorized publication receipt only; no private source access."
+          "purpose": "Candidate versioned location/count evidence or pending shortfall review receipt; no shared stock records or access grant."
         }
       ],
       "parameters": [

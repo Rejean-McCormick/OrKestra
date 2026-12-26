@@ -1,20 +1,14 @@
 {
-  "classification": "fictional_simulation",
-  "assignment": "R026",
-  "workflow_ref": "workflow:W026",
-  "workflow_sha256": "44d0185454be3db9d03e3db9e4068cb676baeebb21a81a2dda4025cb7089d916",
-  "source_frame": {
-    "id": "horaires-contradictoires",
-    "evidence_locator": "docs/banque-worlds/INDEX_TRAMES_EXISTANTES.md",
-    "relationship": "candidate analogy only"
-  },
+  "classification": "fictional_administrative_booking_change_only",
+  "native_effect": false,
+  "measure": "Count returns to the full appointment list after the clerk identifies the right booking.",
   "decision_mapping": [
     {
       "native_decision": "D01",
       "local_step": "step-01",
       "pattern": "M01",
       "actor": "Medical receptionist",
-      "scope_place_reference": "Orgo · Reception → Change requests",
+      "station": "Orgo · Reception → Change requests",
       "source_guard": false,
       "needs": []
     },
@@ -23,7 +17,7 @@
       "local_step": "step-02",
       "pattern": "M04",
       "actor": "Medical receptionist",
-      "scope_place_reference": "HospitalOps · Appointments → A46",
+      "station": "HospitalOps · Appointments → A46",
       "source_guard": true,
       "needs": [
         "step-01"
@@ -34,7 +28,7 @@
       "local_step": "step-03",
       "pattern": "M10",
       "actor": "Scheduling clerk",
-      "scope_place_reference": "HospitalOps · A46 → Afternoon slots",
+      "station": "HospitalOps · A46 → Afternoon slots",
       "source_guard": false,
       "needs": [
         "step-02"
@@ -45,7 +39,7 @@
       "local_step": "step-04",
       "pattern": "M07",
       "actor": "Caller",
-      "scope_place_reference": "Kor · My bookings → A46 offer",
+      "station": "Kor · My bookings → A46 offer",
       "source_guard": true,
       "needs": [
         "step-03"
@@ -56,7 +50,7 @@
       "local_step": "step-05",
       "pattern": "M42",
       "actor": "Medical receptionist",
-      "scope_place_reference": "HospitalOps · A46 → Calendar update",
+      "station": "HospitalOps · A46 → Calendar update",
       "source_guard": false,
       "needs": [
         "step-04"
@@ -67,7 +61,7 @@
       "local_step": "step-06",
       "pattern": "M32",
       "actor": "Scheduling clerk",
-      "scope_place_reference": "HospitalOps · Change log → A46",
+      "station": "HospitalOps · Change log → A46",
       "source_guard": true,
       "needs": [
         "step-05"
@@ -75,119 +69,145 @@
     }
   ],
   "source_exception": {
-    "before": "step-03",
-    "native_before": "D03",
+    "before": "D03",
     "pattern": "M13",
-    "owner": "scheduling-clerk",
-    "condition": "The afternoon spans two sites",
+    "actor": "Scheduling clerk",
+    "station": "HospitalOps · Site list → Afternoon slots",
+    "action": "Check the requested site against the building code on the proposed opening.",
     "recovery": "Release the wrong-site hold and find an opening at the requested site.",
     "proof": "Proposed slot and original booking share a site code"
   },
-  "success_measure": "Count returns to the full appointment list after the clerk identifies the right booking.",
-  "privacy_boundary": "Use invented booking codes and dates. Keep the other person’s name and time out of the caller’s view.",
-  "initial": {
-    "scope": "fiction-a",
-    "completed": [],
-    "native_effect": false
-  },
-  "projection": {
-    "private": {
-      "source_note": "SYNTHETIC-PRIVATE-W026",
-      "restricted_receipt": "SYNTHETIC-OWNER-REVIEW-ONLY"
-    },
-    "allowed_candidate_fields": [
-      "case_ref",
-      "review_status"
-    ],
-    "candidate": {
-      "case_ref": "FICTION-W026",
-      "review_status": "candidate only"
-    },
-    "public_release_authorized": false
-  },
   "scenarios": [
     {
-      "scenario": "original",
-      "trigger": "Fictional source-pattern rehearsal: A caller wants to move a morning appointment. Two people with the same surname have bookings ten minutes apart.",
-      "outcome": "Expected fictional finish: The caller confirms the new appointment and a second check shows the neighbouring booking is unchanged. Measurement: Count returns to the full appointment list after the clerk identifies the right booking.",
-      "evidence": {
-        "step-01": {
-          "token": "FIXTURE-W026-original-step-01",
-          "scope": "fiction-a",
-          "version": "fixture-v1",
-          "claim": "Candidate evidence: One change request quoting booking A46",
-          "guard_reviewed": true,
-          "fictional": true
-        },
-        "step-02": {
-          "token": "FIXTURE-W026-original-step-02",
-          "scope": "fiction-a",
-          "version": "fixture-v1",
-          "claim": "Candidate evidence: One matching appointment with its original slot",
-          "guard_reviewed": true,
-          "fictional": true
-        },
-        "step-03": {
-          "token": "FIXTURE-W026-original-step-03",
-          "scope": "fiction-a",
-          "version": "fixture-v1",
-          "claim": "Candidate evidence: Temporary hold linked only to A46",
-          "guard_reviewed": true,
-          "fictional": true
-        },
-        "step-04": {
-          "token": "FIXTURE-W026-original-step-04",
-          "scope": "fiction-a",
-          "version": "fixture-v1",
-          "claim": "Candidate evidence: Accepted afternoon offer for A46",
-          "guard_reviewed": true,
-          "fictional": true
-        },
-        "step-05": {
-          "token": "FIXTURE-W026-original-step-05",
-          "scope": "fiction-a",
-          "version": "fixture-v1",
-          "claim": "Candidate evidence: Updated A46 receipt with the former slot released",
-          "guard_reviewed": true,
-          "fictional": true
-        },
-        "step-06": {
-          "token": "FIXTURE-W026-original-step-06",
-          "scope": "fiction-a",
-          "version": "fixture-v1",
-          "claim": "Candidate evidence: Only A46 changed and its receipt matches the agreed slot",
-          "guard_reviewed": true,
-          "fictional": true
-        }
+      "id": "original",
+      "scope": "fiction-reception-a",
+      "case_ref": "A46",
+      "principals": {
+        "scheduling-clerk": "fiction-reception-a:scheduling-clerk",
+        "medical-receptionist": "fiction-reception-a:medical-receptionist",
+        "caller": "fiction-reception-a:caller"
       },
+      "initial": {
+        "target": {
+          "path": "fixtures/original-original-target.json",
+          "sha256": "36d792642539e911313662774944f239f2e8cb500722e5f4809642648c4b2e93"
+        },
+        "neighbor": {
+          "path": "fixtures/original-original-neighbor.json",
+          "sha256": "9a8ad8c084425e3ce728c0ec300dd3c3cd6ea8616c7317642acf23c042b160b3"
+        },
+        "requested_site": "MOCK-SITE-A",
+        "original_date": "2030-04-12",
+        "completed": [],
+        "native_effect": false
+      },
+      "view_trace": {
+        "path": "fixtures/original-view-trace.json",
+        "sha256": "d87ceb257621377ad75afed8a8be3686eb5dd6ed6051696f45fb73b1dc7dbca1"
+      },
+      "evidence": [
+        {
+          "step": "step-01",
+          "role": "medical-receptionist",
+          "principal": "fiction-reception-a:medical-receptionist",
+          "artifact": {
+            "path": "fixtures/original-change-request.json",
+            "sha256": "204c4e35ca3b43de48b3b24f382c0f7b2647b3e01eecfe694688ddf3540b5163"
+          },
+          "scope": "fiction-reception-a",
+          "source_guard": false
+        },
+        {
+          "step": "step-02",
+          "role": "medical-receptionist",
+          "principal": "fiction-reception-a:medical-receptionist",
+          "artifact": {
+            "path": "fixtures/original-selection.json",
+            "sha256": "63bc1c5a15c18a84ddc23a206d9ac1f2817b62005dce61551d011a3318428b3d"
+          },
+          "scope": "fiction-reception-a",
+          "source_guard": true
+        },
+        {
+          "step": "step-03",
+          "role": "scheduling-clerk",
+          "principal": "fiction-reception-a:scheduling-clerk",
+          "artifact": {
+            "path": "fixtures/original-hold-current.json",
+            "sha256": "8f7960a6e3d9c11cbf4f440e17058290f3e6f5395183f9f083818f53eaa25139"
+          },
+          "scope": "fiction-reception-a",
+          "source_guard": false
+        },
+        {
+          "step": "step-04",
+          "role": "caller",
+          "principal": "fiction-reception-a:caller",
+          "artifact": {
+            "path": "fixtures/original-response-current.json",
+            "sha256": "b02d3e670b5af361f132ad4f364fa60405184b17d1eaee5238506e630bf24e29"
+          },
+          "scope": "fiction-reception-a",
+          "source_guard": true
+        },
+        {
+          "step": "step-05",
+          "role": "medical-receptionist",
+          "principal": "fiction-reception-a:medical-receptionist",
+          "artifact": {
+            "path": "fixtures/original-change-receipt.json",
+            "sha256": "5098e4ada84ae6f3f89e1974d59574974d67ce4740b2185542543730d000b4f3"
+          },
+          "scope": "fiction-reception-a",
+          "source_guard": false
+        },
+        {
+          "step": "step-06",
+          "role": "scheduling-clerk",
+          "principal": "fiction-reception-a:scheduling-clerk",
+          "artifact": {
+            "path": "fixtures/original-adjacent-check.json",
+            "sha256": "608a878d2e5fec91dc105aafac34a9cde9f36f46fbf9c36e4de0c0bbf694322b"
+          },
+          "scope": "fiction-reception-a",
+          "source_guard": true
+        }
+      ],
       "interruption": {
+        "kind": "wrong-site",
         "before": "step-03",
         "owner": "scheduling-clerk",
-        "condition": "The afternoon spans two sites",
-        "recovery": "Release the wrong-site hold and find an opening at the requested site.",
-        "proof": "Proposed slot and original booking share a site code",
-        "recovery_evidence": {
-          "token": "FIXTURE-W026-original-RECOVERY",
-          "scope": "fiction-a",
-          "version": "fixture-v2",
-          "claim": "Proposed slot and original booking share a site code",
-          "reviewed": true,
-          "fictional": true
-        }
-      },
-      "expected_before_recovery": {
+        "condition": "Afternoon search spans two sites; proposed temporary hold is at the wrong site.",
+        "prior_hold": {
+          "path": "fixtures/original-hold-initial.json",
+          "sha256": "b176371ab351f07131665f03347b449c6e4b1e9ff1ae942647291ebf08d491d6"
+        },
+        "rejected_artifact": {
+          "path": "fixtures/original-hold-initial.json",
+          "sha256": "b176371ab351f07131665f03347b449c6e4b1e9ff1ae942647291ebf08d491d6"
+        },
+        "release": {
+          "path": "fixtures/original-hold-release.json",
+          "sha256": "9aae54fc0c00e856ed4fa37b9a5f5712bf9b4065d816cee2b5a3f11878f46903"
+        },
+        "recovery_artifact": {
+          "path": "fixtures/original-hold-current.json",
+          "sha256": "8f7960a6e3d9c11cbf4f440e17058290f3e6f5395183f9f083818f53eaa25139"
+        },
+        "retained": [
+          "step-01",
+          "step-02"
+        ],
+        "invalidated": [],
         "blocked": [
           "step-03",
           "step-04",
           "step-05",
           "step-06"
         ],
-        "retained": [
-          "step-01",
-          "step-02"
-        ]
+        "recovery": "Release the exact wrong-site hold without touching original or adjacent reservation; obtain new hold linked to A46 at requested/original site. Preserve exact selection."
       },
-      "expected_after_recovery": {
+      "expected": {
         "completed": [
           "step-01",
           "step-02",
@@ -196,97 +216,151 @@
           "step-05",
           "step-06"
         ],
+        "full_list_returns_after_identification": 0,
+        "neighbor_unchanged": true,
+        "original_slot_released_only_after_acceptance": true,
+        "caller_view": {
+          "booking_code": "A46",
+          "date": "2030-04-12",
+          "site": "MOCK-SITE-A",
+          "time": "15:00",
+          "status": "confirmed"
+        },
+        "foreign_or_public_view": {},
         "native_effect": false
-      },
-      "expected_negative_cases": [
-        "wrong_scope",
-        "missing_guard_evidence",
-        "missing_recovery",
-        "stale_version"
-      ]
+      }
     },
     {
-      "scenario": "transfer",
-      "trigger": "Two placeholder bookings share a surname; match a booking token before proposing a move.",
-      "outcome": "A reviewed local candidate addresses this trigger with an equivalent evidence route. Measurement: elapsed minutes from alternative report to reviewed candidate; original measure remains Count returns to the full appointment list after the clerk identifies the right booking.",
-      "evidence": {
-        "step-01": {
-          "token": "FIXTURE-W026-transfer-step-01",
-          "scope": "fiction-a",
-          "version": "fixture-v1",
-          "claim": "Candidate evidence: One change request quoting booking A46",
-          "guard_reviewed": true,
-          "fictional": true
-        },
-        "step-02": {
-          "token": "FIXTURE-W026-transfer-step-02",
-          "scope": "fiction-a",
-          "version": "fixture-v1",
-          "claim": "Candidate evidence: One matching appointment with its original slot",
-          "guard_reviewed": true,
-          "fictional": true
-        },
-        "step-03": {
-          "token": "FIXTURE-W026-transfer-step-03",
-          "scope": "fiction-a",
-          "version": "fixture-v1",
-          "claim": "Candidate evidence: Temporary hold linked only to A46; explicit item and revision match required.",
-          "guard_reviewed": true,
-          "fictional": true
-        },
-        "step-04": {
-          "token": "FIXTURE-W026-transfer-step-04",
-          "scope": "fiction-a",
-          "version": "fixture-v1",
-          "claim": "Candidate evidence: Accepted afternoon offer for A46",
-          "guard_reviewed": true,
-          "fictional": true
-        },
-        "step-05": {
-          "token": "FIXTURE-W026-transfer-step-05",
-          "scope": "fiction-a",
-          "version": "fixture-v1",
-          "claim": "Candidate evidence: Updated A46 receipt with the former slot released",
-          "guard_reviewed": true,
-          "fictional": true
-        },
-        "step-06": {
-          "token": "FIXTURE-W026-transfer-step-06",
-          "scope": "fiction-a",
-          "version": "fixture-v1",
-          "claim": "Candidate evidence: Only A46 changed and its receipt matches the agreed slot",
-          "guard_reviewed": true,
-          "fictional": true
-        }
+      "id": "alternative-context",
+      "scope": "fiction-learning-b",
+      "case_ref": "T21",
+      "principals": {
+        "scheduling-clerk": "fiction-learning-b:scheduling-clerk",
+        "medical-receptionist": "fiction-learning-b:medical-receptionist",
+        "caller": "fiction-learning-b:caller"
       },
+      "initial": {
+        "target": {
+          "path": "fixtures/alternative-context-original-target.json",
+          "sha256": "b1b66e3a0c2163a870b61b150e985d61a67823b44678cfa242dc22164d509dc6"
+        },
+        "neighbor": {
+          "path": "fixtures/alternative-context-original-neighbor.json",
+          "sha256": "a06a5be4115b8f9b18520a443161ee8edafaa2d4557bd15651f99ce7701b6fbe"
+        },
+        "requested_site": "MOCK-LEARNING-DESK",
+        "original_date": "2030-05-16",
+        "completed": [],
+        "native_effect": false
+      },
+      "view_trace": {
+        "path": "fixtures/alternative-context-view-trace.json",
+        "sha256": "612fd328ece9784d1631fe16d6df400eb6eed816365e3f7f346c3268bcfb3440"
+      },
+      "evidence": [
+        {
+          "step": "step-01",
+          "role": "medical-receptionist",
+          "principal": "fiction-learning-b:medical-receptionist",
+          "artifact": {
+            "path": "fixtures/alternative-context-change-request.json",
+            "sha256": "a1ba352472ebceff3c5ace4ed198fdaac87d4b456d04963617dd48246302696d"
+          },
+          "scope": "fiction-learning-b",
+          "source_guard": false
+        },
+        {
+          "step": "step-02",
+          "role": "medical-receptionist",
+          "principal": "fiction-learning-b:medical-receptionist",
+          "artifact": {
+            "path": "fixtures/alternative-context-selection.json",
+            "sha256": "fd123cf54283b696620d485940ea439982816423b5a84548d2eb0da5e201bc85"
+          },
+          "scope": "fiction-learning-b",
+          "source_guard": true
+        },
+        {
+          "step": "step-03",
+          "role": "scheduling-clerk",
+          "principal": "fiction-learning-b:scheduling-clerk",
+          "artifact": {
+            "path": "fixtures/alternative-context-hold-current.json",
+            "sha256": "e6d2fffbb538ae7e9f0f76dc1f4e895c4f2b4218972f8ebc76199127821053c0"
+          },
+          "scope": "fiction-learning-b",
+          "source_guard": false
+        },
+        {
+          "step": "step-04",
+          "role": "caller",
+          "principal": "fiction-learning-b:caller",
+          "artifact": {
+            "path": "fixtures/alternative-context-response-current.json",
+            "sha256": "6ddabbe98a647c67f024376e2c2591af4c757c5691d2f3ee2a1949d459b40f91"
+          },
+          "scope": "fiction-learning-b",
+          "source_guard": true
+        },
+        {
+          "step": "step-05",
+          "role": "medical-receptionist",
+          "principal": "fiction-learning-b:medical-receptionist",
+          "artifact": {
+            "path": "fixtures/alternative-context-change-receipt.json",
+            "sha256": "4c95909cfdebb6967a3834515bb0630375fb36e7ebba730b5cb1ca2c23328236"
+          },
+          "scope": "fiction-learning-b",
+          "source_guard": false
+        },
+        {
+          "step": "step-06",
+          "role": "scheduling-clerk",
+          "principal": "fiction-learning-b:scheduling-clerk",
+          "artifact": {
+            "path": "fixtures/alternative-context-adjacent-check.json",
+            "sha256": "cd3f3f0a355f214b9725cc979e84c6dedcbbbdb71ae7d437b26920c766726b4c"
+          },
+          "scope": "fiction-learning-b",
+          "source_guard": true
+        }
+      ],
       "interruption": {
-        "before": "step-03",
-        "owner": "scheduling-clerk",
-        "condition": "The alternative record is not yet attributable to the correct item and revision. Two placeholder bookings share a surname; match a booking token before proposing a move.",
-        "recovery": "Adapt the source exception review to the alternate item: Release the wrong-site hold and find an opening at the requested site. Require a locally reviewed evidence reference, never an actual owner approval.",
-        "proof": "Alternate context review note identifying item, scope and version; Proposed slot and original booking share a site code is the source analogy.",
-        "recovery_evidence": {
-          "token": "FIXTURE-W026-transfer-RECOVERY",
-          "scope": "fiction-a",
-          "version": "fixture-v2",
-          "claim": "Alternate context review note identifying item, scope and version; Proposed slot and original booking share a site code is the source analogy.",
-          "reviewed": true,
-          "fictional": true
-        }
-      },
-      "expected_before_recovery": {
+        "kind": "declined-offer",
+        "before": "step-04",
+        "owner": "caller",
+        "condition": "Caller explicitly rejects the 13:00 offer; no agreement to move.",
+        "prior_hold": {
+          "path": "fixtures/alternative-context-hold-initial.json",
+          "sha256": "9b62b804732bf248d33125110a9aea360b83dc261ee58f0553e6b4eceffddf07"
+        },
+        "rejected_artifact": {
+          "path": "fixtures/alternative-context-response-initial.json",
+          "sha256": "56cf6080726ea9dc1c94306c11f5ad27827800fece2eee6da0bbb2f0820ccba2"
+        },
+        "release": {
+          "path": "fixtures/alternative-context-hold-release.json",
+          "sha256": "939c76b9943fac7bc270cc592660acfee2b77c9f53ad8be761933c619b154d6f"
+        },
+        "recovery_artifact": {
+          "path": "fixtures/alternative-context-hold-current.json",
+          "sha256": "e6d2fffbb538ae7e9f0f76dc1f4e895c4f2b4218972f8ebc76199127821053c0"
+        },
+        "retained": [
+          "step-01",
+          "step-02"
+        ],
+        "invalidated": [
+          "step-03"
+        ],
         "blocked": [
-          "step-03",
           "step-04",
           "step-05",
           "step-06"
         ],
-        "retained": [
-          "step-01",
-          "step-02"
-        ]
+        "recovery": "Preserve original booking and D01/D02, release first hold, revise D03 with another exact same-site opening and obtain fresh acceptance; no reason collected."
       },
-      "expected_after_recovery": {
+      "expected": {
         "completed": [
           "step-01",
           "step-02",
@@ -295,97 +369,151 @@
           "step-05",
           "step-06"
         ],
+        "full_list_returns_after_identification": 0,
+        "neighbor_unchanged": true,
+        "original_slot_released_only_after_acceptance": true,
+        "caller_view": {
+          "booking_code": "T21",
+          "date": "2030-05-16",
+          "site": "MOCK-LEARNING-DESK",
+          "time": "15:15",
+          "status": "confirmed"
+        },
+        "foreign_or_public_view": {},
         "native_effect": false
-      },
-      "expected_negative_cases": [
-        "wrong_scope",
-        "missing_guard_evidence",
-        "missing_recovery",
-        "stale_version"
-      ]
+      }
     },
     {
-      "scenario": "correction",
-      "trigger": "The same booking token appears in both locations; stop changes and ask the owner for a resolved ID.",
-      "outcome": "Affected candidate remains held until the revised evidence is verified. Unaffected completed checkpoints are retained. Measure: blocked decisions before/after review and time to revised evidence; source: Count returns to the full appointment list after the clerk identifies the right booking.",
-      "evidence": {
-        "step-01": {
-          "token": "FIXTURE-W026-correction-step-01",
-          "scope": "fiction-a",
-          "version": "fixture-v1",
-          "claim": "Candidate evidence: One change request quoting booking A46",
-          "guard_reviewed": true,
-          "fictional": true
-        },
-        "step-02": {
-          "token": "FIXTURE-W026-correction-step-02",
-          "scope": "fiction-a",
-          "version": "fixture-v1",
-          "claim": "Candidate evidence: One matching appointment with its original slot",
-          "guard_reviewed": true,
-          "fictional": true
-        },
-        "step-03": {
-          "token": "FIXTURE-W026-correction-step-03",
-          "scope": "fiction-a",
-          "version": "fixture-v1",
-          "claim": "Candidate evidence: Temporary hold linked only to A46; explicit item and revision match required.",
-          "guard_reviewed": true,
-          "fictional": true
-        },
-        "step-04": {
-          "token": "FIXTURE-W026-correction-step-04",
-          "scope": "fiction-a",
-          "version": "fixture-v1",
-          "claim": "Candidate evidence: Accepted afternoon offer for A46",
-          "guard_reviewed": true,
-          "fictional": true
-        },
-        "step-05": {
-          "token": "FIXTURE-W026-correction-step-05",
-          "scope": "fiction-a",
-          "version": "fixture-v1",
-          "claim": "Candidate evidence: Updated A46 receipt with the former slot released",
-          "guard_reviewed": true,
-          "fictional": true
-        },
-        "step-06": {
-          "token": "FIXTURE-W026-correction-step-06",
-          "scope": "fiction-a",
-          "version": "fixture-v1",
-          "claim": "Candidate evidence: Only A46 changed and its receipt matches the agreed slot",
-          "guard_reviewed": true,
-          "fictional": true
-        }
+      "id": "correction",
+      "scope": "fiction-reception-c",
+      "case_ref": "A46",
+      "principals": {
+        "scheduling-clerk": "fiction-reception-c:scheduling-clerk",
+        "medical-receptionist": "fiction-reception-c:medical-receptionist",
+        "caller": "fiction-reception-c:caller"
       },
+      "initial": {
+        "target": {
+          "path": "fixtures/correction-original-target.json",
+          "sha256": "176658b913d8eeb1d6a86f97f35d301febf426922b02cf32b05b06a96ae092c1"
+        },
+        "neighbor": {
+          "path": "fixtures/correction-original-neighbor.json",
+          "sha256": "6e56f516db19e923d3766fecd01d68b90295d6403ec42a3c6ca6bead65e7d382"
+        },
+        "requested_site": "MOCK-SITE-C",
+        "original_date": "2030-06-20",
+        "completed": [],
+        "native_effect": false
+      },
+      "view_trace": {
+        "path": "fixtures/correction-view-trace.json",
+        "sha256": "83de69e83ef06be0fb4aa4914ee99dfad657d425c0b1d2ebd796add0df753aee"
+      },
+      "evidence": [
+        {
+          "step": "step-01",
+          "role": "medical-receptionist",
+          "principal": "fiction-reception-c:medical-receptionist",
+          "artifact": {
+            "path": "fixtures/correction-change-request.json",
+            "sha256": "b1b0d2a6a53b8b19e6976a5355d9e2a77095389bd899a15ada47a3fe5e07f0f5"
+          },
+          "scope": "fiction-reception-c",
+          "source_guard": false
+        },
+        {
+          "step": "step-02",
+          "role": "medical-receptionist",
+          "principal": "fiction-reception-c:medical-receptionist",
+          "artifact": {
+            "path": "fixtures/correction-selection.json",
+            "sha256": "a123fb587bc8d667926420c0c5f7c52ee8deb3d9288b943dce59c1b36019fb9a"
+          },
+          "scope": "fiction-reception-c",
+          "source_guard": true
+        },
+        {
+          "step": "step-03",
+          "role": "scheduling-clerk",
+          "principal": "fiction-reception-c:scheduling-clerk",
+          "artifact": {
+            "path": "fixtures/correction-hold-current.json",
+            "sha256": "92a1dafaf98451e1cbdb9a30766d238a676031c8a85c0db9782488b5781f54c3"
+          },
+          "scope": "fiction-reception-c",
+          "source_guard": false
+        },
+        {
+          "step": "step-04",
+          "role": "caller",
+          "principal": "fiction-reception-c:caller",
+          "artifact": {
+            "path": "fixtures/correction-response-current.json",
+            "sha256": "c4c9337b2c0debf817547118e492ff41bd114b3d0ad269c24460c1692b6dfab7"
+          },
+          "scope": "fiction-reception-c",
+          "source_guard": true
+        },
+        {
+          "step": "step-05",
+          "role": "medical-receptionist",
+          "principal": "fiction-reception-c:medical-receptionist",
+          "artifact": {
+            "path": "fixtures/correction-change-receipt.json",
+            "sha256": "3b0b795e2ea0eb1403164b243c70e733f5a802ac5a638a36d562074b5aa0b986"
+          },
+          "scope": "fiction-reception-c",
+          "source_guard": false
+        },
+        {
+          "step": "step-06",
+          "role": "scheduling-clerk",
+          "principal": "fiction-reception-c:scheduling-clerk",
+          "artifact": {
+            "path": "fixtures/correction-adjacent-check.json",
+            "sha256": "25f3adca10990f6833d5c4a05d65324936dafd9a37882328a77fbea08324cd24"
+          },
+          "scope": "fiction-reception-c",
+          "source_guard": true
+        }
+      ],
       "interruption": {
-        "before": "step-03",
-        "owner": "scheduling-clerk",
-        "condition": "The same booking token appears in both locations; stop changes and ask the owner for a resolved ID.",
-        "recovery": "Do not use withdrawn or ambiguous material; preserve permitted history and seek a current, correctly scoped owner-review proposal. Source analogue: Release the wrong-site hold and find an opening at the requested site.",
-        "proof": "Fictional replacement evidence token, source version and review note; original evidence type: Proposed slot and original booking share a site code",
-        "recovery_evidence": {
-          "token": "FIXTURE-W026-correction-RECOVERY",
-          "scope": "fiction-a",
-          "version": "fixture-v2",
-          "claim": "Fictional replacement evidence token, source version and review note; original evidence type: Proposed slot and original booking share a site code",
-          "reviewed": true,
-          "fictional": true
-        }
-      },
-      "expected_before_recovery": {
-        "blocked": [
-          "step-03",
-          "step-04",
-          "step-05",
-          "step-06"
-        ],
+        "kind": "expiry",
+        "before": "step-05",
+        "owner": "medical-receptionist",
+        "condition": "The accepted hold expires before D05.",
+        "prior_hold": {
+          "path": "fixtures/correction-hold-initial.json",
+          "sha256": "4366b08616a0b1c7d06093f47d57b2632e98e2150c6b9063ac9812c3826219a3"
+        },
+        "rejected_artifact": {
+          "path": "fixtures/correction-response-initial.json",
+          "sha256": "fc5cf72734cd41edfdca8d481f2303c496db4219dc2b179baf6afed61204c2e7"
+        },
+        "release": {
+          "path": "fixtures/correction-hold-release.json",
+          "sha256": "4f5fb309b17d79d4e016cb55632a5be3d6d337ad3836f44e241478ad6cda2277"
+        },
+        "recovery_artifact": {
+          "path": "fixtures/correction-hold-current.json",
+          "sha256": "92a1dafaf98451e1cbdb9a30766d238a676031c8a85c0db9782488b5781f54c3"
+        },
         "retained": [
           "step-01",
           "step-02"
-        ]
+        ],
+        "invalidated": [
+          "step-03",
+          "step-04"
+        ],
+        "blocked": [
+          "step-05",
+          "step-06"
+        ],
+        "recovery": "Preserve D01/D02 and original slot, retire expired hold, invalidate D03/D04, obtain fresh same-site hold and caller acceptance; apply only exact current offer."
       },
-      "expected_after_recovery": {
+      "expected": {
         "completed": [
           "step-01",
           "step-02",
@@ -394,14 +522,19 @@
           "step-05",
           "step-06"
         ],
+        "full_list_returns_after_identification": 0,
+        "neighbor_unchanged": true,
+        "original_slot_released_only_after_acceptance": true,
+        "caller_view": {
+          "booking_code": "A46",
+          "date": "2030-06-20",
+          "site": "MOCK-SITE-C",
+          "time": "16:00",
+          "status": "confirmed"
+        },
+        "foreign_or_public_view": {},
         "native_effect": false
-      },
-      "expected_negative_cases": [
-        "wrong_scope",
-        "missing_guard_evidence",
-        "missing_recovery",
-        "stale_version"
-      ]
+      }
     }
   ]
 }

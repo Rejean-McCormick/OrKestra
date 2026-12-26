@@ -82,111 +82,360 @@
     "owner": "family-caregiver",
     "condition": "The second visitor’s bus is delayed",
     "recovery": "Shorten the break to the confirmed interval and ask the host to approve the new plan.",
-    "proof": "Revised overlap accepted by the host and visitors"
+    "proof": "Revised overlap accepted by the host and visitors",
+    "source_action": "Ask both visitors and the host whether a later handoff still works."
   },
   "success_measure": "Compare the agreed break with the minutes actually covered by visitors.",
   "privacy_boundary": "Let the host choose the visitors and activities. Keep the address and private arrangements within the invited group.",
   "initial": {
-    "scope": "fiction-a",
     "completed": [],
-    "native_effect": false
-  },
-  "projection": {
-    "private": {
-      "source_note": "SYNTHETIC-PRIVATE-W003",
-      "restricted_receipt": "SYNTHETIC-OWNER-REVIEW-ONLY"
-    },
-    "allowed_candidate_fields": [
-      "case_ref",
-      "review_status"
-    ],
-    "candidate": {
-      "case_ref": "FICTION-W003",
-      "review_status": "candidate only"
-    },
-    "public_release_authorized": false
+    "native_effect": false,
+    "permission_granted": false
   },
   "scenarios": [
     {
       "scenario": "original",
-      "trigger": "Fictional source-pattern rehearsal: A family caregiver wants a Saturday break. Two relatives can each visit for part of the afternoon.",
-      "outcome": "Expected fictional finish: The person hosting the visit confirms who will stay for each hour and the caregiver has an uninterrupted break. Measurement: Compare the agreed break with the minutes actually covered by visitors.",
-      "evidence": {
+      "scope": "fiction-family-a",
+      "classification": "fictional_simulation",
+      "initial": {
+        "requested": [
+          0,
+          120
+        ],
+        "completed": [],
+        "clock": "integer minutes relative to fictional requested start; intervals half-open"
+      },
+      "trigger": "A family caregiver requests a 120-minute Saturday break; the host invites two relatives for a quiet visit.",
+      "outcome": "Original 120 minutes requested; revised 110 agreed and 110 actually covered, no gap. Ten minutes of the original request are not covered.",
+      "evidence_before_interruption": {
         "step-01": {
-          "token": "FIXTURE-W003-original-step-01",
-          "scope": "fiction-a",
-          "version": "fixture-v1",
-          "claim": "Candidate evidence: Host’s choice of visitors and time window",
-          "guard_reviewed": true,
-          "fictional": true
+          "scope": "fiction-family-a",
+          "revision": 1,
+          "actor": "family-caregiver",
+          "fictional": true,
+          "confirmed": true,
+          "payload": {
+            "invitees": [
+              "first-visitor",
+              "second-visitor"
+            ],
+            "activity": "Quiet conversation and a puzzle",
+            "requested": [
+              0,
+              120
+            ],
+            "host_ack": {
+              "actor": "host",
+              "scope": "fiction-family-a",
+              "revision": 1,
+              "accepted": true
+            }
+          }
         },
         "step-02": {
-          "token": "FIXTURE-W003-original-step-02",
-          "scope": "fiction-a",
-          "version": "fixture-v1",
-          "claim": "Candidate evidence: Early visit with an overlap at the end",
-          "guard_reviewed": true,
-          "fictional": true
+          "scope": "fiction-family-a",
+          "revision": 1,
+          "actor": "first-visitor",
+          "fictional": true,
+          "confirmed": false,
+          "payload": {
+            "visitor": "first-visitor",
+            "interval": [
+              0,
+              70
+            ],
+            "withdrawn": false
+          }
         },
         "step-03": {
-          "token": "FIXTURE-W003-original-step-03",
-          "scope": "fiction-a",
-          "version": "fixture-v1",
-          "claim": "Candidate evidence: Late visit with a firm arrival time",
-          "guard_reviewed": true,
-          "fictional": true
-        },
-        "step-04": {
-          "token": "FIXTURE-W003-original-step-04",
-          "scope": "fiction-a",
-          "version": "fixture-v1",
-          "claim": "Candidate evidence: Agreed schedule covering both hours",
-          "guard_reviewed": true,
-          "fictional": true
-        },
-        "step-05": {
-          "token": "FIXTURE-W003-original-step-05",
-          "scope": "fiction-a",
-          "version": "fixture-v1",
-          "claim": "Candidate evidence: Handoff time acknowledged by both visitors",
-          "guard_reviewed": true,
-          "fictional": true
-        },
-        "step-06": {
-          "token": "FIXTURE-W003-original-step-06",
-          "scope": "fiction-a",
-          "version": "fixture-v1",
-          "claim": "Candidate evidence: Host feedback and covered minutes",
-          "guard_reviewed": true,
-          "fictional": true
+          "scope": "fiction-family-a",
+          "revision": 1,
+          "actor": "second-visitor",
+          "fictional": true,
+          "confirmed": false,
+          "payload": {
+            "visitor": "second-visitor",
+            "interval": [
+              50,
+              120
+            ],
+            "withdrawn": false
+          }
         }
       },
       "interruption": {
         "before": "step-04",
         "owner": "family-caregiver",
-        "condition": "The second visitor’s bus is delayed",
-        "recovery": "Shorten the break to the confirmed interval and ask the host to approve the new plan.",
-        "proof": "Revised overlap accepted by the host and visitors",
-        "recovery_evidence": {
-          "token": "FIXTURE-W003-original-RECOVERY",
-          "scope": "fiction-a",
-          "version": "fixture-v2",
-          "claim": "Revised overlap accepted by the host and visitors",
-          "reviewed": true,
-          "fictional": true
-        }
-      },
-      "expected_before_recovery": {
-        "blocked": [
-          "step-04",
-          "step-05",
-          "step-06"
-        ],
-        "retained": [
+        "condition": "The second visitor’s bus is delayed: arrival shifts from minute 50 to 60; their return commitment reduces the confirmed end to minute 110.",
+        "recovery": "Keep the first visitor’s committed slot. Confirm the revised late availability, check the ten-minute overlap, and ask the host and both visitors to accept the shortened 110-minute plan.",
+        "held_evidence": {
+          "step-01": {
+            "scope": "fiction-family-a",
+            "revision": 1,
+            "actor": "family-caregiver",
+            "fictional": true,
+            "confirmed": true,
+            "payload": {
+              "invitees": [
+                "first-visitor",
+                "second-visitor"
+              ],
+              "activity": "Quiet conversation and a puzzle",
+              "requested": [
+                0,
+                120
+              ],
+              "host_ack": {
+                "actor": "host",
+                "scope": "fiction-family-a",
+                "revision": 1,
+                "accepted": true
+              }
+            }
+          },
+          "step-02": {
+            "scope": "fiction-family-a",
+            "revision": 1,
+            "actor": "first-visitor",
+            "fictional": true,
+            "confirmed": false,
+            "payload": {
+              "visitor": "first-visitor",
+              "interval": [
+                0,
+                70
+              ],
+              "withdrawn": false
+            }
+          },
+          "step-03": {
+            "scope": "fiction-family-a",
+            "revision": 1,
+            "actor": "second-visitor",
+            "fictional": true,
+            "confirmed": false,
+            "payload": {
+              "visitor": "second-visitor",
+              "interval": [
+                50,
+                120
+              ],
+              "withdrawn": true
+            }
+          }
+        },
+        "rejected_reply": {
+          "scope": "fiction-family-a",
+          "revision": 1,
+          "accepted": false,
+          "refused_actor": null,
+          "reason": "The second visitor’s bus is delayed: arrival shifts from minute 50 to 60; their return commitment reduces the confirmed end to minute 110."
+        },
+        "expected_historical": [
           "step-01",
           "step-02",
           "step-03"
+        ],
+        "expected_current": [
+          "step-01",
+          "step-02"
+        ],
+        "expected_blocked": [
+          "step-03",
+          "step-04",
+          "step-05",
+          "step-06"
         ]
+      },
+      "recovery": {
+        "plan_revision": 2,
+        "late_evidence_revision": 2,
+        "scope": "fiction-family-a",
+        "accepted": true,
+        "acks": [
+          {
+            "actor": "host",
+            "scope": "fiction-family-a",
+            "revision": 2,
+            "accepted": true
+          },
+          {
+            "actor": "first-visitor",
+            "scope": "fiction-family-a",
+            "revision": 2,
+            "accepted": true
+          },
+          {
+            "actor": "second-visitor",
+            "scope": "fiction-family-a",
+            "revision": 2,
+            "accepted": true
+          }
+        ],
+        "agreed": [
+          0,
+          110
+        ],
+        "invitees": [
+          "first-visitor",
+          "second-visitor"
+        ]
+      },
+      "evidence": {
+        "step-01": {
+          "scope": "fiction-family-a",
+          "revision": 1,
+          "actor": "family-caregiver",
+          "fictional": true,
+          "confirmed": true,
+          "payload": {
+            "invitees": [
+              "first-visitor",
+              "second-visitor"
+            ],
+            "activity": "Quiet conversation and a puzzle",
+            "requested": [
+              0,
+              120
+            ],
+            "host_ack": {
+              "actor": "host",
+              "scope": "fiction-family-a",
+              "revision": 1,
+              "accepted": true
+            }
+          }
+        },
+        "step-02": {
+          "scope": "fiction-family-a",
+          "revision": 1,
+          "actor": "first-visitor",
+          "fictional": true,
+          "confirmed": false,
+          "payload": {
+            "visitor": "first-visitor",
+            "interval": [
+              0,
+              70
+            ],
+            "withdrawn": false
+          }
+        },
+        "step-03": {
+          "scope": "fiction-family-a",
+          "revision": 2,
+          "actor": "second-visitor",
+          "fictional": true,
+          "confirmed": false,
+          "payload": {
+            "visitor": "second-visitor",
+            "interval": [
+              60,
+              110
+            ],
+            "withdrawn": false
+          }
+        },
+        "step-04": {
+          "scope": "fiction-family-a",
+          "revision": 2,
+          "actor": "family-caregiver",
+          "fictional": true,
+          "confirmed": true,
+          "payload": {
+            "interval": [
+              0,
+              110
+            ],
+            "acks": [
+              {
+                "actor": "host",
+                "scope": "fiction-family-a",
+                "revision": 2,
+                "accepted": true
+              },
+              {
+                "actor": "first-visitor",
+                "scope": "fiction-family-a",
+                "revision": 2,
+                "accepted": true
+              },
+              {
+                "actor": "second-visitor",
+                "scope": "fiction-family-a",
+                "revision": 2,
+                "accepted": true
+              }
+            ],
+            "invitees": [
+              "first-visitor",
+              "second-visitor"
+            ],
+            "activity": "Quiet conversation and a puzzle"
+          }
+        },
+        "step-05": {
+          "scope": "fiction-family-a",
+          "revision": 2,
+          "actor": "second-visitor",
+          "fictional": true,
+          "confirmed": true,
+          "payload": {
+            "handoff_minute": 60,
+            "actual": [
+              {
+                "visitor": "first-visitor",
+                "interval": [
+                  0,
+                  70
+                ]
+              },
+              {
+                "visitor": "second-visitor",
+                "interval": [
+                  60,
+                  110
+                ]
+              }
+            ],
+            "acks": [
+              {
+                "actor": "host",
+                "scope": "fiction-family-a",
+                "revision": 2,
+                "accepted": true
+              },
+              {
+                "actor": "first-visitor",
+                "scope": "fiction-family-a",
+                "revision": 2,
+                "accepted": true
+              },
+              {
+                "actor": "second-visitor",
+                "scope": "fiction-family-a",
+                "revision": 2,
+                "accepted": true
+              }
+            ]
+          }
+        },
+        "step-06": {
+          "scope": "fiction-family-a",
+          "revision": 2,
+          "actor": "family-caregiver",
+          "fictional": true,
+          "confirmed": true,
+          "payload": {
+            "feedback": "The fictional host reports the actual interval as recorded, including any shortfall.",
+            "host_ack": {
+              "actor": "host",
+              "scope": "fiction-family-a",
+              "revision": 2,
+              "accepted": true
+            }
+          }
+        }
       },
       "expected_after_recovery": {
         "completed": [
@@ -197,95 +446,400 @@
           "step-05",
           "step-06"
         ],
+        "requested_minutes": 120,
+        "agreed_minutes": 110,
+        "covered_minutes": 110,
+        "shortfall_minutes": 0,
+        "original_request_shortfall_minutes": 10,
         "native_effect": false
       },
-      "expected_negative_cases": [
-        "wrong_scope",
-        "missing_guard_evidence",
-        "missing_recovery",
-        "stale_version"
-      ]
+      "private_record": {
+        "address": "FICTIONAL ADDRESS TOKEN fiction-family-a",
+        "invitees": [
+          "first-visitor",
+          "second-visitor"
+        ],
+        "activity": "Quiet conversation and a puzzle",
+        "schedule": [
+          0,
+          110
+        ],
+        "feedback": "Fictional host feedback",
+        "interruption_reason": "The second visitor’s bus is delayed: arrival shifts from minute 50 to 60; their return commitment reduces the confirmed end to minute 110.",
+        "case_ref": "synthetic-original",
+        "review_status": "candidate only"
+      },
+      "projection_policy": {
+        "scope": "fiction-family-a",
+        "revision": 2,
+        "invited_audience": [
+          "host",
+          "family-caregiver",
+          "first-visitor",
+          "second-visitor"
+        ],
+        "invited_fields": [
+          "address",
+          "invitees",
+          "activity",
+          "schedule",
+          "case_ref"
+        ],
+        "caregiver_fields": [
+          "feedback",
+          "interruption_reason"
+        ],
+        "review_fields": [
+          "case_ref",
+          "review_status"
+        ],
+        "review_authorized": false,
+        "public_release_authorized": false
+      }
     },
     {
       "scenario": "transfer",
-      "trigger": "Two volunteers cover a household break during a community event; reconcile handoff times.",
-      "outcome": "A reviewed local candidate addresses this trigger with an equivalent evidence route. Measurement: elapsed minutes from alternative report to reviewed candidate; original measure remains Compare the agreed break with the minutes actually covered by visitors.",
-      "evidence": {
+      "scope": "fiction-circle-b",
+      "classification": "fictional_simulation",
+      "initial": {
+        "requested": [
+          0,
+          90
+        ],
+        "completed": [],
+        "clock": "integer minutes relative to fictional requested start; intervals half-open"
+      },
+      "trigger": "A host invites two known volunteers during a fictional community event and requests 90 minutes of quiet time for the caregiver.",
+      "outcome": "90 minutes agreed; the second volunteer reports leaving at minute 88, so only 88 minutes covered and a two-minute shortfall is recorded. No assertion of an uninterrupted 90-minute break.",
+      "evidence_before_interruption": {
         "step-01": {
-          "token": "FIXTURE-W003-transfer-step-01",
-          "scope": "fiction-a",
-          "version": "fixture-v1",
-          "claim": "Candidate evidence: Host’s choice of visitors and time window",
-          "guard_reviewed": true,
-          "fictional": true
+          "scope": "fiction-circle-b",
+          "revision": 1,
+          "actor": "family-caregiver",
+          "fictional": true,
+          "confirmed": true,
+          "payload": {
+            "invitees": [
+              "first-visitor",
+              "second-visitor"
+            ],
+            "activity": "Reading and conversation",
+            "requested": [
+              0,
+              90
+            ],
+            "host_ack": {
+              "actor": "host",
+              "scope": "fiction-circle-b",
+              "revision": 1,
+              "accepted": true
+            }
+          }
         },
         "step-02": {
-          "token": "FIXTURE-W003-transfer-step-02",
-          "scope": "fiction-a",
-          "version": "fixture-v1",
-          "claim": "Candidate evidence: Early visit with an overlap at the end",
-          "guard_reviewed": true,
-          "fictional": true
+          "scope": "fiction-circle-b",
+          "revision": 1,
+          "actor": "first-visitor",
+          "fictional": true,
+          "confirmed": false,
+          "payload": {
+            "visitor": "first-visitor",
+            "interval": [
+              0,
+              55
+            ],
+            "withdrawn": false
+          }
         },
         "step-03": {
-          "token": "FIXTURE-W003-transfer-step-03",
-          "scope": "fiction-a",
-          "version": "fixture-v1",
-          "claim": "Candidate evidence: Late visit with a firm arrival time",
-          "guard_reviewed": true,
-          "fictional": true
-        },
-        "step-04": {
-          "token": "FIXTURE-W003-transfer-step-04",
-          "scope": "fiction-a",
-          "version": "fixture-v1",
-          "claim": "Candidate evidence: Agreed schedule covering both hours; explicit item and revision match required.",
-          "guard_reviewed": true,
-          "fictional": true
-        },
-        "step-05": {
-          "token": "FIXTURE-W003-transfer-step-05",
-          "scope": "fiction-a",
-          "version": "fixture-v1",
-          "claim": "Candidate evidence: Handoff time acknowledged by both visitors",
-          "guard_reviewed": true,
-          "fictional": true
-        },
-        "step-06": {
-          "token": "FIXTURE-W003-transfer-step-06",
-          "scope": "fiction-a",
-          "version": "fixture-v1",
-          "claim": "Candidate evidence: Host feedback and covered minutes",
-          "guard_reviewed": true,
-          "fictional": true
+          "scope": "fiction-circle-b",
+          "revision": 1,
+          "actor": "second-visitor",
+          "fictional": true,
+          "confirmed": false,
+          "payload": {
+            "visitor": "second-visitor",
+            "interval": [
+              45,
+              90
+            ],
+            "withdrawn": false
+          }
         }
       },
       "interruption": {
         "before": "step-04",
         "owner": "family-caregiver",
-        "condition": "The alternative record is not yet attributable to the correct item and revision. Two volunteers cover a household break during a community event; reconcile handoff times.",
-        "recovery": "Adapt the source exception review to the alternate item: Shorten the break to the confirmed interval and ask the host to approve the new plan. Require a locally reviewed evidence reference, never an actual owner approval.",
-        "proof": "Alternate context review note identifying item, scope and version; Revised overlap accepted by the host and visitors is the source analogy.",
-        "recovery_evidence": {
-          "token": "FIXTURE-W003-transfer-RECOVERY",
-          "scope": "fiction-a",
-          "version": "fixture-v2",
-          "claim": "Alternate context review note identifying item, scope and version; Revised overlap accepted by the host and visitors is the source analogy.",
-          "reviewed": true,
-          "fictional": true
-        }
-      },
-      "expected_before_recovery": {
-        "blocked": [
-          "step-04",
-          "step-05",
-          "step-06"
-        ],
-        "retained": [
+        "condition": "The handoff coordinator receives a reply referring to another household. Neither the other household’s details nor its consent may be used.",
+        "recovery": "Reject the wrong-scope reply before D04 and request a new confirmation from this host and the two previously invited volunteers; preserve independently confirmed commitments.",
+        "held_evidence": {
+          "step-01": {
+            "scope": "fiction-circle-b",
+            "revision": 1,
+            "actor": "family-caregiver",
+            "fictional": true,
+            "confirmed": true,
+            "payload": {
+              "invitees": [
+                "first-visitor",
+                "second-visitor"
+              ],
+              "activity": "Reading and conversation",
+              "requested": [
+                0,
+                90
+              ],
+              "host_ack": {
+                "actor": "host",
+                "scope": "fiction-circle-b",
+                "revision": 1,
+                "accepted": true
+              }
+            }
+          },
+          "step-02": {
+            "scope": "fiction-circle-b",
+            "revision": 1,
+            "actor": "first-visitor",
+            "fictional": true,
+            "confirmed": false,
+            "payload": {
+              "visitor": "first-visitor",
+              "interval": [
+                0,
+                55
+              ],
+              "withdrawn": false
+            }
+          },
+          "step-03": {
+            "scope": "fiction-circle-b",
+            "revision": 1,
+            "actor": "second-visitor",
+            "fictional": true,
+            "confirmed": false,
+            "payload": {
+              "visitor": "second-visitor",
+              "interval": [
+                45,
+                90
+              ],
+              "withdrawn": false
+            }
+          }
+        },
+        "rejected_reply": {
+          "scope": "fiction-other-household",
+          "revision": 1,
+          "accepted": false,
+          "refused_actor": null,
+          "reason": "The handoff coordinator receives a reply referring to another household. Neither the other household’s details nor its consent may be used."
+        },
+        "expected_historical": [
           "step-01",
           "step-02",
           "step-03"
+        ],
+        "expected_current": [
+          "step-01",
+          "step-02",
+          "step-03"
+        ],
+        "expected_blocked": [
+          "step-04",
+          "step-05",
+          "step-06"
         ]
+      },
+      "recovery": {
+        "plan_revision": 2,
+        "late_evidence_revision": 1,
+        "scope": "fiction-circle-b",
+        "accepted": true,
+        "acks": [
+          {
+            "actor": "host",
+            "scope": "fiction-circle-b",
+            "revision": 2,
+            "accepted": true
+          },
+          {
+            "actor": "first-visitor",
+            "scope": "fiction-circle-b",
+            "revision": 2,
+            "accepted": true
+          },
+          {
+            "actor": "second-visitor",
+            "scope": "fiction-circle-b",
+            "revision": 2,
+            "accepted": true
+          }
+        ],
+        "agreed": [
+          0,
+          90
+        ],
+        "invitees": [
+          "first-visitor",
+          "second-visitor"
+        ]
+      },
+      "evidence": {
+        "step-01": {
+          "scope": "fiction-circle-b",
+          "revision": 1,
+          "actor": "family-caregiver",
+          "fictional": true,
+          "confirmed": true,
+          "payload": {
+            "invitees": [
+              "first-visitor",
+              "second-visitor"
+            ],
+            "activity": "Reading and conversation",
+            "requested": [
+              0,
+              90
+            ],
+            "host_ack": {
+              "actor": "host",
+              "scope": "fiction-circle-b",
+              "revision": 1,
+              "accepted": true
+            }
+          }
+        },
+        "step-02": {
+          "scope": "fiction-circle-b",
+          "revision": 1,
+          "actor": "first-visitor",
+          "fictional": true,
+          "confirmed": false,
+          "payload": {
+            "visitor": "first-visitor",
+            "interval": [
+              0,
+              55
+            ],
+            "withdrawn": false
+          }
+        },
+        "step-03": {
+          "scope": "fiction-circle-b",
+          "revision": 1,
+          "actor": "second-visitor",
+          "fictional": true,
+          "confirmed": false,
+          "payload": {
+            "visitor": "second-visitor",
+            "interval": [
+              45,
+              90
+            ],
+            "withdrawn": false
+          }
+        },
+        "step-04": {
+          "scope": "fiction-circle-b",
+          "revision": 2,
+          "actor": "family-caregiver",
+          "fictional": true,
+          "confirmed": true,
+          "payload": {
+            "interval": [
+              0,
+              90
+            ],
+            "acks": [
+              {
+                "actor": "host",
+                "scope": "fiction-circle-b",
+                "revision": 2,
+                "accepted": true
+              },
+              {
+                "actor": "first-visitor",
+                "scope": "fiction-circle-b",
+                "revision": 2,
+                "accepted": true
+              },
+              {
+                "actor": "second-visitor",
+                "scope": "fiction-circle-b",
+                "revision": 2,
+                "accepted": true
+              }
+            ],
+            "invitees": [
+              "first-visitor",
+              "second-visitor"
+            ],
+            "activity": "Reading and conversation"
+          }
+        },
+        "step-05": {
+          "scope": "fiction-circle-b",
+          "revision": 2,
+          "actor": "second-visitor",
+          "fictional": true,
+          "confirmed": true,
+          "payload": {
+            "handoff_minute": 45,
+            "actual": [
+              {
+                "visitor": "first-visitor",
+                "interval": [
+                  0,
+                  55
+                ]
+              },
+              {
+                "visitor": "second-visitor",
+                "interval": [
+                  45,
+                  88
+                ]
+              }
+            ],
+            "acks": [
+              {
+                "actor": "host",
+                "scope": "fiction-circle-b",
+                "revision": 2,
+                "accepted": true
+              },
+              {
+                "actor": "first-visitor",
+                "scope": "fiction-circle-b",
+                "revision": 2,
+                "accepted": true
+              },
+              {
+                "actor": "second-visitor",
+                "scope": "fiction-circle-b",
+                "revision": 2,
+                "accepted": true
+              }
+            ]
+          }
+        },
+        "step-06": {
+          "scope": "fiction-circle-b",
+          "revision": 2,
+          "actor": "family-caregiver",
+          "fictional": true,
+          "confirmed": true,
+          "payload": {
+            "feedback": "The fictional host reports the actual interval as recorded, including any shortfall.",
+            "host_ack": {
+              "actor": "host",
+              "scope": "fiction-circle-b",
+              "revision": 2,
+              "accepted": true
+            }
+          }
+        }
       },
       "expected_after_recovery": {
         "completed": [
@@ -296,95 +850,400 @@
           "step-05",
           "step-06"
         ],
+        "requested_minutes": 90,
+        "agreed_minutes": 90,
+        "covered_minutes": 88,
+        "shortfall_minutes": 2,
+        "original_request_shortfall_minutes": 2,
         "native_effect": false
       },
-      "expected_negative_cases": [
-        "wrong_scope",
-        "missing_guard_evidence",
-        "missing_recovery",
-        "stale_version"
-      ]
+      "private_record": {
+        "address": "FICTIONAL ADDRESS TOKEN fiction-circle-b",
+        "invitees": [
+          "first-visitor",
+          "second-visitor"
+        ],
+        "activity": "Reading and conversation",
+        "schedule": [
+          0,
+          90
+        ],
+        "feedback": "Fictional host feedback",
+        "interruption_reason": "The handoff coordinator receives a reply referring to another household. Neither the other household’s details nor its consent may be used.",
+        "case_ref": "synthetic-transfer",
+        "review_status": "candidate only"
+      },
+      "projection_policy": {
+        "scope": "fiction-circle-b",
+        "revision": 2,
+        "invited_audience": [
+          "host",
+          "family-caregiver",
+          "first-visitor",
+          "second-visitor"
+        ],
+        "invited_fields": [
+          "address",
+          "invitees",
+          "activity",
+          "schedule",
+          "case_ref"
+        ],
+        "caregiver_fields": [
+          "feedback",
+          "interruption_reason"
+        ],
+        "review_fields": [
+          "case_ref",
+          "review_status"
+        ],
+        "review_authorized": false,
+        "public_release_authorized": false
+      }
     },
     {
       "scenario": "correction",
-      "trigger": "One helper cancels; preserve the other accepted slot and seek an explicit replacement receipt.",
-      "outcome": "Affected candidate remains held until the revised evidence is verified. Unaffected completed checkpoints are retained. Measure: blocked decisions before/after review and time to revised evidence; source: Compare the agreed break with the minutes actually covered by visitors.",
-      "evidence": {
+      "scope": "fiction-family-c",
+      "classification": "fictional_simulation",
+      "initial": {
+        "requested": [
+          0,
+          120
+        ],
+        "completed": [],
+        "clock": "integer minutes relative to fictional requested start; intervals half-open"
+      },
+      "trigger": "A different host agrees to a 120-minute visit plan. The second relative withdraws the late slot; a third person offers to substitute.",
+      "outcome": "Initial plan withdrawn; 95 minutes newly agreed and covered. Record 25 minutes lost against the initial request; refused substitute receives no address or plan.",
+      "evidence_before_interruption": {
         "step-01": {
-          "token": "FIXTURE-W003-correction-step-01",
-          "scope": "fiction-a",
-          "version": "fixture-v1",
-          "claim": "Candidate evidence: Host’s choice of visitors and time window",
-          "guard_reviewed": true,
-          "fictional": true
+          "scope": "fiction-family-c",
+          "revision": 1,
+          "actor": "family-caregiver",
+          "fictional": true,
+          "confirmed": true,
+          "payload": {
+            "invitees": [
+              "first-visitor",
+              "second-visitor"
+            ],
+            "activity": "Board game chosen by host",
+            "requested": [
+              0,
+              120
+            ],
+            "host_ack": {
+              "actor": "host",
+              "scope": "fiction-family-c",
+              "revision": 1,
+              "accepted": true
+            }
+          }
         },
         "step-02": {
-          "token": "FIXTURE-W003-correction-step-02",
-          "scope": "fiction-a",
-          "version": "fixture-v1",
-          "claim": "Candidate evidence: Early visit with an overlap at the end",
-          "guard_reviewed": true,
-          "fictional": true
+          "scope": "fiction-family-c",
+          "revision": 1,
+          "actor": "first-visitor",
+          "fictional": true,
+          "confirmed": false,
+          "payload": {
+            "visitor": "first-visitor",
+            "interval": [
+              0,
+              70
+            ],
+            "withdrawn": false
+          }
         },
         "step-03": {
-          "token": "FIXTURE-W003-correction-step-03",
-          "scope": "fiction-a",
-          "version": "fixture-v1",
-          "claim": "Candidate evidence: Late visit with a firm arrival time",
-          "guard_reviewed": true,
-          "fictional": true
-        },
-        "step-04": {
-          "token": "FIXTURE-W003-correction-step-04",
-          "scope": "fiction-a",
-          "version": "fixture-v1",
-          "claim": "Candidate evidence: Agreed schedule covering both hours; explicit item and revision match required.",
-          "guard_reviewed": true,
-          "fictional": true
-        },
-        "step-05": {
-          "token": "FIXTURE-W003-correction-step-05",
-          "scope": "fiction-a",
-          "version": "fixture-v1",
-          "claim": "Candidate evidence: Handoff time acknowledged by both visitors",
-          "guard_reviewed": true,
-          "fictional": true
-        },
-        "step-06": {
-          "token": "FIXTURE-W003-correction-step-06",
-          "scope": "fiction-a",
-          "version": "fixture-v1",
-          "claim": "Candidate evidence: Host feedback and covered minutes",
-          "guard_reviewed": true,
-          "fictional": true
+          "scope": "fiction-family-c",
+          "revision": 1,
+          "actor": "second-visitor",
+          "fictional": true,
+          "confirmed": false,
+          "payload": {
+            "visitor": "second-visitor",
+            "interval": [
+              60,
+              120
+            ],
+            "withdrawn": false
+          }
         }
       },
       "interruption": {
         "before": "step-04",
         "owner": "family-caregiver",
-        "condition": "One helper cancels; preserve the other accepted slot and seek an explicit replacement receipt.",
-        "recovery": "Do not use withdrawn or ambiguous material; preserve permitted history and seek a current, correctly scoped owner-review proposal. Source analogue: Shorten the break to the confirmed interval and ask the host to approve the new plan.",
-        "proof": "Fictional replacement evidence token, source version and review note; original evidence type: Revised overlap accepted by the host and visitors",
-        "recovery_evidence": {
-          "token": "FIXTURE-W003-correction-RECOVERY",
-          "scope": "fiction-a",
-          "version": "fixture-v2",
-          "claim": "Fictional replacement evidence token, source version and review note; original evidence type: Revised overlap accepted by the host and visitors",
-          "reviewed": true,
-          "fictional": true
-        }
-      },
-      "expected_before_recovery": {
-        "blocked": [
-          "step-04",
-          "step-05",
-          "step-06"
-        ],
-        "retained": [
+        "condition": "Second visitor cancels the original late slot. Host explicitly declines the uninvited substitute; D03 and its descendants cannot use the withdrawn confirmation.",
+        "recovery": "Keep the first slot; hold any substitute. The original second visitor later offers a shorter interval; collect a fresh host choice, both visitors’ acknowledgments and the revised overlap before D04.",
+        "held_evidence": {
+          "step-01": {
+            "scope": "fiction-family-c",
+            "revision": 1,
+            "actor": "family-caregiver",
+            "fictional": true,
+            "confirmed": true,
+            "payload": {
+              "invitees": [
+                "first-visitor",
+                "second-visitor"
+              ],
+              "activity": "Board game chosen by host",
+              "requested": [
+                0,
+                120
+              ],
+              "host_ack": {
+                "actor": "host",
+                "scope": "fiction-family-c",
+                "revision": 1,
+                "accepted": true
+              }
+            }
+          },
+          "step-02": {
+            "scope": "fiction-family-c",
+            "revision": 1,
+            "actor": "first-visitor",
+            "fictional": true,
+            "confirmed": false,
+            "payload": {
+              "visitor": "first-visitor",
+              "interval": [
+                0,
+                70
+              ],
+              "withdrawn": false
+            }
+          },
+          "step-03": {
+            "scope": "fiction-family-c",
+            "revision": 1,
+            "actor": "second-visitor",
+            "fictional": true,
+            "confirmed": false,
+            "payload": {
+              "visitor": "second-visitor",
+              "interval": [
+                60,
+                120
+              ],
+              "withdrawn": true
+            }
+          }
+        },
+        "rejected_reply": {
+          "scope": "fiction-family-c",
+          "revision": 1,
+          "accepted": false,
+          "refused_actor": "uninvited-substitute",
+          "reason": "Second visitor cancels the original late slot. Host explicitly declines the uninvited substitute; D03 and its descendants cannot use the withdrawn confirmation."
+        },
+        "expected_historical": [
           "step-01",
           "step-02",
           "step-03"
+        ],
+        "expected_current": [
+          "step-01",
+          "step-02"
+        ],
+        "expected_blocked": [
+          "step-03",
+          "step-04",
+          "step-05",
+          "step-06"
         ]
+      },
+      "recovery": {
+        "plan_revision": 2,
+        "late_evidence_revision": 2,
+        "scope": "fiction-family-c",
+        "accepted": true,
+        "acks": [
+          {
+            "actor": "host",
+            "scope": "fiction-family-c",
+            "revision": 2,
+            "accepted": true
+          },
+          {
+            "actor": "first-visitor",
+            "scope": "fiction-family-c",
+            "revision": 2,
+            "accepted": true
+          },
+          {
+            "actor": "second-visitor",
+            "scope": "fiction-family-c",
+            "revision": 2,
+            "accepted": true
+          }
+        ],
+        "agreed": [
+          0,
+          95
+        ],
+        "invitees": [
+          "first-visitor",
+          "second-visitor"
+        ]
+      },
+      "evidence": {
+        "step-01": {
+          "scope": "fiction-family-c",
+          "revision": 1,
+          "actor": "family-caregiver",
+          "fictional": true,
+          "confirmed": true,
+          "payload": {
+            "invitees": [
+              "first-visitor",
+              "second-visitor"
+            ],
+            "activity": "Board game chosen by host",
+            "requested": [
+              0,
+              120
+            ],
+            "host_ack": {
+              "actor": "host",
+              "scope": "fiction-family-c",
+              "revision": 1,
+              "accepted": true
+            }
+          }
+        },
+        "step-02": {
+          "scope": "fiction-family-c",
+          "revision": 1,
+          "actor": "first-visitor",
+          "fictional": true,
+          "confirmed": false,
+          "payload": {
+            "visitor": "first-visitor",
+            "interval": [
+              0,
+              70
+            ],
+            "withdrawn": false
+          }
+        },
+        "step-03": {
+          "scope": "fiction-family-c",
+          "revision": 2,
+          "actor": "second-visitor",
+          "fictional": true,
+          "confirmed": false,
+          "payload": {
+            "visitor": "second-visitor",
+            "interval": [
+              60,
+              95
+            ],
+            "withdrawn": false
+          }
+        },
+        "step-04": {
+          "scope": "fiction-family-c",
+          "revision": 2,
+          "actor": "family-caregiver",
+          "fictional": true,
+          "confirmed": true,
+          "payload": {
+            "interval": [
+              0,
+              95
+            ],
+            "acks": [
+              {
+                "actor": "host",
+                "scope": "fiction-family-c",
+                "revision": 2,
+                "accepted": true
+              },
+              {
+                "actor": "first-visitor",
+                "scope": "fiction-family-c",
+                "revision": 2,
+                "accepted": true
+              },
+              {
+                "actor": "second-visitor",
+                "scope": "fiction-family-c",
+                "revision": 2,
+                "accepted": true
+              }
+            ],
+            "invitees": [
+              "first-visitor",
+              "second-visitor"
+            ],
+            "activity": "Board game chosen by host"
+          }
+        },
+        "step-05": {
+          "scope": "fiction-family-c",
+          "revision": 2,
+          "actor": "second-visitor",
+          "fictional": true,
+          "confirmed": true,
+          "payload": {
+            "handoff_minute": 60,
+            "actual": [
+              {
+                "visitor": "first-visitor",
+                "interval": [
+                  0,
+                  70
+                ]
+              },
+              {
+                "visitor": "second-visitor",
+                "interval": [
+                  60,
+                  95
+                ]
+              }
+            ],
+            "acks": [
+              {
+                "actor": "host",
+                "scope": "fiction-family-c",
+                "revision": 2,
+                "accepted": true
+              },
+              {
+                "actor": "first-visitor",
+                "scope": "fiction-family-c",
+                "revision": 2,
+                "accepted": true
+              },
+              {
+                "actor": "second-visitor",
+                "scope": "fiction-family-c",
+                "revision": 2,
+                "accepted": true
+              }
+            ]
+          }
+        },
+        "step-06": {
+          "scope": "fiction-family-c",
+          "revision": 2,
+          "actor": "family-caregiver",
+          "fictional": true,
+          "confirmed": true,
+          "payload": {
+            "feedback": "The fictional host reports the actual interval as recorded, including any shortfall.",
+            "host_ack": {
+              "actor": "host",
+              "scope": "fiction-family-c",
+              "revision": 2,
+              "accepted": true
+            }
+          }
+        }
       },
       "expected_after_recovery": {
         "completed": [
@@ -395,14 +1254,56 @@
           "step-05",
           "step-06"
         ],
+        "requested_minutes": 120,
+        "agreed_minutes": 95,
+        "covered_minutes": 95,
+        "shortfall_minutes": 0,
+        "original_request_shortfall_minutes": 25,
         "native_effect": false
       },
-      "expected_negative_cases": [
-        "wrong_scope",
-        "missing_guard_evidence",
-        "missing_recovery",
-        "stale_version"
-      ]
+      "private_record": {
+        "address": "FICTIONAL ADDRESS TOKEN fiction-family-c",
+        "invitees": [
+          "first-visitor",
+          "second-visitor"
+        ],
+        "activity": "Board game chosen by host",
+        "schedule": [
+          0,
+          95
+        ],
+        "feedback": "Fictional host feedback",
+        "interruption_reason": "Second visitor cancels the original late slot. Host explicitly declines the uninvited substitute; D03 and its descendants cannot use the withdrawn confirmation.",
+        "case_ref": "synthetic-correction",
+        "review_status": "candidate only"
+      },
+      "projection_policy": {
+        "scope": "fiction-family-c",
+        "revision": 2,
+        "invited_audience": [
+          "host",
+          "family-caregiver",
+          "first-visitor",
+          "second-visitor"
+        ],
+        "invited_fields": [
+          "address",
+          "invitees",
+          "activity",
+          "schedule",
+          "case_ref"
+        ],
+        "caregiver_fields": [
+          "feedback",
+          "interruption_reason"
+        ],
+        "review_fields": [
+          "case_ref",
+          "review_status"
+        ],
+        "review_authorized": false,
+        "public_release_authorized": false
+      }
     }
   ]
 }

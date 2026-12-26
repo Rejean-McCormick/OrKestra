@@ -1,30 +1,44 @@
-# R041 Review
+# R041 revised-candidate evidence and admission review
 
-Status: candidate design only; locally generated and source-mapped. Native qualification unresolved.
+**Status:** candidate_design_only; local fixture tests passed. Not admitted, not owner-qualified, not deployed. Maintainer review required before replacing the checkpoint; same pack ID/version now has different bytes.
 
-- Source: kOA-Workflow_Code_snapshot.zip / data/roles/W041.json, SHA-256 `b95551ad597a9c4657a4dc5a22529722c6c8a9f20f45f5f63e2970e20e3c7c9b` matched exact source bytes and frozen index. All source decision/pattern IDs and exception mapping preserved; all roles trace to a verified authored actor or focal workflow record. No assumption of native role grant.
-- Pack SHA-256: `341dee062140645f865b8fcd64316b87eeeffadf11a81e18fdd4deb9b8d0b08b`; binding SHA-256: `c9a579402af0d416a962b80b664e063f7b910b14c1631ea130fee58f72f5e8fe`.
-- Source index SHA-256: `b5185c6e79050a05210c9f7508c788d7708b186d7a8decb2b765a561a3228a8f`; ecosystem SHA-256: `e26a3388ac1531936b3dcac4f99a3f95f057613c8c54118ba5f920cfc8615783`.
-- Verified candidate owner evidence bytes in prompt:
-- koa-workflow.role-rehearsal: docs/roles.md SHA-256 d9202a2399cee3ee74df639880ccfba90d6239adf88bff2cb89463c8dce5f1d6
-- kontexte.mission-frames: docs/banque-worlds/INDEX_TRAMES_EXISTANTES.md SHA-256 71cb9588dabbc226e8e08899d2cd74816e88ddfaa27e11eccc2d430de9966854, docs/ekole-orgo/03_FRAME_UNIVERSEL_ROLES_ET_MISSIONS.md SHA-256 e0196cccf2d8c219afe11af1208be8a7ce87c8f1c5514d91b11c5e2a87624da9
-- orgo.operational-work: README.md SHA-256 43b5050baa59d0a1068a43843bfa0e7e5065eded22b2158d142739ab37cc80cc
-- keyflow.parameter-forms: README.md SHA-256 0d1442e3e0de42a36d7951e96424be25d7ee1bb3f48844f807ba7bd529c806fe
-- kor.mobile-projection: README.md SHA-256 e9f5d638665360c81a18385f550b9a5806588f1a2736f906fde351c92323761f
-- Rights: source references/decision labels are for the supplied private design exercise; no upstream licensing or redistribution right asserted. No external factual source or personal data used. Capture is partial and source contract versions are not adopted.
-- Scope/privacy: The city confirms access. Keep the load, the driver’s contact details and the shop’s staffing schedule in the private booking. The replay checker uses synthetic evidence and holds unauthorized projection; no clinical, legal, financial, hiring or construction advice/decision, live credentials or actual owner data. Edge/reference semantics need owner review.
-- Remaining gap: adaptation variants are design-level analogies using the same decision pattern route and fictional evidence tokens, not validated native scenario conversions. The local checker validates the declared graph and synthetic token checks, not domain evidence authenticity, rights, or true approvals. Domain reviewer must evaluate substantive analogy and source scope before reuse.
-- Local test status: schema/semantic pack and sidecar validation passed during build. Replay, composition and scoped assembly results recorded below after execution.
+## Source and rights verification (2026-12-23 capture)
 
-## Executed scoped checks
+- Frozen upstream index: `b5185c6e79050a05210c9f7508c788d7708b186d7a8decb2b765a561a3228a8f`.
+- Frozen ecosystem catalogue: `e26a3388ac1531936b3dcac4f99a3f95f057613c8c54118ba5f920cfc8615783`.
+- W041: kOA-Workflow_Code_snapshot.zip/data/roles/W041.json, `b95551ad597a9c4657a4dc5a22529722c6c8a9f20f45f5f63e2970e20e3c7c9b`; matched index and actual member bytes, all six decision/pattern/actor/guard/prerequisite mappings, M38 exception, original success measure and privacy boundary.
+- Verified supporting W035, W074, W076 member bytes and indexed references; consulted role records. They are documented analogies, not exact upstream identity or mandate.
+- Verified every pinned catalogue evidence member and whole owner archive for kOA-Workflow, Kontexte, Orgo, Konnaxion, KeyFlow and Kor (see source_verification in replay.json, including every locator and hash). Consulted kOA-Workflow README, docs/roles.md and docs/contract.md; Kontexte frame index and universal frame; Orgo README/owner instructions/v3 workflow contract; Konnaxion owner instructions/README; KeyFlow and Kor owner instructions and README; Kor total delivery contract. The actual `transport-commande` index entry is a candidate frame analogy.
+- All captured owner adoption fields are null. No supported bilateral access-notice resolver, booking operation, grant, receipt validation, versioned publication contract or IK profile adoption is established for this composition. Do not infer API availability from source descriptions.
+- Source references are for this private design review. No upstream corpus redistribution/license, authority, or real-world fact is asserted. All business records and times are fictional; no live public research, driver details, real credentials, network call, owner effect or actual publication. Public-source candidates were not needed for this assignment. Source licenses/actual rights and applicable policies remain owner/domain review items.
 
-- `python check_replay.py`: PASS, 30 fixture assertions/check groups across 3 scenarios; no native effect.
-- Composition via baseline `orkestra.core.preview`: PASS with exact pack pin.
-- Assembly via baseline `orkestra.ecosystem.assembly` against isolated candidate root: PASS; two independently scoped contexts and required unresolved owner handoff blocked. Plan fingerprint `a97ee3aa6e54eeb59e4cff5726a4142fe8d552ea3fecd15b347602ce4675535b`.
-- Negative exact sidecar pin rejection: PASS. No inherited permission/native effect/cross-scope data access.
+## Changes from the implementation checkpoint
 
-- Shared test on role-only integration stage: /opt/codex/runtimes/codex-primary-runtime/dependencies/python/bin/python -m orkestra validate — PASS.
+| Artifact | Checkpoint SHA-256 | Revised SHA-256 |
+|---|---|---|
+| pack.json | 341dee062140645f865b8fcd64316b87eeeffadf11a81e18fdd4deb9b8d0b08b | 8506044c1981574e3b35b61418784acedababdcb1d50f3d801034e13966e3006 |
+| bindings.json | c9a579402af0d416a962b80b664e063f7b910b14c1631ea130fee58f72f5e8fe | c6c355a4585c589df217d3c20b6a8d0074ff8f9076cf9410b0716754fef4b409 |
 
-- Shared test on role-only integration stage: /opt/codex/runtimes/codex-primary-runtime/dependencies/python/bin/python -m unittest discover -s tests -v — FAIL/NOT RUN (exit 1); see central role-validation summary. Baseline tests must remain unchanged in branch work..
+Audited initial single-model, generic-token candidate. Replaced token-only rehearsal with three distinct case scopes and timestamped domain evidence, calculated full slots and receipt lag, retained historical/independent evidence through scoped interruptions, tested withdrawal/refusal, and added a distinct access-only city model rather than duplicate the private booking model. Clarified role analogies, privacy allowlist, optional Kontexte reference versus necessary owner handoffs, candidate recipes and owner gaps. Kept stable original local role and step IDs and frozen source pins. New city model uses separate local step IDs; not a native World. All pack and overlay request digests updated. No shared changes proposed beyond the maintainer's normal immutable-version admission procedure.
 
-- Shared test on role-only integration stage: node --test tests/launchpad.test.js — PASS.
+## Executed tests against the extracted consolidated checkpoint
+
+| Check | Result |
+|---|---|
+| python -m orkestra validate | PASS — 143 packs, 143 overlays, 401 retained refs, 55 components |
+| python -m unittest discover -s tests -v | PASS — 42 tests |
+| node --test tests/launchpad.test.js | PASS — 5 tests |
+| python library/packs/role-w041/0.1.0/check_replay.py | PASS — 7 test methods (with many per-case/subtest assertions); 3 main rehearsals + city candidate projection |
+| python -m orkestra preview library/packs/role-w041/0.1.0/composition.json | PASS — exact pinned candidate |
+| python -m orkestra assembly library/packs/role-w041/0.1.0/assembly.json | PASS — planner produced two isolated scopes and blocked required native handoffs |
+| workstreams/integration/role-admission/verify_roles.py SMARTDUMP | PASS — shared source-graph verifier, including revised R041 |
+| assembly isolation and negative pin/scope checks | PASS — rejected tampered pack digest, tampered binding digest and duplicate scope; no native effect, permission, importability or cross-scope access |
+
+Assembly fingerprint: `f3341787f53ff594f936d60ac4e806fbd4055cc9ba389bbb8ab6b3b7e373f6d6`.
+Scope market-private: owner-handoff unresolved. Scope pantry-private: city-notice-handoff and owner-handoff unresolved. The planner passing is not a successful handoff. No live service, owner-native replay, deployment, domain acceptance or rights certification was attempted.
+
+## Remaining review
+
+The checker is a bounded local test of fixed synthetic evidence and declared timing/identity constraints. It is not a booking executor, a general workflow engine, an authentication mechanism or proof of authentic evidence. Exact notice issue semantics, carrier receipts and minimum necessary permissions need city/app/transport owners' approved scope, signed/adopted contracts and independent tests. Domain reviewer must evaluate the variant analogy and assumed staffing durations. All actual owner assignments, publication, corrections and revocation remain out of scope. The expanded SmartDump satisfies source evidence needs for local review; live source access/authorization must be requested separately if native implementation is later required.
+
+Artifact inventory: 2 models, 2 recipes, 4 scenarios (3 full role rehearsals plus 1 city-only analogue), 4 fictional dossiers, 4 unique actor roles, 5 capability bindings. `digest-changes.json` records each file's prior and revised digest; it excludes its own self-referential digest.

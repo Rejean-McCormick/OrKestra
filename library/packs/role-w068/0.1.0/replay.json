@@ -85,323 +85,1386 @@
   },
   "success_measure": "Number of return appointments booked before both the revised quote and part availability are confirmed.",
   "privacy_boundary": "The exercise covers the quote and appointment. Leave part selection and any repair decisions to the qualified service team.",
-  "initial": {
-    "scope": "fiction-a",
-    "completed": [],
-    "native_effect": false
-  },
-  "projection": {
-    "private": {
-      "source_note": "SYNTHETIC-PRIVATE-W068",
-      "restricted_receipt": "SYNTHETIC-OWNER-REVIEW-ONLY"
-    },
-    "allowed_candidate_fields": [
-      "case_ref",
-      "review_status"
-    ],
-    "candidate": {
-      "case_ref": "FICTION-W068",
-      "review_status": "candidate only"
-    },
-    "public_release_authorized": false
-  },
   "scenarios": [
     {
-      "scenario": "original",
-      "trigger": "Fictional source-pattern rehearsal: At a scheduled repair visit, the part reference on the supplier slip differs from the one the customer approved.",
-      "outcome": "Expected fictional finish: The customer accepts the revised quote and confirms a return visit tied to the corrected part reference. Measurement: Number of return appointments booked before both the revised quote and part availability are confirmed.",
-      "evidence": {
+      "id": "original",
+      "title": "The part on the quote has changed",
+      "classification": "fictional_simulation",
+      "scope": "household-a",
+      "visit": "V8",
+      "calendar_epoch": "2026-12-01",
+      "customer_ref": "V8-customer-alias",
+      "required_quantity": 1,
+      "trigger": "Scheduled household visit: supplier slip has a different reference from accepted Q1.",
+      "condition": "Supplier moves the delivery date; revised timing must be accepted.",
+      "metric": {
+        "name": "Number of return appointments booked before both the revised quote and part availability are confirmed.",
+        "unit": "appointments",
+        "basis": "Count distinct premature booked appointment IDs, including later cancellations; an unbooked proposal is not a booking."
+      },
+      "initial": {
+        "quote": {
+          "ref": "V8-Q1",
+          "scope": "household-a",
+          "actor": "plumber",
+          "tick": 0,
+          "event_date": "2026-12-01",
+          "fictional": true,
+          "visit": "V8",
+          "customer_ref": "V8-customer-alias",
+          "quote_number": "Q1",
+          "lines": [
+            {
+              "line": "part",
+              "part_ref": "V8-part-A",
+              "quantity": 1,
+              "unit_amount": 30
+            },
+            {
+              "line": "visit-admin",
+              "part_ref": null,
+              "quantity": 1,
+              "unit_amount": 20
+            }
+          ],
+          "total": 50,
+          "unit": "fictional-credits",
+          "terms": "documentary-return-visit-only",
+          "earliest_return_day": 1,
+          "earliest_return_date": "2026-12-02",
+          "availability_ref": null,
+          "supersedes": null,
+          "repair_authorized": false
+        },
+        "quote_acceptance": {
+          "ref": "V8-Q1-acceptance",
+          "scope": "household-a",
+          "actor": "customer",
+          "tick": 1,
+          "event_date": "2026-12-01",
+          "fictional": true,
+          "visit": "V8",
+          "customer_ref": "V8-customer-alias",
+          "quote_ref": "V8-Q1",
+          "quote_sha256": "1334be394cc83839d50191af0b0ca7b56c982b6fa1d7b1af1a351beaedd36c9e",
+          "decision": "accept"
+        },
+        "supplier_slip": {
+          "ref": "V8-supplier-slip",
+          "scope": "household-a",
+          "actor": "supplier-fixture",
+          "tick": 2,
+          "event_date": "2026-12-01",
+          "fictional": true,
+          "visit": "V8",
+          "part_ref": "V8-part-B",
+          "quantity": 1
+        },
+        "qualified_reference": {
+          "ref": "V8-team-reference",
+          "scope": "household-a",
+          "actor": "qualified-service-team-fixture",
+          "tick": 4,
+          "event_date": "2026-12-01",
+          "fictional": true,
+          "visit": "V8",
+          "request_ref": "V8-service-request",
+          "part_ref": "V8-part-B",
+          "quantity": 1,
+          "decision": "opaque-reference-reviewed-fixture"
+        },
+        "supplier_availability": {
+          "ref": "V8-availability-r1",
+          "scope": "household-a",
+          "actor": "supplier-fixture",
+          "tick": 5,
+          "event_date": "2026-12-01",
+          "fictional": true,
+          "visit": "V8",
+          "selection_ref": "V8-team-reference",
+          "part_ref": "V8-part-B",
+          "quantity_confirmed": 1,
+          "earliest_day": 2,
+          "earliest_date": "2026-12-03",
+          "status": "confirmed"
+        },
+        "comparison": {
+          "ref": "V8-Q2-r1-compare",
+          "scope": "household-a",
+          "actor": "plumber",
+          "tick": 7,
+          "event_date": "2026-12-01",
+          "fictional": true,
+          "visit": "V8",
+          "old_quote_ref": "V8-Q1",
+          "new_quote_ref": "V8-Q2-r1",
+          "old_quote_sha256": "1334be394cc83839d50191af0b0ca7b56c982b6fa1d7b1af1a351beaedd36c9e",
+          "new_quote_sha256": "1ced459de3739d09ca76448f88781fc16b4d212451901e8d190ac6bba4bb855d",
+          "old_total": 50,
+          "new_total": 65,
+          "changed_line_ids": [
+            "part"
+          ],
+          "earliest_return_day": 3
+        }
+      },
+      "steps": {
         "step-01": {
-          "token": "FIXTURE-W068-original-step-01",
-          "scope": "fiction-a",
-          "version": "fixture-v1",
-          "claim": "Candidate evidence: V8 discrepancy links the supplier slip to quote Q1",
-          "guard_reviewed": true,
-          "fictional": true
+          "ref": "V8-discrepancy",
+          "scope": "household-a",
+          "actor": "plumber",
+          "tick": 3,
+          "event_date": "2026-12-01",
+          "fictional": true,
+          "visit": "V8",
+          "request_ref": "V8-service-request",
+          "quote_ref": "V8-Q1",
+          "slip_ref": "V8-supplier-slip",
+          "approved_part": "V8-part-A",
+          "slip_part": "V8-part-B",
+          "status": "held-for-review"
         },
         "step-02": {
-          "token": "FIXTURE-W068-original-step-02",
-          "scope": "fiction-a",
-          "version": "fixture-v1",
-          "claim": "Candidate evidence: Confirmed reference and earliest available date",
-          "guard_reviewed": true,
-          "fictional": true
+          "ref": "V8-parts-review-r1",
+          "scope": "household-a",
+          "actor": "parts-coordinator",
+          "tick": 6,
+          "event_date": "2026-12-01",
+          "fictional": true,
+          "visit": "V8",
+          "selection_ref": "V8-team-reference",
+          "availability_ref": "V8-availability-r1",
+          "part_ref": "V8-part-B",
+          "quantity": 1,
+          "earliest_day": 2,
+          "status": "verified"
         },
         "step-03": {
-          "token": "FIXTURE-W068-original-step-03",
-          "scope": "fiction-a",
-          "version": "fixture-v1",
-          "claim": "Candidate evidence: Q2 comparison showing the change from Q1",
-          "guard_reviewed": true,
-          "fictional": true
+          "ref": "V8-Q2-r1",
+          "scope": "household-a",
+          "actor": "plumber",
+          "tick": 7,
+          "event_date": "2026-12-01",
+          "fictional": true,
+          "visit": "V8",
+          "customer_ref": "V8-customer-alias",
+          "quote_number": "Q2",
+          "lines": [
+            {
+              "line": "part",
+              "part_ref": "V8-part-B",
+              "quantity": 1,
+              "unit_amount": 45
+            },
+            {
+              "line": "visit-admin",
+              "part_ref": null,
+              "quantity": 1,
+              "unit_amount": 20
+            }
+          ],
+          "total": 65,
+          "unit": "fictional-credits",
+          "terms": "documentary-return-visit-only",
+          "earliest_return_day": 3,
+          "earliest_return_date": "2026-12-04",
+          "availability_ref": "V8-availability-r1",
+          "supersedes": "V8-Q1",
+          "repair_authorized": false
         },
         "step-04": {
-          "token": "FIXTURE-W068-original-step-04",
-          "scope": "fiction-a",
-          "version": "fixture-v1",
-          "claim": "Candidate evidence: Dated customer acceptance tied to Q2",
-          "guard_reviewed": true,
-          "fictional": true
+          "ref": "V8-Q2-acceptance-r1",
+          "scope": "household-a",
+          "actor": "customer",
+          "tick": 8,
+          "event_date": "2026-12-01",
+          "fictional": true,
+          "visit": "V8",
+          "customer_ref": "V8-customer-alias",
+          "quote_ref": "V8-Q2-r1",
+          "quote_sha256": "1ced459de3739d09ca76448f88781fc16b4d212451901e8d190ac6bba4bb855d",
+          "decision": "accept"
         },
         "step-05": {
-          "token": "FIXTURE-W068-original-step-05",
-          "scope": "fiction-a",
-          "version": "fixture-v1",
-          "claim": "Candidate evidence: Return booking linked to the accepted quote and part",
-          "guard_reviewed": true,
-          "fictional": true
+          "ref": "V8-return-booking",
+          "scope": "household-a",
+          "actor": "plumber",
+          "tick": 15,
+          "event_date": "2026-12-01",
+          "fictional": true,
+          "visit": "V8",
+          "quote_ref": "V8-Q2-r2",
+          "quote_sha256": "1783a7768a15ef9dcb81e155e45529496185a8398294e22ba5f2713c3930b640",
+          "acceptance_ref": "V8-Q2-acceptance-r2",
+          "availability_ref": "V8-availability-r2",
+          "parts_review_ref": "V8-parts-review-r2",
+          "part_ref": "V8-part-B",
+          "quantity": 1,
+          "visit_day": 6,
+          "visit_date": "2026-12-07",
+          "window_offer_ref": "V8-window-offer",
+          "quote_link_ref": "V8-Q2-r2",
+          "state": "booked"
         },
         "step-06": {
-          "token": "FIXTURE-W068-original-step-06",
-          "scope": "fiction-a",
-          "version": "fixture-v1",
-          "claim": "Candidate evidence: Customer confirmation of one return visit under Q2",
-          "guard_reviewed": true,
-          "fictional": true
+          "ref": "V8-customer-readback",
+          "scope": "household-a",
+          "actor": "customer",
+          "tick": 16,
+          "event_date": "2026-12-01",
+          "fictional": true,
+          "visit": "V8",
+          "customer_ref": "V8-customer-alias",
+          "appointment_ref": "V8-return-booking",
+          "quote_ref": "V8-Q2-r2",
+          "quote_sha256": "1783a7768a15ef9dcb81e155e45529496185a8398294e22ba5f2713c3930b640",
+          "quote_number": "Q2",
+          "visit_day": 6,
+          "visit_date": "2026-12-07",
+          "decision": "confirmed",
+          "repair_authorized": false
         }
       },
       "interruption": {
+        "ref": "V8-interruption",
+        "scope": "household-a",
+        "actor": "plumber",
+        "tick": 9,
+        "event_date": "2026-12-01",
+        "fictional": true,
+        "visit": "V8",
         "before": "step-05",
-        "owner": "plumber",
-        "condition": "The supplier moves the delivery date",
-        "recovery": "Send the revised timing for fresh agreement and keep the return slot open until the customer replies.",
-        "proof": "Customer decision on the changed appointment window",
-        "recovery_evidence": {
-          "token": "FIXTURE-W068-original-RECOVERY",
-          "scope": "fiction-a",
-          "version": "fixture-v2",
-          "claim": "Customer decision on the changed appointment window",
-          "reviewed": true,
-          "fictional": true
-        }
-      },
-      "expected_before_recovery": {
-        "blocked": [
-          "step-05",
-          "step-06"
-        ],
-        "retained": [
-          "step-01",
+        "condition": "Supplier moves the delivery date; revised timing must be accepted.",
+        "affected": [
           "step-02",
           "step-03",
           "step-04"
-        ]
-      },
-      "expected_after_recovery": {
-        "completed": [
-          "step-01",
-          "step-02",
-          "step-03",
-          "step-04",
-          "step-05",
-          "step-06"
         ],
-        "native_effect": false
+        "retained": [
+          "step-01"
+        ],
+        "prior_quote_ref": "V8-Q2-r1",
+        "prior_acceptance_ref": "V8-Q2-acceptance-r1",
+        "prior_availability_ref": "V8-availability-r1",
+        "status": "held",
+        "booked": false
       },
-      "expected_negative_cases": [
-        "wrong_scope",
-        "missing_guard_evidence",
-        "missing_recovery",
-        "stale_version"
-      ]
+      "recovery": {
+        "availability_withdrawal": {
+          "ref": "V8-availability-withdrawal",
+          "scope": "household-a",
+          "actor": "supplier-fixture",
+          "tick": 9,
+          "event_date": "2026-12-01",
+          "fictional": true,
+          "visit": "V8",
+          "prior_availability_ref": "V8-availability-r1",
+          "part_ref": "V8-part-B",
+          "quantity_confirmed": 1,
+          "earliest_day": 5,
+          "earliest_date": "2026-12-06",
+          "status": "date-changed"
+        },
+        "availability": {
+          "ref": "V8-availability-r2",
+          "scope": "household-a",
+          "actor": "supplier-fixture",
+          "tick": 10,
+          "event_date": "2026-12-01",
+          "fictional": true,
+          "visit": "V8",
+          "selection_ref": "V8-team-reference",
+          "part_ref": "V8-part-B",
+          "quantity_confirmed": 1,
+          "earliest_day": 5,
+          "earliest_date": "2026-12-06",
+          "status": "confirmed",
+          "supersedes": "V8-availability-r1"
+        },
+        "parts_review": {
+          "ref": "V8-parts-review-r2",
+          "scope": "household-a",
+          "actor": "parts-coordinator",
+          "tick": 11,
+          "event_date": "2026-12-01",
+          "fictional": true,
+          "visit": "V8",
+          "selection_ref": "V8-team-reference",
+          "availability_ref": "V8-availability-r2",
+          "part_ref": "V8-part-B",
+          "quantity": 1,
+          "earliest_day": 5,
+          "status": "verified",
+          "supersedes": "V8-parts-review-r1"
+        },
+        "quote": {
+          "ref": "V8-Q2-r2",
+          "scope": "household-a",
+          "actor": "plumber",
+          "tick": 12,
+          "event_date": "2026-12-01",
+          "fictional": true,
+          "visit": "V8",
+          "customer_ref": "V8-customer-alias",
+          "quote_number": "Q2",
+          "lines": [
+            {
+              "line": "part",
+              "part_ref": "V8-part-B",
+              "quantity": 1,
+              "unit_amount": 45
+            },
+            {
+              "line": "visit-admin",
+              "part_ref": null,
+              "quantity": 1,
+              "unit_amount": 20
+            }
+          ],
+          "total": 65,
+          "unit": "fictional-credits",
+          "terms": "documentary-return-visit-only",
+          "earliest_return_day": 6,
+          "earliest_return_date": "2026-12-07",
+          "availability_ref": "V8-availability-r2",
+          "supersedes": "V8-Q2-r1",
+          "repair_authorized": false
+        },
+        "comparison": {
+          "ref": "V8-Q2-r2-compare",
+          "scope": "household-a",
+          "actor": "plumber",
+          "tick": 12,
+          "event_date": "2026-12-01",
+          "fictional": true,
+          "visit": "V8",
+          "old_quote_ref": "V8-Q2-r1",
+          "new_quote_ref": "V8-Q2-r2",
+          "old_quote_sha256": "1ced459de3739d09ca76448f88781fc16b4d212451901e8d190ac6bba4bb855d",
+          "new_quote_sha256": "1783a7768a15ef9dcb81e155e45529496185a8398294e22ba5f2713c3930b640",
+          "old_total": 65,
+          "new_total": 65,
+          "changed_line_ids": [],
+          "earliest_return_day": 6
+        },
+        "window_offer": {
+          "ref": "V8-window-offer",
+          "scope": "household-a",
+          "actor": "plumber",
+          "tick": 13,
+          "event_date": "2026-12-01",
+          "fictional": true,
+          "visit": "V8",
+          "quote_ref": "V8-Q2-r2",
+          "quote_sha256": "1783a7768a15ef9dcb81e155e45529496185a8398294e22ba5f2713c3930b640",
+          "availability_ref": "V8-availability-r2",
+          "visit_day": 6,
+          "visit_date": "2026-12-07",
+          "state": "proposed-unbooked"
+        },
+        "acceptance": {
+          "ref": "V8-Q2-acceptance-r2",
+          "scope": "household-a",
+          "actor": "customer",
+          "tick": 14,
+          "event_date": "2026-12-01",
+          "fictional": true,
+          "visit": "V8",
+          "customer_ref": "V8-customer-alias",
+          "quote_ref": "V8-Q2-r2",
+          "quote_sha256": "1783a7768a15ef9dcb81e155e45529496185a8398294e22ba5f2713c3930b640",
+          "decision": "accept",
+          "supersedes": "V8-Q2-acceptance-r1",
+          "window_offer_ref": "V8-window-offer",
+          "agreed_visit_day": 6,
+          "agreed_visit_date": "2026-12-07"
+        }
+      },
+      "booking_ledger": [
+        {
+          "event_ref": "V8-window-offer",
+          "kind": "offer",
+          "tick": 13,
+          "appointment_ref": "V8-return-booking",
+          "quote_ref": "V8-Q2-r2",
+          "availability_ref": "V8-availability-r2"
+        },
+        {
+          "event_ref": "V8-return-booking",
+          "kind": "booked",
+          "tick": 15,
+          "appointment_ref": "V8-return-booking",
+          "quote_ref": "V8-Q2-r2",
+          "availability_ref": "V8-availability-r2"
+        }
+      ],
+      "expected": {
+        "before": {
+          "retained": [
+            "step-01"
+          ],
+          "blocked": [
+            "step-02",
+            "step-03",
+            "step-04",
+            "step-05",
+            "step-06"
+          ],
+          "return_booked": false,
+          "premature_bookings": 0,
+          "status": "held"
+        },
+        "after": {
+          "retained": [
+            "step-01",
+            "step-02",
+            "step-03",
+            "step-04",
+            "step-05",
+            "step-06"
+          ],
+          "blocked": [],
+          "return_booked": true,
+          "premature_bookings": 0,
+          "customer_confirmed": true,
+          "repair_authorized": false
+        }
+      },
+      "public_projection": {
+        "scope": "household-a",
+        "case_ref": "V8-service-request",
+        "state": "return-confirmed-fixture",
+        "premature_bookings": 0,
+        "repair_authorized": false
+      },
+      "private_fields": [
+        "customer_ref",
+        "quote_ref",
+        "quote_sha256",
+        "lines",
+        "total",
+        "part_ref",
+        "supplier_slip",
+        "availability_ref",
+        "visit_day",
+        "acceptance_ref",
+        "contact",
+        "refusal"
+      ],
+      "native_effect": false
     },
     {
-      "scenario": "transfer",
-      "trigger": "A revised part reference differs from a quote; document the mismatch without installation advice.",
-      "outcome": "A reviewed local candidate addresses this trigger with an equivalent evidence route. Measurement: elapsed minutes from alternative report to reviewed candidate; original measure remains Number of return appointments booked before both the revised quote and part availability are confirmed.",
-      "evidence": {
+      "id": "transfer",
+      "title": "Campus facilities — partial availability",
+      "classification": "fictional_simulation",
+      "scope": "campus-maintenance-b",
+      "visit": "CM12",
+      "calendar_epoch": "2026-12-01",
+      "customer_ref": "CM12-customer-alias",
+      "required_quantity": 3,
+      "trigger": "An institutional maintenance order covers three identical opaque part references; supplier slip differs from accepted Q1.",
+      "condition": "Supplier revises availability to only one of three; complete quantity and new timing must be confirmed.",
+      "metric": {
+        "name": "Number of return appointments booked before both the revised quote and part availability are confirmed.",
+        "unit": "appointments",
+        "basis": "Count distinct premature booked appointment IDs, including later cancellations; an unbooked proposal is not a booking."
+      },
+      "initial": {
+        "quote": {
+          "ref": "CM12-Q1",
+          "scope": "campus-maintenance-b",
+          "actor": "plumber",
+          "tick": 0,
+          "event_date": "2026-12-01",
+          "fictional": true,
+          "visit": "CM12",
+          "customer_ref": "CM12-customer-alias",
+          "quote_number": "Q1",
+          "lines": [
+            {
+              "line": "part",
+              "part_ref": "CM12-part-A",
+              "quantity": 3,
+              "unit_amount": 22
+            },
+            {
+              "line": "visit-admin",
+              "part_ref": null,
+              "quantity": 1,
+              "unit_amount": 20
+            }
+          ],
+          "total": 86,
+          "unit": "fictional-credits",
+          "terms": "documentary-return-visit-only",
+          "earliest_return_day": 1,
+          "earliest_return_date": "2026-12-02",
+          "availability_ref": null,
+          "supersedes": null,
+          "repair_authorized": false
+        },
+        "quote_acceptance": {
+          "ref": "CM12-Q1-acceptance",
+          "scope": "campus-maintenance-b",
+          "actor": "customer",
+          "tick": 1,
+          "event_date": "2026-12-01",
+          "fictional": true,
+          "visit": "CM12",
+          "customer_ref": "CM12-customer-alias",
+          "quote_ref": "CM12-Q1",
+          "quote_sha256": "baac2fcd3a0326ad4e018d17328aec8d25e8e276218bf5c88b4fa40be92d2801",
+          "decision": "accept"
+        },
+        "supplier_slip": {
+          "ref": "CM12-supplier-slip",
+          "scope": "campus-maintenance-b",
+          "actor": "supplier-fixture",
+          "tick": 2,
+          "event_date": "2026-12-01",
+          "fictional": true,
+          "visit": "CM12",
+          "part_ref": "CM12-part-B",
+          "quantity": 3
+        },
+        "qualified_reference": {
+          "ref": "CM12-team-reference",
+          "scope": "campus-maintenance-b",
+          "actor": "qualified-service-team-fixture",
+          "tick": 4,
+          "event_date": "2026-12-01",
+          "fictional": true,
+          "visit": "CM12",
+          "request_ref": "CM12-service-request",
+          "part_ref": "CM12-part-B",
+          "quantity": 3,
+          "decision": "opaque-reference-reviewed-fixture"
+        },
+        "supplier_availability": {
+          "ref": "CM12-availability-r1",
+          "scope": "campus-maintenance-b",
+          "actor": "supplier-fixture",
+          "tick": 5,
+          "event_date": "2026-12-01",
+          "fictional": true,
+          "visit": "CM12",
+          "selection_ref": "CM12-team-reference",
+          "part_ref": "CM12-part-B",
+          "quantity_confirmed": 3,
+          "earliest_day": 3,
+          "earliest_date": "2026-12-04",
+          "status": "confirmed"
+        },
+        "comparison": {
+          "ref": "CM12-Q2-r1-compare",
+          "scope": "campus-maintenance-b",
+          "actor": "plumber",
+          "tick": 7,
+          "event_date": "2026-12-01",
+          "fictional": true,
+          "visit": "CM12",
+          "old_quote_ref": "CM12-Q1",
+          "new_quote_ref": "CM12-Q2-r1",
+          "old_quote_sha256": "baac2fcd3a0326ad4e018d17328aec8d25e8e276218bf5c88b4fa40be92d2801",
+          "new_quote_sha256": "590294015c135094d09bd1633bda3eaf1d85f6624665b4d0ae8ad476953acc15",
+          "old_total": 86,
+          "new_total": 113,
+          "changed_line_ids": [
+            "part"
+          ],
+          "earliest_return_day": 4
+        }
+      },
+      "steps": {
         "step-01": {
-          "token": "FIXTURE-W068-transfer-step-01",
-          "scope": "fiction-a",
-          "version": "fixture-v1",
-          "claim": "Candidate evidence: V8 discrepancy links the supplier slip to quote Q1",
-          "guard_reviewed": true,
-          "fictional": true
+          "ref": "CM12-discrepancy",
+          "scope": "campus-maintenance-b",
+          "actor": "plumber",
+          "tick": 3,
+          "event_date": "2026-12-01",
+          "fictional": true,
+          "visit": "CM12",
+          "request_ref": "CM12-service-request",
+          "quote_ref": "CM12-Q1",
+          "slip_ref": "CM12-supplier-slip",
+          "approved_part": "CM12-part-A",
+          "slip_part": "CM12-part-B",
+          "status": "held-for-review"
         },
         "step-02": {
-          "token": "FIXTURE-W068-transfer-step-02",
-          "scope": "fiction-a",
-          "version": "fixture-v1",
-          "claim": "Candidate evidence: Confirmed reference and earliest available date",
-          "guard_reviewed": true,
-          "fictional": true
+          "ref": "CM12-parts-review-r1",
+          "scope": "campus-maintenance-b",
+          "actor": "parts-coordinator",
+          "tick": 6,
+          "event_date": "2026-12-01",
+          "fictional": true,
+          "visit": "CM12",
+          "selection_ref": "CM12-team-reference",
+          "availability_ref": "CM12-availability-r1",
+          "part_ref": "CM12-part-B",
+          "quantity": 3,
+          "earliest_day": 3,
+          "status": "verified"
         },
         "step-03": {
-          "token": "FIXTURE-W068-transfer-step-03",
-          "scope": "fiction-a",
-          "version": "fixture-v1",
-          "claim": "Candidate evidence: Q2 comparison showing the change from Q1",
-          "guard_reviewed": true,
-          "fictional": true
+          "ref": "CM12-Q2-r1",
+          "scope": "campus-maintenance-b",
+          "actor": "plumber",
+          "tick": 7,
+          "event_date": "2026-12-01",
+          "fictional": true,
+          "visit": "CM12",
+          "customer_ref": "CM12-customer-alias",
+          "quote_number": "Q2",
+          "lines": [
+            {
+              "line": "part",
+              "part_ref": "CM12-part-B",
+              "quantity": 3,
+              "unit_amount": 31
+            },
+            {
+              "line": "visit-admin",
+              "part_ref": null,
+              "quantity": 1,
+              "unit_amount": 20
+            }
+          ],
+          "total": 113,
+          "unit": "fictional-credits",
+          "terms": "documentary-return-visit-only",
+          "earliest_return_day": 4,
+          "earliest_return_date": "2026-12-05",
+          "availability_ref": "CM12-availability-r1",
+          "supersedes": "CM12-Q1",
+          "repair_authorized": false
         },
         "step-04": {
-          "token": "FIXTURE-W068-transfer-step-04",
-          "scope": "fiction-a",
-          "version": "fixture-v1",
-          "claim": "Candidate evidence: Dated customer acceptance tied to Q2",
-          "guard_reviewed": true,
-          "fictional": true
+          "ref": "CM12-Q2-acceptance-r1",
+          "scope": "campus-maintenance-b",
+          "actor": "customer",
+          "tick": 8,
+          "event_date": "2026-12-01",
+          "fictional": true,
+          "visit": "CM12",
+          "customer_ref": "CM12-customer-alias",
+          "quote_ref": "CM12-Q2-r1",
+          "quote_sha256": "590294015c135094d09bd1633bda3eaf1d85f6624665b4d0ae8ad476953acc15",
+          "decision": "accept"
         },
         "step-05": {
-          "token": "FIXTURE-W068-transfer-step-05",
-          "scope": "fiction-a",
-          "version": "fixture-v1",
-          "claim": "Candidate evidence: Return booking linked to the accepted quote and part; explicit item and revision match required.",
-          "guard_reviewed": true,
-          "fictional": true
+          "ref": "CM12-return-booking",
+          "scope": "campus-maintenance-b",
+          "actor": "plumber",
+          "tick": 15,
+          "event_date": "2026-12-01",
+          "fictional": true,
+          "visit": "CM12",
+          "quote_ref": "CM12-Q2-r2",
+          "quote_sha256": "26075bb09ae299ec93c77009ecbcce8c610b2593abe7e9968eedb9032902a49a",
+          "acceptance_ref": "CM12-Q2-acceptance-r2",
+          "availability_ref": "CM12-availability-r2",
+          "parts_review_ref": "CM12-parts-review-r2",
+          "part_ref": "CM12-part-B",
+          "quantity": 3,
+          "visit_day": 7,
+          "visit_date": "2026-12-08",
+          "window_offer_ref": "CM12-window-offer",
+          "quote_link_ref": "CM12-Q2-r2",
+          "state": "booked"
         },
         "step-06": {
-          "token": "FIXTURE-W068-transfer-step-06",
-          "scope": "fiction-a",
-          "version": "fixture-v1",
-          "claim": "Candidate evidence: Customer confirmation of one return visit under Q2",
-          "guard_reviewed": true,
-          "fictional": true
+          "ref": "CM12-customer-readback",
+          "scope": "campus-maintenance-b",
+          "actor": "customer",
+          "tick": 16,
+          "event_date": "2026-12-01",
+          "fictional": true,
+          "visit": "CM12",
+          "customer_ref": "CM12-customer-alias",
+          "appointment_ref": "CM12-return-booking",
+          "quote_ref": "CM12-Q2-r2",
+          "quote_sha256": "26075bb09ae299ec93c77009ecbcce8c610b2593abe7e9968eedb9032902a49a",
+          "quote_number": "Q2",
+          "visit_day": 7,
+          "visit_date": "2026-12-08",
+          "decision": "confirmed",
+          "repair_authorized": false
         }
       },
       "interruption": {
+        "ref": "CM12-interruption",
+        "scope": "campus-maintenance-b",
+        "actor": "plumber",
+        "tick": 9,
+        "event_date": "2026-12-01",
+        "fictional": true,
+        "visit": "CM12",
         "before": "step-05",
-        "owner": "plumber",
-        "condition": "The alternative record is not yet attributable to the correct item and revision. A revised part reference differs from a quote; document the mismatch without installation advice.",
-        "recovery": "Adapt the source exception review to the alternate item: Send the revised timing for fresh agreement and keep the return slot open until the customer replies. Require a locally reviewed evidence reference, never an actual owner approval.",
-        "proof": "Alternate context review note identifying item, scope and version; Customer decision on the changed appointment window is the source analogy.",
-        "recovery_evidence": {
-          "token": "FIXTURE-W068-transfer-RECOVERY",
-          "scope": "fiction-a",
-          "version": "fixture-v2",
-          "claim": "Alternate context review note identifying item, scope and version; Customer decision on the changed appointment window is the source analogy.",
-          "reviewed": true,
-          "fictional": true
-        }
-      },
-      "expected_before_recovery": {
-        "blocked": [
-          "step-05",
-          "step-06"
-        ],
-        "retained": [
-          "step-01",
+        "condition": "Supplier revises availability to only one of three; complete quantity and new timing must be confirmed.",
+        "affected": [
           "step-02",
           "step-03",
           "step-04"
-        ]
-      },
-      "expected_after_recovery": {
-        "completed": [
-          "step-01",
-          "step-02",
-          "step-03",
-          "step-04",
-          "step-05",
-          "step-06"
         ],
-        "native_effect": false
+        "retained": [
+          "step-01"
+        ],
+        "prior_quote_ref": "CM12-Q2-r1",
+        "prior_acceptance_ref": "CM12-Q2-acceptance-r1",
+        "prior_availability_ref": "CM12-availability-r1",
+        "status": "held",
+        "booked": false
       },
-      "expected_negative_cases": [
-        "wrong_scope",
-        "missing_guard_evidence",
-        "missing_recovery",
-        "stale_version"
-      ]
+      "recovery": {
+        "availability_withdrawal": {
+          "ref": "CM12-availability-withdrawal",
+          "scope": "campus-maintenance-b",
+          "actor": "supplier-fixture",
+          "tick": 9,
+          "event_date": "2026-12-01",
+          "fictional": true,
+          "visit": "CM12",
+          "prior_availability_ref": "CM12-availability-r1",
+          "part_ref": "CM12-part-B",
+          "quantity_confirmed": 1,
+          "earliest_day": 6,
+          "earliest_date": "2026-12-07",
+          "status": "partial"
+        },
+        "availability": {
+          "ref": "CM12-availability-r2",
+          "scope": "campus-maintenance-b",
+          "actor": "supplier-fixture",
+          "tick": 10,
+          "event_date": "2026-12-01",
+          "fictional": true,
+          "visit": "CM12",
+          "selection_ref": "CM12-team-reference",
+          "part_ref": "CM12-part-B",
+          "quantity_confirmed": 3,
+          "earliest_day": 6,
+          "earliest_date": "2026-12-07",
+          "status": "confirmed",
+          "supersedes": "CM12-availability-r1"
+        },
+        "parts_review": {
+          "ref": "CM12-parts-review-r2",
+          "scope": "campus-maintenance-b",
+          "actor": "parts-coordinator",
+          "tick": 11,
+          "event_date": "2026-12-01",
+          "fictional": true,
+          "visit": "CM12",
+          "selection_ref": "CM12-team-reference",
+          "availability_ref": "CM12-availability-r2",
+          "part_ref": "CM12-part-B",
+          "quantity": 3,
+          "earliest_day": 6,
+          "status": "verified",
+          "supersedes": "CM12-parts-review-r1"
+        },
+        "quote": {
+          "ref": "CM12-Q2-r2",
+          "scope": "campus-maintenance-b",
+          "actor": "plumber",
+          "tick": 12,
+          "event_date": "2026-12-01",
+          "fictional": true,
+          "visit": "CM12",
+          "customer_ref": "CM12-customer-alias",
+          "quote_number": "Q2",
+          "lines": [
+            {
+              "line": "part",
+              "part_ref": "CM12-part-B",
+              "quantity": 3,
+              "unit_amount": 31
+            },
+            {
+              "line": "visit-admin",
+              "part_ref": null,
+              "quantity": 1,
+              "unit_amount": 20
+            }
+          ],
+          "total": 113,
+          "unit": "fictional-credits",
+          "terms": "documentary-return-visit-only",
+          "earliest_return_day": 7,
+          "earliest_return_date": "2026-12-08",
+          "availability_ref": "CM12-availability-r2",
+          "supersedes": "CM12-Q2-r1",
+          "repair_authorized": false
+        },
+        "comparison": {
+          "ref": "CM12-Q2-r2-compare",
+          "scope": "campus-maintenance-b",
+          "actor": "plumber",
+          "tick": 12,
+          "event_date": "2026-12-01",
+          "fictional": true,
+          "visit": "CM12",
+          "old_quote_ref": "CM12-Q2-r1",
+          "new_quote_ref": "CM12-Q2-r2",
+          "old_quote_sha256": "590294015c135094d09bd1633bda3eaf1d85f6624665b4d0ae8ad476953acc15",
+          "new_quote_sha256": "26075bb09ae299ec93c77009ecbcce8c610b2593abe7e9968eedb9032902a49a",
+          "old_total": 113,
+          "new_total": 113,
+          "changed_line_ids": [],
+          "earliest_return_day": 7
+        },
+        "window_offer": {
+          "ref": "CM12-window-offer",
+          "scope": "campus-maintenance-b",
+          "actor": "plumber",
+          "tick": 13,
+          "event_date": "2026-12-01",
+          "fictional": true,
+          "visit": "CM12",
+          "quote_ref": "CM12-Q2-r2",
+          "quote_sha256": "26075bb09ae299ec93c77009ecbcce8c610b2593abe7e9968eedb9032902a49a",
+          "availability_ref": "CM12-availability-r2",
+          "visit_day": 7,
+          "visit_date": "2026-12-08",
+          "state": "proposed-unbooked"
+        },
+        "acceptance": {
+          "ref": "CM12-Q2-acceptance-r2",
+          "scope": "campus-maintenance-b",
+          "actor": "customer",
+          "tick": 14,
+          "event_date": "2026-12-01",
+          "fictional": true,
+          "visit": "CM12",
+          "customer_ref": "CM12-customer-alias",
+          "quote_ref": "CM12-Q2-r2",
+          "quote_sha256": "26075bb09ae299ec93c77009ecbcce8c610b2593abe7e9968eedb9032902a49a",
+          "decision": "accept",
+          "supersedes": "CM12-Q2-acceptance-r1",
+          "window_offer_ref": "CM12-window-offer",
+          "agreed_visit_day": 7,
+          "agreed_visit_date": "2026-12-08"
+        }
+      },
+      "booking_ledger": [
+        {
+          "event_ref": "CM12-window-offer",
+          "kind": "offer",
+          "tick": 13,
+          "appointment_ref": "CM12-return-booking",
+          "quote_ref": "CM12-Q2-r2",
+          "availability_ref": "CM12-availability-r2"
+        },
+        {
+          "event_ref": "CM12-return-booking",
+          "kind": "booked",
+          "tick": 15,
+          "appointment_ref": "CM12-return-booking",
+          "quote_ref": "CM12-Q2-r2",
+          "availability_ref": "CM12-availability-r2"
+        }
+      ],
+      "expected": {
+        "before": {
+          "retained": [
+            "step-01"
+          ],
+          "blocked": [
+            "step-02",
+            "step-03",
+            "step-04",
+            "step-05",
+            "step-06"
+          ],
+          "return_booked": false,
+          "premature_bookings": 0,
+          "status": "held"
+        },
+        "after": {
+          "retained": [
+            "step-01",
+            "step-02",
+            "step-03",
+            "step-04",
+            "step-05",
+            "step-06"
+          ],
+          "blocked": [],
+          "return_booked": true,
+          "premature_bookings": 0,
+          "customer_confirmed": true,
+          "repair_authorized": false
+        }
+      },
+      "public_projection": {
+        "scope": "campus-maintenance-b",
+        "case_ref": "CM12-service-request",
+        "state": "return-confirmed-fixture",
+        "premature_bookings": 0,
+        "repair_authorized": false
+      },
+      "private_fields": [
+        "customer_ref",
+        "quote_ref",
+        "quote_sha256",
+        "lines",
+        "total",
+        "part_ref",
+        "supplier_slip",
+        "availability_ref",
+        "visit_day",
+        "acceptance_ref",
+        "contact",
+        "refusal"
+      ],
+      "native_effect": false
     },
     {
-      "scenario": "correction",
-      "trigger": "The provider revises the delivery schedule; hold dependent bookings for review.",
-      "outcome": "Affected candidate remains held until the revised evidence is verified. Unaffected completed checkpoints are retained. Measure: blocked decisions before/after review and time to revised evidence; source: Number of return appointments booked before both the revised quote and part availability are confirmed.",
-      "evidence": {
+      "id": "correction",
+      "title": "Housing cooperative — quote withdrawal",
+      "classification": "fictional_simulation",
+      "scope": "cooperative-c",
+      "visit": "CO4",
+      "calendar_epoch": "2026-12-01",
+      "customer_ref": "CO4-customer-alias",
+      "required_quantity": 2,
+      "trigger": "A cooperative customer accepts a corrected reference but notices an unrelated charge on Q2 before booking.",
+      "condition": "Customer withdraws Q2 acceptance and refuses unrelated charge; corrected quote requires fresh choice.",
+      "metric": {
+        "name": "Number of return appointments booked before both the revised quote and part availability are confirmed.",
+        "unit": "appointments",
+        "basis": "Count distinct premature booked appointment IDs, including later cancellations; an unbooked proposal is not a booking."
+      },
+      "initial": {
+        "quote": {
+          "ref": "CO4-Q1",
+          "scope": "cooperative-c",
+          "actor": "plumber",
+          "tick": 0,
+          "event_date": "2026-12-01",
+          "fictional": true,
+          "visit": "CO4",
+          "customer_ref": "CO4-customer-alias",
+          "quote_number": "Q1",
+          "lines": [
+            {
+              "line": "part",
+              "part_ref": "CO4-part-A",
+              "quantity": 2,
+              "unit_amount": 18
+            },
+            {
+              "line": "visit-admin",
+              "part_ref": null,
+              "quantity": 1,
+              "unit_amount": 20
+            }
+          ],
+          "total": 56,
+          "unit": "fictional-credits",
+          "terms": "documentary-return-visit-only",
+          "earliest_return_day": 1,
+          "earliest_return_date": "2026-12-02",
+          "availability_ref": null,
+          "supersedes": null,
+          "repair_authorized": false
+        },
+        "quote_acceptance": {
+          "ref": "CO4-Q1-acceptance",
+          "scope": "cooperative-c",
+          "actor": "customer",
+          "tick": 1,
+          "event_date": "2026-12-01",
+          "fictional": true,
+          "visit": "CO4",
+          "customer_ref": "CO4-customer-alias",
+          "quote_ref": "CO4-Q1",
+          "quote_sha256": "27477c63f53c6d54cb1fb82eabe5a608cfa59ec2adfc85683338b1c96c97c1af",
+          "decision": "accept"
+        },
+        "supplier_slip": {
+          "ref": "CO4-supplier-slip",
+          "scope": "cooperative-c",
+          "actor": "supplier-fixture",
+          "tick": 2,
+          "event_date": "2026-12-01",
+          "fictional": true,
+          "visit": "CO4",
+          "part_ref": "CO4-part-B",
+          "quantity": 2
+        },
+        "qualified_reference": {
+          "ref": "CO4-team-reference",
+          "scope": "cooperative-c",
+          "actor": "qualified-service-team-fixture",
+          "tick": 4,
+          "event_date": "2026-12-01",
+          "fictional": true,
+          "visit": "CO4",
+          "request_ref": "CO4-service-request",
+          "part_ref": "CO4-part-B",
+          "quantity": 2,
+          "decision": "opaque-reference-reviewed-fixture"
+        },
+        "supplier_availability": {
+          "ref": "CO4-availability-r1",
+          "scope": "cooperative-c",
+          "actor": "supplier-fixture",
+          "tick": 5,
+          "event_date": "2026-12-01",
+          "fictional": true,
+          "visit": "CO4",
+          "selection_ref": "CO4-team-reference",
+          "part_ref": "CO4-part-B",
+          "quantity_confirmed": 2,
+          "earliest_day": 4,
+          "earliest_date": "2026-12-05",
+          "status": "confirmed"
+        },
+        "comparison": {
+          "ref": "CO4-Q2-r1-compare",
+          "scope": "cooperative-c",
+          "actor": "plumber",
+          "tick": 7,
+          "event_date": "2026-12-01",
+          "fictional": true,
+          "visit": "CO4",
+          "old_quote_ref": "CO4-Q1",
+          "new_quote_ref": "CO4-Q2-r1",
+          "old_quote_sha256": "27477c63f53c6d54cb1fb82eabe5a608cfa59ec2adfc85683338b1c96c97c1af",
+          "new_quote_sha256": "1ad8e27dc7a3b90ba1ad5d193c8398a080d6748ce98ea6c85e27ca9ffe526da3",
+          "old_total": 56,
+          "new_total": 79,
+          "changed_line_ids": [
+            "part",
+            "unrelated-charge"
+          ],
+          "earliest_return_day": 5
+        }
+      },
+      "steps": {
         "step-01": {
-          "token": "FIXTURE-W068-correction-step-01",
-          "scope": "fiction-a",
-          "version": "fixture-v1",
-          "claim": "Candidate evidence: V8 discrepancy links the supplier slip to quote Q1",
-          "guard_reviewed": true,
-          "fictional": true
+          "ref": "CO4-discrepancy",
+          "scope": "cooperative-c",
+          "actor": "plumber",
+          "tick": 3,
+          "event_date": "2026-12-01",
+          "fictional": true,
+          "visit": "CO4",
+          "request_ref": "CO4-service-request",
+          "quote_ref": "CO4-Q1",
+          "slip_ref": "CO4-supplier-slip",
+          "approved_part": "CO4-part-A",
+          "slip_part": "CO4-part-B",
+          "status": "held-for-review"
         },
         "step-02": {
-          "token": "FIXTURE-W068-correction-step-02",
-          "scope": "fiction-a",
-          "version": "fixture-v1",
-          "claim": "Candidate evidence: Confirmed reference and earliest available date",
-          "guard_reviewed": true,
-          "fictional": true
+          "ref": "CO4-parts-review-r1",
+          "scope": "cooperative-c",
+          "actor": "parts-coordinator",
+          "tick": 6,
+          "event_date": "2026-12-01",
+          "fictional": true,
+          "visit": "CO4",
+          "selection_ref": "CO4-team-reference",
+          "availability_ref": "CO4-availability-r1",
+          "part_ref": "CO4-part-B",
+          "quantity": 2,
+          "earliest_day": 4,
+          "status": "verified"
         },
         "step-03": {
-          "token": "FIXTURE-W068-correction-step-03",
-          "scope": "fiction-a",
-          "version": "fixture-v1",
-          "claim": "Candidate evidence: Q2 comparison showing the change from Q1",
-          "guard_reviewed": true,
-          "fictional": true
+          "ref": "CO4-Q2-r1",
+          "scope": "cooperative-c",
+          "actor": "plumber",
+          "tick": 7,
+          "event_date": "2026-12-01",
+          "fictional": true,
+          "visit": "CO4",
+          "customer_ref": "CO4-customer-alias",
+          "quote_number": "Q2",
+          "lines": [
+            {
+              "line": "part",
+              "part_ref": "CO4-part-B",
+              "quantity": 2,
+              "unit_amount": 26
+            },
+            {
+              "line": "visit-admin",
+              "part_ref": null,
+              "quantity": 1,
+              "unit_amount": 20
+            },
+            {
+              "line": "unrelated-charge",
+              "part_ref": null,
+              "quantity": 1,
+              "unit_amount": 7
+            }
+          ],
+          "total": 79,
+          "unit": "fictional-credits",
+          "terms": "documentary-return-visit-only",
+          "earliest_return_day": 5,
+          "earliest_return_date": "2026-12-06",
+          "availability_ref": "CO4-availability-r1",
+          "supersedes": "CO4-Q1",
+          "repair_authorized": false
         },
         "step-04": {
-          "token": "FIXTURE-W068-correction-step-04",
-          "scope": "fiction-a",
-          "version": "fixture-v1",
-          "claim": "Candidate evidence: Dated customer acceptance tied to Q2",
-          "guard_reviewed": true,
-          "fictional": true
+          "ref": "CO4-Q2-acceptance-r1",
+          "scope": "cooperative-c",
+          "actor": "customer",
+          "tick": 8,
+          "event_date": "2026-12-01",
+          "fictional": true,
+          "visit": "CO4",
+          "customer_ref": "CO4-customer-alias",
+          "quote_ref": "CO4-Q2-r1",
+          "quote_sha256": "1ad8e27dc7a3b90ba1ad5d193c8398a080d6748ce98ea6c85e27ca9ffe526da3",
+          "decision": "accept"
         },
         "step-05": {
-          "token": "FIXTURE-W068-correction-step-05",
-          "scope": "fiction-a",
-          "version": "fixture-v1",
-          "claim": "Candidate evidence: Return booking linked to the accepted quote and part; explicit item and revision match required.",
-          "guard_reviewed": true,
-          "fictional": true
+          "ref": "CO4-return-booking",
+          "scope": "cooperative-c",
+          "actor": "plumber",
+          "tick": 15,
+          "event_date": "2026-12-01",
+          "fictional": true,
+          "visit": "CO4",
+          "quote_ref": "CO4-Q2-r2",
+          "quote_sha256": "db1f94ae3cbca56f99d54871db9b7f7b27cca697f84f75c8fbc899d799c54bc0",
+          "acceptance_ref": "CO4-Q2-acceptance-r2",
+          "availability_ref": "CO4-availability-r1",
+          "parts_review_ref": "CO4-parts-review-r1",
+          "part_ref": "CO4-part-B",
+          "quantity": 2,
+          "visit_day": 5,
+          "visit_date": "2026-12-06",
+          "window_offer_ref": "CO4-window-offer",
+          "quote_link_ref": "CO4-Q2-r2",
+          "state": "booked"
         },
         "step-06": {
-          "token": "FIXTURE-W068-correction-step-06",
-          "scope": "fiction-a",
-          "version": "fixture-v1",
-          "claim": "Candidate evidence: Customer confirmation of one return visit under Q2",
-          "guard_reviewed": true,
-          "fictional": true
+          "ref": "CO4-customer-readback",
+          "scope": "cooperative-c",
+          "actor": "customer",
+          "tick": 16,
+          "event_date": "2026-12-01",
+          "fictional": true,
+          "visit": "CO4",
+          "customer_ref": "CO4-customer-alias",
+          "appointment_ref": "CO4-return-booking",
+          "quote_ref": "CO4-Q2-r2",
+          "quote_sha256": "db1f94ae3cbca56f99d54871db9b7f7b27cca697f84f75c8fbc899d799c54bc0",
+          "quote_number": "Q2",
+          "visit_day": 5,
+          "visit_date": "2026-12-06",
+          "decision": "confirmed",
+          "repair_authorized": false
         }
       },
       "interruption": {
+        "ref": "CO4-interruption",
+        "scope": "cooperative-c",
+        "actor": "plumber",
+        "tick": 9,
+        "event_date": "2026-12-01",
+        "fictional": true,
+        "visit": "CO4",
         "before": "step-05",
-        "owner": "plumber",
-        "condition": "The provider revises the delivery schedule; hold dependent bookings for review.",
-        "recovery": "Do not use withdrawn or ambiguous material; preserve permitted history and seek a current, correctly scoped owner-review proposal. Source analogue: Send the revised timing for fresh agreement and keep the return slot open until the customer replies.",
-        "proof": "Fictional replacement evidence token, source version and review note; original evidence type: Customer decision on the changed appointment window",
-        "recovery_evidence": {
-          "token": "FIXTURE-W068-correction-RECOVERY",
-          "scope": "fiction-a",
-          "version": "fixture-v2",
-          "claim": "Fictional replacement evidence token, source version and review note; original evidence type: Customer decision on the changed appointment window",
-          "reviewed": true,
-          "fictional": true
-        }
-      },
-      "expected_before_recovery": {
-        "blocked": [
-          "step-05",
-          "step-06"
+        "condition": "Customer withdraws Q2 acceptance and refuses unrelated charge; corrected quote requires fresh choice.",
+        "affected": [
+          "step-03",
+          "step-04"
         ],
         "retained": [
           "step-01",
-          "step-02",
-          "step-03",
-          "step-04"
-        ]
-      },
-      "expected_after_recovery": {
-        "completed": [
-          "step-01",
-          "step-02",
-          "step-03",
-          "step-04",
-          "step-05",
-          "step-06"
+          "step-02"
         ],
-        "native_effect": false
+        "prior_quote_ref": "CO4-Q2-r1",
+        "prior_acceptance_ref": "CO4-Q2-acceptance-r1",
+        "prior_availability_ref": "CO4-availability-r1",
+        "status": "held",
+        "booked": false
       },
-      "expected_negative_cases": [
-        "wrong_scope",
-        "missing_guard_evidence",
-        "missing_recovery",
-        "stale_version"
-      ]
+      "recovery": {
+        "refusal": {
+          "ref": "CO4-Q2-refusal",
+          "scope": "cooperative-c",
+          "actor": "customer",
+          "tick": 9,
+          "event_date": "2026-12-01",
+          "fictional": true,
+          "visit": "CO4",
+          "customer_ref": "CO4-customer-alias",
+          "quote_ref": "CO4-Q2-r1",
+          "quote_sha256": "1ad8e27dc7a3b90ba1ad5d193c8398a080d6748ce98ea6c85e27ca9ffe526da3",
+          "prior_acceptance_ref": "CO4-Q2-acceptance-r1",
+          "decision": "withdraw-and-refuse",
+          "reason": "unrelated-charge"
+        },
+        "quote": {
+          "ref": "CO4-Q2-r2",
+          "scope": "cooperative-c",
+          "actor": "plumber",
+          "tick": 12,
+          "event_date": "2026-12-01",
+          "fictional": true,
+          "visit": "CO4",
+          "customer_ref": "CO4-customer-alias",
+          "quote_number": "Q2",
+          "lines": [
+            {
+              "line": "part",
+              "part_ref": "CO4-part-B",
+              "quantity": 2,
+              "unit_amount": 26
+            },
+            {
+              "line": "visit-admin",
+              "part_ref": null,
+              "quantity": 1,
+              "unit_amount": 20
+            }
+          ],
+          "total": 72,
+          "unit": "fictional-credits",
+          "terms": "documentary-return-visit-only",
+          "earliest_return_day": 5,
+          "earliest_return_date": "2026-12-06",
+          "availability_ref": "CO4-availability-r1",
+          "supersedes": "CO4-Q2-r1",
+          "repair_authorized": false
+        },
+        "comparison": {
+          "ref": "CO4-Q2-r2-compare",
+          "scope": "cooperative-c",
+          "actor": "plumber",
+          "tick": 12,
+          "event_date": "2026-12-01",
+          "fictional": true,
+          "visit": "CO4",
+          "old_quote_ref": "CO4-Q2-r1",
+          "new_quote_ref": "CO4-Q2-r2",
+          "old_quote_sha256": "1ad8e27dc7a3b90ba1ad5d193c8398a080d6748ce98ea6c85e27ca9ffe526da3",
+          "new_quote_sha256": "db1f94ae3cbca56f99d54871db9b7f7b27cca697f84f75c8fbc899d799c54bc0",
+          "old_total": 79,
+          "new_total": 72,
+          "changed_line_ids": [
+            "unrelated-charge"
+          ],
+          "earliest_return_day": 5
+        },
+        "window_offer": {
+          "ref": "CO4-window-offer",
+          "scope": "cooperative-c",
+          "actor": "plumber",
+          "tick": 13,
+          "event_date": "2026-12-01",
+          "fictional": true,
+          "visit": "CO4",
+          "quote_ref": "CO4-Q2-r2",
+          "quote_sha256": "db1f94ae3cbca56f99d54871db9b7f7b27cca697f84f75c8fbc899d799c54bc0",
+          "availability_ref": "CO4-availability-r1",
+          "visit_day": 5,
+          "visit_date": "2026-12-06",
+          "state": "proposed-unbooked"
+        },
+        "acceptance": {
+          "ref": "CO4-Q2-acceptance-r2",
+          "scope": "cooperative-c",
+          "actor": "customer",
+          "tick": 14,
+          "event_date": "2026-12-01",
+          "fictional": true,
+          "visit": "CO4",
+          "customer_ref": "CO4-customer-alias",
+          "quote_ref": "CO4-Q2-r2",
+          "quote_sha256": "db1f94ae3cbca56f99d54871db9b7f7b27cca697f84f75c8fbc899d799c54bc0",
+          "decision": "accept",
+          "supersedes": "CO4-Q2-acceptance-r1",
+          "window_offer_ref": "CO4-window-offer",
+          "agreed_visit_day": 5,
+          "agreed_visit_date": "2026-12-06"
+        }
+      },
+      "booking_ledger": [
+        {
+          "event_ref": "CO4-window-offer",
+          "kind": "offer",
+          "tick": 13,
+          "appointment_ref": "CO4-return-booking",
+          "quote_ref": "CO4-Q2-r2",
+          "availability_ref": "CO4-availability-r1"
+        },
+        {
+          "event_ref": "CO4-return-booking",
+          "kind": "booked",
+          "tick": 15,
+          "appointment_ref": "CO4-return-booking",
+          "quote_ref": "CO4-Q2-r2",
+          "availability_ref": "CO4-availability-r1"
+        }
+      ],
+      "expected": {
+        "before": {
+          "retained": [
+            "step-01",
+            "step-02"
+          ],
+          "blocked": [
+            "step-03",
+            "step-04",
+            "step-05",
+            "step-06"
+          ],
+          "return_booked": false,
+          "premature_bookings": 0,
+          "status": "held"
+        },
+        "after": {
+          "retained": [
+            "step-01",
+            "step-02",
+            "step-03",
+            "step-04",
+            "step-05",
+            "step-06"
+          ],
+          "blocked": [],
+          "return_booked": true,
+          "premature_bookings": 0,
+          "customer_confirmed": true,
+          "repair_authorized": false
+        }
+      },
+      "public_projection": {
+        "scope": "cooperative-c",
+        "case_ref": "CO4-service-request",
+        "state": "return-confirmed-fixture",
+        "premature_bookings": 0,
+        "repair_authorized": false
+      },
+      "private_fields": [
+        "customer_ref",
+        "quote_ref",
+        "quote_sha256",
+        "lines",
+        "total",
+        "part_ref",
+        "supplier_slip",
+        "availability_ref",
+        "visit_day",
+        "acceptance_ref",
+        "contact",
+        "refusal"
+      ],
+      "native_effect": false
     }
-  ]
+  ],
+  "format": "orkestra.role-replay-fixture/1.0",
+  "qualification": "Finite fictional quote/appointment assertions only; no purchase, part selection, repair or authority."
 }

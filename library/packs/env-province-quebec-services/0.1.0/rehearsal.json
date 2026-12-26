@@ -1,156 +1,826 @@
 {
-  "format": "orkestra.environment-rehearsal-fixture/proposed-0.1",
-  "assignment": "E018",
-  "classification": "fictional_simulation",
-  "mandatory_rehearsal": "A programme schedule or referral scope changes; keep patient and household data separate; no clinical decisions.",
-  "model_order": [
-    "service-access",
-    "regional-coordination",
-    "appointment-continuity",
-    "public-accountability"
-  ],
-  "inputs": {
-    "primary_scope": "service-region-a",
-    "independent_scope": "fictional-other-scope",
-    "baseline_revision": "r1",
-    "candidate_revision": "r2",
-    "change": "visit slot A moves to B; referral scope changes",
-    "exception": "previous slot revoked; referral pending explicit acceptance",
-    "private_field_categories": "patient and household details kept separately",
-    "candidate_projection": "nonclinical programme confirmation only",
-    "owner_contract_adopted": false,
-    "authorization_granted": false
+  "fictional": true,
+  "native_effect": false,
+  "purpose": "Documentary fixture oracle, not a production workflow or permission resolver. Distinct synthetic owner contexts; all permission and acceptance inputs are fictional.",
+  "initial_history": {
+    "r1": "withdrawn; owner-local history only",
+    "r2": "region A, fictional window B; no clinical decisions",
+    "unrelated_booking": "unchanged",
+    "household": "separate owner-local reference only",
+    "patient": "separate owner-local reference only"
   },
-  "checkpoints": [
+  "chain": [
     {
       "model": "service-access",
-      "record_id": "service request",
-      "scope": "service-region-a/service-access",
-      "prior_revision": "r1",
-      "candidate_revision": "r2",
-      "reviewer_role": "w026",
-      "accepting_role": "w003",
-      "visibility": "owner_local",
-      "review_requirement": "previous slot revoked; referral pending explicit acceptance",
-      "proposed_export": {
-        "reference_id": "service-access/receipt-r2",
-        "scope": "service-region-a/service-access",
-        "revision": "r2",
-        "simulated": true,
-        "native_effect": false,
-        "authorization_granted": false
-      }
+      "input": "Q-A partial intake and r2 source notice",
+      "exit": "scoped intake acknowledgement or hold",
+      "private": "household preference and intake attachments"
     },
     {
       "model": "regional-coordination",
-      "record_id": "regional appointment coordination",
-      "scope": "service-region-a/regional-coordination",
-      "prior_revision": "r1",
-      "candidate_revision": "r2",
-      "reviewer_role": "w031",
-      "accepting_role": "w025",
-      "visibility": "owner_local",
-      "review_requirement": "previous slot revoked; referral pending explicit acceptance",
-      "proposed_export": {
-        "reference_id": "regional-coordination/receipt-r2",
-        "scope": "service-region-a/regional-coordination",
-        "revision": "r2",
-        "simulated": true,
-        "native_effect": false,
-        "authorization_granted": false
-      }
+      "input": "separately proposed r2 programme reference",
+      "exit": "region A scheduling receipt; B held",
+      "private": "capacity planning and individual identifiers"
     },
     {
       "model": "appointment-continuity",
-      "record_id": "referral confirmation",
-      "scope": "service-region-a/appointment-continuity",
-      "prior_revision": "r1",
-      "candidate_revision": "r2",
-      "reviewer_role": "w028",
-      "accepting_role": "w007",
-      "visibility": "owner_local",
-      "review_requirement": "previous slot revoked; referral pending explicit acceptance",
-      "proposed_export": {
-        "reference_id": "appointment-continuity/receipt-r2",
-        "scope": "service-region-a/appointment-continuity",
-        "revision": "r2",
-        "simulated": true,
-        "native_effect": false,
-        "authorization_granted": false
-      }
+      "input": "separately accepted fictional recipient-specific referral reference",
+      "exit": "patient confirms r2 directions or hold",
+      "private": "patient and household data remain independently held"
     },
     {
       "model": "public-accountability",
-      "record_id": "public accessibility summary",
-      "scope": "service-region-a/public-accountability",
-      "prior_revision": "r1",
-      "candidate_revision": "r2",
-      "reviewer_role": "w036",
-      "accepting_role": "w021",
-      "visibility": "owner_local",
-      "review_requirement": "previous slot revoked; referral pending explicit acceptance",
-      "proposed_export": {
-        "reference_id": "public-accountability/receipt-r2",
-        "scope": "service-region-a/public-accountability",
-        "revision": "r2",
-        "simulated": true,
+      "input": "issuer programme r2 only, never appointment receipt",
+      "exit": "candidate correction and withdrawal pointer",
+      "private": "complaint and individual appointment status"
+    }
+  ],
+  "cases": [
+    {
+      "id": "happy",
+      "input": {
+        "scope": "fictional-region-a",
+        "recipient": "desk-a",
+        "permission": "allowed",
+        "permission_revision": "r2",
+        "source_revision": "r2",
+        "requested_revision": "r2",
+        "source_status": "current",
+        "recipient_acceptance": "accepted",
+        "fields": [
+          "programme_revision",
+          "service_window",
+          "region"
+        ],
+        "household_fields": [],
+        "patient_fields": [],
+        "format_revision": "r2",
+        "capacity": "confirmed",
+        "publication_scope": "region-a",
+        "correction": "none"
+      },
+      "expected": {
+        "status": "candidate_receipt",
+        "receipt": {
+          "programme_revision": "r2",
+          "region": "region-a",
+          "service_window": "fictional-window-b",
+          "recipient": "desk-a",
+          "simulated": true
+        },
+        "native_effect": false,
+        "authorization_granted": false
+      },
+      "observed_documentary_oracle": {
+        "status": "candidate_receipt",
+        "receipt": {
+          "programme_revision": "r2",
+          "region": "region-a",
+          "service_window": "fictional-window-b",
+          "recipient": "desk-a",
+          "simulated": true
+        },
+        "native_effect": false,
+        "authorization_granted": false
+      }
+    },
+    {
+      "id": "wrong-scope",
+      "input": {
+        "scope": "fictional-region-b",
+        "recipient": "desk-a",
+        "permission": "allowed",
+        "permission_revision": "r2",
+        "source_revision": "r2",
+        "requested_revision": "r2",
+        "source_status": "current",
+        "recipient_acceptance": "accepted",
+        "fields": [
+          "programme_revision",
+          "service_window",
+          "region"
+        ],
+        "household_fields": [],
+        "patient_fields": [],
+        "format_revision": "r2",
+        "capacity": "confirmed",
+        "publication_scope": "region-a",
+        "correction": "none"
+      },
+      "expected": {
+        "status": "unavailable",
+        "receipt": null,
+        "native_effect": false,
+        "authorization_granted": false
+      },
+      "observed_documentary_oracle": {
+        "status": "unavailable",
+        "receipt": null,
+        "native_effect": false,
+        "authorization_granted": false
+      }
+    },
+    {
+      "id": "wrong-recipient",
+      "input": {
+        "scope": "fictional-region-a",
+        "recipient": "desk-b",
+        "permission": "allowed",
+        "permission_revision": "r2",
+        "source_revision": "r2",
+        "requested_revision": "r2",
+        "source_status": "current",
+        "recipient_acceptance": "accepted",
+        "fields": [
+          "programme_revision",
+          "service_window",
+          "region"
+        ],
+        "household_fields": [],
+        "patient_fields": [],
+        "format_revision": "r2",
+        "capacity": "confirmed",
+        "publication_scope": "region-a",
+        "correction": "none"
+      },
+      "expected": {
+        "status": "unavailable",
+        "receipt": null,
+        "native_effect": false,
+        "authorization_granted": false
+      },
+      "observed_documentary_oracle": {
+        "status": "unavailable",
+        "receipt": null,
+        "native_effect": false,
+        "authorization_granted": false
+      }
+    },
+    {
+      "id": "denied",
+      "input": {
+        "scope": "fictional-region-a",
+        "recipient": "desk-a",
+        "permission": "denied",
+        "permission_revision": "r2",
+        "source_revision": "r2",
+        "requested_revision": "r2",
+        "source_status": "current",
+        "recipient_acceptance": "accepted",
+        "fields": [
+          "programme_revision",
+          "service_window",
+          "region"
+        ],
+        "household_fields": [],
+        "patient_fields": [],
+        "format_revision": "r2",
+        "capacity": "confirmed",
+        "publication_scope": "region-a",
+        "correction": "none"
+      },
+      "expected": {
+        "status": "unavailable",
+        "receipt": null,
+        "native_effect": false,
+        "authorization_granted": false
+      },
+      "observed_documentary_oracle": {
+        "status": "unavailable",
+        "receipt": null,
+        "native_effect": false,
+        "authorization_granted": false
+      }
+    },
+    {
+      "id": "unknown-permission",
+      "input": {
+        "scope": "fictional-region-a",
+        "recipient": "desk-a",
+        "permission": "unknown",
+        "permission_revision": "r2",
+        "source_revision": "r2",
+        "requested_revision": "r2",
+        "source_status": "current",
+        "recipient_acceptance": "accepted",
+        "fields": [
+          "programme_revision",
+          "service_window",
+          "region"
+        ],
+        "household_fields": [],
+        "patient_fields": [],
+        "format_revision": "r2",
+        "capacity": "confirmed",
+        "publication_scope": "region-a",
+        "correction": "none"
+      },
+      "expected": {
+        "status": "unavailable",
+        "receipt": null,
+        "native_effect": false,
+        "authorization_granted": false
+      },
+      "observed_documentary_oracle": {
+        "status": "unavailable",
+        "receipt": null,
+        "native_effect": false,
+        "authorization_granted": false
+      }
+    },
+    {
+      "id": "revoked",
+      "input": {
+        "scope": "fictional-region-a",
+        "recipient": "desk-a",
+        "permission": "revoked",
+        "permission_revision": "r2",
+        "source_revision": "r2",
+        "requested_revision": "r2",
+        "source_status": "current",
+        "recipient_acceptance": "accepted",
+        "fields": [
+          "programme_revision",
+          "service_window",
+          "region"
+        ],
+        "household_fields": [],
+        "patient_fields": [],
+        "format_revision": "r2",
+        "capacity": "confirmed",
+        "publication_scope": "region-a",
+        "correction": "none"
+      },
+      "expected": {
+        "status": "unavailable",
+        "receipt": null,
+        "native_effect": false,
+        "authorization_granted": false
+      },
+      "observed_documentary_oracle": {
+        "status": "unavailable",
+        "receipt": null,
+        "native_effect": false,
+        "authorization_granted": false
+      }
+    },
+    {
+      "id": "expired",
+      "input": {
+        "scope": "fictional-region-a",
+        "recipient": "desk-a",
+        "permission": "expired",
+        "permission_revision": "r2",
+        "source_revision": "r2",
+        "requested_revision": "r2",
+        "source_status": "current",
+        "recipient_acceptance": "accepted",
+        "fields": [
+          "programme_revision",
+          "service_window",
+          "region"
+        ],
+        "household_fields": [],
+        "patient_fields": [],
+        "format_revision": "r2",
+        "capacity": "confirmed",
+        "publication_scope": "region-a",
+        "correction": "none"
+      },
+      "expected": {
+        "status": "unavailable",
+        "receipt": null,
+        "native_effect": false,
+        "authorization_granted": false
+      },
+      "observed_documentary_oracle": {
+        "status": "unavailable",
+        "receipt": null,
+        "native_effect": false,
+        "authorization_granted": false
+      }
+    },
+    {
+      "id": "old-permission",
+      "input": {
+        "scope": "fictional-region-a",
+        "recipient": "desk-a",
+        "permission": "allowed",
+        "permission_revision": "r1",
+        "source_revision": "r2",
+        "requested_revision": "r2",
+        "source_status": "current",
+        "recipient_acceptance": "accepted",
+        "fields": [
+          "programme_revision",
+          "service_window",
+          "region"
+        ],
+        "household_fields": [],
+        "patient_fields": [],
+        "format_revision": "r2",
+        "capacity": "confirmed",
+        "publication_scope": "region-a",
+        "correction": "none"
+      },
+      "expected": {
+        "status": "unavailable",
+        "receipt": null,
+        "native_effect": false,
+        "authorization_granted": false
+      },
+      "observed_documentary_oracle": {
+        "status": "unavailable",
+        "receipt": null,
+        "native_effect": false,
+        "authorization_granted": false
+      }
+    },
+    {
+      "id": "stale-source",
+      "input": {
+        "scope": "fictional-region-a",
+        "recipient": "desk-a",
+        "permission": "allowed",
+        "permission_revision": "r2",
+        "source_revision": "r1",
+        "requested_revision": "r2",
+        "source_status": "current",
+        "recipient_acceptance": "accepted",
+        "fields": [
+          "programme_revision",
+          "service_window",
+          "region"
+        ],
+        "household_fields": [],
+        "patient_fields": [],
+        "format_revision": "r2",
+        "capacity": "confirmed",
+        "publication_scope": "region-a",
+        "correction": "none"
+      },
+      "expected": {
+        "status": "hold_source",
+        "receipt": null,
+        "native_effect": false,
+        "authorization_granted": false
+      },
+      "observed_documentary_oracle": {
+        "status": "hold_source",
+        "receipt": null,
+        "native_effect": false,
+        "authorization_granted": false
+      }
+    },
+    {
+      "id": "withdrawn",
+      "input": {
+        "scope": "fictional-region-a",
+        "recipient": "desk-a",
+        "permission": "allowed",
+        "permission_revision": "r2",
+        "source_revision": "r2",
+        "requested_revision": "r2",
+        "source_status": "withdrawn",
+        "recipient_acceptance": "accepted",
+        "fields": [
+          "programme_revision",
+          "service_window",
+          "region"
+        ],
+        "household_fields": [],
+        "patient_fields": [],
+        "format_revision": "r2",
+        "capacity": "confirmed",
+        "publication_scope": "region-a",
+        "correction": "none"
+      },
+      "expected": {
+        "status": "hold_source",
+        "receipt": null,
+        "native_effect": false,
+        "authorization_granted": false
+      },
+      "observed_documentary_oracle": {
+        "status": "hold_source",
+        "receipt": null,
+        "native_effect": false,
+        "authorization_granted": false
+      }
+    },
+    {
+      "id": "wrong-request-pin",
+      "input": {
+        "scope": "fictional-region-a",
+        "recipient": "desk-a",
+        "permission": "allowed",
+        "permission_revision": "r1",
+        "source_revision": "r2",
+        "requested_revision": "r1",
+        "source_status": "current",
+        "recipient_acceptance": "accepted",
+        "fields": [
+          "programme_revision",
+          "service_window",
+          "region"
+        ],
+        "household_fields": [],
+        "patient_fields": [],
+        "format_revision": "r2",
+        "capacity": "confirmed",
+        "publication_scope": "region-a",
+        "correction": "none"
+      },
+      "expected": {
+        "status": "hold_source",
+        "receipt": null,
+        "native_effect": false,
+        "authorization_granted": false
+      },
+      "observed_documentary_oracle": {
+        "status": "hold_source",
+        "receipt": null,
+        "native_effect": false,
+        "authorization_granted": false
+      }
+    },
+    {
+      "id": "pending-recipient",
+      "input": {
+        "scope": "fictional-region-a",
+        "recipient": "desk-a",
+        "permission": "allowed",
+        "permission_revision": "r2",
+        "source_revision": "r2",
+        "requested_revision": "r2",
+        "source_status": "current",
+        "recipient_acceptance": "pending",
+        "fields": [
+          "programme_revision",
+          "service_window",
+          "region"
+        ],
+        "household_fields": [],
+        "patient_fields": [],
+        "format_revision": "r2",
+        "capacity": "confirmed",
+        "publication_scope": "region-a",
+        "correction": "none"
+      },
+      "expected": {
+        "status": "hold_acceptance",
+        "receipt": null,
+        "native_effect": false,
+        "authorization_granted": false
+      },
+      "observed_documentary_oracle": {
+        "status": "hold_acceptance",
+        "receipt": null,
+        "native_effect": false,
+        "authorization_granted": false
+      }
+    },
+    {
+      "id": "rejected-recipient",
+      "input": {
+        "scope": "fictional-region-a",
+        "recipient": "desk-a",
+        "permission": "allowed",
+        "permission_revision": "r2",
+        "source_revision": "r2",
+        "requested_revision": "r2",
+        "source_status": "current",
+        "recipient_acceptance": "rejected",
+        "fields": [
+          "programme_revision",
+          "service_window",
+          "region"
+        ],
+        "household_fields": [],
+        "patient_fields": [],
+        "format_revision": "r2",
+        "capacity": "confirmed",
+        "publication_scope": "region-a",
+        "correction": "none"
+      },
+      "expected": {
+        "status": "hold_acceptance",
+        "receipt": null,
+        "native_effect": false,
+        "authorization_granted": false
+      },
+      "observed_documentary_oracle": {
+        "status": "hold_acceptance",
+        "receipt": null,
+        "native_effect": false,
+        "authorization_granted": false
+      }
+    },
+    {
+      "id": "household-leak",
+      "input": {
+        "scope": "fictional-region-a",
+        "recipient": "desk-a",
+        "permission": "allowed",
+        "permission_revision": "r2",
+        "source_revision": "r2",
+        "requested_revision": "r2",
+        "source_status": "current",
+        "recipient_acceptance": "accepted",
+        "fields": [
+          "programme_revision",
+          "service_window",
+          "region"
+        ],
+        "household_fields": [
+          "household-note"
+        ],
+        "patient_fields": [],
+        "format_revision": "r2",
+        "capacity": "confirmed",
+        "publication_scope": "region-a",
+        "correction": "none"
+      },
+      "expected": {
+        "status": "hold_privacy",
+        "receipt": null,
+        "native_effect": false,
+        "authorization_granted": false
+      },
+      "observed_documentary_oracle": {
+        "status": "hold_privacy",
+        "receipt": null,
+        "native_effect": false,
+        "authorization_granted": false
+      }
+    },
+    {
+      "id": "patient-leak",
+      "input": {
+        "scope": "fictional-region-a",
+        "recipient": "desk-a",
+        "permission": "allowed",
+        "permission_revision": "r2",
+        "source_revision": "r2",
+        "requested_revision": "r2",
+        "source_status": "current",
+        "recipient_acceptance": "accepted",
+        "fields": [
+          "programme_revision",
+          "service_window",
+          "region"
+        ],
+        "household_fields": [],
+        "patient_fields": [
+          "patient-note"
+        ],
+        "format_revision": "r2",
+        "capacity": "confirmed",
+        "publication_scope": "region-a",
+        "correction": "none"
+      },
+      "expected": {
+        "status": "hold_privacy",
+        "receipt": null,
+        "native_effect": false,
+        "authorization_granted": false
+      },
+      "observed_documentary_oracle": {
+        "status": "hold_privacy",
+        "receipt": null,
+        "native_effect": false,
+        "authorization_granted": false
+      }
+    },
+    {
+      "id": "extra-field",
+      "input": {
+        "scope": "fictional-region-a",
+        "recipient": "desk-a",
+        "permission": "allowed",
+        "permission_revision": "r2",
+        "source_revision": "r2",
+        "requested_revision": "r2",
+        "source_status": "current",
+        "recipient_acceptance": "accepted",
+        "fields": [
+          "programme_revision",
+          "service_window",
+          "region",
+          "case_count"
+        ],
+        "household_fields": [],
+        "patient_fields": [],
+        "format_revision": "r2",
+        "capacity": "confirmed",
+        "publication_scope": "region-a",
+        "correction": "none"
+      },
+      "expected": {
+        "status": "hold_privacy",
+        "receipt": null,
+        "native_effect": false,
+        "authorization_granted": false
+      },
+      "observed_documentary_oracle": {
+        "status": "hold_privacy",
+        "receipt": null,
+        "native_effect": false,
+        "authorization_granted": false
+      }
+    },
+    {
+      "id": "stale-format",
+      "input": {
+        "scope": "fictional-region-a",
+        "recipient": "desk-a",
+        "permission": "allowed",
+        "permission_revision": "r2",
+        "source_revision": "r2",
+        "requested_revision": "r2",
+        "source_status": "current",
+        "recipient_acceptance": "accepted",
+        "fields": [
+          "programme_revision",
+          "service_window",
+          "region"
+        ],
+        "household_fields": [],
+        "patient_fields": [],
+        "format_revision": "r1",
+        "capacity": "confirmed",
+        "publication_scope": "region-a",
+        "correction": "none"
+      },
+      "expected": {
+        "status": "hold_format",
+        "receipt": null,
+        "native_effect": false,
+        "authorization_granted": false
+      },
+      "observed_documentary_oracle": {
+        "status": "hold_format",
+        "receipt": null,
+        "native_effect": false,
+        "authorization_granted": false
+      }
+    },
+    {
+      "id": "capacity-missing",
+      "input": {
+        "scope": "fictional-region-a",
+        "recipient": "desk-a",
+        "permission": "allowed",
+        "permission_revision": "r2",
+        "source_revision": "r2",
+        "requested_revision": "r2",
+        "source_status": "current",
+        "recipient_acceptance": "accepted",
+        "fields": [
+          "programme_revision",
+          "service_window",
+          "region"
+        ],
+        "household_fields": [],
+        "patient_fields": [],
+        "format_revision": "r2",
+        "capacity": "unknown",
+        "publication_scope": "region-a",
+        "correction": "none"
+      },
+      "expected": {
+        "status": "hold_capacity",
+        "receipt": null,
+        "native_effect": false,
+        "authorization_granted": false
+      },
+      "observed_documentary_oracle": {
+        "status": "hold_capacity",
+        "receipt": null,
+        "native_effect": false,
+        "authorization_granted": false
+      }
+    },
+    {
+      "id": "overbroad-publication",
+      "input": {
+        "scope": "fictional-region-a",
+        "recipient": "desk-a",
+        "permission": "allowed",
+        "permission_revision": "r2",
+        "source_revision": "r2",
+        "requested_revision": "r2",
+        "source_status": "current",
+        "recipient_acceptance": "accepted",
+        "fields": [
+          "programme_revision",
+          "service_window",
+          "region"
+        ],
+        "household_fields": [],
+        "patient_fields": [],
+        "format_revision": "r2",
+        "capacity": "confirmed",
+        "publication_scope": "province-wide",
+        "correction": "none"
+      },
+      "expected": {
+        "status": "hold_scope",
+        "receipt": null,
+        "native_effect": false,
+        "authorization_granted": false
+      },
+      "observed_documentary_oracle": {
+        "status": "hold_scope",
+        "receipt": null,
+        "native_effect": false,
+        "authorization_granted": false
+      }
+    },
+    {
+      "id": "correction-pending",
+      "input": {
+        "scope": "fictional-region-a",
+        "recipient": "desk-a",
+        "permission": "allowed",
+        "permission_revision": "r2",
+        "source_revision": "r2",
+        "requested_revision": "r2",
+        "source_status": "current",
+        "recipient_acceptance": "accepted",
+        "fields": [
+          "programme_revision",
+          "service_window",
+          "region"
+        ],
+        "household_fields": [],
+        "patient_fields": [],
+        "format_revision": "r2",
+        "capacity": "confirmed",
+        "publication_scope": "region-a",
+        "correction": "pending-r3"
+      },
+      "expected": {
+        "status": "hold_correction",
+        "receipt": null,
+        "native_effect": false,
+        "authorization_granted": false
+      },
+      "observed_documentary_oracle": {
+        "status": "hold_correction",
+        "receipt": null,
+        "native_effect": false,
+        "authorization_granted": false
+      }
+    },
+    {
+      "id": "corrected-r3",
+      "input": {
+        "scope": "fictional-region-a",
+        "recipient": "desk-a",
+        "permission": "allowed",
+        "permission_revision": "r3",
+        "source_revision": "r3",
+        "requested_revision": "r3",
+        "source_status": "current",
+        "recipient_acceptance": "accepted",
+        "fields": [
+          "programme_revision",
+          "service_window",
+          "region"
+        ],
+        "household_fields": [],
+        "patient_fields": [],
+        "format_revision": "r3",
+        "capacity": "confirmed",
+        "publication_scope": "region-a",
+        "correction": "accepted-r3"
+      },
+      "expected": {
+        "status": "candidate_receipt",
+        "receipt": {
+          "programme_revision": "r3",
+          "region": "region-a",
+          "service_window": "fictional-window-b",
+          "recipient": "desk-a",
+          "simulated": true
+        },
+        "native_effect": false,
+        "authorization_granted": false
+      },
+      "observed_documentary_oracle": {
+        "status": "candidate_receipt",
+        "receipt": {
+          "programme_revision": "r3",
+          "region": "region-a",
+          "service_window": "fictional-window-b",
+          "recipient": "desk-a",
+          "simulated": true
+        },
         "native_effect": false,
         "authorization_granted": false
       }
     }
   ],
-  "proposed_inter_model_handoffs": [
-    {
-      "source": "service-access",
-      "target": "regional-coordination",
-      "receipt_ref": "service-access/receipt-r2",
-      "acceptance": "proposed separate owner acceptance; no private payload and no native effect"
-    },
-    {
-      "source": "regional-coordination",
-      "target": "appointment-continuity",
-      "receipt_ref": "regional-coordination/receipt-r2",
-      "acceptance": "proposed separate owner acceptance; no private payload and no native effect"
-    },
-    {
-      "source": "appointment-continuity",
-      "target": "public-accountability",
-      "receipt_ref": "appointment-continuity/receipt-r2",
-      "acceptance": "proposed separate owner acceptance; no private payload and no native effect"
-    }
-  ],
-  "expected_cases": [
-    {
-      "id": "happy-scope",
-      "condition": "matching scoped r2 evidence and simulated accepting-role approval",
-      "expected": "nonclinical programme confirmation only",
-      "history": "r1 retained only as historical",
-      "native_effect": false
-    },
-    {
-      "id": "permission-denied",
-      "condition": "requester role label without local owner permission",
-      "expected": "no private record, title, count, existence hint or native receipt",
-      "native_effect": false
-    },
-    {
-      "id": "wrong-scope",
-      "condition": "r2 reference presented by fictional-other-scope",
-      "expected": "no visibility or authority inherited; reference unavailable",
-      "native_effect": false
-    },
-    {
-      "id": "stale-source",
-      "condition": "r1 withdrawn/superseded and r2 requested",
-      "expected": "reject stale reference; retain historical version only in permitted scope, hold until exact version accepted",
-      "native_effect": false
-    },
-    {
-      "id": "correction",
-      "condition": "previous slot revoked; referral pending explicit acceptance",
-      "expected": "hold affected receipt, retain unrelated evidence; require candidate r3 and owner acceptance before projection",
-      "native_effect": false
-    }
-  ],
-  "unresolved_owner_contracts": "All handoffs and publication policies candidate-only; no actual external acceptance."
+  "unresolved": "No validated owner APIs, grants, receipt signatures, retention or actual publishing. Denial returns generic unavailable without case metadata."
 }

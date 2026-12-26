@@ -87,106 +87,508 @@
   "success_measure": "Minutes from receipt of the correction request to the employee’s acknowledgement.",
   "privacy_boundary": "This exercise follows a sample time record through review. It excludes pay calculations and keeps individual hours in private views.",
   "initial": {
-    "scope": "fiction-a",
-    "completed": [],
-    "native_effect": false
+    "fictional": true,
+    "native_effect": false,
+    "pay_calculation": false,
+    "note": "Separate employee/shift scopes; no real register or pay operation."
   },
   "projection": {
-    "private": {
-      "source_note": "SYNTHETIC-PRIVATE-W055",
-      "restricted_receipt": "SYNTHETIC-OWNER-REVIEW-ONLY"
-    },
-    "allowed_candidate_fields": [
-      "case_ref",
-      "review_status"
+    "allowed_summary_fields": [
+      "elapsed_minutes",
+      "draft_interval_count",
+      "linked_request_count",
+      "employee_acknowledged"
     ],
-    "candidate": {
-      "case_ref": "FICTION-W055",
-      "review_status": "candidate only"
-    },
-    "public_release_authorized": false
+    "private_fields": [
+      "employee_id",
+      "shift_id",
+      "shift_date",
+      "segments",
+      "request_intervals",
+      "original_receipt",
+      "correction_receipt",
+      "shift_log",
+      "approval",
+      "employee_contact"
+    ],
+    "public_release_authorized": false,
+    "note": "Only sample proof status/elapsed time returned; individual hours in scoped employee fixture only."
   },
   "scenarios": [
     {
       "scenario": "original",
-      "trigger": "Fictional source-pattern rehearsal: An employee’s time record omits the final hour of a split shift. The employee has the original submission receipt.",
-      "outcome": "Expected fictional finish: The employee opens a dated receipt for the revised time record and can trace it to the original submission. Measurement: Minutes from receipt of the correction request to the employee’s acknowledgement.",
+      "scope": "fiction-a",
+      "trigger": "An employee’s two-segment time record omits the last hour; the employee supplies the original receipt. A second request covers precisely the same missing hour.",
+      "outcome": "Both requests link to one existing corrected draft; the original receipt and unchanged first segment remain, the supervisor reviews the exact corrected version and the employee acknowledges the new dated receipt.",
+      "initial": {
+        "fictional": true,
+        "scope": "fiction-a",
+        "case_id": "fiction-a-case",
+        "employee_id": "fiction-a-employee",
+        "shift_id": "fiction-a-shift",
+        "shift_date": "2040-05-15",
+        "request_date": "2040-05-16",
+        "supervisor_id": "fiction-a-supervisor",
+        "clerk_id": "fiction-a-clerk",
+        "original_record": {
+          "record_id": "fiction-a-time-record",
+          "version": "1",
+          "scope": "fiction-a",
+          "employee_id": "fiction-a-employee",
+          "shift_id": "fiction-a-shift",
+          "shift_date": "2040-05-15",
+          "receipt_id": "fiction-a-receipt-original",
+          "segments": [
+            {
+              "segment_id": "fiction-a-segment-1",
+              "start": 480,
+              "end": 720
+            },
+            {
+              "segment_id": "fiction-a-segment-2",
+              "start": 840,
+              "end": 1020
+            }
+          ],
+          "read_only": true
+        },
+        "original_receipt": {
+          "original_receipt_id": "fiction-a-receipt-original",
+          "record_version": "1",
+          "record_sha256": "7cfb9b077ae370defef3e55ee33792decf0ec7c2d103a9ca9dcdee5e702b0057"
+        },
+        "shift_log": {
+          "log_id": "fiction-a-shift-log",
+          "version": "1",
+          "scope": "fiction-a",
+          "employee_id": "fiction-a-employee",
+          "shift_id": "fiction-a-shift",
+          "shift_date": "2040-05-15",
+          "segments": [
+            {
+              "segment_id": "fiction-a-segment-1",
+              "start": 480,
+              "end": 720
+            },
+            {
+              "segment_id": "fiction-a-segment-2",
+              "start": 840,
+              "end": 1080
+            }
+          ],
+          "handover_minute": 1080
+        },
+        "first_request": {
+          "request_id": "fiction-a-request-a",
+          "version": "1",
+          "scope": "fiction-a",
+          "employee_id": "fiction-a-employee",
+          "shift_id": "fiction-a-shift",
+          "shift_date": "2040-05-15",
+          "original_receipt_id": "fiction-a-receipt-original",
+          "interval": {
+            "segment_id": "fiction-a-segment-2",
+            "start": 1020,
+            "end": 1080
+          },
+          "received_date": "2040-05-16",
+          "received_minute": 540,
+          "channel": "private-employee-portal"
+        },
+        "second_request_initial": {
+          "request_id": "fiction-a-request-b",
+          "version": "1",
+          "scope": "fiction-a",
+          "employee_id": "fiction-a-employee",
+          "shift_id": "fiction-a-shift",
+          "shift_date": "2040-05-15",
+          "original_receipt_id": "fiction-a-receipt-original",
+          "interval": {
+            "segment_id": "fiction-a-segment-2",
+            "start": 1020,
+            "end": 1080
+          },
+          "received_date": "2040-05-16",
+          "received_minute": 554,
+          "channel": "private-clerk-intake"
+        },
+        "private": {
+          "employee_contact": "FICTIONAL PRIVATE fiction-a contact ref",
+          "time_register_snapshot": [
+            {
+              "record_id": "fiction-a-time-record",
+              "version": "1",
+              "sha256": "7cfb9b077ae370defef3e55ee33792decf0ec7c2d103a9ca9dcdee5e702b0057"
+            }
+          ],
+          "pay_processing": {
+            "state": "not-in-scope"
+          }
+        },
+        "native_effect": false,
+        "pay_calculation": false
+      },
       "evidence": {
         "step-01": {
-          "token": "FIXTURE-W055-original-step-01",
+          "fictional": true,
           "scope": "fiction-a",
-          "version": "fixture-v1",
-          "claim": "Candidate evidence: Private correction request for one shift",
-          "guard_reviewed": true,
-          "fictional": true
+          "case_id": "fiction-a-case",
+          "actor": "Payroll clerk",
+          "version": "1",
+          "payload": {
+            "request": {
+              "request_id": "fiction-a-request-a",
+              "version": "1",
+              "scope": "fiction-a",
+              "employee_id": "fiction-a-employee",
+              "shift_id": "fiction-a-shift",
+              "shift_date": "2040-05-15",
+              "original_receipt_id": "fiction-a-receipt-original",
+              "interval": {
+                "segment_id": "fiction-a-segment-2",
+                "start": 1020,
+                "end": 1080
+              },
+              "received_date": "2040-05-16",
+              "received_minute": 540,
+              "channel": "private-employee-portal"
+            },
+            "recorded_privately": true
+          }
         },
         "step-02": {
-          "token": "FIXTURE-W055-original-step-02",
+          "fictional": true,
           "scope": "fiction-a",
-          "version": "fixture-v1",
-          "claim": "Candidate evidence: Supervisor’s dated confirmation of the final hour",
-          "guard_reviewed": true,
-          "fictional": true
+          "case_id": "fiction-a-case",
+          "actor": "Shift supervisor",
+          "version": "1",
+          "payload": {
+            "guard_reviewed": true,
+            "supervisor_id": "fiction-a-supervisor",
+            "shift_log": {
+              "log_id": "fiction-a-shift-log",
+              "version": "1",
+              "scope": "fiction-a",
+              "employee_id": "fiction-a-employee",
+              "shift_id": "fiction-a-shift",
+              "shift_date": "2040-05-15",
+              "segments": [
+                {
+                  "segment_id": "fiction-a-segment-1",
+                  "start": 480,
+                  "end": 720
+                },
+                {
+                  "segment_id": "fiction-a-segment-2",
+                  "start": 840,
+                  "end": 1080
+                }
+              ],
+              "handover_minute": 1080
+            },
+            "confirmed_interval": {
+              "segment_id": "fiction-a-segment-2",
+              "start": 1020,
+              "end": 1080
+            },
+            "confirmation_date": "2040-05-16",
+            "minute": 546
+          }
         },
         "step-03": {
-          "token": "FIXTURE-W055-original-step-03",
+          "fictional": true,
           "scope": "fiction-a",
-          "version": "fixture-v1",
-          "claim": "Candidate evidence: Original time record and its version number",
-          "guard_reviewed": true,
-          "fictional": true
+          "case_id": "fiction-a-case",
+          "actor": "Payroll clerk",
+          "version": "1",
+          "payload": {
+            "original_record": {
+              "record_id": "fiction-a-time-record",
+              "version": "1",
+              "scope": "fiction-a",
+              "employee_id": "fiction-a-employee",
+              "shift_id": "fiction-a-shift",
+              "shift_date": "2040-05-15",
+              "receipt_id": "fiction-a-receipt-original",
+              "segments": [
+                {
+                  "segment_id": "fiction-a-segment-1",
+                  "start": 480,
+                  "end": 720
+                },
+                {
+                  "segment_id": "fiction-a-segment-2",
+                  "start": 840,
+                  "end": 1020
+                }
+              ],
+              "read_only": true
+            },
+            "receipt": {
+              "original_receipt_id": "fiction-a-receipt-original",
+              "record_version": "1",
+              "record_sha256": "7cfb9b077ae370defef3e55ee33792decf0ec7c2d103a9ca9dcdee5e702b0057"
+            },
+            "minute": 548
+          }
         },
         "step-04": {
-          "token": "FIXTURE-W055-original-step-04",
+          "fictional": true,
           "scope": "fiction-a",
-          "version": "fixture-v1",
-          "claim": "Candidate evidence: Revised time record with one changed segment",
-          "guard_reviewed": true,
-          "fictional": true
+          "case_id": "fiction-a-case",
+          "actor": "Payroll clerk",
+          "version": "1",
+          "payload": {
+            "draft": {
+              "draft_id": "fiction-a-draft",
+              "version": "2",
+              "scope": "fiction-a",
+              "employee_id": "fiction-a-employee",
+              "shift_id": "fiction-a-shift",
+              "shift_date": "2040-05-15",
+              "original_receipt_id": "fiction-a-receipt-original",
+              "original_record_sha256": "7cfb9b077ae370defef3e55ee33792decf0ec7c2d103a9ca9dcdee5e702b0057",
+              "shift_log_sha256": "3d49ba42cf1ae7e87dff3112e9c41ec1df5cd92f82f90752b3c1122e38ebf19f",
+              "segments": [
+                {
+                  "segment_id": "fiction-a-segment-1",
+                  "start": 480,
+                  "end": 720
+                },
+                {
+                  "segment_id": "fiction-a-segment-2",
+                  "start": 840,
+                  "end": 1080
+                }
+              ],
+              "added_interval": {
+                "segment_id": "fiction-a-segment-2",
+                "start": 1020,
+                "end": 1080
+              },
+              "request_links": [
+                {
+                  "request_id": "fiction-a-request-a",
+                  "version": "1",
+                  "request_sha256": "6a60aff4546cbd5e8f1ff8ba6b3b903ac62c5ddc1ad6ab951fe183521adbd60d"
+                }
+              ]
+            },
+            "minute": 552
+          }
         },
         "step-05": {
-          "token": "FIXTURE-W055-original-step-05",
+          "fictional": true,
           "scope": "fiction-a",
-          "version": "fixture-v1",
-          "claim": "Candidate evidence: Approval linked to the corrected version",
-          "guard_reviewed": true,
-          "fictional": true
+          "case_id": "fiction-a-case",
+          "actor": "Shift supervisor",
+          "version": "1",
+          "payload": {
+            "decision": "approved-fixture-only",
+            "guard_reviewed": true,
+            "supervisor_id": "fiction-a-supervisor",
+            "draft_id": "fiction-a-draft",
+            "draft_version": "3",
+            "draft_sha256": "1a8b1e4852dba30473c188dabc17acc338c95772d16f55c6d08584c83f55853f",
+            "scope": "fiction-a",
+            "minute": 564,
+            "reviewed_segments": [
+              {
+                "segment_id": "fiction-a-segment-1",
+                "start": 480,
+                "end": 720
+              },
+              {
+                "segment_id": "fiction-a-segment-2",
+                "start": 840,
+                "end": 1080
+              }
+            ]
+          }
         },
         "step-06": {
-          "token": "FIXTURE-W055-original-step-06",
+          "fictional": true,
           "scope": "fiction-a",
-          "version": "fixture-v1",
-          "claim": "Candidate evidence: Employee acknowledgement linked to both receipts",
-          "guard_reviewed": true,
-          "fictional": true
+          "case_id": "fiction-a-case",
+          "actor": "Payroll clerk",
+          "version": "1",
+          "payload": {
+            "guard_reviewed": true,
+            "employee_private_receipt": {
+              "receipt_id": "fiction-a-receipt-corrected",
+              "issued_date": "2040-05-16",
+              "issued_minute": 568,
+              "original_receipt_id": "fiction-a-receipt-original",
+              "draft_id": "fiction-a-draft",
+              "draft_version": "3",
+              "draft_sha256": "1a8b1e4852dba30473c188dabc17acc338c95772d16f55c6d08584c83f55853f",
+              "employee_id": "fiction-a-employee",
+              "scope": "fiction-a",
+              "segments": [
+                {
+                  "segment_id": "fiction-a-segment-1",
+                  "start": 480,
+                  "end": 720
+                },
+                {
+                  "segment_id": "fiction-a-segment-2",
+                  "start": 840,
+                  "end": 1080
+                }
+              ]
+            },
+            "recipient_fixture": {
+              "fictional": true,
+              "scope": "fiction-a",
+              "employee_id": "fiction-a-employee",
+              "shift_id": "fiction-a-shift",
+              "audience": "own-record-only",
+              "reviewed": true,
+              "revoked": false
+            },
+            "employee_acknowledgement": {
+              "fictional": true,
+              "scope": "fiction-a",
+              "employee_id": "fiction-a-employee",
+              "shift_id": "fiction-a-shift",
+              "original_receipt_id": "fiction-a-receipt-original",
+              "correction_receipt_id": "fiction-a-receipt-corrected",
+              "draft_version": "3",
+              "draft_sha256": "1a8b1e4852dba30473c188dabc17acc338c95772d16f55c6d08584c83f55853f",
+              "date": "2040-05-16",
+              "minute": 573,
+              "acknowledged": true
+            },
+            "original_record_after": {
+              "record_id": "fiction-a-time-record",
+              "version": "1",
+              "scope": "fiction-a",
+              "employee_id": "fiction-a-employee",
+              "shift_id": "fiction-a-shift",
+              "shift_date": "2040-05-15",
+              "receipt_id": "fiction-a-receipt-original",
+              "segments": [
+                {
+                  "segment_id": "fiction-a-segment-1",
+                  "start": 480,
+                  "end": 720
+                },
+                {
+                  "segment_id": "fiction-a-segment-2",
+                  "start": 840,
+                  "end": 1020
+                }
+              ],
+              "read_only": true
+            },
+            "time_register_after": [
+              {
+                "record_id": "fiction-a-time-record",
+                "version": "1",
+                "sha256": "7cfb9b077ae370defef3e55ee33792decf0ec7c2d103a9ca9dcdee5e702b0057"
+              }
+            ],
+            "pay_processing_after": {
+              "state": "not-in-scope"
+            },
+            "native_effect": false,
+            "pay_calculation": false
+          }
         }
       },
       "interruption": {
         "before": "step-05",
-        "owner": "payroll-clerk",
-        "condition": "A second request covers the same hour",
-        "recovery": "Link the second request to the existing draft and check that the hour appears once.",
-        "proof": "One interval linked to two requests",
+        "kind": "exact-duplicate",
+        "second_request_received_minute": 554,
         "recovery_evidence": {
-          "token": "FIXTURE-W055-original-RECOVERY",
+          "fictional": true,
           "scope": "fiction-a",
-          "version": "fixture-v2",
-          "claim": "One interval linked to two requests",
-          "reviewed": true,
-          "fictional": true
+          "case_id": "fiction-a-case",
+          "actor": "Payroll clerk",
+          "version": "2",
+          "payload": {
+            "draft_before_sha256": "b9f50e5ca4874f93a2b316bc1765c1be987f2598787b5ba439aba1ca902a9f73",
+            "draft_after": {
+              "draft_id": "fiction-a-draft",
+              "version": "3",
+              "scope": "fiction-a",
+              "employee_id": "fiction-a-employee",
+              "shift_id": "fiction-a-shift",
+              "shift_date": "2040-05-15",
+              "original_receipt_id": "fiction-a-receipt-original",
+              "original_record_sha256": "7cfb9b077ae370defef3e55ee33792decf0ec7c2d103a9ca9dcdee5e702b0057",
+              "shift_log_sha256": "3d49ba42cf1ae7e87dff3112e9c41ec1df5cd92f82f90752b3c1122e38ebf19f",
+              "segments": [
+                {
+                  "segment_id": "fiction-a-segment-1",
+                  "start": 480,
+                  "end": 720
+                },
+                {
+                  "segment_id": "fiction-a-segment-2",
+                  "start": 840,
+                  "end": 1080
+                }
+              ],
+              "added_interval": {
+                "segment_id": "fiction-a-segment-2",
+                "start": 1020,
+                "end": 1080
+              },
+              "request_links": [
+                {
+                  "request_id": "fiction-a-request-a",
+                  "version": "1",
+                  "request_sha256": "6a60aff4546cbd5e8f1ff8ba6b3b903ac62c5ddc1ad6ab951fe183521adbd60d"
+                },
+                {
+                  "request_id": "fiction-a-request-b",
+                  "version": "1",
+                  "request_sha256": "b6259b730b0717e33af881b41f13d6ce962d8cde6106cef06228588d0f822499"
+                }
+              ]
+            },
+            "second_request": {
+              "request_id": "fiction-a-request-b",
+              "version": "1",
+              "scope": "fiction-a",
+              "employee_id": "fiction-a-employee",
+              "shift_id": "fiction-a-shift",
+              "shift_date": "2040-05-15",
+              "original_receipt_id": "fiction-a-receipt-original",
+              "interval": {
+                "segment_id": "fiction-a-segment-2",
+                "start": 1020,
+                "end": 1080
+              },
+              "received_date": "2040-05-16",
+              "received_minute": 554,
+              "channel": "private-clerk-intake"
+            },
+            "rejected_initial_request": null,
+            "reviewed_fixture": true,
+            "linked_minute": 559,
+            "single_interval": {
+              "segment_id": "fiction-a-segment-2",
+              "start": 1020,
+              "end": 1080
+            }
+          }
         }
       },
       "expected_before_recovery": {
-        "blocked": [
-          "step-05",
-          "step-06"
-        ],
-        "retained": [
+        "completed": [
           "step-01",
           "step-02",
           "step-03",
           "step-04"
-        ]
+        ],
+        "blocked": [
+          "step-05",
+          "step-06"
+        ],
+        "elapsed_minutes": null,
+        "draft_interval_count": 1
       },
       "expected_after_recovery": {
         "completed": [
@@ -197,95 +599,487 @@
           "step-05",
           "step-06"
         ],
-        "native_effect": false
-      },
-      "expected_negative_cases": [
-        "wrong_scope",
-        "missing_guard_evidence",
-        "missing_recovery",
-        "stale_version"
-      ]
+        "blocked": [],
+        "elapsed_minutes": 33,
+        "draft_interval_count": 1,
+        "linked_request_count": 2,
+        "employee_acknowledged": true
+      }
     },
     {
       "scenario": "transfer",
-      "trigger": "A timesheet has one missing hour; reconcile records and prevent overlap without payroll calculation.",
-      "outcome": "A reviewed local candidate addresses this trigger with an equivalent evidence route. Measurement: elapsed minutes from alternative report to reviewed candidate; original measure remains Minutes from receipt of the correction request to the employee’s acknowledgement.",
+      "scope": "fiction-b",
+      "trigger": "A split-shift volunteer-support employee privately reports one missing final hour of scheduled work. The later request from a second submission channel covers only the last half-hour of that same confirmed hour.",
+      "outcome": "The contained second interval is linked to the existing full-hour draft without adding half an hour or changing the untouched segment; the private employee receipt is acknowledged.",
+      "initial": {
+        "fictional": true,
+        "scope": "fiction-b",
+        "case_id": "fiction-b-case",
+        "employee_id": "fiction-b-employee",
+        "shift_id": "fiction-b-shift",
+        "shift_date": "2040-05-15",
+        "request_date": "2040-05-16",
+        "supervisor_id": "fiction-b-supervisor",
+        "clerk_id": "fiction-b-clerk",
+        "original_record": {
+          "record_id": "fiction-b-time-record",
+          "version": "1",
+          "scope": "fiction-b",
+          "employee_id": "fiction-b-employee",
+          "shift_id": "fiction-b-shift",
+          "shift_date": "2040-05-15",
+          "receipt_id": "fiction-b-receipt-original",
+          "segments": [
+            {
+              "segment_id": "fiction-b-segment-1",
+              "start": 540,
+              "end": 660
+            },
+            {
+              "segment_id": "fiction-b-segment-2",
+              "start": 900,
+              "end": 990
+            }
+          ],
+          "read_only": true
+        },
+        "original_receipt": {
+          "original_receipt_id": "fiction-b-receipt-original",
+          "record_version": "1",
+          "record_sha256": "08e6cef5f5f15e48e3fb8a35454d41565351549da145b2a0d27053be84d7499f"
+        },
+        "shift_log": {
+          "log_id": "fiction-b-shift-log",
+          "version": "1",
+          "scope": "fiction-b",
+          "employee_id": "fiction-b-employee",
+          "shift_id": "fiction-b-shift",
+          "shift_date": "2040-05-15",
+          "segments": [
+            {
+              "segment_id": "fiction-b-segment-1",
+              "start": 540,
+              "end": 660
+            },
+            {
+              "segment_id": "fiction-b-segment-2",
+              "start": 900,
+              "end": 1050
+            }
+          ],
+          "handover_minute": 1050
+        },
+        "first_request": {
+          "request_id": "fiction-b-request-a",
+          "version": "1",
+          "scope": "fiction-b",
+          "employee_id": "fiction-b-employee",
+          "shift_id": "fiction-b-shift",
+          "shift_date": "2040-05-15",
+          "original_receipt_id": "fiction-b-receipt-original",
+          "interval": {
+            "segment_id": "fiction-b-segment-2",
+            "start": 990,
+            "end": 1050
+          },
+          "received_date": "2040-05-16",
+          "received_minute": 600,
+          "channel": "private-employee-portal"
+        },
+        "second_request_initial": {
+          "request_id": "fiction-b-request-b",
+          "version": "1",
+          "scope": "fiction-b",
+          "employee_id": "fiction-b-employee",
+          "shift_id": "fiction-b-shift",
+          "shift_date": "2040-05-15",
+          "original_receipt_id": "fiction-b-receipt-original",
+          "interval": {
+            "segment_id": "fiction-b-segment-2",
+            "start": 1020,
+            "end": 1050
+          },
+          "received_date": "2040-05-16",
+          "received_minute": 612,
+          "channel": "private-clerk-intake"
+        },
+        "private": {
+          "employee_contact": "FICTIONAL PRIVATE fiction-b contact ref",
+          "time_register_snapshot": [
+            {
+              "record_id": "fiction-b-time-record",
+              "version": "1",
+              "sha256": "08e6cef5f5f15e48e3fb8a35454d41565351549da145b2a0d27053be84d7499f"
+            }
+          ],
+          "pay_processing": {
+            "state": "not-in-scope"
+          }
+        },
+        "native_effect": false,
+        "pay_calculation": false
+      },
       "evidence": {
         "step-01": {
-          "token": "FIXTURE-W055-transfer-step-01",
-          "scope": "fiction-a",
-          "version": "fixture-v1",
-          "claim": "Candidate evidence: Private correction request for one shift",
-          "guard_reviewed": true,
-          "fictional": true
+          "fictional": true,
+          "scope": "fiction-b",
+          "case_id": "fiction-b-case",
+          "actor": "Payroll clerk",
+          "version": "1",
+          "payload": {
+            "request": {
+              "request_id": "fiction-b-request-a",
+              "version": "1",
+              "scope": "fiction-b",
+              "employee_id": "fiction-b-employee",
+              "shift_id": "fiction-b-shift",
+              "shift_date": "2040-05-15",
+              "original_receipt_id": "fiction-b-receipt-original",
+              "interval": {
+                "segment_id": "fiction-b-segment-2",
+                "start": 990,
+                "end": 1050
+              },
+              "received_date": "2040-05-16",
+              "received_minute": 600,
+              "channel": "private-employee-portal"
+            },
+            "recorded_privately": true
+          }
         },
         "step-02": {
-          "token": "FIXTURE-W055-transfer-step-02",
-          "scope": "fiction-a",
-          "version": "fixture-v1",
-          "claim": "Candidate evidence: Supervisor’s dated confirmation of the final hour",
-          "guard_reviewed": true,
-          "fictional": true
+          "fictional": true,
+          "scope": "fiction-b",
+          "case_id": "fiction-b-case",
+          "actor": "Shift supervisor",
+          "version": "1",
+          "payload": {
+            "guard_reviewed": true,
+            "supervisor_id": "fiction-b-supervisor",
+            "shift_log": {
+              "log_id": "fiction-b-shift-log",
+              "version": "1",
+              "scope": "fiction-b",
+              "employee_id": "fiction-b-employee",
+              "shift_id": "fiction-b-shift",
+              "shift_date": "2040-05-15",
+              "segments": [
+                {
+                  "segment_id": "fiction-b-segment-1",
+                  "start": 540,
+                  "end": 660
+                },
+                {
+                  "segment_id": "fiction-b-segment-2",
+                  "start": 900,
+                  "end": 1050
+                }
+              ],
+              "handover_minute": 1050
+            },
+            "confirmed_interval": {
+              "segment_id": "fiction-b-segment-2",
+              "start": 990,
+              "end": 1050
+            },
+            "confirmation_date": "2040-05-16",
+            "minute": 604
+          }
         },
         "step-03": {
-          "token": "FIXTURE-W055-transfer-step-03",
-          "scope": "fiction-a",
-          "version": "fixture-v1",
-          "claim": "Candidate evidence: Original time record and its version number",
-          "guard_reviewed": true,
-          "fictional": true
+          "fictional": true,
+          "scope": "fiction-b",
+          "case_id": "fiction-b-case",
+          "actor": "Payroll clerk",
+          "version": "1",
+          "payload": {
+            "original_record": {
+              "record_id": "fiction-b-time-record",
+              "version": "1",
+              "scope": "fiction-b",
+              "employee_id": "fiction-b-employee",
+              "shift_id": "fiction-b-shift",
+              "shift_date": "2040-05-15",
+              "receipt_id": "fiction-b-receipt-original",
+              "segments": [
+                {
+                  "segment_id": "fiction-b-segment-1",
+                  "start": 540,
+                  "end": 660
+                },
+                {
+                  "segment_id": "fiction-b-segment-2",
+                  "start": 900,
+                  "end": 990
+                }
+              ],
+              "read_only": true
+            },
+            "receipt": {
+              "original_receipt_id": "fiction-b-receipt-original",
+              "record_version": "1",
+              "record_sha256": "08e6cef5f5f15e48e3fb8a35454d41565351549da145b2a0d27053be84d7499f"
+            },
+            "minute": 606
+          }
         },
         "step-04": {
-          "token": "FIXTURE-W055-transfer-step-04",
-          "scope": "fiction-a",
-          "version": "fixture-v1",
-          "claim": "Candidate evidence: Revised time record with one changed segment",
-          "guard_reviewed": true,
-          "fictional": true
+          "fictional": true,
+          "scope": "fiction-b",
+          "case_id": "fiction-b-case",
+          "actor": "Payroll clerk",
+          "version": "1",
+          "payload": {
+            "draft": {
+              "draft_id": "fiction-b-draft",
+              "version": "2",
+              "scope": "fiction-b",
+              "employee_id": "fiction-b-employee",
+              "shift_id": "fiction-b-shift",
+              "shift_date": "2040-05-15",
+              "original_receipt_id": "fiction-b-receipt-original",
+              "original_record_sha256": "08e6cef5f5f15e48e3fb8a35454d41565351549da145b2a0d27053be84d7499f",
+              "shift_log_sha256": "a6b80f910ca53c6769fb1b76f8ede7376982814d8b840d0152156c5512185526",
+              "segments": [
+                {
+                  "segment_id": "fiction-b-segment-1",
+                  "start": 540,
+                  "end": 660
+                },
+                {
+                  "segment_id": "fiction-b-segment-2",
+                  "start": 900,
+                  "end": 1050
+                }
+              ],
+              "added_interval": {
+                "segment_id": "fiction-b-segment-2",
+                "start": 990,
+                "end": 1050
+              },
+              "request_links": [
+                {
+                  "request_id": "fiction-b-request-a",
+                  "version": "1",
+                  "request_sha256": "9cb64d97a19bbef35f34f24a2bfcbf8cb29d9e4540d884618ae4bc546f5fc4da"
+                }
+              ]
+            },
+            "minute": 610
+          }
         },
         "step-05": {
-          "token": "FIXTURE-W055-transfer-step-05",
-          "scope": "fiction-a",
-          "version": "fixture-v1",
-          "claim": "Candidate evidence: Approval linked to the corrected version; explicit item and revision match required.",
-          "guard_reviewed": true,
-          "fictional": true
+          "fictional": true,
+          "scope": "fiction-b",
+          "case_id": "fiction-b-case",
+          "actor": "Shift supervisor",
+          "version": "1",
+          "payload": {
+            "decision": "approved-fixture-only",
+            "guard_reviewed": true,
+            "supervisor_id": "fiction-b-supervisor",
+            "draft_id": "fiction-b-draft",
+            "draft_version": "3",
+            "draft_sha256": "3596a2fd02b5878df01fedf138cbbe3a31e40135224e21c4193b4c2dc1152c7d",
+            "scope": "fiction-b",
+            "minute": 620,
+            "reviewed_segments": [
+              {
+                "segment_id": "fiction-b-segment-1",
+                "start": 540,
+                "end": 660
+              },
+              {
+                "segment_id": "fiction-b-segment-2",
+                "start": 900,
+                "end": 1050
+              }
+            ]
+          }
         },
         "step-06": {
-          "token": "FIXTURE-W055-transfer-step-06",
-          "scope": "fiction-a",
-          "version": "fixture-v1",
-          "claim": "Candidate evidence: Employee acknowledgement linked to both receipts",
-          "guard_reviewed": true,
-          "fictional": true
+          "fictional": true,
+          "scope": "fiction-b",
+          "case_id": "fiction-b-case",
+          "actor": "Payroll clerk",
+          "version": "1",
+          "payload": {
+            "guard_reviewed": true,
+            "employee_private_receipt": {
+              "receipt_id": "fiction-b-receipt-corrected",
+              "issued_date": "2040-05-16",
+              "issued_minute": 623,
+              "original_receipt_id": "fiction-b-receipt-original",
+              "draft_id": "fiction-b-draft",
+              "draft_version": "3",
+              "draft_sha256": "3596a2fd02b5878df01fedf138cbbe3a31e40135224e21c4193b4c2dc1152c7d",
+              "employee_id": "fiction-b-employee",
+              "scope": "fiction-b",
+              "segments": [
+                {
+                  "segment_id": "fiction-b-segment-1",
+                  "start": 540,
+                  "end": 660
+                },
+                {
+                  "segment_id": "fiction-b-segment-2",
+                  "start": 900,
+                  "end": 1050
+                }
+              ]
+            },
+            "recipient_fixture": {
+              "fictional": true,
+              "scope": "fiction-b",
+              "employee_id": "fiction-b-employee",
+              "shift_id": "fiction-b-shift",
+              "audience": "own-record-only",
+              "reviewed": true,
+              "revoked": false
+            },
+            "employee_acknowledgement": {
+              "fictional": true,
+              "scope": "fiction-b",
+              "employee_id": "fiction-b-employee",
+              "shift_id": "fiction-b-shift",
+              "original_receipt_id": "fiction-b-receipt-original",
+              "correction_receipt_id": "fiction-b-receipt-corrected",
+              "draft_version": "3",
+              "draft_sha256": "3596a2fd02b5878df01fedf138cbbe3a31e40135224e21c4193b4c2dc1152c7d",
+              "date": "2040-05-16",
+              "minute": 629,
+              "acknowledged": true
+            },
+            "original_record_after": {
+              "record_id": "fiction-b-time-record",
+              "version": "1",
+              "scope": "fiction-b",
+              "employee_id": "fiction-b-employee",
+              "shift_id": "fiction-b-shift",
+              "shift_date": "2040-05-15",
+              "receipt_id": "fiction-b-receipt-original",
+              "segments": [
+                {
+                  "segment_id": "fiction-b-segment-1",
+                  "start": 540,
+                  "end": 660
+                },
+                {
+                  "segment_id": "fiction-b-segment-2",
+                  "start": 900,
+                  "end": 990
+                }
+              ],
+              "read_only": true
+            },
+            "time_register_after": [
+              {
+                "record_id": "fiction-b-time-record",
+                "version": "1",
+                "sha256": "08e6cef5f5f15e48e3fb8a35454d41565351549da145b2a0d27053be84d7499f"
+              }
+            ],
+            "pay_processing_after": {
+              "state": "not-in-scope"
+            },
+            "native_effect": false,
+            "pay_calculation": false
+          }
         }
       },
       "interruption": {
         "before": "step-05",
-        "owner": "payroll-clerk",
-        "condition": "The alternative record is not yet attributable to the correct item and revision. A timesheet has one missing hour; reconcile records and prevent overlap without payroll calculation.",
-        "recovery": "Adapt the source exception review to the alternate item: Link the second request to the existing draft and check that the hour appears once. Require a locally reviewed evidence reference, never an actual owner approval.",
-        "proof": "Alternate context review note identifying item, scope and version; One interval linked to two requests is the source analogy.",
+        "kind": "contained-overlap",
+        "second_request_received_minute": 612,
         "recovery_evidence": {
-          "token": "FIXTURE-W055-transfer-RECOVERY",
-          "scope": "fiction-a",
-          "version": "fixture-v2",
-          "claim": "Alternate context review note identifying item, scope and version; One interval linked to two requests is the source analogy.",
-          "reviewed": true,
-          "fictional": true
+          "fictional": true,
+          "scope": "fiction-b",
+          "case_id": "fiction-b-case",
+          "actor": "Payroll clerk",
+          "version": "2",
+          "payload": {
+            "draft_before_sha256": "7e0cb684264005a1d11de6f8c734778aee502f79557e2471f56d38e9198ab7b5",
+            "draft_after": {
+              "draft_id": "fiction-b-draft",
+              "version": "3",
+              "scope": "fiction-b",
+              "employee_id": "fiction-b-employee",
+              "shift_id": "fiction-b-shift",
+              "shift_date": "2040-05-15",
+              "original_receipt_id": "fiction-b-receipt-original",
+              "original_record_sha256": "08e6cef5f5f15e48e3fb8a35454d41565351549da145b2a0d27053be84d7499f",
+              "shift_log_sha256": "a6b80f910ca53c6769fb1b76f8ede7376982814d8b840d0152156c5512185526",
+              "segments": [
+                {
+                  "segment_id": "fiction-b-segment-1",
+                  "start": 540,
+                  "end": 660
+                },
+                {
+                  "segment_id": "fiction-b-segment-2",
+                  "start": 900,
+                  "end": 1050
+                }
+              ],
+              "added_interval": {
+                "segment_id": "fiction-b-segment-2",
+                "start": 990,
+                "end": 1050
+              },
+              "request_links": [
+                {
+                  "request_id": "fiction-b-request-a",
+                  "version": "1",
+                  "request_sha256": "9cb64d97a19bbef35f34f24a2bfcbf8cb29d9e4540d884618ae4bc546f5fc4da"
+                },
+                {
+                  "request_id": "fiction-b-request-b",
+                  "version": "1",
+                  "request_sha256": "8eb1f0c06c9c455c17acf31c41d92a4b3fd510af31db52bb55c4becb438b26b2"
+                }
+              ]
+            },
+            "second_request": {
+              "request_id": "fiction-b-request-b",
+              "version": "1",
+              "scope": "fiction-b",
+              "employee_id": "fiction-b-employee",
+              "shift_id": "fiction-b-shift",
+              "shift_date": "2040-05-15",
+              "original_receipt_id": "fiction-b-receipt-original",
+              "interval": {
+                "segment_id": "fiction-b-segment-2",
+                "start": 1020,
+                "end": 1050
+              },
+              "received_date": "2040-05-16",
+              "received_minute": 612,
+              "channel": "private-clerk-intake"
+            },
+            "rejected_initial_request": null,
+            "reviewed_fixture": true,
+            "linked_minute": 616,
+            "single_interval": {
+              "segment_id": "fiction-b-segment-2",
+              "start": 990,
+              "end": 1050
+            }
+          }
         }
       },
       "expected_before_recovery": {
-        "blocked": [
-          "step-05",
-          "step-06"
-        ],
-        "retained": [
+        "completed": [
           "step-01",
           "step-02",
           "step-03",
           "step-04"
-        ]
+        ],
+        "blocked": [
+          "step-05",
+          "step-06"
+        ],
+        "elapsed_minutes": null,
+        "draft_interval_count": 1
       },
       "expected_after_recovery": {
         "completed": [
@@ -296,95 +1090,508 @@
           "step-05",
           "step-06"
         ],
-        "native_effect": false
-      },
-      "expected_negative_cases": [
-        "wrong_scope",
-        "missing_guard_evidence",
-        "missing_recovery",
-        "stale_version"
-      ]
+        "blocked": [],
+        "elapsed_minutes": 29,
+        "draft_interval_count": 1,
+        "linked_request_count": 2,
+        "employee_acknowledged": true
+      }
     },
     {
       "scenario": "correction",
-      "trigger": "A second candidate correction covers the same interval; preserve both proposals while blocking double acceptance.",
-      "outcome": "Affected candidate remains held until the revised evidence is verified. Unaffected completed checkpoints are retained. Measure: blocked decisions before/after review and time to revised evidence; source: Minutes from receipt of the correction request to the employee’s acknowledgement.",
+      "scope": "fiction-c",
+      "trigger": "A final hour is missing from a split shift. A second request names the correct interval but carries a superseded submission receipt; the clerk refuses linkage until a corrected request is reviewed.",
+      "outcome": "Keep the incorrect request version as restricted history; accept only the explicitly replaced request matched to the exact original receipt, link both requests once, and obtain review of the resulting revision before employee acknowledgement.",
+      "initial": {
+        "fictional": true,
+        "scope": "fiction-c",
+        "case_id": "fiction-c-case",
+        "employee_id": "fiction-c-employee",
+        "shift_id": "fiction-c-shift",
+        "shift_date": "2040-05-15",
+        "request_date": "2040-05-16",
+        "supervisor_id": "fiction-c-supervisor",
+        "clerk_id": "fiction-c-clerk",
+        "original_record": {
+          "record_id": "fiction-c-time-record",
+          "version": "1",
+          "scope": "fiction-c",
+          "employee_id": "fiction-c-employee",
+          "shift_id": "fiction-c-shift",
+          "shift_date": "2040-05-15",
+          "receipt_id": "fiction-c-receipt-original",
+          "segments": [
+            {
+              "segment_id": "fiction-c-segment-1",
+              "start": 420,
+              "end": 600
+            },
+            {
+              "segment_id": "fiction-c-segment-2",
+              "start": 780,
+              "end": 900
+            }
+          ],
+          "read_only": true
+        },
+        "original_receipt": {
+          "original_receipt_id": "fiction-c-receipt-original",
+          "record_version": "1",
+          "record_sha256": "4ff52e8d434a453cf30c778bcea991d54b84c0efbff98c4b5f6f8b15a7b87110"
+        },
+        "shift_log": {
+          "log_id": "fiction-c-shift-log",
+          "version": "1",
+          "scope": "fiction-c",
+          "employee_id": "fiction-c-employee",
+          "shift_id": "fiction-c-shift",
+          "shift_date": "2040-05-15",
+          "segments": [
+            {
+              "segment_id": "fiction-c-segment-1",
+              "start": 420,
+              "end": 600
+            },
+            {
+              "segment_id": "fiction-c-segment-2",
+              "start": 780,
+              "end": 960
+            }
+          ],
+          "handover_minute": 960
+        },
+        "first_request": {
+          "request_id": "fiction-c-request-a",
+          "version": "1",
+          "scope": "fiction-c",
+          "employee_id": "fiction-c-employee",
+          "shift_id": "fiction-c-shift",
+          "shift_date": "2040-05-15",
+          "original_receipt_id": "fiction-c-receipt-original",
+          "interval": {
+            "segment_id": "fiction-c-segment-2",
+            "start": 900,
+            "end": 960
+          },
+          "received_date": "2040-05-16",
+          "received_minute": 780,
+          "channel": "private-employee-portal"
+        },
+        "second_request_initial": {
+          "request_id": "fiction-c-request-b",
+          "version": "1",
+          "scope": "fiction-c",
+          "employee_id": "fiction-c-employee",
+          "shift_id": "fiction-c-shift",
+          "shift_date": "2040-05-15",
+          "original_receipt_id": "fiction-c-superseded-receipt",
+          "interval": {
+            "segment_id": "fiction-c-segment-2",
+            "start": 900,
+            "end": 960
+          },
+          "received_date": "2040-05-16",
+          "received_minute": 794,
+          "channel": "private-clerk-intake"
+        },
+        "private": {
+          "employee_contact": "FICTIONAL PRIVATE fiction-c contact ref",
+          "time_register_snapshot": [
+            {
+              "record_id": "fiction-c-time-record",
+              "version": "1",
+              "sha256": "4ff52e8d434a453cf30c778bcea991d54b84c0efbff98c4b5f6f8b15a7b87110"
+            }
+          ],
+          "pay_processing": {
+            "state": "not-in-scope"
+          }
+        },
+        "native_effect": false,
+        "pay_calculation": false
+      },
       "evidence": {
         "step-01": {
-          "token": "FIXTURE-W055-correction-step-01",
-          "scope": "fiction-a",
-          "version": "fixture-v1",
-          "claim": "Candidate evidence: Private correction request for one shift",
-          "guard_reviewed": true,
-          "fictional": true
+          "fictional": true,
+          "scope": "fiction-c",
+          "case_id": "fiction-c-case",
+          "actor": "Payroll clerk",
+          "version": "1",
+          "payload": {
+            "request": {
+              "request_id": "fiction-c-request-a",
+              "version": "1",
+              "scope": "fiction-c",
+              "employee_id": "fiction-c-employee",
+              "shift_id": "fiction-c-shift",
+              "shift_date": "2040-05-15",
+              "original_receipt_id": "fiction-c-receipt-original",
+              "interval": {
+                "segment_id": "fiction-c-segment-2",
+                "start": 900,
+                "end": 960
+              },
+              "received_date": "2040-05-16",
+              "received_minute": 780,
+              "channel": "private-employee-portal"
+            },
+            "recorded_privately": true
+          }
         },
         "step-02": {
-          "token": "FIXTURE-W055-correction-step-02",
-          "scope": "fiction-a",
-          "version": "fixture-v1",
-          "claim": "Candidate evidence: Supervisor’s dated confirmation of the final hour",
-          "guard_reviewed": true,
-          "fictional": true
+          "fictional": true,
+          "scope": "fiction-c",
+          "case_id": "fiction-c-case",
+          "actor": "Shift supervisor",
+          "version": "1",
+          "payload": {
+            "guard_reviewed": true,
+            "supervisor_id": "fiction-c-supervisor",
+            "shift_log": {
+              "log_id": "fiction-c-shift-log",
+              "version": "1",
+              "scope": "fiction-c",
+              "employee_id": "fiction-c-employee",
+              "shift_id": "fiction-c-shift",
+              "shift_date": "2040-05-15",
+              "segments": [
+                {
+                  "segment_id": "fiction-c-segment-1",
+                  "start": 420,
+                  "end": 600
+                },
+                {
+                  "segment_id": "fiction-c-segment-2",
+                  "start": 780,
+                  "end": 960
+                }
+              ],
+              "handover_minute": 960
+            },
+            "confirmed_interval": {
+              "segment_id": "fiction-c-segment-2",
+              "start": 900,
+              "end": 960
+            },
+            "confirmation_date": "2040-05-16",
+            "minute": 786
+          }
         },
         "step-03": {
-          "token": "FIXTURE-W055-correction-step-03",
-          "scope": "fiction-a",
-          "version": "fixture-v1",
-          "claim": "Candidate evidence: Original time record and its version number",
-          "guard_reviewed": true,
-          "fictional": true
+          "fictional": true,
+          "scope": "fiction-c",
+          "case_id": "fiction-c-case",
+          "actor": "Payroll clerk",
+          "version": "1",
+          "payload": {
+            "original_record": {
+              "record_id": "fiction-c-time-record",
+              "version": "1",
+              "scope": "fiction-c",
+              "employee_id": "fiction-c-employee",
+              "shift_id": "fiction-c-shift",
+              "shift_date": "2040-05-15",
+              "receipt_id": "fiction-c-receipt-original",
+              "segments": [
+                {
+                  "segment_id": "fiction-c-segment-1",
+                  "start": 420,
+                  "end": 600
+                },
+                {
+                  "segment_id": "fiction-c-segment-2",
+                  "start": 780,
+                  "end": 900
+                }
+              ],
+              "read_only": true
+            },
+            "receipt": {
+              "original_receipt_id": "fiction-c-receipt-original",
+              "record_version": "1",
+              "record_sha256": "4ff52e8d434a453cf30c778bcea991d54b84c0efbff98c4b5f6f8b15a7b87110"
+            },
+            "minute": 788
+          }
         },
         "step-04": {
-          "token": "FIXTURE-W055-correction-step-04",
-          "scope": "fiction-a",
-          "version": "fixture-v1",
-          "claim": "Candidate evidence: Revised time record with one changed segment",
-          "guard_reviewed": true,
-          "fictional": true
+          "fictional": true,
+          "scope": "fiction-c",
+          "case_id": "fiction-c-case",
+          "actor": "Payroll clerk",
+          "version": "1",
+          "payload": {
+            "draft": {
+              "draft_id": "fiction-c-draft",
+              "version": "2",
+              "scope": "fiction-c",
+              "employee_id": "fiction-c-employee",
+              "shift_id": "fiction-c-shift",
+              "shift_date": "2040-05-15",
+              "original_receipt_id": "fiction-c-receipt-original",
+              "original_record_sha256": "4ff52e8d434a453cf30c778bcea991d54b84c0efbff98c4b5f6f8b15a7b87110",
+              "shift_log_sha256": "c80cc28afb5e393f8fb4329a94e0d889e353954768503e42eb5b337ab6440d39",
+              "segments": [
+                {
+                  "segment_id": "fiction-c-segment-1",
+                  "start": 420,
+                  "end": 600
+                },
+                {
+                  "segment_id": "fiction-c-segment-2",
+                  "start": 780,
+                  "end": 960
+                }
+              ],
+              "added_interval": {
+                "segment_id": "fiction-c-segment-2",
+                "start": 900,
+                "end": 960
+              },
+              "request_links": [
+                {
+                  "request_id": "fiction-c-request-a",
+                  "version": "1",
+                  "request_sha256": "fa8ad5432ab9df63eb10c1b6488fca2e386117b6c489e10f6d2f55f6966f48ec"
+                }
+              ]
+            },
+            "minute": 792
+          }
         },
         "step-05": {
-          "token": "FIXTURE-W055-correction-step-05",
-          "scope": "fiction-a",
-          "version": "fixture-v1",
-          "claim": "Candidate evidence: Approval linked to the corrected version; explicit item and revision match required.",
-          "guard_reviewed": true,
-          "fictional": true
+          "fictional": true,
+          "scope": "fiction-c",
+          "case_id": "fiction-c-case",
+          "actor": "Shift supervisor",
+          "version": "1",
+          "payload": {
+            "decision": "approved-fixture-only",
+            "guard_reviewed": true,
+            "supervisor_id": "fiction-c-supervisor",
+            "draft_id": "fiction-c-draft",
+            "draft_version": "3",
+            "draft_sha256": "e994ad90c10764883cb2fd9e60fbdfdec19dcac261eaf72e5d9c1716c6d46cb8",
+            "scope": "fiction-c",
+            "minute": 811,
+            "reviewed_segments": [
+              {
+                "segment_id": "fiction-c-segment-1",
+                "start": 420,
+                "end": 600
+              },
+              {
+                "segment_id": "fiction-c-segment-2",
+                "start": 780,
+                "end": 960
+              }
+            ]
+          }
         },
         "step-06": {
-          "token": "FIXTURE-W055-correction-step-06",
-          "scope": "fiction-a",
-          "version": "fixture-v1",
-          "claim": "Candidate evidence: Employee acknowledgement linked to both receipts",
-          "guard_reviewed": true,
-          "fictional": true
+          "fictional": true,
+          "scope": "fiction-c",
+          "case_id": "fiction-c-case",
+          "actor": "Payroll clerk",
+          "version": "1",
+          "payload": {
+            "guard_reviewed": true,
+            "employee_private_receipt": {
+              "receipt_id": "fiction-c-receipt-corrected",
+              "issued_date": "2040-05-16",
+              "issued_minute": 814,
+              "original_receipt_id": "fiction-c-receipt-original",
+              "draft_id": "fiction-c-draft",
+              "draft_version": "3",
+              "draft_sha256": "e994ad90c10764883cb2fd9e60fbdfdec19dcac261eaf72e5d9c1716c6d46cb8",
+              "employee_id": "fiction-c-employee",
+              "scope": "fiction-c",
+              "segments": [
+                {
+                  "segment_id": "fiction-c-segment-1",
+                  "start": 420,
+                  "end": 600
+                },
+                {
+                  "segment_id": "fiction-c-segment-2",
+                  "start": 780,
+                  "end": 960
+                }
+              ]
+            },
+            "recipient_fixture": {
+              "fictional": true,
+              "scope": "fiction-c",
+              "employee_id": "fiction-c-employee",
+              "shift_id": "fiction-c-shift",
+              "audience": "own-record-only",
+              "reviewed": true,
+              "revoked": false
+            },
+            "employee_acknowledgement": {
+              "fictional": true,
+              "scope": "fiction-c",
+              "employee_id": "fiction-c-employee",
+              "shift_id": "fiction-c-shift",
+              "original_receipt_id": "fiction-c-receipt-original",
+              "correction_receipt_id": "fiction-c-receipt-corrected",
+              "draft_version": "3",
+              "draft_sha256": "e994ad90c10764883cb2fd9e60fbdfdec19dcac261eaf72e5d9c1716c6d46cb8",
+              "date": "2040-05-16",
+              "minute": 820,
+              "acknowledged": true
+            },
+            "original_record_after": {
+              "record_id": "fiction-c-time-record",
+              "version": "1",
+              "scope": "fiction-c",
+              "employee_id": "fiction-c-employee",
+              "shift_id": "fiction-c-shift",
+              "shift_date": "2040-05-15",
+              "receipt_id": "fiction-c-receipt-original",
+              "segments": [
+                {
+                  "segment_id": "fiction-c-segment-1",
+                  "start": 420,
+                  "end": 600
+                },
+                {
+                  "segment_id": "fiction-c-segment-2",
+                  "start": 780,
+                  "end": 900
+                }
+              ],
+              "read_only": true
+            },
+            "time_register_after": [
+              {
+                "record_id": "fiction-c-time-record",
+                "version": "1",
+                "sha256": "4ff52e8d434a453cf30c778bcea991d54b84c0efbff98c4b5f6f8b15a7b87110"
+              }
+            ],
+            "pay_processing_after": {
+              "state": "not-in-scope"
+            },
+            "native_effect": false,
+            "pay_calculation": false
+          }
         }
       },
       "interruption": {
         "before": "step-05",
-        "owner": "payroll-clerk",
-        "condition": "A second candidate correction covers the same interval; preserve both proposals while blocking double acceptance.",
-        "recovery": "Do not use withdrawn or ambiguous material; preserve permitted history and seek a current, correctly scoped owner-review proposal. Source analogue: Link the second request to the existing draft and check that the hour appears once.",
-        "proof": "Fictional replacement evidence token, source version and review note; original evidence type: One interval linked to two requests",
+        "kind": "receipt-correction",
+        "second_request_received_minute": 794,
         "recovery_evidence": {
-          "token": "FIXTURE-W055-correction-RECOVERY",
-          "scope": "fiction-a",
-          "version": "fixture-v2",
-          "claim": "Fictional replacement evidence token, source version and review note; original evidence type: One interval linked to two requests",
-          "reviewed": true,
-          "fictional": true
+          "fictional": true,
+          "scope": "fiction-c",
+          "case_id": "fiction-c-case",
+          "actor": "Payroll clerk",
+          "version": "2",
+          "payload": {
+            "draft_before_sha256": "40266bd1dad36e276c8fa546da5890fc397ccdb461103871ce776ce940e22bac",
+            "draft_after": {
+              "draft_id": "fiction-c-draft",
+              "version": "3",
+              "scope": "fiction-c",
+              "employee_id": "fiction-c-employee",
+              "shift_id": "fiction-c-shift",
+              "shift_date": "2040-05-15",
+              "original_receipt_id": "fiction-c-receipt-original",
+              "original_record_sha256": "4ff52e8d434a453cf30c778bcea991d54b84c0efbff98c4b5f6f8b15a7b87110",
+              "shift_log_sha256": "c80cc28afb5e393f8fb4329a94e0d889e353954768503e42eb5b337ab6440d39",
+              "segments": [
+                {
+                  "segment_id": "fiction-c-segment-1",
+                  "start": 420,
+                  "end": 600
+                },
+                {
+                  "segment_id": "fiction-c-segment-2",
+                  "start": 780,
+                  "end": 960
+                }
+              ],
+              "added_interval": {
+                "segment_id": "fiction-c-segment-2",
+                "start": 900,
+                "end": 960
+              },
+              "request_links": [
+                {
+                  "request_id": "fiction-c-request-a",
+                  "version": "1",
+                  "request_sha256": "fa8ad5432ab9df63eb10c1b6488fca2e386117b6c489e10f6d2f55f6966f48ec"
+                },
+                {
+                  "request_id": "fiction-c-request-b",
+                  "version": "2",
+                  "request_sha256": "ad54dd6d17d85feb0137d8dd631be0a69c1a1fc4a42619e8eea6df2973086325"
+                }
+              ]
+            },
+            "second_request": {
+              "request_id": "fiction-c-request-b",
+              "version": "2",
+              "scope": "fiction-c",
+              "employee_id": "fiction-c-employee",
+              "shift_id": "fiction-c-shift",
+              "shift_date": "2040-05-15",
+              "original_receipt_id": "fiction-c-receipt-original",
+              "interval": {
+                "segment_id": "fiction-c-segment-2",
+                "start": 900,
+                "end": 960
+              },
+              "received_date": "2040-05-16",
+              "received_minute": 806,
+              "channel": "private-clerk-intake"
+            },
+            "rejected_initial_request": {
+              "request": {
+                "request_id": "fiction-c-request-b",
+                "version": "1",
+                "scope": "fiction-c",
+                "employee_id": "fiction-c-employee",
+                "shift_id": "fiction-c-shift",
+                "shift_date": "2040-05-15",
+                "original_receipt_id": "fiction-c-superseded-receipt",
+                "interval": {
+                  "segment_id": "fiction-c-segment-2",
+                  "start": 900,
+                  "end": 960
+                },
+                "received_date": "2040-05-16",
+                "received_minute": 794,
+                "channel": "private-clerk-intake"
+              },
+              "reason": "original-receipt-mismatch",
+              "reviewed_fixture": true,
+              "disposition": "rejected-pairing-retained"
+            },
+            "reviewed_fixture": true,
+            "linked_minute": 806,
+            "single_interval": {
+              "segment_id": "fiction-c-segment-2",
+              "start": 900,
+              "end": 960
+            }
+          }
         }
       },
       "expected_before_recovery": {
-        "blocked": [
-          "step-05",
-          "step-06"
-        ],
-        "retained": [
+        "completed": [
           "step-01",
           "step-02",
           "step-03",
           "step-04"
-        ]
+        ],
+        "blocked": [
+          "step-05",
+          "step-06"
+        ],
+        "elapsed_minutes": null,
+        "draft_interval_count": 1
       },
       "expected_after_recovery": {
         "completed": [
@@ -395,14 +1602,12 @@
           "step-05",
           "step-06"
         ],
-        "native_effect": false
-      },
-      "expected_negative_cases": [
-        "wrong_scope",
-        "missing_guard_evidence",
-        "missing_recovery",
-        "stale_version"
-      ]
+        "blocked": [],
+        "elapsed_minutes": 40,
+        "draft_interval_count": 1,
+        "linked_request_count": 2,
+        "employee_acknowledged": true
+      }
     }
   ]
 }

@@ -2,6 +2,7 @@
   "assignment": "P008",
   "slug": "identity",
   "version": "0.1.0",
+  "revision_status": "revised-local-candidate-not-admitted",
   "operations": {
     "resolve_context": {
       "request": {
@@ -9,26 +10,47 @@
         "properties": {
           "scope": {
             "type": "string",
-            "pattern": "^[a-z][a-z0-9-]{0,63}$"
+            "pattern": "^[a-z][a-z0-9-]{0,63}$",
+            "minLength": 1,
+            "maxLength": 64
           },
           "subject": {
             "type": "string",
-            "pattern": "^[a-z][a-z0-9-]{0,63}$"
+            "pattern": "^[a-z][a-z0-9-]{0,63}$",
+            "minLength": 1,
+            "maxLength": 64
           },
-          "role": {
-            "type": "string",
-            "pattern": "^[a-z][a-z0-9-]{0,63}$"
+          "owner": {
+            "enum": [
+              "konnaxion.civic-context",
+              "orgo.operational-work",
+              "koali-spaces.host-surfaces"
+            ]
           },
           "version": {
             "type": "string",
-            "pattern": "^[0-9]+\\.[0-9]+\\.[0-9]+$"
+            "pattern": "^[0-9]{1,6}\\.[0-9]{1,6}\\.[0-9]{1,6}$",
+            "maxLength": 20
+          },
+          "source_version": {
+            "type": "string",
+            "pattern": "^[0-9]{4}-[0-9]{2}-[0-9]{2}$",
+            "maxLength": 10
+          },
+          "role": {
+            "type": "string",
+            "pattern": "^[a-z][a-z0-9-]{0,63}$",
+            "minLength": 1,
+            "maxLength": 64
           }
         },
         "required": [
           "scope",
           "subject",
-          "role",
-          "version"
+          "owner",
+          "version",
+          "source_version",
+          "role"
         ],
         "additionalProperties": false
       },
@@ -37,24 +59,70 @@
         "properties": {
           "scope": {
             "type": "string",
-            "pattern": "^[a-z][a-z0-9-]{0,63}$"
+            "pattern": "^[a-z][a-z0-9-]{0,63}$",
+            "minLength": 1,
+            "maxLength": 64
           },
-          "proposals": {
-            "type": "array",
-            "maxItems": 200,
-            "items": {
-              "type": "object",
-              "maxProperties": 200
-            }
+          "owner": {
+            "enum": [
+              "konnaxion.civic-context",
+              "orgo.operational-work",
+              "koali-spaces.host-surfaces"
+            ]
           },
           "authority_granted": {
-            "type": "boolean"
+            "const": false
+          },
+          "native_handoff_state": {
+            "const": "blocked"
+          },
+          "native_qualification": {
+            "const": "unresolved"
+          },
+          "account_ref": {
+            "type": "string",
+            "pattern": "^[a-z][a-z0-9-]{0,63}$",
+            "minLength": 1,
+            "maxLength": 64
+          },
+          "proposal": {
+            "type": "object",
+            "properties": {
+              "affiliation_ref": {
+                "type": "string",
+                "pattern": "^[a-z][a-z0-9-]{0,63}$",
+                "minLength": 1,
+                "maxLength": 64
+              },
+              "functional_role": {
+                "type": "string",
+                "pattern": "^[a-z][a-z0-9-]{0,63}$",
+                "minLength": 1,
+                "maxLength": 64
+              },
+              "native_role_proposal": {
+                "type": "string",
+                "pattern": "^[a-z][a-z0-9-]{0,63}$",
+                "minLength": 1,
+                "maxLength": 64
+              }
+            },
+            "required": [
+              "affiliation_ref",
+              "functional_role",
+              "native_role_proposal"
+            ],
+            "additionalProperties": false
           }
         },
         "required": [
           "scope",
-          "proposals",
-          "authority_granted"
+          "owner",
+          "authority_granted",
+          "native_handoff_state",
+          "native_qualification",
+          "account_ref",
+          "proposal"
         ],
         "additionalProperties": false
       }
@@ -65,26 +133,40 @@
         "properties": {
           "scope": {
             "type": "string",
-            "pattern": "^[a-z][a-z0-9-]{0,63}$"
+            "pattern": "^[a-z][a-z0-9-]{0,63}$",
+            "minLength": 1,
+            "maxLength": 64
           },
           "subject": {
             "type": "string",
-            "pattern": "^[a-z][a-z0-9-]{0,63}$"
+            "pattern": "^[a-z][a-z0-9-]{0,63}$",
+            "minLength": 1,
+            "maxLength": 64
           },
-          "role": {
-            "type": "string",
-            "pattern": "^[a-z][a-z0-9-]{0,63}$"
+          "owner": {
+            "enum": [
+              "konnaxion.civic-context",
+              "orgo.operational-work",
+              "koali-spaces.host-surfaces"
+            ]
           },
           "version": {
             "type": "string",
-            "pattern": "^[0-9]+\\.[0-9]+\\.[0-9]+$"
+            "pattern": "^[0-9]{1,6}\\.[0-9]{1,6}\\.[0-9]{1,6}$",
+            "maxLength": 20
+          },
+          "source_version": {
+            "type": "string",
+            "pattern": "^[0-9]{4}-[0-9]{2}-[0-9]{2}$",
+            "maxLength": 10
           }
         },
         "required": [
           "scope",
           "subject",
-          "role",
-          "version"
+          "owner",
+          "version",
+          "source_version"
         ],
         "additionalProperties": false
       },
@@ -93,24 +175,54 @@
         "properties": {
           "scope": {
             "type": "string",
-            "pattern": "^[a-z][a-z0-9-]{0,63}$"
+            "pattern": "^[a-z][a-z0-9-]{0,63}$",
+            "minLength": 1,
+            "maxLength": 64
           },
-          "proposals": {
-            "type": "array",
-            "maxItems": 200,
-            "items": {
-              "type": "object",
-              "maxProperties": 200
-            }
+          "owner": {
+            "enum": [
+              "konnaxion.civic-context",
+              "orgo.operational-work",
+              "koali-spaces.host-surfaces"
+            ]
           },
           "authority_granted": {
-            "type": "boolean"
+            "const": false
+          },
+          "native_handoff_state": {
+            "const": "blocked"
+          },
+          "native_qualification": {
+            "const": "unresolved"
+          },
+          "affiliations": {
+            "type": "array",
+            "items": {
+              "type": "object",
+              "properties": {
+                "affiliation_ref": {
+                  "type": "string",
+                  "pattern": "^[a-z][a-z0-9-]{0,63}$",
+                  "minLength": 1,
+                  "maxLength": 64
+                }
+              },
+              "required": [
+                "affiliation_ref"
+              ],
+              "additionalProperties": false
+            },
+            "maxItems": 128,
+            "uniqueItems": true
           }
         },
         "required": [
           "scope",
-          "proposals",
-          "authority_granted"
+          "owner",
+          "authority_granted",
+          "native_handoff_state",
+          "native_qualification",
+          "affiliations"
         ],
         "additionalProperties": false
       }
@@ -121,26 +233,47 @@
         "properties": {
           "scope": {
             "type": "string",
-            "pattern": "^[a-z][a-z0-9-]{0,63}$"
+            "pattern": "^[a-z][a-z0-9-]{0,63}$",
+            "minLength": 1,
+            "maxLength": 64
           },
           "subject": {
             "type": "string",
-            "pattern": "^[a-z][a-z0-9-]{0,63}$"
+            "pattern": "^[a-z][a-z0-9-]{0,63}$",
+            "minLength": 1,
+            "maxLength": 64
           },
-          "role": {
-            "type": "string",
-            "pattern": "^[a-z][a-z0-9-]{0,63}$"
+          "owner": {
+            "enum": [
+              "konnaxion.civic-context",
+              "orgo.operational-work",
+              "koali-spaces.host-surfaces"
+            ]
           },
           "version": {
             "type": "string",
-            "pattern": "^[0-9]+\\.[0-9]+\\.[0-9]+$"
+            "pattern": "^[0-9]{1,6}\\.[0-9]{1,6}\\.[0-9]{1,6}$",
+            "maxLength": 20
+          },
+          "source_version": {
+            "type": "string",
+            "pattern": "^[0-9]{4}-[0-9]{2}-[0-9]{2}$",
+            "maxLength": 10
+          },
+          "role": {
+            "type": "string",
+            "pattern": "^[a-z][a-z0-9-]{0,63}$",
+            "minLength": 1,
+            "maxLength": 64
           }
         },
         "required": [
           "scope",
           "subject",
-          "role",
-          "version"
+          "owner",
+          "version",
+          "source_version",
+          "role"
         ],
         "additionalProperties": false
       },
@@ -149,31 +282,1553 @@
         "properties": {
           "scope": {
             "type": "string",
-            "pattern": "^[a-z][a-z0-9-]{0,63}$"
+            "pattern": "^[a-z][a-z0-9-]{0,63}$",
+            "minLength": 1,
+            "maxLength": 64
           },
-          "proposals": {
-            "type": "array",
-            "maxItems": 200,
-            "items": {
-              "type": "object",
-              "maxProperties": 200
-            }
+          "owner": {
+            "enum": [
+              "konnaxion.civic-context",
+              "orgo.operational-work",
+              "koali-spaces.host-surfaces"
+            ]
           },
           "authority_granted": {
-            "type": "boolean"
+            "const": false
+          },
+          "native_handoff_state": {
+            "const": "blocked"
+          },
+          "native_qualification": {
+            "const": "unresolved"
+          },
+          "proposal": {
+            "type": "object",
+            "properties": {
+              "affiliation_ref": {
+                "type": "string",
+                "pattern": "^[a-z][a-z0-9-]{0,63}$",
+                "minLength": 1,
+                "maxLength": 64
+              },
+              "functional_role": {
+                "type": "string",
+                "pattern": "^[a-z][a-z0-9-]{0,63}$",
+                "minLength": 1,
+                "maxLength": 64
+              },
+              "native_role_proposal": {
+                "type": "string",
+                "pattern": "^[a-z][a-z0-9-]{0,63}$",
+                "minLength": 1,
+                "maxLength": 64
+              }
+            },
+            "required": [
+              "affiliation_ref",
+              "functional_role",
+              "native_role_proposal"
+            ],
+            "additionalProperties": false
+          },
+          "explanation": {
+            "const": "owner-local-mapping-proposal-only"
           }
         },
         "required": [
           "scope",
-          "proposals",
-          "authority_granted"
+          "owner",
+          "authority_granted",
+          "native_handoff_state",
+          "native_qualification",
+          "proposal",
+          "explanation"
         ],
         "additionalProperties": false
       }
     }
   },
   "ports": {
-    "P015": "scope,subject,operation=identity-reference,version -> scoped allowed/revoked, exact version, ambiguous false, mappings (scope,role,native_role,visible)."
+    "P015": {
+      "request_envelope": "orkestra.workstream-request/1.0",
+      "operation": "resolve_ref",
+      "request_payload": {
+        "additionalProperties": false,
+        "properties": {
+          "expected_digest": {
+            "maxLength": 64,
+            "minLength": 64,
+            "pattern": "^[0-9a-f]{64}$",
+            "type": "string"
+          },
+          "reference": {
+            "additionalProperties": false,
+            "properties": {
+              "digest": {
+                "maxLength": 64,
+                "minLength": 64,
+                "pattern": "^[0-9a-f]{64}$",
+                "type": "string"
+              },
+              "id": {
+                "maxLength": 512,
+                "minLength": 1,
+                "type": "string"
+              },
+              "owner": {
+                "maxLength": 129,
+                "pattern": "^[a-z][a-z0-9-]{0,63}\\.[a-z][a-z0-9-]{0,63}$",
+                "type": "string"
+              },
+              "scope": {
+                "maxLength": 128,
+                "minLength": 1,
+                "pattern": "^[A-Za-z0-9][A-Za-z0-9._:-]{0,127}$",
+                "type": "string"
+              },
+              "version": {
+                "maxLength": 64,
+                "minLength": 1,
+                "type": "string"
+              }
+            },
+            "required": [
+              "owner",
+              "id",
+              "version",
+              "digest",
+              "scope"
+            ],
+            "type": "object"
+          },
+          "scope": {
+            "maxLength": 128,
+            "minLength": 1,
+            "pattern": "^[A-Za-z0-9][A-Za-z0-9._:-]{0,127}$",
+            "type": "string"
+          },
+          "verification": {
+            "default": "catalogue_reference",
+            "enum": [
+              "catalogue_reference",
+              "archive_member"
+            ]
+          }
+        },
+        "required": [
+          "scope",
+          "reference",
+          "expected_digest"
+        ],
+        "type": "object"
+      },
+      "result_envelope": "orkestra.workstream-result/1.0",
+      "success_payload": {
+        "additionalProperties": false,
+        "properties": {
+          "evidence_level": {
+            "enum": [
+              "pinned-catalogue-member-reference-only",
+              "verified-pinned-archive-member-bytes"
+            ]
+          },
+          "reference": {
+            "additionalProperties": false,
+            "properties": {
+              "digest": {
+                "maxLength": 64,
+                "minLength": 64,
+                "pattern": "^[0-9a-f]{64}$",
+                "type": "string"
+              },
+              "id": {
+                "maxLength": 512,
+                "minLength": 1,
+                "type": "string"
+              },
+              "owner": {
+                "maxLength": 129,
+                "pattern": "^[a-z][a-z0-9-]{0,63}\\.[a-z][a-z0-9-]{0,63}$",
+                "type": "string"
+              },
+              "scope": {
+                "maxLength": 128,
+                "minLength": 1,
+                "pattern": "^[A-Za-z0-9][A-Za-z0-9._:-]{0,127}$",
+                "type": "string"
+              },
+              "version": {
+                "maxLength": 64,
+                "minLength": 1,
+                "type": "string"
+              }
+            },
+            "required": [
+              "owner",
+              "id",
+              "version",
+              "digest",
+              "scope"
+            ],
+            "type": "object"
+          }
+        },
+        "required": [
+          "reference",
+          "evidence_level"
+        ],
+        "type": "object"
+      },
+      "expectation": "Exact reference, scope, capture date, correlation, status ok, no issues, evidence_level pinned-catalogue-member-reference-only; no identity or policy inference. Inject a reviewed test double; no sibling import."
+    },
+    "fixture-clock": {
+      "request": {
+        "oneOf": [
+          {
+            "type": "object",
+            "properties": {
+              "scope": {
+                "type": "string",
+                "pattern": "^[a-z][a-z0-9-]{0,63}$",
+                "minLength": 1,
+                "maxLength": 64
+              },
+              "subject": {
+                "type": "string",
+                "pattern": "^[a-z][a-z0-9-]{0,63}$",
+                "minLength": 1,
+                "maxLength": 64
+              },
+              "owner": {
+                "enum": [
+                  "konnaxion.civic-context",
+                  "orgo.operational-work",
+                  "koali-spaces.host-surfaces"
+                ]
+              },
+              "version": {
+                "type": "string",
+                "pattern": "^[0-9]{1,6}\\.[0-9]{1,6}\\.[0-9]{1,6}$",
+                "maxLength": 20
+              },
+              "source_version": {
+                "type": "string",
+                "pattern": "^[0-9]{4}-[0-9]{2}-[0-9]{2}$",
+                "maxLength": 10
+              },
+              "role": {
+                "type": "string",
+                "pattern": "^[a-z][a-z0-9-]{0,63}$",
+                "minLength": 1,
+                "maxLength": 64
+              },
+              "operation": {
+                "const": "resolve_context"
+              },
+              "request_id": {
+                "type": "string",
+                "minLength": 1,
+                "maxLength": 128
+              },
+              "simulation_only": {
+                "const": true
+              }
+            },
+            "required": [
+              "scope",
+              "subject",
+              "owner",
+              "version",
+              "source_version",
+              "role",
+              "operation",
+              "request_id",
+              "simulation_only"
+            ],
+            "additionalProperties": false
+          },
+          {
+            "type": "object",
+            "properties": {
+              "scope": {
+                "type": "string",
+                "pattern": "^[a-z][a-z0-9-]{0,63}$",
+                "minLength": 1,
+                "maxLength": 64
+              },
+              "subject": {
+                "type": "string",
+                "pattern": "^[a-z][a-z0-9-]{0,63}$",
+                "minLength": 1,
+                "maxLength": 64
+              },
+              "owner": {
+                "enum": [
+                  "konnaxion.civic-context",
+                  "orgo.operational-work",
+                  "koali-spaces.host-surfaces"
+                ]
+              },
+              "version": {
+                "type": "string",
+                "pattern": "^[0-9]{1,6}\\.[0-9]{1,6}\\.[0-9]{1,6}$",
+                "maxLength": 20
+              },
+              "source_version": {
+                "type": "string",
+                "pattern": "^[0-9]{4}-[0-9]{2}-[0-9]{2}$",
+                "maxLength": 10
+              },
+              "operation": {
+                "const": "list_affiliations"
+              },
+              "request_id": {
+                "type": "string",
+                "minLength": 1,
+                "maxLength": 128
+              },
+              "simulation_only": {
+                "const": true
+              }
+            },
+            "required": [
+              "scope",
+              "subject",
+              "owner",
+              "version",
+              "source_version",
+              "operation",
+              "request_id",
+              "simulation_only"
+            ],
+            "additionalProperties": false
+          },
+          {
+            "type": "object",
+            "properties": {
+              "scope": {
+                "type": "string",
+                "pattern": "^[a-z][a-z0-9-]{0,63}$",
+                "minLength": 1,
+                "maxLength": 64
+              },
+              "subject": {
+                "type": "string",
+                "pattern": "^[a-z][a-z0-9-]{0,63}$",
+                "minLength": 1,
+                "maxLength": 64
+              },
+              "owner": {
+                "enum": [
+                  "konnaxion.civic-context",
+                  "orgo.operational-work",
+                  "koali-spaces.host-surfaces"
+                ]
+              },
+              "version": {
+                "type": "string",
+                "pattern": "^[0-9]{1,6}\\.[0-9]{1,6}\\.[0-9]{1,6}$",
+                "maxLength": 20
+              },
+              "source_version": {
+                "type": "string",
+                "pattern": "^[0-9]{4}-[0-9]{2}-[0-9]{2}$",
+                "maxLength": 10
+              },
+              "role": {
+                "type": "string",
+                "pattern": "^[a-z][a-z0-9-]{0,63}$",
+                "minLength": 1,
+                "maxLength": 64
+              },
+              "operation": {
+                "const": "explain_role"
+              },
+              "request_id": {
+                "type": "string",
+                "minLength": 1,
+                "maxLength": 128
+              },
+              "simulation_only": {
+                "const": true
+              }
+            },
+            "required": [
+              "scope",
+              "subject",
+              "owner",
+              "version",
+              "source_version",
+              "role",
+              "operation",
+              "request_id",
+              "simulation_only"
+            ],
+            "additionalProperties": false
+          }
+        ]
+      },
+      "response": {
+        "type": "object",
+        "properties": {
+          "fixture_only": {
+            "const": true
+          },
+          "binding": {
+            "oneOf": [
+              {
+                "type": "object",
+                "properties": {
+                  "scope": {
+                    "type": "string",
+                    "pattern": "^[a-z][a-z0-9-]{0,63}$",
+                    "minLength": 1,
+                    "maxLength": 64
+                  },
+                  "subject": {
+                    "type": "string",
+                    "pattern": "^[a-z][a-z0-9-]{0,63}$",
+                    "minLength": 1,
+                    "maxLength": 64
+                  },
+                  "owner": {
+                    "enum": [
+                      "konnaxion.civic-context",
+                      "orgo.operational-work",
+                      "koali-spaces.host-surfaces"
+                    ]
+                  },
+                  "version": {
+                    "type": "string",
+                    "pattern": "^[0-9]{1,6}\\.[0-9]{1,6}\\.[0-9]{1,6}$",
+                    "maxLength": 20
+                  },
+                  "source_version": {
+                    "type": "string",
+                    "pattern": "^[0-9]{4}-[0-9]{2}-[0-9]{2}$",
+                    "maxLength": 10
+                  },
+                  "role": {
+                    "type": "string",
+                    "pattern": "^[a-z][a-z0-9-]{0,63}$",
+                    "minLength": 1,
+                    "maxLength": 64
+                  },
+                  "operation": {
+                    "const": "resolve_context"
+                  },
+                  "request_id": {
+                    "type": "string",
+                    "minLength": 1,
+                    "maxLength": 128
+                  },
+                  "simulation_only": {
+                    "const": true
+                  }
+                },
+                "required": [
+                  "scope",
+                  "subject",
+                  "owner",
+                  "version",
+                  "source_version",
+                  "role",
+                  "operation",
+                  "request_id",
+                  "simulation_only"
+                ],
+                "additionalProperties": false
+              },
+              {
+                "type": "object",
+                "properties": {
+                  "scope": {
+                    "type": "string",
+                    "pattern": "^[a-z][a-z0-9-]{0,63}$",
+                    "minLength": 1,
+                    "maxLength": 64
+                  },
+                  "subject": {
+                    "type": "string",
+                    "pattern": "^[a-z][a-z0-9-]{0,63}$",
+                    "minLength": 1,
+                    "maxLength": 64
+                  },
+                  "owner": {
+                    "enum": [
+                      "konnaxion.civic-context",
+                      "orgo.operational-work",
+                      "koali-spaces.host-surfaces"
+                    ]
+                  },
+                  "version": {
+                    "type": "string",
+                    "pattern": "^[0-9]{1,6}\\.[0-9]{1,6}\\.[0-9]{1,6}$",
+                    "maxLength": 20
+                  },
+                  "source_version": {
+                    "type": "string",
+                    "pattern": "^[0-9]{4}-[0-9]{2}-[0-9]{2}$",
+                    "maxLength": 10
+                  },
+                  "operation": {
+                    "const": "list_affiliations"
+                  },
+                  "request_id": {
+                    "type": "string",
+                    "minLength": 1,
+                    "maxLength": 128
+                  },
+                  "simulation_only": {
+                    "const": true
+                  }
+                },
+                "required": [
+                  "scope",
+                  "subject",
+                  "owner",
+                  "version",
+                  "source_version",
+                  "operation",
+                  "request_id",
+                  "simulation_only"
+                ],
+                "additionalProperties": false
+              },
+              {
+                "type": "object",
+                "properties": {
+                  "scope": {
+                    "type": "string",
+                    "pattern": "^[a-z][a-z0-9-]{0,63}$",
+                    "minLength": 1,
+                    "maxLength": 64
+                  },
+                  "subject": {
+                    "type": "string",
+                    "pattern": "^[a-z][a-z0-9-]{0,63}$",
+                    "minLength": 1,
+                    "maxLength": 64
+                  },
+                  "owner": {
+                    "enum": [
+                      "konnaxion.civic-context",
+                      "orgo.operational-work",
+                      "koali-spaces.host-surfaces"
+                    ]
+                  },
+                  "version": {
+                    "type": "string",
+                    "pattern": "^[0-9]{1,6}\\.[0-9]{1,6}\\.[0-9]{1,6}$",
+                    "maxLength": 20
+                  },
+                  "source_version": {
+                    "type": "string",
+                    "pattern": "^[0-9]{4}-[0-9]{2}-[0-9]{2}$",
+                    "maxLength": 10
+                  },
+                  "role": {
+                    "type": "string",
+                    "pattern": "^[a-z][a-z0-9-]{0,63}$",
+                    "minLength": 1,
+                    "maxLength": 64
+                  },
+                  "operation": {
+                    "const": "explain_role"
+                  },
+                  "request_id": {
+                    "type": "string",
+                    "minLength": 1,
+                    "maxLength": 128
+                  },
+                  "simulation_only": {
+                    "const": true
+                  }
+                },
+                "required": [
+                  "scope",
+                  "subject",
+                  "owner",
+                  "version",
+                  "source_version",
+                  "role",
+                  "operation",
+                  "request_id",
+                  "simulation_only"
+                ],
+                "additionalProperties": false
+              }
+            ]
+          },
+          "now": {
+            "type": "integer",
+            "minimum": 0,
+            "maximum": 4102444800
+          }
+        },
+        "required": [
+          "fixture_only",
+          "binding",
+          "now"
+        ],
+        "additionalProperties": false
+      },
+      "expectation": "Trusted deterministic synthetic clock. Call at entry and before projection; no caller time."
+    },
+    "fixture-policy": {
+      "request": {
+        "oneOf": [
+          {
+            "type": "object",
+            "properties": {
+              "scope": {
+                "type": "string",
+                "pattern": "^[a-z][a-z0-9-]{0,63}$",
+                "minLength": 1,
+                "maxLength": 64
+              },
+              "subject": {
+                "type": "string",
+                "pattern": "^[a-z][a-z0-9-]{0,63}$",
+                "minLength": 1,
+                "maxLength": 64
+              },
+              "owner": {
+                "enum": [
+                  "konnaxion.civic-context",
+                  "orgo.operational-work",
+                  "koali-spaces.host-surfaces"
+                ]
+              },
+              "version": {
+                "type": "string",
+                "pattern": "^[0-9]{1,6}\\.[0-9]{1,6}\\.[0-9]{1,6}$",
+                "maxLength": 20
+              },
+              "source_version": {
+                "type": "string",
+                "pattern": "^[0-9]{4}-[0-9]{2}-[0-9]{2}$",
+                "maxLength": 10
+              },
+              "role": {
+                "type": "string",
+                "pattern": "^[a-z][a-z0-9-]{0,63}$",
+                "minLength": 1,
+                "maxLength": 64
+              },
+              "operation": {
+                "const": "resolve_context"
+              },
+              "request_id": {
+                "type": "string",
+                "minLength": 1,
+                "maxLength": 128
+              },
+              "simulation_only": {
+                "const": true
+              }
+            },
+            "required": [
+              "scope",
+              "subject",
+              "owner",
+              "version",
+              "source_version",
+              "role",
+              "operation",
+              "request_id",
+              "simulation_only"
+            ],
+            "additionalProperties": false
+          },
+          {
+            "type": "object",
+            "properties": {
+              "scope": {
+                "type": "string",
+                "pattern": "^[a-z][a-z0-9-]{0,63}$",
+                "minLength": 1,
+                "maxLength": 64
+              },
+              "subject": {
+                "type": "string",
+                "pattern": "^[a-z][a-z0-9-]{0,63}$",
+                "minLength": 1,
+                "maxLength": 64
+              },
+              "owner": {
+                "enum": [
+                  "konnaxion.civic-context",
+                  "orgo.operational-work",
+                  "koali-spaces.host-surfaces"
+                ]
+              },
+              "version": {
+                "type": "string",
+                "pattern": "^[0-9]{1,6}\\.[0-9]{1,6}\\.[0-9]{1,6}$",
+                "maxLength": 20
+              },
+              "source_version": {
+                "type": "string",
+                "pattern": "^[0-9]{4}-[0-9]{2}-[0-9]{2}$",
+                "maxLength": 10
+              },
+              "operation": {
+                "const": "list_affiliations"
+              },
+              "request_id": {
+                "type": "string",
+                "minLength": 1,
+                "maxLength": 128
+              },
+              "simulation_only": {
+                "const": true
+              }
+            },
+            "required": [
+              "scope",
+              "subject",
+              "owner",
+              "version",
+              "source_version",
+              "operation",
+              "request_id",
+              "simulation_only"
+            ],
+            "additionalProperties": false
+          },
+          {
+            "type": "object",
+            "properties": {
+              "scope": {
+                "type": "string",
+                "pattern": "^[a-z][a-z0-9-]{0,63}$",
+                "minLength": 1,
+                "maxLength": 64
+              },
+              "subject": {
+                "type": "string",
+                "pattern": "^[a-z][a-z0-9-]{0,63}$",
+                "minLength": 1,
+                "maxLength": 64
+              },
+              "owner": {
+                "enum": [
+                  "konnaxion.civic-context",
+                  "orgo.operational-work",
+                  "koali-spaces.host-surfaces"
+                ]
+              },
+              "version": {
+                "type": "string",
+                "pattern": "^[0-9]{1,6}\\.[0-9]{1,6}\\.[0-9]{1,6}$",
+                "maxLength": 20
+              },
+              "source_version": {
+                "type": "string",
+                "pattern": "^[0-9]{4}-[0-9]{2}-[0-9]{2}$",
+                "maxLength": 10
+              },
+              "role": {
+                "type": "string",
+                "pattern": "^[a-z][a-z0-9-]{0,63}$",
+                "minLength": 1,
+                "maxLength": 64
+              },
+              "operation": {
+                "const": "explain_role"
+              },
+              "request_id": {
+                "type": "string",
+                "minLength": 1,
+                "maxLength": 128
+              },
+              "simulation_only": {
+                "const": true
+              }
+            },
+            "required": [
+              "scope",
+              "subject",
+              "owner",
+              "version",
+              "source_version",
+              "role",
+              "operation",
+              "request_id",
+              "simulation_only"
+            ],
+            "additionalProperties": false
+          }
+        ]
+      },
+      "response": {
+        "type": "object",
+        "properties": {
+          "fixture_only": {
+            "const": true
+          },
+          "binding": {
+            "oneOf": [
+              {
+                "type": "object",
+                "properties": {
+                  "scope": {
+                    "type": "string",
+                    "pattern": "^[a-z][a-z0-9-]{0,63}$",
+                    "minLength": 1,
+                    "maxLength": 64
+                  },
+                  "subject": {
+                    "type": "string",
+                    "pattern": "^[a-z][a-z0-9-]{0,63}$",
+                    "minLength": 1,
+                    "maxLength": 64
+                  },
+                  "owner": {
+                    "enum": [
+                      "konnaxion.civic-context",
+                      "orgo.operational-work",
+                      "koali-spaces.host-surfaces"
+                    ]
+                  },
+                  "version": {
+                    "type": "string",
+                    "pattern": "^[0-9]{1,6}\\.[0-9]{1,6}\\.[0-9]{1,6}$",
+                    "maxLength": 20
+                  },
+                  "source_version": {
+                    "type": "string",
+                    "pattern": "^[0-9]{4}-[0-9]{2}-[0-9]{2}$",
+                    "maxLength": 10
+                  },
+                  "role": {
+                    "type": "string",
+                    "pattern": "^[a-z][a-z0-9-]{0,63}$",
+                    "minLength": 1,
+                    "maxLength": 64
+                  },
+                  "operation": {
+                    "const": "resolve_context"
+                  },
+                  "request_id": {
+                    "type": "string",
+                    "minLength": 1,
+                    "maxLength": 128
+                  },
+                  "simulation_only": {
+                    "const": true
+                  }
+                },
+                "required": [
+                  "scope",
+                  "subject",
+                  "owner",
+                  "version",
+                  "source_version",
+                  "role",
+                  "operation",
+                  "request_id",
+                  "simulation_only"
+                ],
+                "additionalProperties": false
+              },
+              {
+                "type": "object",
+                "properties": {
+                  "scope": {
+                    "type": "string",
+                    "pattern": "^[a-z][a-z0-9-]{0,63}$",
+                    "minLength": 1,
+                    "maxLength": 64
+                  },
+                  "subject": {
+                    "type": "string",
+                    "pattern": "^[a-z][a-z0-9-]{0,63}$",
+                    "minLength": 1,
+                    "maxLength": 64
+                  },
+                  "owner": {
+                    "enum": [
+                      "konnaxion.civic-context",
+                      "orgo.operational-work",
+                      "koali-spaces.host-surfaces"
+                    ]
+                  },
+                  "version": {
+                    "type": "string",
+                    "pattern": "^[0-9]{1,6}\\.[0-9]{1,6}\\.[0-9]{1,6}$",
+                    "maxLength": 20
+                  },
+                  "source_version": {
+                    "type": "string",
+                    "pattern": "^[0-9]{4}-[0-9]{2}-[0-9]{2}$",
+                    "maxLength": 10
+                  },
+                  "operation": {
+                    "const": "list_affiliations"
+                  },
+                  "request_id": {
+                    "type": "string",
+                    "minLength": 1,
+                    "maxLength": 128
+                  },
+                  "simulation_only": {
+                    "const": true
+                  }
+                },
+                "required": [
+                  "scope",
+                  "subject",
+                  "owner",
+                  "version",
+                  "source_version",
+                  "operation",
+                  "request_id",
+                  "simulation_only"
+                ],
+                "additionalProperties": false
+              },
+              {
+                "type": "object",
+                "properties": {
+                  "scope": {
+                    "type": "string",
+                    "pattern": "^[a-z][a-z0-9-]{0,63}$",
+                    "minLength": 1,
+                    "maxLength": 64
+                  },
+                  "subject": {
+                    "type": "string",
+                    "pattern": "^[a-z][a-z0-9-]{0,63}$",
+                    "minLength": 1,
+                    "maxLength": 64
+                  },
+                  "owner": {
+                    "enum": [
+                      "konnaxion.civic-context",
+                      "orgo.operational-work",
+                      "koali-spaces.host-surfaces"
+                    ]
+                  },
+                  "version": {
+                    "type": "string",
+                    "pattern": "^[0-9]{1,6}\\.[0-9]{1,6}\\.[0-9]{1,6}$",
+                    "maxLength": 20
+                  },
+                  "source_version": {
+                    "type": "string",
+                    "pattern": "^[0-9]{4}-[0-9]{2}-[0-9]{2}$",
+                    "maxLength": 10
+                  },
+                  "role": {
+                    "type": "string",
+                    "pattern": "^[a-z][a-z0-9-]{0,63}$",
+                    "minLength": 1,
+                    "maxLength": 64
+                  },
+                  "operation": {
+                    "const": "explain_role"
+                  },
+                  "request_id": {
+                    "type": "string",
+                    "minLength": 1,
+                    "maxLength": 128
+                  },
+                  "simulation_only": {
+                    "const": true
+                  }
+                },
+                "required": [
+                  "scope",
+                  "subject",
+                  "owner",
+                  "version",
+                  "source_version",
+                  "role",
+                  "operation",
+                  "request_id",
+                  "simulation_only"
+                ],
+                "additionalProperties": false
+              }
+            ]
+          },
+          "allowed": {
+            "type": "boolean"
+          },
+          "revoked": {
+            "type": "boolean"
+          },
+          "ambiguous": {
+            "type": "boolean"
+          },
+          "account_ref": {
+            "anyOf": [
+              {
+                "type": "string",
+                "pattern": "^[a-z][a-z0-9-]{0,63}$",
+                "minLength": 1,
+                "maxLength": 64
+              },
+              {
+                "type": "null"
+              }
+            ]
+          },
+          "issued_at": {
+            "type": "integer",
+            "minimum": 0,
+            "maximum": 4102444800
+          },
+          "expires_at": {
+            "type": "integer",
+            "minimum": 0,
+            "maximum": 4102444800
+          },
+          "allowed_affiliations": {
+            "type": "array",
+            "items": {
+              "type": "string",
+              "pattern": "^[a-z][a-z0-9-]{0,63}$",
+              "minLength": 1,
+              "maxLength": 64
+            },
+            "maxItems": 128,
+            "uniqueItems": true
+          }
+        },
+        "required": [
+          "fixture_only",
+          "binding",
+          "allowed",
+          "revoked",
+          "ambiguous",
+          "account_ref",
+          "issued_at",
+          "expires_at",
+          "allowed_affiliations"
+        ],
+        "additionalProperties": false
+      },
+      "expectation": "Exact operation, scope, subject, owner, mapping version, role if applicable and correlation acknowledged. Fresh fixture policy TTL <=60 seconds; only authorized affiliation refs; null account for deny. Not Konfid native wire or a receipt. Re-evaluated after owner read; exact account and allowed affiliation set must remain unchanged and both evaluations fresh."
+    },
+    "fixture-account": {
+      "request": {
+        "oneOf": [
+          {
+            "type": "object",
+            "properties": {
+              "scope": {
+                "type": "string",
+                "pattern": "^[a-z][a-z0-9-]{0,63}$",
+                "minLength": 1,
+                "maxLength": 64
+              },
+              "subject": {
+                "type": "string",
+                "pattern": "^[a-z][a-z0-9-]{0,63}$",
+                "minLength": 1,
+                "maxLength": 64
+              },
+              "owner": {
+                "enum": [
+                  "konnaxion.civic-context",
+                  "orgo.operational-work",
+                  "koali-spaces.host-surfaces"
+                ]
+              },
+              "version": {
+                "type": "string",
+                "pattern": "^[0-9]{1,6}\\.[0-9]{1,6}\\.[0-9]{1,6}$",
+                "maxLength": 20
+              },
+              "source_version": {
+                "type": "string",
+                "pattern": "^[0-9]{4}-[0-9]{2}-[0-9]{2}$",
+                "maxLength": 10
+              },
+              "role": {
+                "type": "string",
+                "pattern": "^[a-z][a-z0-9-]{0,63}$",
+                "minLength": 1,
+                "maxLength": 64
+              },
+              "operation": {
+                "const": "resolve_context"
+              },
+              "request_id": {
+                "type": "string",
+                "minLength": 1,
+                "maxLength": 128
+              },
+              "simulation_only": {
+                "const": true
+              }
+            },
+            "required": [
+              "scope",
+              "subject",
+              "owner",
+              "version",
+              "source_version",
+              "role",
+              "operation",
+              "request_id",
+              "simulation_only"
+            ],
+            "additionalProperties": false
+          },
+          {
+            "type": "object",
+            "properties": {
+              "scope": {
+                "type": "string",
+                "pattern": "^[a-z][a-z0-9-]{0,63}$",
+                "minLength": 1,
+                "maxLength": 64
+              },
+              "subject": {
+                "type": "string",
+                "pattern": "^[a-z][a-z0-9-]{0,63}$",
+                "minLength": 1,
+                "maxLength": 64
+              },
+              "owner": {
+                "enum": [
+                  "konnaxion.civic-context",
+                  "orgo.operational-work",
+                  "koali-spaces.host-surfaces"
+                ]
+              },
+              "version": {
+                "type": "string",
+                "pattern": "^[0-9]{1,6}\\.[0-9]{1,6}\\.[0-9]{1,6}$",
+                "maxLength": 20
+              },
+              "source_version": {
+                "type": "string",
+                "pattern": "^[0-9]{4}-[0-9]{2}-[0-9]{2}$",
+                "maxLength": 10
+              },
+              "operation": {
+                "const": "list_affiliations"
+              },
+              "request_id": {
+                "type": "string",
+                "minLength": 1,
+                "maxLength": 128
+              },
+              "simulation_only": {
+                "const": true
+              }
+            },
+            "required": [
+              "scope",
+              "subject",
+              "owner",
+              "version",
+              "source_version",
+              "operation",
+              "request_id",
+              "simulation_only"
+            ],
+            "additionalProperties": false
+          },
+          {
+            "type": "object",
+            "properties": {
+              "scope": {
+                "type": "string",
+                "pattern": "^[a-z][a-z0-9-]{0,63}$",
+                "minLength": 1,
+                "maxLength": 64
+              },
+              "subject": {
+                "type": "string",
+                "pattern": "^[a-z][a-z0-9-]{0,63}$",
+                "minLength": 1,
+                "maxLength": 64
+              },
+              "owner": {
+                "enum": [
+                  "konnaxion.civic-context",
+                  "orgo.operational-work",
+                  "koali-spaces.host-surfaces"
+                ]
+              },
+              "version": {
+                "type": "string",
+                "pattern": "^[0-9]{1,6}\\.[0-9]{1,6}\\.[0-9]{1,6}$",
+                "maxLength": 20
+              },
+              "source_version": {
+                "type": "string",
+                "pattern": "^[0-9]{4}-[0-9]{2}-[0-9]{2}$",
+                "maxLength": 10
+              },
+              "role": {
+                "type": "string",
+                "pattern": "^[a-z][a-z0-9-]{0,63}$",
+                "minLength": 1,
+                "maxLength": 64
+              },
+              "operation": {
+                "const": "explain_role"
+              },
+              "request_id": {
+                "type": "string",
+                "minLength": 1,
+                "maxLength": 128
+              },
+              "simulation_only": {
+                "const": true
+              }
+            },
+            "required": [
+              "scope",
+              "subject",
+              "owner",
+              "version",
+              "source_version",
+              "role",
+              "operation",
+              "request_id",
+              "simulation_only"
+            ],
+            "additionalProperties": false
+          }
+        ]
+      },
+      "response": {
+        "type": "object",
+        "properties": {
+          "fixture_only": {
+            "const": true
+          },
+          "binding": {
+            "oneOf": [
+              {
+                "type": "object",
+                "properties": {
+                  "scope": {
+                    "type": "string",
+                    "pattern": "^[a-z][a-z0-9-]{0,63}$",
+                    "minLength": 1,
+                    "maxLength": 64
+                  },
+                  "subject": {
+                    "type": "string",
+                    "pattern": "^[a-z][a-z0-9-]{0,63}$",
+                    "minLength": 1,
+                    "maxLength": 64
+                  },
+                  "owner": {
+                    "enum": [
+                      "konnaxion.civic-context",
+                      "orgo.operational-work",
+                      "koali-spaces.host-surfaces"
+                    ]
+                  },
+                  "version": {
+                    "type": "string",
+                    "pattern": "^[0-9]{1,6}\\.[0-9]{1,6}\\.[0-9]{1,6}$",
+                    "maxLength": 20
+                  },
+                  "source_version": {
+                    "type": "string",
+                    "pattern": "^[0-9]{4}-[0-9]{2}-[0-9]{2}$",
+                    "maxLength": 10
+                  },
+                  "role": {
+                    "type": "string",
+                    "pattern": "^[a-z][a-z0-9-]{0,63}$",
+                    "minLength": 1,
+                    "maxLength": 64
+                  },
+                  "operation": {
+                    "const": "resolve_context"
+                  },
+                  "request_id": {
+                    "type": "string",
+                    "minLength": 1,
+                    "maxLength": 128
+                  },
+                  "simulation_only": {
+                    "const": true
+                  }
+                },
+                "required": [
+                  "scope",
+                  "subject",
+                  "owner",
+                  "version",
+                  "source_version",
+                  "role",
+                  "operation",
+                  "request_id",
+                  "simulation_only"
+                ],
+                "additionalProperties": false
+              },
+              {
+                "type": "object",
+                "properties": {
+                  "scope": {
+                    "type": "string",
+                    "pattern": "^[a-z][a-z0-9-]{0,63}$",
+                    "minLength": 1,
+                    "maxLength": 64
+                  },
+                  "subject": {
+                    "type": "string",
+                    "pattern": "^[a-z][a-z0-9-]{0,63}$",
+                    "minLength": 1,
+                    "maxLength": 64
+                  },
+                  "owner": {
+                    "enum": [
+                      "konnaxion.civic-context",
+                      "orgo.operational-work",
+                      "koali-spaces.host-surfaces"
+                    ]
+                  },
+                  "version": {
+                    "type": "string",
+                    "pattern": "^[0-9]{1,6}\\.[0-9]{1,6}\\.[0-9]{1,6}$",
+                    "maxLength": 20
+                  },
+                  "source_version": {
+                    "type": "string",
+                    "pattern": "^[0-9]{4}-[0-9]{2}-[0-9]{2}$",
+                    "maxLength": 10
+                  },
+                  "operation": {
+                    "const": "list_affiliations"
+                  },
+                  "request_id": {
+                    "type": "string",
+                    "minLength": 1,
+                    "maxLength": 128
+                  },
+                  "simulation_only": {
+                    "const": true
+                  }
+                },
+                "required": [
+                  "scope",
+                  "subject",
+                  "owner",
+                  "version",
+                  "source_version",
+                  "operation",
+                  "request_id",
+                  "simulation_only"
+                ],
+                "additionalProperties": false
+              },
+              {
+                "type": "object",
+                "properties": {
+                  "scope": {
+                    "type": "string",
+                    "pattern": "^[a-z][a-z0-9-]{0,63}$",
+                    "minLength": 1,
+                    "maxLength": 64
+                  },
+                  "subject": {
+                    "type": "string",
+                    "pattern": "^[a-z][a-z0-9-]{0,63}$",
+                    "minLength": 1,
+                    "maxLength": 64
+                  },
+                  "owner": {
+                    "enum": [
+                      "konnaxion.civic-context",
+                      "orgo.operational-work",
+                      "koali-spaces.host-surfaces"
+                    ]
+                  },
+                  "version": {
+                    "type": "string",
+                    "pattern": "^[0-9]{1,6}\\.[0-9]{1,6}\\.[0-9]{1,6}$",
+                    "maxLength": 20
+                  },
+                  "source_version": {
+                    "type": "string",
+                    "pattern": "^[0-9]{4}-[0-9]{2}-[0-9]{2}$",
+                    "maxLength": 10
+                  },
+                  "role": {
+                    "type": "string",
+                    "pattern": "^[a-z][a-z0-9-]{0,63}$",
+                    "minLength": 1,
+                    "maxLength": 64
+                  },
+                  "operation": {
+                    "const": "explain_role"
+                  },
+                  "request_id": {
+                    "type": "string",
+                    "minLength": 1,
+                    "maxLength": 128
+                  },
+                  "simulation_only": {
+                    "const": true
+                  }
+                },
+                "required": [
+                  "scope",
+                  "subject",
+                  "owner",
+                  "version",
+                  "source_version",
+                  "role",
+                  "operation",
+                  "request_id",
+                  "simulation_only"
+                ],
+                "additionalProperties": false
+              }
+            ]
+          },
+          "ambiguous": {
+            "type": "boolean"
+          },
+          "revoked": {
+            "type": "boolean"
+          },
+          "account_ref": {
+            "anyOf": [
+              {
+                "type": "string",
+                "pattern": "^[a-z][a-z0-9-]{0,63}$",
+                "minLength": 1,
+                "maxLength": 64
+              },
+              {
+                "type": "null"
+              }
+            ]
+          },
+          "affiliations": {
+            "type": "array",
+            "items": {
+              "type": "object"
+            },
+            "maxItems": 128,
+            "uniqueItems": false
+          }
+        },
+        "required": [
+          "fixture_only",
+          "binding",
+          "ambiguous",
+          "revoked",
+          "account_ref",
+          "affiliations"
+        ],
+        "additionalProperties": false
+      },
+      "expectation": "Exact query-bound owner local account; independently scoped read and local state; filter approved visible current affiliation rows before interpretation; never enumerate a global directory. The trusted adapter must already minimize owner records. No native effect."
+    }
+  },
+  "dependency_ports": [
+    "P015"
+  ],
+  "visible_affiliation_schema": {
+    "type": "object",
+    "properties": {
+      "scope": {
+        "type": "string",
+        "pattern": "^[a-z][a-z0-9-]{0,63}$",
+        "minLength": 1,
+        "maxLength": 64
+      },
+      "subject": {
+        "type": "string",
+        "pattern": "^[a-z][a-z0-9-]{0,63}$",
+        "minLength": 1,
+        "maxLength": 64
+      },
+      "owner": {
+        "enum": [
+          "konnaxion.civic-context",
+          "orgo.operational-work",
+          "koali-spaces.host-surfaces"
+        ]
+      },
+      "version": {
+        "type": "string",
+        "pattern": "^[0-9]{1,6}\\.[0-9]{1,6}\\.[0-9]{1,6}$",
+        "maxLength": 20
+      },
+      "account_ref": {
+        "type": "string",
+        "pattern": "^[a-z][a-z0-9-]{0,63}$",
+        "minLength": 1,
+        "maxLength": 64
+      },
+      "affiliation_ref": {
+        "type": "string",
+        "pattern": "^[a-z][a-z0-9-]{0,63}$",
+        "minLength": 1,
+        "maxLength": 64
+      },
+      "visible": {
+        "const": true
+      },
+      "active": {
+        "const": true
+      },
+      "revoked": {
+        "const": false
+      },
+      "role_mappings": {
+        "type": "array",
+        "items": {
+          "type": "object",
+          "properties": {
+            "functional_role": {
+              "type": "string",
+              "pattern": "^[a-z][a-z0-9-]{0,63}$",
+              "minLength": 1,
+              "maxLength": 64
+            },
+            "native_role": {
+              "type": "string",
+              "pattern": "^[a-z][a-z0-9-]{0,63}$",
+              "minLength": 1,
+              "maxLength": 64
+            },
+            "allowed": {
+              "type": "boolean"
+            }
+          },
+          "required": [
+            "functional_role",
+            "native_role",
+            "allowed"
+          ],
+          "additionalProperties": false
+        },
+        "maxItems": 128,
+        "uniqueItems": false
+      }
+    },
+    "required": [
+      "scope",
+      "subject",
+      "owner",
+      "version",
+      "account_ref",
+      "affiliation_ref",
+      "visible",
+      "active",
+      "revoked",
+      "role_mappings"
+    ],
+    "additionalProperties": false
   },
   "owner_references": [
     {
@@ -191,7 +1846,38 @@
       "native_contract_digest": null,
       "permission_prerequisite": "Separate owner review and app-local authorization",
       "mode": "reference / unresolved handoff",
-      "boundary": "No finalized civic decision or native state write."
+      "boundary": "No finalized civic decision or native state write.",
+      "source_archive_sha256": "f6b1d28de266804bcbb92fc0eebe26f7d69749129eb60413a4c73b529d1cf083",
+      "source_capture_date": "2026-12-23",
+      "consulted_source_files": [
+        {
+          "locator": "AGENTS.md",
+          "sha256": "b32131edbe236d41cff2bd018d2af90f6ae504944e7ce4d2aa15a6d2f7151889"
+        },
+        {
+          "locator": "docs/Technical-Reference/AUTH_COMMON_IDENTITY_IMPLEMENTATION.md",
+          "sha256": "34d3e4a04d8b6e6332341956253f7ec573ac4f1f8aa7725979dafc63a0a833e2"
+        },
+        {
+          "locator": "docs/Technical-Reference/INTERACTION_KERNEL_INTEGRATION.md",
+          "sha256": "440f99e91888f87fb2d6f0132f20afc0a25dd36050991e152728133651c26a5a"
+        },
+        {
+          "locator": "docs/ai/INDEX.md",
+          "sha256": "ef2fd7e35d5ed9f56485b7fbf69c92a9018d4aa3628325cb0599fd9fbad3622f"
+        },
+        {
+          "locator": "docs/README.md",
+          "sha256": "1c097730766033d33a382d7c1be3c4890f606b8e0532535fc2ceb81c5132e4a9"
+        }
+      ],
+      "native_contract_status": "unresolved-for-P008; no adopted P008 identity-reference adapter",
+      "expected_review": "I003 local contract reconciliation; I004/I005 owner-led identity/read boundary, exact native version/digest, explicit adoption, authorized principal/scope/expiry/revocation and independent qualification.",
+      "ports": [
+        "P015",
+        "fixture-account",
+        "fixture-policy"
+      ]
     },
     {
       "owner": "Orgo",
@@ -208,7 +1894,38 @@
       "native_contract_digest": null,
       "permission_prerequisite": "Separate owner review and app-local authorization",
       "mode": "reference / unresolved handoff",
-      "boundary": "Orgo owns case/task/effect; no direct state write."
+      "boundary": "Orgo owns case/task/effect; no direct state write.",
+      "source_archive_sha256": "19623cc260fb0e310b4ea1f85b1d296794ebd8f575b9abb3ca333fab7bf5dec1",
+      "source_capture_date": "2026-12-23",
+      "consulted_source_files": [
+        {
+          "locator": "AGENTS.md",
+          "sha256": "8093a98da9de8e473662da6e297d4b17f2074d95ecdd0691e1298bd60775d240"
+        },
+        {
+          "locator": "docs/Technical-Reference/COMMON_IDENTITY.md",
+          "sha256": "04446cad891d8d01055b5aafc89d8e54ca8e5e5c8c057fe7ee7c613b12125f76"
+        },
+        {
+          "locator": "docs/Technical-Reference/CONTRACTS.md",
+          "sha256": "67299c88cf0a93f7b276e3397635e1c19d6838692b995f32d8df94c3a73e664c"
+        },
+        {
+          "locator": "docs/ai/INDEX.md",
+          "sha256": "52c02057d8e7786b14e6b7ba3662d14e612a48dae4c5fcdb89ff35e8dcaf9dea"
+        },
+        {
+          "locator": "docs/README.md",
+          "sha256": "6e421c97bb25cb0b0224b022dc8cb152d07f2cfd2763d8e934da96e606a4b8b6"
+        }
+      ],
+      "native_contract_status": "unresolved-for-P008; no adopted P008 identity-reference adapter",
+      "expected_review": "I003 local contract reconciliation; I004/I005 owner-led identity/read boundary, exact native version/digest, explicit adoption, authorized principal/scope/expiry/revocation and independent qualification.",
+      "ports": [
+        "P015",
+        "fixture-account",
+        "fixture-policy"
+      ]
     },
     {
       "owner": "Koali-Spaces",
@@ -229,7 +1946,38 @@
       "native_contract_digest": null,
       "permission_prerequisite": "Separate owner review and app-local authorization",
       "mode": "reference / unresolved handoff",
-      "boundary": "Host owns admitted routes/Space lifecycle; no duplicate shell."
+      "boundary": "Host owns admitted routes/Space lifecycle; no duplicate shell.",
+      "source_archive_sha256": "13e5b99f1fd901345da8221c0445c78c8736ed93187c7bdcc0a9abe6b3f83d00",
+      "source_capture_date": "2026-12-23",
+      "consulted_source_files": [
+        {
+          "locator": "AGENTS.md",
+          "sha256": "25159f30fb44140845a4e22bb59a2c6f82b66c48d9ac4486e544c0a9a83ce57b"
+        },
+        {
+          "locator": "docs/09-security/01-authorization-boundary.md",
+          "sha256": "3a124074e0a29c21c9071989d6c5ad298dfe89f4a072dd588fc17ddf620bb9e8"
+        },
+        {
+          "locator": "docs/06-surface-layer/04-runtime-and-security/15-authentification-sso.md",
+          "sha256": "added9fc023faa5dc0d9972cbae97a9d1932d9db66074234375715f1c241ff94"
+        },
+        {
+          "locator": "docs/ai/INDEX.md",
+          "sha256": "7aa0ee2fa46454577f002209657dc229252e7004666cd5cbdd7dbdb40f1b0d5b"
+        },
+        {
+          "locator": "docs/ai/AI_CONTEXT.md",
+          "sha256": "41cd480b7c34cd32b0821a4fece4f406f9ebd0ce819382aea182397b540fac98"
+        }
+      ],
+      "native_contract_status": "unresolved-for-P008; no adopted P008 identity-reference adapter",
+      "expected_review": "I003 local contract reconciliation; I004/I005 owner-led identity/read boundary, exact native version/digest, explicit adoption, authorized principal/scope/expiry/revocation and independent qualification.",
+      "ports": [
+        "P015",
+        "fixture-account",
+        "fixture-policy"
+      ]
     },
     {
       "owner": "Konfid",
@@ -246,27 +1994,115 @@
       "native_contract_digest": null,
       "permission_prerequisite": "Separate owner review and app-local authorization",
       "mode": "reference / unresolved handoff",
-      "boundary": "No universal app grants; app-local policy authoritative."
+      "boundary": "No universal app grants; app-local policy authoritative.",
+      "source_archive_sha256": "617acf5fc20110fd876cb3f655aa392e59af5a65e700f682dac0f013872944da",
+      "source_capture_date": "2026-12-23",
+      "consulted_source_files": [
+        {
+          "locator": "AGENTS.md",
+          "sha256": "49fbcab1c536f28c3ccffdddb3def4839c07e31cd3fc282e4bfe941372527ee6"
+        },
+        {
+          "locator": "docs/AUTH.md",
+          "sha256": "5e33928501cceb076fe48b03f538ccc059eceeeaf3b60c23fcc51f753bcf4449"
+        },
+        {
+          "locator": "src/konfid/adapters/policy.py",
+          "sha256": "58eff16ab7376392101ee5a43ea9209544171580889ac19cce9ff879c20faed4"
+        },
+        {
+          "locator": "docs/ai/INDEX.md",
+          "sha256": "17a4e5587f15eb5d1feec32b67f1a52529ee6f16b930d7624d16f7aa62114e0f"
+        },
+        {
+          "locator": "docs/ai/AI_CONTEXT.md",
+          "sha256": "23b347d8d5b5f364e64eb1f58073bc7517e52c7ef63cc6243871338b02283f72"
+        }
+      ],
+      "native_contract_status": "unresolved-for-P008; no adopted P008 identity-reference adapter",
+      "expected_review": "I003 local contract reconciliation; I004/I005 owner-led identity/read boundary, exact native version/digest, explicit adoption, authorized principal/scope/expiry/revocation and independent qualification.",
+      "ports": [
+        "P015",
+        "fixture-policy"
+      ]
     }
   ],
-  "state_ownership": "Trusted fixture mapping only; no enumeration of denied affiliations and no authentication or grant.",
-  "failure_cases": [
-    "malformed request",
-    "dependency unavailable",
-    "pin or scoped policy mismatch"
-  ],
+  "native_effect": false,
+  "simulation_only": true,
+  "state_ownership": "Only transient reference projections. IdP authenticates; Konfid/owner policy decides and application-local account/roles remain authoritative. No cache, global identity store, authentication, session, grant or runtime write.",
+  "security_boundary": "Injected ports and clock are trusted test/integration configuration, never caller data; values must match closed shapes and exact bindings. No native connection or qualification. All failure data empty; no denied metadata/counts. Fixture-only projections and owner-decision preview.",
+  "failure_cases": {
+    "rejected": [
+      "invalid envelope",
+      "unknown operation",
+      "malformed payload",
+      "unexpected fields",
+      "resource budget"
+    ],
+    "blocked": [
+      "missing ports",
+      "invalid/unbound response",
+      "source date or digest mismatch",
+      "denied/revoked/expired policy",
+      "ambiguous identity",
+      "account not exact",
+      "stale mapping revision",
+      "duplicate rows or functional roles",
+      "unresolved or ambiguous mapping",
+      "native handoff unresolved"
+    ],
+    "error": [
+      "controlled unexpected local failure"
+    ]
+  },
+  "limits": {
+    "request_bytes": 16384,
+    "response_bytes": 262144,
+    "max_depth": 12,
+    "max_object_properties": 128,
+    "max_array_items": 128,
+    "max_policy_ttl_seconds": 60
+  },
   "fixture_paths": [
+    "fixtures/fictional-owner-bindings.json",
+    "fixtures/fixture-cases.json",
+    "fixtures/request-ambiguous.json",
     "fixtures/request-blocked.json",
+    "fixtures/request-cross-org-denied.json",
+    "fixtures/request-cross-owner.json",
+    "fixtures/request-denied.json",
+    "fixtures/request-empty-projection.json",
+    "fixtures/request-expired.json",
     "fixtures/request-explain_role.json",
+    "fixtures/request-hidden-owner-role.json",
+    "fixtures/request-host-no-role.json",
     "fixtures/request-list_affiliations.json",
     "fixtures/request-malformed.json",
+    "fixtures/request-org-b-reviewer.json",
     "fixtures/request-resolve_context.json",
+    "fixtures/request-revoked.json",
+    "fixtures/request-wrong-p015.json",
+    "fixtures/request-wrong-source-version.json",
+    "fixtures/request-wrong-version.json",
+    "fixtures/result-ambiguous.json",
     "fixtures/result-blocked.json",
+    "fixtures/result-cross-org-denied.json",
+    "fixtures/result-cross-owner.json",
+    "fixtures/result-denied.json",
+    "fixtures/result-empty-projection.json",
+    "fixtures/result-expired.json",
     "fixtures/result-explain_role.json",
+    "fixtures/result-hidden-owner-role.json",
+    "fixtures/result-host-no-role.json",
     "fixtures/result-list_affiliations.json",
     "fixtures/result-malformed.json",
-    "fixtures/result-resolve_context.json"
+    "fixtures/result-org-b-reviewer.json",
+    "fixtures/result-resolve_context.json",
+    "fixtures/result-revoked.json",
+    "fixtures/result-wrong-p015.json",
+    "fixtures/result-wrong-source-version.json",
+    "fixtures/result-wrong-version.json",
+    "fixtures/validation-evidence.json"
   ],
-  "native_effect": false,
-  "simulation_only": true
+  "integration_note": "Frozen envelope unchanged. Payload APIs and P015, policy and account fixture query shapes supersede the generic checkpoint shim; I003 must review and update callers/manifest. Native contracts remain null."
 }

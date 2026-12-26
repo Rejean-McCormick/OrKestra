@@ -87,108 +87,391 @@
   "success_measure": "Time from opening the item record to finding the mugs on display.",
   "privacy_boundary": "A location change leaves the quantity on hand unchanged. Send any actual shortfall to inventory control for review.",
   "initial": {
-    "scope": "fiction-a",
     "completed": [],
     "native_effect": false
   },
   "projection": {
-    "private": {
-      "source_note": "SYNTHETIC-PRIVATE-W044",
-      "restricted_receipt": "SYNTHETIC-OWNER-REVIEW-ONLY"
-    },
     "allowed_candidate_fields": [
-      "case_ref",
-      "review_status"
+      "sku",
+      "home_shelf",
+      "temporary_location",
+      "remove_by",
+      "revision"
     ],
-    "candidate": {
-      "case_ref": "FICTION-W044",
-      "review_status": "candidate only"
-    },
-    "public_release_authorized": false
+    "private_fields": [
+      "quantity_on_hand",
+      "unit_refs",
+      "case_id",
+      "record_id",
+      "private_supplier_note",
+      "shortfall",
+      "review_request_id",
+      "reserve_counts"
+    ],
+    "public_release_authorized": false,
+    "policy": "Owner-filtered fictional locator candidate, exact tenant/record scope/current revision, reviewed and unexpired; never project reserve counts, shortage review, supplier note, or quantity update."
   },
   "scenarios": [
     {
       "scenario": "original",
-      "trigger": "Fictional source-pattern rehearsal: The stock screen shows six speckled mugs in aisle four. The shelf is bare.",
-      "outcome": "Expected fictional finish: A second stocker can locate all six mugs and the inventory still totals six. Measurement: Time from opening the item record to finding the mugs on display.",
+      "case_id": "fiction-original",
+      "organization_scope": "speckle-store",
+      "sku": "FICT-SKU-ORIGINAL",
+      "scopes": {
+        "shelf": "speckle-store-shelf",
+        "display": "speckle-store-display",
+        "reserve": "speckle-store-reserve",
+        "record": "speckle-store-inventory-record",
+        "review": "speckle-store-inventory-review"
+      },
+      "initial_record": {
+        "fictional": true,
+        "organization_scope": "speckle-store",
+        "scope": "speckle-store-inventory-record",
+        "case_id": "fiction-original",
+        "sku": "FICT-SKU-ORIGINAL",
+        "record_id": "fiction-stock-original",
+        "product": "Speckled mug",
+        "revision": 1,
+        "quantity_on_hand": 6,
+        "home_shelf": "aisle-four-shelf",
+        "locations": [
+          {
+            "location": "aisle-four-shelf",
+            "kind": "home",
+            "recorded_count": 6
+          }
+        ],
+        "private_supplier_note": "SYNTHETIC-PRIVATE-SUPPLIER-ORIGINAL",
+        "recorded_at": "2031-10-03T08:55:00Z"
+      },
+      "initial_state": {
+        "completed": [],
+        "location_update_count": 0,
+        "native_effect": false
+      },
       "evidence": {
         "step-01": {
-          "token": "FIXTURE-W044-original-step-01",
-          "scope": "fiction-a",
-          "version": "fixture-v1",
-          "claim": "Candidate evidence: Zero mugs at the tagged shelf position",
-          "guard_reviewed": true,
-          "fictional": true
+          "fictional": true,
+          "case_id": "fiction-original",
+          "organization_scope": "speckle-store",
+          "scope": "speckle-store-shelf",
+          "actor": "Shelf stocker",
+          "version": 1,
+          "guard_reviewed": false,
+          "value": {
+            "fictional": true,
+            "organization_scope": "speckle-store",
+            "scope": "speckle-store-shelf",
+            "case_id": "fiction-original",
+            "sku": "FICT-SKU-ORIGINAL",
+            "location": "aisle-four-shelf",
+            "kind": "home",
+            "count": 0,
+            "unit_refs": [],
+            "observed_at": "2031-10-03T09:00:00Z",
+            "revision": 1,
+            "status": "observed"
+          }
         },
         "step-02": {
-          "token": "FIXTURE-W044-original-step-02",
-          "scope": "fiction-a",
-          "version": "fixture-v1",
-          "claim": "Candidate evidence: Slip showing six mugs moved from aisle four",
-          "guard_reviewed": true,
-          "fictional": true
+          "fictional": true,
+          "case_id": "fiction-original",
+          "organization_scope": "speckle-store",
+          "scope": "speckle-store-display",
+          "actor": "Display coordinator",
+          "version": 1,
+          "guard_reviewed": false,
+          "value": {
+            "fictional": true,
+            "organization_scope": "speckle-store",
+            "scope": "speckle-store-display",
+            "case_id": "fiction-original",
+            "sku": "FICT-SKU-ORIGINAL",
+            "move_id": "fiction-move-original-1",
+            "revision": 1,
+            "source": "aisle-four-shelf",
+            "destination": "tills-weekend-display",
+            "quantity": 6,
+            "unit_refs": [
+              "fiction-original-unit-01",
+              "fiction-original-unit-02",
+              "fiction-original-unit-03",
+              "fiction-original-unit-04",
+              "fiction-original-unit-05",
+              "fiction-original-unit-06"
+            ],
+            "moved_at": "2031-10-03T08:50:00Z",
+            "remove_by": "2031-10-03T19:00:00Z",
+            "status": "recorded"
+          }
         },
         "step-03": {
-          "token": "FIXTURE-W044-original-step-03",
-          "scope": "fiction-a",
-          "version": "fixture-v1",
-          "claim": "Candidate evidence: Zero matching mugs in reserve",
+          "fictional": true,
+          "case_id": "fiction-original",
+          "organization_scope": "speckle-store",
+          "scope": "speckle-store-reserve",
+          "actor": "Stockroom clerk",
+          "version": 1,
           "guard_reviewed": true,
-          "fictional": true
+          "value": {
+            "fictional": true,
+            "organization_scope": "speckle-store",
+            "scope": "speckle-store-reserve",
+            "case_id": "fiction-original",
+            "sku": "FICT-SKU-ORIGINAL",
+            "location": "reserve-bin-a",
+            "kind": "reserve",
+            "count": 0,
+            "unit_refs": [],
+            "observed_at": "2031-10-03T09:03:00Z",
+            "revision": 1,
+            "status": "observed"
+          }
         },
         "step-04": {
-          "token": "FIXTURE-W044-original-step-04",
-          "scope": "fiction-a",
-          "version": "fixture-v1",
-          "claim": "Candidate evidence: Six on display and six in total",
+          "fictional": true,
+          "case_id": "fiction-original",
+          "organization_scope": "speckle-store",
+          "scope": "speckle-store-shelf",
+          "actor": "Shelf stocker",
+          "version": 1,
           "guard_reviewed": true,
-          "fictional": true
+          "value": {
+            "count": {
+              "fictional": true,
+              "organization_scope": "speckle-store",
+              "scope": "speckle-store-display",
+              "case_id": "fiction-original",
+              "sku": "FICT-SKU-ORIGINAL",
+              "location": "tills-weekend-display",
+              "kind": "display",
+              "count": 6,
+              "unit_refs": [
+                "fiction-original-unit-01",
+                "fiction-original-unit-02",
+                "fiction-original-unit-03",
+                "fiction-original-unit-04",
+                "fiction-original-unit-05",
+                "fiction-original-unit-06"
+              ],
+              "observed_at": "2031-10-03T09:04:00Z",
+              "revision": 1,
+              "status": "observed"
+            },
+            "reconciliation": {
+              "fictional": true,
+              "organization_scope": "speckle-store",
+              "scope": "speckle-store-shelf",
+              "case_id": "fiction-original",
+              "sku": "FICT-SKU-ORIGINAL",
+              "move_revision": 1,
+              "shelf_count": 0,
+              "reserve_count": 0,
+              "display_count": 6,
+              "observed_total": 6,
+              "recorded_quantity": 6,
+              "reconciled_at": "2031-10-03T09:05:00Z"
+            }
+          }
         },
         "step-05": {
-          "token": "FIXTURE-W044-original-step-05",
-          "scope": "fiction-a",
-          "version": "fixture-v1",
-          "claim": "Candidate evidence: One stock record with two named locations",
-          "guard_reviewed": true,
-          "fictional": true
+          "fictional": true,
+          "case_id": "fiction-original",
+          "organization_scope": "speckle-store",
+          "scope": "speckle-store-inventory-record",
+          "actor": "Shelf stocker",
+          "version": 1,
+          "guard_reviewed": false,
+          "value": {
+            "fictional": true,
+            "organization_scope": "speckle-store",
+            "scope": "speckle-store-inventory-record",
+            "case_id": "fiction-original",
+            "sku": "FICT-SKU-ORIGINAL",
+            "record_id": "fiction-stock-original",
+            "revision": 2,
+            "previous_revision": 1,
+            "quantity_on_hand": 6,
+            "home_shelf": "aisle-four-shelf",
+            "locations": [
+              {
+                "location": "aisle-four-shelf",
+                "kind": "home",
+                "observed_count": 0
+              },
+              {
+                "location": "entry-endcap-display",
+                "kind": "temporary-display",
+                "observed_count": 6,
+                "remove_by": "2031-10-03T18:30:00Z"
+              }
+            ],
+            "move_revision": 2,
+            "latest_count_at": "2031-10-03T09:08:00Z",
+            "saved_at": "2031-10-03T09:10:00Z",
+            "change_kind": "location-only",
+            "status": "candidate"
+          }
         },
         "step-06": {
-          "token": "FIXTURE-W044-original-step-06",
-          "scope": "fiction-a",
-          "version": "fixture-v1",
-          "claim": "Candidate evidence: Timed lookup ending at the correct display",
+          "fictional": true,
+          "case_id": "fiction-original",
+          "organization_scope": "speckle-store",
+          "scope": "speckle-store-reserve",
+          "actor": "Stockroom clerk",
+          "version": 1,
           "guard_reviewed": true,
-          "fictional": true
+          "value": {
+            "fictional": true,
+            "organization_scope": "speckle-store",
+            "scope": "speckle-store-reserve",
+            "case_id": "fiction-original",
+            "sku": "FICT-SKU-ORIGINAL",
+            "record_id": "fiction-stock-original",
+            "record_revision": 2,
+            "lookup_actor": "fiction-second-stocker-original",
+            "opened_at": "2031-10-03T09:11:00Z",
+            "found_at": "2031-10-03T09:14:00Z",
+            "found_location": "entry-endcap-display",
+            "found_unit_refs": [
+              "fiction-original-unit-01",
+              "fiction-original-unit-02",
+              "fiction-original-unit-03",
+              "fiction-original-unit-04",
+              "fiction-original-unit-05",
+              "fiction-original-unit-06"
+            ],
+            "found_count": 6,
+            "asked_for_directions": false,
+            "status": "found"
+          }
         }
       },
       "interruption": {
         "before": "step-05",
-        "owner": "shelf-stocker",
-        "condition": "The display moved again",
-        "recovery": "Recount at the new location and replace the stale location note before saving.",
-        "proof": "Current display and latest count time",
-        "recovery_evidence": {
-          "token": "FIXTURE-W044-original-RECOVERY",
-          "scope": "fiction-a",
-          "version": "fixture-v2",
-          "claim": "Current display and latest count time",
-          "reviewed": true,
-          "fictional": true
-        }
+        "latest_move": {
+          "fictional": true,
+          "organization_scope": "speckle-store",
+          "scope": "speckle-store-display",
+          "case_id": "fiction-original",
+          "sku": "FICT-SKU-ORIGINAL",
+          "move_id": "fiction-move-original-2",
+          "revision": 2,
+          "supersedes_revision": 1,
+          "source": "tills-weekend-display",
+          "destination": "entry-endcap-display",
+          "quantity": 6,
+          "unit_refs": [
+            "fiction-original-unit-01",
+            "fiction-original-unit-02",
+            "fiction-original-unit-03",
+            "fiction-original-unit-04",
+            "fiction-original-unit-05",
+            "fiction-original-unit-06"
+          ],
+          "moved_at": "2031-10-03T09:06:00Z",
+          "remove_by": "2031-10-03T18:30:00Z",
+          "status": "recorded"
+        },
+        "old_display_recount": {
+          "fictional": true,
+          "organization_scope": "speckle-store",
+          "scope": "speckle-store-display",
+          "case_id": "fiction-original",
+          "sku": "FICT-SKU-ORIGINAL",
+          "location": "tills-weekend-display",
+          "kind": "display",
+          "count": 0,
+          "unit_refs": [],
+          "observed_at": "2031-10-03T09:07:00Z",
+          "revision": 2,
+          "status": "observed"
+        },
+        "new_display_recount": {
+          "fictional": true,
+          "organization_scope": "speckle-store",
+          "scope": "speckle-store-display",
+          "case_id": "fiction-original",
+          "sku": "FICT-SKU-ORIGINAL",
+          "location": "entry-endcap-display",
+          "kind": "display",
+          "count": 6,
+          "unit_refs": [
+            "fiction-original-unit-01",
+            "fiction-original-unit-02",
+            "fiction-original-unit-03",
+            "fiction-original-unit-04",
+            "fiction-original-unit-05",
+            "fiction-original-unit-06"
+          ],
+          "observed_at": "2031-10-03T09:08:00Z",
+          "revision": 2,
+          "status": "observed"
+        },
+        "reconciliation": {
+          "fictional": true,
+          "organization_scope": "speckle-store",
+          "scope": "speckle-store-shelf",
+          "case_id": "fiction-original",
+          "sku": "FICT-SKU-ORIGINAL",
+          "move_revision": 2,
+          "shelf_count": 0,
+          "reserve_count": 0,
+          "display_count": 6,
+          "observed_total": 6,
+          "recorded_quantity": 6,
+          "reconciled_at": "2031-10-03T09:09:00Z",
+          "status": "matched"
+        },
+        "shortfall_review": null
       },
-      "expected_before_recovery": {
-        "blocked": [
-          "step-05",
-          "step-06"
-        ],
+      "location_updates": [
+        {
+          "fictional": true,
+          "organization_scope": "speckle-store",
+          "scope": "speckle-store-inventory-record",
+          "case_id": "fiction-original",
+          "sku": "FICT-SKU-ORIGINAL",
+          "record_id": "fiction-stock-original",
+          "revision": 2,
+          "previous_revision": 1,
+          "quantity_on_hand": 6,
+          "home_shelf": "aisle-four-shelf",
+          "locations": [
+            {
+              "location": "aisle-four-shelf",
+              "kind": "home",
+              "observed_count": 0
+            },
+            {
+              "location": "entry-endcap-display",
+              "kind": "temporary-display",
+              "observed_count": 6,
+              "remove_by": "2031-10-03T18:30:00Z"
+            }
+          ],
+          "move_revision": 2,
+          "latest_count_at": "2031-10-03T09:08:00Z",
+          "saved_at": "2031-10-03T09:10:00Z",
+          "change_kind": "location-only",
+          "status": "candidate"
+        }
+      ],
+      "expected_before": {
         "retained": [
           "step-01",
           "step-02",
           "step-03",
           "step-04"
-        ]
+        ],
+        "blocked": [
+          "step-05",
+          "step-06"
+        ],
+        "location_update_count": 0
       },
-      "expected_after_recovery": {
+      "expected_after": {
         "completed": [
           "step-01",
           "step-02",
@@ -197,97 +480,403 @@
           "step-05",
           "step-06"
         ],
-        "native_effect": false
+        "blocked": [],
+        "location_update_count": 1,
+        "recorded_quantity": 6,
+        "observed_total": 6,
+        "shortfall_review_pending": false,
+        "lookup_minutes": 3
       },
-      "expected_negative_cases": [
-        "wrong_scope",
-        "missing_guard_evidence",
-        "missing_recovery",
-        "stale_version"
-      ]
+      "reserve_check_location": "reserve-bin-a"
     },
     {
       "scenario": "transfer",
-      "trigger": "A group of display objects moved from a shelf; reconcile recorded and observed location.",
-      "outcome": "A reviewed local candidate addresses this trigger with an equivalent evidence route. Measurement: elapsed minutes from alternative report to reviewed candidate; original measure remains Time from opening the item record to finding the mugs on display.",
+      "case_id": "fiction-transfer",
+      "organization_scope": "craft-library",
+      "sku": "FICT-SKU-TRANSFER",
+      "scopes": {
+        "shelf": "craft-library-shelf",
+        "display": "craft-library-display",
+        "reserve": "craft-library-reserve",
+        "record": "craft-library-inventory-record",
+        "review": "craft-library-inventory-review"
+      },
+      "initial_record": {
+        "fictional": true,
+        "organization_scope": "craft-library",
+        "scope": "craft-library-inventory-record",
+        "case_id": "fiction-transfer",
+        "sku": "FICT-SKU-TRANSFER",
+        "record_id": "fiction-stock-transfer",
+        "product": "Weaving kit",
+        "revision": 1,
+        "quantity_on_hand": 10,
+        "home_shelf": "kit-home-shelf",
+        "locations": [
+          {
+            "location": "kit-home-shelf",
+            "kind": "home",
+            "recorded_count": 8
+          },
+          {
+            "location": "staff-reserve-bin",
+            "kind": "reserve",
+            "recorded_count": 2
+          }
+        ],
+        "private_supplier_note": "SYNTHETIC-PRIVATE-SUPPLIER-TRANSFER",
+        "recorded_at": "2031-10-04T09:55:00Z"
+      },
+      "initial_state": {
+        "completed": [],
+        "location_update_count": 0,
+        "native_effect": false
+      },
       "evidence": {
         "step-01": {
-          "token": "FIXTURE-W044-transfer-step-01",
-          "scope": "fiction-a",
-          "version": "fixture-v1",
-          "claim": "Candidate evidence: Zero mugs at the tagged shelf position",
-          "guard_reviewed": true,
-          "fictional": true
+          "fictional": true,
+          "case_id": "fiction-transfer",
+          "organization_scope": "craft-library",
+          "scope": "craft-library-shelf",
+          "actor": "Shelf stocker",
+          "version": 1,
+          "guard_reviewed": false,
+          "value": {
+            "fictional": true,
+            "organization_scope": "craft-library",
+            "scope": "craft-library-shelf",
+            "case_id": "fiction-transfer",
+            "sku": "FICT-SKU-TRANSFER",
+            "location": "kit-home-shelf",
+            "kind": "home",
+            "count": 0,
+            "unit_refs": [],
+            "observed_at": "2031-10-04T10:00:00Z",
+            "revision": 1,
+            "status": "observed"
+          }
         },
         "step-02": {
-          "token": "FIXTURE-W044-transfer-step-02",
-          "scope": "fiction-a",
-          "version": "fixture-v1",
-          "claim": "Candidate evidence: Slip showing six mugs moved from aisle four",
-          "guard_reviewed": true,
-          "fictional": true
+          "fictional": true,
+          "case_id": "fiction-transfer",
+          "organization_scope": "craft-library",
+          "scope": "craft-library-display",
+          "actor": "Display coordinator",
+          "version": 1,
+          "guard_reviewed": false,
+          "value": {
+            "fictional": true,
+            "organization_scope": "craft-library",
+            "scope": "craft-library-display",
+            "case_id": "fiction-transfer",
+            "sku": "FICT-SKU-TRANSFER",
+            "move_id": "fiction-move-transfer-1",
+            "revision": 1,
+            "source": "kit-home-shelf",
+            "destination": "workshop-demo-table",
+            "quantity": 8,
+            "unit_refs": [
+              "fiction-transfer-unit-01",
+              "fiction-transfer-unit-02",
+              "fiction-transfer-unit-03",
+              "fiction-transfer-unit-04",
+              "fiction-transfer-unit-05",
+              "fiction-transfer-unit-06",
+              "fiction-transfer-unit-07",
+              "fiction-transfer-unit-08"
+            ],
+            "moved_at": "2031-10-04T09:50:00Z",
+            "remove_by": "2031-10-04T19:00:00Z",
+            "status": "recorded"
+          }
         },
         "step-03": {
-          "token": "FIXTURE-W044-transfer-step-03",
-          "scope": "fiction-a",
-          "version": "fixture-v1",
-          "claim": "Candidate evidence: Zero matching mugs in reserve",
+          "fictional": true,
+          "case_id": "fiction-transfer",
+          "organization_scope": "craft-library",
+          "scope": "craft-library-reserve",
+          "actor": "Stockroom clerk",
+          "version": 1,
           "guard_reviewed": true,
-          "fictional": true
+          "value": {
+            "fictional": true,
+            "organization_scope": "craft-library",
+            "scope": "craft-library-reserve",
+            "case_id": "fiction-transfer",
+            "sku": "FICT-SKU-TRANSFER",
+            "location": "staff-reserve-bin",
+            "kind": "reserve",
+            "count": 2,
+            "unit_refs": [
+              "fiction-transfer-unit-09",
+              "fiction-transfer-unit-10"
+            ],
+            "observed_at": "2031-10-04T10:03:00Z",
+            "revision": 1,
+            "status": "observed"
+          }
         },
         "step-04": {
-          "token": "FIXTURE-W044-transfer-step-04",
-          "scope": "fiction-a",
-          "version": "fixture-v1",
-          "claim": "Candidate evidence: Six on display and six in total",
+          "fictional": true,
+          "case_id": "fiction-transfer",
+          "organization_scope": "craft-library",
+          "scope": "craft-library-shelf",
+          "actor": "Shelf stocker",
+          "version": 1,
           "guard_reviewed": true,
-          "fictional": true
+          "value": {
+            "count": {
+              "fictional": true,
+              "organization_scope": "craft-library",
+              "scope": "craft-library-display",
+              "case_id": "fiction-transfer",
+              "sku": "FICT-SKU-TRANSFER",
+              "location": "workshop-demo-table",
+              "kind": "display",
+              "count": 8,
+              "unit_refs": [
+                "fiction-transfer-unit-01",
+                "fiction-transfer-unit-02",
+                "fiction-transfer-unit-03",
+                "fiction-transfer-unit-04",
+                "fiction-transfer-unit-05",
+                "fiction-transfer-unit-06",
+                "fiction-transfer-unit-07",
+                "fiction-transfer-unit-08"
+              ],
+              "observed_at": "2031-10-04T10:04:00Z",
+              "revision": 1,
+              "status": "observed"
+            },
+            "reconciliation": {
+              "fictional": true,
+              "organization_scope": "craft-library",
+              "scope": "craft-library-shelf",
+              "case_id": "fiction-transfer",
+              "sku": "FICT-SKU-TRANSFER",
+              "move_revision": 1,
+              "shelf_count": 0,
+              "reserve_count": 2,
+              "display_count": 8,
+              "observed_total": 10,
+              "recorded_quantity": 10,
+              "reconciled_at": "2031-10-04T10:05:00Z"
+            }
+          }
         },
         "step-05": {
-          "token": "FIXTURE-W044-transfer-step-05",
-          "scope": "fiction-a",
-          "version": "fixture-v1",
-          "claim": "Candidate evidence: One stock record with two named locations; explicit item and revision match required.",
-          "guard_reviewed": true,
-          "fictional": true
+          "fictional": true,
+          "case_id": "fiction-transfer",
+          "organization_scope": "craft-library",
+          "scope": "craft-library-inventory-record",
+          "actor": "Shelf stocker",
+          "version": 1,
+          "guard_reviewed": false,
+          "value": {
+            "fictional": true,
+            "organization_scope": "craft-library",
+            "scope": "craft-library-inventory-record",
+            "case_id": "fiction-transfer",
+            "sku": "FICT-SKU-TRANSFER",
+            "record_id": "fiction-stock-transfer",
+            "revision": 2,
+            "previous_revision": 1,
+            "quantity_on_hand": 10,
+            "home_shelf": "kit-home-shelf",
+            "locations": [
+              {
+                "location": "kit-home-shelf",
+                "kind": "home",
+                "observed_count": 0
+              },
+              {
+                "location": "staff-reserve-bin",
+                "kind": "reserve",
+                "observed_count": 2
+              },
+              {
+                "location": "reception-demo-table",
+                "kind": "temporary-display",
+                "observed_count": 8,
+                "remove_by": "2031-10-04T18:30:00Z"
+              }
+            ],
+            "move_revision": 2,
+            "latest_count_at": "2031-10-04T10:08:00Z",
+            "saved_at": "2031-10-04T10:10:00Z",
+            "change_kind": "location-only",
+            "status": "candidate"
+          }
         },
         "step-06": {
-          "token": "FIXTURE-W044-transfer-step-06",
-          "scope": "fiction-a",
-          "version": "fixture-v1",
-          "claim": "Candidate evidence: Timed lookup ending at the correct display",
+          "fictional": true,
+          "case_id": "fiction-transfer",
+          "organization_scope": "craft-library",
+          "scope": "craft-library-reserve",
+          "actor": "Stockroom clerk",
+          "version": 1,
           "guard_reviewed": true,
-          "fictional": true
+          "value": {
+            "fictional": true,
+            "organization_scope": "craft-library",
+            "scope": "craft-library-reserve",
+            "case_id": "fiction-transfer",
+            "sku": "FICT-SKU-TRANSFER",
+            "record_id": "fiction-stock-transfer",
+            "record_revision": 2,
+            "lookup_actor": "fiction-second-stocker-transfer",
+            "opened_at": "2031-10-04T10:11:00Z",
+            "found_at": "2031-10-04T10:15:00Z",
+            "found_location": "reception-demo-table",
+            "found_unit_refs": [
+              "fiction-transfer-unit-01",
+              "fiction-transfer-unit-02",
+              "fiction-transfer-unit-03",
+              "fiction-transfer-unit-04",
+              "fiction-transfer-unit-05",
+              "fiction-transfer-unit-06",
+              "fiction-transfer-unit-07",
+              "fiction-transfer-unit-08"
+            ],
+            "found_count": 8,
+            "asked_for_directions": false,
+            "status": "found"
+          }
         }
       },
       "interruption": {
         "before": "step-05",
-        "owner": "shelf-stocker",
-        "condition": "The alternative record is not yet attributable to the correct item and revision. A group of display objects moved from a shelf; reconcile recorded and observed location.",
-        "recovery": "Adapt the source exception review to the alternate item: Recount at the new location and replace the stale location note before saving. Require a locally reviewed evidence reference, never an actual owner approval.",
-        "proof": "Alternate context review note identifying item, scope and version; Current display and latest count time is the source analogy.",
-        "recovery_evidence": {
-          "token": "FIXTURE-W044-transfer-RECOVERY",
-          "scope": "fiction-a",
-          "version": "fixture-v2",
-          "claim": "Alternate context review note identifying item, scope and version; Current display and latest count time is the source analogy.",
-          "reviewed": true,
-          "fictional": true
-        }
+        "latest_move": {
+          "fictional": true,
+          "organization_scope": "craft-library",
+          "scope": "craft-library-display",
+          "case_id": "fiction-transfer",
+          "sku": "FICT-SKU-TRANSFER",
+          "move_id": "fiction-move-transfer-2",
+          "revision": 2,
+          "supersedes_revision": 1,
+          "source": "workshop-demo-table",
+          "destination": "reception-demo-table",
+          "quantity": 8,
+          "unit_refs": [
+            "fiction-transfer-unit-01",
+            "fiction-transfer-unit-02",
+            "fiction-transfer-unit-03",
+            "fiction-transfer-unit-04",
+            "fiction-transfer-unit-05",
+            "fiction-transfer-unit-06",
+            "fiction-transfer-unit-07",
+            "fiction-transfer-unit-08"
+          ],
+          "moved_at": "2031-10-04T10:06:00Z",
+          "remove_by": "2031-10-04T18:30:00Z",
+          "status": "recorded"
+        },
+        "old_display_recount": {
+          "fictional": true,
+          "organization_scope": "craft-library",
+          "scope": "craft-library-display",
+          "case_id": "fiction-transfer",
+          "sku": "FICT-SKU-TRANSFER",
+          "location": "workshop-demo-table",
+          "kind": "display",
+          "count": 0,
+          "unit_refs": [],
+          "observed_at": "2031-10-04T10:07:00Z",
+          "revision": 2,
+          "status": "observed"
+        },
+        "new_display_recount": {
+          "fictional": true,
+          "organization_scope": "craft-library",
+          "scope": "craft-library-display",
+          "case_id": "fiction-transfer",
+          "sku": "FICT-SKU-TRANSFER",
+          "location": "reception-demo-table",
+          "kind": "display",
+          "count": 8,
+          "unit_refs": [
+            "fiction-transfer-unit-01",
+            "fiction-transfer-unit-02",
+            "fiction-transfer-unit-03",
+            "fiction-transfer-unit-04",
+            "fiction-transfer-unit-05",
+            "fiction-transfer-unit-06",
+            "fiction-transfer-unit-07",
+            "fiction-transfer-unit-08"
+          ],
+          "observed_at": "2031-10-04T10:08:00Z",
+          "revision": 2,
+          "status": "observed"
+        },
+        "reconciliation": {
+          "fictional": true,
+          "organization_scope": "craft-library",
+          "scope": "craft-library-shelf",
+          "case_id": "fiction-transfer",
+          "sku": "FICT-SKU-TRANSFER",
+          "move_revision": 2,
+          "shelf_count": 0,
+          "reserve_count": 2,
+          "display_count": 8,
+          "observed_total": 10,
+          "recorded_quantity": 10,
+          "reconciled_at": "2031-10-04T10:09:00Z",
+          "status": "matched"
+        },
+        "shortfall_review": null
       },
-      "expected_before_recovery": {
-        "blocked": [
-          "step-05",
-          "step-06"
-        ],
+      "location_updates": [
+        {
+          "fictional": true,
+          "organization_scope": "craft-library",
+          "scope": "craft-library-inventory-record",
+          "case_id": "fiction-transfer",
+          "sku": "FICT-SKU-TRANSFER",
+          "record_id": "fiction-stock-transfer",
+          "revision": 2,
+          "previous_revision": 1,
+          "quantity_on_hand": 10,
+          "home_shelf": "kit-home-shelf",
+          "locations": [
+            {
+              "location": "kit-home-shelf",
+              "kind": "home",
+              "observed_count": 0
+            },
+            {
+              "location": "staff-reserve-bin",
+              "kind": "reserve",
+              "observed_count": 2
+            },
+            {
+              "location": "reception-demo-table",
+              "kind": "temporary-display",
+              "observed_count": 8,
+              "remove_by": "2031-10-04T18:30:00Z"
+            }
+          ],
+          "move_revision": 2,
+          "latest_count_at": "2031-10-04T10:08:00Z",
+          "saved_at": "2031-10-04T10:10:00Z",
+          "change_kind": "location-only",
+          "status": "candidate"
+        }
+      ],
+      "expected_before": {
         "retained": [
           "step-01",
           "step-02",
           "step-03",
           "step-04"
-        ]
+        ],
+        "blocked": [
+          "step-05",
+          "step-06"
+        ],
+        "location_update_count": 0
       },
-      "expected_after_recovery": {
+      "expected_after": {
         "completed": [
           "step-01",
           "step-02",
@@ -296,113 +885,429 @@
           "step-05",
           "step-06"
         ],
-        "native_effect": false
+        "blocked": [],
+        "location_update_count": 1,
+        "recorded_quantity": 10,
+        "observed_total": 10,
+        "shortfall_review_pending": false,
+        "lookup_minutes": 4
       },
-      "expected_negative_cases": [
-        "wrong_scope",
-        "missing_guard_evidence",
-        "missing_recovery",
-        "stale_version"
-      ]
+      "reserve_check_location": "staff-reserve-bin"
     },
     {
       "scenario": "correction",
-      "trigger": "The display shifts again mid-check; retain counts but mark the location uncertain.",
-      "outcome": "Affected candidate remains held until the revised evidence is verified. Unaffected completed checkpoints are retained. Measure: blocked decisions before/after review and time to revised evidence; source: Time from opening the item record to finding the mugs on display.",
+      "case_id": "fiction-correction",
+      "organization_scope": "market-coop",
+      "sku": "FICT-SKU-CORRECTION",
+      "scopes": {
+        "shelf": "market-coop-shelf",
+        "display": "market-coop-display",
+        "reserve": "market-coop-reserve",
+        "record": "market-coop-inventory-record",
+        "review": "market-coop-inventory-review"
+      },
+      "initial_record": {
+        "fictional": true,
+        "organization_scope": "market-coop",
+        "scope": "market-coop-inventory-record",
+        "case_id": "fiction-correction",
+        "sku": "FICT-SKU-CORRECTION",
+        "record_id": "fiction-stock-correction",
+        "product": "Glazed mug",
+        "revision": 1,
+        "quantity_on_hand": 6,
+        "home_shelf": "coop-home-shelf",
+        "locations": [
+          {
+            "location": "coop-home-shelf",
+            "kind": "home",
+            "recorded_count": 6
+          }
+        ],
+        "private_supplier_note": "SYNTHETIC-PRIVATE-SUPPLIER-CORRECTION",
+        "recorded_at": "2031-10-05T10:55:00Z"
+      },
+      "initial_state": {
+        "completed": [],
+        "location_update_count": 0,
+        "native_effect": false
+      },
       "evidence": {
         "step-01": {
-          "token": "FIXTURE-W044-correction-step-01",
-          "scope": "fiction-a",
-          "version": "fixture-v1",
-          "claim": "Candidate evidence: Zero mugs at the tagged shelf position",
-          "guard_reviewed": true,
-          "fictional": true
+          "fictional": true,
+          "case_id": "fiction-correction",
+          "organization_scope": "market-coop",
+          "scope": "market-coop-shelf",
+          "actor": "Shelf stocker",
+          "version": 1,
+          "guard_reviewed": false,
+          "value": {
+            "fictional": true,
+            "organization_scope": "market-coop",
+            "scope": "market-coop-shelf",
+            "case_id": "fiction-correction",
+            "sku": "FICT-SKU-CORRECTION",
+            "location": "coop-home-shelf",
+            "kind": "home",
+            "count": 0,
+            "unit_refs": [],
+            "observed_at": "2031-10-05T11:00:00Z",
+            "revision": 1,
+            "status": "observed"
+          }
         },
         "step-02": {
-          "token": "FIXTURE-W044-correction-step-02",
-          "scope": "fiction-a",
-          "version": "fixture-v1",
-          "claim": "Candidate evidence: Slip showing six mugs moved from aisle four",
-          "guard_reviewed": true,
-          "fictional": true
+          "fictional": true,
+          "case_id": "fiction-correction",
+          "organization_scope": "market-coop",
+          "scope": "market-coop-display",
+          "actor": "Display coordinator",
+          "version": 1,
+          "guard_reviewed": false,
+          "value": {
+            "fictional": true,
+            "organization_scope": "market-coop",
+            "scope": "market-coop-display",
+            "case_id": "fiction-correction",
+            "sku": "FICT-SKU-CORRECTION",
+            "move_id": "fiction-move-correction-1",
+            "revision": 1,
+            "source": "coop-home-shelf",
+            "destination": "seasonal-till-display",
+            "quantity": 6,
+            "unit_refs": [
+              "fiction-correction-unit-01",
+              "fiction-correction-unit-02",
+              "fiction-correction-unit-03",
+              "fiction-correction-unit-04",
+              "fiction-correction-unit-05",
+              "fiction-correction-unit-06"
+            ],
+            "moved_at": "2031-10-05T10:50:00Z",
+            "remove_by": "2031-10-05T19:00:00Z",
+            "status": "recorded"
+          }
         },
         "step-03": {
-          "token": "FIXTURE-W044-correction-step-03",
-          "scope": "fiction-a",
-          "version": "fixture-v1",
-          "claim": "Candidate evidence: Zero matching mugs in reserve",
+          "fictional": true,
+          "case_id": "fiction-correction",
+          "organization_scope": "market-coop",
+          "scope": "market-coop-reserve",
+          "actor": "Stockroom clerk",
+          "version": 1,
           "guard_reviewed": true,
-          "fictional": true
+          "value": {
+            "fictional": true,
+            "organization_scope": "market-coop",
+            "scope": "market-coop-reserve",
+            "case_id": "fiction-correction",
+            "sku": "FICT-SKU-CORRECTION",
+            "location": "coop-reserve-bin",
+            "kind": "reserve",
+            "count": 0,
+            "unit_refs": [],
+            "observed_at": "2031-10-05T11:03:00Z",
+            "revision": 1,
+            "status": "observed"
+          }
         },
         "step-04": {
-          "token": "FIXTURE-W044-correction-step-04",
-          "scope": "fiction-a",
-          "version": "fixture-v1",
-          "claim": "Candidate evidence: Six on display and six in total",
+          "fictional": true,
+          "case_id": "fiction-correction",
+          "organization_scope": "market-coop",
+          "scope": "market-coop-shelf",
+          "actor": "Shelf stocker",
+          "version": 1,
           "guard_reviewed": true,
-          "fictional": true
+          "value": {
+            "count": {
+              "fictional": true,
+              "organization_scope": "market-coop",
+              "scope": "market-coop-display",
+              "case_id": "fiction-correction",
+              "sku": "FICT-SKU-CORRECTION",
+              "location": "seasonal-till-display",
+              "kind": "display",
+              "count": 6,
+              "unit_refs": [
+                "fiction-correction-unit-01",
+                "fiction-correction-unit-02",
+                "fiction-correction-unit-03",
+                "fiction-correction-unit-04",
+                "fiction-correction-unit-05",
+                "fiction-correction-unit-06"
+              ],
+              "observed_at": "2031-10-05T11:04:00Z",
+              "revision": 1,
+              "status": "observed"
+            },
+            "reconciliation": {
+              "fictional": true,
+              "organization_scope": "market-coop",
+              "scope": "market-coop-shelf",
+              "case_id": "fiction-correction",
+              "sku": "FICT-SKU-CORRECTION",
+              "move_revision": 1,
+              "shelf_count": 0,
+              "reserve_count": 0,
+              "display_count": 6,
+              "observed_total": 6,
+              "recorded_quantity": 6,
+              "reconciled_at": "2031-10-05T11:05:00Z"
+            }
+          }
         },
         "step-05": {
-          "token": "FIXTURE-W044-correction-step-05",
-          "scope": "fiction-a",
-          "version": "fixture-v1",
-          "claim": "Candidate evidence: One stock record with two named locations; explicit item and revision match required.",
-          "guard_reviewed": true,
-          "fictional": true
+          "fictional": true,
+          "case_id": "fiction-correction",
+          "organization_scope": "market-coop",
+          "scope": "market-coop-inventory-record",
+          "actor": "Shelf stocker",
+          "version": 1,
+          "guard_reviewed": false,
+          "value": null
         },
         "step-06": {
-          "token": "FIXTURE-W044-correction-step-06",
-          "scope": "fiction-a",
-          "version": "fixture-v1",
-          "claim": "Candidate evidence: Timed lookup ending at the correct display",
+          "fictional": true,
+          "case_id": "fiction-correction",
+          "organization_scope": "market-coop",
+          "scope": "market-coop-reserve",
+          "actor": "Stockroom clerk",
+          "version": 1,
           "guard_reviewed": true,
-          "fictional": true
+          "value": null
         }
       },
       "interruption": {
         "before": "step-05",
-        "owner": "shelf-stocker",
-        "condition": "The display shifts again mid-check; retain counts but mark the location uncertain.",
-        "recovery": "Do not use withdrawn or ambiguous material; preserve permitted history and seek a current, correctly scoped owner-review proposal. Source analogue: Recount at the new location and replace the stale location note before saving.",
-        "proof": "Fictional replacement evidence token, source version and review note; original evidence type: Current display and latest count time",
-        "recovery_evidence": {
-          "token": "FIXTURE-W044-correction-RECOVERY",
-          "scope": "fiction-a",
-          "version": "fixture-v2",
-          "claim": "Fictional replacement evidence token, source version and review note; original evidence type: Current display and latest count time",
-          "reviewed": true,
-          "fictional": true
+        "latest_move": {
+          "fictional": true,
+          "organization_scope": "market-coop",
+          "scope": "market-coop-display",
+          "case_id": "fiction-correction",
+          "sku": "FICT-SKU-CORRECTION",
+          "move_id": "fiction-move-correction-2",
+          "revision": 2,
+          "supersedes_revision": 1,
+          "source": "seasonal-till-display",
+          "destination": "coop-window-display",
+          "quantity": 6,
+          "unit_refs": [
+            "fiction-correction-unit-01",
+            "fiction-correction-unit-02",
+            "fiction-correction-unit-03",
+            "fiction-correction-unit-04",
+            "fiction-correction-unit-05",
+            "fiction-correction-unit-06"
+          ],
+          "moved_at": "2031-10-05T11:06:00Z",
+          "remove_by": "2031-10-05T18:30:00Z",
+          "status": "recorded"
+        },
+        "old_display_recount": {
+          "fictional": true,
+          "organization_scope": "market-coop",
+          "scope": "market-coop-display",
+          "case_id": "fiction-correction",
+          "sku": "FICT-SKU-CORRECTION",
+          "location": "seasonal-till-display",
+          "kind": "display",
+          "count": 0,
+          "unit_refs": [],
+          "observed_at": "2031-10-05T11:07:00Z",
+          "revision": 2,
+          "status": "observed"
+        },
+        "new_display_recount": {
+          "fictional": true,
+          "organization_scope": "market-coop",
+          "scope": "market-coop-display",
+          "case_id": "fiction-correction",
+          "sku": "FICT-SKU-CORRECTION",
+          "location": "coop-window-display",
+          "kind": "display",
+          "count": 5,
+          "unit_refs": [
+            "fiction-correction-unit-01",
+            "fiction-correction-unit-02",
+            "fiction-correction-unit-03",
+            "fiction-correction-unit-04",
+            "fiction-correction-unit-05"
+          ],
+          "observed_at": "2031-10-05T11:08:00Z",
+          "revision": 2,
+          "status": "observed"
+        },
+        "reconciliation": {
+          "fictional": true,
+          "organization_scope": "market-coop",
+          "scope": "market-coop-shelf",
+          "case_id": "fiction-correction",
+          "sku": "FICT-SKU-CORRECTION",
+          "move_revision": 2,
+          "shelf_count": 0,
+          "reserve_count": 0,
+          "display_count": 5,
+          "observed_total": 5,
+          "recorded_quantity": 6,
+          "reconciled_at": "2031-10-05T11:09:00Z",
+          "status": "shortfall"
+        },
+        "shortfall_review": {
+          "fictional": true,
+          "organization_scope": "market-coop",
+          "scope": "market-coop-inventory-review",
+          "case_id": "fiction-correction",
+          "sku": "FICT-SKU-CORRECTION",
+          "recipient": "inventory-control",
+          "request_id": "fiction-review-correction",
+          "status": "pending-owner-review",
+          "record_id": "fiction-stock-correction",
+          "record_revision": 1,
+          "reported_at": "2031-10-05T11:10:00Z",
+          "recorded_quantity": 6,
+          "observed_total": 5,
+          "shortfall": 1,
+          "move_revision": 2,
+          "latest_count_at": "2031-10-05T11:08:00Z",
+          "quantity_adjustment_authorized": false,
+          "native_effect": false
         }
       },
-      "expected_before_recovery": {
-        "blocked": [
-          "step-05",
-          "step-06"
-        ],
+      "location_updates": [],
+      "expected_before": {
         "retained": [
           "step-01",
           "step-02",
           "step-03",
           "step-04"
-        ]
+        ],
+        "blocked": [
+          "step-05",
+          "step-06"
+        ],
+        "location_update_count": 0
       },
-      "expected_after_recovery": {
+      "expected_after": {
         "completed": [
           "step-01",
           "step-02",
           "step-03",
-          "step-04",
+          "step-04"
+        ],
+        "blocked": [
           "step-05",
           "step-06"
         ],
-        "native_effect": false
+        "location_update_count": 0,
+        "recorded_quantity": 6,
+        "observed_total": 5,
+        "shortfall_review_pending": true,
+        "lookup_minutes": null
       },
-      "expected_negative_cases": [
-        "wrong_scope",
-        "missing_guard_evidence",
-        "missing_recovery",
-        "stale_version"
-      ]
+      "reserve_check_location": "coop-reserve-bin"
     }
-  ]
+  ],
+  "source_verification": {
+    "owner_evidence": [
+      {
+        "capability_id": "orgo.operational-work",
+        "archive": "Orgo_Code_snapshot.zip",
+        "archive_sha256": "19623cc260fb0e310b4ea1f85b1d296794ebd8f575b9abb3ca333fab7bf5dec1",
+        "evidence": [
+          {
+            "locator": "README.md",
+            "sha256": "43b5050baa59d0a1068a43843bfa0e7e5065eded22b2158d142739ab37cc80cc"
+          }
+        ],
+        "adopted_contract": null
+      },
+      {
+        "capability_id": "orgo-worlds.operational-simulation",
+        "archive": "Orgo-Worlds_Code_snapshot.zip",
+        "archive_sha256": "1a8e974c0647c33d77d0e609b7a88d6687cc7adb326eeddf00fe4a2aa6954f67",
+        "evidence": [
+          {
+            "locator": "AGENTS.md",
+            "sha256": "1e42483589a47f7bea7828f4b72dcba71e2fd5789b46def0f0f0eea768ff957d"
+          }
+        ],
+        "adopted_contract": null
+      },
+      {
+        "capability_id": "koa-workflow.role-rehearsal",
+        "archive": "kOA-Workflow_Code_snapshot.zip",
+        "archive_sha256": "3a890166f25207e3c912606d6dd4ca2f99036948073aa6a0e8bebb953ed687eb",
+        "evidence": [
+          {
+            "locator": "docs/roles.md",
+            "sha256": "d9202a2399cee3ee74df639880ccfba90d6239adf88bff2cb89463c8dce5f1d6"
+          }
+        ],
+        "adopted_contract": null
+      },
+      {
+        "capability_id": "kontexte.mission-frames",
+        "archive": "Kontexte_Code_snapshot.zip",
+        "archive_sha256": "c55ee91b4170f4e769d3f9cdffaac5157dbbc9503d5b8868e1a5c220b06f06b8",
+        "evidence": [
+          {
+            "locator": "docs/banque-worlds/INDEX_TRAMES_EXISTANTES.md",
+            "sha256": "71cb9588dabbc226e8e08899d2cd74816e88ddfaa27e11eccc2d430de9966854"
+          },
+          {
+            "locator": "docs/ekole-orgo/03_FRAME_UNIVERSEL_ROLES_ET_MISSIONS.md",
+            "sha256": "e0196cccf2d8c219afe11af1208be8a7ce87c8f1c5514d91b11c5e2a87624da9"
+          }
+        ],
+        "adopted_contract": null
+      },
+      {
+        "capability_id": "kor.mobile-projection",
+        "archive": "Kor_Code_snapshot.zip",
+        "archive_sha256": "a37ddd035897aff22ea4fbcee7efbb08e2d5353fbe138941d0c08225be142eb7",
+        "evidence": [
+          {
+            "locator": "README.md",
+            "sha256": "e9f5d638665360c81a18385f550b9a5806588f1a2736f906fde351c92323761f"
+          }
+        ],
+        "adopted_contract": null
+      }
+    ],
+    "role_analogies": [
+      {
+        "local_role": "shelf-stocker",
+        "workflow_ref": "workflow:W044",
+        "source_role": "Shelf stocker",
+        "sha256": "5c273fe251deb87c0853451193d59eafd0fa9164fbe162253348347508089543",
+        "relationship": "exact focal workflow"
+      },
+      {
+        "local_role": "display-coordinator",
+        "workflow_ref": "workflow:W085",
+        "source_role": "Event coordinator",
+        "sha256": "76411b3fcf4feff8d1f4ae12c3eb35a913db9b730c67cce354ebebaf175a89ca",
+        "relationship": "location change and coordinated sign/reference update analogy; not exact retail mandate"
+      },
+      {
+        "local_role": "stockroom-clerk",
+        "workflow_ref": "workflow:W076",
+        "source_role": "Shipping and receiving clerk",
+        "sha256": "dbc2e942fa0fdab4b8ff7f1ffde82dc36ad4f5ae848e9f086662a0bbec08b92f",
+        "relationship": "scoped item/tag verification and location handoff analogy; not exact inventory mandate"
+      }
+    ]
+  },
+  "review_model_fixture": {
+    "scenario": "count-review",
+    "source_scenario": "correction",
+    "mapping_note": {
+      "review-count": "D04/M23 and M31 recount analogy",
+      "review-handoff": "D05/M42 adapted to pending inventory review, not native save"
+    },
+    "expected_pending_review": true,
+    "expected_location_save": false,
+    "native_effect": false
+  }
 }

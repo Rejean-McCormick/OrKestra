@@ -13,7 +13,9 @@
     "pattern:M17",
     "pattern:M26",
     "pattern:M23",
-    "pattern:M47"
+    "pattern:M47",
+    "workflow:W074",
+    "workflow:W096"
   ],
   "source_records": [],
   "models": [
@@ -52,14 +54,16 @@
           "id": "transit-dispatcher",
           "title": "Transit dispatcher",
           "workflow_refs": [
-            "workflow:W008"
+            "workflow:W008",
+            "workflow:W074"
           ]
         },
         {
           "id": "service-planner",
           "title": "Service planner",
           "workflow_refs": [
-            "workflow:W008"
+            "workflow:W008",
+            "workflow:W096"
           ]
         }
       ],
@@ -70,41 +74,48 @@
         "pattern:M17",
         "pattern:M26",
         "pattern:M23",
-        "pattern:M47"
+        "pattern:M47",
+        "workflow:W074",
+        "workflow:W096"
       ],
       "dossiers": [
         {
           "id": "intake",
-          "title": "Intake and context",
+          "title": "Private transfer observations",
           "classification": "fictional",
-          "scope": "Original scenario only",
-          "question": "A rider follows the step-free transfer route from bus 6. Bus 18 has left by the time the rider reaches its bay.",
+          "scope": "One participant and transfer only; keep contact and unrelated travel history private",
+          "question": "Which stop numbers, trips, off-bus time, lift wait and missed-bay time describe the same transfer?",
           "source_refs": [
-            "workflow:W008"
+            "workflow:W008",
+            "pattern:M17"
           ],
           "freshness": "not_applicable",
           "review_on": null
         },
         {
           "id": "review",
-          "title": "Exception evidence",
+          "title": "Current replacement notice and rider acknowledgement",
           "classification": "fictional",
-          "scope": "Affected checkpoint only",
-          "question": "The connecting bus changes bays — which reviewed evidence resolves this?",
+          "scope": "Dispatcher and rider within one transfer; stale or withdrawn notice never confirms boarding",
+          "question": "Is accessible space and step-free access confirmed? Can the rider reach the changed bay before departure? Missing confirmation is unavailable; conflicting revision is contradiction.",
           "source_refs": [
-            "workflow:W008"
+            "workflow:W008",
+            "pattern:M47",
+            "workflow:W074"
           ],
           "freshness": "not_applicable",
           "review_on": null
         },
         {
           "id": "revision",
-          "title": "Correction candidate",
+          "title": "Minimized planning comparison",
           "classification": "fictional",
-          "scope": "Separate correction scenario",
-          "question": "The alternate platform changes again; preserve earlier observations but hold the transfer card for a new review.",
+          "scope": "Service planner receives stop numbers, trip times and measured intervals only; no public or personal data",
+          "question": "How does scheduled allowance compare to time actually elapsed between the original two bays, excluding later wait and boarding?",
           "source_refs": [
-            "workflow:W008"
+            "workflow:W008",
+            "pattern:M23",
+            "workflow:W096"
           ],
           "freshness": "not_applicable",
           "review_on": null
@@ -115,17 +126,17 @@
           "id": "original",
           "title": "An empty bay at the interchange",
           "classification": "fictional_simulation",
-          "trigger": "Fictional source-pattern rehearsal: A rider follows the step-free transfer route from bus 6. Bus 18 has left by the time the rider reaches its bay.",
-          "outcome": "Expected fictional finish: The rider completes the next accessible connection and the planner receives the observed transfer time. Measurement: Compare the scheduled transfer allowance with the rider’s elapsed time between the two bays.",
+          "trigger": "Fictional: A rider follows the step-free transfer route from bus 6. Bus 18 has left by the time the rider reaches its bay.",
+          "outcome": "Expected fictional result: The rider completes the next accessible connection and the planner receives the observed transfer time. Measurement: Compare the scheduled transfer allowance with the rider’s elapsed time between the two bays.",
           "steps": [
             {
               "id": "step-01",
               "role": "public-transit-rider",
               "pattern_ref": "pattern:M40",
               "needs": [],
-              "action": "Fictional checkpoint: Report the two bus numbers and the arrival time at the empty bay.",
-              "proof": "Candidate evidence: Transfer report for routes 6 and 18",
-              "scope": "original-private-context"
+              "action": "Report the scoped route pair, stop numbers and arrival at the missed bay.",
+              "proof": "Scoped report and schedule reference",
+              "scope": "fiction-city-interchange"
             },
             {
               "id": "step-02",
@@ -134,9 +145,9 @@
               "needs": [
                 "step-01"
               ],
-              "action": "Fictional checkpoint: Confirm accessible space on the next service and send the rider the bay number.",
-              "proof": "Candidate evidence: Confirmed departure and boarding bay",
-              "scope": "original-private-context"
+              "action": "Record dispatcher confirmation of accessible space, step-free access and replacement departure/bay.",
+              "proof": "Initial versioned replacement notice",
+              "scope": "fiction-city-interchange"
             },
             {
               "id": "step-03",
@@ -145,9 +156,9 @@
               "needs": [
                 "step-01"
               ],
-              "action": "Fictional checkpoint: Record the time off bus 6, the lift wait and the time at the second bay.",
-              "proof": "Candidate evidence: Three observations for the same transfer",
-              "scope": "original-private-context"
+              "action": "Record off-bus time, lift wait and arrival at the original missed bay; preserve independently.",
+              "proof": "Scoped three observations tied to schedule",
+              "scope": "fiction-city-interchange"
             },
             {
               "id": "step-04",
@@ -156,9 +167,9 @@
               "needs": [
                 "step-02"
               ],
-              "action": "Fictional checkpoint: Check the bay against the notice and confirm boarding the replacement bus.",
-              "proof": "Candidate evidence: Rider’s boarding time and route number",
-              "scope": "original-private-context"
+              "action": "After current notice acknowledgement and reachable bay confirmation, record replacement boarding.",
+              "proof": "Current notice acknowledgement and boarding trip/bay/time",
+              "scope": "fiction-city-interchange"
             },
             {
               "id": "step-05",
@@ -168,9 +179,9 @@
                 "step-03",
                 "step-04"
               ],
-              "action": "Fictional checkpoint: Match the observed transfer and replacement boarding to the scheduled connection.",
-              "proof": "Candidate evidence: Planning note with allowed and observed minutes",
-              "scope": "original-private-context"
+              "action": "Compare scheduled allowance to actual original transfer duration; create minimized planning note.",
+              "proof": "Planning note with allowed, observed and difference minutes",
+              "scope": "fiction-city-interchange"
             }
           ],
           "interruption": {
@@ -183,19 +194,19 @@
         },
         {
           "id": "transfer",
-          "title": "Transfer to regional station rehearsal",
+          "title": "Campus shuttle: reachable bay change",
           "classification": "fictional_simulation",
-          "trigger": "A platform change affects an accessible transfer; reconcile the route card and signs.",
-          "outcome": "A reviewed local candidate addresses this trigger with an equivalent evidence route. Measurement: elapsed minutes from alternative report to reviewed candidate; original measure remains Compare the scheduled transfer allowance with the rider’s elapsed time between the two bays.",
+          "trigger": "Fictional: A rider transferring from campus service 3 to shuttle 41 misses the scheduled service after a long step-free concourse; the alternate departure changes to a nearby bay.",
+          "outcome": "Expected fictional result: The rider reaches the changed bay in time for the same replacement trip; the planner receives the original concourse transfer measurement, not the later wait. Measurement: Compare the scheduled transfer allowance with the rider’s elapsed time between the two bays.",
           "steps": [
             {
               "id": "step-01",
               "role": "public-transit-rider",
               "pattern_ref": "pattern:M40",
               "needs": [],
-              "action": "Apply the analogous checkpoint in regional station rehearsal: Report the two bus numbers and the arrival time at the empty bay.",
-              "proof": "Candidate evidence: Transfer report for routes 6 and 18",
-              "scope": "alternate-private-context"
+              "action": "Report the scoped route pair, stop numbers and arrival at the missed bay.",
+              "proof": "Scoped report and schedule reference",
+              "scope": "fiction-campus-shuttle"
             },
             {
               "id": "step-02",
@@ -204,9 +215,9 @@
               "needs": [
                 "step-01"
               ],
-              "action": "Apply the analogous checkpoint in regional station rehearsal: Confirm accessible space on the next service and send the rider the bay number.",
-              "proof": "Candidate evidence: Confirmed departure and boarding bay",
-              "scope": "alternate-private-context"
+              "action": "Record dispatcher confirmation of accessible space, step-free access and replacement departure/bay.",
+              "proof": "Initial versioned replacement notice",
+              "scope": "fiction-campus-shuttle"
             },
             {
               "id": "step-03",
@@ -215,9 +226,9 @@
               "needs": [
                 "step-01"
               ],
-              "action": "Apply the analogous checkpoint in regional station rehearsal: Record the time off bus 6, the lift wait and the time at the second bay.",
-              "proof": "Candidate evidence: Three observations for the same transfer",
-              "scope": "alternate-private-context"
+              "action": "Record off-bus time, lift wait and arrival at the original missed bay; preserve independently.",
+              "proof": "Scoped three observations tied to schedule",
+              "scope": "fiction-campus-shuttle"
             },
             {
               "id": "step-04",
@@ -226,9 +237,9 @@
               "needs": [
                 "step-02"
               ],
-              "action": "Apply the analogous checkpoint in regional station rehearsal: Check the bay against the notice and confirm boarding the replacement bus. Adapt the source item to the alternative trigger.",
-              "proof": "Candidate evidence: Rider’s boarding time and route number; explicit item and revision match required.",
-              "scope": "alternate-private-context"
+              "action": "After current notice acknowledgement and reachable bay confirmation, record replacement boarding.",
+              "proof": "Current notice acknowledgement and boarding trip/bay/time",
+              "scope": "fiction-campus-shuttle"
             },
             {
               "id": "step-05",
@@ -238,34 +249,34 @@
                 "step-03",
                 "step-04"
               ],
-              "action": "Apply the analogous checkpoint in regional station rehearsal: Match the observed transfer and replacement boarding to the scheduled connection.",
-              "proof": "Candidate evidence: Planning note with allowed and observed minutes",
-              "scope": "alternate-private-context"
+              "action": "Compare scheduled allowance to actual original transfer duration; create minimized planning note.",
+              "proof": "Planning note with allowed, observed and difference minutes",
+              "scope": "fiction-campus-shuttle"
             }
           ],
           "interruption": {
             "before": "step-04",
             "owner": "transit-dispatcher",
-            "condition": "The alternative record is not yet attributable to the correct item and revision. A platform change affects an accessible transfer; reconcile the route card and signs.",
-            "recovery": "Adapt the source exception review to the alternate item: If the rider cannot reach the new bay in time, confirm another departure together. Require a locally reviewed evidence reference, never an actual owner approval.",
-            "proof": "Alternate context review note identifying item, scope and version; Current bay notice acknowledged by the rider is the source analogy."
+            "condition": "Changed replacement bay; same trip reachable with reviewed notice",
+            "recovery": "Require current scoped accessible notice and rider acknowledgement; retain trip only when remaining time is sufficient.",
+            "proof": "Versioned notice plus scoped rider acknowledgement, then boarding evidence"
           }
         },
         {
           "id": "correction",
-          "title": "Correction and evidence withdrawal",
+          "title": "Evening feeder: withdrawn accessible-bay notice",
           "classification": "fictional_simulation",
-          "trigger": "The alternate platform changes again; preserve earlier observations but hold the transfer card for a new review.",
-          "outcome": "Affected candidate remains held until the revised evidence is verified. Unaffected completed checkpoints are retained. Measure: blocked decisions before/after review and time to revised evidence; source: Compare the scheduled transfer allowance with the rider’s elapsed time between the two bays.",
+          "trigger": "Fictional: After a late arrival on feeder 9, the rider misses route 27; the replacement bay notice is withdrawn because step-free access cannot be confirmed. A stale cached notice must not authorize boarding.",
+          "outcome": "Expected fictional result: The rider refuses the withdrawn notice, obtains a new accessible trip and acknowledges its current bay. Original measurements stay unchanged, despite the late inbound service. Measurement: Compare the scheduled transfer allowance with the rider’s elapsed time between the two bays.",
           "steps": [
             {
               "id": "step-01",
               "role": "public-transit-rider",
               "pattern_ref": "pattern:M40",
               "needs": [],
-              "action": "Re-review only the affected checkpoint: Report the two bus numbers and the arrival time at the empty bay.",
-              "proof": "Candidate evidence: Transfer report for routes 6 and 18",
-              "scope": "correction-private-context"
+              "action": "Report the scoped route pair, stop numbers and arrival at the missed bay.",
+              "proof": "Scoped report and schedule reference",
+              "scope": "fiction-evening-feeder"
             },
             {
               "id": "step-02",
@@ -274,9 +285,9 @@
               "needs": [
                 "step-01"
               ],
-              "action": "Re-review only the affected checkpoint: Confirm accessible space on the next service and send the rider the bay number.",
-              "proof": "Candidate evidence: Confirmed departure and boarding bay",
-              "scope": "correction-private-context"
+              "action": "Record dispatcher confirmation of accessible space, step-free access and replacement departure/bay.",
+              "proof": "Initial versioned replacement notice",
+              "scope": "fiction-evening-feeder"
             },
             {
               "id": "step-03",
@@ -285,9 +296,9 @@
               "needs": [
                 "step-01"
               ],
-              "action": "Re-review only the affected checkpoint: Record the time off bus 6, the lift wait and the time at the second bay.",
-              "proof": "Candidate evidence: Three observations for the same transfer",
-              "scope": "correction-private-context"
+              "action": "Record off-bus time, lift wait and arrival at the original missed bay; preserve independently.",
+              "proof": "Scoped three observations tied to schedule",
+              "scope": "fiction-evening-feeder"
             },
             {
               "id": "step-04",
@@ -296,9 +307,9 @@
               "needs": [
                 "step-02"
               ],
-              "action": "Re-review only the affected checkpoint: Check the bay against the notice and confirm boarding the replacement bus. Verify revised evidence before proposing the next action.",
-              "proof": "Candidate evidence: Rider’s boarding time and route number; explicit item and revision match required.",
-              "scope": "correction-private-context"
+              "action": "After current notice acknowledgement and reachable bay confirmation, record replacement boarding.",
+              "proof": "Current notice acknowledgement and boarding trip/bay/time",
+              "scope": "fiction-evening-feeder"
             },
             {
               "id": "step-05",
@@ -308,17 +319,17 @@
                 "step-03",
                 "step-04"
               ],
-              "action": "Re-review only the affected checkpoint: Match the observed transfer and replacement boarding to the scheduled connection.",
-              "proof": "Candidate evidence: Planning note with allowed and observed minutes",
-              "scope": "correction-private-context"
+              "action": "Compare scheduled allowance to actual original transfer duration; create minimized planning note.",
+              "proof": "Planning note with allowed, observed and difference minutes",
+              "scope": "fiction-evening-feeder"
             }
           ],
           "interruption": {
             "before": "step-04",
             "owner": "transit-dispatcher",
-            "condition": "The alternate platform changes again; preserve earlier observations but hold the transfer card for a new review.",
-            "recovery": "Do not use withdrawn or ambiguous material; preserve permitted history and seek a current, correctly scoped owner-review proposal. Source analogue: If the rider cannot reach the new bay in time, confirm another departure together.",
-            "proof": "Fictional replacement evidence token, source version and review note; original evidence type: Current bay notice acknowledged by the rider"
+            "condition": "Changed replacement bay; cached changed-bay notice withdrawn, accessibility unconfirmed",
+            "recovery": "Require current scoped accessible notice and rider acknowledgement; choose confirmed later trip; preserve original observations.",
+            "proof": "Versioned notice plus scoped rider acknowledgement, then boarding evidence"
           }
         }
       ]
@@ -346,7 +357,7 @@
     {
       "id": "review-context",
       "title": "Laboratory and separate review context",
-      "summary": "Independent local contexts with no native grant or shared private state.",
+      "summary": "Two independent instances; separate planner review context may receive a future owner-authorized minimized planning note receipt, not raw rider data.",
       "worlds": [
         {
           "key": "lab",
@@ -363,7 +374,7 @@
           "from": "review",
           "to": "lab",
           "type": "references",
-          "purpose": "Review may consume an owner-authorized publication receipt only; no private source access."
+          "purpose": "Future owner-authorized minimized planning-note receipt reference only; never contact details, travel history or cross-context access."
         }
       ],
       "parameters": [

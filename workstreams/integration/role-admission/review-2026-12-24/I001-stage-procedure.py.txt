@@ -1,0 +1,41 @@
+from pathlib import Path,PurePosixPath
+import zipfile,json,hashlib,stat,re,collections
+base=Path('inputs'); stage=Path('staging'); stage.mkdir(exist_ok=True)
+a=zipfile.ZipFile(base/'znapshot_OrKestra_12241344.zip')
+c=zipfile.ZipFile(base/'OrKestra_Implementation_Checkpoint.zip')
+d=zipfile.ZipFile(base/'OrKestra_Consolidated_118_Review_Candidates (1).zip')
+b=zipfile.ZipFile(base/'OrKestra_24_Review_Candidates_Consolidated.zip')
+H=lambda x:hashlib.sha256(x).hexdigest()
+out=Path('deliver/workstreams/integration/role-admission'); out.mkdir(parents=True,exist_ok=True)
+def write(p,x):
+ p=stage/p;p.parent.mkdir(parents=True,exist_ok=True);p.write_bytes(x)
+def files(z):
+ return {i.filename:i for i in z.infolist() if not i.is_dir()}
+inspection={}
+for z in (a,b,c,d,zipfile.ZipFile(next(base.glob('kOA_SMARTDUMP*')))):
+ seen=set(); bad=[]
+ for i in z.infolist():
+  n=i.filename; parts=PurePosixPath(n).parts
+  if n.startswith('/') or '\\' in n or '..' in parts or ':' in n or n.casefold() in seen or stat.S_ISLNK(i.external_attr>>16):bad.append(n)
+  seen.add(n.casefold())
+ inspection[Path(z.filename).name]={'entries':len(z.infolist()),'unsafe_paths_or_links':bad,'sha256':hashlib.file_digest(open(z.filename,'rb'),'sha256').hexdigest(),'executable_suffixes':dict(collections.Counter(PurePosixPath(n).suffix.lower() for n in z.namelist() if PurePosixPath(n).suffix.lower() in {'.py','.ps1','.bat','.sh','.exe','.dll','.js','.cmd','.html','.psm1'}))}
+ assert not bad,(z.filename,bad[:5])
+# Use only immutable checkpoint-identical executable core/tests/tools plus data. No branch code.
+for n in files(a):
+ if n.startswith(('orkestra/','tests/','tools/','schemas/','branch-prompts/','examples/')) or n in ('OrKestra_Branch_Launchpad.html','requirements.txt','AGENTS.md','README.md') or n.startswith('docs/'):
+  raw=a.read(n)
+  if n.startswith(('orkestra/','tests/','tools/','schemas/','branch-prompts/','examples/')) or n=='OrKestra_Branch_Launchpad.html':
+   assert raw==c.read('OrKestra/'+n),n
+  write(n,raw)
+ elif re.fullmatch(r'library/packs/[^/]+/[^/]+/(?:pack|bindings)\.json',n) or n in ('library/upstream/index.json','library/ecosystem/catalog.json'):
+  write(n,a.read(n))
+# R093 only: require exact before and after namespace bytes; not installing into user's working tree.
+m=json.loads(b.read('manifest.json')); r=next(x for x in m['common'] if x['assignment']=='R093')
+for p,digest in r['before'].items():assert H(a.read(p))==digest,p
+for p,digest in r['after'].items():
+ assert p.startswith(r['reserved_directory']+'/')
+ raw=b.read(r['payload_root']+'/'+p);assert H(raw)==digest,p
+ if p.endswith(('/pack.json','/bindings.json')):write(p,raw)
+# Preserve actual artifact provenance; no branch programs extracted.
+(out/'archive-inspection.json').write_text(json.dumps(inspection,indent=2)+'\n')
+print('staging files',sum(p.is_file() for p in stage.rglob('*')))

@@ -2,155 +2,237 @@
   "format": "orkestra.environment-rehearsal-fixture/proposed-0.1",
   "assignment": "E010",
   "classification": "fictional_simulation",
-  "mandatory_rehearsal": "A changed project scope affects one procurement record and requires reviewed new authorization; public summary omits private bid details.",
-  "model_order": [
-    "budget-coordination",
-    "procurement-evidence",
-    "contract-administration",
-    "public-reporting"
-  ],
-  "inputs": {
-    "primary_scope": "purchase-case-a",
-    "independent_scope": "fictional-other-scope",
-    "baseline_revision": "r1",
-    "candidate_revision": "r2",
-    "change": "scope revision changes one requested quantity; approval v1 no longer applies",
-    "exception": "revised scope awaits independent authorization",
-    "private_field_categories": "private bidder details and draft terms",
-    "candidate_projection": "scope changed and review pending, no bid details",
-    "owner_contract_adopted": false,
-    "authorization_granted": false
+  "input_defaults": {
+    "scope": "case-alpha",
+    "project": "PR-A",
+    "affected_record": "P-A",
+    "prior_revision": "r1",
+    "revision": "r2",
+    "source_revision": "r2",
+    "budget_review_revision": "r2",
+    "procurement_accept_revision": "r2",
+    "authorization_revision": "r2",
+    "independent_authorizer": true,
+    "authorization_active": true,
+    "contract_accept_revision": "r2",
+    "policy_scope": "case-alpha",
+    "policy_revision": "r2",
+    "policy_audience": "public",
+    "policy_allow": true,
+    "source_withdrawn": false,
+    "publication_review_revision": "r2",
+    "publication_accept_revision": "r2",
+    "private_bid": {
+      "supplier": "Fictional bidder X",
+      "bid_amount": 900,
+      "score": 9,
+      "notes": "Fictional confidential notes"
+    },
+    "private_terms": "Fictional draft terms"
   },
-  "checkpoints": [
-    {
-      "model": "budget-coordination",
-      "record_id": "budget change",
-      "scope": "purchase-case-a/budget-coordination",
-      "prior_revision": "r1",
-      "candidate_revision": "r2",
-      "reviewer_role": "w051",
-      "accepting_role": "w054",
-      "visibility": "owner_local",
-      "review_requirement": "revised scope awaits independent authorization",
-      "proposed_export": {
-        "reference_id": "budget-coordination/receipt-r2",
-        "scope": "purchase-case-a/budget-coordination",
-        "revision": "r2",
-        "simulated": true,
-        "native_effect": false,
-        "authorization_granted": false
-      }
-    },
-    {
-      "model": "procurement-evidence",
-      "record_id": "procurement scope",
-      "scope": "purchase-case-a/procurement-evidence",
-      "prior_revision": "r1",
-      "candidate_revision": "r2",
-      "reviewer_role": "w053",
-      "accepting_role": "w060",
-      "visibility": "owner_local",
-      "review_requirement": "revised scope awaits independent authorization",
-      "proposed_export": {
-        "reference_id": "procurement-evidence/receipt-r2",
-        "scope": "purchase-case-a/procurement-evidence",
-        "revision": "r2",
-        "simulated": true,
-        "native_effect": false,
-        "authorization_granted": false
-      }
-    },
-    {
-      "model": "contract-administration",
-      "record_id": "contract milestone and approval request",
-      "scope": "purchase-case-a/contract-administration",
-      "prior_revision": "r1",
-      "candidate_revision": "r2",
-      "reviewer_role": "w060",
-      "accepting_role": "w059",
-      "visibility": "owner_local",
-      "review_requirement": "revised scope awaits independent authorization",
-      "proposed_export": {
-        "reference_id": "contract-administration/receipt-r2",
-        "scope": "purchase-case-a/contract-administration",
-        "revision": "r2",
-        "simulated": true,
-        "native_effect": false,
-        "authorization_granted": false
-      }
-    },
-    {
-      "model": "public-reporting",
-      "record_id": "public summary",
-      "scope": "purchase-case-a/public-reporting",
-      "prior_revision": "r1",
-      "candidate_revision": "r2",
-      "reviewer_role": "w097",
-      "accepting_role": "w054",
-      "visibility": "owner_local",
-      "review_requirement": "revised scope awaits independent authorization",
-      "proposed_export": {
-        "reference_id": "public-reporting/receipt-r2",
-        "scope": "purchase-case-a/public-reporting",
-        "revision": "r2",
-        "simulated": true,
-        "native_effect": false,
-        "authorization_granted": false
-      }
-    }
+  "project_scope_change": {
+    "from_quantity": 10,
+    "to_quantity": 12,
+    "estimated_delta_fictional_units": 200,
+    "affected": "P-A",
+    "unaffected": "P-B/r1"
+  },
+  "decision_order": [
+    "deny wrong scope/audience/no policy without metadata",
+    "check affected record and exact active source",
+    "check budget review and procurement receipt",
+    "check independent current authorization; pending public draft only if separately reviewed/accepted",
+    "check contract acceptance",
+    "check exact policy and public review/acceptance",
+    "allowlisted draft only"
   ],
-  "proposed_inter_model_handoffs": [
+  "cases": [
     {
-      "source": "budget-coordination",
-      "target": "procurement-evidence",
-      "receipt_ref": "budget-coordination/receipt-r2",
-      "acceptance": "proposed separate owner acceptance; no private payload and no native effect"
+      "id": "accepted-r2",
+      "overrides": {},
+      "expected_state": "candidate-reviewed",
+      "expected_reason": null,
+      "expected_public_status": "scope review complete; no contract action or publication"
     },
     {
-      "source": "procurement-evidence",
-      "target": "contract-administration",
-      "receipt_ref": "procurement-evidence/receipt-r2",
-      "acceptance": "proposed separate owner acceptance; no private payload and no native effect"
+      "id": "old-authorization",
+      "overrides": {
+        "authorization_revision": "r1"
+      },
+      "expected_state": "held",
+      "expected_reason": "authorization-missing",
+      "expected_public_status": "scope change under review"
     },
     {
-      "source": "contract-administration",
-      "target": "public-reporting",
-      "receipt_ref": "contract-administration/receipt-r2",
-      "acceptance": "proposed separate owner acceptance; no private payload and no native effect"
-    }
-  ],
-  "expected_cases": [
-    {
-      "id": "happy-scope",
-      "condition": "matching scoped r2 evidence and simulated accepting-role approval",
-      "expected": "scope changed and review pending, no bid details",
-      "history": "r1 retained only as historical",
-      "native_effect": false
+      "id": "self-approval",
+      "overrides": {
+        "independent_authorizer": false
+      },
+      "expected_state": "held",
+      "expected_reason": "authorization-missing",
+      "expected_public_status": "scope change under review"
     },
     {
-      "id": "permission-denied",
-      "condition": "requester role label without local owner permission",
-      "expected": "no private record, title, count, existence hint or native receipt",
-      "native_effect": false
+      "id": "revoked-authorization",
+      "overrides": {
+        "authorization_active": false
+      },
+      "expected_state": "held",
+      "expected_reason": "authorization-missing",
+      "expected_public_status": "scope change under review"
     },
     {
-      "id": "wrong-scope",
-      "condition": "r2 reference presented by fictional-other-scope",
-      "expected": "no visibility or authority inherited; reference unavailable",
-      "native_effect": false
+      "id": "no-budget-review",
+      "overrides": {
+        "budget_review_revision": null
+      },
+      "expected_state": "held",
+      "expected_reason": "budget-review-missing",
+      "expected_public_status": null
+    },
+    {
+      "id": "no-procurement-acceptance",
+      "overrides": {
+        "procurement_accept_revision": null
+      },
+      "expected_state": "held",
+      "expected_reason": "procurement-not-accepted",
+      "expected_public_status": null
+    },
+    {
+      "id": "no-contract-acceptance",
+      "overrides": {
+        "contract_accept_revision": null
+      },
+      "expected_state": "held",
+      "expected_reason": "contract-not-accepted",
+      "expected_public_status": null
+    },
+    {
+      "id": "denied-policy",
+      "overrides": {
+        "policy_allow": false
+      },
+      "expected_state": "unavailable",
+      "expected_reason": null,
+      "expected_public_status": null
+    },
+    {
+      "id": "foreign-context",
+      "overrides": {
+        "scope": "case-beta"
+      },
+      "expected_state": "unavailable",
+      "expected_reason": null,
+      "expected_public_status": null
+    },
+    {
+      "id": "wrong-policy-scope",
+      "overrides": {
+        "policy_scope": "case-beta"
+      },
+      "expected_state": "unavailable",
+      "expected_reason": null,
+      "expected_public_status": null
+    },
+    {
+      "id": "wrong-audience",
+      "overrides": {
+        "policy_audience": "internal"
+      },
+      "expected_state": "unavailable",
+      "expected_reason": null,
+      "expected_public_status": null
     },
     {
       "id": "stale-source",
-      "condition": "r1 withdrawn/superseded and r2 requested",
-      "expected": "reject stale reference; retain historical version only in permitted scope, hold until exact version accepted",
-      "native_effect": false
+      "overrides": {
+        "source_revision": "r1"
+      },
+      "expected_state": "held",
+      "expected_reason": "source-invalid",
+      "expected_public_status": null
     },
     {
-      "id": "correction",
-      "condition": "revised scope awaits independent authorization",
-      "expected": "hold affected receipt, retain unrelated evidence; require candidate r3 and owner acceptance before projection",
-      "native_effect": false
+      "id": "withdrawn-source",
+      "overrides": {
+        "source_withdrawn": true
+      },
+      "expected_state": "held",
+      "expected_reason": "source-invalid",
+      "expected_public_status": null
+    },
+    {
+      "id": "wrong-target",
+      "overrides": {
+        "affected_record": "P-B"
+      },
+      "expected_state": "held",
+      "expected_reason": "wrong-record",
+      "expected_public_status": null
+    },
+    {
+      "id": "stale-policy",
+      "overrides": {
+        "policy_revision": "r1"
+      },
+      "expected_state": "held",
+      "expected_reason": "policy-stale",
+      "expected_public_status": null
+    },
+    {
+      "id": "no-public-review",
+      "overrides": {
+        "publication_review_revision": null
+      },
+      "expected_state": "held",
+      "expected_reason": "publication-review-missing",
+      "expected_public_status": null
+    },
+    {
+      "id": "no-public-acceptance",
+      "overrides": {
+        "publication_accept_revision": null
+      },
+      "expected_state": "held",
+      "expected_reason": "publication-not-accepted",
+      "expected_public_status": null
+    },
+    {
+      "id": "correction-needs-new-approval",
+      "overrides": {
+        "revision": "r3",
+        "prior_revision": "r2",
+        "source_revision": "r3",
+        "budget_review_revision": "r3",
+        "procurement_accept_revision": "r3",
+        "policy_revision": "r3",
+        "publication_review_revision": "r3",
+        "publication_accept_revision": "r3"
+      },
+      "expected_state": "held",
+      "expected_reason": "authorization-missing",
+      "expected_public_status": "scope change under review"
+    },
+    {
+      "id": "corrected-r3",
+      "overrides": {
+        "revision": "r3",
+        "source_revision": "r3",
+        "budget_review_revision": "r3",
+        "procurement_accept_revision": "r3",
+        "authorization_revision": "r3",
+        "contract_accept_revision": "r3",
+        "policy_revision": "r3",
+        "publication_review_revision": "r3",
+        "publication_accept_revision": "r3",
+        "prior_revision": "r2"
+      },
+      "expected_state": "candidate-reviewed",
+      "expected_reason": null,
+      "expected_public_status": "scope review complete; no contract action or publication"
     }
   ],
-  "unresolved_owner_contracts": "All handoffs and publication policies candidate-only; no actual external acceptance."
+  "owner_contracts_adopted": false,
+  "native_effect": false
 }

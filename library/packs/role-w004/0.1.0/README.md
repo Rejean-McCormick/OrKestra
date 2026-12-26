@@ -1,54 +1,88 @@
-# W004: A kitchen drawer that sticks
+# R004 — Tenant: A kitchen drawer that sticks
 
-**Assignment R004 | role-w004@0.1.0 | Candidate design only**
+**role-w004@0.1.0 · revised candidate design only.** A bounded multi-actor repair coordination and evidence-review laboratory, not a property management service, contractor mandate, access-control system, or repair manual. All units, items, appointments, notes, entry placeholders and confirmations are fictional. No real repair action or access instruction is provided.
 
-## Capability and roles
-The tenant can repeat the everyday movement that exposed the problem. The role lab supports a bounded collaboration, not a native World per role. All participants are fictional. Each actor proposes or supplies checkpoint evidence; any real approval belongs to the designated owner.
+## Role and work boundaries
 
-- **Tenant** (tenant): checkpoint proposals: Identify the drawer with the cutlery tray and offer a time to meet in person.; Confirm the time and agree to meet the worker at the lobby desk.; Try the same drawer with the tray in place and accept the work if it moves freely.. Receives prerequisite evidence for D03, D05. Source references: workflow:W004. No role title confers owner permissions.
-- **Building coordinator** (building-coordinator): checkpoint proposals: Reserve a Thursday appointment with the assigned worker.. Receives prerequisite evidence for D02. Source references: workflow:W004. No role title confers owner permissions.
-- **Repair worker** (repair-worker): checkpoint proposals: Record the completed work and the result of opening the drawer fully.. Receives prerequisite evidence for D04. Source references: workflow:W004. No role title confers owner permissions.
+| Role | Sees / receives | Owns or proposes in the exercise | Handoff and acceptance | Source basis |
+|---|---|---|---|---|
+| Tenant | Own original ticket, agreed visit and work-note candidate for the relevant item | Identify item and meeting window; acknowledge appointment; confirm ordinary full movement with normal insert in place, or refuse until current evidence | Coordinator receives private appointment request; worker receives scoped item/meeting details; tenant confirms on original ticket only | W004 exact focal role D01/D03/D05 |
+| Building coordinator | Scoped repair request and private meeting window, authorized assignment context | Propose visit booking for assigned worker; keep meeting details in private ticket | Tenant acknowledges visit; assigned worker receives appropriate work scope; owner retains booking and authorization | W004 exact collaborating actor D02; W069 Building superintendent is a related focal-role analogy, not an equivalence |
+| Repair worker | Assigned item, scoped appointment, private meeting acknowledgement and applicable work order | Submit observation; if wrong item/version, revisit with tenant and append corrected note linked to original ticket | Coordinator/owner receives permitted work evidence; tenant independently checks the same item before fictional acceptance | W004 exact collaborating actor D04/M04; W066 Carpenter analogous focal role, not the same mandate or repair qualification |
 
-## Source-to-local coverage
-Native references identify the source graph, not native operations implemented here. Checkpoint labels and proof descriptions refer to the source pattern only.
+Functional roles do not establish lawful access, real tenancy, professional qualification, legal acceptance or rights; native owner must resolve the actual participant and scoped authorization.
 
-| Decision | Pattern | Actor | Local step | Guard review | Source prerequisites |
-|---|---|---|---|---|---|
-| D01 | M01 | Tenant | step-01 | False; normal fixture evidence still required | none |
-| D02 | M10 | Building coordinator | step-02 | False; normal fixture evidence still required | D01 |
-| D03 | M26 | Tenant | step-03 | Requires fictional review evidence; not permission | D02 |
-| D04 | M22 | Repair worker | step-04 | False; normal fixture evidence still required | D03 |
-| D05 | M36 | Tenant | step-05 | Requires fictional review evidence; not permission | D04 |
+## Source-to-local decision coverage
 
-Original exception before D05 (step-05), pattern M04, owner Repair worker: The work note names the pantry drawer. Recovery: Revisit the cutlery drawer with the tenant and submit a corrected work note. Proof: Correct drawer identified on both records.
+Verified source: kOA-Workflow_Code_snapshot.zip / data/roles/W004.json. See REVIEW for source hashes and scope. D IDs are upstream references, not local operations.
 
-Source success measure: **Count visits between the first appointment and the tenant’s successful drawer check.** No numeric result is asserted from simulation.
+| Decision | Pattern | Actor | Local checkpoint / concrete proof | Guard / prerequisites |
+|---|---|---|---|---|
+| D01 | M01 | Tenant | step-01: original ticket, exact item, visit window and private meeting context | false; none |
+| D02 | M10 | Building coordinator | step-02: assigned worker booking correlated to original ticket/version and first appointment | false; D01 |
+| D03 | M26 | Tenant | step-03: in-person lobby meeting acknowledged on same booking | true; D02 |
+| D04 | M22 | Repair worker | step-04: submitted original note with item, movement result and attended visit reference | false; D03; submission alone is not item match or closure |
+| D05 | M36 | Tenant | step-05: corrected note, original ticket, normal-condition check and fictional confirmation | true; D04 plus explicit recovery |
 
-## Rehearsal matrix
+Original M04 interruption before D05: the work note names the pantry drawer. Compare the note with the tenant ticket; revisit the cutlery drawer with the tenant, then submit a corrected work note. Both records must identify the correct drawer. The fixture preserves D04 as **disputed historical submission**, not accepted evidence; D01–D03 stand. Recovery must identify the same original ticket and current ticket revision, cite the earlier record, name the correct item, verify a distinct attended joint revisit, retain the original note and await the tenant's own confirmation. The original source graph is linear; there is no independent parallel decision branch to invent. Missing or invalid D04 leaves completed booking and meeting acknowledgement unchanged.
 
-| Scenario | Trigger | Expected checkpoint result |
-|---|---|---|
-| Original | The cutlery drawer sticks halfway out. The tenant can meet a repair worker on Thursday evening. | The tenant opens and closes the drawer through its full travel and confirms the repair on the original ticket. |
-| Alternative context | A repaired cupboard hinge is recorded against the wrong unit room; verify the correct item before closing. | Evidence reviewed specifically for the alternate organization, not inherited from the original. |
-| Correction/refusal | A reopened ticket references an older photograph; keep closure blocked until unit-room pairing is reviewed. | Hold the affected route, keep independent evidence, require revised source version and scoped recovery before local completion. |
+## Scenario matrix
 
-`replay.json` contains explicit fictional per-step evidence tokens and scope/version checks, interruption, retained/checkpoint-blocking expectations and final expected state. The alternative context replaces the subject but uses the same source graph as a pattern analogy, not a new verified workflow. The correction case uses explicit missing or withdrawn evidence; the original source exception is not silently discarded.
+| Scenario | Context | Distinct interruption and recovery | Fictional visit count |
+|---|---|---|---:|
+| original | Apartment building; cutlery drawer sticks halfway out; Thursday lobby meeting | Pantry drawer mistakenly named in note; jointly revisit cutlery drawer and submit corrected note; tenant checks with tray in place | 2 |
+| transfer | Community craft cooperative; shared supply drawer does not close; host-desk meeting | First booking cancelled, later attended note identifies display drawer instead of supply drawer; correct shared asset match and check with supply insert | 2 |
+| correction | Housing cooperative; hall linen drawer and current ticket revision 2 | Correct item but stale ticket revision 1; tenant refuses closure at second visit; third joint revisit with current note/version, then check with organizer | 3 |
 
-To inspect native-source examples, authorized developers may open the supplied kOA-Workflow source's standalone Workflow Studio, select 100 roles, then W004, Brief and Rehearse the interruption. That native exercise is not executed here, and this pack offers no adapter. To check this pack locally: `python library/packs/role-w004/0.1.0/check_replay.py`, then `python -m orkestra preview library/packs/role-w004/0.1.0/composition.json` and `python -m orkestra assembly library/packs/role-w004/0.1.0/assembly.json`.
+Variants are distinct fictional analogies; cooperative occupant, host coordinator and worker are role proposals, not verified additional native roles. Refusal is explicit in the third fixture. Unavailable proof (missing work note) is not the same as contrary evidence (wrong item or revision).
+
+**Source success measure:** Count visits between the first appointment and the tenant’s successful drawer check.
+
+This lab interprets the window inclusively from the first scheduled appointment to the fictional successful check, counting distinct attended encounters only. Cancelled appointments, duplicate records, note edits, and after-check visits do not count. Duplicate fixture visit IDs or sequences are rejected instead of inflating the measure. The final count is withheld until the corrected note and tenant check both match. Counts are invented examples, not operational performance.
+
+## Rehearsal
+
+From repository root:
+
+```sh
+python library/packs/role-w004/0.1.0/check_replay.py
+python -m orkestra preview library/packs/role-w004/0.1.0/composition.json
+python -m orkestra assembly library/packs/role-w004/0.1.0/assembly.json
+```
+
+Inspect replay.json: each case has explicit initial state, source mapping, private ticket/booking/acknowledgement, visit history, disputed note, correction and expected results. Compare pre-recovery completed D01–D04 historical records and blocked D05 with the recovered result. The checker validates exact item and ticket revision, original note link, joint visit and refusal, guard and actor, and stable evidence scope. It does not perform a repair, operate a booking calendar, authenticate evidence or close a real ticket.
+
+Authorized reviewers may inspect the actual kOA-Workflow-Studio.html in the supplied owner snapshot: choose 100 roles, search W004, open Brief and rehearse the interruption. The source docs/contract.md distinguishes authorship and decision checkpoints from operational rights or mandates. No native replay or connector executed.
 
 ## Model and recipe matrix
-| Model | Recipe | World keys | Boundary |
-|---|---|---|---|
-| capability | focused | lab (default) | Multi-actor local work context |
-| capability | review-context | lab (default), review | Independent contexts using the same reusable model; candidate reference to authorized publication receipt only. |
 
-All recipes carry organization, territory and language parameters. The second assembly fixture reuses the model in an independent fictional organization. No cross-Universe read, permission inheritance, native import or actual publication is proposed. A useful future combination is a reviewed role pack for an exact collaborating workflow (where reference matches); such reuse remains proposed.
+| Model | Recipe | Boundary |
+|---|---|---|
+| capability (tenant + building coordinator + repair worker) | focused | One bounded private-service lab |
+| capability (reused design) | review-context | Local work context and independent review model instance; only future authorized minimal receipt reference, never private access details or direct data transfer |
 
-## Privacy and scope
-Source-specific boundary: **Arrange a meeting through the private ticket. Keep door codes and entry instructions out of the repair log.** The only data projected by the local checker is a fictional case reference and review state; all domain details remain private fixture evidence. The named allowed projection is a demonstration, not real authority to publish. Real editions must map permitted fields to owner policy and review before a publication receipt; no source permission is inferred from roles or translated labels.
+Both recipes specify default lab, organization, territory and language. The isolated assembly request selects focused for rental-building and review-context for cooperative-workroom. A possible real boundary is the property/service organization's work context, distinct units/tenants and review permission scopes under owner policy. Do not create a native World for each tenant merely because an individual role is focal. Candidate integration with starter-personal, starter-civic, R069/W069 building superintendent, R066/W066 carpenter and later housing environment compositions is a proposal, not a declared dependency or permission grant. No cross-Universe native edge.
 
-## Owner references and reuse
-Kontexte frame `reparer-pour-un-autre` is an existing frame ID in the catalogue's pinned index. Candidate analogy only, not a mission created or adopted by the owner.
-Selected bindings: koa-workflow.role-rehearsal; kontexte.mission-frames; konnaxion.civic-context. The domain handoff is required for owner-native use but remains unresolved; references never imply grants. Source evidence dates are capture dates, not live status. Omitted alternatives: KeyFlow (keyflow.parameter-forms): no direct dependency required for local rehearsal; owner contract unresolved.; Mediatheque (mediatheque.evidence-custody): no direct dependency required for local rehearsal; owner contract unresolved..
+## Privacy and projection
 
-See REVIEW.md for exact source pins, tests, and qualification gaps.
+| Boundary | Candidate permitted content | Excluded |
+|---|---|---|
+| Private original ticket / assigned meeting | item, symptom, private visit window, meeting point, ticket and booking references | never forwarded wholesale to repair log or shared view |
+| Owner-scoped repair log candidate | item_ref, record_revision, movement_checked, result, work_summary, record_state (disputed-historical or corrected-candidate) | all door codes, entry instructions, meeting point, appointment window, unit/person identifiers, private ticket/booking identifiers, tenant check |
+| Tenant check | exact original ticket/version, correct item, corrected note link, normal condition, full movement result and confirmation | not public, does not authorize access or native closure |
+| Public | none | no release or publication |
+
+A fictional door-code string is explicitly not a code; an entry placeholder is intentionally non-actionable. The checker creates repair-log records by allowlist, never copies private fields, and tests injected private-field leakage. It detects structural field leakage in these fixed fixtures, not arbitrary sensitive text classification. Item aliases and summaries in the supplied exercise are fictional and generic. Real tenant consent, owner-local scoped access, entry process, retention, rights and publication policy require independent owner approval. Native release authorization is always false.
+
+## Owner reference rationale
+
+| Owner | Need/mode | Reason and limit |
+|---|---|---|
+| kOA-Workflow | required reference | verified W004/M graph; no replacement Studio |
+| Kontexte | optional reference | existing reparer-pour-un-autre repair-for-another frame, analogy only |
+| Orgo | required native handoff proposal | appointment/Case/Task/work-note and correction operational authority; native contract, admission and scoped grants missing |
+| KeyFlow | optional reference | declarative form design for private appointment fields and minimal repair note; existing local preview is not an adopted form bridge |
+
+The checkpoint's Konnaxion civic handoff was replaced with Orgo's operational work owner: a private repair appointment and check do not require a finalized civic action. A civic surface could be proposed separately if an owner adopts it. Mediatheque not selected because no external source ingestion or owner-accepted media receipt is required. Kor's source place labels are narrative projection references; no mobile adapter or automatic access needed for this lab. No DaaT connection, IK profile, live activation or actual form service. Catalogue and source snapshots are partial, not owner authorization.
+
+See REVIEW and validation-evidence.json.

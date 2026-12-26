@@ -8,6 +8,10 @@
   "upstream_sha256": "b5185c6e79050a05210c9f7508c788d7708b186d7a8decb2b765a561a3228a8f",
   "source_refs": [
     "workflow:W027",
+    "workflow:W036",
+    "workflow:W076",
+    "workflow:W058",
+    "workflow:W007",
     "pattern:M01",
     "pattern:M38",
     "pattern:M23",
@@ -21,17 +25,22 @@
     {
       "id": "capability",
       "title": "Pharmacist capability: Two pickup alerts for one collection",
-      "summary": "Candidate local rehearsal boundary. The pharmacist can link a customer’s concern to the actual pickup record before changing a notification. This exercise concerns notification records only. Keep product names and personal details out of the reminder log.",
+      "summary": "Fictional notification-record review correlating collection receipt and event, individual repeated-alert suppression, unchanged unrelated notifications, exact private clarification and bounded post-correction alert count. No product, patient, medication, clinical or delivery-engine data.",
       "facets": {
         "spheres": [
           "institutional",
+          "professional",
           "personal"
         ],
         "scales": [
-          "team"
+          "individual",
+          "team",
+          "organization"
         ],
         "domains": [
-          "health-support-administration"
+          "administrative-collection",
+          "notification-reconciliation",
+          "privacy"
         ],
         "capabilities": [
           "coordinate",
@@ -52,26 +61,34 @@
           "id": "counter-clerk",
           "title": "Counter clerk",
           "workflow_refs": [
-            "workflow:W027"
+            "workflow:W027",
+            "workflow:W036",
+            "workflow:W076"
           ]
         },
         {
           "id": "notification-coordinator",
           "title": "Notification coordinator",
           "workflow_refs": [
-            "workflow:W027"
+            "workflow:W027",
+            "workflow:W058"
           ]
         },
         {
           "id": "customer",
           "title": "Customer",
           "workflow_refs": [
-            "workflow:W027"
+            "workflow:W027",
+            "workflow:W007"
           ]
         }
       ],
       "source_refs": [
         "workflow:W027",
+        "workflow:W036",
+        "workflow:W076",
+        "workflow:W058",
+        "workflow:W007",
         "pattern:M01",
         "pattern:M38",
         "pattern:M23",
@@ -83,10 +100,10 @@
       "dossiers": [
         {
           "id": "intake",
-          "title": "Intake and context",
+          "title": "Overbroad batch selection",
           "classification": "fictional",
-          "scope": "Original scenario only",
-          "question": "A customer shows two pickup alerts for one collection already signed out at the pharmacy counter.",
+          "scope": "fiction-pharmacy-a",
+          "question": "Which alert is the repeat, and how do original receipt and unrelated alert remain unchanged?",
           "source_refs": [
             "workflow:W027"
           ],
@@ -95,10 +112,10 @@
         },
         {
           "id": "review",
-          "title": "Exception evidence",
+          "title": "Absent delivery-event correlation",
           "classification": "fictional",
-          "scope": "Affected checkpoint only",
-          "question": "Another collection shares the reminder batch — which reviewed evidence resolves this?",
+          "scope": "fiction-library-b",
+          "question": "Which exact alert link is missing, and what independent counter evidence remains valid?",
           "source_refs": [
             "workflow:W027"
           ],
@@ -107,10 +124,10 @@
         },
         {
           "id": "revision",
-          "title": "Correction candidate",
+          "title": "Stale queue revision",
           "classification": "fictional",
-          "scope": "Separate correction scenario",
-          "question": "A reminder bundle contains an unrelated collection; suspend the affected bundle and preserve the other receipt.",
+          "scope": "fiction-pharmacy-c",
+          "question": "Which queue revision supersedes the old match, and what targeted preview is valid before suppression?",
           "source_refs": [
             "workflow:W027"
           ],
@@ -123,17 +140,17 @@
           "id": "original",
           "title": "Two pickup alerts for one collection",
           "classification": "fictional_simulation",
-          "trigger": "Fictional source-pattern rehearsal: A customer shows two pickup alerts for one collection already signed out at the pharmacy counter.",
-          "outcome": "Expected fictional finish: The customer receives one clarification. The duplicate reminder is suppressed and the original collection receipt remains available. Measurement: Count additional alerts for the same collection after the reminder queue is corrected.",
+          "trigger": "Fictional customer shows two pickup alert references for completed collection P83.",
+          "outcome": "Only P83 repeated alert is suppressed; unrelated P84 remains unchanged, original P83 receipt preserved, one private clarification acknowledged and zero additional P83 alerts in observation window. Source measure: Count additional alerts for the same collection after the reminder queue is corrected.",
           "steps": [
             {
               "id": "step-01",
               "role": "pharmacist",
               "pattern_ref": "pattern:M01",
               "needs": [],
-              "action": "Fictional checkpoint: Ask for the two alert references and the collection receipt number.",
-              "proof": "Candidate evidence: Review ticket containing two alerts and receipt P83",
-              "scope": "original-private-context"
+              "action": "Document exact two alert references and scoped collection receipt number only.",
+              "proof": "Fictional raw-byte-pinned artifact: fixtures/original-review-ticket.json.",
+              "scope": "fiction-pharmacy-a"
             },
             {
               "id": "step-02",
@@ -142,9 +159,9 @@
               "needs": [
                 "step-01"
               ],
-              "action": "Fictional checkpoint: Trace P83 to the completed counter entry and record its time.",
-              "proof": "Candidate evidence: One dated collection with a receipt reference",
-              "scope": "original-private-context"
+              "action": "Trace receipt to one fictional completed counter record and date; no product or personal data.",
+              "proof": "Fictional raw-byte-pinned artifact: fixtures/original-counter-trace.json.",
+              "scope": "fiction-pharmacy-a"
             },
             {
               "id": "step-03",
@@ -153,9 +170,9 @@
               "needs": [
                 "step-01"
               ],
-              "action": "Fictional checkpoint: Match both alert identifiers to the queue entries and their original event.",
-              "proof": "Candidate evidence: Two alert identifiers linked to the same event",
-              "scope": "original-private-context"
+              "action": "Match both exact alert IDs to current queue entries and same original event. Preserve independent counter proof.",
+              "proof": "Fictional raw-byte-pinned artifact: fixtures/original-match-current.json.",
+              "scope": "fiction-pharmacy-a"
             },
             {
               "id": "step-04",
@@ -165,9 +182,9 @@
                 "step-02",
                 "step-03"
               ],
-              "action": "Fictional checkpoint: Check the event against P83 and suppress only the repeat reminder for that collection.",
-              "proof": "Candidate evidence: Duplicate stopped and original receipt retained",
-              "scope": "original-private-context"
+              "action": "Check event against counter receipt and individual preview; suppress only repeated alert in fictional revised snapshot, preserve other records and receipt.",
+              "proof": "Fictional raw-byte-pinned artifact: fixtures/original-suppression-receipt.json.",
+              "scope": "fiction-pharmacy-a"
             },
             {
               "id": "step-05",
@@ -176,9 +193,9 @@
               "needs": [
                 "step-04"
               ],
-              "action": "Fictional checkpoint: Explain why two notices appeared and ask whether the message resolves the concern.",
-              "proof": "Candidate evidence: One private clarification citing the collection receipt",
-              "scope": "original-private-context"
+              "action": "Record one private synthetic clarification citing exact original receipt and suppression; no actual communication.",
+              "proof": "Fictional raw-byte-pinned artifact: fixtures/original-private-clarification.json.",
+              "scope": "fiction-pharmacy-a"
             },
             {
               "id": "step-06",
@@ -187,34 +204,34 @@
               "needs": [
                 "step-05"
               ],
-              "action": "Fictional checkpoint: Confirm receipt of the clarification and flag any further duplicate alert.",
-              "proof": "Candidate evidence: Customer acknowledgement with no repeat alert outstanding",
-              "scope": "original-private-context"
+              "action": "Verify exact customer acknowledgment and count additional same-collection alert deliveries during bounded post-correction observation.",
+              "proof": "Fictional raw-byte-pinned artifact: fixtures/original-acknowledgment.json.",
+              "scope": "fiction-pharmacy-a"
             }
           ],
           "interruption": {
             "before": "step-04",
             "owner": "notification-coordinator",
-            "condition": "Another collection shares the reminder batch",
-            "recovery": "Remove the batch selection and rebuild the hold from the individual alert ID.",
-            "proof": "Only the repeated alert for P83 is selected"
+            "condition": "Proposed hold previews the full reminder batch, including unrelated P84.",
+            "recovery": "Remove batch selection and rebuild individual hold from exact repeated alert ID and current queue. Retain D01–D03.",
+            "proof": "Exact recovery artifact fixtures/original-preview-current.json; retained independent proofs step-01, step-02, step-03."
           }
         },
         {
-          "id": "transfer",
-          "title": "Transfer to fictional collection counter",
+          "id": "alternative-context",
+          "title": "Library collection desk: incomplete delivery-log correlation",
           "classification": "fictional_simulation",
-          "trigger": "One anonymous parcel collection generates two reminders; reconcile administrative notifications only.",
-          "outcome": "A reviewed local candidate addresses this trigger with an equivalent evidence route. Measurement: elapsed minutes from alternative report to reviewed candidate; original measure remains Count additional alerts for the same collection after the reminder queue is corrected.",
+          "trigger": "A fictional library collection desk receives two reminders after one completed collection, but the first delivery-log export omits the repeat’s event link.",
+          "outcome": "Counter receipt remains verified; the missing queue link is recovered from a complete fictional export, only repeated L17 alert is stopped, L18 unaffected. One clarification acknowledged, zero additional L17 alerts. Source measure: Count additional alerts for the same collection after the reminder queue is corrected.",
           "steps": [
             {
               "id": "step-01",
               "role": "pharmacist",
               "pattern_ref": "pattern:M01",
               "needs": [],
-              "action": "Apply the analogous checkpoint in fictional collection counter: Ask for the two alert references and the collection receipt number.",
-              "proof": "Candidate evidence: Review ticket containing two alerts and receipt P83",
-              "scope": "alternate-private-context"
+              "action": "Document exact two alert references and scoped collection receipt number only.",
+              "proof": "Fictional raw-byte-pinned artifact: fixtures/alternative-context-review-ticket.json.",
+              "scope": "fiction-library-b"
             },
             {
               "id": "step-02",
@@ -223,9 +240,9 @@
               "needs": [
                 "step-01"
               ],
-              "action": "Apply the analogous checkpoint in fictional collection counter: Trace P83 to the completed counter entry and record its time.",
-              "proof": "Candidate evidence: One dated collection with a receipt reference",
-              "scope": "alternate-private-context"
+              "action": "Trace receipt to one fictional completed counter record and date; no product or personal data.",
+              "proof": "Fictional raw-byte-pinned artifact: fixtures/alternative-context-counter-trace.json.",
+              "scope": "fiction-library-b"
             },
             {
               "id": "step-03",
@@ -234,9 +251,9 @@
               "needs": [
                 "step-01"
               ],
-              "action": "Apply the analogous checkpoint in fictional collection counter: Match both alert identifiers to the queue entries and their original event.",
-              "proof": "Candidate evidence: Two alert identifiers linked to the same event",
-              "scope": "alternate-private-context"
+              "action": "Match both exact alert IDs to current queue entries and same original event. Preserve independent counter proof.",
+              "proof": "Fictional raw-byte-pinned artifact: fixtures/alternative-context-match-current.json.",
+              "scope": "fiction-library-b"
             },
             {
               "id": "step-04",
@@ -246,9 +263,9 @@
                 "step-02",
                 "step-03"
               ],
-              "action": "Apply the analogous checkpoint in fictional collection counter: Check the event against P83 and suppress only the repeat reminder for that collection. Adapt the source item to the alternative trigger.",
-              "proof": "Candidate evidence: Duplicate stopped and original receipt retained; explicit item and revision match required.",
-              "scope": "alternate-private-context"
+              "action": "Check event against counter receipt and individual preview; suppress only repeated alert in fictional revised snapshot, preserve other records and receipt.",
+              "proof": "Fictional raw-byte-pinned artifact: fixtures/alternative-context-suppression-receipt.json.",
+              "scope": "fiction-library-b"
             },
             {
               "id": "step-05",
@@ -257,9 +274,9 @@
               "needs": [
                 "step-04"
               ],
-              "action": "Apply the analogous checkpoint in fictional collection counter: Explain why two notices appeared and ask whether the message resolves the concern.",
-              "proof": "Candidate evidence: One private clarification citing the collection receipt",
-              "scope": "alternate-private-context"
+              "action": "Record one private synthetic clarification citing exact original receipt and suppression; no actual communication.",
+              "proof": "Fictional raw-byte-pinned artifact: fixtures/alternative-context-private-clarification.json.",
+              "scope": "fiction-library-b"
             },
             {
               "id": "step-06",
@@ -268,34 +285,34 @@
               "needs": [
                 "step-05"
               ],
-              "action": "Apply the analogous checkpoint in fictional collection counter: Confirm receipt of the clarification and flag any further duplicate alert.",
-              "proof": "Candidate evidence: Customer acknowledgement with no repeat alert outstanding",
-              "scope": "alternate-private-context"
+              "action": "Verify exact customer acknowledgment and count additional same-collection alert deliveries during bounded post-correction observation.",
+              "proof": "Fictional raw-byte-pinned artifact: fixtures/alternative-context-acknowledgment.json.",
+              "scope": "fiction-library-b"
             }
           ],
           "interruption": {
-            "before": "step-04",
+            "before": "step-03",
             "owner": "notification-coordinator",
-            "condition": "The alternative record is not yet attributable to the correct item and revision. One anonymous parcel collection generates two reminders; reconcile administrative notifications only.",
-            "recovery": "Adapt the source exception review to the alternate item: Remove the batch selection and rebuild the hold from the individual alert ID. Require a locally reviewed evidence reference, never an actual owner approval.",
-            "proof": "Alternate context review note identifying item, scope and version; Only the repeated alert for P83 is selected is the source analogy."
+            "condition": "D03 evidence lacks a second matching alert/event link.",
+            "recovery": "Retain receipt trace and review ticket, obtain complete queue-match evidence for both exact IDs; hold D04–D06 until correlation is verified. No batch suppression.",
+            "proof": "Exact recovery artifact fixtures/alternative-context-match-current.json; retained independent proofs step-01, step-02."
           }
         },
         {
           "id": "correction",
-          "title": "Correction and evidence withdrawal",
+          "title": "Queue revision changes before targeted suppression",
           "classification": "fictional_simulation",
-          "trigger": "A reminder bundle contains an unrelated collection; suspend the affected bundle and preserve the other receipt.",
-          "outcome": "Affected candidate remains held until the revised evidence is verified. Unaffected completed checkpoints are retained. Measure: blocked decisions before/after review and time to revised evidence; source: Count additional alerts for the same collection after the reminder queue is corrected.",
+          "trigger": "Independent fictional notification context with same P83 label; the repeat alert retry revision advances after D03 match but before D04.",
+          "outcome": "Stale match and hold preview are rejected; D02 remains verified, current repeat revision is re-matched and only its exact ID is suppressed. Other alert and receipt unchanged, one clarification acknowledged, zero additional P83 alerts. Source measure: Count additional alerts for the same collection after the reminder queue is corrected.",
           "steps": [
             {
               "id": "step-01",
               "role": "pharmacist",
               "pattern_ref": "pattern:M01",
               "needs": [],
-              "action": "Re-review only the affected checkpoint: Ask for the two alert references and the collection receipt number.",
-              "proof": "Candidate evidence: Review ticket containing two alerts and receipt P83",
-              "scope": "correction-private-context"
+              "action": "Document exact two alert references and scoped collection receipt number only.",
+              "proof": "Fictional raw-byte-pinned artifact: fixtures/correction-review-ticket.json.",
+              "scope": "fiction-pharmacy-c"
             },
             {
               "id": "step-02",
@@ -304,9 +321,9 @@
               "needs": [
                 "step-01"
               ],
-              "action": "Re-review only the affected checkpoint: Trace P83 to the completed counter entry and record its time.",
-              "proof": "Candidate evidence: One dated collection with a receipt reference",
-              "scope": "correction-private-context"
+              "action": "Trace receipt to one fictional completed counter record and date; no product or personal data.",
+              "proof": "Fictional raw-byte-pinned artifact: fixtures/correction-counter-trace.json.",
+              "scope": "fiction-pharmacy-c"
             },
             {
               "id": "step-03",
@@ -315,9 +332,9 @@
               "needs": [
                 "step-01"
               ],
-              "action": "Re-review only the affected checkpoint: Match both alert identifiers to the queue entries and their original event.",
-              "proof": "Candidate evidence: Two alert identifiers linked to the same event",
-              "scope": "correction-private-context"
+              "action": "Match both exact alert IDs to current queue entries and same original event. Preserve independent counter proof.",
+              "proof": "Fictional raw-byte-pinned artifact: fixtures/correction-match-current.json.",
+              "scope": "fiction-pharmacy-c"
             },
             {
               "id": "step-04",
@@ -327,9 +344,9 @@
                 "step-02",
                 "step-03"
               ],
-              "action": "Re-review only the affected checkpoint: Check the event against P83 and suppress only the repeat reminder for that collection. Verify revised evidence before proposing the next action.",
-              "proof": "Candidate evidence: Duplicate stopped and original receipt retained; explicit item and revision match required.",
-              "scope": "correction-private-context"
+              "action": "Check event against counter receipt and individual preview; suppress only repeated alert in fictional revised snapshot, preserve other records and receipt.",
+              "proof": "Fictional raw-byte-pinned artifact: fixtures/correction-suppression-receipt.json.",
+              "scope": "fiction-pharmacy-c"
             },
             {
               "id": "step-05",
@@ -338,9 +355,9 @@
               "needs": [
                 "step-04"
               ],
-              "action": "Re-review only the affected checkpoint: Explain why two notices appeared and ask whether the message resolves the concern.",
-              "proof": "Candidate evidence: One private clarification citing the collection receipt",
-              "scope": "correction-private-context"
+              "action": "Record one private synthetic clarification citing exact original receipt and suppression; no actual communication.",
+              "proof": "Fictional raw-byte-pinned artifact: fixtures/correction-private-clarification.json.",
+              "scope": "fiction-pharmacy-c"
             },
             {
               "id": "step-06",
@@ -349,17 +366,17 @@
               "needs": [
                 "step-05"
               ],
-              "action": "Re-review only the affected checkpoint: Confirm receipt of the clarification and flag any further duplicate alert.",
-              "proof": "Candidate evidence: Customer acknowledgement with no repeat alert outstanding",
-              "scope": "correction-private-context"
+              "action": "Verify exact customer acknowledgment and count additional same-collection alert deliveries during bounded post-correction observation.",
+              "proof": "Fictional raw-byte-pinned artifact: fixtures/correction-acknowledgment.json.",
+              "scope": "fiction-pharmacy-c"
             }
           ],
           "interruption": {
             "before": "step-04",
             "owner": "notification-coordinator",
-            "condition": "A reminder bundle contains an unrelated collection; suspend the affected bundle and preserve the other receipt.",
-            "recovery": "Do not use withdrawn or ambiguous material; preserve permitted history and seek a current, correctly scoped owner-review proposal. Source analogue: Remove the batch selection and rebuild the hold from the individual alert ID.",
-            "proof": "Fictional replacement evidence token, source version and review note; original evidence type: Only the repeated alert for P83 is selected"
+            "condition": "Queue snapshot and repeat-alert revision changed; old selection is not current.",
+            "recovery": "Preserve D01/D02 and unchanged original/other alerts, invalidate D03, replace with exact latest queue match and individual selection before D04.",
+            "proof": "Exact recovery artifact fixtures/correction-preview-current.json; retained independent proofs step-01, step-02."
           }
         }
       ]
@@ -368,8 +385,8 @@
   "recipes": [
     {
       "id": "focused",
-      "title": "Focused role laboratory",
-      "summary": "Focused multi-actor laboratory in one bounded candidate model.",
+      "title": "One bounded collection notification review",
+      "summary": "Four cooperating roles and one scoped completed collection record; notification-only evidence.",
       "worlds": [
         {
           "key": "lab",
@@ -386,8 +403,8 @@
     },
     {
       "id": "review-context",
-      "title": "Laboratory and separate review context",
-      "summary": "Independent local contexts with no native grant or shared private state.",
+      "title": "Independent notification and receipt review",
+      "summary": "Independent instances; proposed minimum owner-authorized status receipt only, no shared queue or collection records.",
       "worlds": [
         {
           "key": "lab",
@@ -404,7 +421,7 @@
           "from": "review",
           "to": "lab",
           "type": "references",
-          "purpose": "Review may consume an owner-authorized publication receipt only; no private source access."
+          "purpose": "Candidate reference to separately authorized minimum status receipt; no collection identifiers, queue, customer data or scope grant."
         }
       ],
       "parameters": [

@@ -1,31 +1,55 @@
-# R003 Review
+# R003 review — 2026-12-23
 
-Status: candidate design only; locally generated and source-mapped. Native qualification unresolved.
+## Admission status
 
-- Source: kOA-Workflow_Code_snapshot.zip / data/roles/W003.json, SHA-256 `8d4fbbd5df9d594a288d1a08697585307489870ce745b24a8c1de8fbbf86d717` matched exact source bytes and frozen index. All source decision/pattern IDs and exception mapping preserved; all roles trace to a verified authored actor or focal workflow record. No assumption of native role grant.
-- Pack SHA-256: `50177784f4eced730ec5c34961cbc8c7d9d35530ad668ee922937c2fce7f3f0f`; binding SHA-256: `b2464d3c7e6f7243f7a0484015f2208c37a2f6f597ae024c0581673ea27a1040`.
-- Source index SHA-256: `b5185c6e79050a05210c9f7508c788d7708b186d7a8decb2b765a561a3228a8f`; ecosystem SHA-256: `e26a3388ac1531936b3dcac4f99a3f95f057613c8c54118ba5f920cfc8615783`.
-- Verified candidate owner evidence bytes in prompt:
-- koa-workflow.role-rehearsal: docs/roles.md SHA-256 d9202a2399cee3ee74df639880ccfba90d6239adf88bff2cb89463c8dce5f1d6
-- kontexte.mission-frames: docs/banque-worlds/INDEX_TRAMES_EXISTANTES.md SHA-256 71cb9588dabbc226e8e08899d2cd74816e88ddfaa27e11eccc2d430de9966854, docs/ekole-orgo/03_FRAME_UNIVERSEL_ROLES_ET_MISSIONS.md SHA-256 e0196cccf2d8c219afe11af1208be8a7ce87c8f1c5514d91b11c5e2a87624da9
-- orgo.operational-work: README.md SHA-256 43b5050baa59d0a1068a43843bfa0e7e5065eded22b2158d142739ab37cc80cc
-- keyflow.parameter-forms: README.md SHA-256 0d1442e3e0de42a36d7951e96424be25d7ee1bb3f48844f807ba7bd529c806fe
-- konfid.policy-binding: docs/BRANCH08_POLICY_BRIDGE.md SHA-256 c1d599a6fa5874a5b205e61b88618c422abe859e5ce9d4e8439c35647d636825
-- kor.mobile-projection: README.md SHA-256 e9f5d638665360c81a18385f550b9a5806588f1a2736f906fde351c92323761f
-- Rights: source references/decision labels are for the supplied private design exercise; no upstream licensing or redistribution right asserted. No external factual source or personal data used. Capture is partial and source contract versions are not adopted.
-- Scope/privacy: Let the host choose the visitors and activities. Keep the address and private arrangements within the invited group. The replay checker uses synthetic evidence and holds unauthorized projection; no clinical, legal, financial, hiring or construction advice/decision, live credentials or actual owner data. Edge/reference semantics need owner review.
-- Remaining gap: adaptation variants are design-level analogies using the same decision pattern route and fictional evidence tokens, not validated native scenario conversions. The local checker validates the declared graph and synthetic token checks, not domain evidence authenticity, rights, or true approvals. Domain reviewer must evaluate substantive analogy and source scope before reuse.
-- Local test status: schema/semantic pack and sidecar validation passed during build. Replay, composition and scoped assembly results recorded below after execution.
+Revised **candidate_design_only**, tested offline. The same reserved version is retained for branch review per the assignment; changed bytes are not an admitted immutable version and must not overwrite an admitted release. Maintainer must compare/rebase or assign a successor version explicitly. No owner contract adoption, operational deployment, publication, native activation, actual data, medical use or permissions.
 
-## Executed scoped checks
+## Audit against the checkpoint
 
-- `python check_replay.py`: PASS, 30 fixture assertions/check groups across 3 scenarios; no native effect.
-- Composition via baseline `orkestra.core.preview`: PASS with exact pack pin.
-- Assembly via baseline `orkestra.ecosystem.assembly` against isolated candidate root: PASS; two independently scoped contexts and required unresolved owner handoff blocked. Plan fingerprint `805a3c7fad5c1c358b87195caab918f605c6d7150e27dbd3e0288976779554c7`.
-- Negative exact sidecar pin rejection: PASS. No inherited permission/native effect/cross-scope data access.
+| Gap observed | Revision |
+|---|---|
+| Host was mentioned but not modeled | Explicit local host participant with source W003 evidence and no invented W ID or authority. First/second visitors have verified W003 actor mapping plus explicitly limited W010/W029 analogies. |
+| Generic tokens and same scope for all three contexts | Scenario-specific initial/held/revised evidence, actor checks, exact revision, distinct fictional scope, host and visitor acknowledgments. |
+| Original measure only described | Concrete interval union, planned vs actual coverage and original-request loss; meaningful transfer and refusal variants. |
+| D03 commitment remained accepted despite withdrawal | Held D03 and descendants; preserve independent D01/D02 and old D03 history. Transfer wrong-household acknowledgment preserves all valid commitments. |
+| Projection only checked static key intersection | Scope/revision-specific allowlist; invited group, host/caregiver, reviewer counterfactual and public/refused actor denial. |
+| Generic owner handoff and optional frame coupling | Kor proposal narrowly limited to owner-authorized status/invitation delivery; Konfid policy reference required, Kontexte optional; no Orgo or KeyFlow coupling. |
 
-- Shared test on role-only integration stage: /opt/codex/runtimes/codex-primary-runtime/dependencies/python/bin/python -m orkestra validate — PASS.
+## Source integrity and rights
 
-- Shared test on role-only integration stage: /opt/codex/runtimes/codex-primary-runtime/dependencies/python/bin/python -m unittest discover -s tests -v — FAIL/NOT RUN (exit 1); see central role-validation summary. Baseline tests must remain unchanged in branch work..
+Frozen upstream digest: `b5185c6e79050a05210c9f7508c788d7708b186d7a8decb2b765a561a3228a8f`.
+Frozen ecosystem digest: `e26a3388ac1531936b3dcac4f99a3f95f057613c8c54118ba5f920cfc8615783`.
+W003 original file SHA-256: `8d4fbbd5df9d594a288d1a08697585307489870ce745b24a8c1de8fbbf86d717`.
+The exact W003 graph (D01–D06), prerequisites, source guards and M29 exception were checked against the SmartDump. W010/W029 and M07/M10/M27/M29/M30/M55 byte pins verified. Reviewed the owner catalogue evidence entries for all six proposed owners, Workflow contract/Studio guidance and captured owner instructions. Full upstream and ecosystem verifier results are in test-results.json; seven relevant owner evidence locators and reference pins are listed in source-verification.json.
 
-- Shared test on role-only integration stage: node --test tests/launchpad.test.js — PASS.
+The capture is partial and evidence hashes establish only source bytes. The original decision/action mapping is a private design reference; no license to redistribute upstream corpus or native software is asserted. All new domain records, intervals, activities and acknowledgments are synthetic. No actual public-source claims, external source records or personal data. Actual identity, invitation authority, data retention rights, domain applicability and permission decisions need independent owner/domain/rights review. No native endpoint or adopted profile is invented.
+
+## Digest changes
+
+| Artifact | Checkpoint SHA-256 | Revised candidate SHA-256 |
+|---|---|---|
+| pack.json | `50177784f4eced730ec5c34961cbc8c7d9d35530ad668ee922937c2fce7f3f0f` | `45e030812681cc12989bad07ddfd16a7126a3ebd9f6215b4bb2319d8c1468ddf` |
+| bindings.json | `b2464d3c7e6f7243f7a0484015f2208c37a2f6f597ae024c0581673ea27a1040` | `f58065f1c41b273c371d9227fd3640ce1f71a5fc53441e336ba803b62495548d` |
+| replay.json | `23ce104f53de41718d7e7b5257d5c6470856a54f4d379b6ac96dfcf57056c4be` | `5fa0aff642aafc3b5eb73ea0c16dfe48bc1b1238fd2d9c6fbb4219a34795b116` |
+
+Both requests pin the exact revised pack; assembly pins the exact revised overlay. See digest-changes.json for every namespace file. The two frozen indices and all 1769 archive members outside the reserved namespace were independently compared byte-for-byte against the checkpoint; no shared file changed.
+
+## Executed validation, not qualification
+
+- Local replay: PASS, 193 counted fixture checks across 3 scenarios; 120/110/110, 90/90/88, 120/95/95 requested/agreed/covered minutes. No native effects.
+- `python -m orkestra validate`: PASS, 143 packs and 143 binding overlays; 401 upstream refs, 55 components.
+- `python -m unittest discover -s tests -v`: PASS, 42 tests; no original test edits.
+- `node --test tests/launchpad.test.js`: PASS, 5 tests.
+- `python -m orkestra preview library/packs/role-w003/0.1.0/composition.json`: PASS, fingerprint `e3b2e33e7bdd0218ba96f2139080625f323e6ffea924f22170f7e14215ae5971`, native_importable=false.
+- `python -m orkestra assembly library/packs/role-w003/0.1.0/assembly.json`: PASS as blocked design plan, fingerprint `6d57ab2a9a47a046dc35b6f8154de9cbbd8a4ec09db308422976f99bf8cc5b47`. Two distinct scopes; each required Kor handoff unresolved, owner_approval=false, no native effect or cross-scope access.
+- Negative exact pack and overlay pins: expected rejection, exit 2 in both cases.
+- Full source verifiers: upstream and ecosystem PASS, no mismatches; byte verification only.
+- Native Workflow Studio replay/import, owner authorization, app-specific contract/profile adoption and owner-filtered receipts: NOT RUN / unresolved. Actual safety, domain, privacy and rights review outstanding.
+
+## Limits and next acceptance
+
+The local checker examines precisely this recorded fixture route, not a new general Workflow engine or native executor. Explicit fictional acceptance and projection rules are tests, not real grants. Actual host choice and necessary visiting arrangements, localized presentation, current consent, prospective delivery profile and revocation behavior require owner-qualified review. Asynchronous schedule changes and actual visitor handoff timing are represented only by the bounded fixture; no monitoring, medical care or service assignment is implemented. If the owner wants native delivery, obtain the current Kor/domain and Konfid owner contract, bilateral adoption, scope and permission evidence, then independently qualify. Do not infer those from snapshot labels.
+
+Proposed shared change (notes only): a future reviewed receipt schema could express consent/evidence revision and minimization per scope. No changes to shared schemas, indexes or code in R003.
+
+Contents: 1 model, 4 roles, 3 scenarios, 3 fictional dossiers, 2 recipes, 4 binding references/proposals; local fixture, verification records, and pinned requests. The maintainer may accept the design candidate after independent review, not declare it operational.

@@ -1,88 +1,126 @@
 # E037 — Secondary, university and vocational learning
 
-Learning cohorts, research collaboration, assignments, vocational instruction and evidence of learning. Local fictional composition base, not deployed software or a statement of institutional authority.
+**Version 0.1.0, revised candidate design only.** Four reusable learning and research boundaries, five fictional scenarios, and exact local evidence checking. Not a learning engine, academic site, research engine, grade system, certification provider, or native World. All learner/member keys, dates, logs, notebooks, contributions, author accounts, feedback, practice trials and candidate receipts are authored fictional. No real student, research finding, prior publication, course record, employer, grade, credential or institution is represented.
 
-## Scope and reuse
-Primary work scope: research-team-a. Each model is a distinct data/work boundary within a candidate assembly; participating roles have proposed responsibilities only, subject to local owner permission checks. A second organization/territory uses a separate scope even when selecting the same recipe. Role IDs are never grants. Existing apps own their source records and lifecycle; OrKestra owns recipe metadata, design plans and references.
+## Model, role and reusable dossier map
 
-| Model ID | Dossier/work record | Role analogies | Proposed owner | Local scope |
-|---|---|---|---|---|
-| secondary-learning | team assignment | W012, W016, W014 | ekole.learning-workspace | research-team-a/secondary-learning |
-| university-teaching | university cohort contribution | W013, W019 | ekole.learning-workspace | research-team-a/university-teaching |
-| research-supervision | research submission provenance | W088, W019 | lattik.knowledge-navigation | research-team-a/research-supervision |
-| vocational-training | vocational evidence | W020, W078 | ekole.learning-workspace | research-team-a/vocational-training |
-
-## Recipes
-- Lean starter: secondary-learning + university-teaching; default secondary-learning, bounded entry and review.
-- Full environment: secondary-learning + university-teaching + research-supervision + vocational-training; default secondary-learning; typed references carry proposed scoped version references, not data.
-- Variant: independent organization/territory B uses the lean recipe; configure actual mandates, scope, language and owner policy separately. Assembly fixture selects A/full and B/lean. The French parameter is a locale request, not a translated dataset.
-
-## End-to-end fictional scenario
-One team member is absent and a research submission changes; maintain individual contribution and review provenance.
-
-Entry: candidate revision r2 in research-team-a with r1 historical baseline. Input: member C absent; submission v2 revisions attributed.
-Each model scopes its relevant artifact, records evidence and checks source identity in parallel, reviews evidence and acknowledges exact scoped revision. The next owner may consume at most a proposed candidate receipt, not private data. Expected candidate projection after scope/version match and explicit simulated review: **submission version and contribution scope approved for sharing**.
-Measure: one accepted or held receipt per affected model, zero unaccepted native effects, no restricted field in any proposed cross-context handoff. Scope and revision explicit.
-
-Exception: C contribution remains separate; v1 preserved. Affected review stays held until independently reviewed correction; unrelated evidence unchanged and history retained. Private owner-local: individual assessment records. No publication or transfer authorized. The rehearsal fixture specifies receipt references and expected positive/negative cases, not an executed native replay.
-
-## Role and pattern mapping
-Native source IDs are consulted as analogies. Local scenarios use M03 scope, M38 source verification, M22 documentation, M33 second review and M26 acknowledgement. These are fresh local design scenarios, not verbatim native workflow runs.
-
-| Model | Source role | Source locator | Observed native decision/pattern IDs | Mapping |
-|---|---|---|---|---|
-| secondary-learning | W012 — Secondary school student | data/roles/W012.json | D01:M40, D02:M38, D03:M17, D04:M23, D05:M18, D06:M54 | analogy only |
-| secondary-learning | W016 — Secondary school teacher | data/roles/W016.json | D01:M08, D02:M22, D03:M38, D04:M06, D05:M57, D06:M54 | analogy only |
-| secondary-learning | W014 — Adult learner | data/roles/W014.json | D01:M22, D02:M31, D03:M17, D04:M33, D05:M56 | analogy only |
-| university-teaching | W013 — University student | data/roles/W013.json | D01:M03, D02:M38, D03:M20, D04:M30, D05:M33, D06:M48 | analogy only |
-| university-teaching | W019 — University professor | data/roles/W019.json | D01:M46, D02:M09, D03:M38, D04:M23, D05:M43, D06:M42, D07:M59 | analogy only |
-| research-supervision | W088 — Researcher | data/roles/W088.json | D01:M16, D02:M22, D03:M17, D04:M09, D05:M57, D06:M48 | analogy only |
-| research-supervision | W019 — University professor | data/roles/W019.json | D01:M46, D02:M09, D03:M38, D04:M23, D05:M43, D06:M42, D07:M59 | analogy only |
-| vocational-training | W020 — Vocational instructor | data/roles/W020.json | D01:M08, D02:M20, D03:M19, D04:M57, D05:M37, D06:M58 | analogy only |
-| vocational-training | W078 — Trade apprentice | data/roles/W078.json | D01:M04, D02:M38, D03:M22, D04:M49, D05:M32, D06:M58 | analogy only |
-
-World/dossier references: world:koali-scenario-mosaic/ksm-ekole-secondary, world:koali-scenario-mosaic/ksm-university, world:koali-scenario-mosaic/ksm-math-atlas. Kontexte frames and source Worlds are candidate reuse, not installed dependencies. Role labs R012, R013, R014, R016, R019, R020, R078, R088 may be considered after I001, never assumed now.
-
-## Binding matrix
-| Model | Binding | Need | Mode | Capability |
-|---|---|---|---|---|
-| secondary-learning | secondary-learning-patterns | required | reference | koa-workflow.role-rehearsal |
-| secondary-learning | secondary-learning-frames | optional | reference | kontexte.mission-frames |
-| secondary-learning | secondary-learning-owner | required | handoff_proposal | ekole.learning-workspace |
-| secondary-learning | secondary-learning-optional | optional | handoff_proposal | ekole-quebec.quebec-curriculum |
-| university-teaching | university-teaching-patterns | required | reference | koa-workflow.role-rehearsal |
-| university-teaching | university-teaching-frames | optional | reference | kontexte.mission-frames |
-| university-teaching | university-teaching-owner | optional | handoff_proposal | ekole.learning-workspace |
-| research-supervision | research-supervision-patterns | required | reference | koa-workflow.role-rehearsal |
-| research-supervision | research-supervision-frames | optional | reference | kontexte.mission-frames |
-| research-supervision | research-supervision-owner | optional | handoff_proposal | lattik.knowledge-navigation |
-| vocational-training | vocational-training-patterns | required | reference | koa-workflow.role-rehearsal |
-| vocational-training | vocational-training-frames | optional | reference | kontexte.mission-frames |
-| vocational-training | vocational-training-owner | optional | handoff_proposal | ekole.learning-workspace |
-
-All owner handoff proposals unresolved; no endpoint, actual data access, adopted contract or native receipt inferred. Proposed receipt fields are owner identity, scoped immutable revision, operation, separate consent/policy decision, correlation. Native contract must be owner-qualified.
-
-| Capability | Evidence pointer | SHA-256 | Boundary |
+| Model / department | Roles and responsibilities | Dossiers | Lean / Full |
 |---|---|---|---|
-| koa-workflow.role-rehearsal | kOA-Workflow_Code_snapshot.zip / docs/roles.md | d9202a2399cee3ee74df639880ccfba90d6239adf88bff2cb89463c8dce5f1d6 | Native decision/pattern IDs; do not recreate Workflow Studio. |
-| kontexte.mission-frames | Kontexte_Code_snapshot.zip / docs/banque-worlds/INDEX_TRAMES_EXISTANTES.md | 71cb9588dabbc226e8e08899d2cd74816e88ddfaa27e11eccc2d430de9966854 | Reference existing frames; no replacement mission bank. |
-| kontexte.mission-frames | Kontexte_Code_snapshot.zip / docs/ekole-orgo/03_FRAME_UNIVERSEL_ROLES_ET_MISSIONS.md | e0196cccf2d8c219afe11af1208be8a7ce87c8f1c5514d91b11c5e2a87624da9 | Reference existing frames; no replacement mission bank. |
-| ekole.learning-workspace | Ekole_Code_snapshot.zip / docs/ECOSYSTEME.md | ddabc8aa6489615dce22c132b208a82eb78bfa8633d9b78393712429843863c0 | Neutral pedagogical engine; owner local learning state. |
-| ekole-quebec.quebec-curriculum | Ekole-Quebec_Code_snapshot.zip / README.md | df284938c52fc5d855d41a37b3499885d91bfbcb002506dc8ee5f49661d9f0d9 | 202-course candidate content; no school approval implied. |
-| ekole-pastorale.pastoral-curriculum | Ekole-Pastorale_Code_snapshot.zip / README.md | 13abe648deff67150a856cbb95c80021cf6774465b4cc3aa9011e0c88c14efe3 | Separate Catholic content; no public/ecclesiastical approval. |
-| uckk.academic-site | UCKK_Code_snapshot.zip / README.md | 0346c4a1e35ffa2080a6b4e337d581b4dc70a41139b20b01d3247634d65eda9d | Resolved academic site independent from civic universe. |
-| uckk-assets.academic-content | UCKK-Assets_Code_snapshot.zip / README.md | d89b579921d9408b487442ae0dec85f51a2ae89f930433aca932f7813de16b0b | Assets/content, not software or operational academic state. |
-| akor.collaborative-mission | Akor_Code_snapshot.zip / docs/wiki/Integration-Contracts.md | fdb60ce7b7ee5767efcb801aa154b72881b330deea02835dfeb75f27f61656ed | Learning participation, no automatic role/teacher grants. |
-| inkuisite.assessment | Inkuisite_Code_snapshot.zip / README.md | 98cf4bddf999fbf2640edda5940c4873bb804aa0e8bf35217045cb6336628f55 | Authoring/rubrics/attempts/feedback; no external credential/grade transfer. |
-| khorus.vocal-learning | Khorus_Code_snapshot.zip / README.md | 53af94b3f85110f77b9326595d81cd23bf481d5702f58a488bb1d85f0bd7b0dd | Optional local vocal studio prototype. |
-| lattik.knowledge-navigation | LattiK_Code_snapshot.zip / README.md | ba6a29aa24f75cb1445c20df2f424f288fdd893f10ab1bdaf121797b513a012d | Knowledge tree exploration, not global shell. |
+| secondary-learning / secondary class + separate adult continuation | w012 secondary student (W012) distinguishes request from measurement and flags gap; w016 teacher (W016) defines criteria and reviews anonymous extract or selected adult feedback; w014 adult learner (W014) owns private notebook, chooses two diagrams/question and proposes resumption. No source work from either cohort crosses into the other. | class-log, adult-notebook | — / yes |
+| university-teaching / academic course | w013 university student (W013, two fictional members A/B) owns own contribution and proposes selected packet/credit wording; w019 professor (W019) receives scoped contribution history, reviews current result and proposes separate individual explanations. A's absence never transfers authorship or permits agreement on A's behalf. | contributions, review-caption | yes / yes |
+| research-supervision / research lab | w088 researcher (W088) receives only selected versioned packet, corrects grid method, compares review and prepares scoped research-return; research-reviewer, independent researcher explicitly documented actor of W088 D05, reconstructs independently and returns counts/limits. No access to course assessment or private absence. | reconstruction | yes / yes |
+| vocational-training / practice workshop | w020 instructor (W020) agrees criteria, separates guided/independent help and reviews trial-only view; w078 trade apprentice (W078) locates trial and proposes selected reference; practice-reviewer, peer reviewer explicitly documented actor of W078 D05, inspects only selected view, never competency decision. | practice-trial | — / yes |
 
-## Provenance and rights
-Fictional inputs and receipt expectations. Source hashes verify identity, not rights or current factual accuracy. Actual mandates, responsible office, policy, data definitions, source freshness/issuer, retention and access require context-specific owner review. No current primary-source candidate added.
+The two source collaborator roles reference explicit actors in W088 and W078, not invented focal workflows. Actual training supervisor, course assistant, classmate, independent reviewer, placement-host, academic site and instructor mandates or membership require local owner review. W016 teacher as adult study partner and W020 instructor as training supervisor are pattern analogies, not native authority transfers. Individual role labels are never grants.
 
-## Reproduction
+## Source-to-local role and pattern matrix
+
+Byte-verified W, M and World source entries, owner archive/file-byte evidence, exact locators, frame mappings and source guards: source-verification.json. Each local step is an **adapted pattern analogy**, not the native D ID, and local guards are authored fixture checks. W012 separates request and measurement; W016 preserves missing readings; W014 restores selected notebook version; W013 separates contribution credits and individual course record; W019 matches private contribution evidence and team credit wording; W088 independently reconstructs explicit placements and limits; W020 separates guided help from unaided work; W078 preserves exact selected trial and restricts other trainee details. These are distinct concerns, not a duplicate of each full native workflow.
+
+| Model / scenario / local step | Native W / D / M | Source actor → local role | Source guard |
+|---|---|---|---|
+| secondary-learning / greenhouse-gap / flag-symbol | W012 / D01 / M40 | Secondary school student → w012 | false |
+| secondary-learning / greenhouse-gap / criteria | W016 / D01 / M08 | Secondary school teacher → w016 | false |
+| secondary-learning / greenhouse-gap / mark-gap | W016 / D03 / M38 | Second group → w012 | true |
+| secondary-learning / greenhouse-gap / check-extract | W016 / D04 / M06 | Secondary school teacher → w016 | false |
+| secondary-learning / greenhouse-gap / qualify-conclusion | W016 / D06 / M54 | Secondary school teacher → w016 | true |
+| secondary-learning / resume-notebook / saved-question | W014 / D01 / M22 | Adult learner → w014 | false |
+| secondary-learning / resume-notebook / restore-diagram | W014 / D02 / M31 | Adult learner → w014 | false |
+| secondary-learning / resume-notebook / review-diagrams | W014 / D04 / M33 | Study partner → w016 | true |
+| secondary-learning / resume-notebook / resume | W014 / D05 / M56 | Adult learner → w014 | true |
+| university-teaching / contribution-review / pin-team-work | W013 / D01 / M03 | University student → w013 | false |
+| university-teaching / contribution-review / hold-absence | W019 / D01 / M46 | University professor → w019 | false |
+| university-teaching / contribution-review / submit-packet | W013 / D04 / M30 | University student → w013 | false |
+| university-teaching / contribution-review / accept-review | W019 / D04 / M23 | University professor → w019 | false |
+| university-teaching / contribution-review / private-explanations | W019 / D05 / M43 | University professor → w019 | true |
+| university-teaching / contribution-review / caption-hold | W019 / D07 / M59 | University professor → w019 | true |
+| research-supervision / grid-reconstruction / accept-packet | W088 / D01 / M16 | Researcher → w088 | false |
+| research-supervision / grid-reconstruction / test-grid-key | W088 / D04 / M09 | Researcher → w088 | false |
+| research-supervision / grid-reconstruction / reconstruct | W088 / D05 / M57 | Independent researcher → research-reviewer | true |
+| research-supervision / grid-reconstruction / return-review | W088 / D06 / M48 | Researcher → w088 | true |
+| vocational-training / trial-only-view / practice-criteria | W020 / D01 / M08 | Vocational instructor → w020 | false |
+| vocational-training / trial-only-view / locate-trial | W078 / D02 / M38 | Trade apprentice → w078 | true |
+| vocational-training / trial-only-view / trial-projection | W078 / D04 / M49 | Training supervisor → w020 | true |
+| vocational-training / trial-only-view / peer-comment | W078 / D05 / M32 | Peer reviewer → practice-reviewer | true |
+| vocational-training / trial-only-view / observation | W020 / D04 / M57 | Vocational instructor → w020 | true |
+
+## Recipes and institutional/instance boundaries
+
+**Lean-starter** selects university-teaching and research-supervision, default university-teaching; typed coordinates relation proposes minimum selected packet and reviewed return only. **Full-environment** adds secondary/adult and vocational models with separate instance boundaries; default university-teaching. Typed references to the research and course model describe reusable generic method/observation patterns, not direct read edges. No course participation, grades, learner identity, notebooks, private feedback, trial histories or research records are shared across the distinct institutions. The full assembly at university-a models a fictional consortium; secondary-a, adult-a and vocational-a are deliberately isolated fixture instances, not automatically authorized children of the university site. Where legally separate organizations exist, create separate assembly scopes and qualify native owner boundaries; no native cross-Universe edge. A future authorized publication reference must have audience, rights, exact version and verified receipt, not an inter-Universe native relationship.
+
+University-b is a different independently operated college with lean starter, another territory and language parameter fr; it uses identical model/overlay bytes without sharing university-a records or implying language availability or membership. Parameters organization, territory and language are explicit in both recipes. Real Worlds Manager controls World/WorldRelease and native Universe identity, not this pack. Reuse proposals after I001 only: R012 log meanings, R013 course map credits, R014 notebook resumption, R016 missing readings, R019 private contribution review, R020 independent practice, R078 trial-only evidence, R088 independent reproduction. No sibling artifacts imported or admitted.
+
+## Mandatory rehearsal — absent contributor and revised research submission
+
+Use the fixed fictional classroom reproduction packet, not a mathematical publication or real research submission. Two individual contributors in one course: A authored original row positions, B authored square counterexample. Dated source records and independent handoff accounts precede A's absence; role aliases are pseudonymous fictional member labels, not identities.
+
+1. **University pin:** source row A and square B have separate revision-1 digests, dated prior independent handoff accounts, individual attempt keys and private notes. Absence record A, 2030-05-04, stores private reason locally. No credit moved or replacement contributor assumed.
+2. **Submit selected packet:** v1 has exact four placement coordinates for each shape and pinned fictional statement/rule, pseudonymous component labels and component digests. Grid convention is missing; v1 is accepted as historical input but held for review. It is not accepted as current once successor exists. Lab receives only statement, placements, credits, grid key; no expected counts, absence reason, attempt keys, private course notes or grade.
+3. **Research correction v2:** same scoped record ID, revision increment, prior digest, unchanged component contents/credit evidence, explicit origin (0,0), x right/y up, axes order x,y and practice point (2,1). Independently verified practice cell and exact packet receipt. Prior held response has no counts; old source/return receipts cannot admit current result.
+4. **Independent reconstruction:** count exposed grid sides after each placement, tally shared edges. Row (0,0),(1,0),(2,0),(3,0) → 4,6,8,10. Square (0,0),(1,0),(0,1),(1,1) → 4,6,8,8. Last square placement shares two full edges, unlike the fictional rule requiring exactly one; no undocumented grid choice after v2. Checker computes neighbor counts, rejects duplicate/disconnected tiles and requires returned exact sequences rather than trusting expected values. No claim of priority, truth canon, source authenticity or real research validity.
+5. **Review return:** revision-2 reviewer data links packet digest/revision, independent practice and receipt, count sequence, rule break and explicit limitations. Exact current result offered to W019 professor fixture, with only packet ref, result and limits. Old held review cannot be used as current. Old review and separate A/B contribution sources retained.
+6. **Private explanations:** two own-attempt fixture explanations reference individual contribution digest and current reviewed result; A's delivery/policy unavailable because absent, B's own exact candidate receipt accepted. No actual assessment, grade or private peer access. Two supported explanations is not two deliveries. An attempted substitution of B as A's recipient is rejected.
+7. **Caption:** candidate text lists A original row and B square counterexample only. B agrees current wording; A's v1 wording agreement cannot admit v2. Current caption remains held; no private reasoning or assessment details shared; no public release. Separate later-return fixture shows exact A v2 wording agreement after return can confirm candidate wording only (no permission, publication or delayed-feedback receipt assumed).
+
+| Measure | Expected |
+|---|---|
+| Individual contribution provenance | 2 distinct retained components; 0 reassigned |
+| Research packet and return | current v2/v2; stale packet and stale return rejected |
+| Reproduction | row 4,6,8,10; square 4,6,8,8; square step 4 shared edges 2; 0 undocumented choices |
+| Individual explanations | 2 source-linked; 1 candidate receipt B, A pending |
+| Shared caption | held missing exact current A agreement; later-return variant only confirms wording, no publication |
+| Independent other institution | exact prior record digest unchanged |
+
+At the grid-key interruption the initial contribution pin, absence record, historical submission and research intake remain independently completed. Research reconstruction/return and dependent course acceptance, explanations and caption stay held. Other scoped activities below are completed independently in the fixture. No silent reassignment, auto-approval or replacement of unavailable evidence with a negative person-level finding. Missing account or unsupported attribution fails closed.
+
+## Other executable model rehearsals
+
+| Scenario | Interruption and recovery | Outcome / privacy |
+|---|---|---|
+| secondary greenhouse gap | Fictional 12:00 light request and reading 8; 12:01 missing; 12:02 reading 7. Old export replaces missing with measured-looking zero. Correct r2 source and preserve explicit null; teacher reviews exact independent source and no unsupported constant claim. | 1 missing sample, 0 missing-minute claims, anonymous request/samples/unit/qualified conclusion only; private group note and any equipment/access info excluded. |
+| secondary/adult continuation | Independent adult notebook opens stale row duplicated as square. Link r2 to earlier version and expose only two selected diagrams and question to fictional teacher as study-review analogy. | Exposed counts 10 vs 8; no rough work shared; no research lab reuse or actual timed study measure. |
+| vocational trial-only view | Restricted trial 03 includes fictional other trainee marker; cropped preview not a sufficient source. Instructor as supervisor analogy refuses and reconstructs exact trial-only view. | Peer receipt and comment linked to trial ID/date/sheet/source ref; separate instructor-private assistance: 1 alignment prompt, position/opening met without help; alignment goal. Guided help excluded. No other trainee marker, competency decision or grade; no actual timed retrieval or sewing instructions. |
+
+All numeric tolerances are invented fictional grid criteria, not real trade standards. Trial source reference is a candidate pointer for the permitted **selected** view only, not a raw-record access grant.
+
+## Reproducible local tests
+
 From repository root:
-    python -m orkestra preview library/packs/env-schools-secondary-university/0.1.0/composition-request.json
-    python -m orkestra assembly library/packs/env-schools-secondary-university/0.1.0/assembly-request.json
 
-Inspect no native effect, no native import, independently scoped plans and both required and optional unresolved owner paths. Review.md describes results and limits.
+```sh
+python library/packs/env-schools-secondary-university/0.1.0/check_rehearsal.py
+python -m orkestra preview library/packs/env-schools-secondary-university/0.1.0/composition-request.json
+python -m orkestra assembly library/packs/env-schools-secondary-university/0.1.0/assembly-request.json
+python -m orkestra assembly library/packs/env-schools-secondary-university/0.1.0/assembly-reversed.json
+python -m orkestra assembly library/packs/env-schools-secondary-university/0.1.0/negative-binding-pin.json
+```
+
+Last must exit with wrong exact overlay pin; reversed ordering yields identical assembly. Local checker is a fixed domain-evidence verifier, not a new workflow, research or assessment engine. Source-native owners may review their actual tools and formats separately; no native conversion, execution or delivery claimed.
+
+A versioned candidate handoff consists of source scope/model/ID/revision/digest, recipient scope and fixture-specific permitted fields, proposed payload and linked candidate receipt. Fixture policy is a test input, **not actual authorization or identity binding**. Rejected foreign scope, wrong recipient, denied/revoked policy, stale revision/digest, excess fields, uncorroborated contribution, wrong predecessor, old caption, mismatched attempt, duplicate receipt and native effect flags do not yield successful current acceptance. Corrections require unchanged scoped ID/model and exact predecessor; preserved independent contributions cannot be reassigned. Future owner-qualified handoff requires actual identity/permission, owner contract/version/mode, resolver, allowed view, receipt verification, expiry, idempotency, uncertainty and rollback policy. No actual data from owners.
+
+## Model-to-capability matrix and authority
+
+| Model | Required local refs / proposals | Optional local refs / proposals |
+|---|---|---|
+| secondary-learning | koa-workflow.role-rehearsal; ekole.learning-workspace | kontexte.mission-frames; ekole-quebec.quebec-curriculum (proposal); ekole-pastorale.pastoral-curriculum (reference only); akor.collaborative-mission; khorus.vocal-learning (optional proposal) |
+| university-teaching | koa-workflow.role-rehearsal; uckk.academic-site; inkuisite.assessment | kontexte.mission-frames; uckk-assets.academic-content; akor.collaborative-mission |
+| research-supervision | koa-workflow.role-rehearsal; katalyse.research-return | kontexte.mission-frames; uckk.academic-site; lattik.knowledge-navigation (optional proposal); konnaxion-worlds.world-pack |
+| vocational-training | koa-workflow.role-rehearsal; ekole.learning-workspace; inkuisite.assessment | kontexte.mission-frames |
+
+Exact locator/dependency intent and raw pack/catalogue pins in bindings.json. All required owner handoffs remain blocked in assembly (no adopted contracts); optional paths unresolved, no false ready state. Ekole neutral pedagogical engine owns learning state, separate from Ekole-Quebec 202-course candidate content and separately opted-in Ekole-Pastorale Catholic content (not selected, no public/ecclesiastical approval); actual approved course, grade level, institution, content rights and territorial applicability unresolved. UCKK actual academic site must resolve independently of civic universe; UCKK-Assets are content, not operational academic state. Inkuisite owns attempts, rubrics and feedback, no grade/credential export. Akor scoped participation is not learner/teacher grant. Katalyse prepares authorized research returns, no competing canon or priority proof. LattiK derived exploration is not a global shell, source authority or proof. Optional Khorus vocal activity only after appropriate separate opt-in, no voice recording, generation or native adoption. Worlds owner retains native control plane. Kontexte frames selected as analogies: lumiere-et-couleurs and ponts-a-tester; carte-incomplete and photo-ou-pas; costumes-recycles and mode-emploi-visible. Frame suggested age levels do not validate academic/vocational suitability. World references ksm-ekole-secondary, ksm-university and ksm-math-atlas are byte-verified snapshot inspirations, not imported Worlds. No DaaT active connection or IK profile adoption.
+
+## Least privilege and freshness
+
+| Source or payload | Minimum candidate audience | Never transfer |
+|---|---|---|
+| Original individual contribution, independent account, attempt and absence | Own academic course/authorized professor and own learner only | Other institution or lab gets no private course file, reason, identity, attempt or assessment |
+| Selected publication candidate packet | Authorized research role only within same reviewed institution/contract; no native edge | Expected counts, private course note, absence, attempt identifiers, actual personal data |
+| Independent return | Own professor fixture receives only versioned result and limitation | Review owner logs, grade, priority claim |
+| Individual explanations | Own member-specific receipt, A pending | Other contributor or team caption; no grade or credential |
+| Team caption | Confirmed exact wording candidate only after both agree current version | Assessment, appeal, private reason; no actual public release |
+| Secondary source | Own secondary class; anonymous extract | Private group note, access details |
+| Adult notebook | Own adult learner, selected diagrams and question only for separately reviewed feedback | Rough notes, research/course reuse |
+| Vocational trial | Selected trial-only view, source reference, observed values | Other trainee, guided event history, help or private instruction records, grade/certification |
+
+Dossiers are fictional/not_applicable; no external public factual candidate, review date or reuse license assumed. Snapshot as of 2026-12-23 is file-byte evidence only, not operational registry, live facts or proof of legal authority. Owners must confirm actual institution/course/research lab and application instance, student/teacher/supervisor identity and access, enrollment/attempt/retention policy, real collaboration scope, individual contribution evidence, ethical study approval as applicable, disciplinary and curriculum standards, licensing, language/accessibility, actual consent and publication rights, exact owner contracts and receipts. No real student or research data used. See REVIEW.md, source-verification.json and checkpoint-digests.json.

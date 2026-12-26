@@ -92,101 +92,542 @@
     "native_effect": false
   },
   "projection": {
-    "private": {
-      "source_note": "SYNTHETIC-PRIVATE-W096",
-      "restricted_receipt": "SYNTHETIC-OWNER-REVIEW-ONLY"
-    },
+    "public_release_authorized": false,
     "allowed_candidate_fields": [
-      "case_ref",
-      "review_status"
+      "scope",
+      "service_date",
+      "route",
+      "unit",
+      "total",
+      "excluded_boardings",
+      "untraceable_rows",
+      "result_sha256",
+      "status"
     ],
-    "candidate": {
-      "case_ref": "FICTION-W096",
-      "review_status": "candidate only"
-    },
-    "public_release_authorized": false
+    "private_fields": [
+      "source_logs",
+      "raw_rows",
+      "vehicle",
+      "departure",
+      "dispatch_plan",
+      "dispatch_slips",
+      "takeover_notes",
+      "lineage",
+      "correction",
+      "reviewer_report",
+      "rider identities"
+    ],
+    "note": "Only fictional scoped candidate aggregate projection after verified review; no actual publication."
   },
   "scenarios": [
     {
       "scenario": "original",
-      "trigger": "Fictional source-pattern rehearsal: Route 8 shows 120 boardings in the depot log and 75 in a relief crew’s file. One run may appear in both.",
-      "outcome": "Expected fictional finish: The planner can reproduce the total of 175 boardings and trace the 20 counted twice in the raw files. Measurement: Count the source rows a second analyst cannot trace to the total or an explained exclusion.",
-      "evidence": {
-        "step-01": {
-          "token": "FIXTURE-W096-original-step-01",
-          "scope": "fiction-a",
-          "version": "fixture-v1",
-          "claim": "Candidate evidence: Scope naming Route 8, Monday and boardings per run",
-          "guard_reviewed": true,
-          "fictional": true
+      "classification": "fictional_simulation",
+      "trigger": "Route 8 synthetic depot log shows 120 boardings and relief 75; R4 appears in both, while a spare vehicle on the next run retains the old R2 label.",
+      "outcome": "Dated slip resolves the old label to R5; count R4 once, retain the separate next trips of the same bus; independently rebuild 175 boardings and trace the excluded 20.",
+      "context": {
+        "classification": "fictional_simulation",
+        "scope": "fictional-transit-depot",
+        "service_date": "2027-01-04",
+        "route": "F-ROUTE-8",
+        "unit": "boardings",
+        "count_rule": "one count per service date, route and assigned run",
+        "dispatch_plan": [
+          {
+            "run": "R1",
+            "departure": "06:00",
+            "vehicle": "F-BUS-1"
+          },
+          {
+            "run": "R2",
+            "departure": "07:00",
+            "vehicle": "F-BUS-2"
+          },
+          {
+            "run": "R3",
+            "departure": "08:00",
+            "vehicle": "F-BUS-3"
+          },
+          {
+            "run": "R4",
+            "departure": "09:00",
+            "vehicle": "F-BUS-4"
+          },
+          {
+            "run": "R5",
+            "departure": "10:00",
+            "vehicle": "F-BUS-4"
+          },
+          {
+            "run": "R6",
+            "departure": "11:00",
+            "vehicle": "F-BUS-4"
+          }
+        ]
+      },
+      "initial_state": {
+        "scope": "fictional-transit-depot",
+        "context_sha256": "fa3e58b5a830b01219e77e9a55a74baf8cfee8480be1b0efe3b636418d2648d5",
+        "completed": [],
+        "native_effect": false
+      },
+      "before": {
+        "logs": {
+          "depot": {
+            "classification": "fictional_simulation",
+            "scope": "fictional-transit-depot",
+            "service_date": "2027-01-04",
+            "route": "F-ROUTE-8",
+            "source": "depot",
+            "revision": "F-REV-DEPOT-1",
+            "rows": [
+              {
+                "row_id": "F-ROW-D01",
+                "observed_run": "R1",
+                "label_status": "assigned",
+                "departure": "06:00",
+                "vehicle": "F-BUS-1",
+                "boardings": 40,
+                "source_ref": "F-SHEET-D01"
+              },
+              {
+                "row_id": "F-ROW-D02",
+                "observed_run": "R2",
+                "label_status": "assigned",
+                "departure": "07:00",
+                "vehicle": "F-BUS-2",
+                "boardings": 25,
+                "source_ref": "F-SHEET-D02"
+              },
+              {
+                "row_id": "F-ROW-D03",
+                "observed_run": "R3",
+                "label_status": "assigned",
+                "departure": "08:00",
+                "vehicle": "F-BUS-3",
+                "boardings": 35,
+                "source_ref": "F-SHEET-D03"
+              },
+              {
+                "row_id": "F-ROW-D04",
+                "observed_run": "R4",
+                "label_status": "assigned",
+                "departure": "09:00",
+                "vehicle": "F-BUS-4",
+                "boardings": 20,
+                "source_ref": "F-SHEET-D04"
+              }
+            ]
+          },
+          "relief": {
+            "classification": "fictional_simulation",
+            "scope": "fictional-transit-depot",
+            "service_date": "2027-01-04",
+            "route": "F-ROUTE-8",
+            "source": "relief",
+            "revision": "F-REV-RELIEF-1",
+            "rows": [
+              {
+                "row_id": "F-ROW-R01",
+                "observed_run": "R4",
+                "label_status": "assigned",
+                "departure": "09:00",
+                "vehicle": "F-BUS-4",
+                "boardings": 20,
+                "source_ref": "F-SHEET-R01"
+              },
+              {
+                "row_id": "F-ROW-R02",
+                "observed_run": "R2",
+                "label_status": "spare-label",
+                "departure": "10:00",
+                "vehicle": "F-BUS-4",
+                "boardings": 30,
+                "source_ref": "F-SHEET-R02"
+              },
+              {
+                "row_id": "F-ROW-R03",
+                "observed_run": "R6",
+                "label_status": "assigned",
+                "departure": "11:00",
+                "vehicle": "F-BUS-4",
+                "boardings": 25,
+                "source_ref": "F-SHEET-R03"
+              }
+            ]
+          }
         },
-        "step-02": {
-          "token": "FIXTURE-W096-original-step-02",
-          "scope": "fiction-a",
-          "version": "fixture-v1",
-          "claim": "Candidate evidence: Run list totalling 120, including 20 on run R4",
-          "guard_reviewed": true,
-          "fictional": true
+        "slips": [],
+        "takeover_notes": [
+          {
+            "classification": "fictional_simulation",
+            "scope": "fictional-transit-depot",
+            "service_date": "2027-01-04",
+            "route": "F-ROUTE-8",
+            "run": "R4",
+            "departure": "09:00",
+            "vehicle": "F-BUS-4",
+            "depot_revision": "F-REV-DEPOT-1",
+            "relief_revision": "F-REV-RELIEF-1",
+            "depot_row": "F-ROW-D04",
+            "relief_row": "F-ROW-R01",
+            "depot_row_sha256": "ced6305bbf3cd7e08e3690d9bf1c23ea4758e27ef9f77aa8602174072a3edca8",
+            "relief_row_sha256": "b427b3e8f8753f73ae63d094f0640774ad518b76db71547b8720aeb1407a81e8",
+            "takeover_at": "09:00",
+            "reviewed": true
+          }
+        ],
+        "correction": null,
+        "evidence": {
+          "step-01": {
+            "classification": "fictional_simulation",
+            "scope": "fictional-transit-depot",
+            "context_sha256": "fa3e58b5a830b01219e77e9a55a74baf8cfee8480be1b0efe3b636418d2648d5",
+            "guard_reviewed": false,
+            "body": {
+              "context_sha256": "fa3e58b5a830b01219e77e9a55a74baf8cfee8480be1b0efe3b636418d2648d5",
+              "scope": "fictional-transit-depot",
+              "service_date": "2027-01-04",
+              "route": "F-ROUTE-8",
+              "unit": "boardings",
+              "count_rule": "one count per service date, route and assigned run"
+            }
+          },
+          "step-02": {
+            "classification": "fictional_simulation",
+            "scope": "fictional-transit-depot",
+            "context_sha256": "fa3e58b5a830b01219e77e9a55a74baf8cfee8480be1b0efe3b636418d2648d5",
+            "guard_reviewed": true,
+            "body": {
+              "log_sha256": "4fad11a941f4d34cc6fc24e77d104b233ca0a5c80a1592eba8729332bfcfecc0",
+              "total": 120,
+              "signed_run_sheets_fixture": [
+                {
+                  "row_id": "F-ROW-D01",
+                  "sheet": "F-SHEET-D01",
+                  "row_sha256": "57c173aab7661f5682dc12cc35729c7bc3bee44e331d55cd9dd64a07f1c656fa",
+                  "fictional_reviewed": true
+                },
+                {
+                  "row_id": "F-ROW-D02",
+                  "sheet": "F-SHEET-D02",
+                  "row_sha256": "16f7fbef466ff8ee094e563f63d588ae8f5a948697056d8fc0c9531cae82a015",
+                  "fictional_reviewed": true
+                },
+                {
+                  "row_id": "F-ROW-D03",
+                  "sheet": "F-SHEET-D03",
+                  "row_sha256": "00e6de769e93d3475187911e711831f416d0e5d504373fcfa4b7a8eff6a8391e",
+                  "fictional_reviewed": true
+                },
+                {
+                  "row_id": "F-ROW-D04",
+                  "sheet": "F-SHEET-D04",
+                  "row_sha256": "ced6305bbf3cd7e08e3690d9bf1c23ea4758e27ef9f77aa8602174072a3edca8",
+                  "fictional_reviewed": true
+                }
+              ]
+            }
+          },
+          "step-03": {
+            "classification": "fictional_simulation",
+            "scope": "fictional-transit-depot",
+            "context_sha256": "fa3e58b5a830b01219e77e9a55a74baf8cfee8480be1b0efe3b636418d2648d5",
+            "guard_reviewed": false,
+            "body": {
+              "log_sha256": "1b0116bb8cb64420aaf192215ffd5c5b18a1b6312a920240c8b075d9ff20b4e4",
+              "total": 75,
+              "row_ids": [
+                "F-ROW-R01",
+                "F-ROW-R02",
+                "F-ROW-R03"
+              ],
+              "takeover_notes_sha256": "957c4fb37376b75a481173bcfff8ff4099d5549b62b1bf8e8b13f2af54f72efd"
+            }
+          }
+        }
+      },
+      "after": {
+        "logs": {
+          "depot": {
+            "classification": "fictional_simulation",
+            "scope": "fictional-transit-depot",
+            "service_date": "2027-01-04",
+            "route": "F-ROUTE-8",
+            "source": "depot",
+            "revision": "F-REV-DEPOT-1",
+            "rows": [
+              {
+                "row_id": "F-ROW-D01",
+                "observed_run": "R1",
+                "label_status": "assigned",
+                "departure": "06:00",
+                "vehicle": "F-BUS-1",
+                "boardings": 40,
+                "source_ref": "F-SHEET-D01"
+              },
+              {
+                "row_id": "F-ROW-D02",
+                "observed_run": "R2",
+                "label_status": "assigned",
+                "departure": "07:00",
+                "vehicle": "F-BUS-2",
+                "boardings": 25,
+                "source_ref": "F-SHEET-D02"
+              },
+              {
+                "row_id": "F-ROW-D03",
+                "observed_run": "R3",
+                "label_status": "assigned",
+                "departure": "08:00",
+                "vehicle": "F-BUS-3",
+                "boardings": 35,
+                "source_ref": "F-SHEET-D03"
+              },
+              {
+                "row_id": "F-ROW-D04",
+                "observed_run": "R4",
+                "label_status": "assigned",
+                "departure": "09:00",
+                "vehicle": "F-BUS-4",
+                "boardings": 20,
+                "source_ref": "F-SHEET-D04"
+              }
+            ]
+          },
+          "relief": {
+            "classification": "fictional_simulation",
+            "scope": "fictional-transit-depot",
+            "service_date": "2027-01-04",
+            "route": "F-ROUTE-8",
+            "source": "relief",
+            "revision": "F-REV-RELIEF-1",
+            "rows": [
+              {
+                "row_id": "F-ROW-R01",
+                "observed_run": "R4",
+                "label_status": "assigned",
+                "departure": "09:00",
+                "vehicle": "F-BUS-4",
+                "boardings": 20,
+                "source_ref": "F-SHEET-R01"
+              },
+              {
+                "row_id": "F-ROW-R02",
+                "observed_run": "R2",
+                "label_status": "spare-label",
+                "departure": "10:00",
+                "vehicle": "F-BUS-4",
+                "boardings": 30,
+                "source_ref": "F-SHEET-R02"
+              },
+              {
+                "row_id": "F-ROW-R03",
+                "observed_run": "R6",
+                "label_status": "assigned",
+                "departure": "11:00",
+                "vehicle": "F-BUS-4",
+                "boardings": 25,
+                "source_ref": "F-SHEET-R03"
+              }
+            ]
+          }
         },
-        "step-03": {
-          "token": "FIXTURE-W096-original-step-03",
-          "scope": "fiction-a",
-          "version": "fixture-v1",
-          "claim": "Candidate evidence: Relief log totalling 75, including 20 on run R4",
-          "guard_reviewed": true,
-          "fictional": true
-        },
-        "step-04": {
-          "token": "FIXTURE-W096-original-step-04",
-          "scope": "fiction-a",
-          "version": "fixture-v1",
-          "claim": "Candidate evidence: One matching run and both source rows for its 20 boardings",
-          "guard_reviewed": true,
-          "fictional": true
-        },
-        "step-05": {
-          "token": "FIXTURE-W096-original-step-05",
-          "scope": "fiction-a",
-          "version": "fixture-v1",
-          "claim": "Candidate evidence: 175 boardings from 195 reported, with 20 excluded",
-          "guard_reviewed": true,
-          "fictional": true
-        },
-        "step-06": {
-          "token": "FIXTURE-W096-original-step-06",
-          "scope": "fiction-a",
-          "version": "fixture-v1",
-          "claim": "Candidate evidence: Planner’s independent tally of 175 and signed review",
-          "guard_reviewed": true,
-          "fictional": true
+        "slips": [
+          {
+            "classification": "fictional_simulation",
+            "scope": "fictional-transit-depot",
+            "service_date": "2027-01-04",
+            "route": "F-ROUTE-8",
+            "relief_revision": "F-REV-RELIEF-1",
+            "row_id": "F-ROW-R02",
+            "row_sha256": "c78aca8f58f0eb2025c54631b1935cca0f5ed7cc8b2c5165c3b2cbf33880a0af",
+            "old_label": "R2",
+            "assigned_run": "R5",
+            "departure": "10:00",
+            "vehicle": "F-BUS-4",
+            "issuer": "depot-clerk",
+            "reviewed": true
+          }
+        ],
+        "takeover_notes": [
+          {
+            "classification": "fictional_simulation",
+            "scope": "fictional-transit-depot",
+            "service_date": "2027-01-04",
+            "route": "F-ROUTE-8",
+            "run": "R4",
+            "departure": "09:00",
+            "vehicle": "F-BUS-4",
+            "depot_revision": "F-REV-DEPOT-1",
+            "relief_revision": "F-REV-RELIEF-1",
+            "depot_row": "F-ROW-D04",
+            "relief_row": "F-ROW-R01",
+            "depot_row_sha256": "ced6305bbf3cd7e08e3690d9bf1c23ea4758e27ef9f77aa8602174072a3edca8",
+            "relief_row_sha256": "b427b3e8f8753f73ae63d094f0640774ad518b76db71547b8720aeb1407a81e8",
+            "takeover_at": "09:00",
+            "reviewed": true
+          }
+        ],
+        "correction": null,
+        "evidence": {
+          "step-01": {
+            "classification": "fictional_simulation",
+            "scope": "fictional-transit-depot",
+            "context_sha256": "fa3e58b5a830b01219e77e9a55a74baf8cfee8480be1b0efe3b636418d2648d5",
+            "guard_reviewed": false,
+            "body": {
+              "context_sha256": "fa3e58b5a830b01219e77e9a55a74baf8cfee8480be1b0efe3b636418d2648d5",
+              "scope": "fictional-transit-depot",
+              "service_date": "2027-01-04",
+              "route": "F-ROUTE-8",
+              "unit": "boardings",
+              "count_rule": "one count per service date, route and assigned run"
+            }
+          },
+          "step-02": {
+            "classification": "fictional_simulation",
+            "scope": "fictional-transit-depot",
+            "context_sha256": "fa3e58b5a830b01219e77e9a55a74baf8cfee8480be1b0efe3b636418d2648d5",
+            "guard_reviewed": true,
+            "body": {
+              "log_sha256": "4fad11a941f4d34cc6fc24e77d104b233ca0a5c80a1592eba8729332bfcfecc0",
+              "total": 120,
+              "signed_run_sheets_fixture": [
+                {
+                  "row_id": "F-ROW-D01",
+                  "sheet": "F-SHEET-D01",
+                  "row_sha256": "57c173aab7661f5682dc12cc35729c7bc3bee44e331d55cd9dd64a07f1c656fa",
+                  "fictional_reviewed": true
+                },
+                {
+                  "row_id": "F-ROW-D02",
+                  "sheet": "F-SHEET-D02",
+                  "row_sha256": "16f7fbef466ff8ee094e563f63d588ae8f5a948697056d8fc0c9531cae82a015",
+                  "fictional_reviewed": true
+                },
+                {
+                  "row_id": "F-ROW-D03",
+                  "sheet": "F-SHEET-D03",
+                  "row_sha256": "00e6de769e93d3475187911e711831f416d0e5d504373fcfa4b7a8eff6a8391e",
+                  "fictional_reviewed": true
+                },
+                {
+                  "row_id": "F-ROW-D04",
+                  "sheet": "F-SHEET-D04",
+                  "row_sha256": "ced6305bbf3cd7e08e3690d9bf1c23ea4758e27ef9f77aa8602174072a3edca8",
+                  "fictional_reviewed": true
+                }
+              ]
+            }
+          },
+          "step-03": {
+            "classification": "fictional_simulation",
+            "scope": "fictional-transit-depot",
+            "context_sha256": "fa3e58b5a830b01219e77e9a55a74baf8cfee8480be1b0efe3b636418d2648d5",
+            "guard_reviewed": false,
+            "body": {
+              "log_sha256": "1b0116bb8cb64420aaf192215ffd5c5b18a1b6312a920240c8b075d9ff20b4e4",
+              "total": 75,
+              "row_ids": [
+                "F-ROW-R01",
+                "F-ROW-R02",
+                "F-ROW-R03"
+              ],
+              "takeover_notes_sha256": "957c4fb37376b75a481173bcfff8ff4099d5549b62b1bf8e8b13f2af54f72efd"
+            }
+          },
+          "step-04": {
+            "classification": "fictional_simulation",
+            "scope": "fictional-transit-depot",
+            "context_sha256": "fa3e58b5a830b01219e77e9a55a74baf8cfee8480be1b0efe3b636418d2648d5",
+            "guard_reviewed": true,
+            "body": {
+              "log_pins": {
+                "depot": "4fad11a941f4d34cc6fc24e77d104b233ca0a5c80a1592eba8729332bfcfecc0",
+                "relief": "1b0116bb8cb64420aaf192215ffd5c5b18a1b6312a920240c8b075d9ff20b4e4"
+              },
+              "dispatch_slips_sha256": "8ec7e14f28d6861ac7aef90b1ddd2a6c8661493a2c577c4115b7ae30bcb9a4a0",
+              "takeover_notes_sha256": "957c4fb37376b75a481173bcfff8ff4099d5549b62b1bf8e8b13f2af54f72efd",
+              "matched_rows": {
+                "relief:F-ROW-R01": {
+                  "source": "relief",
+                  "revision": "F-REV-RELIEF-1",
+                  "row_id": "F-ROW-R01",
+                  "row_sha256": "b427b3e8f8753f73ae63d094f0640774ad518b76db71547b8720aeb1407a81e8",
+                  "assigned_run": "R4",
+                  "reported_boardings": 20,
+                  "disposition": "excluded-duplicate",
+                  "contribution": 0,
+                  "reason": "same-run-same-count-reviewed",
+                  "kept_row": "depot:F-ROW-D04",
+                  "evidence_sha256": "d35851652e163b03f2247c79ba7cfbdc8c02c1d9e808d2de26f36c9ad37dbe30"
+                }
+              }
+            }
+          },
+          "step-05": {
+            "classification": "fictional_simulation",
+            "scope": "fictional-transit-depot",
+            "context_sha256": "fa3e58b5a830b01219e77e9a55a74baf8cfee8480be1b0efe3b636418d2648d5",
+            "guard_reviewed": false,
+            "body": {
+              "result_sha256": "dd07e523b8a497bddf5c11c4ac826821053cd68793c23ef9bf73407157e94f72",
+              "unit": "boardings",
+              "raw_total": 195,
+              "total": 175,
+              "excluded": 20,
+              "next_run_row": "relief:F-ROW-R03",
+              "next_run_trace_sha256": "e650d46eadbb8cdf86fb986df04f7a79883b2f009e4288f79cb8f859357149e2"
+            }
+          },
+          "step-06": {
+            "classification": "fictional_simulation",
+            "scope": "fictional-transit-depot",
+            "context_sha256": "fa3e58b5a830b01219e77e9a55a74baf8cfee8480be1b0efe3b636418d2648d5",
+            "guard_reviewed": true,
+            "body": {
+              "classification": "fictional_simulation",
+              "scope": "fictional-transit-depot",
+              "service_date": "2027-01-04",
+              "route": "F-ROUTE-8",
+              "unit": "boardings",
+              "log_pins": {
+                "depot": "4fad11a941f4d34cc6fc24e77d104b233ca0a5c80a1592eba8729332bfcfecc0",
+                "relief": "1b0116bb8cb64420aaf192215ffd5c5b18a1b6312a920240c8b075d9ff20b4e4"
+              },
+              "slips_sha256": "8ec7e14f28d6861ac7aef90b1ddd2a6c8661493a2c577c4115b7ae30bcb9a4a0",
+              "notes_sha256": "957c4fb37376b75a481173bcfff8ff4099d5549b62b1bf8e8b13f2af54f72efd",
+              "independent_total": 175,
+              "per_run_sha256": "1cf233323bd48f9d8c79d35d2ac2dd920d074e2076717974e524ca458f2c9b09",
+              "lineage_sha256": "84249839b2d08e937f78da5e15344e106f463692428003fd5885b1490fa7b11a",
+              "reviewer": "transit-planner",
+              "fictional_reviewed": true,
+              "native_effect": false
+            }
+          }
         }
       },
       "interruption": {
         "before": "step-04",
-        "owner": "relief-dispatcher",
-        "condition": "A spare bus kept its old run label",
-        "recovery": "Hold the row out of the comparison until the depot clerk supplies the dispatch slip.",
-        "proof": "Dated link from the spare bus label to the assigned run",
-        "recovery_evidence": {
-          "token": "FIXTURE-W096-original-RECOVERY",
-          "scope": "fiction-a",
-          "version": "fixture-v2",
-          "claim": "Dated link from the spare bus label to the assigned run",
-          "reviewed": true,
-          "fictional": true
-        }
+        "pattern": "M04",
+        "held_row_ids": [
+          "F-ROW-R02"
+        ],
+        "recovery": "Dated depot-clerk slip binds raw label, exact relief revision and row fingerprint, departure, vehicle and assigned run."
       },
       "expected_before_recovery": {
+        "completed": [
+          "step-01",
+          "step-02",
+          "step-03"
+        ],
         "blocked": [
           "step-04",
           "step-05",
           "step-06"
         ],
-        "retained": [
-          "step-01",
-          "step-02",
-          "step-03"
-        ]
+        "native_effect": false
       },
       "expected_after_recovery": {
         "completed": [
@@ -197,95 +638,600 @@
           "step-05",
           "step-06"
         ],
+        "blocked": [],
         "native_effect": false
       },
-      "expected_negative_cases": [
-        "wrong_scope",
-        "missing_guard_evidence",
-        "missing_recovery",
-        "stale_version"
-      ]
+      "expected_reported": {
+        "depot": 120,
+        "relief": 75
+      },
+      "expected_per_run": {
+        "R1": 40,
+        "R2": 25,
+        "R3": 35,
+        "R4": 20,
+        "R5": 30,
+        "R6": 25
+      },
+      "expected_total": 175,
+      "expected_excluded": 20,
+      "expected_before_untraceable": 1
     },
     {
       "scenario": "transfer",
-      "trigger": "One run appears twice in a fixture export; reconcile event IDs before reporting.",
-      "outcome": "A reviewed local candidate addresses this trigger with an equivalent evidence route. Measurement: elapsed minutes from alternative report to reviewed candidate; original measure remains Count the source rows a second analyst cannot trace to the total or an explained exclusion.",
-      "evidence": {
-        "step-01": {
-          "token": "FIXTURE-W096-transfer-step-01",
-          "scope": "fiction-a",
-          "version": "fixture-v1",
-          "claim": "Candidate evidence: Scope naming Route 8, Monday and boardings per run",
-          "guard_reviewed": true,
-          "fictional": true
+      "classification": "fictional_simulation",
+      "trigger": "A separate museum shuttle teaching exercise has two duplicated handoff rows, a spare bus retaining R3 on its distinct later trip, and the same synthetic vehicle ID used for multiple runs.",
+      "outcome": "Use two exact takeover notes and a dated R5 slip; retain both later runs and independently reconcile 125 reported to 93 boardings.",
+      "context": {
+        "classification": "fictional_simulation",
+        "scope": "fictional-museum-shuttle",
+        "service_date": "2027-02-01",
+        "route": "F-ROUTE-M",
+        "unit": "boardings",
+        "count_rule": "one count per service date, route and assigned run",
+        "dispatch_plan": [
+          {
+            "run": "R1",
+            "departure": "06:00",
+            "vehicle": "F-BUS-1"
+          },
+          {
+            "run": "R2",
+            "departure": "07:00",
+            "vehicle": "F-BUS-2"
+          },
+          {
+            "run": "R3",
+            "departure": "08:00",
+            "vehicle": "F-BUS-3"
+          },
+          {
+            "run": "R4",
+            "departure": "09:00",
+            "vehicle": "F-BUS-3"
+          },
+          {
+            "run": "R5",
+            "departure": "10:00",
+            "vehicle": "F-BUS-3"
+          },
+          {
+            "run": "R6",
+            "departure": "11:00",
+            "vehicle": "F-BUS-3"
+          }
+        ]
+      },
+      "initial_state": {
+        "scope": "fictional-museum-shuttle",
+        "context_sha256": "721271203ffd2b9bdfb95471e3b7f26aaafd962b4c4920b1332d562e2cf04b24",
+        "completed": [],
+        "native_effect": false
+      },
+      "before": {
+        "logs": {
+          "depot": {
+            "classification": "fictional_simulation",
+            "scope": "fictional-museum-shuttle",
+            "service_date": "2027-02-01",
+            "route": "F-ROUTE-M",
+            "source": "depot",
+            "revision": "F-REV-DEPOT-1",
+            "rows": [
+              {
+                "row_id": "F-ROW-D01",
+                "observed_run": "R1",
+                "label_status": "assigned",
+                "departure": "06:00",
+                "vehicle": "F-BUS-1",
+                "boardings": 20,
+                "source_ref": "F-SHEET-D01"
+              },
+              {
+                "row_id": "F-ROW-D02",
+                "observed_run": "R2",
+                "label_status": "assigned",
+                "departure": "07:00",
+                "vehicle": "F-BUS-2",
+                "boardings": 18,
+                "source_ref": "F-SHEET-D02"
+              },
+              {
+                "row_id": "F-ROW-D03",
+                "observed_run": "R3",
+                "label_status": "assigned",
+                "departure": "08:00",
+                "vehicle": "F-BUS-3",
+                "boardings": 12,
+                "source_ref": "F-SHEET-D03"
+              },
+              {
+                "row_id": "F-ROW-D04",
+                "observed_run": "R4",
+                "label_status": "assigned",
+                "departure": "09:00",
+                "vehicle": "F-BUS-3",
+                "boardings": 20,
+                "source_ref": "F-SHEET-D04"
+              }
+            ]
+          },
+          "relief": {
+            "classification": "fictional_simulation",
+            "scope": "fictional-museum-shuttle",
+            "service_date": "2027-02-01",
+            "route": "F-ROUTE-M",
+            "source": "relief",
+            "revision": "F-REV-RELIEF-1",
+            "rows": [
+              {
+                "row_id": "F-ROW-R01",
+                "observed_run": "R3",
+                "label_status": "assigned",
+                "departure": "08:00",
+                "vehicle": "F-BUS-3",
+                "boardings": 12,
+                "source_ref": "F-SHEET-R01"
+              },
+              {
+                "row_id": "F-ROW-R02",
+                "observed_run": "R4",
+                "label_status": "assigned",
+                "departure": "09:00",
+                "vehicle": "F-BUS-3",
+                "boardings": 20,
+                "source_ref": "F-SHEET-R02"
+              },
+              {
+                "row_id": "F-ROW-R03",
+                "observed_run": "R3",
+                "label_status": "spare-label",
+                "departure": "10:00",
+                "vehicle": "F-BUS-3",
+                "boardings": 15,
+                "source_ref": "F-SHEET-R03"
+              },
+              {
+                "row_id": "F-ROW-R04",
+                "observed_run": "R6",
+                "label_status": "assigned",
+                "departure": "11:00",
+                "vehicle": "F-BUS-3",
+                "boardings": 8,
+                "source_ref": "F-SHEET-R04"
+              }
+            ]
+          }
         },
-        "step-02": {
-          "token": "FIXTURE-W096-transfer-step-02",
-          "scope": "fiction-a",
-          "version": "fixture-v1",
-          "claim": "Candidate evidence: Run list totalling 120, including 20 on run R4",
-          "guard_reviewed": true,
-          "fictional": true
+        "slips": [],
+        "takeover_notes": [
+          {
+            "classification": "fictional_simulation",
+            "scope": "fictional-museum-shuttle",
+            "service_date": "2027-02-01",
+            "route": "F-ROUTE-M",
+            "run": "R3",
+            "departure": "08:00",
+            "vehicle": "F-BUS-3",
+            "depot_revision": "F-REV-DEPOT-1",
+            "relief_revision": "F-REV-RELIEF-1",
+            "depot_row": "F-ROW-D03",
+            "relief_row": "F-ROW-R01",
+            "depot_row_sha256": "3c446606e450462577116a74990ac4df9a70cbce5d25c39088e3490c873031d8",
+            "relief_row_sha256": "a9c64d3ca9e4e03d6a58783608176742712c6b09f9aa56ac5d12eefbe1d12648",
+            "takeover_at": "08:00",
+            "reviewed": true
+          },
+          {
+            "classification": "fictional_simulation",
+            "scope": "fictional-museum-shuttle",
+            "service_date": "2027-02-01",
+            "route": "F-ROUTE-M",
+            "run": "R4",
+            "departure": "09:00",
+            "vehicle": "F-BUS-3",
+            "depot_revision": "F-REV-DEPOT-1",
+            "relief_revision": "F-REV-RELIEF-1",
+            "depot_row": "F-ROW-D04",
+            "relief_row": "F-ROW-R02",
+            "depot_row_sha256": "c36f1a5c6dbd1e619d347db522534bde2062318e5a118438a8c4d8dc06ff77b6",
+            "relief_row_sha256": "d1bd2dd805c7fe8c614d5d8fb289c250a2146357bd44aeabe1dfa4ebc2f7416f",
+            "takeover_at": "09:00",
+            "reviewed": true
+          }
+        ],
+        "correction": null,
+        "evidence": {
+          "step-01": {
+            "classification": "fictional_simulation",
+            "scope": "fictional-museum-shuttle",
+            "context_sha256": "721271203ffd2b9bdfb95471e3b7f26aaafd962b4c4920b1332d562e2cf04b24",
+            "guard_reviewed": false,
+            "body": {
+              "context_sha256": "721271203ffd2b9bdfb95471e3b7f26aaafd962b4c4920b1332d562e2cf04b24",
+              "scope": "fictional-museum-shuttle",
+              "service_date": "2027-02-01",
+              "route": "F-ROUTE-M",
+              "unit": "boardings",
+              "count_rule": "one count per service date, route and assigned run"
+            }
+          },
+          "step-02": {
+            "classification": "fictional_simulation",
+            "scope": "fictional-museum-shuttle",
+            "context_sha256": "721271203ffd2b9bdfb95471e3b7f26aaafd962b4c4920b1332d562e2cf04b24",
+            "guard_reviewed": true,
+            "body": {
+              "log_sha256": "c74b40f36c25b5bcce8572051ccc37296e0ae5f2fc3ce03281fc2da8f973480d",
+              "total": 70,
+              "signed_run_sheets_fixture": [
+                {
+                  "row_id": "F-ROW-D01",
+                  "sheet": "F-SHEET-D01",
+                  "row_sha256": "7ed53ba33f4cd22dbe71b6803eaffe5630501935821616d605cc037f5c346c33",
+                  "fictional_reviewed": true
+                },
+                {
+                  "row_id": "F-ROW-D02",
+                  "sheet": "F-SHEET-D02",
+                  "row_sha256": "c89d9c4c2aa7b3c6ab99f5890271e71bb171824a9df53050f8776c492de45891",
+                  "fictional_reviewed": true
+                },
+                {
+                  "row_id": "F-ROW-D03",
+                  "sheet": "F-SHEET-D03",
+                  "row_sha256": "3c446606e450462577116a74990ac4df9a70cbce5d25c39088e3490c873031d8",
+                  "fictional_reviewed": true
+                },
+                {
+                  "row_id": "F-ROW-D04",
+                  "sheet": "F-SHEET-D04",
+                  "row_sha256": "c36f1a5c6dbd1e619d347db522534bde2062318e5a118438a8c4d8dc06ff77b6",
+                  "fictional_reviewed": true
+                }
+              ]
+            }
+          },
+          "step-03": {
+            "classification": "fictional_simulation",
+            "scope": "fictional-museum-shuttle",
+            "context_sha256": "721271203ffd2b9bdfb95471e3b7f26aaafd962b4c4920b1332d562e2cf04b24",
+            "guard_reviewed": false,
+            "body": {
+              "log_sha256": "3ee09c7c73561f8d1b00e9d343ddecba73c45e9cb7e97f4e6e9da0296376ca80",
+              "total": 55,
+              "row_ids": [
+                "F-ROW-R01",
+                "F-ROW-R02",
+                "F-ROW-R03",
+                "F-ROW-R04"
+              ],
+              "takeover_notes_sha256": "4c7c9bbd590703d3e40be26e827a1fa4347588a4931878263dc04178ba9fa14e"
+            }
+          }
+        }
+      },
+      "after": {
+        "logs": {
+          "depot": {
+            "classification": "fictional_simulation",
+            "scope": "fictional-museum-shuttle",
+            "service_date": "2027-02-01",
+            "route": "F-ROUTE-M",
+            "source": "depot",
+            "revision": "F-REV-DEPOT-1",
+            "rows": [
+              {
+                "row_id": "F-ROW-D01",
+                "observed_run": "R1",
+                "label_status": "assigned",
+                "departure": "06:00",
+                "vehicle": "F-BUS-1",
+                "boardings": 20,
+                "source_ref": "F-SHEET-D01"
+              },
+              {
+                "row_id": "F-ROW-D02",
+                "observed_run": "R2",
+                "label_status": "assigned",
+                "departure": "07:00",
+                "vehicle": "F-BUS-2",
+                "boardings": 18,
+                "source_ref": "F-SHEET-D02"
+              },
+              {
+                "row_id": "F-ROW-D03",
+                "observed_run": "R3",
+                "label_status": "assigned",
+                "departure": "08:00",
+                "vehicle": "F-BUS-3",
+                "boardings": 12,
+                "source_ref": "F-SHEET-D03"
+              },
+              {
+                "row_id": "F-ROW-D04",
+                "observed_run": "R4",
+                "label_status": "assigned",
+                "departure": "09:00",
+                "vehicle": "F-BUS-3",
+                "boardings": 20,
+                "source_ref": "F-SHEET-D04"
+              }
+            ]
+          },
+          "relief": {
+            "classification": "fictional_simulation",
+            "scope": "fictional-museum-shuttle",
+            "service_date": "2027-02-01",
+            "route": "F-ROUTE-M",
+            "source": "relief",
+            "revision": "F-REV-RELIEF-1",
+            "rows": [
+              {
+                "row_id": "F-ROW-R01",
+                "observed_run": "R3",
+                "label_status": "assigned",
+                "departure": "08:00",
+                "vehicle": "F-BUS-3",
+                "boardings": 12,
+                "source_ref": "F-SHEET-R01"
+              },
+              {
+                "row_id": "F-ROW-R02",
+                "observed_run": "R4",
+                "label_status": "assigned",
+                "departure": "09:00",
+                "vehicle": "F-BUS-3",
+                "boardings": 20,
+                "source_ref": "F-SHEET-R02"
+              },
+              {
+                "row_id": "F-ROW-R03",
+                "observed_run": "R3",
+                "label_status": "spare-label",
+                "departure": "10:00",
+                "vehicle": "F-BUS-3",
+                "boardings": 15,
+                "source_ref": "F-SHEET-R03"
+              },
+              {
+                "row_id": "F-ROW-R04",
+                "observed_run": "R6",
+                "label_status": "assigned",
+                "departure": "11:00",
+                "vehicle": "F-BUS-3",
+                "boardings": 8,
+                "source_ref": "F-SHEET-R04"
+              }
+            ]
+          }
         },
-        "step-03": {
-          "token": "FIXTURE-W096-transfer-step-03",
-          "scope": "fiction-a",
-          "version": "fixture-v1",
-          "claim": "Candidate evidence: Relief log totalling 75, including 20 on run R4",
-          "guard_reviewed": true,
-          "fictional": true
-        },
-        "step-04": {
-          "token": "FIXTURE-W096-transfer-step-04",
-          "scope": "fiction-a",
-          "version": "fixture-v1",
-          "claim": "Candidate evidence: One matching run and both source rows for its 20 boardings; explicit item and revision match required.",
-          "guard_reviewed": true,
-          "fictional": true
-        },
-        "step-05": {
-          "token": "FIXTURE-W096-transfer-step-05",
-          "scope": "fiction-a",
-          "version": "fixture-v1",
-          "claim": "Candidate evidence: 175 boardings from 195 reported, with 20 excluded",
-          "guard_reviewed": true,
-          "fictional": true
-        },
-        "step-06": {
-          "token": "FIXTURE-W096-transfer-step-06",
-          "scope": "fiction-a",
-          "version": "fixture-v1",
-          "claim": "Candidate evidence: Planner’s independent tally of 175 and signed review",
-          "guard_reviewed": true,
-          "fictional": true
+        "slips": [
+          {
+            "classification": "fictional_simulation",
+            "scope": "fictional-museum-shuttle",
+            "service_date": "2027-02-01",
+            "route": "F-ROUTE-M",
+            "relief_revision": "F-REV-RELIEF-1",
+            "row_id": "F-ROW-R03",
+            "row_sha256": "233b5b2050597164e7c70fa4106f2d7fcc35205e094ab29a572086d222e205ad",
+            "old_label": "R3",
+            "assigned_run": "R5",
+            "departure": "10:00",
+            "vehicle": "F-BUS-3",
+            "issuer": "depot-clerk",
+            "reviewed": true
+          }
+        ],
+        "takeover_notes": [
+          {
+            "classification": "fictional_simulation",
+            "scope": "fictional-museum-shuttle",
+            "service_date": "2027-02-01",
+            "route": "F-ROUTE-M",
+            "run": "R3",
+            "departure": "08:00",
+            "vehicle": "F-BUS-3",
+            "depot_revision": "F-REV-DEPOT-1",
+            "relief_revision": "F-REV-RELIEF-1",
+            "depot_row": "F-ROW-D03",
+            "relief_row": "F-ROW-R01",
+            "depot_row_sha256": "3c446606e450462577116a74990ac4df9a70cbce5d25c39088e3490c873031d8",
+            "relief_row_sha256": "a9c64d3ca9e4e03d6a58783608176742712c6b09f9aa56ac5d12eefbe1d12648",
+            "takeover_at": "08:00",
+            "reviewed": true
+          },
+          {
+            "classification": "fictional_simulation",
+            "scope": "fictional-museum-shuttle",
+            "service_date": "2027-02-01",
+            "route": "F-ROUTE-M",
+            "run": "R4",
+            "departure": "09:00",
+            "vehicle": "F-BUS-3",
+            "depot_revision": "F-REV-DEPOT-1",
+            "relief_revision": "F-REV-RELIEF-1",
+            "depot_row": "F-ROW-D04",
+            "relief_row": "F-ROW-R02",
+            "depot_row_sha256": "c36f1a5c6dbd1e619d347db522534bde2062318e5a118438a8c4d8dc06ff77b6",
+            "relief_row_sha256": "d1bd2dd805c7fe8c614d5d8fb289c250a2146357bd44aeabe1dfa4ebc2f7416f",
+            "takeover_at": "09:00",
+            "reviewed": true
+          }
+        ],
+        "correction": null,
+        "evidence": {
+          "step-01": {
+            "classification": "fictional_simulation",
+            "scope": "fictional-museum-shuttle",
+            "context_sha256": "721271203ffd2b9bdfb95471e3b7f26aaafd962b4c4920b1332d562e2cf04b24",
+            "guard_reviewed": false,
+            "body": {
+              "context_sha256": "721271203ffd2b9bdfb95471e3b7f26aaafd962b4c4920b1332d562e2cf04b24",
+              "scope": "fictional-museum-shuttle",
+              "service_date": "2027-02-01",
+              "route": "F-ROUTE-M",
+              "unit": "boardings",
+              "count_rule": "one count per service date, route and assigned run"
+            }
+          },
+          "step-02": {
+            "classification": "fictional_simulation",
+            "scope": "fictional-museum-shuttle",
+            "context_sha256": "721271203ffd2b9bdfb95471e3b7f26aaafd962b4c4920b1332d562e2cf04b24",
+            "guard_reviewed": true,
+            "body": {
+              "log_sha256": "c74b40f36c25b5bcce8572051ccc37296e0ae5f2fc3ce03281fc2da8f973480d",
+              "total": 70,
+              "signed_run_sheets_fixture": [
+                {
+                  "row_id": "F-ROW-D01",
+                  "sheet": "F-SHEET-D01",
+                  "row_sha256": "7ed53ba33f4cd22dbe71b6803eaffe5630501935821616d605cc037f5c346c33",
+                  "fictional_reviewed": true
+                },
+                {
+                  "row_id": "F-ROW-D02",
+                  "sheet": "F-SHEET-D02",
+                  "row_sha256": "c89d9c4c2aa7b3c6ab99f5890271e71bb171824a9df53050f8776c492de45891",
+                  "fictional_reviewed": true
+                },
+                {
+                  "row_id": "F-ROW-D03",
+                  "sheet": "F-SHEET-D03",
+                  "row_sha256": "3c446606e450462577116a74990ac4df9a70cbce5d25c39088e3490c873031d8",
+                  "fictional_reviewed": true
+                },
+                {
+                  "row_id": "F-ROW-D04",
+                  "sheet": "F-SHEET-D04",
+                  "row_sha256": "c36f1a5c6dbd1e619d347db522534bde2062318e5a118438a8c4d8dc06ff77b6",
+                  "fictional_reviewed": true
+                }
+              ]
+            }
+          },
+          "step-03": {
+            "classification": "fictional_simulation",
+            "scope": "fictional-museum-shuttle",
+            "context_sha256": "721271203ffd2b9bdfb95471e3b7f26aaafd962b4c4920b1332d562e2cf04b24",
+            "guard_reviewed": false,
+            "body": {
+              "log_sha256": "3ee09c7c73561f8d1b00e9d343ddecba73c45e9cb7e97f4e6e9da0296376ca80",
+              "total": 55,
+              "row_ids": [
+                "F-ROW-R01",
+                "F-ROW-R02",
+                "F-ROW-R03",
+                "F-ROW-R04"
+              ],
+              "takeover_notes_sha256": "4c7c9bbd590703d3e40be26e827a1fa4347588a4931878263dc04178ba9fa14e"
+            }
+          },
+          "step-04": {
+            "classification": "fictional_simulation",
+            "scope": "fictional-museum-shuttle",
+            "context_sha256": "721271203ffd2b9bdfb95471e3b7f26aaafd962b4c4920b1332d562e2cf04b24",
+            "guard_reviewed": true,
+            "body": {
+              "log_pins": {
+                "depot": "c74b40f36c25b5bcce8572051ccc37296e0ae5f2fc3ce03281fc2da8f973480d",
+                "relief": "3ee09c7c73561f8d1b00e9d343ddecba73c45e9cb7e97f4e6e9da0296376ca80"
+              },
+              "dispatch_slips_sha256": "ce0561cd55d75dff6cdf1a601a7527cff4dfdd595c05b457a1d1242f1f7ac394",
+              "takeover_notes_sha256": "4c7c9bbd590703d3e40be26e827a1fa4347588a4931878263dc04178ba9fa14e",
+              "matched_rows": {
+                "relief:F-ROW-R01": {
+                  "source": "relief",
+                  "revision": "F-REV-RELIEF-1",
+                  "row_id": "F-ROW-R01",
+                  "row_sha256": "a9c64d3ca9e4e03d6a58783608176742712c6b09f9aa56ac5d12eefbe1d12648",
+                  "assigned_run": "R3",
+                  "reported_boardings": 12,
+                  "disposition": "excluded-duplicate",
+                  "contribution": 0,
+                  "reason": "same-run-same-count-reviewed",
+                  "kept_row": "depot:F-ROW-D03",
+                  "evidence_sha256": "39a78394d3d76c2caa9b9834accdbcdeceb4607764fd429450addff1b134d8d6"
+                },
+                "relief:F-ROW-R02": {
+                  "source": "relief",
+                  "revision": "F-REV-RELIEF-1",
+                  "row_id": "F-ROW-R02",
+                  "row_sha256": "d1bd2dd805c7fe8c614d5d8fb289c250a2146357bd44aeabe1dfa4ebc2f7416f",
+                  "assigned_run": "R4",
+                  "reported_boardings": 20,
+                  "disposition": "excluded-duplicate",
+                  "contribution": 0,
+                  "reason": "same-run-same-count-reviewed",
+                  "kept_row": "depot:F-ROW-D04",
+                  "evidence_sha256": "3b03c2947667a4ab8f50a1eeb4847bd50526cbfcb74c37eeadaffac7cb4dd18e"
+                }
+              }
+            }
+          },
+          "step-05": {
+            "classification": "fictional_simulation",
+            "scope": "fictional-museum-shuttle",
+            "context_sha256": "721271203ffd2b9bdfb95471e3b7f26aaafd962b4c4920b1332d562e2cf04b24",
+            "guard_reviewed": false,
+            "body": {
+              "result_sha256": "e63e7e7711acaf54b29ea50b5806af6184702013c957614e4e34f38ee714053c",
+              "unit": "boardings",
+              "raw_total": 125,
+              "total": 93,
+              "excluded": 32,
+              "next_run_row": "relief:F-ROW-R04",
+              "next_run_trace_sha256": "eadc04777cdcb5c7235854124180e8fd1359fe9ff6c83bf6d8089bbb65b9bb19"
+            }
+          },
+          "step-06": {
+            "classification": "fictional_simulation",
+            "scope": "fictional-museum-shuttle",
+            "context_sha256": "721271203ffd2b9bdfb95471e3b7f26aaafd962b4c4920b1332d562e2cf04b24",
+            "guard_reviewed": true,
+            "body": {
+              "classification": "fictional_simulation",
+              "scope": "fictional-museum-shuttle",
+              "service_date": "2027-02-01",
+              "route": "F-ROUTE-M",
+              "unit": "boardings",
+              "log_pins": {
+                "depot": "c74b40f36c25b5bcce8572051ccc37296e0ae5f2fc3ce03281fc2da8f973480d",
+                "relief": "3ee09c7c73561f8d1b00e9d343ddecba73c45e9cb7e97f4e6e9da0296376ca80"
+              },
+              "slips_sha256": "ce0561cd55d75dff6cdf1a601a7527cff4dfdd595c05b457a1d1242f1f7ac394",
+              "notes_sha256": "4c7c9bbd590703d3e40be26e827a1fa4347588a4931878263dc04178ba9fa14e",
+              "independent_total": 93,
+              "per_run_sha256": "db2a6dcb61dbbd677a1cd67f8b1924dd342b4591c9ecae7fa2bb088102096801",
+              "lineage_sha256": "5b5f85c957ba26b92269e03c129de16eb6088bb521f0b6083b830942320a8d44",
+              "reviewer": "transit-planner",
+              "fictional_reviewed": true,
+              "native_effect": false
+            }
+          }
         }
       },
       "interruption": {
         "before": "step-04",
-        "owner": "relief-dispatcher",
-        "condition": "The alternative record is not yet attributable to the correct item and revision. One run appears twice in a fixture export; reconcile event IDs before reporting.",
-        "recovery": "Adapt the source exception review to the alternate item: Hold the row out of the comparison until the depot clerk supplies the dispatch slip. Require a locally reviewed evidence reference, never an actual owner approval.",
-        "proof": "Alternate context review note identifying item, scope and version; Dated link from the spare bus label to the assigned run is the source analogy.",
-        "recovery_evidence": {
-          "token": "FIXTURE-W096-transfer-RECOVERY",
-          "scope": "fiction-a",
-          "version": "fixture-v2",
-          "claim": "Alternate context review note identifying item, scope and version; Dated link from the spare bus label to the assigned run is the source analogy.",
-          "reviewed": true,
-          "fictional": true
-        }
+        "pattern": "M04",
+        "held_row_ids": [
+          "F-ROW-R03"
+        ],
+        "recovery": "Dated depot-clerk slip binds raw label, exact relief revision and row fingerprint, departure, vehicle and assigned run."
       },
       "expected_before_recovery": {
+        "completed": [
+          "step-01",
+          "step-02",
+          "step-03"
+        ],
         "blocked": [
           "step-04",
           "step-05",
           "step-06"
         ],
-        "retained": [
-          "step-01",
-          "step-02",
-          "step-03"
-        ]
+        "native_effect": false
       },
       "expected_after_recovery": {
         "completed": [
@@ -296,95 +1242,558 @@
           "step-05",
           "step-06"
         ],
+        "blocked": [],
         "native_effect": false
       },
-      "expected_negative_cases": [
-        "wrong_scope",
-        "missing_guard_evidence",
-        "missing_recovery",
-        "stale_version"
-      ]
+      "expected_reported": {
+        "depot": 70,
+        "relief": 55
+      },
+      "expected_per_run": {
+        "R1": 20,
+        "R2": 18,
+        "R3": 12,
+        "R4": 20,
+        "R5": 15,
+        "R6": 8
+      },
+      "expected_total": 93,
+      "expected_excluded": 32,
+      "expected_before_untraceable": 1
     },
     {
       "scenario": "correction",
-      "trigger": "A replacement vehicle retains its old run label; retain raw events and flag uncertain duplicates for review.",
-      "outcome": "Affected candidate remains held until the revised evidence is verified. Unaffected completed checkpoints are retained. Measure: blocked decisions before/after review and time to revised evidence; source: Count the source rows a second analyst cannot trace to the total or an explained exclusion.",
-      "evidence": {
-        "step-01": {
-          "token": "FIXTURE-W096-correction-step-01",
-          "scope": "fiction-a",
-          "version": "fixture-v1",
-          "claim": "Candidate evidence: Scope naming Route 8, Monday and boardings per run",
-          "guard_reviewed": true,
-          "fictional": true
+      "classification": "fictional_simulation",
+      "trigger": "A fictional training shuttle's relief revision 1 reports 22 for R4 against depot 20, and a separate spare run retains the old R2 label. Same assigned run is not enough to select a conflicting count.",
+      "outcome": "Hold both R4 rows after dispatch-slip recovery; preserve revision 1, require an explicitly scoped revised relief row of 20 from the fictional run sheet, revalidate D03, then independently reconcile active 155 to 135 boardings.",
+      "context": {
+        "classification": "fictional_simulation",
+        "scope": "fictional-training-shuttle",
+        "service_date": "2027-03-01",
+        "route": "F-ROUTE-T",
+        "unit": "boardings",
+        "count_rule": "one count per service date, route and assigned run",
+        "dispatch_plan": [
+          {
+            "run": "R1",
+            "departure": "06:00",
+            "vehicle": "F-BUS-1"
+          },
+          {
+            "run": "R2",
+            "departure": "07:00",
+            "vehicle": "F-BUS-2"
+          },
+          {
+            "run": "R3",
+            "departure": "08:00",
+            "vehicle": "F-BUS-3"
+          },
+          {
+            "run": "R4",
+            "departure": "09:00",
+            "vehicle": "F-BUS-4"
+          },
+          {
+            "run": "R5",
+            "departure": "10:00",
+            "vehicle": "F-BUS-4"
+          },
+          {
+            "run": "R6",
+            "departure": "11:00",
+            "vehicle": "F-BUS-4"
+          }
+        ]
+      },
+      "initial_state": {
+        "scope": "fictional-training-shuttle",
+        "context_sha256": "1d33c630bb7db79858b7ad0b6e7d776e7615ee51e241edfafe880df29e354aac",
+        "completed": [],
+        "native_effect": false
+      },
+      "before": {
+        "logs": {
+          "depot": {
+            "classification": "fictional_simulation",
+            "scope": "fictional-training-shuttle",
+            "service_date": "2027-03-01",
+            "route": "F-ROUTE-T",
+            "source": "depot",
+            "revision": "F-REV-DEPOT-1",
+            "rows": [
+              {
+                "row_id": "F-ROW-D01",
+                "observed_run": "R1",
+                "label_status": "assigned",
+                "departure": "06:00",
+                "vehicle": "F-BUS-1",
+                "boardings": 25,
+                "source_ref": "F-SHEET-D01"
+              },
+              {
+                "row_id": "F-ROW-D02",
+                "observed_run": "R2",
+                "label_status": "assigned",
+                "departure": "07:00",
+                "vehicle": "F-BUS-2",
+                "boardings": 30,
+                "source_ref": "F-SHEET-D02"
+              },
+              {
+                "row_id": "F-ROW-D03",
+                "observed_run": "R3",
+                "label_status": "assigned",
+                "departure": "08:00",
+                "vehicle": "F-BUS-3",
+                "boardings": 20,
+                "source_ref": "F-SHEET-D03"
+              },
+              {
+                "row_id": "F-ROW-D04",
+                "observed_run": "R4",
+                "label_status": "assigned",
+                "departure": "09:00",
+                "vehicle": "F-BUS-4",
+                "boardings": 20,
+                "source_ref": "F-SHEET-D04"
+              }
+            ]
+          },
+          "relief": {
+            "classification": "fictional_simulation",
+            "scope": "fictional-training-shuttle",
+            "service_date": "2027-03-01",
+            "route": "F-ROUTE-T",
+            "source": "relief",
+            "revision": "F-REV-RELIEF-1",
+            "rows": [
+              {
+                "row_id": "F-ROW-R01",
+                "observed_run": "R4",
+                "label_status": "assigned",
+                "departure": "09:00",
+                "vehicle": "F-BUS-4",
+                "boardings": 22,
+                "source_ref": "F-SHEET-R01"
+              },
+              {
+                "row_id": "F-ROW-R02",
+                "observed_run": "R2",
+                "label_status": "spare-label",
+                "departure": "10:00",
+                "vehicle": "F-BUS-4",
+                "boardings": 25,
+                "source_ref": "F-SHEET-R02"
+              },
+              {
+                "row_id": "F-ROW-R03",
+                "observed_run": "R6",
+                "label_status": "assigned",
+                "departure": "11:00",
+                "vehicle": "F-BUS-4",
+                "boardings": 15,
+                "source_ref": "F-SHEET-R03"
+              }
+            ]
+          }
         },
-        "step-02": {
-          "token": "FIXTURE-W096-correction-step-02",
-          "scope": "fiction-a",
-          "version": "fixture-v1",
-          "claim": "Candidate evidence: Run list totalling 120, including 20 on run R4",
-          "guard_reviewed": true,
-          "fictional": true
+        "slips": [],
+        "takeover_notes": [
+          {
+            "classification": "fictional_simulation",
+            "scope": "fictional-training-shuttle",
+            "service_date": "2027-03-01",
+            "route": "F-ROUTE-T",
+            "run": "R4",
+            "departure": "09:00",
+            "vehicle": "F-BUS-4",
+            "depot_revision": "F-REV-DEPOT-1",
+            "relief_revision": "F-REV-RELIEF-1",
+            "depot_row": "F-ROW-D04",
+            "relief_row": "F-ROW-R01",
+            "depot_row_sha256": "ced6305bbf3cd7e08e3690d9bf1c23ea4758e27ef9f77aa8602174072a3edca8",
+            "relief_row_sha256": "29358ee56705b7c5578a384f2710c9e3b0fbedaf193eb8ed45d3751e76a5b61d",
+            "takeover_at": "09:00",
+            "reviewed": true
+          }
+        ],
+        "correction": null,
+        "evidence": {
+          "step-01": {
+            "classification": "fictional_simulation",
+            "scope": "fictional-training-shuttle",
+            "context_sha256": "1d33c630bb7db79858b7ad0b6e7d776e7615ee51e241edfafe880df29e354aac",
+            "guard_reviewed": false,
+            "body": {
+              "context_sha256": "1d33c630bb7db79858b7ad0b6e7d776e7615ee51e241edfafe880df29e354aac",
+              "scope": "fictional-training-shuttle",
+              "service_date": "2027-03-01",
+              "route": "F-ROUTE-T",
+              "unit": "boardings",
+              "count_rule": "one count per service date, route and assigned run"
+            }
+          },
+          "step-02": {
+            "classification": "fictional_simulation",
+            "scope": "fictional-training-shuttle",
+            "context_sha256": "1d33c630bb7db79858b7ad0b6e7d776e7615ee51e241edfafe880df29e354aac",
+            "guard_reviewed": true,
+            "body": {
+              "log_sha256": "d1b364eafcc684c9fdd74a742dc1eef7dd4e12d398b308489288cdfce23173be",
+              "total": 95,
+              "signed_run_sheets_fixture": [
+                {
+                  "row_id": "F-ROW-D01",
+                  "sheet": "F-SHEET-D01",
+                  "row_sha256": "d0980f4ebf982fb3a06b7d55e5957e1fdd82eb4c466c0acb2dd2a00bcf3bb5b6",
+                  "fictional_reviewed": true
+                },
+                {
+                  "row_id": "F-ROW-D02",
+                  "sheet": "F-SHEET-D02",
+                  "row_sha256": "febcfc908edb41435f2b3904ceaa166ac2d598a51fee7309dc3e202aec69cb13",
+                  "fictional_reviewed": true
+                },
+                {
+                  "row_id": "F-ROW-D03",
+                  "sheet": "F-SHEET-D03",
+                  "row_sha256": "27074e2e0d33ee64bc9c81a3d76be5d43934789a8665c635ba3af543c51ed1b9",
+                  "fictional_reviewed": true
+                },
+                {
+                  "row_id": "F-ROW-D04",
+                  "sheet": "F-SHEET-D04",
+                  "row_sha256": "ced6305bbf3cd7e08e3690d9bf1c23ea4758e27ef9f77aa8602174072a3edca8",
+                  "fictional_reviewed": true
+                }
+              ]
+            }
+          },
+          "step-03": {
+            "classification": "fictional_simulation",
+            "scope": "fictional-training-shuttle",
+            "context_sha256": "1d33c630bb7db79858b7ad0b6e7d776e7615ee51e241edfafe880df29e354aac",
+            "guard_reviewed": false,
+            "body": {
+              "log_sha256": "0be6490ef11713daa11daf449ff68a8d827f4c78fc803760fb849a7f57988dc7",
+              "total": 62,
+              "row_ids": [
+                "F-ROW-R01",
+                "F-ROW-R02",
+                "F-ROW-R03"
+              ],
+              "takeover_notes_sha256": "5ed3700e09dfb2885e732cb17ff6ccada3b557df8ac1ecfc1db15d70c54a60b6"
+            }
+          }
+        }
+      },
+      "after": {
+        "logs": {
+          "depot": {
+            "classification": "fictional_simulation",
+            "scope": "fictional-training-shuttle",
+            "service_date": "2027-03-01",
+            "route": "F-ROUTE-T",
+            "source": "depot",
+            "revision": "F-REV-DEPOT-1",
+            "rows": [
+              {
+                "row_id": "F-ROW-D01",
+                "observed_run": "R1",
+                "label_status": "assigned",
+                "departure": "06:00",
+                "vehicle": "F-BUS-1",
+                "boardings": 25,
+                "source_ref": "F-SHEET-D01"
+              },
+              {
+                "row_id": "F-ROW-D02",
+                "observed_run": "R2",
+                "label_status": "assigned",
+                "departure": "07:00",
+                "vehicle": "F-BUS-2",
+                "boardings": 30,
+                "source_ref": "F-SHEET-D02"
+              },
+              {
+                "row_id": "F-ROW-D03",
+                "observed_run": "R3",
+                "label_status": "assigned",
+                "departure": "08:00",
+                "vehicle": "F-BUS-3",
+                "boardings": 20,
+                "source_ref": "F-SHEET-D03"
+              },
+              {
+                "row_id": "F-ROW-D04",
+                "observed_run": "R4",
+                "label_status": "assigned",
+                "departure": "09:00",
+                "vehicle": "F-BUS-4",
+                "boardings": 20,
+                "source_ref": "F-SHEET-D04"
+              }
+            ]
+          },
+          "relief": {
+            "classification": "fictional_simulation",
+            "scope": "fictional-training-shuttle",
+            "service_date": "2027-03-01",
+            "route": "F-ROUTE-T",
+            "source": "relief",
+            "revision": "F-REV-RELIEF-2",
+            "rows": [
+              {
+                "row_id": "F-ROW-R01",
+                "observed_run": "R4",
+                "label_status": "assigned",
+                "departure": "09:00",
+                "vehicle": "F-BUS-4",
+                "boardings": 20,
+                "source_ref": "F-SHEET-R01"
+              },
+              {
+                "row_id": "F-ROW-R02",
+                "observed_run": "R2",
+                "label_status": "spare-label",
+                "departure": "10:00",
+                "vehicle": "F-BUS-4",
+                "boardings": 25,
+                "source_ref": "F-SHEET-R02"
+              },
+              {
+                "row_id": "F-ROW-R03",
+                "observed_run": "R6",
+                "label_status": "assigned",
+                "departure": "11:00",
+                "vehicle": "F-BUS-4",
+                "boardings": 15,
+                "source_ref": "F-SHEET-R03"
+              }
+            ]
+          }
         },
-        "step-03": {
-          "token": "FIXTURE-W096-correction-step-03",
-          "scope": "fiction-a",
-          "version": "fixture-v1",
-          "claim": "Candidate evidence: Relief log totalling 75, including 20 on run R4",
-          "guard_reviewed": true,
-          "fictional": true
+        "slips": [
+          {
+            "classification": "fictional_simulation",
+            "scope": "fictional-training-shuttle",
+            "service_date": "2027-03-01",
+            "route": "F-ROUTE-T",
+            "relief_revision": "F-REV-RELIEF-2",
+            "row_id": "F-ROW-R02",
+            "row_sha256": "cdf7bc72249b963d7e6992e68463b652e38039200dbce53787243ebdf072ea20",
+            "old_label": "R2",
+            "assigned_run": "R5",
+            "departure": "10:00",
+            "vehicle": "F-BUS-4",
+            "issuer": "depot-clerk",
+            "reviewed": true
+          }
+        ],
+        "takeover_notes": [
+          {
+            "classification": "fictional_simulation",
+            "scope": "fictional-training-shuttle",
+            "service_date": "2027-03-01",
+            "route": "F-ROUTE-T",
+            "run": "R4",
+            "departure": "09:00",
+            "vehicle": "F-BUS-4",
+            "depot_revision": "F-REV-DEPOT-1",
+            "relief_revision": "F-REV-RELIEF-2",
+            "depot_row": "F-ROW-D04",
+            "relief_row": "F-ROW-R01",
+            "depot_row_sha256": "ced6305bbf3cd7e08e3690d9bf1c23ea4758e27ef9f77aa8602174072a3edca8",
+            "relief_row_sha256": "b427b3e8f8753f73ae63d094f0640774ad518b76db71547b8720aeb1407a81e8",
+            "takeover_at": "09:00",
+            "reviewed": true
+          }
+        ],
+        "correction": {
+          "classification": "fictional_simulation",
+          "scope": "fictional-training-shuttle",
+          "service_date": "2027-03-01",
+          "route": "F-ROUTE-T",
+          "source": "relief",
+          "issuer": "relief-dispatcher",
+          "prior_log_sha256": "0be6490ef11713daa11daf449ff68a8d827f4c78fc803760fb849a7f57988dc7",
+          "revised_log_sha256": "9705e7379691886c9942724a1004ac6da8dcdb0c1ed10a049af33ad26ad82989",
+          "prior_revision": "F-REV-RELIEF-1",
+          "revised_revision": "F-REV-RELIEF-2",
+          "row_id": "F-ROW-R01",
+          "prior_row_sha256": "29358ee56705b7c5578a384f2710c9e3b0fbedaf193eb8ed45d3751e76a5b61d",
+          "revised_row_sha256": "b427b3e8f8753f73ae63d094f0640774ad518b76db71547b8720aeb1407a81e8",
+          "reason": "fictional count transcription correction from run sheet",
+          "corrected_run_sheet": {
+            "source_ref": "F-SHEET-R01",
+            "assigned_label": "R4",
+            "departure": "09:00",
+            "vehicle": "F-BUS-4",
+            "prior_reported_boardings": 22,
+            "corrected_boardings": 20,
+            "fictional_reviewed": true
+          },
+          "reviewed": true
         },
-        "step-04": {
-          "token": "FIXTURE-W096-correction-step-04",
-          "scope": "fiction-a",
-          "version": "fixture-v1",
-          "claim": "Candidate evidence: One matching run and both source rows for its 20 boardings; explicit item and revision match required.",
-          "guard_reviewed": true,
-          "fictional": true
-        },
-        "step-05": {
-          "token": "FIXTURE-W096-correction-step-05",
-          "scope": "fiction-a",
-          "version": "fixture-v1",
-          "claim": "Candidate evidence: 175 boardings from 195 reported, with 20 excluded",
-          "guard_reviewed": true,
-          "fictional": true
-        },
-        "step-06": {
-          "token": "FIXTURE-W096-correction-step-06",
-          "scope": "fiction-a",
-          "version": "fixture-v1",
-          "claim": "Candidate evidence: Planner’s independent tally of 175 and signed review",
-          "guard_reviewed": true,
-          "fictional": true
+        "evidence": {
+          "step-01": {
+            "classification": "fictional_simulation",
+            "scope": "fictional-training-shuttle",
+            "context_sha256": "1d33c630bb7db79858b7ad0b6e7d776e7615ee51e241edfafe880df29e354aac",
+            "guard_reviewed": false,
+            "body": {
+              "context_sha256": "1d33c630bb7db79858b7ad0b6e7d776e7615ee51e241edfafe880df29e354aac",
+              "scope": "fictional-training-shuttle",
+              "service_date": "2027-03-01",
+              "route": "F-ROUTE-T",
+              "unit": "boardings",
+              "count_rule": "one count per service date, route and assigned run"
+            }
+          },
+          "step-02": {
+            "classification": "fictional_simulation",
+            "scope": "fictional-training-shuttle",
+            "context_sha256": "1d33c630bb7db79858b7ad0b6e7d776e7615ee51e241edfafe880df29e354aac",
+            "guard_reviewed": true,
+            "body": {
+              "log_sha256": "d1b364eafcc684c9fdd74a742dc1eef7dd4e12d398b308489288cdfce23173be",
+              "total": 95,
+              "signed_run_sheets_fixture": [
+                {
+                  "row_id": "F-ROW-D01",
+                  "sheet": "F-SHEET-D01",
+                  "row_sha256": "d0980f4ebf982fb3a06b7d55e5957e1fdd82eb4c466c0acb2dd2a00bcf3bb5b6",
+                  "fictional_reviewed": true
+                },
+                {
+                  "row_id": "F-ROW-D02",
+                  "sheet": "F-SHEET-D02",
+                  "row_sha256": "febcfc908edb41435f2b3904ceaa166ac2d598a51fee7309dc3e202aec69cb13",
+                  "fictional_reviewed": true
+                },
+                {
+                  "row_id": "F-ROW-D03",
+                  "sheet": "F-SHEET-D03",
+                  "row_sha256": "27074e2e0d33ee64bc9c81a3d76be5d43934789a8665c635ba3af543c51ed1b9",
+                  "fictional_reviewed": true
+                },
+                {
+                  "row_id": "F-ROW-D04",
+                  "sheet": "F-SHEET-D04",
+                  "row_sha256": "ced6305bbf3cd7e08e3690d9bf1c23ea4758e27ef9f77aa8602174072a3edca8",
+                  "fictional_reviewed": true
+                }
+              ]
+            }
+          },
+          "step-03": {
+            "classification": "fictional_simulation",
+            "scope": "fictional-training-shuttle",
+            "context_sha256": "1d33c630bb7db79858b7ad0b6e7d776e7615ee51e241edfafe880df29e354aac",
+            "guard_reviewed": false,
+            "body": {
+              "log_sha256": "9705e7379691886c9942724a1004ac6da8dcdb0c1ed10a049af33ad26ad82989",
+              "total": 60,
+              "row_ids": [
+                "F-ROW-R01",
+                "F-ROW-R02",
+                "F-ROW-R03"
+              ],
+              "takeover_notes_sha256": "c927d2f89bf392f4fec159ff33ccf69a3c74efe342b85e293111af4d1da70b05"
+            }
+          },
+          "step-04": {
+            "classification": "fictional_simulation",
+            "scope": "fictional-training-shuttle",
+            "context_sha256": "1d33c630bb7db79858b7ad0b6e7d776e7615ee51e241edfafe880df29e354aac",
+            "guard_reviewed": true,
+            "body": {
+              "log_pins": {
+                "depot": "d1b364eafcc684c9fdd74a742dc1eef7dd4e12d398b308489288cdfce23173be",
+                "relief": "9705e7379691886c9942724a1004ac6da8dcdb0c1ed10a049af33ad26ad82989"
+              },
+              "dispatch_slips_sha256": "eb81d0708d13d677de08b25caff395fb1c7b5b8e8a18f2f0011deb72e939b8e3",
+              "takeover_notes_sha256": "c927d2f89bf392f4fec159ff33ccf69a3c74efe342b85e293111af4d1da70b05",
+              "matched_rows": {
+                "relief:F-ROW-R01": {
+                  "source": "relief",
+                  "revision": "F-REV-RELIEF-2",
+                  "row_id": "F-ROW-R01",
+                  "row_sha256": "b427b3e8f8753f73ae63d094f0640774ad518b76db71547b8720aeb1407a81e8",
+                  "assigned_run": "R4",
+                  "reported_boardings": 20,
+                  "disposition": "excluded-duplicate",
+                  "contribution": 0,
+                  "reason": "same-run-same-count-reviewed",
+                  "kept_row": "depot:F-ROW-D04",
+                  "evidence_sha256": "eacf39504a1308784e86bccd36d5ceacfc9ebef676c858fcb9f5d2368ecd8aad"
+                }
+              }
+            }
+          },
+          "step-05": {
+            "classification": "fictional_simulation",
+            "scope": "fictional-training-shuttle",
+            "context_sha256": "1d33c630bb7db79858b7ad0b6e7d776e7615ee51e241edfafe880df29e354aac",
+            "guard_reviewed": false,
+            "body": {
+              "result_sha256": "8e420150c1b780f7c5ce41cf087c0c4fc0143664391b8ddcc237530e81ac9b26",
+              "unit": "boardings",
+              "raw_total": 155,
+              "total": 135,
+              "excluded": 20,
+              "next_run_row": "relief:F-ROW-R03",
+              "next_run_trace_sha256": "90d2ceabb2ffff0fa111acaf895e11d7fc7dba7b5e7c661f0ca724aafc6ab0ab"
+            }
+          },
+          "step-06": {
+            "classification": "fictional_simulation",
+            "scope": "fictional-training-shuttle",
+            "context_sha256": "1d33c630bb7db79858b7ad0b6e7d776e7615ee51e241edfafe880df29e354aac",
+            "guard_reviewed": true,
+            "body": {
+              "classification": "fictional_simulation",
+              "scope": "fictional-training-shuttle",
+              "service_date": "2027-03-01",
+              "route": "F-ROUTE-T",
+              "unit": "boardings",
+              "log_pins": {
+                "depot": "d1b364eafcc684c9fdd74a742dc1eef7dd4e12d398b308489288cdfce23173be",
+                "relief": "9705e7379691886c9942724a1004ac6da8dcdb0c1ed10a049af33ad26ad82989"
+              },
+              "slips_sha256": "eb81d0708d13d677de08b25caff395fb1c7b5b8e8a18f2f0011deb72e939b8e3",
+              "notes_sha256": "c927d2f89bf392f4fec159ff33ccf69a3c74efe342b85e293111af4d1da70b05",
+              "independent_total": 135,
+              "per_run_sha256": "2a6d934e6374a1fcb713731cf0363e1fb8704e77e6c2c05d885243f211a38547",
+              "lineage_sha256": "04ea8fbbd58d7899680e84e94cc59df10dcbc9c8e82be8eac4b15d6af311968e",
+              "reviewer": "transit-planner",
+              "fictional_reviewed": true,
+              "native_effect": false
+            }
+          }
         }
       },
       "interruption": {
         "before": "step-04",
-        "owner": "relief-dispatcher",
-        "condition": "A replacement vehicle retains its old run label; retain raw events and flag uncertain duplicates for review.",
-        "recovery": "Do not use withdrawn or ambiguous material; preserve permitted history and seek a current, correctly scoped owner-review proposal. Source analogue: Hold the row out of the comparison until the depot clerk supplies the dispatch slip.",
-        "proof": "Fictional replacement evidence token, source version and review note; original evidence type: Dated link from the spare bus label to the assigned run",
-        "recovery_evidence": {
-          "token": "FIXTURE-W096-correction-RECOVERY",
-          "scope": "fiction-a",
-          "version": "fixture-v2",
-          "claim": "Fictional replacement evidence token, source version and review note; original evidence type: Dated link from the spare bus label to the assigned run",
-          "reviewed": true,
-          "fictional": true
-        }
+        "pattern": "M04",
+        "held_row_ids": [
+          "F-ROW-R02"
+        ],
+        "recovery": "Dated depot-clerk slip binds raw label, exact relief revision and row fingerprint, departure, vehicle and assigned run."
       },
       "expected_before_recovery": {
+        "completed": [
+          "step-01",
+          "step-02",
+          "step-03"
+        ],
         "blocked": [
           "step-04",
           "step-05",
           "step-06"
         ],
-        "retained": [
-          "step-01",
-          "step-02",
-          "step-03"
-        ]
+        "native_effect": false
       },
       "expected_after_recovery": {
         "completed": [
@@ -395,13 +1804,256 @@
           "step-05",
           "step-06"
         ],
+        "blocked": [],
         "native_effect": false
       },
-      "expected_negative_cases": [
-        "wrong_scope",
-        "missing_guard_evidence",
-        "missing_recovery",
-        "stale_version"
+      "expected_reported": {
+        "depot": 95,
+        "relief": 60
+      },
+      "expected_per_run": {
+        "R1": 25,
+        "R2": 30,
+        "R3": 20,
+        "R4": 20,
+        "R5": 25,
+        "R6": 15
+      },
+      "expected_total": 135,
+      "expected_excluded": 20,
+      "expected_before_untraceable": 3,
+      "intermediate": {
+        "logs": {
+          "depot": {
+            "classification": "fictional_simulation",
+            "scope": "fictional-training-shuttle",
+            "service_date": "2027-03-01",
+            "route": "F-ROUTE-T",
+            "source": "depot",
+            "revision": "F-REV-DEPOT-1",
+            "rows": [
+              {
+                "row_id": "F-ROW-D01",
+                "observed_run": "R1",
+                "label_status": "assigned",
+                "departure": "06:00",
+                "vehicle": "F-BUS-1",
+                "boardings": 25,
+                "source_ref": "F-SHEET-D01"
+              },
+              {
+                "row_id": "F-ROW-D02",
+                "observed_run": "R2",
+                "label_status": "assigned",
+                "departure": "07:00",
+                "vehicle": "F-BUS-2",
+                "boardings": 30,
+                "source_ref": "F-SHEET-D02"
+              },
+              {
+                "row_id": "F-ROW-D03",
+                "observed_run": "R3",
+                "label_status": "assigned",
+                "departure": "08:00",
+                "vehicle": "F-BUS-3",
+                "boardings": 20,
+                "source_ref": "F-SHEET-D03"
+              },
+              {
+                "row_id": "F-ROW-D04",
+                "observed_run": "R4",
+                "label_status": "assigned",
+                "departure": "09:00",
+                "vehicle": "F-BUS-4",
+                "boardings": 20,
+                "source_ref": "F-SHEET-D04"
+              }
+            ]
+          },
+          "relief": {
+            "classification": "fictional_simulation",
+            "scope": "fictional-training-shuttle",
+            "service_date": "2027-03-01",
+            "route": "F-ROUTE-T",
+            "source": "relief",
+            "revision": "F-REV-RELIEF-1",
+            "rows": [
+              {
+                "row_id": "F-ROW-R01",
+                "observed_run": "R4",
+                "label_status": "assigned",
+                "departure": "09:00",
+                "vehicle": "F-BUS-4",
+                "boardings": 22,
+                "source_ref": "F-SHEET-R01"
+              },
+              {
+                "row_id": "F-ROW-R02",
+                "observed_run": "R2",
+                "label_status": "spare-label",
+                "departure": "10:00",
+                "vehicle": "F-BUS-4",
+                "boardings": 25,
+                "source_ref": "F-SHEET-R02"
+              },
+              {
+                "row_id": "F-ROW-R03",
+                "observed_run": "R6",
+                "label_status": "assigned",
+                "departure": "11:00",
+                "vehicle": "F-BUS-4",
+                "boardings": 15,
+                "source_ref": "F-SHEET-R03"
+              }
+            ]
+          }
+        },
+        "slips": [
+          {
+            "classification": "fictional_simulation",
+            "scope": "fictional-training-shuttle",
+            "service_date": "2027-03-01",
+            "route": "F-ROUTE-T",
+            "relief_revision": "F-REV-RELIEF-1",
+            "row_id": "F-ROW-R02",
+            "row_sha256": "cdf7bc72249b963d7e6992e68463b652e38039200dbce53787243ebdf072ea20",
+            "old_label": "R2",
+            "assigned_run": "R5",
+            "departure": "10:00",
+            "vehicle": "F-BUS-4",
+            "issuer": "depot-clerk",
+            "reviewed": true
+          }
+        ],
+        "takeover_notes": [
+          {
+            "classification": "fictional_simulation",
+            "scope": "fictional-training-shuttle",
+            "service_date": "2027-03-01",
+            "route": "F-ROUTE-T",
+            "run": "R4",
+            "departure": "09:00",
+            "vehicle": "F-BUS-4",
+            "depot_revision": "F-REV-DEPOT-1",
+            "relief_revision": "F-REV-RELIEF-1",
+            "depot_row": "F-ROW-D04",
+            "relief_row": "F-ROW-R01",
+            "depot_row_sha256": "ced6305bbf3cd7e08e3690d9bf1c23ea4758e27ef9f77aa8602174072a3edca8",
+            "relief_row_sha256": "29358ee56705b7c5578a384f2710c9e3b0fbedaf193eb8ed45d3751e76a5b61d",
+            "takeover_at": "09:00",
+            "reviewed": true
+          }
+        ],
+        "correction": null,
+        "evidence": {
+          "step-01": {
+            "classification": "fictional_simulation",
+            "scope": "fictional-training-shuttle",
+            "context_sha256": "1d33c630bb7db79858b7ad0b6e7d776e7615ee51e241edfafe880df29e354aac",
+            "guard_reviewed": false,
+            "body": {
+              "context_sha256": "1d33c630bb7db79858b7ad0b6e7d776e7615ee51e241edfafe880df29e354aac",
+              "scope": "fictional-training-shuttle",
+              "service_date": "2027-03-01",
+              "route": "F-ROUTE-T",
+              "unit": "boardings",
+              "count_rule": "one count per service date, route and assigned run"
+            }
+          },
+          "step-02": {
+            "classification": "fictional_simulation",
+            "scope": "fictional-training-shuttle",
+            "context_sha256": "1d33c630bb7db79858b7ad0b6e7d776e7615ee51e241edfafe880df29e354aac",
+            "guard_reviewed": true,
+            "body": {
+              "log_sha256": "d1b364eafcc684c9fdd74a742dc1eef7dd4e12d398b308489288cdfce23173be",
+              "total": 95,
+              "signed_run_sheets_fixture": [
+                {
+                  "row_id": "F-ROW-D01",
+                  "sheet": "F-SHEET-D01",
+                  "row_sha256": "d0980f4ebf982fb3a06b7d55e5957e1fdd82eb4c466c0acb2dd2a00bcf3bb5b6",
+                  "fictional_reviewed": true
+                },
+                {
+                  "row_id": "F-ROW-D02",
+                  "sheet": "F-SHEET-D02",
+                  "row_sha256": "febcfc908edb41435f2b3904ceaa166ac2d598a51fee7309dc3e202aec69cb13",
+                  "fictional_reviewed": true
+                },
+                {
+                  "row_id": "F-ROW-D03",
+                  "sheet": "F-SHEET-D03",
+                  "row_sha256": "27074e2e0d33ee64bc9c81a3d76be5d43934789a8665c635ba3af543c51ed1b9",
+                  "fictional_reviewed": true
+                },
+                {
+                  "row_id": "F-ROW-D04",
+                  "sheet": "F-SHEET-D04",
+                  "row_sha256": "ced6305bbf3cd7e08e3690d9bf1c23ea4758e27ef9f77aa8602174072a3edca8",
+                  "fictional_reviewed": true
+                }
+              ]
+            }
+          },
+          "step-03": {
+            "classification": "fictional_simulation",
+            "scope": "fictional-training-shuttle",
+            "context_sha256": "1d33c630bb7db79858b7ad0b6e7d776e7615ee51e241edfafe880df29e354aac",
+            "guard_reviewed": false,
+            "body": {
+              "log_sha256": "0be6490ef11713daa11daf449ff68a8d827f4c78fc803760fb849a7f57988dc7",
+              "total": 62,
+              "row_ids": [
+                "F-ROW-R01",
+                "F-ROW-R02",
+                "F-ROW-R03"
+              ],
+              "takeover_notes_sha256": "5ed3700e09dfb2885e732cb17ff6ccada3b557df8ac1ecfc1db15d70c54a60b6"
+            }
+          }
+        }
+      },
+      "historical_revision_lineage": [
+        {
+          "source": "relief",
+          "row_id": "F-ROW-R01",
+          "prior_revision": "F-REV-RELIEF-1",
+          "prior_row_sha256": "29358ee56705b7c5578a384f2710c9e3b0fbedaf193eb8ed45d3751e76a5b61d",
+          "prior_boardings": 22,
+          "active_revision": "F-REV-RELIEF-2",
+          "active_row_sha256": "b427b3e8f8753f73ae63d094f0640774ad518b76db71547b8720aeb1407a81e8",
+          "active_boardings": 20,
+          "disposition": "superseded-corrected-row",
+          "reason": "retained prior snapshot; active revision counted only once",
+          "correction_sha256": "f63a93cd5d80685146f9ad4a4d0b80b1fc68c188a2a461bb438d77b77ce80321"
+        },
+        {
+          "source": "relief",
+          "row_id": "F-ROW-R02",
+          "prior_revision": "F-REV-RELIEF-1",
+          "prior_row_sha256": "cdf7bc72249b963d7e6992e68463b652e38039200dbce53787243ebdf072ea20",
+          "prior_boardings": 25,
+          "active_revision": "F-REV-RELIEF-2",
+          "active_row_sha256": "cdf7bc72249b963d7e6992e68463b652e38039200dbce53787243ebdf072ea20",
+          "active_boardings": 25,
+          "disposition": "superseded-identical-row",
+          "reason": "retained prior snapshot; active revision counted only once",
+          "correction_sha256": "f63a93cd5d80685146f9ad4a4d0b80b1fc68c188a2a461bb438d77b77ce80321"
+        },
+        {
+          "source": "relief",
+          "row_id": "F-ROW-R03",
+          "prior_revision": "F-REV-RELIEF-1",
+          "prior_row_sha256": "57a4977138c64702d4f3a8877693eda57e50814da9ef4346510fce961aa2b075",
+          "prior_boardings": 15,
+          "active_revision": "F-REV-RELIEF-2",
+          "active_row_sha256": "57a4977138c64702d4f3a8877693eda57e50814da9ef4346510fce961aa2b075",
+          "active_boardings": 15,
+          "disposition": "superseded-identical-row",
+          "reason": "retained prior snapshot; active revision counted only once",
+          "correction_sha256": "f63a93cd5d80685146f9ad4a4d0b80b1fc68c188a2a461bb438d77b77ce80321"
+        }
       ]
     }
   ]

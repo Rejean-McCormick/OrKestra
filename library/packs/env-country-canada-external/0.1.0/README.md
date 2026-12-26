@@ -1,33 +1,34 @@
 # E024 — Canada external relations and cooperation
 
-Diplomatic information coordination, trade-policy research, intergovernmental source comparison and public reporting. Local fictional composition base, not deployed software or a statement of institutional authority.
+Fictional coordination base, not an actual foreign affairs office, mandate, policy position or diplomatic operation. OrKestra owns design recipes and scoped candidate references only.
 
-## Scope and reuse
-Primary work scope: briefing-demo-a. Each model is a distinct data/work boundary within a candidate assembly; participating roles have proposed responsibilities only, subject to local owner permission checks. A second organization/territory uses a separate scope even when selecting the same recipe. Role IDs are never grants. Existing apps own their source records and lifecycle; OrKestra owns recipe metadata, design plans and references.
+## Models and authorities
 
-| Model ID | Dossier/work record | Role analogies | Proposed owner | Local scope |
-|---|---|---|---|---|
-| cooperation-dossiers | cooperation inquiry | W031, W088 | konnaxion.civic-context | briefing-demo-a/cooperation-dossiers |
-| trade-public-policy-evidence | public policy source comparison | W096, W082 | mediatheque.evidence-custody | briefing-demo-a/trade-public-policy-evidence |
-| international-briefing | international briefing | W081, W082 | konnaxion.civic-context | briefing-demo-a/international-briefing |
-| public-source-correction | source correction | W097, W082 | mediatheque.evidence-custody | briefing-demo-a/public-source-correction |
+| Model | Local scope / proposed function | Roles | Owner-local artifact |
+|---|---|---|---|
+| cooperation-dossiers | Fictional institution A research office | W031 accepts inquiry scope only; W088 assembles reference evidence | Inquiry candidate; no diplomatic decision |
+| trade-public-policy-evidence | A research and evidence group | W096 compares source context; W082 reviews evidence | Two attributed claims with separate measures and uncertainty |
+| international-briefing | A editorial desk | W081 drafts attributed cards; W082 reviews and acknowledges | Internal briefing review candidate; no publication |
+| public-source-correction | A records and editorial group | W097 preserves permitted history; W082 reviews successor | Correction candidate and affected local references |
 
-## Recipes
-- Lean starter: cooperation-dossiers + trade-public-policy-evidence; default cooperation-dossiers, bounded entry and review.
-- Full environment: cooperation-dossiers + trade-public-policy-evidence + international-briefing + public-source-correction; default cooperation-dossiers; typed references carry proposed scoped version references, not data.
-- Variant: independent organization/territory B uses the lean recipe; configure actual mandates, scope, language and owner policy separately. Assembly fixture selects A/full and B/lean. The French parameter is a locale request, not a translated dataset.
+Source institutions retain their own documents, provenance and rights. Mediatheque may own qualified custody, not source truth; Konnaxion owns civic state, not OrKestra; Skope may propose permitted source candidates, never scans; DaaT external only and unavailable; SemantiK-Architect requires exact language/profile evidence. Keep correspondence, restricted research, recipient lists, memberships, reviewer notes and internal negotiation context owner-local. A role label or receipt is never a grant. Separate institutions/instances retain independent authority and memberships; a cross-Universe read would require a future authorized, versioned publication reference; no native edge.
 
-## End-to-end fictional scenario
-Two attributed sources have different date/context and uncertainty; no invented positions, no tactical detail, no truth by popularity.
+## Recipes and reuse
 
-Entry: candidate revision r2 in briefing-demo-a with r1 historical baseline. Input: source A dated Day A context alpha; source B Day B context beta and unresolved uncertainty.
-Each model scopes its relevant artifact, records evidence and checks source identity in parallel, reviews evidence and acknowledges exact scoped revision. The next owner may consume at most a proposed candidate receipt, not private data. Expected candidate projection after scope/version match and explicit simulated review: **attributed date/context and uncertainty only**.
-Measure: one accepted or held receipt per affected model, zero unaccepted native effects, no restricted field in any proposed cross-context handoff. Scope and revision explicit.
+Lean starter: cooperation-dossiers plus trade-public-policy-evidence; default cooperation-dossiers. Full environment: all four, default cooperation-dossiers. Local typed dependencies guide briefing on reviewed inquiry and comparison receipts; correction references affected briefing and coordinates source review. Parameters organization, territory and language. Alternative institution B (fictional regional research consortium) uses lean starter in a separate scope, French locale; no shared data or implied translation. Each scenario can be adapted as an independent owner-reviewed work fragment.
 
-Exception: no unsupported institution positions; DaaT unavailable. Affected review stays held until independently reviewed correction; unrelated evidence unchanged and history retained. Private owner-local: restricted research correspondence. No publication or transfer authorized. The rehearsal fixture specifies receipt references and expected positive/negative cases, not an executed native replay.
+## Rehearsal: compare attributed sources
+
+Entry: fictional inquiry A only. Source A:v2 dated 2026-12-01 attributes 60 planned registrations in November at pilot workshop A, provisional. Source B:v1 dated 2026-12-15 attributes 42 observed attendances in December at workshop B, partial. Neither establishes a real institution's position. Scope and source checking can proceed in parallel. A researcher and analyst record exact source keys, dates, context, fixture hashes, rights, and uncertainty. Separate simulated receipt for each inquiry and comparison goes to editorial review; editor verifies exact pins and acceptance before producing owner-local briefing candidate r2.
+
+Expected: two attributed claims and not_comparable, not a merged number or truth verdict. Same-context discrepant claims remain discrepancy_unresolved, not adjudicated. Source A:v3 dated 2026-12-20 revises its provisional value to 55: hold affected r2, preserve authorized history, require successor r3 and exact new receipts/review, leave B unchanged. No external transfer; optional DaaT unavailable does not stop local rehearsal, a required external operation stays held. A denied, revoked or different-scope recipient sees only unavailable, no private metadata. Measure: exactly two attributed source cards, two receipt pins, zero unqualified effects and no institutional position. See rehearsal.json and rehearsal-results.json for decision-table inputs, rule order, exact results and negative cases. These are offline fixture assertions, not native execution or epistemic adjudication.
+
+## Dossiers
+
+Four fictional work-records plus four dated official Canadian public source candidates. Legacy dossier IDs are archive-only inspiration, not present policy. No source prose, real institution positions or live data copied. See source-review.md for dates and applicability.
 
 ## Role and pattern mapping
-Native source IDs are consulted as analogies. Local scenarios use M03 scope, M38 source verification, M22 documentation, M33 second review and M26 acknowledgement. These are fresh local design scenarios, not verbatim native workflow runs.
+Native source IDs are consulted as analogies. Local scenarios select precise patterns in pack.json; not a native decision binding. These are fresh local design scenarios, not verbatim native workflow runs.
 
 | Model | Source role | Source locator | Observed native decision/pattern IDs | Mapping |
 |---|---|---|---|---|
@@ -42,6 +43,7 @@ Native source IDs are consulted as analogies. Local scenarios use M03 scope, M38
 
 World/dossier references: dossier:canada_us_autonomy, dossier:tech_sovereignty, dossier:middle_east_policy, legacy:canada-quebec-public-debates-2026. Kontexte frames and source Worlds are candidate reuse, not installed dependencies. Role labs R031, R081, R082, R088, R096, R097 may be considered after I001, never assumed now.
 
+
 ## Binding matrix
 | Model | Binding | Need | Mode | Capability |
 |---|---|---|---|---|
@@ -51,15 +53,19 @@ World/dossier references: dossier:canada_us_autonomy, dossier:tech_sovereignty, 
 | cooperation-dossiers | cooperation-dossiers-optional | optional | handoff_proposal | skope.source-discovery |
 | trade-public-policy-evidence | trade-public-policy-evidence-patterns | required | reference | koa-workflow.role-rehearsal |
 | trade-public-policy-evidence | trade-public-policy-evidence-frames | optional | reference | kontexte.mission-frames |
-| trade-public-policy-evidence | trade-public-policy-evidence-owner | optional | handoff_proposal | mediatheque.evidence-custody |
+| trade-public-policy-evidence | trade-public-policy-evidence-owner | required | handoff_proposal | mediatheque.evidence-custody |
 | international-briefing | international-briefing-patterns | required | reference | koa-workflow.role-rehearsal |
 | international-briefing | international-briefing-frames | optional | reference | kontexte.mission-frames |
 | international-briefing | international-briefing-owner | optional | handoff_proposal | konnaxion.civic-context |
 | public-source-correction | public-source-correction-patterns | required | reference | koa-workflow.role-rehearsal |
 | public-source-correction | public-source-correction-frames | optional | reference | kontexte.mission-frames |
-| public-source-correction | public-source-correction-owner | optional | handoff_proposal | mediatheque.evidence-custody |
+| public-source-correction | public-source-correction-owner | required | handoff_proposal | mediatheque.evidence-custody |
+| trade-public-policy-evidence | trade-advisory-source | optional | handoff_proposal | skope.source-discovery |
+| international-briefing | briefing-language | optional | handoff_proposal | semantik-architect.language-realization |
+| international-briefing | external-mapping-proposal | optional | handoff_proposal | daat.external-interop |
+| public-source-correction | correction-civic-reference | optional | reference | konnaxion.civic-context |
 
-All owner handoff proposals unresolved; no endpoint, actual data access, adopted contract or native receipt inferred. Proposed receipt fields are owner identity, scoped immutable revision, operation, separate consent/policy decision, correlation. Native contract must be owner-qualified.
+All handoff proposals unresolved; no grant or native receipt. Proposed receipt fields: owner instance, exact artifact/source revision and bytes digest, operation/profile pin, scope and recipient, separate authorization decision, correlation/idempotency, expiry, outcome, withdrawal and verification. Unknown external effect means hold, no retry. See owner-contracts.md.
 
 | Capability | Evidence pointer | SHA-256 | Boundary |
 |---|---|---|---|
@@ -72,12 +78,13 @@ All owner handoff proposals unresolved; no endpoint, actual data access, adopted
 | daat.external-interop | Daat_Code_snapshot.zip / docs/40-CURRENT-DEPLOYMENT-SCOPE.md | 76b6159b9ec057fbcbab80eaac2d08cc09d8e454e3f14a8c516d2cf62bbae9c0 | Zero active connections declared 2026-12-12; external mapping only; no internal bus. |
 | semantik-architect.language-realization | SemantiK-Architect_Code_snapshot.zip / README.md | d3e74cc057c2fbd24225792b72030f8ce863fe65f676e07f99f0db642c3db8c3 | Faithful realization, no change of semantic content or authorization. |
 
-## Provenance and rights
-Fictional inputs and receipt expectations. Source hashes verify identity, not rights or current factual accuracy. Actual mandates, responsible office, policy, data definitions, source freshness/issuer, retention and access require context-specific owner review. No current primary-source candidate added.
-
 ## Reproduction
-From repository root:
-    python -m orkestra preview library/packs/env-country-canada-external/0.1.0/composition-request.json
-    python -m orkestra assembly library/packs/env-country-canada-external/0.1.0/assembly-request.json
 
-Inspect no native effect, no native import, independently scoped plans and both required and optional unresolved owner paths. Review.md describes results and limits.
+From repository root:
+```sh
+python -m orkestra validate
+python -m orkestra preview library/packs/env-country-canada-external/0.1.0/composition-request.json
+python -m orkestra assembly library/packs/env-country-canada-external/0.1.0/assembly-request.json
+python -m orkestra assembly library/packs/env-country-canada-external/0.1.0/assembly-lean-request.json
+```
+Both assembly requests remain blocked at required unresolved owner handoffs. Optional external mapping is not a prerequisite. See REVIEW.md.

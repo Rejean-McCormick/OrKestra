@@ -1,55 +1,74 @@
-# W001: The crossing by the book return
+# R001 — Resident: The crossing by the book return
 
-**Assignment R001 | role-w001@0.1.0 | Candidate design only**
+**role-w001@0.1.0 · revised candidate design only · fictional laboratory.** This is a composition capability, not a transportation map, a native World, or a workflow executor. All example locations, records, minutes, and receipts are fictional; do not use them for travel directions.
 
-## Capability and roles
-A resident who makes the trip daily can spot a stale landmark in an otherwise familiar detour. The role lab supports a bounded collaboration, not a native World per role. All participants are fictional. Each actor proposes or supplies checkpoint evidence; any real approval belongs to the designated owner.
+## Functional role boundary
 
-- **Resident** (resident): checkpoint proposals: Flag the old crossing symbol beside the book return.; Mark the library exit and the bus stop on a copy of the map.; Compare the map with the signs and confirm the route all the way to the stop.. Receives prerequisite evidence for D03, D06. Source references: workflow:W001. No role title confers owner permissions.
-- **Field inspector** (field-inspector): checkpoint proposals: Record the location of the posted crossing and its nearest street sign.. Receives prerequisite evidence for D02. Source references: workflow:W001. No role title confers owner permissions.
-- **Map editor** (map-editor): checkpoint proposals: Move the symbol to the verified crossing and trace the route between both landmarks.; Check the draft against the site note and publish the revised map.. Receives prerequisite evidence for D04, D05. Source references: workflow:W001. No role title confers owner permissions.
+| Role | Sees / receives | Owns or proposes in rehearsal | Accepts / hands off | Source basis |
+|---|---|---|---|---|
+| Resident | Own report, sketch, posted crossing and permitted revised map | Private report, endpoints, stop number correction, comparison with signs | Inspector receives scoped question; editor receives corrected sketch; resident confirms agreement only, not official safety or permission | W001 focal role, D01/D03/D06, M04 exception |
+| Field inspector | Assigned local observation question, crossing and relevant shelter sign; no reporter contact needed | Dated crossing/sign observation and proposed shelter-number check | Editor receives relevant evidence; resident receives scoped stop identification for sketch revision | W001 exact collaborating actor at D02; W064 Site inspector is an analogy, not the same title, authority or mandate |
+| Map editor | Permitted site observation and resolved route sketch; no reporter contact needed | Candidate draft and candidate publication/check receipt | Owner publication review required; resident receives only permitted output | W001 exact collaborating actor D04/D05; no exact independent focal Map editor W ID found in the supplied role set; review mapping with owner |
 
-## Source-to-local coverage
-Native references identify the source graph, not native operations implemented here. Checkpoint labels and proof descriptions refer to the source pattern only.
+None of these functional roles grants a native application role. Acceptance above means fictional handoff within this exercise, not actual policy. Source places identify narrative surfaces rather than native API routes.
 
-| Decision | Pattern | Actor | Local step | Guard review | Source prerequisites |
-|---|---|---|---|---|---|
-| D01 | M40 | Resident | step-01 | False; normal fixture evidence still required | none |
-| D02 | M17 | Field inspector | step-02 | Requires fictional review evidence; not permission | D01 |
-| D03 | M22 | Resident | step-03 | False; normal fixture evidence still required | D01 |
-| D04 | M42 | Map editor | step-04 | False; normal fixture evidence still required | D02, D03 |
-| D05 | M48 | Map editor | step-05 | Requires fictional review evidence; not permission | D04 |
-| D06 | M54 | Resident | step-06 | Requires fictional review evidence; not permission | D05 |
+## Source-to-local decision coverage
 
-Original exception before D04 (step-04), pattern M04, owner Resident: Two stops share the library name. Recovery: Ask the inspector to check the shelter sign and amend the sketch before the map changes. Proof: Stop number attached to the sketch.
+Source: kOA-Workflow_Code_snapshot.zip / data/roles/W001.json, exact hash in REVIEW. Local identifiers are distinct from upstream IDs.
 
-Source success measure: **Minutes from the resident’s report to confirmation that the map and signs agree.** No numeric result is asserted from simulation.
+| Source | Pattern | Actor | Local step / payload | Guard and prerequisites |
+|---|---|---|---|---|
+| D01 | M40 | Resident | step-01: stale landmark and exact map version, private reporter ticket | false; none |
+| D02 | M17 | Field inspector | step-02: crossing, nearest street sign, observed minute | true; step-01; reviewed dated observation |
+| D03 | M22 | Resident | step-03: start/end, map version, unresolved stop identifier | false; step-01; independent of D02 |
+| D04 | M42 | Map editor | step-04: draft, crossing, approaches, verified stop, observation and revised sketch refs | false; step-02 + step-03 + recovery before edit |
+| D05 | M48 | Map editor | step-05: fictional receipt linked to draft, field observation and check minute | true; step-04; simulated editorial check only |
+| D06 | M54 | Resident | step-06: exact revised map, both endpoints, stop, sign agreement and fictional receipt ref | true; step-05; confirmation on the correct version |
 
-## Rehearsal matrix
+The source M04 interruption occurs before D04: two stops share the library name. The resident asks the inspector to verify the shelter sign and direction, then appends a corrected sketch with the stop number. The earlier observation and original sketch remain as history. The ambiguous stop identifier is never used as accepted recovery; the draft must cite the revised sketch and independent site note.
 
-| Scenario | Trigger | Expected checkpoint result |
-|---|---|---|
-| Original | After the barriers move on Maple Street, the S17 map still points to the crossing by the book return. | The resident can trace the posted crossing from the library to the bus stop on the revised map. |
-| Alternative context | A detour sign by the student entrance conflicts with the shuttle map; verify the correct shelter number. | Evidence reviewed specifically for the alternate organization, not inherited from the original. |
-| Correction/refusal | A second shelter has the same name; retain the verified route but hold map release until its number is confirmed. | Hold the affected route, keep independent evidence, require revised source version and scoped recovery before local completion. |
+Original measure: **Minutes from the resident’s report to confirmation that the map and signs agree.** The local calculation uses fictional minute offsets, not elapsed execution speed or real road observations.
 
-`replay.json` contains explicit fictional per-step evidence tokens and scope/version checks, interruption, retained/checkpoint-blocking expectations and final expected state. The alternative context replaces the subject but uses the same source graph as a pattern analogy, not a new verified workflow. The correction case uses explicit missing or withdrawn evidence; the original source exception is not silently discarded.
+## Rehearsal and variants
 
-To inspect native-source examples, authorized developers may open the supplied kOA-Workflow source's standalone Workflow Studio, select 100 roles, then W001, Brief and Rehearse the interruption. That native exercise is not executed here, and this pack offers no adapter. To check this pack locally: `python library/packs/role-w001/0.1.0/check_replay.py`, then `python -m orkestra preview library/packs/role-w001/0.1.0/composition.json` and `python -m orkestra assembly library/packs/role-w001/0.1.0/assembly.json`.
-
-## Model and recipe matrix
-| Model | Recipe | World keys | Boundary |
+| Scenario | Context | Interruption and scope | Expected result / illustrative minutes |
 |---|---|---|---|
-| capability | focused | lab (default) | Multi-actor local work context |
-| capability | review-context | lab (default), review | Independent contexts using the same reusable model; candidate reference to authorized publication receipt only. |
+| original | Municipal library, FIC-S17, S17-v1 | Two stops share name; stop number and direction must resolve before map change | S17-v2, new crossing confirmed against signs; 24 min |
+| transfer | Independent community college shuttle, FIC-CAMPUS-4, C4-v3 | Evening shuttle bays have ambiguous identity; revised sketch depends on sign and correct bay, not municipal record | C4-v4, student services entrance to verified shuttle bay; 31 min |
+| correction | Independent district-library correction, FIC-S17-REV, S17-v7 | Stop identifier in sketch withdrawn; preserve crossing observation, append new stop-specific sketch rather than erase historical work | S17-v8, agreement with amended sketch and signs; 33 min |
 
-All recipes carry organization, territory and language parameters. The second assembly fixture reuses the model in an independent fictional organization. No cross-Universe read, permission inheritance, native import or actual publication is proposed. A useful future combination is a reviewed role pack for an exact collaborating workflow (where reference matches); such reuse remains proposed.
+Each scenario is independently scoped. The variants are authored analogies, not additional verified native workflows. Before recovery, steps 01–03 retain their historical evidence and 04–06 remain blocked. Wrong scope, role, case, version, receipt or recovery blocks the corresponding dependent checkpoints. A missing field observation leaves the independent resident sketch intact. The replay reports no successful finish or elapsed measure before confirmation. The checker is a narrowly scoped fixture verifier, not a general engine or domain evidence authenticator.
 
-## Privacy and scope
-Source-specific boundary: **Keep the reporter’s name and contact details in the private ticket. Publish the crossing and the time of the check.** The only data projected by the local checker is a fictional case reference and review state; all domain details remain private fixture evidence. The named allowed projection is a demonstration, not real authority to publish. Real editions must map permitted fields to owner policy and review before a publication receipt; no source permission is inferred from roles or translated labels.
+Run from repository root:
 
-## Owner references and reuse
-Kontexte frame `carte-incomplete` is an existing frame ID in the catalogue's pinned index. Candidate analogy only, not a mission created or adopted by the owner.
-Selected bindings: koa-workflow.role-rehearsal; kontexte.mission-frames; konnaxion.civic-context. The domain handoff is required for owner-native use but remains unresolved; references never imply grants. Source evidence dates are capture dates, not live status. Omitted alternatives: Konnaxion-Worlds (konnaxion-worlds.world-pack): no direct dependency required for local rehearsal; owner contract unresolved.; kOA-Wormhole (koa-wormhole.context-navigation): no direct dependency required for local rehearsal; owner contract unresolved.; Kor (kor.mobile-projection): no direct dependency required for local rehearsal; owner contract unresolved.; Mediatheque (mediatheque.evidence-custody): no direct dependency required for local rehearsal; owner contract unresolved..
+```sh
+python library/packs/role-w001/0.1.0/check_replay.py
+python -m orkestra preview library/packs/role-w001/0.1.0/composition.json
+python -m orkestra assembly library/packs/role-w001/0.1.0/assembly.json
+```
 
-See REVIEW.md for exact source pins, tests, and qualification gaps.
+An authorized developer can inspect the native design in the supplied kOA-Workflow-Studio.html: choose 100 roles, search W001, open Brief, rehearse the interruption before the edit. The source's docs/contract.md explains that patterns, guards and prerequisites are authoring proposals, not operational mandates. This branch does not run or replace that native tool.
+
+## Model / recipe matrix
+
+| Model | Recipe | Boundaries |
+|---|---|---|
+| capability (resident + inspector + editor) | focused | One multi-role candidate lab; local data boundary |
+| capability (same reusable design) | review-context | Intake/field/edit lab and an independent review instance. The typed references edge is a proposal for a permitted publication receipt, not shared records. |
+
+Both recipes provide explicit default lab and organization, territory, language parameters. The assembly request selects focused in municipal-library and review-context in college-shuttle to demonstrate isolated reuse. Native World creation is appropriate only after the owner determines independent installation, data/permission or lifecycle boundaries. A resident role alone does not justify a separate World. A local owner-controlled work model can combine with a civic communications model; the personal hub sees only authorized output. Candidate design combinations (not declared dependencies): R008/W008 Public transit rider for stop identity, R035/W035 Municipal project coordinator for work status, R064/W064 Site inspector for observation-version handling, starter-civic and starter-personal. No cross-Universe native graph edge.
+
+## Privacy projection
+
+Source boundary: keep reporter name and contact in the private ticket; publish the crossing and time of check. The simulated allowlist contains only crossing and check_time_minute (a fictional offset). Name, contact, stop identifiers/direction, sketch, case and observation/receipt internal references remain case-local. No candidate projection before simulated D05 check; D05 can produce a candidate preview, but public_release_authorized is always false. The checker constructs the allowlist rather than passing through private payload fields. No production access policy, permission, signature or public publication is implemented. Even these allowed fields require owner review and policy before real publication.
+
+## Selected owner capabilities
+
+| Owner | Need and mode | Why / limit |
+|---|---|---|
+| kOA-Workflow | required reference | Exact W001/M refs and graph; no native workflow runtime here |
+| Kontexte | optional reference | Existing carte-incomplete frame offers incomplete-map analogy; not required, adopted mission, or replacement bank |
+| Orgo | required handoff proposal for native work | Case/Task/Signal and field/edit operational responsibilities; no direct mutation, owner admission and scoped authorization missing |
+| Konnaxion | required handoff proposal for native civic review | Owner authority over civic surface and accepted publication; depends on operational proposal, no publication effect |
+
+Unselected: Worlds, because no native release is requested; Wormhole, because no verified resolver or return contract is required for fixture replay; Kor, potentially useful owner-filtered mobile projection but unnecessary until owner surface and policy are qualified; Médiathèque, potentially useful for accepted evidence custody but this fixture needs no external source ingestion. All listed catalogue evidence checked; no adopted owner contracts. The source W001 Orgo and Kor stations are narrative refs, not automatic bindings or grants. DaaT and IK not used. See REVIEW for verification and remaining gaps.

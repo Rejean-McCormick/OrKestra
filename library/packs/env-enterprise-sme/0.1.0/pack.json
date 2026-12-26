@@ -28,14 +28,23 @@
     "pattern:M42",
     "pattern:M39",
     "pattern:M14",
-    "pattern:M58"
+    "pattern:M58",
+    "pattern:M04",
+    "pattern:M13",
+    "pattern:M32",
+    "pattern:M25",
+    "pattern:M12",
+    "pattern:M29",
+    "pattern:M23",
+    "pattern:M17",
+    "pattern:M24"
   ],
   "source_records": [],
   "models": [
     {
       "id": "commercial-desk",
       "title": "Commercial desk",
-      "summary": "Independent work boundary for order request. Review a fictional scoped change; private source content stays with its owner. Unaffected sku b proceeds; procurement needs acceptance.",
+      "summary": "One accepted versioned amendment request containing only two changed fields, or hold; no change to SKU-B or customer commitment. Proposed responsibilities only; owner-local records and permissions remain separate.",
       "facets": {
         "spheres": [
           "professional"
@@ -92,15 +101,30 @@
         "pattern:M42",
         "pattern:M39",
         "pattern:M14",
-        "pattern:M58"
+        "pattern:M58",
+        "pattern:M04",
+        "pattern:M13",
+        "pattern:M32",
+        "pattern:M25",
+        "pattern:M24"
       ],
       "dossiers": [
         {
-          "id": "work-record",
-          "title": "Order request",
+          "id": "customer-amendment",
+          "title": "Customer amendment review",
           "classification": "fictional",
           "scope": "order-case-a/commercial-desk",
-          "question": "What does the revision change in the order request, who may accept its scoped outcome, and what remains private?",
+          "question": "What two fields were requested and confirmed, and which line must remain unchanged?",
+          "source_refs": [],
+          "freshness": "not_applicable",
+          "review_on": null
+        },
+        {
+          "id": "customer-projection",
+          "title": "Customer-facing correction",
+          "classification": "fictional",
+          "scope": "order-case-a/commercial-desk",
+          "question": "Which exact owner receipts allow the minimal update, and which internal notes must never appear?",
           "source_refs": [],
           "freshness": "not_applicable",
           "review_on": null
@@ -109,84 +133,105 @@
       "scenarios": [
         {
           "id": "revision-rehearsal",
-          "title": "Review and revise order request",
+          "title": "Validate a two-field order amendment",
           "classification": "fictional_simulation",
-          "trigger": "Fictional revision notification: order v2 changes quantity and delivery day for SKU A.",
-          "outcome": "One candidate receipt for order request revision r2 is accepted within order-case-a/commercial-desk after review or remains explicitly held. Revision r1 is historical; no native effect.",
+          "trigger": "Fictional order ORD-A r1 has SKU-A quantity 8 and delivery slot D3; customer proposes r2 quantity 12 and slot D5. SKU-B remains 4, D2.",
+          "outcome": "One versioned accepted amendment request and separately reviewed customer-facing candidate update after all affected owner receipts are accepted, or hold; no SKU-B change, shipment or binding customer commitment.",
           "steps": [
             {
-              "id": "scope-record",
-              "role": "w041",
-              "pattern_ref": "pattern:M03",
+              "id": "identify",
+              "role": "w045",
+              "pattern_ref": "pattern:M04",
               "needs": [],
-              "action": "Specify the order request for order-case-a, baseline revision r1, audience and accepting role. Require local owner mandate check.",
-              "proof": "commercial-desk/scope-r1: artifact=order request, owner-role=w041, audience=order-case-a, revision=r1",
+              "action": "Verify order, customer scope and r1 source; record the two requested changes, not a unilateral edit.",
+              "proof": "request ORD-A r2, exact predecessor",
               "scope": "order-case-a/commercial-desk"
             },
             {
-              "id": "review-source",
-              "role": "w045",
+              "id": "verify",
+              "role": "w051",
               "pattern_ref": "pattern:M38",
               "needs": [
-                "scope-record"
+                "identify"
               ],
-              "action": "Compare candidate revision r2 (order v2 changes quantity and delivery day for SKU A) with the r1 scope and source identity; preserve unresolved uncertainties.",
-              "proof": "commercial-desk/source-check-r2: scope match or hold; source version r2; reviewer=w045",
+              "action": "Check source version and separate fictional customer confirmation; retain notes locally.",
+              "proof": "verified r1/r2 pins, customer confirmation or hold",
               "scope": "order-case-a/commercial-desk"
             },
             {
-              "id": "record-impact",
+              "id": "compare",
               "role": "w041",
-              "pattern_ref": "pattern:M22",
+              "pattern_ref": "pattern:M13",
               "needs": [
-                "scope-record"
+                "identify"
               ],
-              "action": "Record what changes in order request and which other records it affects. Restrict internal notes and personnel details to the local record owner.",
-              "proof": "commercial-desk/impact-r2: change, dependency impact, r1 history, restricted fields excluded from transfer",
+              "action": "Compare line scope and permitted field differences; keep SKU-B unchanged, flag unsupported changes.",
+              "proof": "two-field diff A quantity and slot",
               "scope": "order-case-a/commercial-desk"
             },
             {
-              "id": "input-w051",
-              "role": "w051",
-              "pattern_ref": "pattern:M22",
+              "id": "review",
+              "role": "w041",
+              "pattern_ref": "pattern:M32",
               "needs": [
-                "scope-record"
+                "verify",
+                "compare"
               ],
-              "action": "Contribute an independent administrative assistant-perspective note on the order request; no role grants inferred.",
-              "proof": "commercial-desk/input-w051-r2: attributed scoped contribution or not-applicable response",
+              "action": "Review input completeness, not fulfilment; missing authorisation or extra fields hold.",
+              "proof": "review request C2 or hold",
               "scope": "order-case-a/commercial-desk"
             },
             {
-              "id": "review-decision",
+              "id": "offer",
               "role": "w045",
-              "pattern_ref": "pattern:M33",
+              "pattern_ref": "pattern:M25",
               "needs": [
-                "review-source",
-                "record-impact",
-                "input-w051"
+                "review"
               ],
-              "action": "Review the combined order request evidence. If uncertainty persists, record the hold: unaffected SKU B proceeds; procurement needs acceptance. Do not silently authorize.",
-              "proof": "commercial-desk/review-r2: candidate accepted for scoped planning or held; reviewer role and reason",
+              "action": "Offer reference-only C2 to operations and ask exact recipient to accept.",
+              "proof": "proposed handoff, not an order-system mutation",
               "scope": "order-case-a/commercial-desk"
             },
             {
-              "id": "accept-receipt",
-              "role": "w041",
+              "id": "accept",
+              "role": "w051",
               "pattern_ref": "pattern:M26",
               "needs": [
-                "review-decision"
+                "offer"
               ],
-              "action": "If locally accepted, acknowledge exact order request revision r2. Proposed handoff excludes internal notes and personnel details. Otherwise leave pending until correction and explicit acceptance.",
-              "proof": "commercial-desk/receipt-r2: simulation scope, revision, review and status; not native approval",
+              "action": "Record receiving acceptance or pending; no customer confirmation before matching later owner receipts.",
+              "proof": "C2 acceptance scoped to r2",
+              "scope": "order-case-a/commercial-desk"
+            },
+            {
+              "id": "review-readiness",
+              "role": "w041",
+              "pattern_ref": "pattern:M33",
+              "needs": [
+                "accept"
+              ],
+              "action": "Review exact procurement, delivery, finance, coverage and oversight receipt statuses as returned through permitted interfaces; recheck source and customer scope. Hold on missing, revoked or stale acceptance; no native operational commitment.",
+              "proof": "reviewed candidate readiness or scoped hold",
+              "scope": "order-case-a/commercial-desk"
+            },
+            {
+              "id": "draft-update",
+              "role": "w045",
+              "pattern_ref": "pattern:M24",
+              "needs": [
+                "review-readiness"
+              ],
+              "action": "Prepare only order ID, revised SKU-A quantity and slot, revision and explicitly candidate status for the authenticated fictional customer. Require separate owner policy and recipient acceptance; never publish notes or personnel data.",
+              "proof": "allowlisted candidate update or unavailable; no actual publication",
               "scope": "order-case-a/commercial-desk"
             }
           ],
           "interruption": {
-            "before": "review-decision",
+            "before": "review",
             "owner": "w045",
-            "condition": "unaffected SKU B proceeds; procurement needs acceptance",
-            "recovery": "Hold order request in the affected scope; request the owner check, correct with a successor version if needed, and require new review and acceptance. Other scopes remain unchanged.",
-            "proof": "commercial-desk/exception: scope, prior/revised version, discrepancy, correction evidence and review status"
+            "condition": "Customer scope or predecessor mismatches, extra field changed or customer confirmation missing",
+            "recovery": "Hold only SKU-A amendment; correct with new version, retain prior evidence, ask new acceptance; SKU-B independent.",
+            "proof": "exception, correction and acceptance reference"
           }
         }
       ]
@@ -194,7 +239,7 @@
     {
       "id": "operations",
       "title": "Operations",
-      "summary": "Independent work boundary for procurement and delivery plan. Review a fictional scoped change; private source content stays with its owner. Unaffected sku b proceeds; procurement needs acceptance.",
+      "summary": "Reconcile 8 available and 4 proposed additional units; obtain procurement and delivery receiving acceptance for exact r2, or hold. No real purchase, shipment or promise. Proposed responsibilities only; owner-local records and permissions remain separate.",
       "facets": {
         "spheres": [
           "professional"
@@ -251,15 +296,30 @@
         "pattern:M42",
         "pattern:M39",
         "pattern:M14",
-        "pattern:M58"
+        "pattern:M58",
+        "pattern:M04",
+        "pattern:M13",
+        "pattern:M12",
+        "pattern:M29",
+        "pattern:M32"
       ],
       "dossiers": [
         {
-          "id": "work-record",
-          "title": "Procurement and delivery plan",
+          "id": "delivery-procurement",
+          "title": "Procurement and delivery coordination",
           "classification": "fictional",
           "scope": "order-case-a/operations",
-          "question": "What does the revision change in the procurement and delivery plan, who may accept its scoped outcome, and what remains private?",
+          "question": "What shortfall and slot readiness evidence are required before a proposed confirmation?",
+          "source_refs": [],
+          "freshness": "not_applicable",
+          "review_on": null
+        },
+        {
+          "id": "hold-recovery",
+          "title": "Exception and resubmission",
+          "classification": "fictional",
+          "scope": "order-case-a/operations",
+          "question": "How do insufficient units or missing delivery acceptance hold SKU-A independently of SKU-B?",
           "source_refs": [],
           "freshness": "not_applicable",
           "review_on": null
@@ -268,84 +328,83 @@
       "scenarios": [
         {
           "id": "revision-rehearsal",
-          "title": "Review and revise procurement and delivery plan",
+          "title": "Coordinate procurement and delivery",
           "classification": "fictional_simulation",
-          "trigger": "Fictional revision notification: order v2 changes quantity and delivery day for SKU A.",
-          "outcome": "One candidate receipt for procurement and delivery plan revision r2 is accepted within order-case-a/operations after review or remains explicitly held. Revision r1 is historical; no native effect.",
+          "trigger": "Accepted commercial C2 requests 12 units in slot D5 instead of 8 in D3.",
+          "outcome": "Reconcile 8 available and 4 proposed additional units; obtain procurement and delivery receiving acceptance for exact r2, or hold. No real purchase, shipment or promise.",
           "steps": [
             {
-              "id": "scope-record",
-              "role": "w050",
-              "pattern_ref": "pattern:M03",
-              "needs": [],
-              "action": "Specify the procurement and delivery plan for order-case-a, baseline revision r1, audience and accepting role. Require local owner mandate check.",
-              "proof": "operations/scope-r1: artifact=procurement and delivery plan, owner-role=w050, audience=order-case-a, revision=r1",
-              "scope": "order-case-a/operations"
-            },
-            {
-              "id": "review-source",
-              "role": "w060",
-              "pattern_ref": "pattern:M38",
-              "needs": [
-                "scope-record"
-              ],
-              "action": "Compare candidate revision r2 (order v2 changes quantity and delivery day for SKU A) with the r1 scope and source identity; preserve unresolved uncertainties.",
-              "proof": "operations/source-check-r2: scope match or hold; source version r2; reviewer=w060",
-              "scope": "order-case-a/operations"
-            },
-            {
-              "id": "record-impact",
-              "role": "w050",
-              "pattern_ref": "pattern:M22",
-              "needs": [
-                "scope-record"
-              ],
-              "action": "Record what changes in procurement and delivery plan and which other records it affects. Restrict internal notes and personnel details to the local record owner.",
-              "proof": "operations/impact-r2: change, dependency impact, r1 history, restricted fields excluded from transfer",
-              "scope": "order-case-a/operations"
-            },
-            {
-              "id": "input-w059",
+              "id": "scope",
               "role": "w059",
-              "pattern_ref": "pattern:M22",
-              "needs": [
-                "scope-record"
-              ],
-              "action": "Contribute an independent project manager-perspective note on the procurement and delivery plan; no role grants inferred.",
-              "proof": "operations/input-w059-r2: attributed scoped contribution or not-applicable response",
+              "pattern_ref": "pattern:M04",
+              "needs": [],
+              "action": "Identify ORD-A SKU-A exact r2 and C2 recipient receipt; leave unrelated SKU-B plan intact.",
+              "proof": "affected line and r2 pin",
               "scope": "order-case-a/operations"
             },
             {
-              "id": "review-decision",
+              "id": "procure",
               "role": "w060",
-              "pattern_ref": "pattern:M33",
+              "pattern_ref": "pattern:M13",
               "needs": [
-                "review-source",
-                "record-impact",
-                "input-w059"
+                "scope"
               ],
-              "action": "Review the combined procurement and delivery plan evidence. If uncertainty persists, record the hold: unaffected SKU B proceeds; procurement needs acceptance. Do not silently authorize.",
-              "proof": "operations/review-r2: candidate accepted for scoped planning or held; reviewer role and reason",
+              "action": "Review fictional stock and proposal for shortfall 4; supplier terms and internal price stay local.",
+              "proof": "proposed inventory/procurement receipt P2",
               "scope": "order-case-a/operations"
             },
             {
-              "id": "accept-receipt",
+              "id": "delivery",
+              "role": "w059",
+              "pattern_ref": "pattern:M12",
+              "needs": [
+                "scope"
+              ],
+              "action": "Independently review proposed slot D5 capacity and coverage; no actual booking.",
+              "proof": "candidate delivery plan D2",
+              "scope": "order-case-a/operations"
+            },
+            {
+              "id": "coordinate",
+              "role": "w059",
+              "pattern_ref": "pattern:M29",
+              "needs": [
+                "procure",
+                "delivery"
+              ],
+              "action": "Match quantities, arrival readiness and delivery slot, collect separate acceptance of procurement and delivery plans.",
+              "proof": "P2 and D2 exact acceptance or hold",
+              "scope": "order-case-a/operations"
+            },
+            {
+              "id": "oversight",
               "role": "w050",
+              "pattern_ref": "pattern:M32",
+              "needs": [
+                "coordinate"
+              ],
+              "action": "Review owner-local constraints and request separate mandate-holder review; role label is not spending or staffing authority.",
+              "proof": "operator-reviewed proposal and authority gap",
+              "scope": "order-case-a/operations"
+            },
+            {
+              "id": "handoff",
+              "role": "w060",
               "pattern_ref": "pattern:M26",
               "needs": [
-                "review-decision"
+                "oversight"
               ],
-              "action": "If locally accepted, acknowledge exact procurement and delivery plan revision r2. Proposed handoff excludes internal notes and personnel details. Otherwise leave pending until correction and explicit acceptance.",
-              "proof": "operations/receipt-r2: simulation scope, revision, review and status; not native approval",
+              "action": "Offer reviewed O2 readiness reference to finance, scheduling and commercial recipients as permitted; require acceptance.",
+              "proof": "O2 candidate only",
               "scope": "order-case-a/operations"
             }
           ],
           "interruption": {
-            "before": "review-decision",
-            "owner": "w060",
-            "condition": "unaffected SKU B proceeds; procurement needs acceptance",
-            "recovery": "Hold procurement and delivery plan in the affected scope; request the owner check, correct with a successor version if needed, and require new review and acceptance. Other scopes remain unchanged.",
-            "proof": "operations/exception: scope, prior/revised version, discrepancy, correction evidence and review status"
+            "before": "coordinate",
+            "owner": "w059",
+            "condition": "Shortfall remains or procurement/delivery receipt not accepted for r2",
+            "recovery": "Hold SKU-A; correct shortfall or delivery window through a new reviewed revision; do not silently reschedule SKU-B.",
+            "proof": "hold, corrected plan and both recipient receipts"
           }
         }
       ]
@@ -353,7 +412,7 @@
     {
       "id": "finance-and-administration",
       "title": "Finance and administration",
-      "summary": "Independent work boundary for internal financial evidence. Review a fictional scoped change; private source content stays with its owner. Unaffected sku b proceeds; procurement needs acceptance.",
+      "summary": "One revised internal reconciliation and reviewed support receipt F2 or hold; no posting, pricing advice or actual purchase. Proposed responsibilities only; owner-local records and permissions remain separate.",
       "facets": {
         "spheres": [
           "professional"
@@ -402,15 +461,17 @@
         "pattern:M42",
         "pattern:M39",
         "pattern:M14",
-        "pattern:M58"
+        "pattern:M58",
+        "pattern:M04",
+        "pattern:M23"
       ],
       "dossiers": [
         {
-          "id": "work-record",
-          "title": "Internal financial evidence",
+          "id": "internal-reconciliation",
+          "title": "Back-office reconciliation",
           "classification": "fictional",
           "scope": "order-case-a/finance-and-administration",
-          "question": "What does the revision change in the internal financial evidence, who may accept its scoped outcome, and what remains private?",
+          "question": "Which versioned internal evidence resolves changed quantity without posting transactions or disclosing costs?",
           "source_refs": [],
           "freshness": "not_applicable",
           "review_on": null
@@ -419,72 +480,72 @@
       "scenarios": [
         {
           "id": "revision-rehearsal",
-          "title": "Review and revise internal financial evidence",
+          "title": "Reconcile back-office review",
           "classification": "fictional_simulation",
-          "trigger": "Fictional revision notification: order v2 changes quantity and delivery day for SKU A.",
-          "outcome": "One candidate receipt for internal financial evidence revision r2 is accepted within order-case-a/finance-and-administration after review or remains explicitly held. Revision r1 is historical; no native effect.",
+          "trigger": "Operations proposes r2 procurement/delivery adjustment affecting SKU-A; commercial terms and accounting entries stay private.",
+          "outcome": "One revised internal reconciliation and reviewed support receipt F2 or hold; no posting, pricing advice or actual purchase.",
           "steps": [
             {
-              "id": "scope-record",
+              "id": "baseline",
               "role": "w053",
-              "pattern_ref": "pattern:M03",
+              "pattern_ref": "pattern:M04",
               "needs": [],
-              "action": "Specify the internal financial evidence for order-case-a, baseline revision r1, audience and accepting role. Require local owner mandate check.",
-              "proof": "finance-and-administration/scope-r1: artifact=internal financial evidence, owner-role=w053, audience=order-case-a, revision=r1",
+              "action": "Pin previous internal evidence and relevant proposed order revision; isolate affected cost record.",
+              "proof": "finance record r1 and r2",
               "scope": "order-case-a/finance-and-administration"
             },
             {
-              "id": "review-source",
+              "id": "match",
+              "role": "w053",
+              "pattern_ref": "pattern:M23",
+              "needs": [
+                "baseline"
+              ],
+              "action": "Reconcile fictional quantity delta 4 with procurement request, compare exact scope, preserve estimate separately from committed amount.",
+              "proof": "quantity reconciliation; restricted cost notes",
+              "scope": "order-case-a/finance-and-administration"
+            },
+            {
+              "id": "source-check",
               "role": "w054",
               "pattern_ref": "pattern:M38",
               "needs": [
-                "scope-record"
+                "baseline"
               ],
-              "action": "Compare candidate revision r2 (order v2 changes quantity and delivery day for SKU A) with the r1 scope and source identity; preserve unresolved uncertainties.",
-              "proof": "finance-and-administration/source-check-r2: scope match or hold; source version r2; reviewer=w054",
+              "action": "Check exact O2 source/recipient and valid local reviewer mandate; no access to personnel or customer contact fields.",
+              "proof": "source identity and permission check",
               "scope": "order-case-a/finance-and-administration"
             },
             {
-              "id": "record-impact",
-              "role": "w053",
-              "pattern_ref": "pattern:M22",
-              "needs": [
-                "scope-record"
-              ],
-              "action": "Record what changes in internal financial evidence and which other records it affects. Restrict internal notes and personnel details to the local record owner.",
-              "proof": "finance-and-administration/impact-r2: change, dependency impact, r1 history, restricted fields excluded from transfer",
-              "scope": "order-case-a/finance-and-administration"
-            },
-            {
-              "id": "review-decision",
+              "id": "review",
               "role": "w054",
               "pattern_ref": "pattern:M33",
               "needs": [
-                "review-source",
-                "record-impact"
+                "match",
+                "source-check"
               ],
-              "action": "Review the combined internal financial evidence evidence. If uncertainty persists, record the hold: unaffected SKU B proceeds; procurement needs acceptance. Do not silently authorize.",
-              "proof": "finance-and-administration/review-r2: candidate accepted for scoped planning or held; reviewer role and reason",
+              "action": "Request independent review of changed internal record, not an approval by role; hold on missing authority or discrepancy.",
+              "proof": "reviewed F2 or hold",
               "scope": "order-case-a/finance-and-administration"
             },
             {
-              "id": "accept-receipt",
+              "id": "accept",
               "role": "w053",
               "pattern_ref": "pattern:M26",
               "needs": [
-                "review-decision"
+                "review"
               ],
-              "action": "If locally accepted, acknowledge exact internal financial evidence revision r2. Proposed handoff excludes internal notes and personnel details. Otherwise leave pending until correction and explicit acceptance.",
-              "proof": "finance-and-administration/receipt-r2: simulation scope, revision, review and status; not native approval",
+              "action": "Offer reviewed status reference to operations; recipient acceptance exact revision, no costs or ledger entries transferred.",
+              "proof": "F2 planning acceptance",
               "scope": "order-case-a/finance-and-administration"
             }
           ],
           "interruption": {
-            "before": "review-decision",
+            "before": "review",
             "owner": "w054",
-            "condition": "unaffected SKU B proceeds; procurement needs acceptance",
-            "recovery": "Hold internal financial evidence in the affected scope; request the owner check, correct with a successor version if needed, and require new review and acceptance. Other scopes remain unchanged.",
-            "proof": "finance-and-administration/exception: scope, prior/revised version, discrepancy, correction evidence and review status"
+            "condition": "Financial evidence differs from O2 or review authority missing",
+            "recovery": "Hold affected support receipt, preserve r1, correct new scoped internal revision and obtain separate acceptance.",
+            "proof": "discrepancy and corrected review"
           }
         }
       ]
@@ -492,7 +553,7 @@
     {
       "id": "people-and-scheduling",
       "title": "People and scheduling",
-      "summary": "Independent work boundary for coverage assignment. Review a fictional scoped change; private source content stays with its owner. Unaffected sku b proceeds; procurement needs acceptance.",
+      "summary": "Reviewed D5 coverage availability or scoped hold; no employee identity, schedule details or reassignment. Proposed responsibilities only; owner-local records and permissions remain separate.",
       "facets": {
         "spheres": [
           "professional"
@@ -541,25 +602,17 @@
         "pattern:M42",
         "pattern:M39",
         "pattern:M14",
-        "pattern:M58"
+        "pattern:M58",
+        "pattern:M13",
+        "pattern:M17"
       ],
       "dossiers": [
         {
-          "id": "work-record",
-          "title": "Coverage assignment",
+          "id": "coverage-review",
+          "title": "Staffing coverage review",
           "classification": "fictional",
           "scope": "order-case-a/people-and-scheduling",
-          "question": "What does the revision change in the coverage assignment, who may accept its scoped outcome, and what remains private?",
-          "source_refs": [],
-          "freshness": "not_applicable",
-          "review_on": null
-        },
-        {
-          "id": "exception-review",
-          "title": "People and scheduling: correction and exception record",
-          "classification": "fictional",
-          "scope": "order-case-a/people-and-scheduling",
-          "question": "What evidence permits recovery from this hold: unaffected SKU B proceeds; procurement needs acceptance? Which prior version stays historical?",
+          "question": "Is permitted slot capacity sufficient and separately accepted without disclosing employee records?",
           "source_refs": [],
           "freshness": "not_applicable",
           "review_on": null
@@ -568,72 +621,72 @@
       "scenarios": [
         {
           "id": "revision-rehearsal",
-          "title": "Review and revise coverage assignment",
+          "title": "Resolve staffing coverage without exposing personnel",
           "classification": "fictional_simulation",
-          "trigger": "Fictional revision notification: order v2 changes quantity and delivery day for SKU A.",
-          "outcome": "One candidate receipt for coverage assignment revision r2 is accepted within order-case-a/people-and-scheduling after review or remains explicitly held. Revision r1 is historical; no native effect.",
+          "trigger": "Delivery proposal moves SKU-A from D3 to D5; a simulated shift coverage check is required.",
+          "outcome": "Reviewed D5 coverage availability or scoped hold; no employee identity, schedule details or reassignment.",
           "steps": [
             {
-              "id": "scope-record",
-              "role": "w056",
-              "pattern_ref": "pattern:M03",
+              "id": "intake",
+              "role": "w058",
+              "pattern_ref": "pattern:M13",
               "needs": [],
-              "action": "Specify the coverage assignment for order-case-a, baseline revision r1, audience and accepting role. Require local owner mandate check.",
-              "proof": "people-and-scheduling/scope-r1: artifact=coverage assignment, owner-role=w056, audience=order-case-a, revision=r1",
+              "action": "Check exact delivery candidate and D5 scope; no actual task assignment.",
+              "proof": "D5 capacity request",
               "scope": "order-case-a/people-and-scheduling"
             },
             {
-              "id": "review-source",
-              "role": "w058",
-              "pattern_ref": "pattern:M38",
-              "needs": [
-                "scope-record"
-              ],
-              "action": "Compare candidate revision r2 (order v2 changes quantity and delivery day for SKU A) with the r1 scope and source identity; preserve unresolved uncertainties.",
-              "proof": "people-and-scheduling/source-check-r2: scope match or hold; source version r2; reviewer=w058",
-              "scope": "order-case-a/people-and-scheduling"
-            },
-            {
-              "id": "record-impact",
+              "id": "restrict",
               "role": "w056",
-              "pattern_ref": "pattern:M22",
+              "pattern_ref": "pattern:M14",
               "needs": [
-                "scope-record"
+                "intake"
               ],
-              "action": "Record what changes in coverage assignment and which other records it affects. Restrict internal notes and personnel details to the local record owner.",
-              "proof": "people-and-scheduling/impact-r2: change, dependency impact, r1 history, restricted fields excluded from transfer",
+              "action": "Check owner-local access and minimize personnel evidence to available/not available.",
+              "proof": "visibility and access decision",
               "scope": "order-case-a/people-and-scheduling"
             },
             {
-              "id": "review-decision",
+              "id": "capacity",
               "role": "w058",
+              "pattern_ref": "pattern:M17",
+              "needs": [
+                "intake"
+              ],
+              "action": "Review fictional available slot capacity for requested 12 units without exposing individual personnel.",
+              "proof": "capacity 12 or insufficiency",
+              "scope": "order-case-a/people-and-scheduling"
+            },
+            {
+              "id": "review",
+              "role": "w056",
               "pattern_ref": "pattern:M33",
               "needs": [
-                "review-source",
-                "record-impact"
+                "restrict",
+                "capacity"
               ],
-              "action": "Review the combined coverage assignment evidence. If uncertainty persists, record the hold: unaffected SKU B proceeds; procurement needs acceptance. Do not silently authorize.",
-              "proof": "people-and-scheduling/review-r2: candidate accepted for scoped planning or held; reviewer role and reason",
+              "action": "Request independent local review of coverage status; cannot authorize a change by job label.",
+              "proof": "reviewed S2 or explicit hold",
               "scope": "order-case-a/people-and-scheduling"
             },
             {
-              "id": "accept-receipt",
-              "role": "w056",
+              "id": "acknowledge",
+              "role": "w058",
               "pattern_ref": "pattern:M26",
               "needs": [
-                "review-decision"
+                "review"
               ],
-              "action": "If locally accepted, acknowledge exact coverage assignment revision r2. Proposed handoff excludes internal notes and personnel details. Otherwise leave pending until correction and explicit acceptance.",
-              "proof": "people-and-scheduling/receipt-r2: simulation scope, revision, review and status; not native approval",
+              "action": "Send only coverage status and source revision to delivery recipient; require acceptance and retain internal notes locally.",
+              "proof": "S2 accepted or pending",
               "scope": "order-case-a/people-and-scheduling"
             }
           ],
           "interruption": {
-            "before": "review-decision",
-            "owner": "w058",
-            "condition": "unaffected SKU B proceeds; procurement needs acceptance",
-            "recovery": "Hold coverage assignment in the affected scope; request the owner check, correct with a successor version if needed, and require new review and acceptance. Other scopes remain unchanged.",
-            "proof": "people-and-scheduling/exception: scope, prior/revised version, discrepancy, correction evidence and review status"
+            "before": "review",
+            "owner": "w056",
+            "condition": "No D5 capacity, denied personnel access or stale coverage receipt",
+            "recovery": "Hold SKU-A slot; obtain reviewed correction and receiving acceptance; do not reassign or expose staff.",
+            "proof": "hold reason retained owner-local"
           }
         }
       ]
@@ -659,8 +712,14 @@
         {
           "from": "operations",
           "to": "commercial-desk",
-          "type": "references",
-          "purpose": "Operations refers to a proposed version-pinned Commercial desk output after separate owner review; not a read grant."
+          "type": "depends_on",
+          "purpose": "Operations requires accepted commercial revision before scoped plan. This is not a read grant."
+        },
+        {
+          "from": "operations",
+          "to": "commercial-desk",
+          "type": "publishes_to",
+          "purpose": "Proposed accepted readiness/status reference for customer-facing review, not publication or native effect."
         }
       ],
       "parameters": [
@@ -696,20 +755,38 @@
         {
           "from": "operations",
           "to": "commercial-desk",
-          "type": "references",
-          "purpose": "Operations refers to a proposed version-pinned Commercial desk output after separate owner review; not a read grant."
+          "type": "depends_on",
+          "purpose": "Operations requires accepted commercial revision before scoped plan. This is not a read grant."
         },
         {
           "from": "finance-and-administration",
           "to": "operations",
-          "type": "references",
-          "purpose": "Finance and administration refers to a proposed version-pinned Operations output after separate owner review; not a read grant."
+          "type": "depends_on",
+          "purpose": "Back-office review requires exact proposed operations plan."
         },
         {
           "from": "people-and-scheduling",
-          "to": "finance-and-administration",
+          "to": "operations",
+          "type": "depends_on",
+          "purpose": "Coverage review requires exact proposed delivery slot, not finance data."
+        },
+        {
+          "from": "operations",
+          "to": "commercial-desk",
+          "type": "publishes_to",
+          "purpose": "Proposed accepted readiness/status reference for customer-facing review, not publication or native effect."
+        },
+        {
+          "from": "finance-and-administration",
+          "to": "commercial-desk",
           "type": "references",
-          "purpose": "People and scheduling refers to a proposed version-pinned Finance and administration output after separate owner review; not a read grant."
+          "purpose": "Only separately accepted readiness status returned for candidate review; no private payload."
+        },
+        {
+          "from": "people-and-scheduling",
+          "to": "commercial-desk",
+          "type": "references",
+          "purpose": "Only separately accepted readiness status returned for candidate review; no private payload."
         }
       ],
       "parameters": [

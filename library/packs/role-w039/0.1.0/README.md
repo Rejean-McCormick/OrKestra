@@ -1,57 +1,84 @@
-# W039: Two drafts of the client’s covering letter
+# R039 — Lawyer
 
-**Assignment R039 | role-w039@0.1.0 | Candidate design only**
+**Candidate design only · fictional simulation · version 0.1.0.**
 
-## Capability and roles
-The lawyer can trace each disputed line back to the client’s instructions before authorizing a single version for release. The role lab supports a bounded collaboration, not a native World per role. All participants are fictional. Each actor proposes or supplies checkpoint evidence; any real approval belongs to the designated owner.
+“Two drafts of the client’s covering letter” is a reusable capability for private document version control, source reconciliation, preview approval, candidate release review and receipt. The fictional lawyer traces disputed lines to dated client instructions and an independently reviewed attachment register; only one exact approved C candidate may progress. A/B are preserved, not rewritten or dispatched. No legal advice, legal argument, filing, actual mandate, real client records, legal privilege determination or legal decision. All wording is ordinary invented demonstration correspondence with symbolic return-route tokens, not an actual address or contact.
 
-- **Lawyer** (lawyer): checkpoint proposals: Hold both drafts out of the outgoing queue and assign each a version label.; Prepare version C using the verified address and register and mark both changes for review.; Compare the package to the approved preview and authorize only version C for dispatch.. Receives prerequisite evidence for D04, D06. Source references: workflow:W039. No role title confers owner permissions.
-- **File clerk** (file-clerk): checkpoint proposals: Locate the latest dated return address supplied by the client and cite the source.. Receives prerequisite evidence for D02. Source references: workflow:W039. No role title confers owner permissions.
-- **Legal assistant** (legal-assistant): checkpoint proposals: List the approved attachments and match each to its document reference.; Deliver C through the agreed channel and obtain confirmation of the letter and enclosures.. Receives prerequisite evidence for D03, D07. Source references: workflow:W039. No role title confers owner permissions.
-- **Client** (client): checkpoint proposals: Check the new address and enclosure list and confirm the exact preview approved.. Receives prerequisite evidence for D05. Source references: workflow:W039. No role title confers owner permissions.
+## Models and recipes
 
-## Source-to-local coverage
-Native references identify the source graph, not native operations implemented here. Checkpoint labels and proof descriptions refer to the source pattern only.
+| Model | Functional boundary and actors | Scenarios | Dossiers | Recipes |
+|---|---|---|---|---|
+| `capability` | Private file team: paused draft history, current source instructions, enclosure register, exact approval, candidate release and receipt; lawyer, file clerk, legal assistant, client | original, transfer, correction | draft-history, address-instructions, attachment-register, print-comment, transfer, discrepancy | focused, review-context |
+| `recipient-package-review` | Approved recipient-only exact package reference and private review; lawyer, client, legal assistant | projection-review | recipient-package | review-context |
 
-| Decision | Pattern | Actor | Local step | Guard review | Source prerequisites |
-|---|---|---|---|---|---|
-| D01 | M41 | Lawyer | step-01 | False; normal fixture evidence still required | none |
-| D02 | M38 | File clerk | step-02 | Requires fictional review evidence; not permission | D01 |
-| D03 | M09 | Legal assistant | step-03 | False; normal fixture evidence still required | D01 |
-| D04 | M30 | Lawyer | step-04 | False; normal fixture evidence still required | D02, D03 |
-| D05 | M07 | Client | step-05 | Requires fictional review evidence; not permission | D04 |
-| D06 | M35 | Lawyer | step-06 | Requires fictional review evidence; not permission | D05 |
-| D07 | M53 | Legal assistant | step-07 | Requires fictional review evidence; not permission | D06 |
+Both recipes default to `lab` and take organization, territory and language parameters. The focused recipe uses one bounded multi-role laboratory. The fuller recipe adds `review`, a separate candidate recipient-copy reference/dependency, not unrestricted access to the underlying file team. Proper future boundaries include authoritative client instruction/consent and private file team, separately owned evidence custody, operational release review and explicitly authorized recipient projection. No native single-role World, shared private records, global role grants or native cross-Universe edge.
 
-Original exception before D06 (step-06), pattern M14, owner Lawyer: A tracked comment appears on the print copy. Recovery: Remove the comment from the export and compare the result with the approved preview again. Proof: Clean recipient preview matching the approved wording.
+## Role scope and verified source associations
 
-Source success measure: **Count attachment or address differences found after the client approves the final preview.** No numeric result is asserted from simulation.
+| Role | Sees or receives | Owns or proposes in rehearsal | Acceptance / limit | W refs |
+|---|---|---|---|---|
+| Lawyer | Held A/B; independently reviewed latest address source and enclosure register; exact approved preview and comparison | Pause draft dispatch, prepare C, mark address/list changes for review, refuse dirty or discrepant export, propose single release review | Client alone supplies fictional exact preview approval; legal assistant verifies delivery/receipt. No real legal, civic, publication or dispatch authority inferred | W039 focal role |
+| File clerk | Scoped file and dated supplied address history | Verify latest dated same-client return instruction with source ref | Lawyer accepts comparison evidence; no authority to invent address, approve C or release | W039 collaborator; W097 Records officer analogous version/source custody, not an exact role |
+| Legal assistant | Approved attachment list and exact versions/bytes; single candidate release and agreed channel reference | Verify distinct register entries; rehearse exact candidate delivery and collect named receipt | Client independently confirms receipt; no legal authority, changes, or permission to deliver an unapproved version | W039 collaborator; W051 Administrative assistant analogous versioned document coordination |
+| Client | Only intended own exact proposed preview and subsequently eligible approved package | Check address and enclosure list, accept/refuse exact preview and confirm receipt | Fictional acceptance for this worksheet only; role does not confer real identity, mandate, or owner-local grant | W039 collaborator; W005 Homeowner analogous comparison of included items and explicit scope |
 
-## Rehearsal matrix
+No separate exact focal role ID for file clerk, legal assistant or generic client exists in the source's 100 roles. W039 names these collaborators. Analogy references support review, not invented source IDs or authority. The origin `case:ksm-police-ops` is a related archival mapping; this pack contains no police record, procedure or native action.
 
-| Scenario | Trigger | Expected checkpoint result |
+## Exact native source map
+
+Source `kOA-Workflow_Code_snapshot.zip / data/roles/W039.json`, SHA-256 `e4cc2a5ba4ac1bca071ba1eabead4304f625255c56d6dc90a48fee9387b367ce`. Native IDs in replay.json decision_mapping are references, not local executable IDs. `notice-ambigue` is an existing Kontexte frame in pinned catalogue/index, analogy only, not a deployed mission. Source places Orgo and Kor are source-native design labels, not installed surfaces or access endpoints.
+
+| Native decision | Pattern | Actor | Local step / prerequisites | Source guard and local proof |
+|---|---|---|---|---|
+| D01 | M41 | Lawyer | step-01 / none | false: exact A/B retained, hashes, earlier A approval retained as history; dispatch paused |
+| D02 | M38 | File clerk | step-02 / step-01 | true: verify latest same-client dated return instruction and exact source ref/digest; outdated token retained privately |
+| D03 | M09 | Legal assistant | step-03 / step-01 | false: approved register with distinct document refs, version IDs and SHA-256 of concrete fictional content |
+| D04 | M30 | Lawyer | step-04 / step-02, step-03 | false: C derives from independent sources, marks address and enclosure changes relative to disputed B, ties both A/B and source digests |
+| D05 | M07 | Client | step-05 / step-04 | true: intended client's dated approval of exact C preview address, enclosures and complete bytes/digest, agreed channel reference |
+| D06 | M35 | Lawyer | step-06 / step-05 | true: compare exact export with approved package; reject private comments/changed bytes; candidate single version C release record only |
+| D07 | M53 | Legal assistant | step-07 / step-06 | true: exactly one candidate handoff and separate intended-client receipt identifying C, all enclosed document refs/versions/digests |
+
+Original interruption **before D06, M14, Lawyer**: a tracked comment appears on the print copy. Remove the comment from the export and compare the result with the approved preview again. Proof: clean recipient preview matching the approved wording. The original candidate attempt includes the exact approved letter/attachments plus a private synthetic tracked-comment line in the rendered output. The new attempt has a different export ID/revision, no tracked comments, exact letter lines and original exact attachment bytes. Approval binds to package, not to a contaminated export; the earlier rejected copy remains private, A/B and D01–D05 remain completed. D06/D07 remain blocked until clean comparison. No actual print or send.
+
+## Three scenarios and metric
+
+| Scenario | Distinct interruption | Concrete evidence / expected result | Post-approval differences |
+|---|---|---|---:|
+| original — Fictional Birch Correspondence Office L12, 2031-11-06 | Print-only tracked comment after final C approval | Hold both drafts out of queue; select current return token and approved enclosures, verify C; refuse contaminated print, remove comment, ensure exact approved wording and bytes, rehearse one receipt | 0 (privacy defect, not an address or attachment difference) |
+| transfer — Fictional Cedar Community Archive A24, 2031-12-09 | Initial preview request addressed to another organization/recipient before D05 | Archive exhibition reference package, same scoped A/B and independent source checks; refuse wrong recipient without payload and propose correct private preview, intended requester confirms exact C; no actual archive transfer | 0 after valid approval and clean comparison; undefined before D05 |
+| correction — Fictional Quarry Cooperative Q38, 2032-01-12 | Post-approval export has obsolete return token plus older first attachment version | Retain refused export, log two differences, restore exact previously approved C and attachments from unchanged instructions; do not silently change content or approval; one synthetic candidate receipt | 2, one address and one attachment reference/version/content difference |
+| projection-review | File-team note in recipient candidate; unrelated or wrong-channel preview request | Reject excess fields, wrong scope/recipient/version/digest/channel, only exact approved minimized C and enclosure content eligible | No extra release or metric |
+
+**Source success measure: Count attachment or address differences found after the client approves the final preview.**
+
+The fixture compares each observed export after dated D05 approval against exact approved C using actual fictional content hashes and references. Count distinct mismatch keys for that approval: return address once, each changed/missing/unexpected document ref once (including version, label or content digest difference), or one enclosure-order difference when otherwise identical. Multiple inspections of the same issue do not inflate the count; contradictory observations, inconsistent attachment bytes/manifest or incomplete log invalidate the full local measure. No metric before approval. The blocked original/correction cases retain known compared findings (0 and 2 respectively), but release remains ineligible. Check complete reviewed log after recovery; a rejected D07 receipt does not erase D06 comparison. Print-only private comment is a distinct privacy reason to block, not an address/enclosure discrepancy. The numbers are solely synthetic test results. If a newer client instruction or enclosure request appears after approval, the current source chain is invalid; hold release for an explicit new reviewed preview and approval. This fixture does not claim new approval or perform actual legal document control.
+
+From repository root:
+
+```sh
+python library/packs/role-w039/0.1.0/check_replay.py
+python -m orkestra preview library/packs/role-w039/0.1.0/composition.json
+python -m orkestra assembly library/packs/role-w039/0.1.0/assembly.json
+```
+
+Inspect replay.json decision_mapping, initial held drafts and historical approval, dated instruction history, approved register, step evidence, interruption and expected before/after states. Compare exact symbolic address source, letter and attachment contents, marked changes, client confirmation of hashed preview, export attempts, tracked comment and corrected version, separate release review and receipt. Both independent D02/D03 branches can remain completed if the other fails; dependent C preparation blocks. A missing valid instruction or attachment evidence is unknown; mismatched content/version is specific refused evidence. Content and SHA-256 are concrete local data, not real owner custody, truth, rights, legal validity or consent.
+
+For qualified owner inspection, use captured `kOA-Workflow-Studio.html`, 100 roles → W039 → Brief and Rehearse interruption before D06 (R1). Compare native decision IDs, guard flags and explicit recovery. No native Studio executed, no owner adapter or workflow/dispatch engine invented.
+
+## Privacy and handoff
+
+| Scope | Eligible fictional fields | Restricted or excluded |
 |---|---|---|
-| Original | A client approved a covering letter for a document package. A second draft has a different attachment list and an older return address. | The client confirms receipt of a single approved letter and its matching attachments. Both earlier drafts remain traceable. |
-| Alternative context | Two versions of an administrative covering letter circulate; select the reviewed copy without legal advice. | Evidence reviewed specifically for the alternate organization, not inherited from the original. |
-| Correction/refusal | A print-only comment contains restricted content; hold sharing and review the sanitized version. | Hold the affected route, keep independent evidence, require revised source version and scoped recovery before local completion. |
+| Public | None; empty public projection | Entire correspondence, every draft, source, address, attachment, approval and receipt |
+| Intended client private preview and approved recipient package | Exact candidate letter ref/version C, requested symbolic return token, ordinary fictional wording, ordered enclosure refs/versions/labels/digests, actual fictional enclosed content and full matching letter lines | File team drafts A/B, address instruction history, internal notes/comments, previous approval, refused export, comparison/release/receipt logs, other file team or client details |
+| Private file-team/owner review | Scoped source instructions/register and A/B history, marked version C, intended recipient/channel envelope, approval/compared export, release and receipt candidate | No unrestricted access to other clients, organizations, public data or owner actual system |
 
-`replay.json` contains explicit fictional per-step evidence tokens and scope/version checks, interruption, retained/checkpoint-blocking expectations and final expected state. The alternative context replaces the subject but uses the same source graph as a pattern analogy, not a new verified workflow. The correction case uses explicit missing or withdrawn evidence; the original source exception is not silently discarded.
+Recipient review checks exact local scope, file, client, channel, version and preview/delivery digest without granting authorization. No public release, actual read, send, signature or legal/operational effect. Symbolic return tokens and channel IDs are intentionally not addresses, credentials or links. All documentation English.
 
-To inspect native-source examples, authorized developers may open the supplied kOA-Workflow source's standalone Workflow Studio, select 100 roles, then W039, Brief and Rehearse the interruption. That native exercise is not executed here, and this pack offers no adapter. To check this pack locally: `python library/packs/role-w039/0.1.0/check_replay.py`, then `python -m orkestra preview library/packs/role-w039/0.1.0/composition.json` and `python -m orkestra assembly library/packs/role-w039/0.1.0/assembly.json`.
+## Binding plan and reuse
 
-## Model and recipe matrix
-| Model | Recipe | World keys | Boundary |
-|---|---|---|---|
-| capability | focused | lab (default) | Multi-actor local work context |
-| capability | review-context | lab (default), review | Independent contexts using the same reusable model; candidate reference to authorized publication receipt only. |
+`composition.json` previews focused using exact pack hash. `assembly.json` reuses the same pack with exact overlay/ecosystem pins in independent fictional Birch Correspondence Office and Cedar Community Archive scopes, focused and review-context. Distinct world keys; both block on native unresolved required handoffs, no role grants or cross-scope data access.
 
-All recipes carry organization, territory and language parameters. The second assembly fixture reuses the model in an independent fictional organization. No cross-Universe read, permission inheritance, native import or actual publication is proposed. A useful future combination is a reviewed role pack for an exact collaborating workflow (where reference matches); such reuse remains proposed.
+Workflow/Kontexte are design references. Orgo retains operational case/task/effect and release work, not client consent, legal or civic decisions; app-local Konfid policy remains authoritative and is required for actual recipient/channel. Médiathèque owner custody proposal concerns accepted restricted source/snapshot/representation bytes and receipts if authorized; each instance retains content/rights, and evidence integrity is not legal or semantic authority. Skope optional discovery reference applies only to explicitly authorized source candidates, not scanning client records. Kor private projection requires authorized owner surfaces, not a new inbox, global identity, publication or transport. No actual custody, acquisition, access, delivery, IK, DaaT, Worlds activation or operational publication. Source-native profiles and local policy plus actual owner approval/receipts must be separately qualified.
 
-## Privacy and scope
-Source-specific boundary: **Use invented correspondence and document labels. Restrict drafts to the file team and send only the approved package to the client.** The only data projected by the local checker is a fictional case reference and review state; all domain details remain private fixture evidence. The named allowed projection is a demonstration, not real authority to publish. Real editions must map permitted fields to owner policy and review before a publication receipt; no source permission is inferred from roles or translated labels.
-
-## Owner references and reuse
-Kontexte frame `notice-ambigue` is an existing frame ID in the catalogue's pinned index. Candidate analogy only, not a mission created or adopted by the owner.
-Selected bindings: koa-workflow.role-rehearsal; kontexte.mission-frames; orgo.operational-work. The domain handoff is required for owner-native use but remains unresolved; references never imply grants. Source evidence dates are capture dates, not live status. Omitted alternatives: Mediatheque (mediatheque.evidence-custody): no direct dependency required for local rehearsal; owner contract unresolved.; Skope (skope.source-discovery): no direct dependency required for local rehearsal; owner contract unresolved.; Konfid (konfid.policy-binding): no direct dependency required for local rehearsal; owner contract unresolved..
-
-See REVIEW.md for exact source pins, tests, and qualification gaps.
+Potential future reuse with reviewed R036 receipt reconciliation, R037 private recipient-copy review, and W097 records version management or institutional environments. These are proposals only, no sibling dependency, actual cross-Universe edge, or automatic approval. See REVIEW.md for source digests, scope gaps and actual checks.

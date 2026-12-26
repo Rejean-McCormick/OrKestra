@@ -8,30 +8,38 @@
   "upstream_sha256": "b5185c6e79050a05210c9f7508c788d7708b186d7a8decb2b765a561a3228a8f",
   "source_refs": [
     "workflow:W022",
+    "workflow:W007",
+    "workflow:W026",
+    "workflow:W028",
+    "workflow:W036",
     "pattern:M04",
     "pattern:M26",
     "pattern:M07",
     "pattern:M29",
     "pattern:M37",
-    "pattern:M38",
-    "workflow:W007"
+    "pattern:M38"
   ],
   "source_records": [],
   "models": [
     {
       "id": "capability",
       "title": "Family physician capability: The referral with no return call",
-      "summary": "Candidate local rehearsal boundary. The family physician can connect an intake receipt to a follow-up commitment the patient can check. Use the referral number for scheduling. Keep the reason for referral in the restricted record.",
+      "summary": "Fictional referral-receipt matching, independent intake acknowledgement and patient-chosen private callback permission, current desk verification, named fallback responsibility and patient read-back. Scheduling uses scoped referral number; reason stays in the restricted record. No clinical decision, actual call, appointment, patient data or owner mutation.",
       "facets": {
         "spheres": [
-          "institutional",
-          "personal"
+          "personal",
+          "professional",
+          "institutional"
         ],
         "scales": [
-          "team"
+          "individual",
+          "team",
+          "organization"
         ],
         "domains": [
-          "health-support-administration"
+          "daily-life-access",
+          "administrative-referral-coordination",
+          "privacy"
         ],
         "capabilities": [
           "coordinate",
@@ -52,7 +60,9 @@
           "id": "intake-coordinator",
           "title": "Intake coordinator",
           "workflow_refs": [
-            "workflow:W022"
+            "workflow:W022",
+            "workflow:W026",
+            "workflow:W036"
           ]
         },
         {
@@ -60,27 +70,39 @@
           "title": "Patient",
           "workflow_refs": [
             "workflow:W022",
-            "workflow:W007"
+            "workflow:W007",
+            "workflow:W028"
+          ]
+        },
+        {
+          "id": "practice-contact",
+          "title": "Named practice follow-up contact (participant, not separate native decision actor)",
+          "workflow_refs": [
+            "workflow:W022",
+            "workflow:W026"
           ]
         }
       ],
       "source_refs": [
         "workflow:W022",
+        "workflow:W007",
+        "workflow:W026",
+        "workflow:W028",
+        "workflow:W036",
         "pattern:M04",
         "pattern:M26",
         "pattern:M07",
         "pattern:M29",
         "pattern:M37",
-        "pattern:M38",
-        "workflow:W007"
+        "pattern:M38"
       ],
       "dossiers": [
         {
           "id": "intake",
-          "title": "Intake and context",
+          "title": "Referral receipt and desk move",
           "classification": "fictional",
-          "scope": "Original scenario only",
-          "question": "A patient has a referral receipt for the hearing clinic but cannot tell which office will call about a booking.",
+          "scope": "fiction-h62-a only",
+          "question": "Which receiving acknowledgement and verified current desk correspond to this receipt?",
           "source_refs": [
             "workflow:W022"
           ],
@@ -89,10 +111,10 @@
         },
         {
           "id": "review",
-          "title": "Exception evidence",
+          "title": "Missing service-counter acknowledgement",
           "classification": "fictional",
-          "scope": "Affected checkpoint only",
-          "question": "The booking desk moved — which reviewed evidence resolves this?",
+          "scope": "fiction-community-b only",
+          "question": "Does a receiving acknowledgement exist or is evidence unavailable? What already confirmed preferences can be retained?",
           "source_refs": [
             "workflow:W022"
           ],
@@ -101,10 +123,10 @@
         },
         {
           "id": "revision",
-          "title": "Correction candidate",
+          "title": "Withdrawn callback permission",
           "classification": "fictional",
-          "scope": "Separate correction scenario",
-          "question": "The receiving desk's contact route is withdrawn; hold closure and request a current owner acknowledgement.",
+          "scope": "fiction-h62-c only",
+          "question": "Which route and message permission are revoked, which intake evidence stays valid, and what new choice is explicitly accepted?",
           "source_refs": [
             "workflow:W022"
           ],
@@ -117,17 +139,17 @@
           "id": "original",
           "title": "The referral with no return call",
           "classification": "fictional_simulation",
-          "trigger": "Fictional source-pattern rehearsal: A patient has a referral receipt for the hearing clinic but cannot tell which office will call about a booking.",
-          "outcome": "Expected fictional finish: The patient identifies the booking contact and date for the next call. The family practice has a named follow-up owner. Measurement: Days from the referral receipt to the patient confirming who will call and when.",
+          "trigger": "A fictional patient has a hearing-clinic referral receipt H62 but cannot tell which office will call about a booking.",
+          "outcome": "Patient reads back fictional booking desk B, expected next call 2030-01-08 and practice follow-up contact A on 2030-01-05. Three days after receipt; scheduling confirmation only. Source measure: Days from the referral receipt to the patient confirming who will call and when.",
           "steps": [
             {
               "id": "step-01",
               "role": "family-physician",
               "pattern_ref": "pattern:M04",
               "needs": [],
-              "action": "Fictional checkpoint: Match the patient’s receipt to the clinic and the date on referral H62.",
-              "proof": "Candidate evidence: H62 linked to the hearing clinic receipt",
-              "scope": "original-private-context"
+              "action": "Match the patient’s receipt to the clinic and the date on referral H62. Match the exact scoped referral/request number, date and destination with its original receipt; refuse matching by number alone.",
+              "proof": "Exact raw-byte-pinned scoped receipt fixtures/original-receipt.json, date 2030-01-02.",
+              "scope": "fiction-h62-a"
             },
             {
               "id": "step-02",
@@ -136,9 +158,9 @@
               "needs": [
                 "step-01"
               ],
-              "action": "Fictional checkpoint: Confirm receipt of H62 and name the booking desk and its next call date.",
-              "proof": "Candidate evidence: Intake acknowledgement with booking desk and call date",
-              "scope": "original-private-context"
+              "action": "Confirm receipt of H62 and name the booking desk and its next call date. Record the receiving desk’s explicit acknowledgment, current extension token and planned next call date; original receipt alone is not intake acceptance.",
+              "proof": "Current intake ack fixtures/original-intake-r2.json names Fictional booking desk B, MOCK-EXT-CURRENT-B, 2030-01-08.",
+              "scope": "fiction-h62-a"
             },
             {
               "id": "step-03",
@@ -147,9 +169,9 @@
               "needs": [
                 "step-01"
               ],
-              "action": "Fictional checkpoint: Choose a private callback channel and confirm whether a message may be left.",
-              "proof": "Candidate evidence: Callback choice and permission recorded for H62",
-              "scope": "original-private-context"
+              "action": "Choose a private callback channel and confirm whether a message may be left. Ask the patient/requester to explicitly choose a private callback route and whether a generic message may be left; no inferred consent, no actual contact details.",
+              "proof": "Explicit patient choice fixtures/original-callback-r1.json, channel token private-callback-A, allow message=False.",
+              "scope": "fiction-h62-a"
             },
             {
               "id": "step-04",
@@ -159,9 +181,9 @@
                 "step-02",
                 "step-03"
               ],
-              "action": "Fictional checkpoint: Agree on the call date with intake and name the practice contact if the call is missed.",
-              "proof": "Candidate evidence: Call plan with a practice contact and permitted channel",
-              "scope": "original-private-context"
+              "action": "Agree on the call date with intake and name the practice contact if the call is missed. Verify current desk token and acknowledgment; use only current patient choice, agree call date, and obtain named fictional practice contact acceptance for missed-call follow-up.",
+              "proof": "Verified scope-specific desk and accepted follow-up owner on exact plan fixtures/original-call-plan.json; no reason for referral.",
+              "scope": "fiction-h62-a"
             },
             {
               "id": "step-05",
@@ -170,34 +192,34 @@
               "needs": [
                 "step-04"
               ],
-              "action": "Fictional checkpoint: Read back who will call, when to expect it and whom to contact if the call is missed.",
-              "proof": "Candidate evidence: Patient confirmation of both contacts and the expected date",
-              "scope": "original-private-context"
+              "action": "Read back who will call, when to expect it and whom to contact if the call is missed. Patient reads back the exact desk, date, practice contact and permitted channel; record confirmation date and calculate days since receipt. No claim an actual call or booking occurred.",
+              "proof": "Fictional readback of desk/date/fallback, 2030-01-05; 3 days from receipt; no real call or booking.",
+              "scope": "fiction-h62-a"
             }
           ],
           "interruption": {
             "before": "step-04",
             "owner": "intake-coordinator",
-            "condition": "The booking desk moved",
-            "recovery": "Request the desk’s current extension and replace the old one on the call plan.",
-            "proof": "Working extension verified by the booking desk"
+            "condition": "The booking desk has moved; the original extension token is retired and the prior route acknowledgement cannot be relied on.",
+            "recovery": "Ask the assigned intake coordinator to obtain the current extension verified by the booking desk. Retain the patient’s explicit callback choice and no-message preference, replace the old routing information, agree a date and identify a named fictional practice contact.",
+            "proof": "Exact current intake acknowledgement, verified fictional extension token, current callback choice, and named accepted missed-call contact. No clinical information or actual call."
           }
         },
         {
           "id": "transfer",
-          "title": "Transfer to fictional wellness scheduling office",
+          "title": "Community service request: acknowledgment absent",
           "classification": "fictional_simulation",
-          "trigger": "An administrative callback request lacks a receipt after a transfer between desks.",
-          "outcome": "A reviewed local candidate addresses this trigger with an equivalent evidence route. Measurement: elapsed minutes from alternative report to reviewed candidate; original measure remains Days from the referral receipt to the patient confirming who will call and when.",
+          "trigger": "A non-clinical community service requester has a counter receipt after a transfer but no receiving-desk acknowledgment or callback date. They choose a private callback and allow a generic callback message only.",
+          "outcome": "The requester reads back the confirmed desk, 2030-02-18 next call and service follow-up contact B on 2030-02-15. Five days from initial receipt. No real message or booking is created. Source measure: Days from the referral receipt to the patient confirming who will call and when.",
           "steps": [
             {
               "id": "step-01",
               "role": "family-physician",
               "pattern_ref": "pattern:M04",
               "needs": [],
-              "action": "Apply the analogous checkpoint in fictional wellness scheduling office: Match the patient’s receipt to the clinic and the date on referral H62.",
-              "proof": "Candidate evidence: H62 linked to the hearing clinic receipt",
-              "scope": "alternate-private-context"
+              "action": "Match the exact scoped referral/request number, date and destination with its original receipt; refuse matching by number alone.",
+              "proof": "Exact raw-byte-pinned scoped receipt fixtures/transfer-receipt.json, date 2030-02-10.",
+              "scope": "fiction-community-b"
             },
             {
               "id": "step-02",
@@ -206,9 +228,9 @@
               "needs": [
                 "step-01"
               ],
-              "action": "Apply the analogous checkpoint in fictional wellness scheduling office: Confirm receipt of H62 and name the booking desk and its next call date.",
-              "proof": "Candidate evidence: Intake acknowledgement with booking desk and call date",
-              "scope": "alternate-private-context"
+              "action": "Record the receiving desk’s explicit acknowledgment, current extension token and planned next call date; original receipt alone is not intake acceptance.",
+              "proof": "Current intake ack fixtures/transfer-intake-r1.json names Fictional service desk intake, MOCK-EXT-SERVICE-B, 2030-02-18.",
+              "scope": "fiction-community-b"
             },
             {
               "id": "step-03",
@@ -217,9 +239,9 @@
               "needs": [
                 "step-01"
               ],
-              "action": "Apply the analogous checkpoint in fictional wellness scheduling office: Choose a private callback channel and confirm whether a message may be left.",
-              "proof": "Candidate evidence: Callback choice and permission recorded for H62",
-              "scope": "alternate-private-context"
+              "action": "Ask the patient/requester to explicitly choose a private callback route and whether a generic message may be left; no inferred consent, no actual contact details.",
+              "proof": "Explicit patient choice fixtures/transfer-callback-r1.json, channel token private-callback-B, allow message=True.",
+              "scope": "fiction-community-b"
             },
             {
               "id": "step-04",
@@ -229,9 +251,9 @@
                 "step-02",
                 "step-03"
               ],
-              "action": "Apply the analogous checkpoint in fictional wellness scheduling office: Agree on the call date with intake and name the practice contact if the call is missed. Adapt the source item to the alternative trigger.",
-              "proof": "Candidate evidence: Call plan with a practice contact and permitted channel; explicit item and revision match required.",
-              "scope": "alternate-private-context"
+              "action": "Verify current desk token and acknowledgment; use only current patient choice, agree call date, and obtain named fictional practice contact acceptance for missed-call follow-up.",
+              "proof": "Verified scope-specific desk and accepted follow-up owner on exact plan fixtures/transfer-call-plan.json; no reason for referral.",
+              "scope": "fiction-community-b"
             },
             {
               "id": "step-05",
@@ -240,34 +262,34 @@
               "needs": [
                 "step-04"
               ],
-              "action": "Apply the analogous checkpoint in fictional wellness scheduling office: Read back who will call, when to expect it and whom to contact if the call is missed.",
-              "proof": "Candidate evidence: Patient confirmation of both contacts and the expected date",
-              "scope": "alternate-private-context"
+              "action": "Patient reads back the exact desk, date, practice contact and permitted channel; record confirmation date and calculate days since receipt. No claim an actual call or booking occurred.",
+              "proof": "Fictional readback of desk/date/fallback, 2030-02-15; 5 days from receipt; no real call or booking.",
+              "scope": "fiction-community-b"
             }
           ],
           "interruption": {
             "before": "step-04",
             "owner": "intake-coordinator",
-            "condition": "The alternative record is not yet attributable to the correct item and revision. An administrative callback request lacks a receipt after a transfer between desks.",
-            "recovery": "Adapt the source exception review to the alternate item: Request the desk’s current extension and replace the old one on the call plan. Require a locally reviewed evidence reference, never an actual owner approval.",
-            "proof": "Alternate context review note identifying item, scope and version; Working extension verified by the booking desk is the source analogy."
+            "condition": "The intake receipt is unavailable: the sender’s referral/request receipt is not proof the destination has accepted it.",
+            "recovery": "Hold D02 and D04/D05; retain the requester’s independently verified channel preference. Ask intake for a scoped receiving acknowledgement, current desk extension token and next call date, then agree follow-up ownership.",
+            "proof": "Exact current intake acknowledgement, verified fictional extension token, current callback choice, and named accepted missed-call contact. No clinical information or actual call."
           }
         },
         {
           "id": "correction",
-          "title": "Correction and evidence withdrawal",
+          "title": "Revoked callback permission and explicit replacement",
           "classification": "fictional_simulation",
-          "trigger": "The receiving desk's contact route is withdrawn; hold closure and request a current owner acknowledgement.",
-          "outcome": "Affected candidate remains held until the revised evidence is verified. Unaffected completed checkpoints are retained. Measure: blocked decisions before/after review and time to revised evidence; source: Days from the referral receipt to the patient confirming who will call and when.",
+          "trigger": "A different fictional organization also uses label H62. The receiving desk and next call date are confirmed, but the patient withdraws the previously chosen callback route and permission to leave a message before the call plan is agreed.",
+          "outcome": "The patient reads back desk C, expected 2030-03-10 call and follow-up contact C on 2030-03-07, six days after receipt. Only new callback choice accepted, no message permitted. Source measure: Days from the referral receipt to the patient confirming who will call and when.",
           "steps": [
             {
               "id": "step-01",
               "role": "family-physician",
               "pattern_ref": "pattern:M04",
               "needs": [],
-              "action": "Re-review only the affected checkpoint: Match the patient’s receipt to the clinic and the date on referral H62.",
-              "proof": "Candidate evidence: H62 linked to the hearing clinic receipt",
-              "scope": "correction-private-context"
+              "action": "Match the exact scoped referral/request number, date and destination with its original receipt; refuse matching by number alone.",
+              "proof": "Exact raw-byte-pinned scoped receipt fixtures/correction-receipt.json, date 2030-03-01.",
+              "scope": "fiction-h62-c"
             },
             {
               "id": "step-02",
@@ -276,9 +298,9 @@
               "needs": [
                 "step-01"
               ],
-              "action": "Re-review only the affected checkpoint: Confirm receipt of H62 and name the booking desk and its next call date.",
-              "proof": "Candidate evidence: Intake acknowledgement with booking desk and call date",
-              "scope": "correction-private-context"
+              "action": "Record the receiving desk’s explicit acknowledgment, current extension token and planned next call date; original receipt alone is not intake acceptance.",
+              "proof": "Current intake ack fixtures/correction-intake-r1.json names Fictional booking desk C, MOCK-EXT-CURRENT-C, 2030-03-10.",
+              "scope": "fiction-h62-c"
             },
             {
               "id": "step-03",
@@ -287,9 +309,9 @@
               "needs": [
                 "step-01"
               ],
-              "action": "Re-review only the affected checkpoint: Choose a private callback channel and confirm whether a message may be left.",
-              "proof": "Candidate evidence: Callback choice and permission recorded for H62",
-              "scope": "correction-private-context"
+              "action": "Ask the patient/requester to explicitly choose a private callback route and whether a generic message may be left; no inferred consent, no actual contact details.",
+              "proof": "Explicit patient choice fixtures/correction-callback-r2.json, channel token private-callback-new-C, allow message=False.",
+              "scope": "fiction-h62-c"
             },
             {
               "id": "step-04",
@@ -299,9 +321,9 @@
                 "step-02",
                 "step-03"
               ],
-              "action": "Re-review only the affected checkpoint: Agree on the call date with intake and name the practice contact if the call is missed. Verify revised evidence before proposing the next action.",
-              "proof": "Candidate evidence: Call plan with a practice contact and permitted channel; explicit item and revision match required.",
-              "scope": "correction-private-context"
+              "action": "Verify current desk token and acknowledgment; use only current patient choice, agree call date, and obtain named fictional practice contact acceptance for missed-call follow-up.",
+              "proof": "Verified scope-specific desk and accepted follow-up owner on exact plan fixtures/correction-call-plan.json; no reason for referral.",
+              "scope": "fiction-h62-c"
             },
             {
               "id": "step-05",
@@ -310,17 +332,17 @@
               "needs": [
                 "step-04"
               ],
-              "action": "Re-review only the affected checkpoint: Read back who will call, when to expect it and whom to contact if the call is missed.",
-              "proof": "Candidate evidence: Patient confirmation of both contacts and the expected date",
-              "scope": "correction-private-context"
+              "action": "Patient reads back the exact desk, date, practice contact and permitted channel; record confirmation date and calculate days since receipt. No claim an actual call or booking occurred.",
+              "proof": "Fictional readback of desk/date/fallback, 2030-03-07; 6 days from receipt; no real call or booking.",
+              "scope": "fiction-h62-c"
             }
           ],
           "interruption": {
             "before": "step-04",
             "owner": "intake-coordinator",
-            "condition": "The receiving desk's contact route is withdrawn; hold closure and request a current owner acknowledgement.",
-            "recovery": "Do not use withdrawn or ambiguous material; preserve permitted history and seek a current, correctly scoped owner-review proposal. Source analogue: Request the desk’s current extension and replace the old one on the call plan.",
-            "proof": "Fictional replacement evidence token, source version and review note; original evidence type: Working extension verified by the booking desk"
+            "condition": "The patient revokes the earlier callback choice and message permission. The intake acknowledgment remains current, but no old channel or voicemail is permitted.",
+            "recovery": "Hold D03 and downstream D04/D05. Keep the verified receiving-desk acknowledgment independent. Obtain an explicitly new private callback choice with no-message permission; recheck the exact desk token and agree a fresh scoped plan. Never contact the withdrawn route.",
+            "proof": "Exact current intake acknowledgement, verified fictional extension token, current callback choice, and named accepted missed-call contact. No clinical information or actual call."
           }
         }
       ]
@@ -329,8 +351,8 @@
   "recipes": [
     {
       "id": "focused",
-      "title": "Focused role laboratory",
-      "summary": "Focused multi-actor laboratory in one bounded candidate model.",
+      "title": "One bounded referral follow-up rehearsal",
+      "summary": "Family physician, patient, intake coordinator and named practice follow-up contact in one fictional documentation context.",
       "worlds": [
         {
           "key": "lab",
@@ -347,8 +369,8 @@
     },
     {
       "id": "review-context",
-      "title": "Laboratory and separate review context",
-      "summary": "Independent local contexts with no native grant or shared private state.",
+      "title": "Independent follow-up and administrative review rehearsal",
+      "summary": "Independent model instances with own referral/request scope, only proposed minimized owner-authorized status receipt; no shared reason, contacts or clinical record.",
       "worlds": [
         {
           "key": "lab",
@@ -365,7 +387,7 @@
           "from": "review",
           "to": "lab",
           "type": "references",
-          "purpose": "Review may consume an owner-authorized publication receipt only; no private source access."
+          "purpose": "Proposed authorized minimum status receipt only; no referral reason, patient identity, channel token, contact route, permission or referral record crosses this relation."
         }
       ],
       "parameters": [

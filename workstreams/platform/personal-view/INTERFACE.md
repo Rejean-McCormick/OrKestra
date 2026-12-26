@@ -1,32 +1,43 @@
 # P012 — PerspectiveSpec and owner-surface routing
 
-Local simulation interface, version 0.1.0.
+Local review candidate, draft 0.1.0. Group exact scoped route references; filter context; explain authorized visibility.
 
-Grouping and return-point references remain per context; no native destination or draft content is loaded. Missing/denied context disappears before rendering.
+## Operation contracts and examples
+Frozen request/result envelope; closed schemas in contract.json.
+- `build_view`: fixtures/request-build.json and fixtures/result-build.json.
+- `explain_why_visible`: fixtures/request-explain.json and fixtures/result-explain.json.
+- `filter_context`: fixtures/request-filter.json and fixtures/result-filter.json.
 
-## Operations
+## Ownership and port proposals
+P008 supplies scoped actor observation, P009 exact reference policy, P011/P010/P019/P020 candidate reference observations, fixture-route supplies scoped key/return point and optional draft ref. Draft reference appears only in the active origin scope and requires an independent policy check. No routing, app shell or private content.
 
-- `build_view`: request/result schemas in contract.json; example input `fixtures/request-build_view.json` and paired output `fixtures/result-build_view.json`.
-- `filter_context`: request/result schemas in contract.json; example input `fixtures/request-filter_context.json` and paired output `fixtures/result-filter_context.json`.
-- `explain_why_visible`: request/result schemas in contract.json; example input `fixtures/request-explain_why_visible.json` and paired output `fixtures/result-explain_why_visible.json`.
+Port callbacks receive a bound fixture query containing scope, subject, request
+id, exact operation and payload digest, capture version, typed lookup and
+predecessor contract hash. Replies must echo that exact query with
+fixture_only=true and a closed data object matching the port schema. Missing,
+malformed, wrong-scope or denied replies do not grant authority. The policy
+is queried before and after use. Actual source/index and predecessor module
+and contract bytes are checked before every run. There are no sibling imports,
+runtime owner calls or state writes. The reference algorithm is local,
+deterministic and non-effecting; local hashes are not native signatures.
+Explicit fixture registries supply synthetic evidence, not request-supplied
+authority. Fixture callbacks are a trust boundary, not cryptographic proof.
 
-## Proposed fixture dependency ports
+Installed predecessor operation names and exact hashes are recorded in
+contract.json. These narrower observation facades are proposed I003 adapters,
+not the actual predecessor payload dialect. No implicit approval or assumed
+owner adoption. Actual owner capability IDs and source file pins are recorded
+from the frozen catalogue; adopted contract version/digest remain unresolved.
+The baseline assembly planner remains unmodified, and required owner handoffs
+remain blocked.
 
-- **P008**: Future identity resolution.
-- **P009**: Scoped read-view -> visible_ids; no denial metadata.
-- **P011**: Future reference-watch intent input.
-- **P010**: Future publication reference projection.
-- **P019**: Future owner-profile qualification.
-- **P020**: Future scope-preserving localization.
-
-The frozen workstream envelope is retained, operation payloads are closed at the module boundary, and native owner contracts remain unresolved. The module may import only the frozen reference core; no sibling runtime import. Fixture ports are explicitly injected and do not grant any real permission.
-
-## Owner references
-
-- Konnaxion: konnaxion.civic-context. No finalized civic decision or native state write.
-- kOA-Wormhole: koa-wormhole.context-navigation. Offline demo; owner resolver rechecks permissions and return point.
-- Koali-Spaces: koali-spaces.host-surfaces. Host owns admitted routes/Space lifecycle; no duplicate shell.
-- Kor: kor.mobile-projection. Owner-filtered projection; no cross-tenant inbox.
-- Konfid: konfid.policy-binding. No universal app grants; app-local policy authoritative.
-
-Run `python -m unittest discover -s workstreams/platform/personal-view/tests -v` from root.
+## Reproduce
+From repository root, Python 3.11+, existing jsonschema; set PYTHONUTF8=1.
+```sh
+python -B -m unittest discover -s workstreams/platform/personal-view/tests -v
+python tools/check_workstream_contract.py REQUEST RESULT
+python -m orkestra validate
+python -m unittest discover -s tests -v
+```
+Validate all 14 paired fixtures. No real assets, credentials or
+owner receipt. No native admission, release or deployment.

@@ -1,33 +1,43 @@
 # E010 — Municipal finance and procurement
 
-Budget records, procurement design, project accountability and controlled disclosure. Local fictional composition base, not deployed software or a statement of institutional authority.
+A design-only reusable municipal work base. All project, institution, authorization and bid records in the rehearsal are fictional. Nothing here provides financial or legal advice, a spending decision, contract award or publication authority.
 
-## Scope and reuse
-Primary work scope: purchase-case-a. Each model is a distinct data/work boundary within a candidate assembly; participating roles have proposed responsibilities only, subject to local owner permission checks. A second organization/territory uses a separate scope even when selecting the same recipe. Role IDs are never grants. Existing apps own their source records and lifecycle; OrKestra owns recipe metadata, design plans and references.
+## Model boundaries and proposed responsibilities
 
-| Model ID | Dossier/work record | Role analogies | Proposed owner | Local scope |
-|---|---|---|---|---|
-| budget-coordination | budget change | W054, W051 | orgo.operational-work | purchase-case-a/budget-coordination |
-| procurement-evidence | procurement scope | W060, W053 | mediatheque.evidence-custody | purchase-case-a/procurement-evidence |
-| contract-administration | contract milestone and approval request | W059, W060 | konnaxion.civic-context | purchase-case-a/contract-administration |
-| public-reporting | public summary | W054, W097 | konnaxion.civic-context | purchase-case-a/public-reporting |
+| Model | Roles | Owner-local records and acceptance |
+|---|---|---|
+| budget-coordination | W051 intake; W054 reconciles a change | Financial institution retains ledger, estimates and delegation; Orgo may coordinate work after owner adoption. Budget receipt is review evidence, never spending authority. |
+| procurement-evidence | W060 proposes amendment; W053 checks evidence | Procurement department retains bids and options; Médiathèque candidate custody receipt is integrity evidence, not permission or award. |
+| contract-administration | W059 coordinates candidate amendment; W060 receives scoped evidence | Contract owner independently resolves mandate holder, approval and effect. Konnaxion owns civic decision state where applicable; Orgo owns operational case/task state where adopted. Neither is assumed to own an actual municipal financial ledger. |
+| public-reporting | W054 drafts status; W097 checks audience and version | Records/publication owner controls release, correction and withdrawal. Role names alone do not grant authority. |
 
-## Recipes
-- Lean starter: budget-coordination + procurement-evidence; default budget-coordination, bounded entry and review.
-- Full environment: budget-coordination + procurement-evidence + contract-administration + public-reporting; default budget-coordination; typed references carry proposed scoped version references, not data.
-- Variant: independent organization/territory B uses the lean recipe; configure actual mandates, scope, language and owner policy separately. Assembly fixture selects A/full and B/lean. The French parameter is a locale request, not a translated dataset.
+All four models belong to candidate scope case-alpha (fictional purchase-case-a); case-beta is an unrelated institution with its own members, owner instances, data and policy. Neither a shared model nor translation confers membership. Upstream Lévis Worlds are archival inspirations only, not current institutional claims. Native reuse requires owner review. A future cross-Universe read is a separately authorized publication reference, never a native relation. No private bids, scores, draft terms, supplier identities or internal identifiers enter a public projection. Denial exposes no record metadata. Local decision-table diagnostic reasons are for authorized fictional reviewers, not for public display.
 
-## End-to-end fictional scenario
-A changed project scope affects one procurement record and requires reviewed new authorization; public summary omits private bid details.
+## Recipe and scenario map
 
-Entry: candidate revision r2 in purchase-case-a with r1 historical baseline. Input: scope revision changes one requested quantity; approval v1 no longer applies.
-Each model scopes its relevant artifact, records evidence and checks source identity in parallel, reviews evidence and acknowledges exact scoped revision. The next owner may consume at most a proposed candidate receipt, not private data. Expected candidate projection after scope/version match and explicit simulated review: **scope changed and review pending, no bid details**.
-Measure: one accepted or held receipt per affected model, zero unaccepted native effects, no restricted field in any proposed cross-context handoff. Scope and revision explicit.
+- Lean starter: budget coordination + procurement evidence for an independent small organization; default budget coordination. Hold before any amendment that needs a contract workflow.
+- Full environment: includes all four models; default budget coordination. Typed local planning prerequisites express evidence and acceptance sequencing; the proposed publishes_to edge is only a design reference.
+- Variant: case-beta uses the lean recipe with its own territory, organization and French locale request. No translation, shared records or real access implied. A multi-institution deployment would require separately qualified native contracts.
 
-Exception: revised scope awaits independent authorization. Affected review stays held until independently reviewed correction; unrelated evidence unchanged and history retained. Private owner-local: private bidder details and draft terms. No publication or transfer authorized. The rehearsal fixture specifies receipt references and expected positive/negative cases, not an executed native replay.
+| Model | W analogies | Local M sequence | Scenario |
+|---|---|---|---|
+| budget-coordination | W054, W051 | M04, M16, M38, M33, M26 | Budget variance and scope pin |
+| procurement-evidence | W060, W053 | M16, M38, M06, M33, M25 | Single procurement amendment |
+| contract-administration | W059, W060 | M04, M13, M33, M35, M26 | Reviewed authorization before contract action |
+| public-reporting | W054, W097 | M09, M24, M14, M32, M42 | Controlled public projection and correction |
+
+## Mandatory rehearsal
+
+1. Fictional storage project PR-A changes quantity from 10 to 12; estimate changes from 1000 to 1200 fictional accounting units. W051 registers r2; W054 reviews estimate delta 200 separately from commitments. No accounting write.
+2. Procurement officer identifies P-A only. W053 checks B2 evidence and review; P-B/r1 is unchanged. Offer P2 reference only; recipient acceptance must cover r2.
+3. Prior authorization A1 covers r1, not r2. W059 requests separate mandate-holder review, W060 checks acceptance. A2 is fictional and must match current scope/revision; no signature, contract modification or award.
+4. W054 drafts status and W097 checks allowlist/audience, source, policy and separate receiver acceptance. With pending authorization, separately reviewed pending status may be drafted; otherwise no projection. Even success produces a draft, not publication.
+5. A withdrawn source suppresses previous public draft. Corrected r3 requires re-review and new acceptance; prior revision remains owner-local history.
+
+Expected outcome: exactly P-A is affected, no P-B change, rejected stale/foreign/denied cases stay held or unavailable, and any public draft has only title, status and public_revision. No native effect. The decision table and 19 cases are in rehearsal.json and rehearsal-results.json. These are local authored fixture checks, not execution of native role decisions.
 
 ## Role and pattern mapping
-Native source IDs are consulted as analogies. Local scenarios use M03 scope, M38 source verification, M22 documentation, M33 second review and M26 acknowledgement. These are fresh local design scenarios, not verbatim native workflow runs.
+Native source IDs are consulted as analogies. Local scenarios select pattern IDs individually below. Exact source IDs are not native grants. These are fresh local design scenarios, not verbatim native workflow runs.
 
 | Model | Source role | Source locator | Observed native decision/pattern IDs | Mapping |
 |---|---|---|---|---|
@@ -42,42 +52,50 @@ Native source IDs are consulted as analogies. Local scenarios use M03 scope, M38
 
 World/dossier references: world:levis/levis-finances, world:levis/levis-approvisionnement-immobilier, world:levis/levis-affaires-juridiques-greffe. Kontexte frames and source Worlds are candidate reuse, not installed dependencies. Role labs R051, R053, R054, R059, R060, R097 may be considered after I001, never assumed now.
 
-## Binding matrix
-| Model | Binding | Need | Mode | Capability |
-|---|---|---|---|---|
-| budget-coordination | budget-coordination-patterns | required | reference | koa-workflow.role-rehearsal |
-| budget-coordination | budget-coordination-frames | optional | reference | kontexte.mission-frames |
-| budget-coordination | budget-coordination-owner | required | handoff_proposal | orgo.operational-work |
-| budget-coordination | budget-coordination-optional | optional | handoff_proposal | konnaxion.civic-context |
-| procurement-evidence | procurement-evidence-patterns | required | reference | koa-workflow.role-rehearsal |
-| procurement-evidence | procurement-evidence-frames | optional | reference | kontexte.mission-frames |
-| procurement-evidence | procurement-evidence-owner | optional | handoff_proposal | mediatheque.evidence-custody |
-| contract-administration | contract-administration-patterns | required | reference | koa-workflow.role-rehearsal |
-| contract-administration | contract-administration-frames | optional | reference | kontexte.mission-frames |
-| contract-administration | contract-administration-owner | optional | handoff_proposal | konnaxion.civic-context |
-| public-reporting | public-reporting-patterns | required | reference | koa-workflow.role-rehearsal |
-| public-reporting | public-reporting-frames | optional | reference | kontexte.mission-frames |
-| public-reporting | public-reporting-owner | optional | handoff_proposal | konnaxion.civic-context |
 
-All owner handoff proposals unresolved; no endpoint, actual data access, adopted contract or native receipt inferred. Proposed receipt fields are owner identity, scoped immutable revision, operation, separate consent/policy decision, correlation. Native contract must be owner-qualified.
+## Model-to-capability binding matrix
 
-| Capability | Evidence pointer | SHA-256 | Boundary |
-|---|---|---|---|
-| koa-workflow.role-rehearsal | kOA-Workflow_Code_snapshot.zip / docs/roles.md | d9202a2399cee3ee74df639880ccfba90d6239adf88bff2cb89463c8dce5f1d6 | Native decision/pattern IDs; do not recreate Workflow Studio. |
-| kontexte.mission-frames | Kontexte_Code_snapshot.zip / docs/banque-worlds/INDEX_TRAMES_EXISTANTES.md | 71cb9588dabbc226e8e08899d2cd74816e88ddfaa27e11eccc2d430de9966854 | Reference existing frames; no replacement mission bank. |
-| kontexte.mission-frames | Kontexte_Code_snapshot.zip / docs/ekole-orgo/03_FRAME_UNIVERSEL_ROLES_ET_MISSIONS.md | e0196cccf2d8c219afe11af1208be8a7ce87c8f1c5514d91b11c5e2a87624da9 | Reference existing frames; no replacement mission bank. |
-| konnaxion.civic-context | Konnaxion_Code_snapshot.zip / README.md | a0638151b1ae8073e6ebccc16b0edad2e3eeb94b1255e961b4d62587423b966a | No finalized civic decision or native state write. |
-| orgo.operational-work | Orgo_Code_snapshot.zip / README.md | 43b5050baa59d0a1068a43843bfa0e7e5065eded22b2158d142739ab37cc80cc | Orgo owns case/task/effect; no direct state write. |
-| keyflow.parameter-forms | KeyFlow_Code_snapshot.zip / README.md | 0d1442e3e0de42a36d7951e96424be25d7ee1bb3f48844f807ba7bd529c806fe | Local form preview; no independent form engine or implicit grants. |
-| mediatheque.evidence-custody | Mediatheque_Code_snapshot.zip / README.md | 985c98fae169eb68d6788958501435ade478cebb2b2645298bd79c8fc72a8990 | Accepted source/snapshot custody and receipts; not knowledge authority. |
-| konfid.policy-binding | Konfid_Code_snapshot.zip / docs/BRANCH08_POLICY_BRIDGE.md | c1d599a6fa5874a5b205e61b88618c422abe859e5ce9d4e8439c35647d636825 | No universal app grants; app-local policy authoritative. |
+| Model | Binding | Need | Mode | Capability | Exact evidence locator |
+|---|---|---|---|---|---|
+| budget-coordination | budget-coordination-patterns | required | reference | koa-workflow.role-rehearsal | docs/roles.md |
+| budget-coordination | budget-coordination-frames | optional | reference | kontexte.mission-frames | docs/banque-worlds/INDEX_TRAMES_EXISTANTES.md |
+| budget-coordination | budget-coordination-owner | required | handoff_proposal | orgo.operational-work | README.md |
+| budget-coordination | budget-coordination-optional | optional | handoff_proposal | konnaxion.civic-context | README.md |
+| procurement-evidence | procurement-evidence-patterns | required | reference | koa-workflow.role-rehearsal | docs/roles.md |
+| procurement-evidence | procurement-evidence-frames | optional | reference | kontexte.mission-frames | docs/banque-worlds/INDEX_TRAMES_EXISTANTES.md |
+| procurement-evidence | procurement-evidence-owner | required | handoff_proposal | mediatheque.evidence-custody | README.md |
+| contract-administration | contract-administration-patterns | required | reference | koa-workflow.role-rehearsal | docs/roles.md |
+| contract-administration | contract-administration-frames | optional | reference | kontexte.mission-frames | docs/banque-worlds/INDEX_TRAMES_EXISTANTES.md |
+| contract-administration | contract-administration-owner | required | handoff_proposal | konnaxion.civic-context | README.md |
+| public-reporting | public-reporting-patterns | required | reference | koa-workflow.role-rehearsal | docs/roles.md |
+| public-reporting | public-reporting-frames | optional | reference | kontexte.mission-frames | docs/banque-worlds/INDEX_TRAMES_EXISTANTES.md |
+| public-reporting | public-reporting-owner | required | handoff_proposal | konnaxion.civic-context | README.md |
+| budget-coordination | budget-coordination-keyflow | optional | reference | keyflow.parameter-forms | README.md |
+| contract-administration | contract-administration-orgo | required | handoff_proposal | orgo.operational-work | README.md |
+| contract-administration | contract-administration-konfid | required | handoff_proposal | konfid.policy-binding | docs/BRANCH08_POLICY_BRIDGE.md |
+| public-reporting | public-reporting-konfid | required | handoff_proposal | konfid.policy-binding | docs/BRANCH08_POLICY_BRIDGE.md |
+| procurement-evidence | procurement-evidence-keyflow | optional | handoff_proposal | keyflow.parameter-forms | README.md |
 
-## Provenance and rights
-Fictional inputs and receipt expectations. Source hashes verify identity, not rights or current factual accuracy. Actual mandates, responsible office, policy, data definitions, source freshness/issuer, retention and access require context-specific owner review. No current primary-source candidate added.
+Each handoff proposal remains unresolved. Required handoffs block release planning; optional KeyFlow form handoff and optional civic support do not authorize data. KeyFlow is a local draft/form preview, not a submitted form service. Konfid observed policy wire mismatch requires a reviewed adapter, no local grants. Orgo case/task/effect and Konnaxion civic decision authority stay separate; observed target IK profiles are not adopted by this pack. Kontexte frame index is a reference and does not prove an exact municipal frame. Médiathèque custody is not truth or publication permission. Proposed receipt requirements: issuer/instance, scope, source object and exact immutable version/digest, action, verified authority, audience, correlation, receiving-owner acceptance and expiry/revocation. All native contract versions, policy/identity, resolver and receipt semantics must be supplied by owners; no guessed endpoints.
 
-## Reproduction
-From repository root:
-    python -m orkestra preview library/packs/env-municipal-finance-procurement/0.1.0/composition-request.json
-    python -m orkestra assembly library/packs/env-municipal-finance-procurement/0.1.0/assembly-request.json
+## Public reference research
 
-Inspect no native effect, no native import, independently scoped plans and both required and optional unresolved owner paths. Review.md describes results and limits.
+Retrieved 2026-12-24; next proposed applicability review 2027-01-24. These four official references are candidates only; no legal rules encoded, no copied text, no license asserted. Dated source metadata and exact links remain in source-evidence.json. Where an exact publication date is absent the closed schema uses null, never a guessed day. Verify local mandate, consolidated legal texts, transitional rules, financial period, disclosure restrictions, retention and source rights before adoption.
+
+| Candidate | URL | Date and applicability caveat |
+|---|---|---|
+| financial-manual | https://www.quebec.ca/gouvernement/gestion-municipale/finances-fiscalite-municipales/information-financiere/presentation/manuel | Page update 2026-12-15; original publication and effective date not established. Review reporting period, organization type and edition. |
+| contract-attribution | https://www.quebec.ca/gouvernement/gestion-municipale/gestion-contrats-municipaux/a-propos | Page update 2026-04-01; page also notes later 2026 changes; stated LCOM effective date 2026-04-01. Verify actual consolidated law, transitional scope and municipal regulation. |
+| contract-guide | https://cdn-contenu.quebec.ca/cdn-contenu/adm/min/affaires-municipales/publications/muni_express/GUI_muni_express_lcom.pdf | Copyright and legal deposit 2026; exact publication day not established. Guide anticipates effective 2026-04-01; verify later amendments and local authorization policy. All rights reserved. |
+| access-request | https://www.cai.gouv.qc.ca/actualites/semaine-droit-dacces-linformation-2025-acces-documents-formuler-demande-a-lorganisme | Dated informational article; effective date not applicable. Verify actual disclosure restrictions and competent records owner separately. |
+
+## Reproduce
+
+From repository root run:
+- python -m orkestra validate
+- python -m orkestra preview library/packs/env-municipal-finance-procurement/0.1.0/composition-request.json
+- python -m orkestra assembly library/packs/env-municipal-finance-procurement/0.1.0/assembly-request.json
+- python -m unittest discover -s tests -v
+- node --test tests/launchpad.test.js
+
+Inspect exact digest pins, candidate-only preview and both independent blocked contexts. Rehearsal result files document local decision-table outcomes; they are not a native or reusable workflow executor. Review and admission remain separate.

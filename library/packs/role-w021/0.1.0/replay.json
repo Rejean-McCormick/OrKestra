@@ -71,101 +71,504 @@
     "owner": "incoming-nurse",
     "condition": "The bookmark opens yesterday’s shift",
     "recovery": "Open K81 from the current assignment and replace the outdated bookmark.",
-    "proof": "Bookmark verified for the current K81 handoff"
+    "proof": "Bookmark verified for the current K81 handoff",
+    "source_action": "Compare the visit number and shift date with the assignment."
   },
   "success_measure": "Count shifts that request a second explanation after receiving the corrected handoff.",
   "privacy_boundary": "Keep visit details in Klinik. The shared shift board shows the correction owner and review status only.",
   "initial": {
-    "scope": "fiction-a",
     "completed": [],
-    "native_effect": false
-  },
-  "projection": {
-    "private": {
-      "source_note": "SYNTHETIC-PRIVATE-W021",
-      "restricted_receipt": "SYNTHETIC-OWNER-REVIEW-ONLY"
-    },
-    "allowed_candidate_fields": [
-      "case_ref",
-      "review_status"
-    ],
-    "candidate": {
-      "case_ref": "FICTION-W021",
-      "review_status": "candidate only"
-    },
-    "public_release_authorized": false
+    "native_effect": false,
+    "permission_granted": false
   },
   "scenarios": [
     {
       "scenario": "original",
-      "trigger": "Fictional source-pattern rehearsal: At shift change, Klinik shows a check-in at 7.40 am and a second entry at 8.05 am for visit K81.",
-      "outcome": "Expected fictional finish: The incoming nurse can explain both times and find the original entries from the corrected handoff. Measurement: Count shifts that request a second explanation after receiving the corrected handoff.",
-      "evidence": {
+      "classification": "fictional_simulation",
+      "scope": "fiction-k81-a",
+      "visit_ref": "K81",
+      "visit_date": "2030-01-02",
+      "principals": {
+        "registered-nurse": "fiction-k81-a:registered-nurse",
+        "registration-clerk": "fiction-k81-a:registration-clerk",
+        "records-clerk": "fiction-k81-a:records-clerk",
+        "incoming-nurse": "fiction-k81-a:incoming-nurse",
+        "shift-board-reader": "fiction-k81-a:shift-board-reader"
+      },
+      "initial": {
+        "completed": [],
+        "original_entry_refs": [
+          "fiction-k81-a:entry-a",
+          "fiction-k81-a:entry-b"
+        ],
+        "observed_unlabelled_times": [
+          "07:40",
+          "08:05"
+        ],
+        "label_kinds": [
+          "arrival",
+          "upload"
+        ],
+        "native_effect": false,
+        "current_shift_id": "shift-a-incoming"
+      },
+      "trigger": "Fictional W021: at shift change, Klinik shows 07:40 check-in and 08:05 second entry for K81; identify what each clock records.",
+      "outcome": "The incoming nurse explains 07:40 as arrival and 08:05 as upload, locates both original receipts and requests no second explanation in the closed fictional observation window.",
+      "evidence_before_interruption": {
         "step-01": {
-          "token": "FIXTURE-W021-original-step-01",
-          "scope": "fiction-a",
-          "version": "fixture-v1",
-          "claim": "Candidate evidence: Review ticket linking both entries to K81",
-          "guard_reviewed": true,
-          "fictional": true
+          "fictional": true,
+          "scope": "fiction-k81-a",
+          "visit_ref": "K81",
+          "visit_date": "2030-01-02",
+          "role": "registered-nurse",
+          "principal": "fiction-k81-a:registered-nurse",
+          "evidence_revision": 1,
+          "confirmed": false,
+          "payload": {
+            "review_ticket_ref": "fiction-k81-a:ticket",
+            "flagged_entries": [
+              "fiction-k81-a:entry-a",
+              "fiction-k81-a:entry-b"
+            ],
+            "observed_unlabelled_times": [
+              "07:40",
+              "08:05"
+            ],
+            "no_provisional_time_passed": true
+          }
         },
         "step-02": {
-          "token": "FIXTURE-W021-original-step-02",
-          "scope": "fiction-a",
-          "version": "fixture-v1",
-          "claim": "Candidate evidence: Desk receipt showing arrival at 7.40 am",
-          "guard_reviewed": true,
-          "fictional": true
+          "fictional": true,
+          "scope": "fiction-k81-a",
+          "visit_ref": "K81",
+          "visit_date": "2030-01-02",
+          "role": "registration-clerk",
+          "principal": "fiction-k81-a:registration-clerk",
+          "evidence_revision": 1,
+          "confirmed": false,
+          "payload": {
+            "receipt": {
+              "path": "fixtures/original-desk-r1.json",
+              "sha256": "1c6e3687847fce46bc6d81bfb10e497df7dfc30500acba57d1d112aab069458d"
+            },
+            "source_entry": "fiction-k81-a:entry-a",
+            "withdrawn": false
+          }
         },
         "step-03": {
-          "token": "FIXTURE-W021-original-step-03",
-          "scope": "fiction-a",
-          "version": "fixture-v1",
-          "claim": "Candidate evidence: Batch receipt showing upload at 8.05 am",
-          "guard_reviewed": true,
-          "fictional": true
+          "fictional": true,
+          "scope": "fiction-k81-a",
+          "visit_ref": "K81",
+          "visit_date": "2030-01-02",
+          "role": "records-clerk",
+          "principal": "fiction-k81-a:records-clerk",
+          "evidence_revision": 1,
+          "confirmed": false,
+          "payload": {
+            "receipt": {
+              "path": "fixtures/original-batch-r1.json",
+              "sha256": "7626b70ce5dbfe56fb4abf1ebf231da5e0916da42759db23f08044e2f87925b6"
+            },
+            "source_entry": "fiction-k81-a:entry-b",
+            "withdrawn": false
+          }
         },
         "step-04": {
-          "token": "FIXTURE-W021-original-step-04",
-          "scope": "fiction-a",
-          "version": "fixture-v1",
-          "claim": "Candidate evidence: Two labelled times with links to the original entries",
-          "guard_reviewed": true,
-          "fictional": true
-        },
-        "step-05": {
-          "token": "FIXTURE-W021-original-step-05",
-          "scope": "fiction-a",
-          "version": "fixture-v1",
-          "claim": "Candidate evidence: Handoff acknowledgement citing the amendment and 7.40 am",
-          "guard_reviewed": true,
-          "fictional": true
+          "fictional": true,
+          "scope": "fiction-k81-a",
+          "visit_ref": "K81",
+          "visit_date": "2030-01-02",
+          "role": "registered-nurse",
+          "principal": "fiction-k81-a:registered-nurse",
+          "evidence_revision": 1,
+          "confirmed": true,
+          "payload": {
+            "amendment": {
+              "path": "fixtures/original-amendment-r1.json",
+              "sha256": "8c6f41ae78ae35b63fc6639a060d82866ffd24ab26d53ccca0f0e2dbafc17fde"
+            },
+            "labelled_receipts": [
+              {
+                "path": "fixtures/original-desk-r1.json",
+                "sha256": "1c6e3687847fce46bc6d81bfb10e497df7dfc30500acba57d1d112aab069458d"
+              },
+              {
+                "path": "fixtures/original-batch-r1.json",
+                "sha256": "7626b70ce5dbfe56fb4abf1ebf231da5e0916da42759db23f08044e2f87925b6"
+              }
+            ],
+            "superseded": false
+          }
         }
       },
       "interruption": {
         "before": "step-05",
         "owner": "incoming-nurse",
-        "condition": "The bookmark opens yesterday’s shift",
-        "recovery": "Open K81 from the current assignment and replace the outdated bookmark.",
-        "proof": "Bookmark verified for the current K81 handoff",
-        "recovery_evidence": {
-          "token": "FIXTURE-W021-original-RECOVERY",
-          "scope": "fiction-a",
-          "version": "fixture-v2",
-          "claim": "Bookmark verified for the current K81 handoff",
-          "reviewed": true,
-          "fictional": true
-        }
-      },
-      "expected_before_recovery": {
-        "blocked": [
-          "step-05"
-        ],
-        "retained": [
+        "pattern": "M04",
+        "condition": "The bookmark opens the previous fictional shift (2030-01-01), not the current assignment.",
+        "recovery": "Compare the private visit identifier, visit date, shift assignment and amendment digest. Open K81 from the current fictional assignment and replace the outdated bookmark; preserve both receipts and amendment.",
+        "held_evidence": {
+          "step-01": {
+            "fictional": true,
+            "scope": "fiction-k81-a",
+            "visit_ref": "K81",
+            "visit_date": "2030-01-02",
+            "role": "registered-nurse",
+            "principal": "fiction-k81-a:registered-nurse",
+            "evidence_revision": 1,
+            "confirmed": false,
+            "payload": {
+              "review_ticket_ref": "fiction-k81-a:ticket",
+              "flagged_entries": [
+                "fiction-k81-a:entry-a",
+                "fiction-k81-a:entry-b"
+              ],
+              "observed_unlabelled_times": [
+                "07:40",
+                "08:05"
+              ],
+              "no_provisional_time_passed": true
+            }
+          },
+          "step-02": {
+            "fictional": true,
+            "scope": "fiction-k81-a",
+            "visit_ref": "K81",
+            "visit_date": "2030-01-02",
+            "role": "registration-clerk",
+            "principal": "fiction-k81-a:registration-clerk",
+            "evidence_revision": 1,
+            "confirmed": false,
+            "payload": {
+              "receipt": {
+                "path": "fixtures/original-desk-r1.json",
+                "sha256": "1c6e3687847fce46bc6d81bfb10e497df7dfc30500acba57d1d112aab069458d"
+              },
+              "source_entry": "fiction-k81-a:entry-a",
+              "withdrawn": false
+            }
+          },
+          "step-03": {
+            "fictional": true,
+            "scope": "fiction-k81-a",
+            "visit_ref": "K81",
+            "visit_date": "2030-01-02",
+            "role": "records-clerk",
+            "principal": "fiction-k81-a:records-clerk",
+            "evidence_revision": 1,
+            "confirmed": false,
+            "payload": {
+              "receipt": {
+                "path": "fixtures/original-batch-r1.json",
+                "sha256": "7626b70ce5dbfe56fb4abf1ebf231da5e0916da42759db23f08044e2f87925b6"
+              },
+              "source_entry": "fiction-k81-a:entry-b",
+              "withdrawn": false
+            }
+          },
+          "step-04": {
+            "fictional": true,
+            "scope": "fiction-k81-a",
+            "visit_ref": "K81",
+            "visit_date": "2030-01-02",
+            "role": "registered-nurse",
+            "principal": "fiction-k81-a:registered-nurse",
+            "evidence_revision": 1,
+            "confirmed": true,
+            "payload": {
+              "amendment": {
+                "path": "fixtures/original-amendment-r1.json",
+                "sha256": "8c6f41ae78ae35b63fc6639a060d82866ffd24ab26d53ccca0f0e2dbafc17fde"
+              },
+              "labelled_receipts": [
+                {
+                  "path": "fixtures/original-desk-r1.json",
+                  "sha256": "1c6e3687847fce46bc6d81bfb10e497df7dfc30500acba57d1d112aab069458d"
+                },
+                {
+                  "path": "fixtures/original-batch-r1.json",
+                  "sha256": "7626b70ce5dbfe56fb4abf1ebf231da5e0916da42759db23f08044e2f87925b6"
+                }
+              ],
+              "superseded": false
+            }
+          }
+        },
+        "observed_bookmark": {
+          "classification": "fictional_current_assignment",
+          "scope": "fiction-k81-a",
+          "visit_ref": "K81",
+          "visit_date": "2030-01-02",
+          "shift_id": "previous-fictional-shift",
+          "shift_date": "2030-01-01",
+          "assignment_revision": 1,
+          "incoming_principal": "fiction-k81-a:incoming-nurse",
+          "amendment": {
+            "path": "fixtures/original-amendment-r1.json",
+            "sha256": "8c6f41ae78ae35b63fc6639a060d82866ffd24ab26d53ccca0f0e2dbafc17fde"
+          },
+          "amendment_revision": 1
+        },
+        "expected_historical": [
           "step-01",
           "step-02",
           "step-03",
           "step-04"
+        ],
+        "expected_current": [
+          "step-01",
+          "step-02",
+          "step-03",
+          "step-04"
+        ],
+        "expected_blocked": [
+          "step-05"
+        ]
+      },
+      "recovery": {
+        "current_assignment": {
+          "classification": "fictional_current_assignment",
+          "scope": "fiction-k81-a",
+          "visit_ref": "K81",
+          "visit_date": "2030-01-02",
+          "shift_id": "shift-a-incoming",
+          "shift_date": "2030-01-02",
+          "assignment_revision": 1,
+          "incoming_principal": "fiction-k81-a:incoming-nurse",
+          "amendment": {
+            "path": "fixtures/original-amendment-r1.json",
+            "sha256": "8c6f41ae78ae35b63fc6639a060d82866ffd24ab26d53ccca0f0e2dbafc17fde"
+          },
+          "amendment_revision": 1
+        },
+        "replaced_bookmark": {
+          "classification": "fictional_private_bookmark",
+          "scope": "fiction-k81-a",
+          "visit_ref": "K81",
+          "visit_date": "2030-01-02",
+          "shift_id": "shift-a-incoming",
+          "shift_date": "2030-01-02",
+          "assignment_revision": 1,
+          "incoming_principal": "fiction-k81-a:incoming-nurse",
+          "amendment": {
+            "path": "fixtures/original-amendment-r1.json",
+            "sha256": "8c6f41ae78ae35b63fc6639a060d82866ffd24ab26d53ccca0f0e2dbafc17fde"
+          },
+          "amendment_revision": 1
+        },
+        "verified_by": "fiction-k81-a:incoming-nurse",
+        "verified_fixture": true,
+        "previous_bookmark_superseded_fixture": true,
+        "previous": {
+          "classification": "fictional_current_assignment",
+          "scope": "fiction-k81-a",
+          "visit_ref": "K81",
+          "visit_date": "2030-01-02",
+          "shift_id": "previous-fictional-shift",
+          "shift_date": "2030-01-01",
+          "assignment_revision": 1,
+          "incoming_principal": "fiction-k81-a:incoming-nurse",
+          "amendment": {
+            "path": "fixtures/original-amendment-r1.json",
+            "sha256": "8c6f41ae78ae35b63fc6639a060d82866ffd24ab26d53ccca0f0e2dbafc17fde"
+          },
+          "amendment_revision": 1
+        },
+        "batch_revision": 1,
+        "amendment_revision": 1
+      },
+      "evidence": {
+        "step-01": {
+          "fictional": true,
+          "scope": "fiction-k81-a",
+          "visit_ref": "K81",
+          "visit_date": "2030-01-02",
+          "role": "registered-nurse",
+          "principal": "fiction-k81-a:registered-nurse",
+          "evidence_revision": 1,
+          "confirmed": false,
+          "payload": {
+            "review_ticket_ref": "fiction-k81-a:ticket",
+            "flagged_entries": [
+              "fiction-k81-a:entry-a",
+              "fiction-k81-a:entry-b"
+            ],
+            "observed_unlabelled_times": [
+              "07:40",
+              "08:05"
+            ],
+            "no_provisional_time_passed": true
+          }
+        },
+        "step-02": {
+          "fictional": true,
+          "scope": "fiction-k81-a",
+          "visit_ref": "K81",
+          "visit_date": "2030-01-02",
+          "role": "registration-clerk",
+          "principal": "fiction-k81-a:registration-clerk",
+          "evidence_revision": 1,
+          "confirmed": false,
+          "payload": {
+            "receipt": {
+              "path": "fixtures/original-desk-r1.json",
+              "sha256": "1c6e3687847fce46bc6d81bfb10e497df7dfc30500acba57d1d112aab069458d"
+            },
+            "source_entry": "fiction-k81-a:entry-a",
+            "withdrawn": false
+          }
+        },
+        "step-03": {
+          "fictional": true,
+          "scope": "fiction-k81-a",
+          "visit_ref": "K81",
+          "visit_date": "2030-01-02",
+          "role": "records-clerk",
+          "principal": "fiction-k81-a:records-clerk",
+          "evidence_revision": 1,
+          "confirmed": false,
+          "payload": {
+            "receipt": {
+              "path": "fixtures/original-batch-r1.json",
+              "sha256": "7626b70ce5dbfe56fb4abf1ebf231da5e0916da42759db23f08044e2f87925b6"
+            },
+            "source_entry": "fiction-k81-a:entry-b",
+            "withdrawn": false
+          }
+        },
+        "step-04": {
+          "fictional": true,
+          "scope": "fiction-k81-a",
+          "visit_ref": "K81",
+          "visit_date": "2030-01-02",
+          "role": "registered-nurse",
+          "principal": "fiction-k81-a:registered-nurse",
+          "evidence_revision": 1,
+          "confirmed": true,
+          "payload": {
+            "amendment": {
+              "path": "fixtures/original-amendment-r1.json",
+              "sha256": "8c6f41ae78ae35b63fc6639a060d82866ffd24ab26d53ccca0f0e2dbafc17fde"
+            },
+            "labelled_receipts": [
+              {
+                "path": "fixtures/original-desk-r1.json",
+                "sha256": "1c6e3687847fce46bc6d81bfb10e497df7dfc30500acba57d1d112aab069458d"
+              },
+              {
+                "path": "fixtures/original-batch-r1.json",
+                "sha256": "7626b70ce5dbfe56fb4abf1ebf231da5e0916da42759db23f08044e2f87925b6"
+              }
+            ],
+            "superseded": false
+          }
+        },
+        "step-05": {
+          "fictional": true,
+          "scope": "fiction-k81-a",
+          "visit_ref": "K81",
+          "visit_date": "2030-01-02",
+          "role": "incoming-nurse",
+          "principal": "fiction-k81-a:incoming-nurse",
+          "evidence_revision": 1,
+          "confirmed": true,
+          "payload": {
+            "bookmark": {
+              "classification": "fictional_private_bookmark",
+              "scope": "fiction-k81-a",
+              "visit_ref": "K81",
+              "visit_date": "2030-01-02",
+              "shift_id": "shift-a-incoming",
+              "shift_date": "2030-01-02",
+              "assignment_revision": 1,
+              "incoming_principal": "fiction-k81-a:incoming-nurse",
+              "amendment": {
+                "path": "fixtures/original-amendment-r1.json",
+                "sha256": "8c6f41ae78ae35b63fc6639a060d82866ffd24ab26d53ccca0f0e2dbafc17fde"
+              },
+              "amendment_revision": 1
+            },
+            "amendment": {
+              "path": "fixtures/original-amendment-r1.json",
+              "sha256": "8c6f41ae78ae35b63fc6639a060d82866ffd24ab26d53ccca0f0e2dbafc17fde"
+            },
+            "original_receipts": [
+              {
+                "path": "fixtures/original-desk-r1.json",
+                "sha256": "1c6e3687847fce46bc6d81bfb10e497df7dfc30500acba57d1d112aab069458d"
+              },
+              {
+                "path": "fixtures/original-batch-r1.json",
+                "sha256": "7626b70ce5dbfe56fb4abf1ebf231da5e0916da42759db23f08044e2f87925b6"
+              }
+            ],
+            "explained_labels": [
+              {
+                "label": "arrival",
+                "clock_value": "07:40"
+              },
+              {
+                "label": "upload",
+                "clock_value": "08:05"
+              }
+            ],
+            "handoff_ack_ref": "fiction-k81-a:handoff-r1",
+            "shift_id": "shift-a-incoming",
+            "shift_date": "2030-01-02",
+            "accepted_fixture": true
+          }
+        }
+      },
+      "observation": {
+        "classification": "fictional_closed_observation_window",
+        "closed": true,
+        "events": [
+          {
+            "sequence": 1,
+            "kind": "request-explanation-before-handoff",
+            "scope": "fiction-k81-a",
+            "visit_ref": "K81",
+            "visit_date": "2030-01-02",
+            "shift_id": "shift-a-incoming",
+            "shift_date": "2030-01-02",
+            "amendment_revision": 1,
+            "amendment": {
+              "path": "fixtures/original-amendment-r1.json",
+              "sha256": "8c6f41ae78ae35b63fc6639a060d82866ffd24ab26d53ccca0f0e2dbafc17fde"
+            },
+            "recipient": "fiction-k81-a:incoming-nurse"
+          },
+          {
+            "sequence": 2,
+            "kind": "corrected-handoff-received",
+            "scope": "fiction-k81-a",
+            "visit_ref": "K81",
+            "visit_date": "2030-01-02",
+            "shift_id": "shift-a-incoming",
+            "shift_date": "2030-01-02",
+            "amendment_revision": 1,
+            "amendment": {
+              "path": "fixtures/original-amendment-r1.json",
+              "sha256": "8c6f41ae78ae35b63fc6639a060d82866ffd24ab26d53ccca0f0e2dbafc17fde"
+            },
+            "recipient": "fiction-k81-a:incoming-nurse",
+            "receipt": "fiction-k81-a:handoff-r1"
+          },
+          {
+            "sequence": 5,
+            "kind": "observation-window-closed",
+            "scope": "fiction-k81-a",
+            "visit_ref": "K81",
+            "visit_date": "2030-01-02",
+            "shift_id": "shift-a-incoming",
+            "shift_date": "2030-01-02",
+            "amendment_revision": 1,
+            "amendment": {
+              "path": "fixtures/original-amendment-r1.json",
+              "sha256": "8c6f41ae78ae35b63fc6639a060d82866ffd24ab26d53ccca0f0e2dbafc17fde"
+            },
+            "recipient": "fiction-k81-a:incoming-nurse"
+          }
         ]
       },
       "expected_after_recovery": {
@@ -176,85 +579,456 @@
           "step-04",
           "step-05"
         ],
+        "labelled_times": [
+          {
+            "label": "arrival",
+            "clock_value": "07:40"
+          },
+          {
+            "label": "upload",
+            "clock_value": "08:05"
+          }
+        ],
+        "shifts_requesting_second_explanation": 0,
         "native_effect": false
       },
-      "expected_negative_cases": [
-        "wrong_scope",
-        "missing_guard_evidence",
-        "missing_recovery",
-        "stale_version"
-      ]
+      "projection_policy": {
+        "scope": "fiction-k81-a",
+        "visit_ref": "K81",
+        "visit_date": "2030-01-02",
+        "shift_id": "shift-a-incoming",
+        "assignment_revision": 1,
+        "grants": [
+          {
+            "principal": "fiction-k81-a:registered-nurse",
+            "audience": "private-amendment",
+            "allowed": true
+          },
+          {
+            "principal": "fiction-k81-a:incoming-nurse",
+            "audience": "private-amendment",
+            "allowed": true
+          },
+          {
+            "principal": "fiction-k81-a:registration-clerk",
+            "audience": "desk-only",
+            "allowed": true
+          },
+          {
+            "principal": "fiction-k81-a:records-clerk",
+            "audience": "batch-only",
+            "allowed": true
+          },
+          {
+            "principal": "fiction-k81-a:shift-board-reader",
+            "audience": "shift-board",
+            "allowed": true
+          }
+        ],
+        "public_authorized": false
+      },
+      "private_exclusion_canaries": {
+        "clinical_note": "SYNTHETIC-EXCLUDED-MARKER-NOT-CLINICAL-DATA",
+        "private_visit_detail": "SYNTHETIC-EXCLUDED-MARKER-NOT-A-VISIT-DETAIL"
+      }
     },
     {
       "scenario": "transfer",
-      "trigger": "Two administrative shift-board times differ; reconcile version and acknowledgement without clinical data.",
-      "outcome": "A reviewed local candidate addresses this trigger with an equivalent evidence route. Measurement: elapsed minutes from alternative report to reviewed candidate; original measure remains Count shifts that request a second explanation after receiving the corrected handoff.",
-      "evidence": {
+      "classification": "fictional_simulation",
+      "scope": "fiction-counter-b",
+      "visit_ref": "DESK-B21",
+      "visit_date": "2030-02-12",
+      "principals": {
+        "registered-nurse": "fiction-counter-b:registered-nurse",
+        "registration-clerk": "fiction-counter-b:registration-clerk",
+        "records-clerk": "fiction-counter-b:records-clerk",
+        "incoming-nurse": "fiction-counter-b:incoming-nurse",
+        "shift-board-reader": "fiction-counter-b:shift-board-reader"
+      },
+      "initial": {
+        "completed": [],
+        "original_entry_refs": [
+          "fiction-counter-b:entry-a",
+          "fiction-counter-b:entry-b"
+        ],
+        "observed_unlabelled_times": [
+          "09:12",
+          "10:05"
+        ],
+        "label_kinds": [
+          "counter-received",
+          "archive-indexed"
+        ],
+        "native_effect": false,
+        "current_shift_id": "shift-b-incoming"
+      },
+      "trigger": "A non-clinical community service counter has a 09:12 received stamp and 10:05 archive indexing stamp. Its incoming administrative shift must distinguish receipt from indexing without revealing request contents.",
+      "outcome": "The incoming administrative worker explains 09:12 received and 10:05 indexed; the fictional shift requests a second explanation twice, counted once.",
+      "evidence_before_interruption": {
         "step-01": {
-          "token": "FIXTURE-W021-transfer-step-01",
-          "scope": "fiction-a",
-          "version": "fixture-v1",
-          "claim": "Candidate evidence: Review ticket linking both entries to K81",
-          "guard_reviewed": true,
-          "fictional": true
+          "fictional": true,
+          "scope": "fiction-counter-b",
+          "visit_ref": "DESK-B21",
+          "visit_date": "2030-02-12",
+          "role": "registered-nurse",
+          "principal": "fiction-counter-b:registered-nurse",
+          "evidence_revision": 1,
+          "confirmed": false,
+          "payload": {
+            "review_ticket_ref": "fiction-counter-b:ticket",
+            "flagged_entries": [
+              "fiction-counter-b:entry-a",
+              "fiction-counter-b:entry-b"
+            ],
+            "observed_unlabelled_times": [
+              "09:12",
+              "10:05"
+            ],
+            "no_provisional_time_passed": true
+          }
         },
         "step-02": {
-          "token": "FIXTURE-W021-transfer-step-02",
-          "scope": "fiction-a",
-          "version": "fixture-v1",
-          "claim": "Candidate evidence: Desk receipt showing arrival at 7.40 am",
-          "guard_reviewed": true,
-          "fictional": true
-        },
-        "step-03": {
-          "token": "FIXTURE-W021-transfer-step-03",
-          "scope": "fiction-a",
-          "version": "fixture-v1",
-          "claim": "Candidate evidence: Batch receipt showing upload at 8.05 am",
-          "guard_reviewed": true,
-          "fictional": true
-        },
-        "step-04": {
-          "token": "FIXTURE-W021-transfer-step-04",
-          "scope": "fiction-a",
-          "version": "fixture-v1",
-          "claim": "Candidate evidence: Two labelled times with links to the original entries",
-          "guard_reviewed": true,
-          "fictional": true
-        },
-        "step-05": {
-          "token": "FIXTURE-W021-transfer-step-05",
-          "scope": "fiction-a",
-          "version": "fixture-v1",
-          "claim": "Candidate evidence: Handoff acknowledgement citing the amendment and 7.40 am; explicit item and revision match required.",
-          "guard_reviewed": true,
-          "fictional": true
+          "fictional": true,
+          "scope": "fiction-counter-b",
+          "visit_ref": "DESK-B21",
+          "visit_date": "2030-02-12",
+          "role": "registration-clerk",
+          "principal": "fiction-counter-b:registration-clerk",
+          "evidence_revision": 1,
+          "confirmed": false,
+          "payload": {
+            "receipt": {
+              "path": "fixtures/transfer-desk-r1.json",
+              "sha256": "f2397e01851e901245c5edf42b9bb1c3c9cbafaf2cedf95476dc2cefaab3cfb3"
+            },
+            "source_entry": "fiction-counter-b:entry-a",
+            "withdrawn": false
+          }
         }
       },
       "interruption": {
         "before": "step-05",
         "owner": "incoming-nurse",
-        "condition": "The alternative record is not yet attributable to the correct item and revision. Two administrative shift-board times differ; reconcile version and acknowledgement without clinical data.",
-        "recovery": "Adapt the source exception review to the alternate item: Open K81 from the current assignment and replace the outdated bookmark. Require a locally reviewed evidence reference, never an actual owner approval.",
-        "proof": "Alternate context review note identifying item, scope and version; Bookmark verified for the current K81 handoff is the source analogy.",
-        "recovery_evidence": {
-          "token": "FIXTURE-W021-transfer-RECOVERY",
-          "scope": "fiction-a",
-          "version": "fixture-v2",
-          "claim": "Alternate context review note identifying item, scope and version; Bookmark verified for the current K81 handoff is the source analogy.",
-          "reviewed": true,
-          "fictional": true
+        "pattern": "M04",
+        "condition": "The archive index receipt is unavailable when the handoff is prepared. The counter receipt is independently verified, but the index time cannot yet be labelled from evidence.",
+        "recovery": "Hold D03, D04 and D05 without guessing. Obtain the missing current archive receipt from the assigned fictional records clerk; retain D02, create a scoped amendment, resolve from the current assignment and acknowledge both labels.",
+        "held_evidence": {
+          "step-01": {
+            "fictional": true,
+            "scope": "fiction-counter-b",
+            "visit_ref": "DESK-B21",
+            "visit_date": "2030-02-12",
+            "role": "registered-nurse",
+            "principal": "fiction-counter-b:registered-nurse",
+            "evidence_revision": 1,
+            "confirmed": false,
+            "payload": {
+              "review_ticket_ref": "fiction-counter-b:ticket",
+              "flagged_entries": [
+                "fiction-counter-b:entry-a",
+                "fiction-counter-b:entry-b"
+              ],
+              "observed_unlabelled_times": [
+                "09:12",
+                "10:05"
+              ],
+              "no_provisional_time_passed": true
+            }
+          },
+          "step-02": {
+            "fictional": true,
+            "scope": "fiction-counter-b",
+            "visit_ref": "DESK-B21",
+            "visit_date": "2030-02-12",
+            "role": "registration-clerk",
+            "principal": "fiction-counter-b:registration-clerk",
+            "evidence_revision": 1,
+            "confirmed": false,
+            "payload": {
+              "receipt": {
+                "path": "fixtures/transfer-desk-r1.json",
+                "sha256": "f2397e01851e901245c5edf42b9bb1c3c9cbafaf2cedf95476dc2cefaab3cfb3"
+              },
+              "source_entry": "fiction-counter-b:entry-a",
+              "withdrawn": false
+            }
+          }
+        },
+        "observed_bookmark": null,
+        "expected_historical": [
+          "step-01",
+          "step-02"
+        ],
+        "expected_current": [
+          "step-01",
+          "step-02"
+        ],
+        "expected_blocked": [
+          "step-03",
+          "step-04",
+          "step-05"
+        ]
+      },
+      "recovery": {
+        "current_assignment": {
+          "classification": "fictional_current_assignment",
+          "scope": "fiction-counter-b",
+          "visit_ref": "DESK-B21",
+          "visit_date": "2030-02-12",
+          "shift_id": "shift-b-incoming",
+          "shift_date": "2030-02-12",
+          "assignment_revision": 1,
+          "incoming_principal": "fiction-counter-b:incoming-nurse",
+          "amendment": {
+            "path": "fixtures/transfer-amendment-r1.json",
+            "sha256": "acf0d6c7b8bafe6276f9cb7a5b29fd694f2140d2c4c61318a10290b6b1926f7a"
+          },
+          "amendment_revision": 1
+        },
+        "replaced_bookmark": {
+          "classification": "fictional_private_bookmark",
+          "scope": "fiction-counter-b",
+          "visit_ref": "DESK-B21",
+          "visit_date": "2030-02-12",
+          "shift_id": "shift-b-incoming",
+          "shift_date": "2030-02-12",
+          "assignment_revision": 1,
+          "incoming_principal": "fiction-counter-b:incoming-nurse",
+          "amendment": {
+            "path": "fixtures/transfer-amendment-r1.json",
+            "sha256": "acf0d6c7b8bafe6276f9cb7a5b29fd694f2140d2c4c61318a10290b6b1926f7a"
+          },
+          "amendment_revision": 1
+        },
+        "verified_by": "fiction-counter-b:incoming-nurse",
+        "verified_fixture": true,
+        "previous_bookmark_superseded_fixture": true,
+        "previous": null,
+        "batch_revision": 1,
+        "amendment_revision": 1
+      },
+      "evidence": {
+        "step-01": {
+          "fictional": true,
+          "scope": "fiction-counter-b",
+          "visit_ref": "DESK-B21",
+          "visit_date": "2030-02-12",
+          "role": "registered-nurse",
+          "principal": "fiction-counter-b:registered-nurse",
+          "evidence_revision": 1,
+          "confirmed": false,
+          "payload": {
+            "review_ticket_ref": "fiction-counter-b:ticket",
+            "flagged_entries": [
+              "fiction-counter-b:entry-a",
+              "fiction-counter-b:entry-b"
+            ],
+            "observed_unlabelled_times": [
+              "09:12",
+              "10:05"
+            ],
+            "no_provisional_time_passed": true
+          }
+        },
+        "step-02": {
+          "fictional": true,
+          "scope": "fiction-counter-b",
+          "visit_ref": "DESK-B21",
+          "visit_date": "2030-02-12",
+          "role": "registration-clerk",
+          "principal": "fiction-counter-b:registration-clerk",
+          "evidence_revision": 1,
+          "confirmed": false,
+          "payload": {
+            "receipt": {
+              "path": "fixtures/transfer-desk-r1.json",
+              "sha256": "f2397e01851e901245c5edf42b9bb1c3c9cbafaf2cedf95476dc2cefaab3cfb3"
+            },
+            "source_entry": "fiction-counter-b:entry-a",
+            "withdrawn": false
+          }
+        },
+        "step-03": {
+          "fictional": true,
+          "scope": "fiction-counter-b",
+          "visit_ref": "DESK-B21",
+          "visit_date": "2030-02-12",
+          "role": "records-clerk",
+          "principal": "fiction-counter-b:records-clerk",
+          "evidence_revision": 1,
+          "confirmed": false,
+          "payload": {
+            "receipt": {
+              "path": "fixtures/transfer-batch-r1.json",
+              "sha256": "74810d6c63ecba2accd73639a939a45b677837b1227c2ed023a60b452838b47d"
+            },
+            "source_entry": "fiction-counter-b:entry-b",
+            "withdrawn": false
+          }
+        },
+        "step-04": {
+          "fictional": true,
+          "scope": "fiction-counter-b",
+          "visit_ref": "DESK-B21",
+          "visit_date": "2030-02-12",
+          "role": "registered-nurse",
+          "principal": "fiction-counter-b:registered-nurse",
+          "evidence_revision": 1,
+          "confirmed": true,
+          "payload": {
+            "amendment": {
+              "path": "fixtures/transfer-amendment-r1.json",
+              "sha256": "acf0d6c7b8bafe6276f9cb7a5b29fd694f2140d2c4c61318a10290b6b1926f7a"
+            },
+            "labelled_receipts": [
+              {
+                "path": "fixtures/transfer-desk-r1.json",
+                "sha256": "f2397e01851e901245c5edf42b9bb1c3c9cbafaf2cedf95476dc2cefaab3cfb3"
+              },
+              {
+                "path": "fixtures/transfer-batch-r1.json",
+                "sha256": "74810d6c63ecba2accd73639a939a45b677837b1227c2ed023a60b452838b47d"
+              }
+            ],
+            "superseded": false
+          }
+        },
+        "step-05": {
+          "fictional": true,
+          "scope": "fiction-counter-b",
+          "visit_ref": "DESK-B21",
+          "visit_date": "2030-02-12",
+          "role": "incoming-nurse",
+          "principal": "fiction-counter-b:incoming-nurse",
+          "evidence_revision": 1,
+          "confirmed": true,
+          "payload": {
+            "bookmark": {
+              "classification": "fictional_private_bookmark",
+              "scope": "fiction-counter-b",
+              "visit_ref": "DESK-B21",
+              "visit_date": "2030-02-12",
+              "shift_id": "shift-b-incoming",
+              "shift_date": "2030-02-12",
+              "assignment_revision": 1,
+              "incoming_principal": "fiction-counter-b:incoming-nurse",
+              "amendment": {
+                "path": "fixtures/transfer-amendment-r1.json",
+                "sha256": "acf0d6c7b8bafe6276f9cb7a5b29fd694f2140d2c4c61318a10290b6b1926f7a"
+              },
+              "amendment_revision": 1
+            },
+            "amendment": {
+              "path": "fixtures/transfer-amendment-r1.json",
+              "sha256": "acf0d6c7b8bafe6276f9cb7a5b29fd694f2140d2c4c61318a10290b6b1926f7a"
+            },
+            "original_receipts": [
+              {
+                "path": "fixtures/transfer-desk-r1.json",
+                "sha256": "f2397e01851e901245c5edf42b9bb1c3c9cbafaf2cedf95476dc2cefaab3cfb3"
+              },
+              {
+                "path": "fixtures/transfer-batch-r1.json",
+                "sha256": "74810d6c63ecba2accd73639a939a45b677837b1227c2ed023a60b452838b47d"
+              }
+            ],
+            "explained_labels": [
+              {
+                "label": "counter-received",
+                "clock_value": "09:12"
+              },
+              {
+                "label": "archive-indexed",
+                "clock_value": "10:05"
+              }
+            ],
+            "handoff_ack_ref": "fiction-counter-b:handoff-r1",
+            "shift_id": "shift-b-incoming",
+            "shift_date": "2030-02-12",
+            "accepted_fixture": true
+          }
         }
       },
-      "expected_before_recovery": {
-        "blocked": [
-          "step-05"
-        ],
-        "retained": [
-          "step-01",
-          "step-02",
-          "step-03",
-          "step-04"
+      "observation": {
+        "classification": "fictional_closed_observation_window",
+        "closed": true,
+        "events": [
+          {
+            "sequence": 1,
+            "kind": "request-explanation-before-handoff",
+            "scope": "fiction-counter-b",
+            "visit_ref": "DESK-B21",
+            "visit_date": "2030-02-12",
+            "shift_id": "shift-b-incoming",
+            "shift_date": "2030-02-12",
+            "amendment_revision": 1,
+            "amendment": {
+              "path": "fixtures/transfer-amendment-r1.json",
+              "sha256": "acf0d6c7b8bafe6276f9cb7a5b29fd694f2140d2c4c61318a10290b6b1926f7a"
+            },
+            "recipient": "fiction-counter-b:incoming-nurse"
+          },
+          {
+            "sequence": 2,
+            "kind": "corrected-handoff-received",
+            "scope": "fiction-counter-b",
+            "visit_ref": "DESK-B21",
+            "visit_date": "2030-02-12",
+            "shift_id": "shift-b-incoming",
+            "shift_date": "2030-02-12",
+            "amendment_revision": 1,
+            "amendment": {
+              "path": "fixtures/transfer-amendment-r1.json",
+              "sha256": "acf0d6c7b8bafe6276f9cb7a5b29fd694f2140d2c4c61318a10290b6b1926f7a"
+            },
+            "recipient": "fiction-counter-b:incoming-nurse",
+            "receipt": "fiction-counter-b:handoff-r1"
+          },
+          {
+            "sequence": 3,
+            "kind": "request-second-explanation",
+            "scope": "fiction-counter-b",
+            "visit_ref": "DESK-B21",
+            "visit_date": "2030-02-12",
+            "shift_id": "shift-b-incoming",
+            "shift_date": "2030-02-12",
+            "amendment_revision": 1,
+            "amendment": {
+              "path": "fixtures/transfer-amendment-r1.json",
+              "sha256": "acf0d6c7b8bafe6276f9cb7a5b29fd694f2140d2c4c61318a10290b6b1926f7a"
+            },
+            "recipient": "fiction-counter-b:incoming-nurse"
+          },
+          {
+            "sequence": 4,
+            "kind": "request-second-explanation",
+            "scope": "fiction-counter-b",
+            "visit_ref": "DESK-B21",
+            "visit_date": "2030-02-12",
+            "shift_id": "shift-b-incoming",
+            "shift_date": "2030-02-12",
+            "amendment_revision": 1,
+            "amendment": {
+              "path": "fixtures/transfer-amendment-r1.json",
+              "sha256": "acf0d6c7b8bafe6276f9cb7a5b29fd694f2140d2c4c61318a10290b6b1926f7a"
+            },
+            "recipient": "fiction-counter-b:incoming-nurse"
+          },
+          {
+            "sequence": 5,
+            "kind": "observation-window-closed",
+            "scope": "fiction-counter-b",
+            "visit_ref": "DESK-B21",
+            "visit_date": "2030-02-12",
+            "shift_id": "shift-b-incoming",
+            "shift_date": "2030-02-12",
+            "amendment_revision": 1,
+            "amendment": {
+              "path": "fixtures/transfer-amendment-r1.json",
+              "sha256": "acf0d6c7b8bafe6276f9cb7a5b29fd694f2140d2c4c61318a10290b6b1926f7a"
+            },
+            "recipient": "fiction-counter-b:incoming-nurse"
+          }
         ]
       },
       "expected_after_recovery": {
@@ -265,85 +1039,561 @@
           "step-04",
           "step-05"
         ],
+        "labelled_times": [
+          {
+            "label": "counter-received",
+            "clock_value": "09:12"
+          },
+          {
+            "label": "archive-indexed",
+            "clock_value": "10:05"
+          }
+        ],
+        "shifts_requesting_second_explanation": 1,
         "native_effect": false
       },
-      "expected_negative_cases": [
-        "wrong_scope",
-        "missing_guard_evidence",
-        "missing_recovery",
-        "stale_version"
-      ]
+      "projection_policy": {
+        "scope": "fiction-counter-b",
+        "visit_ref": "DESK-B21",
+        "visit_date": "2030-02-12",
+        "shift_id": "shift-b-incoming",
+        "assignment_revision": 1,
+        "grants": [
+          {
+            "principal": "fiction-counter-b:registered-nurse",
+            "audience": "private-amendment",
+            "allowed": true
+          },
+          {
+            "principal": "fiction-counter-b:incoming-nurse",
+            "audience": "private-amendment",
+            "allowed": true
+          },
+          {
+            "principal": "fiction-counter-b:registration-clerk",
+            "audience": "desk-only",
+            "allowed": true
+          },
+          {
+            "principal": "fiction-counter-b:records-clerk",
+            "audience": "batch-only",
+            "allowed": true
+          },
+          {
+            "principal": "fiction-counter-b:shift-board-reader",
+            "audience": "shift-board",
+            "allowed": true
+          }
+        ],
+        "public_authorized": false
+      },
+      "private_exclusion_canaries": {
+        "clinical_note": "SYNTHETIC-EXCLUDED-MARKER-NOT-CLINICAL-DATA",
+        "private_visit_detail": "SYNTHETIC-EXCLUDED-MARKER-NOT-A-VISIT-DETAIL"
+      }
     },
     {
       "scenario": "correction",
-      "trigger": "A saved link opens an expired shift; reject the stale copy and request current administrative notes.",
-      "outcome": "Affected candidate remains held until the revised evidence is verified. Unaffected completed checkpoints are retained. Measure: blocked decisions before/after review and time to revised evidence; source: Count shifts that request a second explanation after receiving the corrected handoff.",
-      "evidence": {
+      "classification": "fictional_simulation",
+      "scope": "fiction-k81-c",
+      "visit_ref": "K81",
+      "visit_date": "2030-03-03",
+      "principals": {
+        "registered-nurse": "fiction-k81-c:registered-nurse",
+        "registration-clerk": "fiction-k81-c:registration-clerk",
+        "records-clerk": "fiction-k81-c:records-clerk",
+        "incoming-nurse": "fiction-k81-c:incoming-nurse",
+        "shift-board-reader": "fiction-k81-c:shift-board-reader"
+      },
+      "initial": {
+        "completed": [],
+        "original_entry_refs": [
+          "fiction-k81-c:entry-a",
+          "fiction-k81-c:entry-b"
+        ],
+        "observed_unlabelled_times": [
+          "06:50",
+          "07:10"
+        ],
+        "label_kinds": [
+          "arrival",
+          "upload"
+        ],
+        "native_effect": false,
+        "current_shift_id": "shift-c-incoming"
+      },
+      "trigger": "A distinct fictional organization uses the same visit label K81. Its 06:50 arrival receipt and initially reviewed 07:10 upload receipt were used in amendment revision 1. The records clerk withdraws the import receipt after discovering an incorrect receipt revision.",
+      "outcome": "The incoming nurse explains 06:50 arrival and corrected 07:22 upload; the earlier 07:10 receipt and amendment remain separate historical evidence. The fictional shift requests one second explanation.",
+      "evidence_before_interruption": {
         "step-01": {
-          "token": "FIXTURE-W021-correction-step-01",
-          "scope": "fiction-a",
-          "version": "fixture-v1",
-          "claim": "Candidate evidence: Review ticket linking both entries to K81",
-          "guard_reviewed": true,
-          "fictional": true
+          "fictional": true,
+          "scope": "fiction-k81-c",
+          "visit_ref": "K81",
+          "visit_date": "2030-03-03",
+          "role": "registered-nurse",
+          "principal": "fiction-k81-c:registered-nurse",
+          "evidence_revision": 1,
+          "confirmed": false,
+          "payload": {
+            "review_ticket_ref": "fiction-k81-c:ticket",
+            "flagged_entries": [
+              "fiction-k81-c:entry-a",
+              "fiction-k81-c:entry-b"
+            ],
+            "observed_unlabelled_times": [
+              "06:50",
+              "07:10"
+            ],
+            "no_provisional_time_passed": true
+          }
         },
         "step-02": {
-          "token": "FIXTURE-W021-correction-step-02",
-          "scope": "fiction-a",
-          "version": "fixture-v1",
-          "claim": "Candidate evidence: Desk receipt showing arrival at 7.40 am",
-          "guard_reviewed": true,
-          "fictional": true
+          "fictional": true,
+          "scope": "fiction-k81-c",
+          "visit_ref": "K81",
+          "visit_date": "2030-03-03",
+          "role": "registration-clerk",
+          "principal": "fiction-k81-c:registration-clerk",
+          "evidence_revision": 1,
+          "confirmed": false,
+          "payload": {
+            "receipt": {
+              "path": "fixtures/correction-desk-r1.json",
+              "sha256": "2134f1208de15f91300006ad2c94b3b74801ff7945907d1c23ceed4a698937bd"
+            },
+            "source_entry": "fiction-k81-c:entry-a",
+            "withdrawn": false
+          }
         },
         "step-03": {
-          "token": "FIXTURE-W021-correction-step-03",
-          "scope": "fiction-a",
-          "version": "fixture-v1",
-          "claim": "Candidate evidence: Batch receipt showing upload at 8.05 am",
-          "guard_reviewed": true,
-          "fictional": true
+          "fictional": true,
+          "scope": "fiction-k81-c",
+          "visit_ref": "K81",
+          "visit_date": "2030-03-03",
+          "role": "records-clerk",
+          "principal": "fiction-k81-c:records-clerk",
+          "evidence_revision": 1,
+          "confirmed": false,
+          "payload": {
+            "receipt": {
+              "path": "fixtures/correction-batch-r1.json",
+              "sha256": "434f367a15d69fb5cbf6b43b1a100a4916f291d644c75c939ed4558ded52a09f"
+            },
+            "source_entry": "fiction-k81-c:entry-b",
+            "withdrawn": false
+          }
         },
         "step-04": {
-          "token": "FIXTURE-W021-correction-step-04",
-          "scope": "fiction-a",
-          "version": "fixture-v1",
-          "claim": "Candidate evidence: Two labelled times with links to the original entries",
-          "guard_reviewed": true,
-          "fictional": true
-        },
-        "step-05": {
-          "token": "FIXTURE-W021-correction-step-05",
-          "scope": "fiction-a",
-          "version": "fixture-v1",
-          "claim": "Candidate evidence: Handoff acknowledgement citing the amendment and 7.40 am; explicit item and revision match required.",
-          "guard_reviewed": true,
-          "fictional": true
+          "fictional": true,
+          "scope": "fiction-k81-c",
+          "visit_ref": "K81",
+          "visit_date": "2030-03-03",
+          "role": "registered-nurse",
+          "principal": "fiction-k81-c:registered-nurse",
+          "evidence_revision": 1,
+          "confirmed": true,
+          "payload": {
+            "amendment": {
+              "path": "fixtures/correction-amendment-r1.json",
+              "sha256": "046d6a292f4fc40c1131ddd3eb7fc811a8c2d31907fa6815111afa3f835e5f6e"
+            },
+            "labelled_receipts": [
+              {
+                "path": "fixtures/correction-desk-r1.json",
+                "sha256": "2134f1208de15f91300006ad2c94b3b74801ff7945907d1c23ceed4a698937bd"
+              },
+              {
+                "path": "fixtures/correction-batch-r1.json",
+                "sha256": "434f367a15d69fb5cbf6b43b1a100a4916f291d644c75c939ed4558ded52a09f"
+              }
+            ],
+            "superseded": false
+          }
         }
       },
       "interruption": {
         "before": "step-05",
         "owner": "incoming-nurse",
-        "condition": "A saved link opens an expired shift; reject the stale copy and request current administrative notes.",
-        "recovery": "Do not use withdrawn or ambiguous material; preserve permitted history and seek a current, correctly scoped owner-review proposal. Source analogue: Open K81 from the current assignment and replace the outdated bookmark.",
-        "proof": "Fictional replacement evidence token, source version and review note; original evidence type: Bookmark verified for the current K81 handoff",
-        "recovery_evidence": {
-          "token": "FIXTURE-W021-correction-RECOVERY",
-          "scope": "fiction-a",
-          "version": "fixture-v2",
-          "claim": "Fictional replacement evidence token, source version and review note; original evidence type: Bookmark verified for the current K81 handoff",
-          "reviewed": true,
-          "fictional": true
-        }
-      },
-      "expected_before_recovery": {
-        "blocked": [
-          "step-05"
-        ],
-        "retained": [
+        "pattern": "M04",
+        "condition": "Before D05 the batch owner withdraws receipt revision 1 and the linked amended note becomes superseded. The current shift bookmark still points to that old amendment.",
+        "recovery": "Preserve the arrival receipt and prior note as history; block the withdrawn upload and dependent amendment/acknowledgment. Obtain the corrected upload receipt revision 2 (07:22), explicitly label and relink both originals in amendment revision 2, replace the stale bookmark, and acknowledge only the current amendment.",
+        "held_evidence": {
+          "step-01": {
+            "fictional": true,
+            "scope": "fiction-k81-c",
+            "visit_ref": "K81",
+            "visit_date": "2030-03-03",
+            "role": "registered-nurse",
+            "principal": "fiction-k81-c:registered-nurse",
+            "evidence_revision": 1,
+            "confirmed": false,
+            "payload": {
+              "review_ticket_ref": "fiction-k81-c:ticket",
+              "flagged_entries": [
+                "fiction-k81-c:entry-a",
+                "fiction-k81-c:entry-b"
+              ],
+              "observed_unlabelled_times": [
+                "06:50",
+                "07:10"
+              ],
+              "no_provisional_time_passed": true
+            }
+          },
+          "step-02": {
+            "fictional": true,
+            "scope": "fiction-k81-c",
+            "visit_ref": "K81",
+            "visit_date": "2030-03-03",
+            "role": "registration-clerk",
+            "principal": "fiction-k81-c:registration-clerk",
+            "evidence_revision": 1,
+            "confirmed": false,
+            "payload": {
+              "receipt": {
+                "path": "fixtures/correction-desk-r1.json",
+                "sha256": "2134f1208de15f91300006ad2c94b3b74801ff7945907d1c23ceed4a698937bd"
+              },
+              "source_entry": "fiction-k81-c:entry-a",
+              "withdrawn": false
+            }
+          },
+          "step-03": {
+            "fictional": true,
+            "scope": "fiction-k81-c",
+            "visit_ref": "K81",
+            "visit_date": "2030-03-03",
+            "role": "records-clerk",
+            "principal": "fiction-k81-c:records-clerk",
+            "evidence_revision": 1,
+            "confirmed": false,
+            "payload": {
+              "receipt": {
+                "path": "fixtures/correction-batch-r1.json",
+                "sha256": "434f367a15d69fb5cbf6b43b1a100a4916f291d644c75c939ed4558ded52a09f"
+              },
+              "source_entry": "fiction-k81-c:entry-b",
+              "withdrawn": true
+            }
+          },
+          "step-04": {
+            "fictional": true,
+            "scope": "fiction-k81-c",
+            "visit_ref": "K81",
+            "visit_date": "2030-03-03",
+            "role": "registered-nurse",
+            "principal": "fiction-k81-c:registered-nurse",
+            "evidence_revision": 1,
+            "confirmed": true,
+            "payload": {
+              "amendment": {
+                "path": "fixtures/correction-amendment-r1.json",
+                "sha256": "046d6a292f4fc40c1131ddd3eb7fc811a8c2d31907fa6815111afa3f835e5f6e"
+              },
+              "labelled_receipts": [
+                {
+                  "path": "fixtures/correction-desk-r1.json",
+                  "sha256": "2134f1208de15f91300006ad2c94b3b74801ff7945907d1c23ceed4a698937bd"
+                },
+                {
+                  "path": "fixtures/correction-batch-r1.json",
+                  "sha256": "434f367a15d69fb5cbf6b43b1a100a4916f291d644c75c939ed4558ded52a09f"
+                }
+              ],
+              "superseded": true
+            }
+          }
+        },
+        "observed_bookmark": {
+          "classification": "fictional_current_assignment",
+          "scope": "fiction-k81-c",
+          "visit_ref": "K81",
+          "visit_date": "2030-03-03",
+          "shift_id": "shift-c-incoming",
+          "shift_date": "2030-03-03",
+          "assignment_revision": 1,
+          "incoming_principal": "fiction-k81-c:incoming-nurse",
+          "amendment": {
+            "path": "fixtures/correction-amendment-r1.json",
+            "sha256": "046d6a292f4fc40c1131ddd3eb7fc811a8c2d31907fa6815111afa3f835e5f6e"
+          },
+          "amendment_revision": 1
+        },
+        "expected_historical": [
           "step-01",
           "step-02",
           "step-03",
           "step-04"
+        ],
+        "expected_current": [
+          "step-01",
+          "step-02"
+        ],
+        "expected_blocked": [
+          "step-03",
+          "step-04",
+          "step-05"
+        ]
+      },
+      "recovery": {
+        "current_assignment": {
+          "classification": "fictional_current_assignment",
+          "scope": "fiction-k81-c",
+          "visit_ref": "K81",
+          "visit_date": "2030-03-03",
+          "shift_id": "shift-c-incoming",
+          "shift_date": "2030-03-03",
+          "assignment_revision": 1,
+          "incoming_principal": "fiction-k81-c:incoming-nurse",
+          "amendment": {
+            "path": "fixtures/correction-amendment-r2.json",
+            "sha256": "68323b2c1ea98584d33c8c8ab7c3b52d489381721162177f200160f3bc27efdf"
+          },
+          "amendment_revision": 2
+        },
+        "replaced_bookmark": {
+          "classification": "fictional_private_bookmark",
+          "scope": "fiction-k81-c",
+          "visit_ref": "K81",
+          "visit_date": "2030-03-03",
+          "shift_id": "shift-c-incoming",
+          "shift_date": "2030-03-03",
+          "assignment_revision": 1,
+          "incoming_principal": "fiction-k81-c:incoming-nurse",
+          "amendment": {
+            "path": "fixtures/correction-amendment-r2.json",
+            "sha256": "68323b2c1ea98584d33c8c8ab7c3b52d489381721162177f200160f3bc27efdf"
+          },
+          "amendment_revision": 2
+        },
+        "verified_by": "fiction-k81-c:incoming-nurse",
+        "verified_fixture": true,
+        "previous_bookmark_superseded_fixture": true,
+        "previous": {
+          "classification": "fictional_current_assignment",
+          "scope": "fiction-k81-c",
+          "visit_ref": "K81",
+          "visit_date": "2030-03-03",
+          "shift_id": "shift-c-incoming",
+          "shift_date": "2030-03-03",
+          "assignment_revision": 1,
+          "incoming_principal": "fiction-k81-c:incoming-nurse",
+          "amendment": {
+            "path": "fixtures/correction-amendment-r1.json",
+            "sha256": "046d6a292f4fc40c1131ddd3eb7fc811a8c2d31907fa6815111afa3f835e5f6e"
+          },
+          "amendment_revision": 1
+        },
+        "batch_revision": 2,
+        "amendment_revision": 2
+      },
+      "evidence": {
+        "step-01": {
+          "fictional": true,
+          "scope": "fiction-k81-c",
+          "visit_ref": "K81",
+          "visit_date": "2030-03-03",
+          "role": "registered-nurse",
+          "principal": "fiction-k81-c:registered-nurse",
+          "evidence_revision": 1,
+          "confirmed": false,
+          "payload": {
+            "review_ticket_ref": "fiction-k81-c:ticket",
+            "flagged_entries": [
+              "fiction-k81-c:entry-a",
+              "fiction-k81-c:entry-b"
+            ],
+            "observed_unlabelled_times": [
+              "06:50",
+              "07:10"
+            ],
+            "no_provisional_time_passed": true
+          }
+        },
+        "step-02": {
+          "fictional": true,
+          "scope": "fiction-k81-c",
+          "visit_ref": "K81",
+          "visit_date": "2030-03-03",
+          "role": "registration-clerk",
+          "principal": "fiction-k81-c:registration-clerk",
+          "evidence_revision": 1,
+          "confirmed": false,
+          "payload": {
+            "receipt": {
+              "path": "fixtures/correction-desk-r1.json",
+              "sha256": "2134f1208de15f91300006ad2c94b3b74801ff7945907d1c23ceed4a698937bd"
+            },
+            "source_entry": "fiction-k81-c:entry-a",
+            "withdrawn": false
+          }
+        },
+        "step-03": {
+          "fictional": true,
+          "scope": "fiction-k81-c",
+          "visit_ref": "K81",
+          "visit_date": "2030-03-03",
+          "role": "records-clerk",
+          "principal": "fiction-k81-c:records-clerk",
+          "evidence_revision": 2,
+          "confirmed": false,
+          "payload": {
+            "receipt": {
+              "path": "fixtures/correction-batch-r2.json",
+              "sha256": "ab8dbf8ca64a34931bbefa53f7b9b4bebb91b83d9b224b8faab6f55ca5dad370"
+            },
+            "source_entry": "fiction-k81-c:entry-b",
+            "withdrawn": false
+          }
+        },
+        "step-04": {
+          "fictional": true,
+          "scope": "fiction-k81-c",
+          "visit_ref": "K81",
+          "visit_date": "2030-03-03",
+          "role": "registered-nurse",
+          "principal": "fiction-k81-c:registered-nurse",
+          "evidence_revision": 2,
+          "confirmed": true,
+          "payload": {
+            "amendment": {
+              "path": "fixtures/correction-amendment-r2.json",
+              "sha256": "68323b2c1ea98584d33c8c8ab7c3b52d489381721162177f200160f3bc27efdf"
+            },
+            "labelled_receipts": [
+              {
+                "path": "fixtures/correction-desk-r1.json",
+                "sha256": "2134f1208de15f91300006ad2c94b3b74801ff7945907d1c23ceed4a698937bd"
+              },
+              {
+                "path": "fixtures/correction-batch-r2.json",
+                "sha256": "ab8dbf8ca64a34931bbefa53f7b9b4bebb91b83d9b224b8faab6f55ca5dad370"
+              }
+            ],
+            "superseded": false
+          }
+        },
+        "step-05": {
+          "fictional": true,
+          "scope": "fiction-k81-c",
+          "visit_ref": "K81",
+          "visit_date": "2030-03-03",
+          "role": "incoming-nurse",
+          "principal": "fiction-k81-c:incoming-nurse",
+          "evidence_revision": 1,
+          "confirmed": true,
+          "payload": {
+            "bookmark": {
+              "classification": "fictional_private_bookmark",
+              "scope": "fiction-k81-c",
+              "visit_ref": "K81",
+              "visit_date": "2030-03-03",
+              "shift_id": "shift-c-incoming",
+              "shift_date": "2030-03-03",
+              "assignment_revision": 1,
+              "incoming_principal": "fiction-k81-c:incoming-nurse",
+              "amendment": {
+                "path": "fixtures/correction-amendment-r2.json",
+                "sha256": "68323b2c1ea98584d33c8c8ab7c3b52d489381721162177f200160f3bc27efdf"
+              },
+              "amendment_revision": 2
+            },
+            "amendment": {
+              "path": "fixtures/correction-amendment-r2.json",
+              "sha256": "68323b2c1ea98584d33c8c8ab7c3b52d489381721162177f200160f3bc27efdf"
+            },
+            "original_receipts": [
+              {
+                "path": "fixtures/correction-desk-r1.json",
+                "sha256": "2134f1208de15f91300006ad2c94b3b74801ff7945907d1c23ceed4a698937bd"
+              },
+              {
+                "path": "fixtures/correction-batch-r2.json",
+                "sha256": "ab8dbf8ca64a34931bbefa53f7b9b4bebb91b83d9b224b8faab6f55ca5dad370"
+              }
+            ],
+            "explained_labels": [
+              {
+                "label": "arrival",
+                "clock_value": "06:50"
+              },
+              {
+                "label": "upload",
+                "clock_value": "07:22"
+              }
+            ],
+            "handoff_ack_ref": "fiction-k81-c:handoff-r2",
+            "shift_id": "shift-c-incoming",
+            "shift_date": "2030-03-03",
+            "accepted_fixture": true
+          }
+        }
+      },
+      "observation": {
+        "classification": "fictional_closed_observation_window",
+        "closed": true,
+        "events": [
+          {
+            "sequence": 1,
+            "kind": "request-explanation-before-handoff",
+            "scope": "fiction-k81-c",
+            "visit_ref": "K81",
+            "visit_date": "2030-03-03",
+            "shift_id": "shift-c-incoming",
+            "shift_date": "2030-03-03",
+            "amendment_revision": 2,
+            "amendment": {
+              "path": "fixtures/correction-amendment-r2.json",
+              "sha256": "68323b2c1ea98584d33c8c8ab7c3b52d489381721162177f200160f3bc27efdf"
+            },
+            "recipient": "fiction-k81-c:incoming-nurse"
+          },
+          {
+            "sequence": 2,
+            "kind": "corrected-handoff-received",
+            "scope": "fiction-k81-c",
+            "visit_ref": "K81",
+            "visit_date": "2030-03-03",
+            "shift_id": "shift-c-incoming",
+            "shift_date": "2030-03-03",
+            "amendment_revision": 2,
+            "amendment": {
+              "path": "fixtures/correction-amendment-r2.json",
+              "sha256": "68323b2c1ea98584d33c8c8ab7c3b52d489381721162177f200160f3bc27efdf"
+            },
+            "recipient": "fiction-k81-c:incoming-nurse",
+            "receipt": "fiction-k81-c:handoff-r2"
+          },
+          {
+            "sequence": 3,
+            "kind": "request-second-explanation",
+            "scope": "fiction-k81-c",
+            "visit_ref": "K81",
+            "visit_date": "2030-03-03",
+            "shift_id": "shift-c-incoming",
+            "shift_date": "2030-03-03",
+            "amendment_revision": 2,
+            "amendment": {
+              "path": "fixtures/correction-amendment-r2.json",
+              "sha256": "68323b2c1ea98584d33c8c8ab7c3b52d489381721162177f200160f3bc27efdf"
+            },
+            "recipient": "fiction-k81-c:incoming-nurse"
+          },
+          {
+            "sequence": 5,
+            "kind": "observation-window-closed",
+            "scope": "fiction-k81-c",
+            "visit_ref": "K81",
+            "visit_date": "2030-03-03",
+            "shift_id": "shift-c-incoming",
+            "shift_date": "2030-03-03",
+            "amendment_revision": 2,
+            "amendment": {
+              "path": "fixtures/correction-amendment-r2.json",
+              "sha256": "68323b2c1ea98584d33c8c8ab7c3b52d489381721162177f200160f3bc27efdf"
+            },
+            "recipient": "fiction-k81-c:incoming-nurse"
+          }
         ]
       },
       "expected_after_recovery": {
@@ -354,14 +1604,58 @@
           "step-04",
           "step-05"
         ],
+        "labelled_times": [
+          {
+            "label": "arrival",
+            "clock_value": "06:50"
+          },
+          {
+            "label": "upload",
+            "clock_value": "07:22"
+          }
+        ],
+        "shifts_requesting_second_explanation": 1,
         "native_effect": false
       },
-      "expected_negative_cases": [
-        "wrong_scope",
-        "missing_guard_evidence",
-        "missing_recovery",
-        "stale_version"
-      ]
+      "projection_policy": {
+        "scope": "fiction-k81-c",
+        "visit_ref": "K81",
+        "visit_date": "2030-03-03",
+        "shift_id": "shift-c-incoming",
+        "assignment_revision": 1,
+        "grants": [
+          {
+            "principal": "fiction-k81-c:registered-nurse",
+            "audience": "private-amendment",
+            "allowed": true
+          },
+          {
+            "principal": "fiction-k81-c:incoming-nurse",
+            "audience": "private-amendment",
+            "allowed": true
+          },
+          {
+            "principal": "fiction-k81-c:registration-clerk",
+            "audience": "desk-only",
+            "allowed": true
+          },
+          {
+            "principal": "fiction-k81-c:records-clerk",
+            "audience": "batch-only",
+            "allowed": true
+          },
+          {
+            "principal": "fiction-k81-c:shift-board-reader",
+            "audience": "shift-board",
+            "allowed": true
+          }
+        ],
+        "public_authorized": false
+      },
+      "private_exclusion_canaries": {
+        "clinical_note": "SYNTHETIC-EXCLUDED-MARKER-NOT-CLINICAL-DATA",
+        "private_visit_detail": "SYNTHETIC-EXCLUDED-MARKER-NOT-A-VISIT-DETAIL"
+      }
     }
   ]
 }

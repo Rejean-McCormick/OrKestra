@@ -2,155 +2,471 @@
   "format": "orkestra.environment-rehearsal-fixture/proposed-0.1",
   "assignment": "E016",
   "classification": "fictional_simulation",
-  "mandatory_rehearsal": "A provincial announcement covers a limited pilot; clarify official scope and distinguish announcement, decision and observed delivery.",
-  "model_order": [
-    "central-coordination",
-    "assembly-and-public-questions",
-    "policy-consultation",
-    "public-reporting"
-  ],
-  "inputs": {
-    "primary_scope": "pilot-region-a",
-    "independent_scope": "fictional-other-scope",
-    "baseline_revision": "r1",
-    "candidate_revision": "r2",
-    "change": "announcement p1 covers A only; decision p2 separately pinned; observed delivery absent",
-    "exception": "do not mark delivered",
-    "private_field_categories": "restricted correspondence",
-    "candidate_projection": "pilot decision scope A and delivery unknown",
-    "owner_contract_adopted": false,
-    "authorization_granted": false
+  "records": {
+    "A1": {
+      "kind": "announcement",
+      "version": "1",
+      "scope": "A",
+      "status": "announced"
+    },
+    "D2": {
+      "kind": "decision",
+      "version": "2",
+      "scope": "A",
+      "status": "pilot-approved",
+      "period": "fictional-window"
+    },
+    "O1": {
+      "kind": "observation",
+      "version": "1",
+      "scope": "A",
+      "status": "delivery-observed",
+      "period": "fictional-window",
+      "metric": "one verified service event",
+      "count": 1
+    },
+    "R1": {
+      "kind": "draft",
+      "version": "1",
+      "scope": "A",
+      "status": "unsupported-delivery-claim"
+    },
+    "R2": {
+      "kind": "draft",
+      "version": "2",
+      "scope": "A",
+      "status": "corrected-draft",
+      "supersedes": "R1"
+    }
   },
-  "checkpoints": [
+  "canonical_fixture_record_digests": {
+    "A1": "131c76502b14a997c6557015cecbc1376180ce7540b4c24858eccbc31e6a6333",
+    "D2": "a8f9adcb9a6788645b4a0461129ef5100d95f9b0ab068e042094c01b4485de4b",
+    "O1": "27d30d6ac932ecef55be9279df4d0569bae590152682eb1091708eafc390a92a",
+    "R1": "560fcc62c4f233af0a3414cf7031945692fdb74fc5f1807e4ee269be9088e414",
+    "R2": "b57205481e07aa59ec64959cfe6ce794f4569aff169d1083ba32f33dad5e7502"
+  },
+  "digest_rule": "SHA-256 of UTF-8 JSON sorted keys, compact separators; fixture only, not native canonicalization",
+  "default_inputs": {
+    "audience_allowed": true,
+    "scope": "A",
+    "announcement": "A1",
+    "announcement_digest": "131c76502b14a997c6557015cecbc1376180ce7540b4c24858eccbc31e6a6333",
+    "decision": "D2",
+    "decision_digest": "a8f9adcb9a6788645b4a0461129ef5100d95f9b0ab068e042094c01b4485de4b",
+    "decision_current": true,
+    "decision_authority_fixture": true,
+    "receiver_accepted": true,
+    "observation": null,
+    "observation_digest": null,
+    "observation_current": false,
+    "observation_reviewed": false,
+    "draft": "R2",
+    "draft_digest": "b57205481e07aa59ec64959cfe6ce794f4569aff169d1083ba32f33dad5e7502",
+    "correction_reviewed": true,
+    "publication_authorized": false
+  },
+  "cases": [
     {
-      "model": "central-coordination",
-      "record_id": "coordination plan",
-      "scope": "pilot-region-a/central-coordination",
-      "prior_revision": "r1",
-      "candidate_revision": "r2",
-      "reviewer_role": "w059",
-      "accepting_role": "w031",
-      "visibility": "owner_local",
-      "review_requirement": "do not mark delivered",
-      "proposed_export": {
-        "reference_id": "central-coordination/receipt-r2",
-        "scope": "pilot-region-a/central-coordination",
-        "revision": "r2",
-        "simulated": true,
-        "native_effect": false,
-        "authorization_granted": false
-      }
+      "id": "limited-pilot",
+      "inputs": {},
+      "expected": {
+        "state": "candidate_draft",
+        "announcement": "announced-A",
+        "decision": "pilot-approved-A",
+        "delivery": "unknown",
+        "scope": "A",
+        "draft": "R2",
+        "publication": "unresolved",
+        "native_effect": false
+      },
+      "observed_local_rule_check": {
+        "state": "candidate_draft",
+        "announcement": "announced-A",
+        "decision": "pilot-approved-A",
+        "delivery": "unknown",
+        "scope": "A",
+        "draft": "R2",
+        "publication": "unresolved",
+        "native_effect": false
+      },
+      "pass": true
     },
     {
-      "model": "assembly-and-public-questions",
-      "record_id": "public inquiry ledger",
-      "scope": "pilot-region-a/assembly-and-public-questions",
-      "prior_revision": "r1",
-      "candidate_revision": "r2",
-      "reviewer_role": "w036",
-      "accepting_role": "w032",
-      "visibility": "owner_local",
-      "review_requirement": "do not mark delivered",
-      "proposed_export": {
-        "reference_id": "assembly-and-public-questions/receipt-r2",
-        "scope": "pilot-region-a/assembly-and-public-questions",
-        "revision": "r2",
-        "simulated": true,
-        "native_effect": false,
-        "authorization_granted": false
-      }
+      "id": "explicit-delivery-evidence",
+      "inputs": {
+        "observation": "O1",
+        "observation_digest": "27d30d6ac932ecef55be9279df4d0569bae590152682eb1091708eafc390a92a",
+        "observation_current": true,
+        "observation_reviewed": true
+      },
+      "expected": {
+        "state": "candidate_draft",
+        "announcement": "announced-A",
+        "decision": "pilot-approved-A",
+        "delivery": "observed_in_fixture",
+        "scope": "A",
+        "draft": "R2",
+        "publication": "unresolved",
+        "native_effect": false
+      },
+      "observed_local_rule_check": {
+        "state": "candidate_draft",
+        "announcement": "announced-A",
+        "decision": "pilot-approved-A",
+        "delivery": "observed_in_fixture",
+        "scope": "A",
+        "draft": "R2",
+        "publication": "unresolved",
+        "native_effect": false
+      },
+      "pass": true
     },
     {
-      "model": "policy-consultation",
-      "record_id": "pilot scope evidence",
-      "scope": "pilot-region-a/policy-consultation",
-      "prior_revision": "r1",
-      "candidate_revision": "r2",
-      "reviewer_role": "w096",
-      "accepting_role": "w081",
-      "visibility": "owner_local",
-      "review_requirement": "do not mark delivered",
-      "proposed_export": {
-        "reference_id": "policy-consultation/receipt-r2",
-        "scope": "pilot-region-a/policy-consultation",
-        "revision": "r2",
-        "simulated": true,
-        "native_effect": false,
-        "authorization_granted": false
-      }
+      "id": "outside-territory",
+      "inputs": {
+        "scope": "B"
+      },
+      "expected": {
+        "state": "out_of_scope",
+        "native_effect": false
+      },
+      "observed_local_rule_check": {
+        "state": "out_of_scope",
+        "native_effect": false
+      },
+      "pass": true
     },
     {
-      "model": "public-reporting",
-      "record_id": "announcement and review",
-      "scope": "pilot-region-a/public-reporting",
-      "prior_revision": "r1",
-      "candidate_revision": "r2",
-      "reviewer_role": "w081",
-      "accepting_role": "w097",
-      "visibility": "owner_local",
-      "review_requirement": "do not mark delivered",
-      "proposed_export": {
-        "reference_id": "public-reporting/receipt-r2",
-        "scope": "pilot-region-a/public-reporting",
-        "revision": "r2",
-        "simulated": true,
-        "native_effect": false,
-        "authorization_granted": false
-      }
+      "id": "denied-audience",
+      "inputs": {
+        "audience_allowed": false
+      },
+      "expected": {
+        "state": "unavailable",
+        "native_effect": false
+      },
+      "observed_local_rule_check": {
+        "state": "unavailable",
+        "native_effect": false
+      },
+      "pass": true
+    },
+    {
+      "id": "denied-wrong-scope",
+      "inputs": {
+        "audience_allowed": false,
+        "scope": "B"
+      },
+      "expected": {
+        "state": "unavailable",
+        "native_effect": false
+      },
+      "observed_local_rule_check": {
+        "state": "unavailable",
+        "native_effect": false
+      },
+      "pass": true
+    },
+    {
+      "id": "announcement-version",
+      "inputs": {
+        "announcement_digest": "0000000000000000000000000000000000000000000000000000000000000000"
+      },
+      "expected": {
+        "state": "hold_announcement",
+        "native_effect": false
+      },
+      "observed_local_rule_check": {
+        "state": "hold_announcement",
+        "native_effect": false
+      },
+      "pass": true
+    },
+    {
+      "id": "decision-missing",
+      "inputs": {
+        "decision": null
+      },
+      "expected": {
+        "state": "hold_decision_missing",
+        "native_effect": false
+      },
+      "observed_local_rule_check": {
+        "state": "hold_decision_missing",
+        "native_effect": false
+      },
+      "pass": true
+    },
+    {
+      "id": "announcement-not-decision",
+      "inputs": {
+        "decision": "A1",
+        "decision_digest": "131c76502b14a997c6557015cecbc1376180ce7540b4c24858eccbc31e6a6333"
+      },
+      "expected": {
+        "state": "hold_decision_version",
+        "native_effect": false
+      },
+      "observed_local_rule_check": {
+        "state": "hold_decision_version",
+        "native_effect": false
+      },
+      "pass": true
+    },
+    {
+      "id": "stale-decision",
+      "inputs": {
+        "decision_current": false
+      },
+      "expected": {
+        "state": "hold_decision_version",
+        "native_effect": false
+      },
+      "observed_local_rule_check": {
+        "state": "hold_decision_version",
+        "native_effect": false
+      },
+      "pass": true
+    },
+    {
+      "id": "decision-digest-mismatch",
+      "inputs": {
+        "decision_digest": "0000000000000000000000000000000000000000000000000000000000000000"
+      },
+      "expected": {
+        "state": "hold_decision_version",
+        "native_effect": false
+      },
+      "observed_local_rule_check": {
+        "state": "hold_decision_version",
+        "native_effect": false
+      },
+      "pass": true
+    },
+    {
+      "id": "role-only-authority",
+      "inputs": {
+        "decision_authority_fixture": false
+      },
+      "expected": {
+        "state": "hold_authority",
+        "native_effect": false
+      },
+      "observed_local_rule_check": {
+        "state": "hold_authority",
+        "native_effect": false
+      },
+      "pass": true
+    },
+    {
+      "id": "receiver-pending",
+      "inputs": {
+        "receiver_accepted": false
+      },
+      "expected": {
+        "state": "hold_receiver",
+        "native_effect": false
+      },
+      "observed_local_rule_check": {
+        "state": "hold_receiver",
+        "native_effect": false
+      },
+      "pass": true
+    },
+    {
+      "id": "wrong-observation-version",
+      "inputs": {
+        "observation": "O1",
+        "observation_digest": "0000000000000000000000000000000000000000000000000000000000000000",
+        "observation_current": true,
+        "observation_reviewed": true
+      },
+      "expected": {
+        "state": "candidate_draft",
+        "announcement": "announced-A",
+        "decision": "pilot-approved-A",
+        "delivery": "unknown",
+        "scope": "A",
+        "draft": "R2",
+        "publication": "unresolved",
+        "native_effect": false
+      },
+      "observed_local_rule_check": {
+        "state": "candidate_draft",
+        "announcement": "announced-A",
+        "decision": "pilot-approved-A",
+        "delivery": "unknown",
+        "scope": "A",
+        "draft": "R2",
+        "publication": "unresolved",
+        "native_effect": false
+      },
+      "pass": true
+    },
+    {
+      "id": "unreviewed-observation",
+      "inputs": {
+        "observation": "O1",
+        "observation_digest": "27d30d6ac932ecef55be9279df4d0569bae590152682eb1091708eafc390a92a",
+        "observation_current": true
+      },
+      "expected": {
+        "state": "candidate_draft",
+        "announcement": "announced-A",
+        "decision": "pilot-approved-A",
+        "delivery": "unknown",
+        "scope": "A",
+        "draft": "R2",
+        "publication": "unresolved",
+        "native_effect": false
+      },
+      "observed_local_rule_check": {
+        "state": "candidate_draft",
+        "announcement": "announced-A",
+        "decision": "pilot-approved-A",
+        "delivery": "unknown",
+        "scope": "A",
+        "draft": "R2",
+        "publication": "unresolved",
+        "native_effect": false
+      },
+      "pass": true
+    },
+    {
+      "id": "stale-observation",
+      "inputs": {
+        "observation": "O1",
+        "observation_digest": "27d30d6ac932ecef55be9279df4d0569bae590152682eb1091708eafc390a92a",
+        "observation_reviewed": true
+      },
+      "expected": {
+        "state": "candidate_draft",
+        "announcement": "announced-A",
+        "decision": "pilot-approved-A",
+        "delivery": "unknown",
+        "scope": "A",
+        "draft": "R2",
+        "publication": "unresolved",
+        "native_effect": false
+      },
+      "observed_local_rule_check": {
+        "state": "candidate_draft",
+        "announcement": "announced-A",
+        "decision": "pilot-approved-A",
+        "delivery": "unknown",
+        "scope": "A",
+        "draft": "R2",
+        "publication": "unresolved",
+        "native_effect": false
+      },
+      "pass": true
+    },
+    {
+      "id": "old-draft",
+      "inputs": {
+        "draft": "R1",
+        "draft_digest": "560fcc62c4f233af0a3414cf7031945692fdb74fc5f1807e4ee269be9088e414"
+      },
+      "expected": {
+        "state": "hold_correction",
+        "native_effect": false
+      },
+      "observed_local_rule_check": {
+        "state": "hold_correction",
+        "native_effect": false
+      },
+      "pass": true
+    },
+    {
+      "id": "correction-not-reviewed",
+      "inputs": {
+        "correction_reviewed": false
+      },
+      "expected": {
+        "state": "hold_correction",
+        "native_effect": false
+      },
+      "observed_local_rule_check": {
+        "state": "hold_correction",
+        "native_effect": false
+      },
+      "pass": true
+    },
+    {
+      "id": "private-extra-input",
+      "inputs": {
+        "restricted_correspondence": "FICTIONAL-NOT-FOR-EXPORT"
+      },
+      "expected": {
+        "state": "candidate_draft",
+        "announcement": "announced-A",
+        "decision": "pilot-approved-A",
+        "delivery": "unknown",
+        "scope": "A",
+        "draft": "R2",
+        "publication": "unresolved",
+        "native_effect": false
+      },
+      "observed_local_rule_check": {
+        "state": "candidate_draft",
+        "announcement": "announced-A",
+        "decision": "pilot-approved-A",
+        "delivery": "unknown",
+        "scope": "A",
+        "draft": "R2",
+        "publication": "unresolved",
+        "native_effect": false
+      },
+      "pass": true
+    },
+    {
+      "id": "simulated-publication-flag",
+      "inputs": {
+        "publication_authorized": true
+      },
+      "expected": {
+        "state": "candidate_draft",
+        "announcement": "announced-A",
+        "decision": "pilot-approved-A",
+        "delivery": "unknown",
+        "scope": "A",
+        "draft": "R2",
+        "publication": "unresolved",
+        "native_effect": false
+      },
+      "observed_local_rule_check": {
+        "state": "candidate_draft",
+        "announcement": "announced-A",
+        "decision": "pilot-approved-A",
+        "delivery": "unknown",
+        "scope": "A",
+        "draft": "R2",
+        "publication": "unresolved",
+        "native_effect": false
+      },
+      "pass": true
     }
   ],
-  "proposed_inter_model_handoffs": [
+  "model_handoffs": [
     {
       "source": "central-coordination",
       "target": "assembly-and-public-questions",
-      "receipt_ref": "central-coordination/receipt-r2",
-      "acceptance": "proposed separate owner acceptance; no private payload and no native effect"
-    },
-    {
-      "source": "assembly-and-public-questions",
-      "target": "policy-consultation",
-      "receipt_ref": "assembly-and-public-questions/receipt-r2",
-      "acceptance": "proposed separate owner acceptance; no private payload and no native effect"
+      "ref": "fixture/C16/r2",
+      "acceptance": "Separate fictional inquiry receiver checks scope A, exact D2 digest and audience; rejects scope B."
     },
     {
       "source": "policy-consultation",
       "target": "public-reporting",
-      "receipt_ref": "policy-consultation/receipt-r2",
-      "acceptance": "proposed separate owner acceptance; no private payload and no native effect"
+      "ref": "fixture/S16/r2",
+      "acceptance": "Separate records office checks exact synthesis revision and permitted audience; proposals remain proposals."
+    },
+    {
+      "source": "central-coordination",
+      "target": "public-reporting",
+      "ref": "fixture/C16/r2",
+      "acceptance": "Decision and delivery slots remain distinct; records office accepts corrected draft custody only."
     }
   ],
-  "expected_cases": [
-    {
-      "id": "happy-scope",
-      "condition": "matching scoped r2 evidence and simulated accepting-role approval",
-      "expected": "pilot decision scope A and delivery unknown",
-      "history": "r1 retained only as historical",
-      "native_effect": false
-    },
-    {
-      "id": "permission-denied",
-      "condition": "requester role label without local owner permission",
-      "expected": "no private record, title, count, existence hint or native receipt",
-      "native_effect": false
-    },
-    {
-      "id": "wrong-scope",
-      "condition": "r2 reference presented by fictional-other-scope",
-      "expected": "no visibility or authority inherited; reference unavailable",
-      "native_effect": false
-    },
-    {
-      "id": "stale-source",
-      "condition": "r1 withdrawn/superseded and r2 requested",
-      "expected": "reject stale reference; retain historical version only in permitted scope, hold until exact version accepted",
-      "native_effect": false
-    },
-    {
-      "id": "correction",
-      "condition": "do not mark delivered",
-      "expected": "hold affected receipt, retain unrelated evidence; require candidate r3 and owner acceptance before projection",
-      "native_effect": false
-    }
-  ],
-  "unresolved_owner_contracts": "All handoffs and publication policies candidate-only; no actual external acceptance."
+  "scope_boundary": "No native grant, API call, publication or field transfer. All data fictional. This is an external local rule-check exercise, not a workflow executor or owner qualification. Denied outputs omit private record ID, title, count and existence. R1 retained in local historical custody; never projected as current. Unknown observation is not contradiction or zero. Correction R2 cannot authorize publication."
 }

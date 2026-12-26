@@ -1,87 +1,90 @@
 # E028 — International institutions and common-reference commons
 
-Federated publication commons and public research stewardship across independent organizations, including alternative corpora. Local fictional composition base, not deployed software or a statement of institutional authority.
+**Review candidate 0.1.0.** Federated publication-reference coordination, source stewardship, permitted knowledge consultation and review/appeal across independently governed organizations. UNESCO is an illustrative source of published recommendations and a pinned simulation seed, not a participant, partner, employer, governance delegate, endorsement or truth authority of this candidate. No installed World or native operation.
 
-## Scope and reuse
-Primary work scope: commons-demo-a. Each model is a distinct data/work boundary within a candidate assembly; participating roles have proposed responsibilities only, subject to local owner permission checks. A second organization/territory uses a separate scope even when selecting the same recipe. Role IDs are never grants. Existing apps own their source records and lifecycle; OrKestra owns recipe metadata, design plans and references.
+## Model, role and ownership map
 
-| Model ID | Dossier/work record | Role analogies | Proposed owner | Local scope |
-|---|---|---|---|---|
-| commons-coordination | commons candidate agreement | W087, W088 | kristal-framework.semantic-contract | commons-demo-a/commons-coordination |
-| source-stewardship | source provenance tree | W081, W082 | kristal-manager.federation-registry | commons-demo-a/source-stewardship |
-| knowledge-access | permitted corpus view | W083, W030 | kristal-manager.federation-registry | commons-demo-a/knowledge-access |
-| review-and-appeal | appeal log | W097, W088 | kristal-framework.semantic-contract | commons-demo-a/review-and-appeal |
+| Model | Roles (source W analogies) | Work authority and boundary | Dossiers |
+|---|---|---|---|
+| commons-coordination | Librarian W087; researcher W088 | Each institution's own coordinator reviews candidate reference scope and acceptance criteria. Independent publishers retain their records. Curator presentation choice is not empirical authority. | commons-agreement; open-science-candidate |
+| source-stewardship | Journalist W081; news editor W082 | Publisher-local source, version/correction and fork provenance; independently authored sources remain immutable. No canon copy, interference with other institution's records or implied publication. | fork-ledger; documentary-heritage-candidate |
+| knowledge-access | Reader and witness W083; interpreter W030 | Reader consults separately permitted exact versions; translator proposes audience adaptation, not authority or semantic identity. Actual source owners enforce rights and local grants. | permitted-view; multilingual-access-candidate |
+| review-and-appeal | Records officer W097; researcher W088 | Appeal/correction and independent validation evidence, opinion history and source diversity. Preserve original claims and uncertainty, not institutional governance or a truth vote. | appeal-history |
+
+Four fictional dossier seeds and three public-source candidates span governance, provenance, research reproducibility, preservation, access, language and appeal. In actual adaptation verify institutional mandates, publisher/custody authority, source status, exact release identifiers, roles, memberships, access policies, retention, language variants, license, oversight and appeals. W labels are design analogies, never application grants. The source stewards, local curators, participating institutions, translators and review body can be independently authorized and must not share private work records. Additional custodian, language reviewer or independent appeal reviewer may be needed depending on local policy; no specific real departmental mandate or role ID invented.
+
+## Role and source-to-local pattern map
+
+All seven W records verified against the source bytes; local scenarios are adapted work capabilities and not the original exact native decisions. Source actors who differ from local modeled roles are named as analogies, with independent local owner review required.
+
+| Workflow | Native source route / selected patterns | Local application and boundary |
+|---|---|---|
+| W087 Librarian — How many repairs can we book? | D01/M08 define criteria; D03/M26 volunteer lead acceptance; D05/M32 validate constraints; D06/M48 publish checked slot | commons criteria/accept, interpreting capacity/accepted reference limits only; no volunteer authority or native publication |
+| W088 Researcher — Can another lab count the edges? | D01/M16 baseline version; D02/M22 document; D04/M09 bundle evidence and credits; D05/M57 independent researcher evaluation; D06/M48 reviewed edition | commons pin-sources/propose; review compare/decision, credit separate sources; independent peer identity and approval unresolved |
+| W081 Journalist — How many people came to the festival? | D01/M04 identify case; D04/M23 match units; D05/M33 second review; exception M38 verify source | source intake/evidence/review; editor remains independent, no actual publication or fabricated source count |
+| W082 News editor — The ferry date in yesterday’s inbox | D01/M38 dated source verification; D02/M42 web producer correction; D04/M35 approve step; exception M51 withdrawal | source fork-note/correct; local editor performs fixture correction proposal only, no newsroom mandate or owner publication |
+| W083 Reader and witness — The bench that never moved | D01/M40 report anomaly; D02/M14 restrict visibility; D06/M54 verify outcome; D04/M42 local reporter correction | access flag/scope-check/verify; no witness identity exposed, local reporter/editor role not inferred |
+| W030 Interpreter — The voice still says East | D01/M40 anomaly; D02/M38 travel coordinator version check; D04/M24 audience adaptation; D05/M33 language reviewer; D06/M37 offline result | access source-check/adapt; local interpreter may propose but not certify translation, actual reviewer and permissions unresolved |
+| W097 Records officer — Two files called final | D01/M09 assemble distinct originals; D03/M14 archive administrator visibility check; D04/M58 preservation; exception M51 obsolete sharing link | review case/visibility/archive/hold; separate archive owner and reader consent, no actual permission mandate |
+
+M33 second review and all other local pattern refs verified in frozen patterns.json. The three pinned Worlds/Universe are design analogies: UNESCO simulation Universe v1.5.0, commons World hub concerned with provenance/discovery and no shared business schema, and humanity-society World simulation on inclusion and ethics. Kontexte notice-ambigue frame is a verified reference for ambiguous wording; no native institutional mission adoption. Candidate later reuse R030, R081, R082, R083, R087, R088, R097 after I001 and reviewed exact pack pins only; no imported sibling code or assumed qualification.
 
 ## Recipes
-- Lean starter: commons-coordination + source-stewardship; default commons-coordination, bounded entry and review.
-- Full environment: commons-coordination + source-stewardship + knowledge-access + review-and-appeal; default commons-coordination; typed references carry proposed scoped version references, not data.
-- Variant: independent organization/territory B uses the lean recipe; configure actual mandates, scope, language and owner policy separately. Assembly fixture selects A/full and B/lean. The French parameter is a locale request, not a translated dataset.
 
-## End-to-end fictional scenario
-Competing sources and a fork are preserved with traceable history; curator preference is separate from empirical truth; no real partnerships assumed.
+| Recipe | Local models / default | Reference edges |
+|---|---|---|
+| lean-starter | commons-coordination default; source-stewardship | Source stewardship refers to reviewed intake receipt, no underlying record access. No reader or appeals model selected; actual reader/appeal permission unresolved. |
+| full-environment | all four, commons-coordination default | Source refers to coordination; access refers to source; review refers to access and source. Exact candidate publication receipts only, no direct private source access. |
 
-Entry: candidate revision r2 in commons-demo-a with r1 historical baseline. Input: fork F2 from source A1; separate source B1 retained; preference changes.
-Each model scopes its relevant artifact, records evidence and checks source identity in parallel, reviews evidence and acknowledges exact scoped revision. The next owner may consume at most a proposed candidate receipt, not private data. Expected candidate projection after scope/version match and explicit simulated review: **two source lineages and fork history under permitted scope**.
-Measure: one accepted or held receipt per affected model, zero unaccepted native effects, no restricted field in any proposed cross-context handoff. Scope and revision explicit.
+Parameters organization, territory and language. Two independent organizations in assembly-request.json: full fictional research commons A and an unrelated lean organization B requesting French locale. A different community archive may adapt B's lean design with its own identity/membership, version and permission policy; neither source bytes nor grants travel by recipe reuse. A locale choice is not source translation or semantic adjudication. A true cross-Universe read needs a separately authorized owner publication reference resolved under the recipient's policy, never a native cross-Universe edge. No relationship is asserted between UNESCO and either fictional organization.
 
-Exception: withdrawn publication hidden; no truth verdict. Affected review stays held until independently reviewed correction; unrelated evidence unchanged and history retained. Private owner-local: private curator identity. No publication or transfer authorized. The rehearsal fixture specifies receipt references and expected positive/negative cases, not an executed native replay.
+## Work checkpoints and measured fictional evidence
 
-## Role and pattern mapping
-Native source IDs are consulted as analogies. Local scenarios use M03 scope, M38 source verification, M22 documentation, M33 second review and M26 acknowledgement. These are fresh local design scenarios, not verbatim native workflow runs.
+The concrete rehearsal.json, four view fixtures, two comparison fixtures and REPLAY.md provide exact input and reproduction. For each scope, entry/exit and holds are defined in the pack scenario DAG.
 
-| Model | Source role | Source locator | Observed native decision/pattern IDs | Mapping |
-|---|---|---|---|---|
-| commons-coordination | W087 — Librarian | data/roles/W087.json | D01:M08, D02:M10, D03:M26, D04:M30, D05:M32, D06:M48 | analogy only |
-| commons-coordination | W088 — Researcher | data/roles/W088.json | D01:M16, D02:M22, D03:M17, D04:M09, D05:M57, D06:M48 | analogy only |
-| source-stewardship | W081 — Journalist | data/roles/W081.json | D01:M04, D02:M22, D03:M17, D04:M23, D05:M33, D06:M48 | analogy only |
-| source-stewardship | W082 — News editor | data/roles/W082.json | D01:M38, D02:M42, D03:M18, D04:M35, D05:M48, D06:M47, D07:M54 | analogy only |
-| knowledge-access | W083 — Reader and witness | data/roles/W083.json | D01:M40, D02:M14, D03:M38, D04:M42, D05:M52, D06:M54 | analogy only |
-| knowledge-access | W030 — Interpreter | data/roles/W030.json | D01:M40, D02:M38, D03:M01, D04:M24, D05:M33, D06:M37 | analogy only |
-| review-and-appeal | W097 — Records officer | data/roles/W097.json | D01:M09, D02:M38, D03:M14, D04:M58, D05:M49, D06:M32 | analogy only |
-| review-and-appeal | W088 — Researcher | data/roles/W088.json | D01:M16, D02:M22, D03:M17, D04:M09, D05:M57, D06:M48 | analogy only |
+1. Commons accepts exact fictional A1 and B1 references, independently authored in two fictional publisher universes. Wrong scope, stale release or ambiguous label is held; curator preference P1 is an opinion.
+2. Stewardship retains A1 (14 sample items) and B1 (12) with separate provenance. Fork F2 references A1's exact origin/digest; F3 successor retains parent A1 and exact prior F2. Withdrawn F2 remains in bounded owner-local history, not ordinary reader projection. The corrected fork does not resolve A/B factual divergence.
+3. Audience reads only authorized exact versions through the baseline local fixture projection. Before: A1/B1/F2/P1; after: A1/B1/F3/P2. Other fictional reader sees only B1 with its own grant. Stale/denied fixture sees zero items and no denied counts or metadata. No witness identity or raw private note in comparison.
+4. Appeal records P1 -> P2 presentation preference separate from empirical observations. Both comparisons keep A1/B1 candidate_factual_conflict, truth_verdict null, review_required true. Neither equal value of A1/F2 before nor B1/F3 after settles truth. Measured local check: six immutable history records, two independent source origins, one fork lineage, two preference revisions, four allowed items before and after, zero denied items exposed. These are actual synthetic fixture counts, not research findings.
 
-World/dossier references: universe:unesco, world:unesco/unesco-commons, world:unesco/unesco-humanity-society. Kontexte frames and source Worlds are candidate reuse, not installed dependencies. Role labs R030, R081, R082, R083, R087, R088, R097 may be considered after I001, never assumed now.
+The underlying core is a read-only preview/comparison simulation; it does not establish a true federation registry, native fork lifecycle, permission runtime, claim evaluation engine, public publication or partnership. REPLAY.md contains reviewable, manually run evidence assertions for fixture lineage and receipt checks using existing core operations; no executable payload or auto-discovery. Prior source, fork and preference hashes are local deterministic JSON fingerprints, not owner receipts, signatures or JCS. Unavailable source/receipt remains held, not false. Corrected successor requires separate source review, exact lineage, recipient acceptance and visibility; never replace the original bytes.
 
-## Binding matrix
-| Model | Binding | Need | Mode | Capability |
-|---|---|---|---|---|
-| commons-coordination | commons-coordination-patterns | required | reference | koa-workflow.role-rehearsal |
-| commons-coordination | commons-coordination-frames | optional | reference | kontexte.mission-frames |
-| commons-coordination | commons-coordination-owner | required | handoff_proposal | kristal-framework.semantic-contract |
-| commons-coordination | commons-coordination-optional | optional | handoff_proposal | kristal-manager.federation-registry |
-| source-stewardship | source-stewardship-patterns | required | reference | koa-workflow.role-rehearsal |
-| source-stewardship | source-stewardship-frames | optional | reference | kontexte.mission-frames |
-| source-stewardship | source-stewardship-owner | optional | handoff_proposal | kristal-manager.federation-registry |
-| knowledge-access | knowledge-access-patterns | required | reference | koa-workflow.role-rehearsal |
-| knowledge-access | knowledge-access-frames | optional | reference | kontexte.mission-frames |
-| knowledge-access | knowledge-access-owner | optional | handoff_proposal | kristal-manager.federation-registry |
-| review-and-appeal | review-and-appeal-patterns | required | reference | koa-workflow.role-rehearsal |
-| review-and-appeal | review-and-appeal-frames | optional | reference | kontexte.mission-frames |
-| review-and-appeal | review-and-appeal-owner | optional | handoff_proposal | kristal-framework.semantic-contract |
+## Documentary public-source candidates
 
-All owner handoff proposals unresolved; no endpoint, actual data access, adopted contract or native receipt inferred. Proposed receipt fields are owner identity, scoped immutable revision, operation, separate consent/policy decision, correlation. Native contract must be owner-qualified.
+Retrieved and reviewed as reference candidates on **2026-12-23**, pending applicability and rights review. The following official URLs were inspected using web search and page retrieval. The instrument's adoption date is recorded as published_on in the pack (the webpage posting date is not established); effective date for a specific jurisdiction is not established. The instruments are recommendations; no claim of current national implementation, applicability as law or actual participant relationship. Only reference URLs, titles and short original review questions included; no reused bodies of text, license claim or actual corpus import. Review date 2026-12-23 is candidate review, not owner acceptance.
 
-| Capability | Evidence pointer | SHA-256 | Boundary |
+| Dossier / issuer | Adoption date | Official reference | Status, applicability and gap |
 |---|---|---|---|
-| koa-workflow.role-rehearsal | kOA-Workflow_Code_snapshot.zip / docs/roles.md | d9202a2399cee3ee74df639880ccfba90d6239adf88bff2cb89463c8dce5f1d6 | Native decision/pattern IDs; do not recreate Workflow Studio. |
-| kontexte.mission-frames | Kontexte_Code_snapshot.zip / docs/banque-worlds/INDEX_TRAMES_EXISTANTES.md | 71cb9588dabbc226e8e08899d2cd74816e88ddfaa27e11eccc2d430de9966854 | Reference existing frames; no replacement mission bank. |
-| kontexte.mission-frames | Kontexte_Code_snapshot.zip / docs/ekole-orgo/03_FRAME_UNIVERSEL_ROLES_ET_MISSIONS.md | e0196cccf2d8c219afe11af1208be8a7ce87c8f1c5514d91b11c5e2a87624da9 | Reference existing frames; no replacement mission bank. |
-| kristal-framework.semantic-contract | Kristal-Framework_Code_snapshot.zip / docs/08_AUTHORITY_PROVENANCE_AND_TRUST.md | 3f39a7a8ad68b1a8ddc80060255d8e4f9f6fc13fe9b36c25e545b006aeaa10ce | v11 is draft; use exact adopted profile; no truth mutation. |
-| kristal-framework.semantic-contract | Kristal-Framework_Code_snapshot.zip / contracts/v11-compatibility-lock.json | 32acab1d998b75c591e3f047494ed053b408c7f29d2de3dc2e2a3ee12e02a1fe | v11 is draft; use exact adopted profile; no truth mutation. |
-| kristal-manager.federation-registry | Kristal-Manager_Code_snapshot.zip / docs/FEDERATION_CURRENT_R9.md | f3363ff691271fbaf2bfb96756359fe976af46cc439ad2e0ac2753ef04371636 | Private pinned federation; no canon copy; comparison is candidate. |
-| kristal-manager.federation-registry | Kristal-Manager_Code_snapshot.zip / docs/SEMANTIC_RECONCILIATION_V515.md | c4f9fefb12fce6636f3f010f263f76558d2705f0553ac4dd54082e27ff3117f0 | Private pinned federation; no canon copy; comparison is candidate. |
-| dik.lexical-alignment | diK_Code_snapshot.zip / docs/decisions/ADR-DIK-FEDERATION-06-conciliation-v515.md | 3e7881f09ef53208b66b5fc0dd1ac59997699476262381bf3ae2c3ee77a1d90e | Namespace/identity and source evidence; no auto exact match or merge. |
-| konstellation.native-knowledge-view | Konstellation_Code_snapshot.zip / docs/CURRENT_NATIVE_ML6.md | cbb2f8ee29ffccb8743c4514a04db28206c88fdf5bdbeb0602f7abd7a3020eeb | Private native ML6 reader; do not infer graph from unsupported artifacts. |
-| kristal-integration-pack.native-read-adapter | Kristal-Integration-Pack_Code_snapshot.zip / README.md | a4a7a6d62e7dcec3c16ecd856626b681cea5627fd8e36676b9aaf2fbb31de0f3 | Private derived projection; not new canon. |
-| encyklopedia.encyclopedic-read | EncyKlopedia_Code_snapshot.zip / AGENTS.md | e36ed43744e044e9d13d1460d947b097df6d6d6cd69768c9d25865567ef9b77c | Read only admitted material; do not rebuild source indexes or claim truth authority. |
-| konnaxion.civic-context | Konnaxion_Code_snapshot.zip / README.md | a0638151b1ae8073e6ebccc16b0edad2e3eeb94b1255e961b4d62587423b966a | No finalized civic decision or native state write. |
+| open-science-candidate — UNESCO General Conference | 2021-11-23 | [Recommendation on Open Science](https://www.unesco.org/en/legal-affairs/recommendation-open-science?hub=66535) | Published recommendation; candidate research reproducibility and transparency principles; verify institutional policy and reuse rights. No effective local date inferred. |
+| documentary-heritage-candidate — UNESCO General Conference | 2015-11-17 | [Recommendation concerning the preservation of, and access to, documentary heritage including in digital form](https://www.unesco.org/en/legal-affairs/recommendation-concerning-preservation-and-access-documentary-heritage-including-digital-form) | Published recommendation; candidate preservation/access and rights review; verify retention, local authority and rights. No effective local date inferred. |
+| multilingual-access-candidate — UNESCO General Conference | 2003-10-15 | [Recommendation concerning the Promotion and Use of Multilingualism and Universal Access to Cyberspace](https://www.unesco.org/en/legal-affairs/recommendation-concerning-promotion-and-use-multilingualism-and-universal-access-cyberspace?hub=370) | Published recommendation; candidate language diversity and access review; verify applicable rights and local implementation. No effective local date inferred. |
 
-## Provenance and rights
-Fictional inputs and receipt expectations. Source hashes verify identity, not rights or current factual accuracy. Actual mandates, responsible office, policy, data definitions, source freshness/issuer, retention and access require context-specific owner review. No current primary-source candidate added.
+Primary-source follow-up: confirm current official instrument text/version and amendments; inspect applicability in the chosen institution/jurisdiction, authority and effective date; verify license/attribution and permissible excerpts, translation rights and legacy editions, then pin source bytes via qualified custody and record reviewed date/receipt. No operational current policy statement or present partnership inferred from historical recommendations.
 
-## Reproduction
-From repository root:
-    python -m orkestra preview library/packs/env-international-commons/0.1.0/composition-request.json
-    python -m orkestra assembly library/packs/env-international-commons/0.1.0/assembly-request.json
+## Owner capabilities and proposed interoperability
 
-Inspect no native effect, no native import, independently scoped plans and both required and optional unresolved owner paths. Review.md describes results and limits.
+| Model | Capability | Need / mode | Binding prerequisites |
+|---|---|---|---|
+| commons-coordination | koa-workflow.role-rehearsal | required / reference | none |
+| commons-coordination | kristal-framework.semantic-contract | required / reference | commons-coordination-patterns |
+| source-stewardship | koa-workflow.role-rehearsal | required / reference | none |
+| source-stewardship | kristal-framework.semantic-contract | required / reference | source-stewardship-patterns |
+| knowledge-access | koa-workflow.role-rehearsal | required / reference | none |
+| knowledge-access | kristal-framework.semantic-contract | required / reference | knowledge-access-patterns |
+| review-and-appeal | koa-workflow.role-rehearsal | required / reference | none |
+| review-and-appeal | kristal-framework.semantic-contract | required / reference | review-and-appeal-patterns |
+| commons-coordination | kontexte.mission-frames | optional / reference | commons-coordination-patterns |
+| commons-coordination | kristal-manager.federation-registry | required / handoff_proposal | commons-coordination-authority |
+| commons-coordination | dik.lexical-alignment | optional / handoff_proposal | commons-coordination-authority |
+| source-stewardship | kristal-framework.semantic-contract | optional / handoff_proposal | source-stewardship-authority |
+| knowledge-access | konstellation.native-knowledge-view | required / handoff_proposal | knowledge-access-authority |
+| knowledge-access | kristal-integration-pack.native-read-adapter | optional / handoff_proposal | knowledge-access-authority, knowledge-access-native-view |
+| knowledge-access | encyklopedia.encyclopedic-read | optional / reference | knowledge-access-authority |
+| review-and-appeal | dik.lexical-alignment | optional / handoff_proposal | review-and-appeal-authority |
+| review-and-appeal | kristal-manager.federation-registry | optional / handoff_proposal | review-and-appeal-authority |
+
+Required federation route unresolved both contexts; full native knowledge view also unresolved. Optional lexical alignment, semantic validation, read adapter and comparison remain unresolved. EncyKlopedia design reference supports only admitted material and no index rebuilding. Konnaxion civic context is verified but omitted: no binding needed for factual comparison or independent publication coordination; no finalized civic decision. No unsupported graph generation, native canonical write or authority by translation.
+
+Least privilege: exact source owner and namespace, corpus version/release, artifact and digest, explicit scoped recipient authorization and expiry, supported contract/profile/digest, authorized operation and receipt verification, correlation/idempotency and unknown-effect policy. Grant and deny are source-local; no grants by labels/semantic similarity. Preserve separate source owners and parent lineage. Required/optional statuses in assembly are candidate statuses; no native access, permission, admission, qualification or effect. C0 retains architectural authority and all source publisher/adopting institutions retain their decisions.
+
+Reproduction commands and expected checks: REPLAY.md. Source pins, test evidence, limitations and digest changes: REVIEW.md and validation.json.

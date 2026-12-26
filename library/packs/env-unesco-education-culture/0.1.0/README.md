@@ -1,37 +1,44 @@
 # E026 — UNESCO-inspired education and culture
 
-International education collaboration, culture, access and multilingual source stewardship. Local fictional composition base, not deployed software or a statement of institutional authority.
+Fictional international collaboration design; not a UNESCO partnership, official guidance, or deployment. OrKestra owns recipes and proposed references only.
 
-## Scope and reuse
-Primary work scope: international-guidance-a. Each model is a distinct data/work boundary within a candidate assembly; participating roles have proposed responsibilities only, subject to local owner permission checks. A second organization/territory uses a separate scope even when selecting the same recipe. Role IDs are never grants. Existing apps own their source records and lifecycle; OrKestra owns recipe metadata, design plans and references.
+## Models, roles and local boundaries
 
-| Model ID | Dossier/work record | Role analogies | Proposed owner | Local scope |
-|---|---|---|---|---|
-| education-cooperation | education guidance | W015, W019 | ekole.learning-workspace | international-guidance-a/education-cooperation |
-| cultural-heritage | heritage evidence | W087, W088 | encyklopedia.encyclopedic-read | international-guidance-a/cultural-heritage |
-| learning-access | accessibility adaptation | W030, W018 | ekole.learning-workspace | international-guidance-a/learning-access |
-| translation-review | translation review | W081, W030 | semantik-architect.language-realization | international-guidance-a/translation-review |
+| Model | Local department / owner of records | Proposed roles | Local evidence |
+|---|---|---|---|
+| education-cooperation | Institution A education pilot; Ekole owns learning state | Teacher W015 compares delivery; professor W019 reviews evidence; principal W018 accepts pilot scope | Source v2 and pilot review, no student records |
+| cultural-heritage | Institution A library; source authority/community controls rights; Mediatheque custody if qualified | Librarian W087 preserves allowed pointers, researcher W088 checks provenance | Reference-only custody and attribution |
+| learning-access | Institution A access review; Ekole owns learning state | Interpreter W030 proposes adaptation, principal W018 checks and accepts with separate review | Offline/readable checks, no disability or learner data |
+| translation-review | Institution A editorial group; source authority retains meaning | Interpreter W030 compares language versions, journalist W081 records editorial evidence and acknowledges separately reviewed candidate | Language versions, source date, scope, no endorsement |
+
+Every role is a design analogy, not a grant. The recipient's separate mandate, exact source bytes, rights, scope, revision and review must be verified independently. A second institution has its own membership, application instance and source custody. No cross-Universe edge or shared private records; any future cross-context transfer requires an authorized publication reference, not a raw receipt or permission inferred from a role.
 
 ## Recipes
-- Lean starter: education-cooperation + cultural-heritage; default education-cooperation, bounded entry and review.
-- Full environment: education-cooperation + cultural-heritage + learning-access + translation-review; default education-cooperation; typed references carry proposed scoped version references, not data.
-- Variant: independent organization/territory B uses the lean recipe; configure actual mandates, scope, language and owner policy separately. Assembly fixture selects A/full and B/lean. The French parameter is a locale request, not a translated dataset.
 
-## End-to-end fictional scenario
-A multilingual guidance document is revised with qualified source/date and no falsely claimed institutional endorsement.
+| Recipe | Models | Default | Purpose |
+|---|---|---|---|
+| lean-starter | education-cooperation, cultural-heritage | education-cooperation | local evidence review before a pilot |
+| full-environment | all four | education-cooperation | translation candidate waits for education, heritage and access receipts |
 
-Entry: candidate revision r2 in international-guidance-a with r1 historical baseline. Input: source guidance v2 revises v1; translation reviewed against v2.
-Each model scopes its relevant artifact, records evidence and checks source identity in parallel, reviews evidence and acknowledges exact scoped revision. The next owner may consume at most a proposed candidate receipt, not private data. Expected candidate projection after scope/version match and explicit simulated review: **qualified fictional language versions with source/date**.
-Measure: one accepted or held receipt per affected model, zero unaccepted native effects, no restricted field in any proposed cross-context handoff. Scope and revision explicit.
+Both take organization, territory and language. Variant B: a fictional university library cooperation group may use the lean recipe in another territory, with French locale and distinct memberships; no receipt travels merely because the same pack is selected. A locale parameter does not translate a source.
 
-Exception: unqualified translation held, no institutional endorsement. Affected review stays held until independently reviewed correction; unrelated evidence unchanged and history retained. Private owner-local: reviewer notes and private affiliations. No publication or transfer authorized. The rehearsal fixture specifies receipt references and expected positive/negative cases, not an executed native replay.
+## Mandatory rehearsal: multilingual revision
+
+Entry: fictional institution A, guidance v1 archived, v2 dated 2026-12-18 adds a local distribution-rights condition. Source owner remains independent. Three local models review scope, evidence/custody, and access in parallel; each proposes one simulated receipt pinned to v2/r2. Translation review accepts only the exact three separately reviewed receipts for A. The English variant preserves the condition; a fictional French r2 missing it must be held and a corrected r3 independently reviewed. No actual publication, institutional endorsement, native effect or grant. A denied or revoked recipient receives only an unavailable result without metadata; stale source/receipt or unsupported rights hold the affected candidate. History stays with the authorized origin; B is unchanged.
+
+Exit: candidate-only owner-local projection with exact source ID/version/date, locales, revision and explicit non-endorsement, or structured hold/unavailable. Measure: 3 scoped receipts, 2 language variants, zero private payload and zero native effects. The decision-table fixture tests boundary logic, not actual translation fidelity, owner authorization or native workflow. The fictional French literal strings are scenario data; all authoring prose remains English.
+
+## Dossier map
+
+Each model has one fictional work-record and one dated public source candidate (8 total). Source titles and URLs are metadata only. No instrument text or program guidance reproduced. See source-review.md for issuer/date/rights/applicability.
 
 ## Role and pattern mapping
-Native source IDs are consulted as analogies. Local scenarios use M03 scope, M38 source verification, M22 documentation, M33 second review and M26 acknowledgement. These are fresh local design scenarios, not verbatim native workflow runs.
+Native source IDs are consulted as analogies. Local scenarios use exact source pattern IDs listed below and in pack.json. These are fresh local design scenarios, not verbatim native workflow runs.
 
 | Model | Source role | Source locator | Observed native decision/pattern IDs | Mapping |
 |---|---|---|---|---|
 | education-cooperation | W015 — Primary school teacher | data/roles/W015.json | D01:M08, D02:M20, D03:M20, D04:M57, D05:M24 | analogy only |
+| education-cooperation | W018 — School principal | data/roles/W018.json | D01:M03, D02:M10, D03:M17, D04:M30, D05:M26, D06:M47 | analogy only; acceptance requires local mandate |
 | education-cooperation | W019 — University professor | data/roles/W019.json | D01:M46, D02:M09, D03:M38, D04:M23, D05:M43, D06:M42, D07:M59 | analogy only |
 | cultural-heritage | W087 — Librarian | data/roles/W087.json | D01:M08, D02:M10, D03:M26, D04:M30, D05:M32, D06:M48 | analogy only |
 | cultural-heritage | W088 — Researcher | data/roles/W088.json | D01:M16, D02:M22, D03:M17, D04:M09, D05:M57, D06:M48 | analogy only |
@@ -41,6 +48,7 @@ Native source IDs are consulted as analogies. Local scenarios use M03 scope, M38
 | translation-review | W030 — Interpreter | data/roles/W030.json | D01:M40, D02:M38, D03:M01, D04:M24, D05:M33, D06:M37 | analogy only |
 
 World/dossier references: world:unesco/unesco-education, world:unesco/unesco-culture-heritage, world:unesco/unesco-commons. Kontexte frames and source Worlds are candidate reuse, not installed dependencies. Role labs R030, R015, R018, R019, R081, R087, R088 may be considered after I001, never assumed now.
+
 
 ## Binding matrix
 | Model | Binding | Need | Mode | Capability |
@@ -57,9 +65,13 @@ World/dossier references: world:unesco/unesco-education, world:unesco/unesco-cul
 | learning-access | learning-access-owner | optional | handoff_proposal | ekole.learning-workspace |
 | translation-review | translation-review-patterns | required | reference | koa-workflow.role-rehearsal |
 | translation-review | translation-review-frames | optional | reference | kontexte.mission-frames |
-| translation-review | translation-review-owner | optional | handoff_proposal | semantik-architect.language-realization |
+| translation-review | translation-review-owner | required | handoff_proposal | semantik-architect.language-realization |
+| cultural-heritage | heritage-discovery | optional | handoff_proposal | skope.source-discovery |
+| cultural-heritage | heritage-custody | optional | handoff_proposal | mediatheque.evidence-custody |
+| translation-review | translation-lexical | optional | handoff_proposal | dik.lexical-alignment |
+| education-cooperation | education-context | optional | reference | konnaxion.civic-context |
 
-All owner handoff proposals unresolved; no endpoint, actual data access, adopted contract or native receipt inferred. Proposed receipt fields are owner identity, scoped immutable revision, operation, separate consent/policy decision, correlation. Native contract must be owner-qualified.
+All owner handoffs unresolved. Reference-only plans grant no access. Proposed receipt fields: owner instance, scope, source and artifact version/digest, operation/profile pin, separate authorizer, exact recipient, correlation/idempotency, expiry, outcome and verification. Missing actual contract or unknown effect means hold, no retry. See owner-contracts.md.
 
 | Capability | Evidence pointer | SHA-256 | Boundary |
 |---|---|---|---|
@@ -74,12 +86,13 @@ All owner handoff proposals unresolved; no endpoint, actual data access, adopted
 | semantik-architect.language-realization | SemantiK-Architect_Code_snapshot.zip / README.md | d3e74cc057c2fbd24225792b72030f8ce863fe65f676e07f99f0db642c3db8c3 | Faithful realization, no change of semantic content or authorization. |
 | konnaxion.civic-context | Konnaxion_Code_snapshot.zip / README.md | a0638151b1ae8073e6ebccc16b0edad2e3eeb94b1255e961b4d62587423b966a | No finalized civic decision or native state write. |
 
-## Provenance and rights
-Fictional inputs and receipt expectations. Source hashes verify identity, not rights or current factual accuracy. Actual mandates, responsible office, policy, data definitions, source freshness/issuer, retention and access require context-specific owner review. No current primary-source candidate added.
-
 ## Reproduction
-From repository root:
-    python -m orkestra preview library/packs/env-unesco-education-culture/0.1.0/composition-request.json
-    python -m orkestra assembly library/packs/env-unesco-education-culture/0.1.0/assembly-request.json
 
-Inspect no native effect, no native import, independently scoped plans and both required and optional unresolved owner paths. Review.md describes results and limits.
+From repository root, run:
+```sh
+python -m orkestra validate
+python -m orkestra preview library/packs/env-unesco-education-culture/0.1.0/composition-request.json
+python -m orkestra assembly library/packs/env-unesco-education-culture/0.1.0/assembly-request.json
+python -m orkestra assembly library/packs/env-unesco-education-culture/0.1.0/assembly-lean-request.json
+```
+Both assembly requests remain blocked at unresolved required handoffs, with optional gaps listed independently. The model scenarios and rehearsal results are design evidence. See REVIEW.md.

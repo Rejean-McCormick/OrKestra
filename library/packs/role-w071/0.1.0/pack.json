@@ -4,7 +4,7 @@
   "version": "0.1.0",
   "status": "candidate_design_only",
   "title": "Truck driver — Dock 4 replaces Dock 2",
-  "description": "Role laboratory for workflow:W071. Design-time candidate only; original roles, decision evidence, patterns and authority remain with their owners. The driver sees which booking is actually on the trip sheet and can catch a change that never reached dispatch.",
+  "description": "W071 multi-role dock amendment and dated receipt laboratory with fictional scheduled-stop queries, matched load bookings, confirmed appointment timing, stale revision recovery, exact readback and scoped receipts; not an operational dispatch runtime.",
   "upstream_sha256": "b5185c6e79050a05210c9f7508c788d7708b186d7a8decb2b765a561a3228a8f",
   "source_refs": [
     "workflow:W071",
@@ -22,18 +22,20 @@
     {
       "id": "capability",
       "title": "Truck driver capability: Dock 4 replaces Dock 2",
-      "summary": "Candidate local rehearsal boundary. The driver sees which booking is actually on the trip sheet and can catch a change that never reached dispatch. Handle the change at the scheduled stop. Keep movement instructions with the carrier and dock access details in the trip file.",
+      "summary": "Reconcile conflicting dock information at a scheduled stop, preserve the original load identity, confirm the receiving register and dispatch amendment, recover a stale trip projection, and correlate a fictional dated receipt. Carrier instructions and access details stay private; no live routing or execution.",
       "facets": {
         "spheres": [
           "professional",
-          "civic"
+          "associative"
         ],
         "scales": [
           "organization",
           "team"
         ],
         "domains": [
-          "transport-production"
+          "transport",
+          "logistics",
+          "receiving"
         ],
         "capabilities": [
           "coordinate",
@@ -80,36 +82,54 @@
       "dossiers": [
         {
           "id": "intake",
-          "title": "Intake and context",
+          "title": "Conflicting trip entries",
           "classification": "fictional",
-          "scope": "Original scenario only",
-          "question": "A dock change arrives after departure. At a scheduled stop, the driver finds Dock 2 on the manifest and Dock 4 in a message.",
+          "scope": "Original carrier trip only; scheduled-stop evidence",
+          "question": "Which manifest entry conflicts with the unconfirmed message, and can both be linked to load L71?",
           "source_refs": [
-            "workflow:W071"
+            "workflow:W071",
+            "pattern:M40"
           ],
           "freshness": "not_applicable",
           "review_on": null
         },
         {
           "id": "review",
-          "title": "Exception evidence",
+          "title": "Current receiving and dispatch records",
           "classification": "fictional",
-          "scope": "Affected checkpoint only",
-          "question": "The mobile copy still shows Dock 2 — which reviewed evidence resolves this?",
+          "scope": "Receiving register and matching reservation for the same fictional load; missing register evidence differs from an explicit conflicting record",
+          "question": "Which replacement confirmation is current, which old booking is withdrawn, and which trip sheet may be read back?",
           "source_refs": [
-            "workflow:W071"
+            "workflow:W071",
+            "pattern:M38",
+            "pattern:M43"
+          ],
+          "freshness": "not_applicable",
+          "review_on": null
+        },
+        {
+          "id": "transfer",
+          "title": "Independent nonprofit collection loads",
+          "classification": "fictional",
+          "scope": "Donation warehouse carrier; one load changes while another remains untouched",
+          "question": "Can the changed load be amended without changing the independent load booking or exposing carrier access details?",
+          "source_refs": [
+            "workflow:W071",
+            "pattern:M23"
           ],
           "freshness": "not_applicable",
           "review_on": null
         },
         {
           "id": "revision",
-          "title": "Correction candidate",
+          "title": "Receiving appointment correction and stale display",
           "classification": "fictional",
-          "scope": "Separate correction scenario",
-          "question": "The mobile projection remains on the old dock; flag it stale and withhold its use until corrected.",
+          "scope": "Separate correction trip; revised time supersedes unverified message and stale mobile copy",
+          "question": "Does readback and signed receipt match the exact corrected sheet, rather than a same-dock but obsolete appointment?",
           "source_refs": [
-            "workflow:W071"
+            "workflow:W071",
+            "pattern:M45",
+            "pattern:M53"
           ],
           "freshness": "not_applicable",
           "review_on": null
@@ -120,17 +140,17 @@
           "id": "original",
           "title": "Dock 4 replaces Dock 2",
           "classification": "fictional_simulation",
-          "trigger": "Fictional source-pattern rehearsal: A dock change arrives after departure. At a scheduled stop, the driver finds Dock 2 on the manifest and Dock 4 in a message.",
-          "outcome": "Expected fictional finish: Receiving signs for the shipment at Dock 4 and dispatch sees one completed booking under the original load number. Measurement: Minutes from the driver’s query to a confirmed replacement dock and appointment.",
+          "trigger": "At a scheduled stop after departure, manifest L71 lists Dock 2 at 10:00 while a message suggests Dock 4 at 10:30.",
+          "outcome": "Fictional receiving receipt for L71 at Dock 4; dispatch has one completed booking for that original load. Query-to-confirmed dispatch amendment: 11 minutes; other load records, if present, remain unchanged.",
           "steps": [
             {
               "id": "step-01",
               "role": "truck-driver",
               "pattern_ref": "pattern:M40",
               "needs": [],
-              "action": "Fictional checkpoint: Flag the two dock numbers against load L71 and request confirmation from dispatch.",
-              "proof": "Candidate evidence: Trip query links L71 to the conflicting dock entries",
-              "scope": "original-private-context"
+              "action": "At the scheduled stop, report the conflicting Dock 2 and Dock 4 entries for L71; request dispatch confirmation.",
+              "proof": "Fictional stationary scheduled-stop query 2030-04-12T09:00:00; old manifest and unconfirmed message linked to L71.",
+              "scope": "fiction-a-trip-private"
             },
             {
               "id": "step-02",
@@ -139,9 +159,9 @@
               "needs": [
                 "step-01"
               ],
-              "action": "Fictional checkpoint: Check the new dock assignment and appointment time against the receiving register.",
-              "proof": "Candidate evidence: Dock 4 booking for L71 confirmed by receiving",
-              "scope": "original-private-context"
+              "action": "Compare the unconfirmed message with the receiving register for L71; confirm Dock 4 at 10:30.",
+              "proof": "Received register confirmation at 2030-04-12T09:07:00: L71-replacement, Dock 4, 2030-04-12T10:30:00; explicit message disposition.",
+              "scope": "fiction-a-trip-private"
             },
             {
               "id": "step-03",
@@ -150,9 +170,9 @@
               "needs": [
                 "step-01"
               ],
-              "action": "Fictional checkpoint: Match the original Dock 2 reservation to the load and identify its reference.",
-              "proof": "Candidate evidence: Old booking reference tied to the same load",
-              "scope": "original-private-context"
+              "action": "Match the old booking L71-old to L71; do not alter any other load.",
+              "proof": "Original booking L71-old, same scope/load matched at 2030-04-12T09:04:00.",
+              "scope": "fiction-a-trip-private"
             },
             {
               "id": "step-04",
@@ -162,9 +182,9 @@
                 "step-02",
                 "step-03"
               ],
-              "action": "Fictional checkpoint: Replace the old booking with the confirmed Dock 4 slot and issue one amended trip sheet.",
-              "proof": "Candidate evidence: Dock 2 entry withdrawn and one active Dock 4 appointment",
-              "scope": "original-private-context"
+              "action": "Rehearse superseding L71-old, activating the confirmed replacement and issuing trip revision 2 for L71.",
+              "proof": "Confirmed amendment 2030-04-12T09:11:00; withdrawn old booking, single active replacement for L71, revision 2 exact SHA-256.",
+              "scope": "fiction-a-trip-private"
             },
             {
               "id": "step-05",
@@ -173,9 +193,9 @@
               "needs": [
                 "step-04"
               ],
-              "action": "Fictional checkpoint: Read back the load number, new dock and time to dispatch from the updated sheet.",
-              "proof": "Candidate evidence: Dispatch acknowledgement of the driver’s Dock 4 details",
-              "scope": "original-private-context"
+              "action": "After verified refresh while stationary, read back L71, Dock 4 and 10:30 from the exact amended sheet.",
+              "proof": "Readback matches refreshed revision 2 and exact load/dock/time; independent dispatch acknowledgement matches the same digest.",
+              "scope": "fiction-a-trip-private"
             },
             {
               "id": "step-06",
@@ -184,34 +204,34 @@
               "needs": [
                 "step-05"
               ],
-              "action": "Fictional checkpoint: Obtain the receiving clerk’s dated receipt and match its dock and load number to L71.",
-              "proof": "Candidate evidence: Signed Dock 4 receipt linked to the amended trip",
-              "scope": "original-private-context"
+              "action": "Match the fictional receiving receipt with the original L71, replacement booking and dock; rehearse one completed booking.",
+              "proof": "Fictional dated receipt L71-receipt at 2030-04-12T10:36:00, signed in fixture by receiving; matching closed booking only.",
+              "scope": "fiction-a-trip-private"
             }
           ],
           "interruption": {
             "before": "step-05",
             "owner": "truck-driver",
-            "condition": "The mobile copy still shows Dock 2",
-            "recovery": "Refresh the trip from dispatch, retain earlier trip notes and verify the new booking again.",
-            "proof": "One current trip sheet with the confirmed dock and time"
+            "condition": "The mobile copy still shows Dock 2.",
+            "recovery": "Refresh from dispatch at the scheduled stop; retain earlier trip notes and verify Dock 4, original L71 and confirmed 10:30 appointment.",
+            "proof": "Exact amended trip fiction-trip-71, revision 2 and SHA-256 51aa03a342b633a38a650485c89ddac45fdbf618caa037a6c366656c1e2d6533; earlier notes preserved; confirmed replacement booking and appointment verified."
           }
         },
         {
           "id": "transfer",
-          "title": "Transfer to fictional venue logistics",
+          "title": "Donation collection amendment with another booking preserved",
           "classification": "fictional_simulation",
-          "trigger": "A delivery dock changes after a booking; reconcile offline arrival instructions.",
-          "outcome": "A reviewed local candidate addresses this trigger with an equivalent evidence route. Measurement: elapsed minutes from alternative report to reviewed candidate; original measure remains Minutes from the driver’s query to a confirmed replacement dock and appointment.",
+          "trigger": "A nonprofit collection trip carries two independently booked fictional loads. At a scheduled stop, the warehouse reports a dock change for DON-17 only; DON-18 has no change.",
+          "outcome": "Fictional receiving receipt for DON-17 at Dock C; dispatch has one completed booking for that original load. Query-to-confirmed dispatch amendment: 18 minutes; other load records, if present, remain unchanged.",
           "steps": [
             {
               "id": "step-01",
               "role": "truck-driver",
               "pattern_ref": "pattern:M40",
               "needs": [],
-              "action": "Apply the analogous checkpoint in fictional venue logistics: Flag the two dock numbers against load L71 and request confirmation from dispatch.",
-              "proof": "Candidate evidence: Trip query links L71 to the conflicting dock entries",
-              "scope": "alternate-private-context"
+              "action": "At the scheduled stop, report the conflicting Dock A and Dock C entries for DON-17; request dispatch confirmation.",
+              "proof": "Fictional stationary scheduled-stop query 2030-06-08T13:00:00; old manifest and unconfirmed message linked to DON-17.",
+              "scope": "fiction-b-trip-private"
             },
             {
               "id": "step-02",
@@ -220,9 +240,9 @@
               "needs": [
                 "step-01"
               ],
-              "action": "Apply the analogous checkpoint in fictional venue logistics: Check the new dock assignment and appointment time against the receiving register.",
-              "proof": "Candidate evidence: Dock 4 booking for L71 confirmed by receiving",
-              "scope": "alternate-private-context"
+              "action": "Compare the unconfirmed message with the receiving register for DON-17; confirm Dock C at 14:40.",
+              "proof": "Received register confirmation at 2030-06-08T13:12:00: DON-17-replacement, Dock C, 2030-06-08T14:40:00; explicit message disposition.",
+              "scope": "fiction-b-trip-private"
             },
             {
               "id": "step-03",
@@ -231,9 +251,9 @@
               "needs": [
                 "step-01"
               ],
-              "action": "Apply the analogous checkpoint in fictional venue logistics: Match the original Dock 2 reservation to the load and identify its reference.",
-              "proof": "Candidate evidence: Old booking reference tied to the same load",
-              "scope": "alternate-private-context"
+              "action": "Match the old booking DON-17-old to DON-17; do not alter any other load.",
+              "proof": "Original booking DON-17-old, same scope/load matched at 2030-06-08T13:04:00.",
+              "scope": "fiction-b-trip-private"
             },
             {
               "id": "step-04",
@@ -243,9 +263,9 @@
                 "step-02",
                 "step-03"
               ],
-              "action": "Apply the analogous checkpoint in fictional venue logistics: Replace the old booking with the confirmed Dock 4 slot and issue one amended trip sheet.",
-              "proof": "Candidate evidence: Dock 2 entry withdrawn and one active Dock 4 appointment",
-              "scope": "alternate-private-context"
+              "action": "Rehearse superseding DON-17-old, activating the confirmed replacement and issuing trip revision 2 for DON-17.",
+              "proof": "Confirmed amendment 2030-06-08T13:18:00; withdrawn old booking, single active replacement for DON-17, revision 2 exact SHA-256.",
+              "scope": "fiction-b-trip-private"
             },
             {
               "id": "step-05",
@@ -254,9 +274,9 @@
               "needs": [
                 "step-04"
               ],
-              "action": "Apply the analogous checkpoint in fictional venue logistics: Read back the load number, new dock and time to dispatch from the updated sheet. Adapt the source item to the alternative trigger.",
-              "proof": "Candidate evidence: Dispatch acknowledgement of the driver’s Dock 4 details; explicit item and revision match required.",
-              "scope": "alternate-private-context"
+              "action": "After verified refresh while stationary, read back DON-17, Dock C and 14:40 from the exact amended sheet.",
+              "proof": "Readback matches refreshed revision 2 and exact load/dock/time; independent dispatch acknowledgement matches the same digest.",
+              "scope": "fiction-b-trip-private"
             },
             {
               "id": "step-06",
@@ -265,34 +285,34 @@
               "needs": [
                 "step-05"
               ],
-              "action": "Apply the analogous checkpoint in fictional venue logistics: Obtain the receiving clerk’s dated receipt and match its dock and load number to L71.",
-              "proof": "Candidate evidence: Signed Dock 4 receipt linked to the amended trip",
-              "scope": "alternate-private-context"
+              "action": "Match the fictional receiving receipt with the original DON-17, replacement booking and dock; rehearse one completed booking.",
+              "proof": "Fictional dated receipt DON-17-receipt at 2030-06-08T14:47:00, signed in fixture by receiving; matching closed booking only.",
+              "scope": "fiction-b-trip-private"
             }
           ],
           "interruption": {
             "before": "step-05",
             "owner": "truck-driver",
-            "condition": "The alternative record is not yet attributable to the correct item and revision. A delivery dock changes after a booking; reconcile offline arrival instructions.",
-            "recovery": "Adapt the source exception review to the alternate item: Refresh the trip from dispatch, retain earlier trip notes and verify the new booking again. Require a locally reviewed evidence reference, never an actual owner approval.",
-            "proof": "Alternate context review note identifying item, scope and version; One current trip sheet with the confirmed dock and time is the source analogy."
+            "condition": "A cached collection sheet still has Dock A; a separate donation load has its own unchanged booking.",
+            "recovery": "Refresh only DON-17 at the scheduled stop and verify its new appointment; retain both earlier notes and the independent booking DON-18 unchanged.",
+            "proof": "Exact amended trip fiction-trip-don17, revision 2 and SHA-256 c39d6c56f06b2078ed3c0c72b897ae0b16408dc49a6a696d7595767999724f4f; earlier notes preserved; confirmed replacement booking and appointment verified."
           }
         },
         {
           "id": "correction",
-          "title": "Correction and evidence withdrawal",
+          "title": "Corrected appointment on the same replacement dock",
           "classification": "fictional_simulation",
-          "trigger": "The mobile projection remains on the old dock; flag it stale and withhold its use until corrected.",
-          "outcome": "Affected candidate remains held until the revised evidence is verified. Unaffected completed checkpoints are retained. Measure: blocked decisions before/after review and time to revised evidence; source: Minutes from the driver’s query to a confirmed replacement dock and appointment.",
+          "trigger": "At a scheduled stop, a forwarded message changes SUP-32 from Dock 1 to Dock 5 at 11:20; receiving explicitly corrects that proposed time to 11:45 before dispatch amendment.",
+          "outcome": "Fictional receiving receipt for SUP-32 at Dock 5; dispatch has one completed booking for that original load. Query-to-confirmed dispatch amendment: 19 minutes; other load records, if present, remain unchanged.",
           "steps": [
             {
               "id": "step-01",
               "role": "truck-driver",
               "pattern_ref": "pattern:M40",
               "needs": [],
-              "action": "Re-review only the affected checkpoint: Flag the two dock numbers against load L71 and request confirmation from dispatch.",
-              "proof": "Candidate evidence: Trip query links L71 to the conflicting dock entries",
-              "scope": "correction-private-context"
+              "action": "At the scheduled stop, report the conflicting Dock 1 and Dock 5 entries for SUP-32; request dispatch confirmation.",
+              "proof": "Fictional stationary scheduled-stop query 2030-09-03T10:00:00; old manifest and unconfirmed message linked to SUP-32.",
+              "scope": "fiction-c-trip-private"
             },
             {
               "id": "step-02",
@@ -301,9 +321,9 @@
               "needs": [
                 "step-01"
               ],
-              "action": "Re-review only the affected checkpoint: Check the new dock assignment and appointment time against the receiving register.",
-              "proof": "Candidate evidence: Dock 4 booking for L71 confirmed by receiving",
-              "scope": "correction-private-context"
+              "action": "Compare the unconfirmed message with the receiving register for SUP-32; confirm Dock 5 at 11:45.",
+              "proof": "Received register confirmation at 2030-09-03T10:14:00: SUP-32-replacement, Dock 5, 2030-09-03T11:45:00; explicit message disposition.",
+              "scope": "fiction-c-trip-private"
             },
             {
               "id": "step-03",
@@ -312,9 +332,9 @@
               "needs": [
                 "step-01"
               ],
-              "action": "Re-review only the affected checkpoint: Match the original Dock 2 reservation to the load and identify its reference.",
-              "proof": "Candidate evidence: Old booking reference tied to the same load",
-              "scope": "correction-private-context"
+              "action": "Match the old booking SUP-32-old to SUP-32; do not alter any other load.",
+              "proof": "Original booking SUP-32-old, same scope/load matched at 2030-09-03T10:05:00.",
+              "scope": "fiction-c-trip-private"
             },
             {
               "id": "step-04",
@@ -324,9 +344,9 @@
                 "step-02",
                 "step-03"
               ],
-              "action": "Re-review only the affected checkpoint: Replace the old booking with the confirmed Dock 4 slot and issue one amended trip sheet.",
-              "proof": "Candidate evidence: Dock 2 entry withdrawn and one active Dock 4 appointment",
-              "scope": "correction-private-context"
+              "action": "Rehearse superseding SUP-32-old, activating the confirmed replacement and issuing trip revision 2 for SUP-32.",
+              "proof": "Confirmed amendment 2030-09-03T10:19:00; withdrawn old booking, single active replacement for SUP-32, revision 2 exact SHA-256.",
+              "scope": "fiction-c-trip-private"
             },
             {
               "id": "step-05",
@@ -335,9 +355,9 @@
               "needs": [
                 "step-04"
               ],
-              "action": "Re-review only the affected checkpoint: Read back the load number, new dock and time to dispatch from the updated sheet. Verify revised evidence before proposing the next action.",
-              "proof": "Candidate evidence: Dispatch acknowledgement of the driver’s Dock 4 details; explicit item and revision match required.",
-              "scope": "correction-private-context"
+              "action": "After verified refresh while stationary, read back SUP-32, Dock 5 and 11:45 from the exact amended sheet.",
+              "proof": "Readback matches refreshed revision 2 and exact load/dock/time; independent dispatch acknowledgement matches the same digest.",
+              "scope": "fiction-c-trip-private"
             },
             {
               "id": "step-06",
@@ -346,17 +366,17 @@
               "needs": [
                 "step-05"
               ],
-              "action": "Re-review only the affected checkpoint: Obtain the receiving clerk’s dated receipt and match its dock and load number to L71.",
-              "proof": "Candidate evidence: Signed Dock 4 receipt linked to the amended trip",
-              "scope": "correction-private-context"
+              "action": "Match the fictional receiving receipt with the original SUP-32, replacement booking and dock; rehearse one completed booking.",
+              "proof": "Fictional dated receipt SUP-32-receipt at 2030-09-03T11:51:00, signed in fixture by receiving; matching closed booking only.",
+              "scope": "fiction-c-trip-private"
             }
           ],
           "interruption": {
             "before": "step-05",
             "owner": "truck-driver",
-            "condition": "The mobile projection remains on the old dock; flag it stale and withhold its use until corrected.",
-            "recovery": "Do not use withdrawn or ambiguous material; preserve permitted history and seek a current, correctly scoped owner-review proposal. Source analogue: Refresh the trip from dispatch, retain earlier trip notes and verify the new booking again.",
-            "proof": "Fictional replacement evidence token, source version and review note; original evidence type: One current trip sheet with the confirmed dock and time"
+            "condition": "The cached draft shows Dock 5 but the superseded unconfirmed 11:20 time. Dock matching alone cannot release the readback.",
+            "recovery": "Reject the unconfirmed draft and use the dispatch-amended sheet for 11:45 with exact version and digest; preserve the denied draft in history only.",
+            "proof": "Exact amended trip fiction-trip-sup32, revision 2 and SHA-256 620741162a96ee7ac685f3bfbc9d4a96ca250fcf502a3073226900292256a85d; earlier notes preserved; confirmed replacement booking and appointment verified."
           }
         }
       ]
@@ -365,8 +385,8 @@
   "recipes": [
     {
       "id": "focused",
-      "title": "Focused role laboratory",
-      "summary": "Focused multi-actor laboratory in one bounded candidate model.",
+      "title": "Single carrier trip laboratory",
+      "summary": "One bounded carrier workflow includes driver, dispatcher and receiving clerk handoff. Carrier movement instructions and dock access details remain in the private trip file.",
       "worlds": [
         {
           "key": "lab",
@@ -383,25 +403,25 @@
     },
     {
       "id": "review-context",
-      "title": "Laboratory and separate review context",
-      "summary": "Independent local contexts with no native grant or shared private state.",
+      "title": "Independent carrier and receiving collaboration laboratories",
+      "summary": "Two independently managed contexts reuse the complete design. Only a separately owner-authorized completion status receipt may be referenced; no cross-context trip-file access.",
       "worlds": [
         {
           "key": "lab",
           "model": "capability"
         },
         {
-          "key": "review",
+          "key": "partner",
           "model": "capability"
         }
       ],
       "default_world": "lab",
       "relations": [
         {
-          "from": "review",
+          "from": "partner",
           "to": "lab",
           "type": "references",
-          "purpose": "Review may consume an owner-authorized publication receipt only; no private source access."
+          "purpose": "Candidate reference to owner-reviewed completion-status receipt only; no direct trip, carrier movement instruction, dock access or recipient data sharing."
         }
       ],
       "parameters": [

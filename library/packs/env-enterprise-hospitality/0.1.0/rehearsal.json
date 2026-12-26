@@ -1,156 +1,5055 @@
 {
-  "format": "orkestra.environment-rehearsal-fixture/proposed-0.1",
+  "format": "orkestra.environment-rehearsal-fixture/proposed-0.2",
   "assignment": "E031",
   "classification": "fictional_simulation",
-  "mandatory_rehearsal": "A reservation and menu/stock item change; verify the replacement and customer confirmation; keep private details bounded.",
-  "model_order": [
-    "customer-reception",
-    "order-and-inventory",
-    "hospitality-scheduling",
-    "service-recovery"
-  ],
-  "inputs": {
-    "primary_scope": "reservation-a",
-    "independent_scope": "fictional-other-scope",
-    "baseline_revision": "r1",
-    "candidate_revision": "r2",
-    "change": "room time changes; item A replaced with B after stock check and acceptance",
-    "exception": "no replacement before customer confirmation",
-    "private_field_categories": "guest contact and preference details",
-    "candidate_projection": "confirmed reservation update and replacement status",
-    "owner_contract_adopted": false,
-    "authorization_granted": false
+  "scope_note": "All grants/reviews are fixture booleans. No actual owner access or permission, no customer contact or stock operation.",
+  "receipt_routes": {
+    "booking-stock": {
+      "issuer": "customer-reception",
+      "recipient": "order-and-inventory"
+    },
+    "booking-service": {
+      "issuer": "customer-reception",
+      "recipient": "hospitality-scheduling"
+    },
+    "stock-service": {
+      "issuer": "order-and-inventory",
+      "recipient": "hospitality-scheduling"
+    },
+    "booking-recovery": {
+      "issuer": "customer-reception",
+      "recipient": "service-recovery"
+    },
+    "stock-recovery": {
+      "issuer": "order-and-inventory",
+      "recipient": "service-recovery"
+    },
+    "service-recovery": {
+      "issuer": "hospitality-scheduling",
+      "recipient": "service-recovery"
+    }
   },
-  "checkpoints": [
+  "cases": [
     {
-      "model": "customer-reception",
-      "record_id": "reservation",
-      "scope": "reservation-a/customer-reception",
-      "prior_revision": "r1",
-      "candidate_revision": "r2",
-      "reviewer_role": "w048",
-      "accepting_role": "w045",
-      "visibility": "owner_local",
-      "review_requirement": "no replacement before customer confirmation",
-      "proposed_export": {
-        "reference_id": "customer-reception/receipt-r2",
-        "scope": "reservation-a/customer-reception",
-        "revision": "r2",
-        "simulated": true,
+      "id": "happy-path",
+      "input": {
+        "fictional": true,
+        "scope": "case-alpha",
+        "case_ref": "FICTION-R17",
+        "now_min": 10,
+        "history": [
+          {
+            "revision": "r1",
+            "slot": "18:00",
+            "item": "A",
+            "quantity": 2,
+            "status": "original-confirmed-fixture"
+          }
+        ],
+        "proposal": {
+          "revision": "r2",
+          "slot": "18:30",
+          "item": "B",
+          "quantity": 2
+        },
+        "current_versions": {
+          "booking": "booking-v4",
+          "stock": "stock-v7",
+          "menu": "menu-v3",
+          "service": "service-v5"
+        },
+        "local_permissions": {
+          "customer-reception": true,
+          "order-and-inventory": true,
+          "hospitality-scheduling": true,
+          "service-recovery": true
+        },
+        "booking": {
+          "identity_verified": true,
+          "version": "booking-v4",
+          "slot": "18:30",
+          "places": 2,
+          "contact_assigned": true,
+          "private_contact": "FICTION-PRIVATE-NOT-EXPORTED"
+        },
+        "stock": {
+          "version": "stock-v7",
+          "original_item": "A",
+          "original_count": 0,
+          "item": "B",
+          "available": 5,
+          "unique_units": true,
+          "menu_version": "menu-v3",
+          "menu_reviewed": true,
+          "hold_qty": 2,
+          "expiry_min": 20
+        },
+        "service": {
+          "version": "service-v5",
+          "slot": "18:30",
+          "table": "T7",
+          "places": 2,
+          "turnover_reviewed": true,
+          "ticket_item": "B",
+          "ticket_qty": 2,
+          "readback": true,
+          "private_custody": "FICTION-PRIVATE-NOT-EXPORTED"
+        },
+        "customer": {
+          "decision": "accept",
+          "verified_private_channel": true,
+          "revision": "r2",
+          "slot": "18:30",
+          "item": "B",
+          "quantity": 2,
+          "scope": "case-alpha",
+          "case_ref": "FICTION-R17",
+          "private_explanation": "FICTION-PRIVATE-NOT-EXPORTED"
+        },
+        "order_line": {
+          "original": "FICTION-L1",
+          "proposed_successor": "FICTION-L1-r2",
+          "existing_successor_count": 0
+        },
+        "owner_reviewed": true,
+        "final_recipient_ack": true,
+        "owner_contract_adopted": false,
         "native_effect": false,
-        "authorization_granted": false
-      }
+        "receipts": {
+          "booking-stock": {
+            "fictional": true,
+            "scope": "case-alpha",
+            "case_ref": "FICTION-R17",
+            "proposal_revision": "r2",
+            "issuer": "customer-reception",
+            "recipient": "order-and-inventory",
+            "payload": {
+              "slot": "18:30",
+              "quantity": 2,
+              "booking_version": "booking-v4"
+            },
+            "recipient_reviewed": true,
+            "native_effect": false,
+            "authorization_granted": false
+          },
+          "booking-service": {
+            "fictional": true,
+            "scope": "case-alpha",
+            "case_ref": "FICTION-R17",
+            "proposal_revision": "r2",
+            "issuer": "customer-reception",
+            "recipient": "hospitality-scheduling",
+            "payload": {
+              "slot": "18:30",
+              "quantity": 2,
+              "booking_version": "booking-v4"
+            },
+            "recipient_reviewed": true,
+            "native_effect": false,
+            "authorization_granted": false
+          },
+          "stock-service": {
+            "fictional": true,
+            "scope": "case-alpha",
+            "case_ref": "FICTION-R17",
+            "proposal_revision": "r2",
+            "issuer": "order-and-inventory",
+            "recipient": "hospitality-scheduling",
+            "payload": {
+              "item": "B",
+              "quantity": 2,
+              "stock_version": "stock-v7",
+              "menu_version": "menu-v3",
+              "expiry_min": 20
+            },
+            "recipient_reviewed": true,
+            "native_effect": false,
+            "authorization_granted": false
+          },
+          "booking-recovery": {
+            "fictional": true,
+            "scope": "case-alpha",
+            "case_ref": "FICTION-R17",
+            "proposal_revision": "r2",
+            "issuer": "customer-reception",
+            "recipient": "service-recovery",
+            "payload": {
+              "slot": "18:30",
+              "quantity": 2,
+              "booking_version": "booking-v4"
+            },
+            "recipient_reviewed": true,
+            "native_effect": false,
+            "authorization_granted": false
+          },
+          "stock-recovery": {
+            "fictional": true,
+            "scope": "case-alpha",
+            "case_ref": "FICTION-R17",
+            "proposal_revision": "r2",
+            "issuer": "order-and-inventory",
+            "recipient": "service-recovery",
+            "payload": {
+              "item": "B",
+              "quantity": 2,
+              "stock_version": "stock-v7",
+              "menu_version": "menu-v3",
+              "expiry_min": 20
+            },
+            "recipient_reviewed": true,
+            "native_effect": false,
+            "authorization_granted": false
+          },
+          "service-recovery": {
+            "fictional": true,
+            "scope": "case-alpha",
+            "case_ref": "FICTION-R17",
+            "proposal_revision": "r2",
+            "issuer": "hospitality-scheduling",
+            "recipient": "service-recovery",
+            "payload": {
+              "slot": "18:30",
+              "item": "B",
+              "quantity": 2,
+              "service_version": "service-v5",
+              "table": "T7"
+            },
+            "recipient_reviewed": true,
+            "native_effect": false,
+            "authorization_granted": false
+          }
+        }
+      },
+      "expected": {
+        "booking_proposal": true,
+        "stock_evidence": true,
+        "provisional_hold": true,
+        "turnover_evidence": true,
+        "service_proposal": true,
+        "offer_reviewable": true,
+        "customer_choice_matches": true,
+        "confirmed_candidate": true,
+        "final_receipt": {
+          "case_ref": "FICTION-R17",
+          "scope": "case-alpha",
+          "proposal_revision": "r2",
+          "slot": "18:30",
+          "item": "B",
+          "quantity": 2,
+          "status": "confirmed-candidate",
+          "native_effect": false,
+          "authorization_granted": false
+        },
+        "original_preserved": true,
+        "native_effect": false
+      },
+      "reason": "Exact reservation, stock, service and customer consent; only candidate receipt emitted."
     },
     {
-      "model": "order-and-inventory",
-      "record_id": "stock replacement",
-      "scope": "reservation-a/order-and-inventory",
-      "prior_revision": "r1",
-      "candidate_revision": "r2",
-      "reviewer_role": "w044",
-      "accepting_role": "w041",
-      "visibility": "owner_local",
-      "review_requirement": "no replacement before customer confirmation",
-      "proposed_export": {
-        "reference_id": "order-and-inventory/receipt-r2",
-        "scope": "reservation-a/order-and-inventory",
-        "revision": "r2",
-        "simulated": true,
+      "id": "no-answer",
+      "input": {
+        "fictional": true,
+        "scope": "case-alpha",
+        "case_ref": "FICTION-R17",
+        "now_min": 10,
+        "history": [
+          {
+            "revision": "r1",
+            "slot": "18:00",
+            "item": "A",
+            "quantity": 2,
+            "status": "original-confirmed-fixture"
+          }
+        ],
+        "proposal": {
+          "revision": "r2",
+          "slot": "18:30",
+          "item": "B",
+          "quantity": 2
+        },
+        "current_versions": {
+          "booking": "booking-v4",
+          "stock": "stock-v7",
+          "menu": "menu-v3",
+          "service": "service-v5"
+        },
+        "local_permissions": {
+          "customer-reception": true,
+          "order-and-inventory": true,
+          "hospitality-scheduling": true,
+          "service-recovery": true
+        },
+        "booking": {
+          "identity_verified": true,
+          "version": "booking-v4",
+          "slot": "18:30",
+          "places": 2,
+          "contact_assigned": true,
+          "private_contact": "FICTION-PRIVATE-NOT-EXPORTED"
+        },
+        "stock": {
+          "version": "stock-v7",
+          "original_item": "A",
+          "original_count": 0,
+          "item": "B",
+          "available": 5,
+          "unique_units": true,
+          "menu_version": "menu-v3",
+          "menu_reviewed": true,
+          "hold_qty": 2,
+          "expiry_min": 20
+        },
+        "service": {
+          "version": "service-v5",
+          "slot": "18:30",
+          "table": "T7",
+          "places": 2,
+          "turnover_reviewed": true,
+          "ticket_item": "B",
+          "ticket_qty": 2,
+          "readback": true,
+          "private_custody": "FICTION-PRIVATE-NOT-EXPORTED"
+        },
+        "customer": {
+          "decision": "pending",
+          "verified_private_channel": true,
+          "revision": "r2",
+          "slot": "18:30",
+          "item": "B",
+          "quantity": 2,
+          "scope": "case-alpha",
+          "case_ref": "FICTION-R17",
+          "private_explanation": "FICTION-PRIVATE-NOT-EXPORTED"
+        },
+        "order_line": {
+          "original": "FICTION-L1",
+          "proposed_successor": "FICTION-L1-r2",
+          "existing_successor_count": 0
+        },
+        "owner_reviewed": true,
+        "final_recipient_ack": true,
+        "owner_contract_adopted": false,
         "native_effect": false,
-        "authorization_granted": false
-      }
+        "receipts": {
+          "booking-stock": {
+            "fictional": true,
+            "scope": "case-alpha",
+            "case_ref": "FICTION-R17",
+            "proposal_revision": "r2",
+            "issuer": "customer-reception",
+            "recipient": "order-and-inventory",
+            "payload": {
+              "slot": "18:30",
+              "quantity": 2,
+              "booking_version": "booking-v4"
+            },
+            "recipient_reviewed": true,
+            "native_effect": false,
+            "authorization_granted": false
+          },
+          "booking-service": {
+            "fictional": true,
+            "scope": "case-alpha",
+            "case_ref": "FICTION-R17",
+            "proposal_revision": "r2",
+            "issuer": "customer-reception",
+            "recipient": "hospitality-scheduling",
+            "payload": {
+              "slot": "18:30",
+              "quantity": 2,
+              "booking_version": "booking-v4"
+            },
+            "recipient_reviewed": true,
+            "native_effect": false,
+            "authorization_granted": false
+          },
+          "stock-service": {
+            "fictional": true,
+            "scope": "case-alpha",
+            "case_ref": "FICTION-R17",
+            "proposal_revision": "r2",
+            "issuer": "order-and-inventory",
+            "recipient": "hospitality-scheduling",
+            "payload": {
+              "item": "B",
+              "quantity": 2,
+              "stock_version": "stock-v7",
+              "menu_version": "menu-v3",
+              "expiry_min": 20
+            },
+            "recipient_reviewed": true,
+            "native_effect": false,
+            "authorization_granted": false
+          },
+          "booking-recovery": {
+            "fictional": true,
+            "scope": "case-alpha",
+            "case_ref": "FICTION-R17",
+            "proposal_revision": "r2",
+            "issuer": "customer-reception",
+            "recipient": "service-recovery",
+            "payload": {
+              "slot": "18:30",
+              "quantity": 2,
+              "booking_version": "booking-v4"
+            },
+            "recipient_reviewed": true,
+            "native_effect": false,
+            "authorization_granted": false
+          },
+          "stock-recovery": {
+            "fictional": true,
+            "scope": "case-alpha",
+            "case_ref": "FICTION-R17",
+            "proposal_revision": "r2",
+            "issuer": "order-and-inventory",
+            "recipient": "service-recovery",
+            "payload": {
+              "item": "B",
+              "quantity": 2,
+              "stock_version": "stock-v7",
+              "menu_version": "menu-v3",
+              "expiry_min": 20
+            },
+            "recipient_reviewed": true,
+            "native_effect": false,
+            "authorization_granted": false
+          },
+          "service-recovery": {
+            "fictional": true,
+            "scope": "case-alpha",
+            "case_ref": "FICTION-R17",
+            "proposal_revision": "r2",
+            "issuer": "hospitality-scheduling",
+            "recipient": "service-recovery",
+            "payload": {
+              "slot": "18:30",
+              "item": "B",
+              "quantity": 2,
+              "service_version": "service-v5",
+              "table": "T7"
+            },
+            "recipient_reviewed": true,
+            "native_effect": false,
+            "authorization_granted": false
+          }
+        }
+      },
+      "expected": {
+        "booking_proposal": true,
+        "stock_evidence": true,
+        "provisional_hold": true,
+        "turnover_evidence": true,
+        "service_proposal": true,
+        "offer_reviewable": true,
+        "customer_choice_matches": false,
+        "confirmed_candidate": false,
+        "final_receipt": null,
+        "original_preserved": true,
+        "native_effect": false
+      },
+      "reason": "No answer is not acceptance; independent proofs retained."
     },
     {
-      "model": "hospitality-scheduling",
-      "record_id": "service roster",
-      "scope": "reservation-a/hospitality-scheduling",
-      "prior_revision": "r1",
-      "candidate_revision": "r2",
-      "reviewer_role": "w047",
-      "accepting_role": "w046",
-      "visibility": "owner_local",
-      "review_requirement": "no replacement before customer confirmation",
-      "proposed_export": {
-        "reference_id": "hospitality-scheduling/receipt-r2",
-        "scope": "reservation-a/hospitality-scheduling",
-        "revision": "r2",
-        "simulated": true,
+      "id": "refusal",
+      "input": {
+        "fictional": true,
+        "scope": "case-alpha",
+        "case_ref": "FICTION-R17",
+        "now_min": 10,
+        "history": [
+          {
+            "revision": "r1",
+            "slot": "18:00",
+            "item": "A",
+            "quantity": 2,
+            "status": "original-confirmed-fixture"
+          }
+        ],
+        "proposal": {
+          "revision": "r2",
+          "slot": "18:30",
+          "item": "B",
+          "quantity": 2
+        },
+        "current_versions": {
+          "booking": "booking-v4",
+          "stock": "stock-v7",
+          "menu": "menu-v3",
+          "service": "service-v5"
+        },
+        "local_permissions": {
+          "customer-reception": true,
+          "order-and-inventory": true,
+          "hospitality-scheduling": true,
+          "service-recovery": true
+        },
+        "booking": {
+          "identity_verified": true,
+          "version": "booking-v4",
+          "slot": "18:30",
+          "places": 2,
+          "contact_assigned": true,
+          "private_contact": "FICTION-PRIVATE-NOT-EXPORTED"
+        },
+        "stock": {
+          "version": "stock-v7",
+          "original_item": "A",
+          "original_count": 0,
+          "item": "B",
+          "available": 5,
+          "unique_units": true,
+          "menu_version": "menu-v3",
+          "menu_reviewed": true,
+          "hold_qty": 2,
+          "expiry_min": 20
+        },
+        "service": {
+          "version": "service-v5",
+          "slot": "18:30",
+          "table": "T7",
+          "places": 2,
+          "turnover_reviewed": true,
+          "ticket_item": "B",
+          "ticket_qty": 2,
+          "readback": true,
+          "private_custody": "FICTION-PRIVATE-NOT-EXPORTED"
+        },
+        "customer": {
+          "decision": "refuse",
+          "verified_private_channel": true,
+          "revision": "r2",
+          "slot": "18:30",
+          "item": "B",
+          "quantity": 2,
+          "scope": "case-alpha",
+          "case_ref": "FICTION-R17",
+          "private_explanation": "FICTION-PRIVATE-NOT-EXPORTED"
+        },
+        "order_line": {
+          "original": "FICTION-L1",
+          "proposed_successor": "FICTION-L1-r2",
+          "existing_successor_count": 0
+        },
+        "owner_reviewed": true,
+        "final_recipient_ack": true,
+        "owner_contract_adopted": false,
         "native_effect": false,
-        "authorization_granted": false
-      }
+        "receipts": {
+          "booking-stock": {
+            "fictional": true,
+            "scope": "case-alpha",
+            "case_ref": "FICTION-R17",
+            "proposal_revision": "r2",
+            "issuer": "customer-reception",
+            "recipient": "order-and-inventory",
+            "payload": {
+              "slot": "18:30",
+              "quantity": 2,
+              "booking_version": "booking-v4"
+            },
+            "recipient_reviewed": true,
+            "native_effect": false,
+            "authorization_granted": false
+          },
+          "booking-service": {
+            "fictional": true,
+            "scope": "case-alpha",
+            "case_ref": "FICTION-R17",
+            "proposal_revision": "r2",
+            "issuer": "customer-reception",
+            "recipient": "hospitality-scheduling",
+            "payload": {
+              "slot": "18:30",
+              "quantity": 2,
+              "booking_version": "booking-v4"
+            },
+            "recipient_reviewed": true,
+            "native_effect": false,
+            "authorization_granted": false
+          },
+          "stock-service": {
+            "fictional": true,
+            "scope": "case-alpha",
+            "case_ref": "FICTION-R17",
+            "proposal_revision": "r2",
+            "issuer": "order-and-inventory",
+            "recipient": "hospitality-scheduling",
+            "payload": {
+              "item": "B",
+              "quantity": 2,
+              "stock_version": "stock-v7",
+              "menu_version": "menu-v3",
+              "expiry_min": 20
+            },
+            "recipient_reviewed": true,
+            "native_effect": false,
+            "authorization_granted": false
+          },
+          "booking-recovery": {
+            "fictional": true,
+            "scope": "case-alpha",
+            "case_ref": "FICTION-R17",
+            "proposal_revision": "r2",
+            "issuer": "customer-reception",
+            "recipient": "service-recovery",
+            "payload": {
+              "slot": "18:30",
+              "quantity": 2,
+              "booking_version": "booking-v4"
+            },
+            "recipient_reviewed": true,
+            "native_effect": false,
+            "authorization_granted": false
+          },
+          "stock-recovery": {
+            "fictional": true,
+            "scope": "case-alpha",
+            "case_ref": "FICTION-R17",
+            "proposal_revision": "r2",
+            "issuer": "order-and-inventory",
+            "recipient": "service-recovery",
+            "payload": {
+              "item": "B",
+              "quantity": 2,
+              "stock_version": "stock-v7",
+              "menu_version": "menu-v3",
+              "expiry_min": 20
+            },
+            "recipient_reviewed": true,
+            "native_effect": false,
+            "authorization_granted": false
+          },
+          "service-recovery": {
+            "fictional": true,
+            "scope": "case-alpha",
+            "case_ref": "FICTION-R17",
+            "proposal_revision": "r2",
+            "issuer": "hospitality-scheduling",
+            "recipient": "service-recovery",
+            "payload": {
+              "slot": "18:30",
+              "item": "B",
+              "quantity": 2,
+              "service_version": "service-v5",
+              "table": "T7"
+            },
+            "recipient_reviewed": true,
+            "native_effect": false,
+            "authorization_granted": false
+          }
+        }
+      },
+      "expected": {
+        "booking_proposal": true,
+        "stock_evidence": true,
+        "provisional_hold": true,
+        "turnover_evidence": true,
+        "service_proposal": true,
+        "offer_reviewable": true,
+        "customer_choice_matches": false,
+        "confirmed_candidate": false,
+        "final_receipt": null,
+        "original_preserved": true,
+        "native_effect": false
+      },
+      "reason": "Explicit refusal; keep original and do not substitute."
     },
     {
-      "model": "service-recovery",
-      "record_id": "customer confirmation",
-      "scope": "reservation-a/service-recovery",
-      "prior_revision": "r1",
-      "candidate_revision": "r2",
-      "reviewer_role": "w049",
-      "accepting_role": "w042",
-      "visibility": "owner_local",
-      "review_requirement": "no replacement before customer confirmation",
-      "proposed_export": {
-        "reference_id": "service-recovery/receipt-r2",
-        "scope": "reservation-a/service-recovery",
-        "revision": "r2",
-        "simulated": true,
+      "id": "unverified-channel",
+      "input": {
+        "fictional": true,
+        "scope": "case-alpha",
+        "case_ref": "FICTION-R17",
+        "now_min": 10,
+        "history": [
+          {
+            "revision": "r1",
+            "slot": "18:00",
+            "item": "A",
+            "quantity": 2,
+            "status": "original-confirmed-fixture"
+          }
+        ],
+        "proposal": {
+          "revision": "r2",
+          "slot": "18:30",
+          "item": "B",
+          "quantity": 2
+        },
+        "current_versions": {
+          "booking": "booking-v4",
+          "stock": "stock-v7",
+          "menu": "menu-v3",
+          "service": "service-v5"
+        },
+        "local_permissions": {
+          "customer-reception": true,
+          "order-and-inventory": true,
+          "hospitality-scheduling": true,
+          "service-recovery": true
+        },
+        "booking": {
+          "identity_verified": true,
+          "version": "booking-v4",
+          "slot": "18:30",
+          "places": 2,
+          "contact_assigned": true,
+          "private_contact": "FICTION-PRIVATE-NOT-EXPORTED"
+        },
+        "stock": {
+          "version": "stock-v7",
+          "original_item": "A",
+          "original_count": 0,
+          "item": "B",
+          "available": 5,
+          "unique_units": true,
+          "menu_version": "menu-v3",
+          "menu_reviewed": true,
+          "hold_qty": 2,
+          "expiry_min": 20
+        },
+        "service": {
+          "version": "service-v5",
+          "slot": "18:30",
+          "table": "T7",
+          "places": 2,
+          "turnover_reviewed": true,
+          "ticket_item": "B",
+          "ticket_qty": 2,
+          "readback": true,
+          "private_custody": "FICTION-PRIVATE-NOT-EXPORTED"
+        },
+        "customer": {
+          "decision": "accept",
+          "verified_private_channel": false,
+          "revision": "r2",
+          "slot": "18:30",
+          "item": "B",
+          "quantity": 2,
+          "scope": "case-alpha",
+          "case_ref": "FICTION-R17",
+          "private_explanation": "FICTION-PRIVATE-NOT-EXPORTED"
+        },
+        "order_line": {
+          "original": "FICTION-L1",
+          "proposed_successor": "FICTION-L1-r2",
+          "existing_successor_count": 0
+        },
+        "owner_reviewed": true,
+        "final_recipient_ack": true,
+        "owner_contract_adopted": false,
         "native_effect": false,
-        "authorization_granted": false
-      }
-    }
-  ],
-  "proposed_inter_model_handoffs": [
-    {
-      "source": "customer-reception",
-      "target": "order-and-inventory",
-      "receipt_ref": "customer-reception/receipt-r2",
-      "acceptance": "proposed separate owner acceptance; no private payload and no native effect"
+        "receipts": {
+          "booking-stock": {
+            "fictional": true,
+            "scope": "case-alpha",
+            "case_ref": "FICTION-R17",
+            "proposal_revision": "r2",
+            "issuer": "customer-reception",
+            "recipient": "order-and-inventory",
+            "payload": {
+              "slot": "18:30",
+              "quantity": 2,
+              "booking_version": "booking-v4"
+            },
+            "recipient_reviewed": true,
+            "native_effect": false,
+            "authorization_granted": false
+          },
+          "booking-service": {
+            "fictional": true,
+            "scope": "case-alpha",
+            "case_ref": "FICTION-R17",
+            "proposal_revision": "r2",
+            "issuer": "customer-reception",
+            "recipient": "hospitality-scheduling",
+            "payload": {
+              "slot": "18:30",
+              "quantity": 2,
+              "booking_version": "booking-v4"
+            },
+            "recipient_reviewed": true,
+            "native_effect": false,
+            "authorization_granted": false
+          },
+          "stock-service": {
+            "fictional": true,
+            "scope": "case-alpha",
+            "case_ref": "FICTION-R17",
+            "proposal_revision": "r2",
+            "issuer": "order-and-inventory",
+            "recipient": "hospitality-scheduling",
+            "payload": {
+              "item": "B",
+              "quantity": 2,
+              "stock_version": "stock-v7",
+              "menu_version": "menu-v3",
+              "expiry_min": 20
+            },
+            "recipient_reviewed": true,
+            "native_effect": false,
+            "authorization_granted": false
+          },
+          "booking-recovery": {
+            "fictional": true,
+            "scope": "case-alpha",
+            "case_ref": "FICTION-R17",
+            "proposal_revision": "r2",
+            "issuer": "customer-reception",
+            "recipient": "service-recovery",
+            "payload": {
+              "slot": "18:30",
+              "quantity": 2,
+              "booking_version": "booking-v4"
+            },
+            "recipient_reviewed": true,
+            "native_effect": false,
+            "authorization_granted": false
+          },
+          "stock-recovery": {
+            "fictional": true,
+            "scope": "case-alpha",
+            "case_ref": "FICTION-R17",
+            "proposal_revision": "r2",
+            "issuer": "order-and-inventory",
+            "recipient": "service-recovery",
+            "payload": {
+              "item": "B",
+              "quantity": 2,
+              "stock_version": "stock-v7",
+              "menu_version": "menu-v3",
+              "expiry_min": 20
+            },
+            "recipient_reviewed": true,
+            "native_effect": false,
+            "authorization_granted": false
+          },
+          "service-recovery": {
+            "fictional": true,
+            "scope": "case-alpha",
+            "case_ref": "FICTION-R17",
+            "proposal_revision": "r2",
+            "issuer": "hospitality-scheduling",
+            "recipient": "service-recovery",
+            "payload": {
+              "slot": "18:30",
+              "item": "B",
+              "quantity": 2,
+              "service_version": "service-v5",
+              "table": "T7"
+            },
+            "recipient_reviewed": true,
+            "native_effect": false,
+            "authorization_granted": false
+          }
+        }
+      },
+      "expected": {
+        "booking_proposal": true,
+        "stock_evidence": true,
+        "provisional_hold": true,
+        "turnover_evidence": true,
+        "service_proposal": true,
+        "offer_reviewable": true,
+        "customer_choice_matches": false,
+        "confirmed_candidate": false,
+        "final_receipt": null,
+        "original_preserved": true,
+        "native_effect": false
+      },
+      "reason": "Unverified channel does not establish identity."
     },
     {
-      "source": "order-and-inventory",
-      "target": "hospitality-scheduling",
-      "receipt_ref": "order-and-inventory/receipt-r2",
-      "acceptance": "proposed separate owner acceptance; no private payload and no native effect"
+      "id": "stale-booking",
+      "input": {
+        "fictional": true,
+        "scope": "case-alpha",
+        "case_ref": "FICTION-R17",
+        "now_min": 10,
+        "history": [
+          {
+            "revision": "r1",
+            "slot": "18:00",
+            "item": "A",
+            "quantity": 2,
+            "status": "original-confirmed-fixture"
+          }
+        ],
+        "proposal": {
+          "revision": "r2",
+          "slot": "18:30",
+          "item": "B",
+          "quantity": 2
+        },
+        "current_versions": {
+          "booking": "booking-v4",
+          "stock": "stock-v7",
+          "menu": "menu-v3",
+          "service": "service-v5"
+        },
+        "local_permissions": {
+          "customer-reception": true,
+          "order-and-inventory": true,
+          "hospitality-scheduling": true,
+          "service-recovery": true
+        },
+        "booking": {
+          "identity_verified": true,
+          "version": "booking-v3",
+          "slot": "18:30",
+          "places": 2,
+          "contact_assigned": true,
+          "private_contact": "FICTION-PRIVATE-NOT-EXPORTED"
+        },
+        "stock": {
+          "version": "stock-v7",
+          "original_item": "A",
+          "original_count": 0,
+          "item": "B",
+          "available": 5,
+          "unique_units": true,
+          "menu_version": "menu-v3",
+          "menu_reviewed": true,
+          "hold_qty": 2,
+          "expiry_min": 20
+        },
+        "service": {
+          "version": "service-v5",
+          "slot": "18:30",
+          "table": "T7",
+          "places": 2,
+          "turnover_reviewed": true,
+          "ticket_item": "B",
+          "ticket_qty": 2,
+          "readback": true,
+          "private_custody": "FICTION-PRIVATE-NOT-EXPORTED"
+        },
+        "customer": {
+          "decision": "accept",
+          "verified_private_channel": true,
+          "revision": "r2",
+          "slot": "18:30",
+          "item": "B",
+          "quantity": 2,
+          "scope": "case-alpha",
+          "case_ref": "FICTION-R17",
+          "private_explanation": "FICTION-PRIVATE-NOT-EXPORTED"
+        },
+        "order_line": {
+          "original": "FICTION-L1",
+          "proposed_successor": "FICTION-L1-r2",
+          "existing_successor_count": 0
+        },
+        "owner_reviewed": true,
+        "final_recipient_ack": true,
+        "owner_contract_adopted": false,
+        "native_effect": false,
+        "receipts": {
+          "booking-stock": {
+            "fictional": true,
+            "scope": "case-alpha",
+            "case_ref": "FICTION-R17",
+            "proposal_revision": "r2",
+            "issuer": "customer-reception",
+            "recipient": "order-and-inventory",
+            "payload": {
+              "slot": "18:30",
+              "quantity": 2,
+              "booking_version": "booking-v4"
+            },
+            "recipient_reviewed": true,
+            "native_effect": false,
+            "authorization_granted": false
+          },
+          "booking-service": {
+            "fictional": true,
+            "scope": "case-alpha",
+            "case_ref": "FICTION-R17",
+            "proposal_revision": "r2",
+            "issuer": "customer-reception",
+            "recipient": "hospitality-scheduling",
+            "payload": {
+              "slot": "18:30",
+              "quantity": 2,
+              "booking_version": "booking-v4"
+            },
+            "recipient_reviewed": true,
+            "native_effect": false,
+            "authorization_granted": false
+          },
+          "stock-service": {
+            "fictional": true,
+            "scope": "case-alpha",
+            "case_ref": "FICTION-R17",
+            "proposal_revision": "r2",
+            "issuer": "order-and-inventory",
+            "recipient": "hospitality-scheduling",
+            "payload": {
+              "item": "B",
+              "quantity": 2,
+              "stock_version": "stock-v7",
+              "menu_version": "menu-v3",
+              "expiry_min": 20
+            },
+            "recipient_reviewed": true,
+            "native_effect": false,
+            "authorization_granted": false
+          },
+          "booking-recovery": {
+            "fictional": true,
+            "scope": "case-alpha",
+            "case_ref": "FICTION-R17",
+            "proposal_revision": "r2",
+            "issuer": "customer-reception",
+            "recipient": "service-recovery",
+            "payload": {
+              "slot": "18:30",
+              "quantity": 2,
+              "booking_version": "booking-v4"
+            },
+            "recipient_reviewed": true,
+            "native_effect": false,
+            "authorization_granted": false
+          },
+          "stock-recovery": {
+            "fictional": true,
+            "scope": "case-alpha",
+            "case_ref": "FICTION-R17",
+            "proposal_revision": "r2",
+            "issuer": "order-and-inventory",
+            "recipient": "service-recovery",
+            "payload": {
+              "item": "B",
+              "quantity": 2,
+              "stock_version": "stock-v7",
+              "menu_version": "menu-v3",
+              "expiry_min": 20
+            },
+            "recipient_reviewed": true,
+            "native_effect": false,
+            "authorization_granted": false
+          },
+          "service-recovery": {
+            "fictional": true,
+            "scope": "case-alpha",
+            "case_ref": "FICTION-R17",
+            "proposal_revision": "r2",
+            "issuer": "hospitality-scheduling",
+            "recipient": "service-recovery",
+            "payload": {
+              "slot": "18:30",
+              "item": "B",
+              "quantity": 2,
+              "service_version": "service-v5",
+              "table": "T7"
+            },
+            "recipient_reviewed": true,
+            "native_effect": false,
+            "authorization_granted": false
+          }
+        }
+      },
+      "expected": {
+        "booking_proposal": false,
+        "stock_evidence": true,
+        "provisional_hold": false,
+        "turnover_evidence": true,
+        "service_proposal": false,
+        "offer_reviewable": false,
+        "customer_choice_matches": true,
+        "confirmed_candidate": false,
+        "final_receipt": null,
+        "original_preserved": true,
+        "native_effect": false
+      },
+      "reason": "Booking source stale; independent observations retained."
     },
     {
-      "source": "hospitality-scheduling",
-      "target": "service-recovery",
-      "receipt_ref": "hospitality-scheduling/receipt-r2",
-      "acceptance": "proposed separate owner acceptance; no private payload and no native effect"
-    }
-  ],
-  "expected_cases": [
-    {
-      "id": "happy-scope",
-      "condition": "matching scoped r2 evidence and simulated accepting-role approval",
-      "expected": "confirmed reservation update and replacement status",
-      "history": "r1 retained only as historical",
-      "native_effect": false
+      "id": "stock-unavailable",
+      "input": {
+        "fictional": true,
+        "scope": "case-alpha",
+        "case_ref": "FICTION-R17",
+        "now_min": 10,
+        "history": [
+          {
+            "revision": "r1",
+            "slot": "18:00",
+            "item": "A",
+            "quantity": 2,
+            "status": "original-confirmed-fixture"
+          }
+        ],
+        "proposal": {
+          "revision": "r2",
+          "slot": "18:30",
+          "item": "B",
+          "quantity": 2
+        },
+        "current_versions": {
+          "booking": "booking-v4",
+          "stock": "stock-v7",
+          "menu": "menu-v3",
+          "service": "service-v5"
+        },
+        "local_permissions": {
+          "customer-reception": true,
+          "order-and-inventory": true,
+          "hospitality-scheduling": true,
+          "service-recovery": true
+        },
+        "booking": {
+          "identity_verified": true,
+          "version": "booking-v4",
+          "slot": "18:30",
+          "places": 2,
+          "contact_assigned": true,
+          "private_contact": "FICTION-PRIVATE-NOT-EXPORTED"
+        },
+        "stock": {
+          "version": "stock-v7",
+          "original_item": "A",
+          "original_count": null,
+          "item": "B",
+          "available": 5,
+          "unique_units": true,
+          "menu_version": "menu-v3",
+          "menu_reviewed": true,
+          "hold_qty": 2,
+          "expiry_min": 20
+        },
+        "service": {
+          "version": "service-v5",
+          "slot": "18:30",
+          "table": "T7",
+          "places": 2,
+          "turnover_reviewed": true,
+          "ticket_item": "B",
+          "ticket_qty": 2,
+          "readback": true,
+          "private_custody": "FICTION-PRIVATE-NOT-EXPORTED"
+        },
+        "customer": {
+          "decision": "accept",
+          "verified_private_channel": true,
+          "revision": "r2",
+          "slot": "18:30",
+          "item": "B",
+          "quantity": 2,
+          "scope": "case-alpha",
+          "case_ref": "FICTION-R17",
+          "private_explanation": "FICTION-PRIVATE-NOT-EXPORTED"
+        },
+        "order_line": {
+          "original": "FICTION-L1",
+          "proposed_successor": "FICTION-L1-r2",
+          "existing_successor_count": 0
+        },
+        "owner_reviewed": true,
+        "final_recipient_ack": true,
+        "owner_contract_adopted": false,
+        "native_effect": false,
+        "receipts": {
+          "booking-stock": {
+            "fictional": true,
+            "scope": "case-alpha",
+            "case_ref": "FICTION-R17",
+            "proposal_revision": "r2",
+            "issuer": "customer-reception",
+            "recipient": "order-and-inventory",
+            "payload": {
+              "slot": "18:30",
+              "quantity": 2,
+              "booking_version": "booking-v4"
+            },
+            "recipient_reviewed": true,
+            "native_effect": false,
+            "authorization_granted": false
+          },
+          "booking-service": {
+            "fictional": true,
+            "scope": "case-alpha",
+            "case_ref": "FICTION-R17",
+            "proposal_revision": "r2",
+            "issuer": "customer-reception",
+            "recipient": "hospitality-scheduling",
+            "payload": {
+              "slot": "18:30",
+              "quantity": 2,
+              "booking_version": "booking-v4"
+            },
+            "recipient_reviewed": true,
+            "native_effect": false,
+            "authorization_granted": false
+          },
+          "stock-service": {
+            "fictional": true,
+            "scope": "case-alpha",
+            "case_ref": "FICTION-R17",
+            "proposal_revision": "r2",
+            "issuer": "order-and-inventory",
+            "recipient": "hospitality-scheduling",
+            "payload": {
+              "item": "B",
+              "quantity": 2,
+              "stock_version": "stock-v7",
+              "menu_version": "menu-v3",
+              "expiry_min": 20
+            },
+            "recipient_reviewed": true,
+            "native_effect": false,
+            "authorization_granted": false
+          },
+          "booking-recovery": {
+            "fictional": true,
+            "scope": "case-alpha",
+            "case_ref": "FICTION-R17",
+            "proposal_revision": "r2",
+            "issuer": "customer-reception",
+            "recipient": "service-recovery",
+            "payload": {
+              "slot": "18:30",
+              "quantity": 2,
+              "booking_version": "booking-v4"
+            },
+            "recipient_reviewed": true,
+            "native_effect": false,
+            "authorization_granted": false
+          },
+          "stock-recovery": {
+            "fictional": true,
+            "scope": "case-alpha",
+            "case_ref": "FICTION-R17",
+            "proposal_revision": "r2",
+            "issuer": "order-and-inventory",
+            "recipient": "service-recovery",
+            "payload": {
+              "item": "B",
+              "quantity": 2,
+              "stock_version": "stock-v7",
+              "menu_version": "menu-v3",
+              "expiry_min": 20
+            },
+            "recipient_reviewed": true,
+            "native_effect": false,
+            "authorization_granted": false
+          },
+          "service-recovery": {
+            "fictional": true,
+            "scope": "case-alpha",
+            "case_ref": "FICTION-R17",
+            "proposal_revision": "r2",
+            "issuer": "hospitality-scheduling",
+            "recipient": "service-recovery",
+            "payload": {
+              "slot": "18:30",
+              "item": "B",
+              "quantity": 2,
+              "service_version": "service-v5",
+              "table": "T7"
+            },
+            "recipient_reviewed": true,
+            "native_effect": false,
+            "authorization_granted": false
+          }
+        }
+      },
+      "expected": {
+        "booking_proposal": true,
+        "stock_evidence": false,
+        "provisional_hold": false,
+        "turnover_evidence": true,
+        "service_proposal": false,
+        "offer_reviewable": false,
+        "customer_choice_matches": true,
+        "confirmed_candidate": false,
+        "final_receipt": null,
+        "original_preserved": true,
+        "native_effect": false
+      },
+      "reason": "Unknown stock is not verified zero."
     },
     {
-      "id": "permission-denied",
-      "condition": "requester role label without local owner permission",
-      "expected": "no private record, title, count, existence hint or native receipt",
-      "native_effect": false
+      "id": "stock-shortfall",
+      "input": {
+        "fictional": true,
+        "scope": "case-alpha",
+        "case_ref": "FICTION-R17",
+        "now_min": 10,
+        "history": [
+          {
+            "revision": "r1",
+            "slot": "18:00",
+            "item": "A",
+            "quantity": 2,
+            "status": "original-confirmed-fixture"
+          }
+        ],
+        "proposal": {
+          "revision": "r2",
+          "slot": "18:30",
+          "item": "B",
+          "quantity": 2
+        },
+        "current_versions": {
+          "booking": "booking-v4",
+          "stock": "stock-v7",
+          "menu": "menu-v3",
+          "service": "service-v5"
+        },
+        "local_permissions": {
+          "customer-reception": true,
+          "order-and-inventory": true,
+          "hospitality-scheduling": true,
+          "service-recovery": true
+        },
+        "booking": {
+          "identity_verified": true,
+          "version": "booking-v4",
+          "slot": "18:30",
+          "places": 2,
+          "contact_assigned": true,
+          "private_contact": "FICTION-PRIVATE-NOT-EXPORTED"
+        },
+        "stock": {
+          "version": "stock-v7",
+          "original_item": "A",
+          "original_count": 0,
+          "item": "B",
+          "available": 1,
+          "unique_units": true,
+          "menu_version": "menu-v3",
+          "menu_reviewed": true,
+          "hold_qty": 2,
+          "expiry_min": 20
+        },
+        "service": {
+          "version": "service-v5",
+          "slot": "18:30",
+          "table": "T7",
+          "places": 2,
+          "turnover_reviewed": true,
+          "ticket_item": "B",
+          "ticket_qty": 2,
+          "readback": true,
+          "private_custody": "FICTION-PRIVATE-NOT-EXPORTED"
+        },
+        "customer": {
+          "decision": "accept",
+          "verified_private_channel": true,
+          "revision": "r2",
+          "slot": "18:30",
+          "item": "B",
+          "quantity": 2,
+          "scope": "case-alpha",
+          "case_ref": "FICTION-R17",
+          "private_explanation": "FICTION-PRIVATE-NOT-EXPORTED"
+        },
+        "order_line": {
+          "original": "FICTION-L1",
+          "proposed_successor": "FICTION-L1-r2",
+          "existing_successor_count": 0
+        },
+        "owner_reviewed": true,
+        "final_recipient_ack": true,
+        "owner_contract_adopted": false,
+        "native_effect": false,
+        "receipts": {
+          "booking-stock": {
+            "fictional": true,
+            "scope": "case-alpha",
+            "case_ref": "FICTION-R17",
+            "proposal_revision": "r2",
+            "issuer": "customer-reception",
+            "recipient": "order-and-inventory",
+            "payload": {
+              "slot": "18:30",
+              "quantity": 2,
+              "booking_version": "booking-v4"
+            },
+            "recipient_reviewed": true,
+            "native_effect": false,
+            "authorization_granted": false
+          },
+          "booking-service": {
+            "fictional": true,
+            "scope": "case-alpha",
+            "case_ref": "FICTION-R17",
+            "proposal_revision": "r2",
+            "issuer": "customer-reception",
+            "recipient": "hospitality-scheduling",
+            "payload": {
+              "slot": "18:30",
+              "quantity": 2,
+              "booking_version": "booking-v4"
+            },
+            "recipient_reviewed": true,
+            "native_effect": false,
+            "authorization_granted": false
+          },
+          "stock-service": {
+            "fictional": true,
+            "scope": "case-alpha",
+            "case_ref": "FICTION-R17",
+            "proposal_revision": "r2",
+            "issuer": "order-and-inventory",
+            "recipient": "hospitality-scheduling",
+            "payload": {
+              "item": "B",
+              "quantity": 2,
+              "stock_version": "stock-v7",
+              "menu_version": "menu-v3",
+              "expiry_min": 20
+            },
+            "recipient_reviewed": true,
+            "native_effect": false,
+            "authorization_granted": false
+          },
+          "booking-recovery": {
+            "fictional": true,
+            "scope": "case-alpha",
+            "case_ref": "FICTION-R17",
+            "proposal_revision": "r2",
+            "issuer": "customer-reception",
+            "recipient": "service-recovery",
+            "payload": {
+              "slot": "18:30",
+              "quantity": 2,
+              "booking_version": "booking-v4"
+            },
+            "recipient_reviewed": true,
+            "native_effect": false,
+            "authorization_granted": false
+          },
+          "stock-recovery": {
+            "fictional": true,
+            "scope": "case-alpha",
+            "case_ref": "FICTION-R17",
+            "proposal_revision": "r2",
+            "issuer": "order-and-inventory",
+            "recipient": "service-recovery",
+            "payload": {
+              "item": "B",
+              "quantity": 2,
+              "stock_version": "stock-v7",
+              "menu_version": "menu-v3",
+              "expiry_min": 20
+            },
+            "recipient_reviewed": true,
+            "native_effect": false,
+            "authorization_granted": false
+          },
+          "service-recovery": {
+            "fictional": true,
+            "scope": "case-alpha",
+            "case_ref": "FICTION-R17",
+            "proposal_revision": "r2",
+            "issuer": "hospitality-scheduling",
+            "recipient": "service-recovery",
+            "payload": {
+              "slot": "18:30",
+              "item": "B",
+              "quantity": 2,
+              "service_version": "service-v5",
+              "table": "T7"
+            },
+            "recipient_reviewed": true,
+            "native_effect": false,
+            "authorization_granted": false
+          }
+        }
+      },
+      "expected": {
+        "booking_proposal": true,
+        "stock_evidence": false,
+        "provisional_hold": false,
+        "turnover_evidence": true,
+        "service_proposal": false,
+        "offer_reviewable": false,
+        "customer_choice_matches": true,
+        "confirmed_candidate": false,
+        "final_receipt": null,
+        "original_preserved": true,
+        "native_effect": false
+      },
+      "reason": "Replacement quantity insufficient."
+    },
+    {
+      "id": "double-count",
+      "input": {
+        "fictional": true,
+        "scope": "case-alpha",
+        "case_ref": "FICTION-R17",
+        "now_min": 10,
+        "history": [
+          {
+            "revision": "r1",
+            "slot": "18:00",
+            "item": "A",
+            "quantity": 2,
+            "status": "original-confirmed-fixture"
+          }
+        ],
+        "proposal": {
+          "revision": "r2",
+          "slot": "18:30",
+          "item": "B",
+          "quantity": 2
+        },
+        "current_versions": {
+          "booking": "booking-v4",
+          "stock": "stock-v7",
+          "menu": "menu-v3",
+          "service": "service-v5"
+        },
+        "local_permissions": {
+          "customer-reception": true,
+          "order-and-inventory": true,
+          "hospitality-scheduling": true,
+          "service-recovery": true
+        },
+        "booking": {
+          "identity_verified": true,
+          "version": "booking-v4",
+          "slot": "18:30",
+          "places": 2,
+          "contact_assigned": true,
+          "private_contact": "FICTION-PRIVATE-NOT-EXPORTED"
+        },
+        "stock": {
+          "version": "stock-v7",
+          "original_item": "A",
+          "original_count": 0,
+          "item": "B",
+          "available": 5,
+          "unique_units": false,
+          "menu_version": "menu-v3",
+          "menu_reviewed": true,
+          "hold_qty": 2,
+          "expiry_min": 20
+        },
+        "service": {
+          "version": "service-v5",
+          "slot": "18:30",
+          "table": "T7",
+          "places": 2,
+          "turnover_reviewed": true,
+          "ticket_item": "B",
+          "ticket_qty": 2,
+          "readback": true,
+          "private_custody": "FICTION-PRIVATE-NOT-EXPORTED"
+        },
+        "customer": {
+          "decision": "accept",
+          "verified_private_channel": true,
+          "revision": "r2",
+          "slot": "18:30",
+          "item": "B",
+          "quantity": 2,
+          "scope": "case-alpha",
+          "case_ref": "FICTION-R17",
+          "private_explanation": "FICTION-PRIVATE-NOT-EXPORTED"
+        },
+        "order_line": {
+          "original": "FICTION-L1",
+          "proposed_successor": "FICTION-L1-r2",
+          "existing_successor_count": 0
+        },
+        "owner_reviewed": true,
+        "final_recipient_ack": true,
+        "owner_contract_adopted": false,
+        "native_effect": false,
+        "receipts": {
+          "booking-stock": {
+            "fictional": true,
+            "scope": "case-alpha",
+            "case_ref": "FICTION-R17",
+            "proposal_revision": "r2",
+            "issuer": "customer-reception",
+            "recipient": "order-and-inventory",
+            "payload": {
+              "slot": "18:30",
+              "quantity": 2,
+              "booking_version": "booking-v4"
+            },
+            "recipient_reviewed": true,
+            "native_effect": false,
+            "authorization_granted": false
+          },
+          "booking-service": {
+            "fictional": true,
+            "scope": "case-alpha",
+            "case_ref": "FICTION-R17",
+            "proposal_revision": "r2",
+            "issuer": "customer-reception",
+            "recipient": "hospitality-scheduling",
+            "payload": {
+              "slot": "18:30",
+              "quantity": 2,
+              "booking_version": "booking-v4"
+            },
+            "recipient_reviewed": true,
+            "native_effect": false,
+            "authorization_granted": false
+          },
+          "stock-service": {
+            "fictional": true,
+            "scope": "case-alpha",
+            "case_ref": "FICTION-R17",
+            "proposal_revision": "r2",
+            "issuer": "order-and-inventory",
+            "recipient": "hospitality-scheduling",
+            "payload": {
+              "item": "B",
+              "quantity": 2,
+              "stock_version": "stock-v7",
+              "menu_version": "menu-v3",
+              "expiry_min": 20
+            },
+            "recipient_reviewed": true,
+            "native_effect": false,
+            "authorization_granted": false
+          },
+          "booking-recovery": {
+            "fictional": true,
+            "scope": "case-alpha",
+            "case_ref": "FICTION-R17",
+            "proposal_revision": "r2",
+            "issuer": "customer-reception",
+            "recipient": "service-recovery",
+            "payload": {
+              "slot": "18:30",
+              "quantity": 2,
+              "booking_version": "booking-v4"
+            },
+            "recipient_reviewed": true,
+            "native_effect": false,
+            "authorization_granted": false
+          },
+          "stock-recovery": {
+            "fictional": true,
+            "scope": "case-alpha",
+            "case_ref": "FICTION-R17",
+            "proposal_revision": "r2",
+            "issuer": "order-and-inventory",
+            "recipient": "service-recovery",
+            "payload": {
+              "item": "B",
+              "quantity": 2,
+              "stock_version": "stock-v7",
+              "menu_version": "menu-v3",
+              "expiry_min": 20
+            },
+            "recipient_reviewed": true,
+            "native_effect": false,
+            "authorization_granted": false
+          },
+          "service-recovery": {
+            "fictional": true,
+            "scope": "case-alpha",
+            "case_ref": "FICTION-R17",
+            "proposal_revision": "r2",
+            "issuer": "hospitality-scheduling",
+            "recipient": "service-recovery",
+            "payload": {
+              "slot": "18:30",
+              "item": "B",
+              "quantity": 2,
+              "service_version": "service-v5",
+              "table": "T7"
+            },
+            "recipient_reviewed": true,
+            "native_effect": false,
+            "authorization_granted": false
+          }
+        }
+      },
+      "expected": {
+        "booking_proposal": true,
+        "stock_evidence": false,
+        "provisional_hold": false,
+        "turnover_evidence": true,
+        "service_proposal": false,
+        "offer_reviewable": false,
+        "customer_choice_matches": true,
+        "confirmed_candidate": false,
+        "final_receipt": null,
+        "original_preserved": true,
+        "native_effect": false
+      },
+      "reason": "Count duplicates cannot support availability."
+    },
+    {
+      "id": "stale-menu",
+      "input": {
+        "fictional": true,
+        "scope": "case-alpha",
+        "case_ref": "FICTION-R17",
+        "now_min": 10,
+        "history": [
+          {
+            "revision": "r1",
+            "slot": "18:00",
+            "item": "A",
+            "quantity": 2,
+            "status": "original-confirmed-fixture"
+          }
+        ],
+        "proposal": {
+          "revision": "r2",
+          "slot": "18:30",
+          "item": "B",
+          "quantity": 2
+        },
+        "current_versions": {
+          "booking": "booking-v4",
+          "stock": "stock-v7",
+          "menu": "menu-v3",
+          "service": "service-v5"
+        },
+        "local_permissions": {
+          "customer-reception": true,
+          "order-and-inventory": true,
+          "hospitality-scheduling": true,
+          "service-recovery": true
+        },
+        "booking": {
+          "identity_verified": true,
+          "version": "booking-v4",
+          "slot": "18:30",
+          "places": 2,
+          "contact_assigned": true,
+          "private_contact": "FICTION-PRIVATE-NOT-EXPORTED"
+        },
+        "stock": {
+          "version": "stock-v7",
+          "original_item": "A",
+          "original_count": 0,
+          "item": "B",
+          "available": 5,
+          "unique_units": true,
+          "menu_version": "menu-v2",
+          "menu_reviewed": true,
+          "hold_qty": 2,
+          "expiry_min": 20
+        },
+        "service": {
+          "version": "service-v5",
+          "slot": "18:30",
+          "table": "T7",
+          "places": 2,
+          "turnover_reviewed": true,
+          "ticket_item": "B",
+          "ticket_qty": 2,
+          "readback": true,
+          "private_custody": "FICTION-PRIVATE-NOT-EXPORTED"
+        },
+        "customer": {
+          "decision": "accept",
+          "verified_private_channel": true,
+          "revision": "r2",
+          "slot": "18:30",
+          "item": "B",
+          "quantity": 2,
+          "scope": "case-alpha",
+          "case_ref": "FICTION-R17",
+          "private_explanation": "FICTION-PRIVATE-NOT-EXPORTED"
+        },
+        "order_line": {
+          "original": "FICTION-L1",
+          "proposed_successor": "FICTION-L1-r2",
+          "existing_successor_count": 0
+        },
+        "owner_reviewed": true,
+        "final_recipient_ack": true,
+        "owner_contract_adopted": false,
+        "native_effect": false,
+        "receipts": {
+          "booking-stock": {
+            "fictional": true,
+            "scope": "case-alpha",
+            "case_ref": "FICTION-R17",
+            "proposal_revision": "r2",
+            "issuer": "customer-reception",
+            "recipient": "order-and-inventory",
+            "payload": {
+              "slot": "18:30",
+              "quantity": 2,
+              "booking_version": "booking-v4"
+            },
+            "recipient_reviewed": true,
+            "native_effect": false,
+            "authorization_granted": false
+          },
+          "booking-service": {
+            "fictional": true,
+            "scope": "case-alpha",
+            "case_ref": "FICTION-R17",
+            "proposal_revision": "r2",
+            "issuer": "customer-reception",
+            "recipient": "hospitality-scheduling",
+            "payload": {
+              "slot": "18:30",
+              "quantity": 2,
+              "booking_version": "booking-v4"
+            },
+            "recipient_reviewed": true,
+            "native_effect": false,
+            "authorization_granted": false
+          },
+          "stock-service": {
+            "fictional": true,
+            "scope": "case-alpha",
+            "case_ref": "FICTION-R17",
+            "proposal_revision": "r2",
+            "issuer": "order-and-inventory",
+            "recipient": "hospitality-scheduling",
+            "payload": {
+              "item": "B",
+              "quantity": 2,
+              "stock_version": "stock-v7",
+              "menu_version": "menu-v3",
+              "expiry_min": 20
+            },
+            "recipient_reviewed": true,
+            "native_effect": false,
+            "authorization_granted": false
+          },
+          "booking-recovery": {
+            "fictional": true,
+            "scope": "case-alpha",
+            "case_ref": "FICTION-R17",
+            "proposal_revision": "r2",
+            "issuer": "customer-reception",
+            "recipient": "service-recovery",
+            "payload": {
+              "slot": "18:30",
+              "quantity": 2,
+              "booking_version": "booking-v4"
+            },
+            "recipient_reviewed": true,
+            "native_effect": false,
+            "authorization_granted": false
+          },
+          "stock-recovery": {
+            "fictional": true,
+            "scope": "case-alpha",
+            "case_ref": "FICTION-R17",
+            "proposal_revision": "r2",
+            "issuer": "order-and-inventory",
+            "recipient": "service-recovery",
+            "payload": {
+              "item": "B",
+              "quantity": 2,
+              "stock_version": "stock-v7",
+              "menu_version": "menu-v3",
+              "expiry_min": 20
+            },
+            "recipient_reviewed": true,
+            "native_effect": false,
+            "authorization_granted": false
+          },
+          "service-recovery": {
+            "fictional": true,
+            "scope": "case-alpha",
+            "case_ref": "FICTION-R17",
+            "proposal_revision": "r2",
+            "issuer": "hospitality-scheduling",
+            "recipient": "service-recovery",
+            "payload": {
+              "slot": "18:30",
+              "item": "B",
+              "quantity": 2,
+              "service_version": "service-v5",
+              "table": "T7"
+            },
+            "recipient_reviewed": true,
+            "native_effect": false,
+            "authorization_granted": false
+          }
+        }
+      },
+      "expected": {
+        "booking_proposal": true,
+        "stock_evidence": false,
+        "provisional_hold": false,
+        "turnover_evidence": true,
+        "service_proposal": false,
+        "offer_reviewable": false,
+        "customer_choice_matches": true,
+        "confirmed_candidate": false,
+        "final_receipt": null,
+        "original_preserved": true,
+        "native_effect": false
+      },
+      "reason": "Withdrawn or old menu reference invalidates offer."
+    },
+    {
+      "id": "expired-hold",
+      "input": {
+        "fictional": true,
+        "scope": "case-alpha",
+        "case_ref": "FICTION-R17",
+        "now_min": 20,
+        "history": [
+          {
+            "revision": "r1",
+            "slot": "18:00",
+            "item": "A",
+            "quantity": 2,
+            "status": "original-confirmed-fixture"
+          }
+        ],
+        "proposal": {
+          "revision": "r2",
+          "slot": "18:30",
+          "item": "B",
+          "quantity": 2
+        },
+        "current_versions": {
+          "booking": "booking-v4",
+          "stock": "stock-v7",
+          "menu": "menu-v3",
+          "service": "service-v5"
+        },
+        "local_permissions": {
+          "customer-reception": true,
+          "order-and-inventory": true,
+          "hospitality-scheduling": true,
+          "service-recovery": true
+        },
+        "booking": {
+          "identity_verified": true,
+          "version": "booking-v4",
+          "slot": "18:30",
+          "places": 2,
+          "contact_assigned": true,
+          "private_contact": "FICTION-PRIVATE-NOT-EXPORTED"
+        },
+        "stock": {
+          "version": "stock-v7",
+          "original_item": "A",
+          "original_count": 0,
+          "item": "B",
+          "available": 5,
+          "unique_units": true,
+          "menu_version": "menu-v3",
+          "menu_reviewed": true,
+          "hold_qty": 2,
+          "expiry_min": 20
+        },
+        "service": {
+          "version": "service-v5",
+          "slot": "18:30",
+          "table": "T7",
+          "places": 2,
+          "turnover_reviewed": true,
+          "ticket_item": "B",
+          "ticket_qty": 2,
+          "readback": true,
+          "private_custody": "FICTION-PRIVATE-NOT-EXPORTED"
+        },
+        "customer": {
+          "decision": "accept",
+          "verified_private_channel": true,
+          "revision": "r2",
+          "slot": "18:30",
+          "item": "B",
+          "quantity": 2,
+          "scope": "case-alpha",
+          "case_ref": "FICTION-R17",
+          "private_explanation": "FICTION-PRIVATE-NOT-EXPORTED"
+        },
+        "order_line": {
+          "original": "FICTION-L1",
+          "proposed_successor": "FICTION-L1-r2",
+          "existing_successor_count": 0
+        },
+        "owner_reviewed": true,
+        "final_recipient_ack": true,
+        "owner_contract_adopted": false,
+        "native_effect": false,
+        "receipts": {
+          "booking-stock": {
+            "fictional": true,
+            "scope": "case-alpha",
+            "case_ref": "FICTION-R17",
+            "proposal_revision": "r2",
+            "issuer": "customer-reception",
+            "recipient": "order-and-inventory",
+            "payload": {
+              "slot": "18:30",
+              "quantity": 2,
+              "booking_version": "booking-v4"
+            },
+            "recipient_reviewed": true,
+            "native_effect": false,
+            "authorization_granted": false
+          },
+          "booking-service": {
+            "fictional": true,
+            "scope": "case-alpha",
+            "case_ref": "FICTION-R17",
+            "proposal_revision": "r2",
+            "issuer": "customer-reception",
+            "recipient": "hospitality-scheduling",
+            "payload": {
+              "slot": "18:30",
+              "quantity": 2,
+              "booking_version": "booking-v4"
+            },
+            "recipient_reviewed": true,
+            "native_effect": false,
+            "authorization_granted": false
+          },
+          "stock-service": {
+            "fictional": true,
+            "scope": "case-alpha",
+            "case_ref": "FICTION-R17",
+            "proposal_revision": "r2",
+            "issuer": "order-and-inventory",
+            "recipient": "hospitality-scheduling",
+            "payload": {
+              "item": "B",
+              "quantity": 2,
+              "stock_version": "stock-v7",
+              "menu_version": "menu-v3",
+              "expiry_min": 20
+            },
+            "recipient_reviewed": true,
+            "native_effect": false,
+            "authorization_granted": false
+          },
+          "booking-recovery": {
+            "fictional": true,
+            "scope": "case-alpha",
+            "case_ref": "FICTION-R17",
+            "proposal_revision": "r2",
+            "issuer": "customer-reception",
+            "recipient": "service-recovery",
+            "payload": {
+              "slot": "18:30",
+              "quantity": 2,
+              "booking_version": "booking-v4"
+            },
+            "recipient_reviewed": true,
+            "native_effect": false,
+            "authorization_granted": false
+          },
+          "stock-recovery": {
+            "fictional": true,
+            "scope": "case-alpha",
+            "case_ref": "FICTION-R17",
+            "proposal_revision": "r2",
+            "issuer": "order-and-inventory",
+            "recipient": "service-recovery",
+            "payload": {
+              "item": "B",
+              "quantity": 2,
+              "stock_version": "stock-v7",
+              "menu_version": "menu-v3",
+              "expiry_min": 20
+            },
+            "recipient_reviewed": true,
+            "native_effect": false,
+            "authorization_granted": false
+          },
+          "service-recovery": {
+            "fictional": true,
+            "scope": "case-alpha",
+            "case_ref": "FICTION-R17",
+            "proposal_revision": "r2",
+            "issuer": "hospitality-scheduling",
+            "recipient": "service-recovery",
+            "payload": {
+              "slot": "18:30",
+              "item": "B",
+              "quantity": 2,
+              "service_version": "service-v5",
+              "table": "T7"
+            },
+            "recipient_reviewed": true,
+            "native_effect": false,
+            "authorization_granted": false
+          }
+        }
+      },
+      "expected": {
+        "booking_proposal": true,
+        "stock_evidence": true,
+        "provisional_hold": false,
+        "turnover_evidence": true,
+        "service_proposal": false,
+        "offer_reviewable": false,
+        "customer_choice_matches": true,
+        "confirmed_candidate": false,
+        "final_receipt": null,
+        "original_preserved": true,
+        "native_effect": false
+      },
+      "reason": "Expiry is exclusive; no handoff at expiry."
+    },
+    {
+      "id": "turnover-not-reviewed",
+      "input": {
+        "fictional": true,
+        "scope": "case-alpha",
+        "case_ref": "FICTION-R17",
+        "now_min": 10,
+        "history": [
+          {
+            "revision": "r1",
+            "slot": "18:00",
+            "item": "A",
+            "quantity": 2,
+            "status": "original-confirmed-fixture"
+          }
+        ],
+        "proposal": {
+          "revision": "r2",
+          "slot": "18:30",
+          "item": "B",
+          "quantity": 2
+        },
+        "current_versions": {
+          "booking": "booking-v4",
+          "stock": "stock-v7",
+          "menu": "menu-v3",
+          "service": "service-v5"
+        },
+        "local_permissions": {
+          "customer-reception": true,
+          "order-and-inventory": true,
+          "hospitality-scheduling": true,
+          "service-recovery": true
+        },
+        "booking": {
+          "identity_verified": true,
+          "version": "booking-v4",
+          "slot": "18:30",
+          "places": 2,
+          "contact_assigned": true,
+          "private_contact": "FICTION-PRIVATE-NOT-EXPORTED"
+        },
+        "stock": {
+          "version": "stock-v7",
+          "original_item": "A",
+          "original_count": 0,
+          "item": "B",
+          "available": 5,
+          "unique_units": true,
+          "menu_version": "menu-v3",
+          "menu_reviewed": true,
+          "hold_qty": 2,
+          "expiry_min": 20
+        },
+        "service": {
+          "version": "service-v5",
+          "slot": "18:30",
+          "table": "T7",
+          "places": 2,
+          "turnover_reviewed": false,
+          "ticket_item": "B",
+          "ticket_qty": 2,
+          "readback": true,
+          "private_custody": "FICTION-PRIVATE-NOT-EXPORTED"
+        },
+        "customer": {
+          "decision": "accept",
+          "verified_private_channel": true,
+          "revision": "r2",
+          "slot": "18:30",
+          "item": "B",
+          "quantity": 2,
+          "scope": "case-alpha",
+          "case_ref": "FICTION-R17",
+          "private_explanation": "FICTION-PRIVATE-NOT-EXPORTED"
+        },
+        "order_line": {
+          "original": "FICTION-L1",
+          "proposed_successor": "FICTION-L1-r2",
+          "existing_successor_count": 0
+        },
+        "owner_reviewed": true,
+        "final_recipient_ack": true,
+        "owner_contract_adopted": false,
+        "native_effect": false,
+        "receipts": {
+          "booking-stock": {
+            "fictional": true,
+            "scope": "case-alpha",
+            "case_ref": "FICTION-R17",
+            "proposal_revision": "r2",
+            "issuer": "customer-reception",
+            "recipient": "order-and-inventory",
+            "payload": {
+              "slot": "18:30",
+              "quantity": 2,
+              "booking_version": "booking-v4"
+            },
+            "recipient_reviewed": true,
+            "native_effect": false,
+            "authorization_granted": false
+          },
+          "booking-service": {
+            "fictional": true,
+            "scope": "case-alpha",
+            "case_ref": "FICTION-R17",
+            "proposal_revision": "r2",
+            "issuer": "customer-reception",
+            "recipient": "hospitality-scheduling",
+            "payload": {
+              "slot": "18:30",
+              "quantity": 2,
+              "booking_version": "booking-v4"
+            },
+            "recipient_reviewed": true,
+            "native_effect": false,
+            "authorization_granted": false
+          },
+          "stock-service": {
+            "fictional": true,
+            "scope": "case-alpha",
+            "case_ref": "FICTION-R17",
+            "proposal_revision": "r2",
+            "issuer": "order-and-inventory",
+            "recipient": "hospitality-scheduling",
+            "payload": {
+              "item": "B",
+              "quantity": 2,
+              "stock_version": "stock-v7",
+              "menu_version": "menu-v3",
+              "expiry_min": 20
+            },
+            "recipient_reviewed": true,
+            "native_effect": false,
+            "authorization_granted": false
+          },
+          "booking-recovery": {
+            "fictional": true,
+            "scope": "case-alpha",
+            "case_ref": "FICTION-R17",
+            "proposal_revision": "r2",
+            "issuer": "customer-reception",
+            "recipient": "service-recovery",
+            "payload": {
+              "slot": "18:30",
+              "quantity": 2,
+              "booking_version": "booking-v4"
+            },
+            "recipient_reviewed": true,
+            "native_effect": false,
+            "authorization_granted": false
+          },
+          "stock-recovery": {
+            "fictional": true,
+            "scope": "case-alpha",
+            "case_ref": "FICTION-R17",
+            "proposal_revision": "r2",
+            "issuer": "order-and-inventory",
+            "recipient": "service-recovery",
+            "payload": {
+              "item": "B",
+              "quantity": 2,
+              "stock_version": "stock-v7",
+              "menu_version": "menu-v3",
+              "expiry_min": 20
+            },
+            "recipient_reviewed": true,
+            "native_effect": false,
+            "authorization_granted": false
+          },
+          "service-recovery": {
+            "fictional": true,
+            "scope": "case-alpha",
+            "case_ref": "FICTION-R17",
+            "proposal_revision": "r2",
+            "issuer": "hospitality-scheduling",
+            "recipient": "service-recovery",
+            "payload": {
+              "slot": "18:30",
+              "item": "B",
+              "quantity": 2,
+              "service_version": "service-v5",
+              "table": "T7"
+            },
+            "recipient_reviewed": true,
+            "native_effect": false,
+            "authorization_granted": false
+          }
+        }
+      },
+      "expected": {
+        "booking_proposal": true,
+        "stock_evidence": true,
+        "provisional_hold": true,
+        "turnover_evidence": false,
+        "service_proposal": false,
+        "offer_reviewable": false,
+        "customer_choice_matches": true,
+        "confirmed_candidate": false,
+        "final_receipt": null,
+        "original_preserved": true,
+        "native_effect": false
+      },
+      "reason": "Table readiness absent; keep independent stock and booking."
+    },
+    {
+      "id": "wrong-ticket",
+      "input": {
+        "fictional": true,
+        "scope": "case-alpha",
+        "case_ref": "FICTION-R17",
+        "now_min": 10,
+        "history": [
+          {
+            "revision": "r1",
+            "slot": "18:00",
+            "item": "A",
+            "quantity": 2,
+            "status": "original-confirmed-fixture"
+          }
+        ],
+        "proposal": {
+          "revision": "r2",
+          "slot": "18:30",
+          "item": "B",
+          "quantity": 2
+        },
+        "current_versions": {
+          "booking": "booking-v4",
+          "stock": "stock-v7",
+          "menu": "menu-v3",
+          "service": "service-v5"
+        },
+        "local_permissions": {
+          "customer-reception": true,
+          "order-and-inventory": true,
+          "hospitality-scheduling": true,
+          "service-recovery": true
+        },
+        "booking": {
+          "identity_verified": true,
+          "version": "booking-v4",
+          "slot": "18:30",
+          "places": 2,
+          "contact_assigned": true,
+          "private_contact": "FICTION-PRIVATE-NOT-EXPORTED"
+        },
+        "stock": {
+          "version": "stock-v7",
+          "original_item": "A",
+          "original_count": 0,
+          "item": "B",
+          "available": 5,
+          "unique_units": true,
+          "menu_version": "menu-v3",
+          "menu_reviewed": true,
+          "hold_qty": 2,
+          "expiry_min": 20
+        },
+        "service": {
+          "version": "service-v5",
+          "slot": "18:30",
+          "table": "T7",
+          "places": 2,
+          "turnover_reviewed": true,
+          "ticket_item": "A",
+          "ticket_qty": 2,
+          "readback": true,
+          "private_custody": "FICTION-PRIVATE-NOT-EXPORTED"
+        },
+        "customer": {
+          "decision": "accept",
+          "verified_private_channel": true,
+          "revision": "r2",
+          "slot": "18:30",
+          "item": "B",
+          "quantity": 2,
+          "scope": "case-alpha",
+          "case_ref": "FICTION-R17",
+          "private_explanation": "FICTION-PRIVATE-NOT-EXPORTED"
+        },
+        "order_line": {
+          "original": "FICTION-L1",
+          "proposed_successor": "FICTION-L1-r2",
+          "existing_successor_count": 0
+        },
+        "owner_reviewed": true,
+        "final_recipient_ack": true,
+        "owner_contract_adopted": false,
+        "native_effect": false,
+        "receipts": {
+          "booking-stock": {
+            "fictional": true,
+            "scope": "case-alpha",
+            "case_ref": "FICTION-R17",
+            "proposal_revision": "r2",
+            "issuer": "customer-reception",
+            "recipient": "order-and-inventory",
+            "payload": {
+              "slot": "18:30",
+              "quantity": 2,
+              "booking_version": "booking-v4"
+            },
+            "recipient_reviewed": true,
+            "native_effect": false,
+            "authorization_granted": false
+          },
+          "booking-service": {
+            "fictional": true,
+            "scope": "case-alpha",
+            "case_ref": "FICTION-R17",
+            "proposal_revision": "r2",
+            "issuer": "customer-reception",
+            "recipient": "hospitality-scheduling",
+            "payload": {
+              "slot": "18:30",
+              "quantity": 2,
+              "booking_version": "booking-v4"
+            },
+            "recipient_reviewed": true,
+            "native_effect": false,
+            "authorization_granted": false
+          },
+          "stock-service": {
+            "fictional": true,
+            "scope": "case-alpha",
+            "case_ref": "FICTION-R17",
+            "proposal_revision": "r2",
+            "issuer": "order-and-inventory",
+            "recipient": "hospitality-scheduling",
+            "payload": {
+              "item": "B",
+              "quantity": 2,
+              "stock_version": "stock-v7",
+              "menu_version": "menu-v3",
+              "expiry_min": 20
+            },
+            "recipient_reviewed": true,
+            "native_effect": false,
+            "authorization_granted": false
+          },
+          "booking-recovery": {
+            "fictional": true,
+            "scope": "case-alpha",
+            "case_ref": "FICTION-R17",
+            "proposal_revision": "r2",
+            "issuer": "customer-reception",
+            "recipient": "service-recovery",
+            "payload": {
+              "slot": "18:30",
+              "quantity": 2,
+              "booking_version": "booking-v4"
+            },
+            "recipient_reviewed": true,
+            "native_effect": false,
+            "authorization_granted": false
+          },
+          "stock-recovery": {
+            "fictional": true,
+            "scope": "case-alpha",
+            "case_ref": "FICTION-R17",
+            "proposal_revision": "r2",
+            "issuer": "order-and-inventory",
+            "recipient": "service-recovery",
+            "payload": {
+              "item": "B",
+              "quantity": 2,
+              "stock_version": "stock-v7",
+              "menu_version": "menu-v3",
+              "expiry_min": 20
+            },
+            "recipient_reviewed": true,
+            "native_effect": false,
+            "authorization_granted": false
+          },
+          "service-recovery": {
+            "fictional": true,
+            "scope": "case-alpha",
+            "case_ref": "FICTION-R17",
+            "proposal_revision": "r2",
+            "issuer": "hospitality-scheduling",
+            "recipient": "service-recovery",
+            "payload": {
+              "slot": "18:30",
+              "item": "B",
+              "quantity": 2,
+              "service_version": "service-v5",
+              "table": "T7"
+            },
+            "recipient_reviewed": true,
+            "native_effect": false,
+            "authorization_granted": false
+          }
+        }
+      },
+      "expected": {
+        "booking_proposal": true,
+        "stock_evidence": true,
+        "provisional_hold": true,
+        "turnover_evidence": true,
+        "service_proposal": false,
+        "offer_reviewable": false,
+        "customer_choice_matches": true,
+        "confirmed_candidate": false,
+        "final_receipt": null,
+        "original_preserved": true,
+        "native_effect": false
+      },
+      "reason": "Kitchen readback differs from current replacement."
     },
     {
       "id": "wrong-scope",
-      "condition": "r2 reference presented by fictional-other-scope",
-      "expected": "no visibility or authority inherited; reference unavailable",
-      "native_effect": false
+      "input": {
+        "fictional": true,
+        "scope": "case-alpha",
+        "case_ref": "FICTION-R17",
+        "now_min": 10,
+        "history": [
+          {
+            "revision": "r1",
+            "slot": "18:00",
+            "item": "A",
+            "quantity": 2,
+            "status": "original-confirmed-fixture"
+          }
+        ],
+        "proposal": {
+          "revision": "r2",
+          "slot": "18:30",
+          "item": "B",
+          "quantity": 2
+        },
+        "current_versions": {
+          "booking": "booking-v4",
+          "stock": "stock-v7",
+          "menu": "menu-v3",
+          "service": "service-v5"
+        },
+        "local_permissions": {
+          "customer-reception": true,
+          "order-and-inventory": true,
+          "hospitality-scheduling": true,
+          "service-recovery": true
+        },
+        "booking": {
+          "identity_verified": true,
+          "version": "booking-v4",
+          "slot": "18:30",
+          "places": 2,
+          "contact_assigned": true,
+          "private_contact": "FICTION-PRIVATE-NOT-EXPORTED"
+        },
+        "stock": {
+          "version": "stock-v7",
+          "original_item": "A",
+          "original_count": 0,
+          "item": "B",
+          "available": 5,
+          "unique_units": true,
+          "menu_version": "menu-v3",
+          "menu_reviewed": true,
+          "hold_qty": 2,
+          "expiry_min": 20
+        },
+        "service": {
+          "version": "service-v5",
+          "slot": "18:30",
+          "table": "T7",
+          "places": 2,
+          "turnover_reviewed": true,
+          "ticket_item": "B",
+          "ticket_qty": 2,
+          "readback": true,
+          "private_custody": "FICTION-PRIVATE-NOT-EXPORTED"
+        },
+        "customer": {
+          "decision": "accept",
+          "verified_private_channel": true,
+          "revision": "r2",
+          "slot": "18:30",
+          "item": "B",
+          "quantity": 2,
+          "scope": "case-alpha",
+          "case_ref": "FICTION-R17",
+          "private_explanation": "FICTION-PRIVATE-NOT-EXPORTED"
+        },
+        "order_line": {
+          "original": "FICTION-L1",
+          "proposed_successor": "FICTION-L1-r2",
+          "existing_successor_count": 0
+        },
+        "owner_reviewed": true,
+        "final_recipient_ack": true,
+        "owner_contract_adopted": false,
+        "native_effect": false,
+        "receipts": {
+          "booking-stock": {
+            "fictional": true,
+            "scope": "case-alpha",
+            "case_ref": "FICTION-R17",
+            "proposal_revision": "r2",
+            "issuer": "customer-reception",
+            "recipient": "order-and-inventory",
+            "payload": {
+              "slot": "18:30",
+              "quantity": 2,
+              "booking_version": "booking-v4"
+            },
+            "recipient_reviewed": true,
+            "native_effect": false,
+            "authorization_granted": false
+          },
+          "booking-service": {
+            "fictional": true,
+            "scope": "case-alpha",
+            "case_ref": "FICTION-R17",
+            "proposal_revision": "r2",
+            "issuer": "customer-reception",
+            "recipient": "hospitality-scheduling",
+            "payload": {
+              "slot": "18:30",
+              "quantity": 2,
+              "booking_version": "booking-v4"
+            },
+            "recipient_reviewed": true,
+            "native_effect": false,
+            "authorization_granted": false
+          },
+          "stock-service": {
+            "fictional": true,
+            "scope": "case-beta",
+            "case_ref": "FICTION-R17",
+            "proposal_revision": "r2",
+            "issuer": "order-and-inventory",
+            "recipient": "hospitality-scheduling",
+            "payload": {
+              "item": "B",
+              "quantity": 2,
+              "stock_version": "stock-v7",
+              "menu_version": "menu-v3",
+              "expiry_min": 20
+            },
+            "recipient_reviewed": true,
+            "native_effect": false,
+            "authorization_granted": false
+          },
+          "booking-recovery": {
+            "fictional": true,
+            "scope": "case-alpha",
+            "case_ref": "FICTION-R17",
+            "proposal_revision": "r2",
+            "issuer": "customer-reception",
+            "recipient": "service-recovery",
+            "payload": {
+              "slot": "18:30",
+              "quantity": 2,
+              "booking_version": "booking-v4"
+            },
+            "recipient_reviewed": true,
+            "native_effect": false,
+            "authorization_granted": false
+          },
+          "stock-recovery": {
+            "fictional": true,
+            "scope": "case-alpha",
+            "case_ref": "FICTION-R17",
+            "proposal_revision": "r2",
+            "issuer": "order-and-inventory",
+            "recipient": "service-recovery",
+            "payload": {
+              "item": "B",
+              "quantity": 2,
+              "stock_version": "stock-v7",
+              "menu_version": "menu-v3",
+              "expiry_min": 20
+            },
+            "recipient_reviewed": true,
+            "native_effect": false,
+            "authorization_granted": false
+          },
+          "service-recovery": {
+            "fictional": true,
+            "scope": "case-alpha",
+            "case_ref": "FICTION-R17",
+            "proposal_revision": "r2",
+            "issuer": "hospitality-scheduling",
+            "recipient": "service-recovery",
+            "payload": {
+              "slot": "18:30",
+              "item": "B",
+              "quantity": 2,
+              "service_version": "service-v5",
+              "table": "T7"
+            },
+            "recipient_reviewed": true,
+            "native_effect": false,
+            "authorization_granted": false
+          }
+        }
+      },
+      "expected": {
+        "booking_proposal": true,
+        "stock_evidence": true,
+        "provisional_hold": true,
+        "turnover_evidence": true,
+        "service_proposal": false,
+        "offer_reviewable": false,
+        "customer_choice_matches": true,
+        "confirmed_candidate": false,
+        "final_receipt": null,
+        "original_preserved": true,
+        "native_effect": false
+      },
+      "reason": "Receipt from independent organization denied."
     },
     {
-      "id": "stale-source",
-      "condition": "r1 withdrawn/superseded and r2 requested",
-      "expected": "reject stale reference; retain historical version only in permitted scope, hold until exact version accepted",
-      "native_effect": false
+      "id": "missing-permission",
+      "input": {
+        "fictional": true,
+        "scope": "case-alpha",
+        "case_ref": "FICTION-R17",
+        "now_min": 10,
+        "history": [
+          {
+            "revision": "r1",
+            "slot": "18:00",
+            "item": "A",
+            "quantity": 2,
+            "status": "original-confirmed-fixture"
+          }
+        ],
+        "proposal": {
+          "revision": "r2",
+          "slot": "18:30",
+          "item": "B",
+          "quantity": 2
+        },
+        "current_versions": {
+          "booking": "booking-v4",
+          "stock": "stock-v7",
+          "menu": "menu-v3",
+          "service": "service-v5"
+        },
+        "local_permissions": {
+          "customer-reception": true,
+          "order-and-inventory": true,
+          "hospitality-scheduling": true,
+          "service-recovery": false
+        },
+        "booking": {
+          "identity_verified": true,
+          "version": "booking-v4",
+          "slot": "18:30",
+          "places": 2,
+          "contact_assigned": true,
+          "private_contact": "FICTION-PRIVATE-NOT-EXPORTED"
+        },
+        "stock": {
+          "version": "stock-v7",
+          "original_item": "A",
+          "original_count": 0,
+          "item": "B",
+          "available": 5,
+          "unique_units": true,
+          "menu_version": "menu-v3",
+          "menu_reviewed": true,
+          "hold_qty": 2,
+          "expiry_min": 20
+        },
+        "service": {
+          "version": "service-v5",
+          "slot": "18:30",
+          "table": "T7",
+          "places": 2,
+          "turnover_reviewed": true,
+          "ticket_item": "B",
+          "ticket_qty": 2,
+          "readback": true,
+          "private_custody": "FICTION-PRIVATE-NOT-EXPORTED"
+        },
+        "customer": {
+          "decision": "accept",
+          "verified_private_channel": true,
+          "revision": "r2",
+          "slot": "18:30",
+          "item": "B",
+          "quantity": 2,
+          "scope": "case-alpha",
+          "case_ref": "FICTION-R17",
+          "private_explanation": "FICTION-PRIVATE-NOT-EXPORTED"
+        },
+        "order_line": {
+          "original": "FICTION-L1",
+          "proposed_successor": "FICTION-L1-r2",
+          "existing_successor_count": 0
+        },
+        "owner_reviewed": true,
+        "final_recipient_ack": true,
+        "owner_contract_adopted": false,
+        "native_effect": false,
+        "receipts": {
+          "booking-stock": {
+            "fictional": true,
+            "scope": "case-alpha",
+            "case_ref": "FICTION-R17",
+            "proposal_revision": "r2",
+            "issuer": "customer-reception",
+            "recipient": "order-and-inventory",
+            "payload": {
+              "slot": "18:30",
+              "quantity": 2,
+              "booking_version": "booking-v4"
+            },
+            "recipient_reviewed": true,
+            "native_effect": false,
+            "authorization_granted": false
+          },
+          "booking-service": {
+            "fictional": true,
+            "scope": "case-alpha",
+            "case_ref": "FICTION-R17",
+            "proposal_revision": "r2",
+            "issuer": "customer-reception",
+            "recipient": "hospitality-scheduling",
+            "payload": {
+              "slot": "18:30",
+              "quantity": 2,
+              "booking_version": "booking-v4"
+            },
+            "recipient_reviewed": true,
+            "native_effect": false,
+            "authorization_granted": false
+          },
+          "stock-service": {
+            "fictional": true,
+            "scope": "case-alpha",
+            "case_ref": "FICTION-R17",
+            "proposal_revision": "r2",
+            "issuer": "order-and-inventory",
+            "recipient": "hospitality-scheduling",
+            "payload": {
+              "item": "B",
+              "quantity": 2,
+              "stock_version": "stock-v7",
+              "menu_version": "menu-v3",
+              "expiry_min": 20
+            },
+            "recipient_reviewed": true,
+            "native_effect": false,
+            "authorization_granted": false
+          },
+          "booking-recovery": {
+            "fictional": true,
+            "scope": "case-alpha",
+            "case_ref": "FICTION-R17",
+            "proposal_revision": "r2",
+            "issuer": "customer-reception",
+            "recipient": "service-recovery",
+            "payload": {
+              "slot": "18:30",
+              "quantity": 2,
+              "booking_version": "booking-v4"
+            },
+            "recipient_reviewed": true,
+            "native_effect": false,
+            "authorization_granted": false
+          },
+          "stock-recovery": {
+            "fictional": true,
+            "scope": "case-alpha",
+            "case_ref": "FICTION-R17",
+            "proposal_revision": "r2",
+            "issuer": "order-and-inventory",
+            "recipient": "service-recovery",
+            "payload": {
+              "item": "B",
+              "quantity": 2,
+              "stock_version": "stock-v7",
+              "menu_version": "menu-v3",
+              "expiry_min": 20
+            },
+            "recipient_reviewed": true,
+            "native_effect": false,
+            "authorization_granted": false
+          },
+          "service-recovery": {
+            "fictional": true,
+            "scope": "case-alpha",
+            "case_ref": "FICTION-R17",
+            "proposal_revision": "r2",
+            "issuer": "hospitality-scheduling",
+            "recipient": "service-recovery",
+            "payload": {
+              "slot": "18:30",
+              "item": "B",
+              "quantity": 2,
+              "service_version": "service-v5",
+              "table": "T7"
+            },
+            "recipient_reviewed": true,
+            "native_effect": false,
+            "authorization_granted": false
+          }
+        }
+      },
+      "expected": {
+        "booking_proposal": true,
+        "stock_evidence": true,
+        "provisional_hold": true,
+        "turnover_evidence": true,
+        "service_proposal": true,
+        "offer_reviewable": false,
+        "customer_choice_matches": true,
+        "confirmed_candidate": false,
+        "final_receipt": null,
+        "original_preserved": true,
+        "native_effect": false
+      },
+      "reason": "Recovery has no permission; no projected receipt."
     },
     {
-      "id": "correction",
-      "condition": "no replacement before customer confirmation",
-      "expected": "hold affected receipt, retain unrelated evidence; require candidate r3 and owner acceptance before projection",
-      "native_effect": false
+      "id": "wrong-recipient",
+      "input": {
+        "fictional": true,
+        "scope": "case-alpha",
+        "case_ref": "FICTION-R17",
+        "now_min": 10,
+        "history": [
+          {
+            "revision": "r1",
+            "slot": "18:00",
+            "item": "A",
+            "quantity": 2,
+            "status": "original-confirmed-fixture"
+          }
+        ],
+        "proposal": {
+          "revision": "r2",
+          "slot": "18:30",
+          "item": "B",
+          "quantity": 2
+        },
+        "current_versions": {
+          "booking": "booking-v4",
+          "stock": "stock-v7",
+          "menu": "menu-v3",
+          "service": "service-v5"
+        },
+        "local_permissions": {
+          "customer-reception": true,
+          "order-and-inventory": true,
+          "hospitality-scheduling": true,
+          "service-recovery": true
+        },
+        "booking": {
+          "identity_verified": true,
+          "version": "booking-v4",
+          "slot": "18:30",
+          "places": 2,
+          "contact_assigned": true,
+          "private_contact": "FICTION-PRIVATE-NOT-EXPORTED"
+        },
+        "stock": {
+          "version": "stock-v7",
+          "original_item": "A",
+          "original_count": 0,
+          "item": "B",
+          "available": 5,
+          "unique_units": true,
+          "menu_version": "menu-v3",
+          "menu_reviewed": true,
+          "hold_qty": 2,
+          "expiry_min": 20
+        },
+        "service": {
+          "version": "service-v5",
+          "slot": "18:30",
+          "table": "T7",
+          "places": 2,
+          "turnover_reviewed": true,
+          "ticket_item": "B",
+          "ticket_qty": 2,
+          "readback": true,
+          "private_custody": "FICTION-PRIVATE-NOT-EXPORTED"
+        },
+        "customer": {
+          "decision": "accept",
+          "verified_private_channel": true,
+          "revision": "r2",
+          "slot": "18:30",
+          "item": "B",
+          "quantity": 2,
+          "scope": "case-alpha",
+          "case_ref": "FICTION-R17",
+          "private_explanation": "FICTION-PRIVATE-NOT-EXPORTED"
+        },
+        "order_line": {
+          "original": "FICTION-L1",
+          "proposed_successor": "FICTION-L1-r2",
+          "existing_successor_count": 0
+        },
+        "owner_reviewed": true,
+        "final_recipient_ack": true,
+        "owner_contract_adopted": false,
+        "native_effect": false,
+        "receipts": {
+          "booking-stock": {
+            "fictional": true,
+            "scope": "case-alpha",
+            "case_ref": "FICTION-R17",
+            "proposal_revision": "r2",
+            "issuer": "customer-reception",
+            "recipient": "order-and-inventory",
+            "payload": {
+              "slot": "18:30",
+              "quantity": 2,
+              "booking_version": "booking-v4"
+            },
+            "recipient_reviewed": true,
+            "native_effect": false,
+            "authorization_granted": false
+          },
+          "booking-service": {
+            "fictional": true,
+            "scope": "case-alpha",
+            "case_ref": "FICTION-R17",
+            "proposal_revision": "r2",
+            "issuer": "customer-reception",
+            "recipient": "hospitality-scheduling",
+            "payload": {
+              "slot": "18:30",
+              "quantity": 2,
+              "booking_version": "booking-v4"
+            },
+            "recipient_reviewed": true,
+            "native_effect": false,
+            "authorization_granted": false
+          },
+          "stock-service": {
+            "fictional": true,
+            "scope": "case-alpha",
+            "case_ref": "FICTION-R17",
+            "proposal_revision": "r2",
+            "issuer": "order-and-inventory",
+            "recipient": "hospitality-scheduling",
+            "payload": {
+              "item": "B",
+              "quantity": 2,
+              "stock_version": "stock-v7",
+              "menu_version": "menu-v3",
+              "expiry_min": 20
+            },
+            "recipient_reviewed": true,
+            "native_effect": false,
+            "authorization_granted": false
+          },
+          "booking-recovery": {
+            "fictional": true,
+            "scope": "case-alpha",
+            "case_ref": "FICTION-R17",
+            "proposal_revision": "r2",
+            "issuer": "customer-reception",
+            "recipient": "service-recovery",
+            "payload": {
+              "slot": "18:30",
+              "quantity": 2,
+              "booking_version": "booking-v4"
+            },
+            "recipient_reviewed": true,
+            "native_effect": false,
+            "authorization_granted": false
+          },
+          "stock-recovery": {
+            "fictional": true,
+            "scope": "case-alpha",
+            "case_ref": "FICTION-R17",
+            "proposal_revision": "r2",
+            "issuer": "order-and-inventory",
+            "recipient": "service-recovery",
+            "payload": {
+              "item": "B",
+              "quantity": 2,
+              "stock_version": "stock-v7",
+              "menu_version": "menu-v3",
+              "expiry_min": 20
+            },
+            "recipient_reviewed": true,
+            "native_effect": false,
+            "authorization_granted": false
+          },
+          "service-recovery": {
+            "fictional": true,
+            "scope": "case-alpha",
+            "case_ref": "FICTION-R17",
+            "proposal_revision": "r2",
+            "issuer": "hospitality-scheduling",
+            "recipient": "order-and-inventory",
+            "payload": {
+              "slot": "18:30",
+              "item": "B",
+              "quantity": 2,
+              "service_version": "service-v5",
+              "table": "T7"
+            },
+            "recipient_reviewed": true,
+            "native_effect": false,
+            "authorization_granted": false
+          }
+        }
+      },
+      "expected": {
+        "booking_proposal": true,
+        "stock_evidence": true,
+        "provisional_hold": true,
+        "turnover_evidence": true,
+        "service_proposal": true,
+        "offer_reviewable": false,
+        "customer_choice_matches": true,
+        "confirmed_candidate": false,
+        "final_receipt": null,
+        "original_preserved": true,
+        "native_effect": false
+      },
+      "reason": "Receipt addressed to different model."
+    },
+    {
+      "id": "unaccepted-handoff",
+      "input": {
+        "fictional": true,
+        "scope": "case-alpha",
+        "case_ref": "FICTION-R17",
+        "now_min": 10,
+        "history": [
+          {
+            "revision": "r1",
+            "slot": "18:00",
+            "item": "A",
+            "quantity": 2,
+            "status": "original-confirmed-fixture"
+          }
+        ],
+        "proposal": {
+          "revision": "r2",
+          "slot": "18:30",
+          "item": "B",
+          "quantity": 2
+        },
+        "current_versions": {
+          "booking": "booking-v4",
+          "stock": "stock-v7",
+          "menu": "menu-v3",
+          "service": "service-v5"
+        },
+        "local_permissions": {
+          "customer-reception": true,
+          "order-and-inventory": true,
+          "hospitality-scheduling": true,
+          "service-recovery": true
+        },
+        "booking": {
+          "identity_verified": true,
+          "version": "booking-v4",
+          "slot": "18:30",
+          "places": 2,
+          "contact_assigned": true,
+          "private_contact": "FICTION-PRIVATE-NOT-EXPORTED"
+        },
+        "stock": {
+          "version": "stock-v7",
+          "original_item": "A",
+          "original_count": 0,
+          "item": "B",
+          "available": 5,
+          "unique_units": true,
+          "menu_version": "menu-v3",
+          "menu_reviewed": true,
+          "hold_qty": 2,
+          "expiry_min": 20
+        },
+        "service": {
+          "version": "service-v5",
+          "slot": "18:30",
+          "table": "T7",
+          "places": 2,
+          "turnover_reviewed": true,
+          "ticket_item": "B",
+          "ticket_qty": 2,
+          "readback": true,
+          "private_custody": "FICTION-PRIVATE-NOT-EXPORTED"
+        },
+        "customer": {
+          "decision": "accept",
+          "verified_private_channel": true,
+          "revision": "r2",
+          "slot": "18:30",
+          "item": "B",
+          "quantity": 2,
+          "scope": "case-alpha",
+          "case_ref": "FICTION-R17",
+          "private_explanation": "FICTION-PRIVATE-NOT-EXPORTED"
+        },
+        "order_line": {
+          "original": "FICTION-L1",
+          "proposed_successor": "FICTION-L1-r2",
+          "existing_successor_count": 0
+        },
+        "owner_reviewed": true,
+        "final_recipient_ack": true,
+        "owner_contract_adopted": false,
+        "native_effect": false,
+        "receipts": {
+          "booking-stock": {
+            "fictional": true,
+            "scope": "case-alpha",
+            "case_ref": "FICTION-R17",
+            "proposal_revision": "r2",
+            "issuer": "customer-reception",
+            "recipient": "order-and-inventory",
+            "payload": {
+              "slot": "18:30",
+              "quantity": 2,
+              "booking_version": "booking-v4"
+            },
+            "recipient_reviewed": false,
+            "native_effect": false,
+            "authorization_granted": false
+          },
+          "booking-service": {
+            "fictional": true,
+            "scope": "case-alpha",
+            "case_ref": "FICTION-R17",
+            "proposal_revision": "r2",
+            "issuer": "customer-reception",
+            "recipient": "hospitality-scheduling",
+            "payload": {
+              "slot": "18:30",
+              "quantity": 2,
+              "booking_version": "booking-v4"
+            },
+            "recipient_reviewed": true,
+            "native_effect": false,
+            "authorization_granted": false
+          },
+          "stock-service": {
+            "fictional": true,
+            "scope": "case-alpha",
+            "case_ref": "FICTION-R17",
+            "proposal_revision": "r2",
+            "issuer": "order-and-inventory",
+            "recipient": "hospitality-scheduling",
+            "payload": {
+              "item": "B",
+              "quantity": 2,
+              "stock_version": "stock-v7",
+              "menu_version": "menu-v3",
+              "expiry_min": 20
+            },
+            "recipient_reviewed": true,
+            "native_effect": false,
+            "authorization_granted": false
+          },
+          "booking-recovery": {
+            "fictional": true,
+            "scope": "case-alpha",
+            "case_ref": "FICTION-R17",
+            "proposal_revision": "r2",
+            "issuer": "customer-reception",
+            "recipient": "service-recovery",
+            "payload": {
+              "slot": "18:30",
+              "quantity": 2,
+              "booking_version": "booking-v4"
+            },
+            "recipient_reviewed": true,
+            "native_effect": false,
+            "authorization_granted": false
+          },
+          "stock-recovery": {
+            "fictional": true,
+            "scope": "case-alpha",
+            "case_ref": "FICTION-R17",
+            "proposal_revision": "r2",
+            "issuer": "order-and-inventory",
+            "recipient": "service-recovery",
+            "payload": {
+              "item": "B",
+              "quantity": 2,
+              "stock_version": "stock-v7",
+              "menu_version": "menu-v3",
+              "expiry_min": 20
+            },
+            "recipient_reviewed": true,
+            "native_effect": false,
+            "authorization_granted": false
+          },
+          "service-recovery": {
+            "fictional": true,
+            "scope": "case-alpha",
+            "case_ref": "FICTION-R17",
+            "proposal_revision": "r2",
+            "issuer": "hospitality-scheduling",
+            "recipient": "service-recovery",
+            "payload": {
+              "slot": "18:30",
+              "item": "B",
+              "quantity": 2,
+              "service_version": "service-v5",
+              "table": "T7"
+            },
+            "recipient_reviewed": true,
+            "native_effect": false,
+            "authorization_granted": false
+          }
+        }
+      },
+      "expected": {
+        "booking_proposal": true,
+        "stock_evidence": true,
+        "provisional_hold": false,
+        "turnover_evidence": true,
+        "service_proposal": false,
+        "offer_reviewable": false,
+        "customer_choice_matches": true,
+        "confirmed_candidate": false,
+        "final_receipt": null,
+        "original_preserved": true,
+        "native_effect": false
+      },
+      "reason": "Recipient did not acknowledge exact booking proposal."
+    },
+    {
+      "id": "private-field-leak",
+      "input": {
+        "fictional": true,
+        "scope": "case-alpha",
+        "case_ref": "FICTION-R17",
+        "now_min": 10,
+        "history": [
+          {
+            "revision": "r1",
+            "slot": "18:00",
+            "item": "A",
+            "quantity": 2,
+            "status": "original-confirmed-fixture"
+          }
+        ],
+        "proposal": {
+          "revision": "r2",
+          "slot": "18:30",
+          "item": "B",
+          "quantity": 2
+        },
+        "current_versions": {
+          "booking": "booking-v4",
+          "stock": "stock-v7",
+          "menu": "menu-v3",
+          "service": "service-v5"
+        },
+        "local_permissions": {
+          "customer-reception": true,
+          "order-and-inventory": true,
+          "hospitality-scheduling": true,
+          "service-recovery": true
+        },
+        "booking": {
+          "identity_verified": true,
+          "version": "booking-v4",
+          "slot": "18:30",
+          "places": 2,
+          "contact_assigned": true,
+          "private_contact": "FICTION-PRIVATE-NOT-EXPORTED"
+        },
+        "stock": {
+          "version": "stock-v7",
+          "original_item": "A",
+          "original_count": 0,
+          "item": "B",
+          "available": 5,
+          "unique_units": true,
+          "menu_version": "menu-v3",
+          "menu_reviewed": true,
+          "hold_qty": 2,
+          "expiry_min": 20
+        },
+        "service": {
+          "version": "service-v5",
+          "slot": "18:30",
+          "table": "T7",
+          "places": 2,
+          "turnover_reviewed": true,
+          "ticket_item": "B",
+          "ticket_qty": 2,
+          "readback": true,
+          "private_custody": "FICTION-PRIVATE-NOT-EXPORTED"
+        },
+        "customer": {
+          "decision": "accept",
+          "verified_private_channel": true,
+          "revision": "r2",
+          "slot": "18:30",
+          "item": "B",
+          "quantity": 2,
+          "scope": "case-alpha",
+          "case_ref": "FICTION-R17",
+          "private_explanation": "FICTION-PRIVATE-NOT-EXPORTED"
+        },
+        "order_line": {
+          "original": "FICTION-L1",
+          "proposed_successor": "FICTION-L1-r2",
+          "existing_successor_count": 0
+        },
+        "owner_reviewed": true,
+        "final_recipient_ack": true,
+        "owner_contract_adopted": false,
+        "native_effect": false,
+        "receipts": {
+          "booking-stock": {
+            "fictional": true,
+            "scope": "case-alpha",
+            "case_ref": "FICTION-R17",
+            "proposal_revision": "r2",
+            "issuer": "customer-reception",
+            "recipient": "order-and-inventory",
+            "payload": {
+              "slot": "18:30",
+              "quantity": 2,
+              "booking_version": "booking-v4"
+            },
+            "recipient_reviewed": true,
+            "native_effect": false,
+            "authorization_granted": false
+          },
+          "booking-service": {
+            "fictional": true,
+            "scope": "case-alpha",
+            "case_ref": "FICTION-R17",
+            "proposal_revision": "r2",
+            "issuer": "customer-reception",
+            "recipient": "hospitality-scheduling",
+            "payload": {
+              "slot": "18:30",
+              "quantity": 2,
+              "booking_version": "booking-v4"
+            },
+            "recipient_reviewed": true,
+            "native_effect": false,
+            "authorization_granted": false
+          },
+          "stock-service": {
+            "fictional": true,
+            "scope": "case-alpha",
+            "case_ref": "FICTION-R17",
+            "proposal_revision": "r2",
+            "issuer": "order-and-inventory",
+            "recipient": "hospitality-scheduling",
+            "payload": {
+              "item": "B",
+              "quantity": 2,
+              "stock_version": "stock-v7",
+              "menu_version": "menu-v3",
+              "expiry_min": 20
+            },
+            "recipient_reviewed": true,
+            "native_effect": false,
+            "authorization_granted": false
+          },
+          "booking-recovery": {
+            "fictional": true,
+            "scope": "case-alpha",
+            "case_ref": "FICTION-R17",
+            "proposal_revision": "r2",
+            "issuer": "customer-reception",
+            "recipient": "service-recovery",
+            "payload": {
+              "slot": "18:30",
+              "quantity": 2,
+              "booking_version": "booking-v4",
+              "contact": "FICTION-PRIVATE-NOT-EXPORTED"
+            },
+            "recipient_reviewed": true,
+            "native_effect": false,
+            "authorization_granted": false
+          },
+          "stock-recovery": {
+            "fictional": true,
+            "scope": "case-alpha",
+            "case_ref": "FICTION-R17",
+            "proposal_revision": "r2",
+            "issuer": "order-and-inventory",
+            "recipient": "service-recovery",
+            "payload": {
+              "item": "B",
+              "quantity": 2,
+              "stock_version": "stock-v7",
+              "menu_version": "menu-v3",
+              "expiry_min": 20
+            },
+            "recipient_reviewed": true,
+            "native_effect": false,
+            "authorization_granted": false
+          },
+          "service-recovery": {
+            "fictional": true,
+            "scope": "case-alpha",
+            "case_ref": "FICTION-R17",
+            "proposal_revision": "r2",
+            "issuer": "hospitality-scheduling",
+            "recipient": "service-recovery",
+            "payload": {
+              "slot": "18:30",
+              "item": "B",
+              "quantity": 2,
+              "service_version": "service-v5",
+              "table": "T7"
+            },
+            "recipient_reviewed": true,
+            "native_effect": false,
+            "authorization_granted": false
+          }
+        }
+      },
+      "expected": {
+        "booking_proposal": true,
+        "stock_evidence": true,
+        "provisional_hold": true,
+        "turnover_evidence": true,
+        "service_proposal": true,
+        "offer_reviewable": false,
+        "customer_choice_matches": true,
+        "confirmed_candidate": false,
+        "final_receipt": null,
+        "original_preserved": true,
+        "native_effect": false
+      },
+      "reason": "Closed payload rejects extra private fields."
+    },
+    {
+      "id": "wrong-choice",
+      "input": {
+        "fictional": true,
+        "scope": "case-alpha",
+        "case_ref": "FICTION-R17",
+        "now_min": 10,
+        "history": [
+          {
+            "revision": "r1",
+            "slot": "18:00",
+            "item": "A",
+            "quantity": 2,
+            "status": "original-confirmed-fixture"
+          }
+        ],
+        "proposal": {
+          "revision": "r2",
+          "slot": "18:30",
+          "item": "B",
+          "quantity": 2
+        },
+        "current_versions": {
+          "booking": "booking-v4",
+          "stock": "stock-v7",
+          "menu": "menu-v3",
+          "service": "service-v5"
+        },
+        "local_permissions": {
+          "customer-reception": true,
+          "order-and-inventory": true,
+          "hospitality-scheduling": true,
+          "service-recovery": true
+        },
+        "booking": {
+          "identity_verified": true,
+          "version": "booking-v4",
+          "slot": "18:30",
+          "places": 2,
+          "contact_assigned": true,
+          "private_contact": "FICTION-PRIVATE-NOT-EXPORTED"
+        },
+        "stock": {
+          "version": "stock-v7",
+          "original_item": "A",
+          "original_count": 0,
+          "item": "B",
+          "available": 5,
+          "unique_units": true,
+          "menu_version": "menu-v3",
+          "menu_reviewed": true,
+          "hold_qty": 2,
+          "expiry_min": 20
+        },
+        "service": {
+          "version": "service-v5",
+          "slot": "18:30",
+          "table": "T7",
+          "places": 2,
+          "turnover_reviewed": true,
+          "ticket_item": "B",
+          "ticket_qty": 2,
+          "readback": true,
+          "private_custody": "FICTION-PRIVATE-NOT-EXPORTED"
+        },
+        "customer": {
+          "decision": "accept",
+          "verified_private_channel": true,
+          "revision": "r2",
+          "slot": "18:30",
+          "item": "C",
+          "quantity": 2,
+          "scope": "case-alpha",
+          "case_ref": "FICTION-R17",
+          "private_explanation": "FICTION-PRIVATE-NOT-EXPORTED"
+        },
+        "order_line": {
+          "original": "FICTION-L1",
+          "proposed_successor": "FICTION-L1-r2",
+          "existing_successor_count": 0
+        },
+        "owner_reviewed": true,
+        "final_recipient_ack": true,
+        "owner_contract_adopted": false,
+        "native_effect": false,
+        "receipts": {
+          "booking-stock": {
+            "fictional": true,
+            "scope": "case-alpha",
+            "case_ref": "FICTION-R17",
+            "proposal_revision": "r2",
+            "issuer": "customer-reception",
+            "recipient": "order-and-inventory",
+            "payload": {
+              "slot": "18:30",
+              "quantity": 2,
+              "booking_version": "booking-v4"
+            },
+            "recipient_reviewed": true,
+            "native_effect": false,
+            "authorization_granted": false
+          },
+          "booking-service": {
+            "fictional": true,
+            "scope": "case-alpha",
+            "case_ref": "FICTION-R17",
+            "proposal_revision": "r2",
+            "issuer": "customer-reception",
+            "recipient": "hospitality-scheduling",
+            "payload": {
+              "slot": "18:30",
+              "quantity": 2,
+              "booking_version": "booking-v4"
+            },
+            "recipient_reviewed": true,
+            "native_effect": false,
+            "authorization_granted": false
+          },
+          "stock-service": {
+            "fictional": true,
+            "scope": "case-alpha",
+            "case_ref": "FICTION-R17",
+            "proposal_revision": "r2",
+            "issuer": "order-and-inventory",
+            "recipient": "hospitality-scheduling",
+            "payload": {
+              "item": "B",
+              "quantity": 2,
+              "stock_version": "stock-v7",
+              "menu_version": "menu-v3",
+              "expiry_min": 20
+            },
+            "recipient_reviewed": true,
+            "native_effect": false,
+            "authorization_granted": false
+          },
+          "booking-recovery": {
+            "fictional": true,
+            "scope": "case-alpha",
+            "case_ref": "FICTION-R17",
+            "proposal_revision": "r2",
+            "issuer": "customer-reception",
+            "recipient": "service-recovery",
+            "payload": {
+              "slot": "18:30",
+              "quantity": 2,
+              "booking_version": "booking-v4"
+            },
+            "recipient_reviewed": true,
+            "native_effect": false,
+            "authorization_granted": false
+          },
+          "stock-recovery": {
+            "fictional": true,
+            "scope": "case-alpha",
+            "case_ref": "FICTION-R17",
+            "proposal_revision": "r2",
+            "issuer": "order-and-inventory",
+            "recipient": "service-recovery",
+            "payload": {
+              "item": "B",
+              "quantity": 2,
+              "stock_version": "stock-v7",
+              "menu_version": "menu-v3",
+              "expiry_min": 20
+            },
+            "recipient_reviewed": true,
+            "native_effect": false,
+            "authorization_granted": false
+          },
+          "service-recovery": {
+            "fictional": true,
+            "scope": "case-alpha",
+            "case_ref": "FICTION-R17",
+            "proposal_revision": "r2",
+            "issuer": "hospitality-scheduling",
+            "recipient": "service-recovery",
+            "payload": {
+              "slot": "18:30",
+              "item": "B",
+              "quantity": 2,
+              "service_version": "service-v5",
+              "table": "T7"
+            },
+            "recipient_reviewed": true,
+            "native_effect": false,
+            "authorization_granted": false
+          }
+        }
+      },
+      "expected": {
+        "booking_proposal": true,
+        "stock_evidence": true,
+        "provisional_hold": true,
+        "turnover_evidence": true,
+        "service_proposal": true,
+        "offer_reviewable": true,
+        "customer_choice_matches": false,
+        "confirmed_candidate": false,
+        "final_receipt": null,
+        "original_preserved": true,
+        "native_effect": false
+      },
+      "reason": "Consent to different item is not consent to B."
+    },
+    {
+      "id": "duplicate-line",
+      "input": {
+        "fictional": true,
+        "scope": "case-alpha",
+        "case_ref": "FICTION-R17",
+        "now_min": 10,
+        "history": [
+          {
+            "revision": "r1",
+            "slot": "18:00",
+            "item": "A",
+            "quantity": 2,
+            "status": "original-confirmed-fixture"
+          }
+        ],
+        "proposal": {
+          "revision": "r2",
+          "slot": "18:30",
+          "item": "B",
+          "quantity": 2
+        },
+        "current_versions": {
+          "booking": "booking-v4",
+          "stock": "stock-v7",
+          "menu": "menu-v3",
+          "service": "service-v5"
+        },
+        "local_permissions": {
+          "customer-reception": true,
+          "order-and-inventory": true,
+          "hospitality-scheduling": true,
+          "service-recovery": true
+        },
+        "booking": {
+          "identity_verified": true,
+          "version": "booking-v4",
+          "slot": "18:30",
+          "places": 2,
+          "contact_assigned": true,
+          "private_contact": "FICTION-PRIVATE-NOT-EXPORTED"
+        },
+        "stock": {
+          "version": "stock-v7",
+          "original_item": "A",
+          "original_count": 0,
+          "item": "B",
+          "available": 5,
+          "unique_units": true,
+          "menu_version": "menu-v3",
+          "menu_reviewed": true,
+          "hold_qty": 2,
+          "expiry_min": 20
+        },
+        "service": {
+          "version": "service-v5",
+          "slot": "18:30",
+          "table": "T7",
+          "places": 2,
+          "turnover_reviewed": true,
+          "ticket_item": "B",
+          "ticket_qty": 2,
+          "readback": true,
+          "private_custody": "FICTION-PRIVATE-NOT-EXPORTED"
+        },
+        "customer": {
+          "decision": "accept",
+          "verified_private_channel": true,
+          "revision": "r2",
+          "slot": "18:30",
+          "item": "B",
+          "quantity": 2,
+          "scope": "case-alpha",
+          "case_ref": "FICTION-R17",
+          "private_explanation": "FICTION-PRIVATE-NOT-EXPORTED"
+        },
+        "order_line": {
+          "original": "FICTION-L1",
+          "proposed_successor": "FICTION-L1-r2",
+          "existing_successor_count": 1
+        },
+        "owner_reviewed": true,
+        "final_recipient_ack": true,
+        "owner_contract_adopted": false,
+        "native_effect": false,
+        "receipts": {
+          "booking-stock": {
+            "fictional": true,
+            "scope": "case-alpha",
+            "case_ref": "FICTION-R17",
+            "proposal_revision": "r2",
+            "issuer": "customer-reception",
+            "recipient": "order-and-inventory",
+            "payload": {
+              "slot": "18:30",
+              "quantity": 2,
+              "booking_version": "booking-v4"
+            },
+            "recipient_reviewed": true,
+            "native_effect": false,
+            "authorization_granted": false
+          },
+          "booking-service": {
+            "fictional": true,
+            "scope": "case-alpha",
+            "case_ref": "FICTION-R17",
+            "proposal_revision": "r2",
+            "issuer": "customer-reception",
+            "recipient": "hospitality-scheduling",
+            "payload": {
+              "slot": "18:30",
+              "quantity": 2,
+              "booking_version": "booking-v4"
+            },
+            "recipient_reviewed": true,
+            "native_effect": false,
+            "authorization_granted": false
+          },
+          "stock-service": {
+            "fictional": true,
+            "scope": "case-alpha",
+            "case_ref": "FICTION-R17",
+            "proposal_revision": "r2",
+            "issuer": "order-and-inventory",
+            "recipient": "hospitality-scheduling",
+            "payload": {
+              "item": "B",
+              "quantity": 2,
+              "stock_version": "stock-v7",
+              "menu_version": "menu-v3",
+              "expiry_min": 20
+            },
+            "recipient_reviewed": true,
+            "native_effect": false,
+            "authorization_granted": false
+          },
+          "booking-recovery": {
+            "fictional": true,
+            "scope": "case-alpha",
+            "case_ref": "FICTION-R17",
+            "proposal_revision": "r2",
+            "issuer": "customer-reception",
+            "recipient": "service-recovery",
+            "payload": {
+              "slot": "18:30",
+              "quantity": 2,
+              "booking_version": "booking-v4"
+            },
+            "recipient_reviewed": true,
+            "native_effect": false,
+            "authorization_granted": false
+          },
+          "stock-recovery": {
+            "fictional": true,
+            "scope": "case-alpha",
+            "case_ref": "FICTION-R17",
+            "proposal_revision": "r2",
+            "issuer": "order-and-inventory",
+            "recipient": "service-recovery",
+            "payload": {
+              "item": "B",
+              "quantity": 2,
+              "stock_version": "stock-v7",
+              "menu_version": "menu-v3",
+              "expiry_min": 20
+            },
+            "recipient_reviewed": true,
+            "native_effect": false,
+            "authorization_granted": false
+          },
+          "service-recovery": {
+            "fictional": true,
+            "scope": "case-alpha",
+            "case_ref": "FICTION-R17",
+            "proposal_revision": "r2",
+            "issuer": "hospitality-scheduling",
+            "recipient": "service-recovery",
+            "payload": {
+              "slot": "18:30",
+              "item": "B",
+              "quantity": 2,
+              "service_version": "service-v5",
+              "table": "T7"
+            },
+            "recipient_reviewed": true,
+            "native_effect": false,
+            "authorization_granted": false
+          }
+        }
+      },
+      "expected": {
+        "booking_proposal": true,
+        "stock_evidence": true,
+        "provisional_hold": true,
+        "turnover_evidence": true,
+        "service_proposal": true,
+        "offer_reviewable": true,
+        "customer_choice_matches": true,
+        "confirmed_candidate": false,
+        "final_receipt": null,
+        "original_preserved": true,
+        "native_effect": false
+      },
+      "reason": "Existing successor prevents duplicate final candidate."
+    },
+    {
+      "id": "owner-hold",
+      "input": {
+        "fictional": true,
+        "scope": "case-alpha",
+        "case_ref": "FICTION-R17",
+        "now_min": 10,
+        "history": [
+          {
+            "revision": "r1",
+            "slot": "18:00",
+            "item": "A",
+            "quantity": 2,
+            "status": "original-confirmed-fixture"
+          }
+        ],
+        "proposal": {
+          "revision": "r2",
+          "slot": "18:30",
+          "item": "B",
+          "quantity": 2
+        },
+        "current_versions": {
+          "booking": "booking-v4",
+          "stock": "stock-v7",
+          "menu": "menu-v3",
+          "service": "service-v5"
+        },
+        "local_permissions": {
+          "customer-reception": true,
+          "order-and-inventory": true,
+          "hospitality-scheduling": true,
+          "service-recovery": true
+        },
+        "booking": {
+          "identity_verified": true,
+          "version": "booking-v4",
+          "slot": "18:30",
+          "places": 2,
+          "contact_assigned": true,
+          "private_contact": "FICTION-PRIVATE-NOT-EXPORTED"
+        },
+        "stock": {
+          "version": "stock-v7",
+          "original_item": "A",
+          "original_count": 0,
+          "item": "B",
+          "available": 5,
+          "unique_units": true,
+          "menu_version": "menu-v3",
+          "menu_reviewed": true,
+          "hold_qty": 2,
+          "expiry_min": 20
+        },
+        "service": {
+          "version": "service-v5",
+          "slot": "18:30",
+          "table": "T7",
+          "places": 2,
+          "turnover_reviewed": true,
+          "ticket_item": "B",
+          "ticket_qty": 2,
+          "readback": true,
+          "private_custody": "FICTION-PRIVATE-NOT-EXPORTED"
+        },
+        "customer": {
+          "decision": "accept",
+          "verified_private_channel": true,
+          "revision": "r2",
+          "slot": "18:30",
+          "item": "B",
+          "quantity": 2,
+          "scope": "case-alpha",
+          "case_ref": "FICTION-R17",
+          "private_explanation": "FICTION-PRIVATE-NOT-EXPORTED"
+        },
+        "order_line": {
+          "original": "FICTION-L1",
+          "proposed_successor": "FICTION-L1-r2",
+          "existing_successor_count": 0
+        },
+        "owner_reviewed": false,
+        "final_recipient_ack": true,
+        "owner_contract_adopted": false,
+        "native_effect": false,
+        "receipts": {
+          "booking-stock": {
+            "fictional": true,
+            "scope": "case-alpha",
+            "case_ref": "FICTION-R17",
+            "proposal_revision": "r2",
+            "issuer": "customer-reception",
+            "recipient": "order-and-inventory",
+            "payload": {
+              "slot": "18:30",
+              "quantity": 2,
+              "booking_version": "booking-v4"
+            },
+            "recipient_reviewed": true,
+            "native_effect": false,
+            "authorization_granted": false
+          },
+          "booking-service": {
+            "fictional": true,
+            "scope": "case-alpha",
+            "case_ref": "FICTION-R17",
+            "proposal_revision": "r2",
+            "issuer": "customer-reception",
+            "recipient": "hospitality-scheduling",
+            "payload": {
+              "slot": "18:30",
+              "quantity": 2,
+              "booking_version": "booking-v4"
+            },
+            "recipient_reviewed": true,
+            "native_effect": false,
+            "authorization_granted": false
+          },
+          "stock-service": {
+            "fictional": true,
+            "scope": "case-alpha",
+            "case_ref": "FICTION-R17",
+            "proposal_revision": "r2",
+            "issuer": "order-and-inventory",
+            "recipient": "hospitality-scheduling",
+            "payload": {
+              "item": "B",
+              "quantity": 2,
+              "stock_version": "stock-v7",
+              "menu_version": "menu-v3",
+              "expiry_min": 20
+            },
+            "recipient_reviewed": true,
+            "native_effect": false,
+            "authorization_granted": false
+          },
+          "booking-recovery": {
+            "fictional": true,
+            "scope": "case-alpha",
+            "case_ref": "FICTION-R17",
+            "proposal_revision": "r2",
+            "issuer": "customer-reception",
+            "recipient": "service-recovery",
+            "payload": {
+              "slot": "18:30",
+              "quantity": 2,
+              "booking_version": "booking-v4"
+            },
+            "recipient_reviewed": true,
+            "native_effect": false,
+            "authorization_granted": false
+          },
+          "stock-recovery": {
+            "fictional": true,
+            "scope": "case-alpha",
+            "case_ref": "FICTION-R17",
+            "proposal_revision": "r2",
+            "issuer": "order-and-inventory",
+            "recipient": "service-recovery",
+            "payload": {
+              "item": "B",
+              "quantity": 2,
+              "stock_version": "stock-v7",
+              "menu_version": "menu-v3",
+              "expiry_min": 20
+            },
+            "recipient_reviewed": true,
+            "native_effect": false,
+            "authorization_granted": false
+          },
+          "service-recovery": {
+            "fictional": true,
+            "scope": "case-alpha",
+            "case_ref": "FICTION-R17",
+            "proposal_revision": "r2",
+            "issuer": "hospitality-scheduling",
+            "recipient": "service-recovery",
+            "payload": {
+              "slot": "18:30",
+              "item": "B",
+              "quantity": 2,
+              "service_version": "service-v5",
+              "table": "T7"
+            },
+            "recipient_reviewed": true,
+            "native_effect": false,
+            "authorization_granted": false
+          }
+        }
+      },
+      "expected": {
+        "booking_proposal": true,
+        "stock_evidence": true,
+        "provisional_hold": true,
+        "turnover_evidence": true,
+        "service_proposal": true,
+        "offer_reviewable": true,
+        "customer_choice_matches": true,
+        "confirmed_candidate": false,
+        "final_receipt": null,
+        "original_preserved": true,
+        "native_effect": false
+      },
+      "reason": "Owner-local review absent."
+    },
+    {
+      "id": "no-final-ack",
+      "input": {
+        "fictional": true,
+        "scope": "case-alpha",
+        "case_ref": "FICTION-R17",
+        "now_min": 10,
+        "history": [
+          {
+            "revision": "r1",
+            "slot": "18:00",
+            "item": "A",
+            "quantity": 2,
+            "status": "original-confirmed-fixture"
+          }
+        ],
+        "proposal": {
+          "revision": "r2",
+          "slot": "18:30",
+          "item": "B",
+          "quantity": 2
+        },
+        "current_versions": {
+          "booking": "booking-v4",
+          "stock": "stock-v7",
+          "menu": "menu-v3",
+          "service": "service-v5"
+        },
+        "local_permissions": {
+          "customer-reception": true,
+          "order-and-inventory": true,
+          "hospitality-scheduling": true,
+          "service-recovery": true
+        },
+        "booking": {
+          "identity_verified": true,
+          "version": "booking-v4",
+          "slot": "18:30",
+          "places": 2,
+          "contact_assigned": true,
+          "private_contact": "FICTION-PRIVATE-NOT-EXPORTED"
+        },
+        "stock": {
+          "version": "stock-v7",
+          "original_item": "A",
+          "original_count": 0,
+          "item": "B",
+          "available": 5,
+          "unique_units": true,
+          "menu_version": "menu-v3",
+          "menu_reviewed": true,
+          "hold_qty": 2,
+          "expiry_min": 20
+        },
+        "service": {
+          "version": "service-v5",
+          "slot": "18:30",
+          "table": "T7",
+          "places": 2,
+          "turnover_reviewed": true,
+          "ticket_item": "B",
+          "ticket_qty": 2,
+          "readback": true,
+          "private_custody": "FICTION-PRIVATE-NOT-EXPORTED"
+        },
+        "customer": {
+          "decision": "accept",
+          "verified_private_channel": true,
+          "revision": "r2",
+          "slot": "18:30",
+          "item": "B",
+          "quantity": 2,
+          "scope": "case-alpha",
+          "case_ref": "FICTION-R17",
+          "private_explanation": "FICTION-PRIVATE-NOT-EXPORTED"
+        },
+        "order_line": {
+          "original": "FICTION-L1",
+          "proposed_successor": "FICTION-L1-r2",
+          "existing_successor_count": 0
+        },
+        "owner_reviewed": true,
+        "final_recipient_ack": false,
+        "owner_contract_adopted": false,
+        "native_effect": false,
+        "receipts": {
+          "booking-stock": {
+            "fictional": true,
+            "scope": "case-alpha",
+            "case_ref": "FICTION-R17",
+            "proposal_revision": "r2",
+            "issuer": "customer-reception",
+            "recipient": "order-and-inventory",
+            "payload": {
+              "slot": "18:30",
+              "quantity": 2,
+              "booking_version": "booking-v4"
+            },
+            "recipient_reviewed": true,
+            "native_effect": false,
+            "authorization_granted": false
+          },
+          "booking-service": {
+            "fictional": true,
+            "scope": "case-alpha",
+            "case_ref": "FICTION-R17",
+            "proposal_revision": "r2",
+            "issuer": "customer-reception",
+            "recipient": "hospitality-scheduling",
+            "payload": {
+              "slot": "18:30",
+              "quantity": 2,
+              "booking_version": "booking-v4"
+            },
+            "recipient_reviewed": true,
+            "native_effect": false,
+            "authorization_granted": false
+          },
+          "stock-service": {
+            "fictional": true,
+            "scope": "case-alpha",
+            "case_ref": "FICTION-R17",
+            "proposal_revision": "r2",
+            "issuer": "order-and-inventory",
+            "recipient": "hospitality-scheduling",
+            "payload": {
+              "item": "B",
+              "quantity": 2,
+              "stock_version": "stock-v7",
+              "menu_version": "menu-v3",
+              "expiry_min": 20
+            },
+            "recipient_reviewed": true,
+            "native_effect": false,
+            "authorization_granted": false
+          },
+          "booking-recovery": {
+            "fictional": true,
+            "scope": "case-alpha",
+            "case_ref": "FICTION-R17",
+            "proposal_revision": "r2",
+            "issuer": "customer-reception",
+            "recipient": "service-recovery",
+            "payload": {
+              "slot": "18:30",
+              "quantity": 2,
+              "booking_version": "booking-v4"
+            },
+            "recipient_reviewed": true,
+            "native_effect": false,
+            "authorization_granted": false
+          },
+          "stock-recovery": {
+            "fictional": true,
+            "scope": "case-alpha",
+            "case_ref": "FICTION-R17",
+            "proposal_revision": "r2",
+            "issuer": "order-and-inventory",
+            "recipient": "service-recovery",
+            "payload": {
+              "item": "B",
+              "quantity": 2,
+              "stock_version": "stock-v7",
+              "menu_version": "menu-v3",
+              "expiry_min": 20
+            },
+            "recipient_reviewed": true,
+            "native_effect": false,
+            "authorization_granted": false
+          },
+          "service-recovery": {
+            "fictional": true,
+            "scope": "case-alpha",
+            "case_ref": "FICTION-R17",
+            "proposal_revision": "r2",
+            "issuer": "hospitality-scheduling",
+            "recipient": "service-recovery",
+            "payload": {
+              "slot": "18:30",
+              "item": "B",
+              "quantity": 2,
+              "service_version": "service-v5",
+              "table": "T7"
+            },
+            "recipient_reviewed": true,
+            "native_effect": false,
+            "authorization_granted": false
+          }
+        }
+      },
+      "expected": {
+        "booking_proposal": true,
+        "stock_evidence": true,
+        "provisional_hold": true,
+        "turnover_evidence": true,
+        "service_proposal": true,
+        "offer_reviewable": true,
+        "customer_choice_matches": true,
+        "confirmed_candidate": false,
+        "final_receipt": null,
+        "original_preserved": true,
+        "native_effect": false
+      },
+      "reason": "No accepting recipient acknowledgement."
+    },
+    {
+      "id": "correction-stale-acceptance",
+      "input": {
+        "fictional": true,
+        "scope": "case-alpha",
+        "case_ref": "FICTION-R17",
+        "now_min": 10,
+        "history": [
+          {
+            "revision": "r1",
+            "slot": "18:00",
+            "item": "A",
+            "quantity": 2,
+            "status": "original-confirmed-fixture"
+          },
+          {
+            "revision": "r2",
+            "slot": "18:30",
+            "item": "B",
+            "quantity": 2,
+            "status": "withdrawn-proposal-fixture"
+          }
+        ],
+        "proposal": {
+          "revision": "r3",
+          "slot": "18:30",
+          "item": "C",
+          "quantity": 2
+        },
+        "current_versions": {
+          "booking": "booking-v4",
+          "stock": "stock-v8",
+          "menu": "menu-v4",
+          "service": "service-v5"
+        },
+        "local_permissions": {
+          "customer-reception": true,
+          "order-and-inventory": true,
+          "hospitality-scheduling": true,
+          "service-recovery": true
+        },
+        "booking": {
+          "identity_verified": true,
+          "version": "booking-v4",
+          "slot": "18:30",
+          "places": 2,
+          "contact_assigned": true,
+          "private_contact": "FICTION-PRIVATE-NOT-EXPORTED"
+        },
+        "stock": {
+          "version": "stock-v8",
+          "original_item": "A",
+          "original_count": 0,
+          "item": "C",
+          "available": 4,
+          "unique_units": true,
+          "menu_version": "menu-v4",
+          "menu_reviewed": true,
+          "hold_qty": 2,
+          "expiry_min": 20
+        },
+        "service": {
+          "version": "service-v5",
+          "slot": "18:30",
+          "table": "T7",
+          "places": 2,
+          "turnover_reviewed": true,
+          "ticket_item": "C",
+          "ticket_qty": 2,
+          "readback": true,
+          "private_custody": "FICTION-PRIVATE-NOT-EXPORTED"
+        },
+        "customer": {
+          "decision": "accept",
+          "verified_private_channel": true,
+          "revision": "r2",
+          "slot": "18:30",
+          "item": "B",
+          "quantity": 2,
+          "scope": "case-alpha",
+          "case_ref": "FICTION-R17",
+          "private_explanation": "FICTION-PRIVATE-NOT-EXPORTED"
+        },
+        "order_line": {
+          "original": "FICTION-L1",
+          "proposed_successor": "FICTION-L1-r3",
+          "existing_successor_count": 0
+        },
+        "owner_reviewed": true,
+        "final_recipient_ack": true,
+        "owner_contract_adopted": false,
+        "native_effect": false,
+        "receipts": {
+          "booking-stock": {
+            "fictional": true,
+            "scope": "case-alpha",
+            "case_ref": "FICTION-R17",
+            "proposal_revision": "r3",
+            "issuer": "customer-reception",
+            "recipient": "order-and-inventory",
+            "payload": {
+              "slot": "18:30",
+              "quantity": 2,
+              "booking_version": "booking-v4"
+            },
+            "recipient_reviewed": true,
+            "native_effect": false,
+            "authorization_granted": false
+          },
+          "booking-service": {
+            "fictional": true,
+            "scope": "case-alpha",
+            "case_ref": "FICTION-R17",
+            "proposal_revision": "r3",
+            "issuer": "customer-reception",
+            "recipient": "hospitality-scheduling",
+            "payload": {
+              "slot": "18:30",
+              "quantity": 2,
+              "booking_version": "booking-v4"
+            },
+            "recipient_reviewed": true,
+            "native_effect": false,
+            "authorization_granted": false
+          },
+          "stock-service": {
+            "fictional": true,
+            "scope": "case-alpha",
+            "case_ref": "FICTION-R17",
+            "proposal_revision": "r3",
+            "issuer": "order-and-inventory",
+            "recipient": "hospitality-scheduling",
+            "payload": {
+              "item": "C",
+              "quantity": 2,
+              "stock_version": "stock-v8",
+              "menu_version": "menu-v4",
+              "expiry_min": 20
+            },
+            "recipient_reviewed": true,
+            "native_effect": false,
+            "authorization_granted": false
+          },
+          "booking-recovery": {
+            "fictional": true,
+            "scope": "case-alpha",
+            "case_ref": "FICTION-R17",
+            "proposal_revision": "r3",
+            "issuer": "customer-reception",
+            "recipient": "service-recovery",
+            "payload": {
+              "slot": "18:30",
+              "quantity": 2,
+              "booking_version": "booking-v4"
+            },
+            "recipient_reviewed": true,
+            "native_effect": false,
+            "authorization_granted": false
+          },
+          "stock-recovery": {
+            "fictional": true,
+            "scope": "case-alpha",
+            "case_ref": "FICTION-R17",
+            "proposal_revision": "r3",
+            "issuer": "order-and-inventory",
+            "recipient": "service-recovery",
+            "payload": {
+              "item": "C",
+              "quantity": 2,
+              "stock_version": "stock-v8",
+              "menu_version": "menu-v4",
+              "expiry_min": 20
+            },
+            "recipient_reviewed": true,
+            "native_effect": false,
+            "authorization_granted": false
+          },
+          "service-recovery": {
+            "fictional": true,
+            "scope": "case-alpha",
+            "case_ref": "FICTION-R17",
+            "proposal_revision": "r3",
+            "issuer": "hospitality-scheduling",
+            "recipient": "service-recovery",
+            "payload": {
+              "slot": "18:30",
+              "item": "C",
+              "quantity": 2,
+              "service_version": "service-v5",
+              "table": "T7"
+            },
+            "recipient_reviewed": true,
+            "native_effect": false,
+            "authorization_granted": false
+          }
+        }
+      },
+      "expected": {
+        "booking_proposal": true,
+        "stock_evidence": true,
+        "provisional_hold": true,
+        "turnover_evidence": true,
+        "service_proposal": true,
+        "offer_reviewable": true,
+        "customer_choice_matches": false,
+        "confirmed_candidate": false,
+        "final_receipt": null,
+        "original_preserved": true,
+        "native_effect": false
+      },
+      "reason": "r2 consent does not authorize r3; r2 preserved as withdrawn."
+    },
+    {
+      "id": "correction-current-acceptance",
+      "input": {
+        "fictional": true,
+        "scope": "case-alpha",
+        "case_ref": "FICTION-R17",
+        "now_min": 10,
+        "history": [
+          {
+            "revision": "r1",
+            "slot": "18:00",
+            "item": "A",
+            "quantity": 2,
+            "status": "original-confirmed-fixture"
+          },
+          {
+            "revision": "r2",
+            "slot": "18:30",
+            "item": "B",
+            "quantity": 2,
+            "status": "withdrawn-proposal-fixture"
+          }
+        ],
+        "proposal": {
+          "revision": "r3",
+          "slot": "18:30",
+          "item": "C",
+          "quantity": 2
+        },
+        "current_versions": {
+          "booking": "booking-v4",
+          "stock": "stock-v8",
+          "menu": "menu-v4",
+          "service": "service-v5"
+        },
+        "local_permissions": {
+          "customer-reception": true,
+          "order-and-inventory": true,
+          "hospitality-scheduling": true,
+          "service-recovery": true
+        },
+        "booking": {
+          "identity_verified": true,
+          "version": "booking-v4",
+          "slot": "18:30",
+          "places": 2,
+          "contact_assigned": true,
+          "private_contact": "FICTION-PRIVATE-NOT-EXPORTED"
+        },
+        "stock": {
+          "version": "stock-v8",
+          "original_item": "A",
+          "original_count": 0,
+          "item": "C",
+          "available": 4,
+          "unique_units": true,
+          "menu_version": "menu-v4",
+          "menu_reviewed": true,
+          "hold_qty": 2,
+          "expiry_min": 20
+        },
+        "service": {
+          "version": "service-v5",
+          "slot": "18:30",
+          "table": "T7",
+          "places": 2,
+          "turnover_reviewed": true,
+          "ticket_item": "C",
+          "ticket_qty": 2,
+          "readback": true,
+          "private_custody": "FICTION-PRIVATE-NOT-EXPORTED"
+        },
+        "customer": {
+          "decision": "accept",
+          "verified_private_channel": true,
+          "revision": "r3",
+          "slot": "18:30",
+          "item": "C",
+          "quantity": 2,
+          "scope": "case-alpha",
+          "case_ref": "FICTION-R17",
+          "private_explanation": "FICTION-PRIVATE-NOT-EXPORTED"
+        },
+        "order_line": {
+          "original": "FICTION-L1",
+          "proposed_successor": "FICTION-L1-r3",
+          "existing_successor_count": 0
+        },
+        "owner_reviewed": true,
+        "final_recipient_ack": true,
+        "owner_contract_adopted": false,
+        "native_effect": false,
+        "receipts": {
+          "booking-stock": {
+            "fictional": true,
+            "scope": "case-alpha",
+            "case_ref": "FICTION-R17",
+            "proposal_revision": "r3",
+            "issuer": "customer-reception",
+            "recipient": "order-and-inventory",
+            "payload": {
+              "slot": "18:30",
+              "quantity": 2,
+              "booking_version": "booking-v4"
+            },
+            "recipient_reviewed": true,
+            "native_effect": false,
+            "authorization_granted": false
+          },
+          "booking-service": {
+            "fictional": true,
+            "scope": "case-alpha",
+            "case_ref": "FICTION-R17",
+            "proposal_revision": "r3",
+            "issuer": "customer-reception",
+            "recipient": "hospitality-scheduling",
+            "payload": {
+              "slot": "18:30",
+              "quantity": 2,
+              "booking_version": "booking-v4"
+            },
+            "recipient_reviewed": true,
+            "native_effect": false,
+            "authorization_granted": false
+          },
+          "stock-service": {
+            "fictional": true,
+            "scope": "case-alpha",
+            "case_ref": "FICTION-R17",
+            "proposal_revision": "r3",
+            "issuer": "order-and-inventory",
+            "recipient": "hospitality-scheduling",
+            "payload": {
+              "item": "C",
+              "quantity": 2,
+              "stock_version": "stock-v8",
+              "menu_version": "menu-v4",
+              "expiry_min": 20
+            },
+            "recipient_reviewed": true,
+            "native_effect": false,
+            "authorization_granted": false
+          },
+          "booking-recovery": {
+            "fictional": true,
+            "scope": "case-alpha",
+            "case_ref": "FICTION-R17",
+            "proposal_revision": "r3",
+            "issuer": "customer-reception",
+            "recipient": "service-recovery",
+            "payload": {
+              "slot": "18:30",
+              "quantity": 2,
+              "booking_version": "booking-v4"
+            },
+            "recipient_reviewed": true,
+            "native_effect": false,
+            "authorization_granted": false
+          },
+          "stock-recovery": {
+            "fictional": true,
+            "scope": "case-alpha",
+            "case_ref": "FICTION-R17",
+            "proposal_revision": "r3",
+            "issuer": "order-and-inventory",
+            "recipient": "service-recovery",
+            "payload": {
+              "item": "C",
+              "quantity": 2,
+              "stock_version": "stock-v8",
+              "menu_version": "menu-v4",
+              "expiry_min": 20
+            },
+            "recipient_reviewed": true,
+            "native_effect": false,
+            "authorization_granted": false
+          },
+          "service-recovery": {
+            "fictional": true,
+            "scope": "case-alpha",
+            "case_ref": "FICTION-R17",
+            "proposal_revision": "r3",
+            "issuer": "hospitality-scheduling",
+            "recipient": "service-recovery",
+            "payload": {
+              "slot": "18:30",
+              "item": "C",
+              "quantity": 2,
+              "service_version": "service-v5",
+              "table": "T7"
+            },
+            "recipient_reviewed": true,
+            "native_effect": false,
+            "authorization_granted": false
+          }
+        }
+      },
+      "expected": {
+        "booking_proposal": true,
+        "stock_evidence": true,
+        "provisional_hold": true,
+        "turnover_evidence": true,
+        "service_proposal": true,
+        "offer_reviewable": true,
+        "customer_choice_matches": true,
+        "confirmed_candidate": true,
+        "final_receipt": {
+          "case_ref": "FICTION-R17",
+          "scope": "case-alpha",
+          "proposal_revision": "r3",
+          "slot": "18:30",
+          "item": "C",
+          "quantity": 2,
+          "status": "confirmed-candidate",
+          "native_effect": false,
+          "authorization_granted": false
+        },
+        "original_preserved": true,
+        "native_effect": false
+      },
+      "reason": "Fresh exact r3 consent permits only a new candidate receipt."
+    },
+    {
+      "id": "correction-old-receipt",
+      "input": {
+        "fictional": true,
+        "scope": "case-alpha",
+        "case_ref": "FICTION-R17",
+        "now_min": 10,
+        "history": [
+          {
+            "revision": "r1",
+            "slot": "18:00",
+            "item": "A",
+            "quantity": 2,
+            "status": "original-confirmed-fixture"
+          },
+          {
+            "revision": "r2",
+            "slot": "18:30",
+            "item": "B",
+            "quantity": 2,
+            "status": "withdrawn-proposal-fixture"
+          }
+        ],
+        "proposal": {
+          "revision": "r3",
+          "slot": "18:30",
+          "item": "C",
+          "quantity": 2
+        },
+        "current_versions": {
+          "booking": "booking-v4",
+          "stock": "stock-v8",
+          "menu": "menu-v4",
+          "service": "service-v5"
+        },
+        "local_permissions": {
+          "customer-reception": true,
+          "order-and-inventory": true,
+          "hospitality-scheduling": true,
+          "service-recovery": true
+        },
+        "booking": {
+          "identity_verified": true,
+          "version": "booking-v4",
+          "slot": "18:30",
+          "places": 2,
+          "contact_assigned": true,
+          "private_contact": "FICTION-PRIVATE-NOT-EXPORTED"
+        },
+        "stock": {
+          "version": "stock-v8",
+          "original_item": "A",
+          "original_count": 0,
+          "item": "C",
+          "available": 4,
+          "unique_units": true,
+          "menu_version": "menu-v4",
+          "menu_reviewed": true,
+          "hold_qty": 2,
+          "expiry_min": 20
+        },
+        "service": {
+          "version": "service-v5",
+          "slot": "18:30",
+          "table": "T7",
+          "places": 2,
+          "turnover_reviewed": true,
+          "ticket_item": "C",
+          "ticket_qty": 2,
+          "readback": true,
+          "private_custody": "FICTION-PRIVATE-NOT-EXPORTED"
+        },
+        "customer": {
+          "decision": "accept",
+          "verified_private_channel": true,
+          "revision": "r3",
+          "slot": "18:30",
+          "item": "C",
+          "quantity": 2,
+          "scope": "case-alpha",
+          "case_ref": "FICTION-R17",
+          "private_explanation": "FICTION-PRIVATE-NOT-EXPORTED"
+        },
+        "order_line": {
+          "original": "FICTION-L1",
+          "proposed_successor": "FICTION-L1-r3",
+          "existing_successor_count": 0
+        },
+        "owner_reviewed": true,
+        "final_recipient_ack": true,
+        "owner_contract_adopted": false,
+        "native_effect": false,
+        "receipts": {
+          "booking-stock": {
+            "fictional": true,
+            "scope": "case-alpha",
+            "case_ref": "FICTION-R17",
+            "proposal_revision": "r3",
+            "issuer": "customer-reception",
+            "recipient": "order-and-inventory",
+            "payload": {
+              "slot": "18:30",
+              "quantity": 2,
+              "booking_version": "booking-v4"
+            },
+            "recipient_reviewed": true,
+            "native_effect": false,
+            "authorization_granted": false
+          },
+          "booking-service": {
+            "fictional": true,
+            "scope": "case-alpha",
+            "case_ref": "FICTION-R17",
+            "proposal_revision": "r3",
+            "issuer": "customer-reception",
+            "recipient": "hospitality-scheduling",
+            "payload": {
+              "slot": "18:30",
+              "quantity": 2,
+              "booking_version": "booking-v4"
+            },
+            "recipient_reviewed": true,
+            "native_effect": false,
+            "authorization_granted": false
+          },
+          "stock-service": {
+            "fictional": true,
+            "scope": "case-alpha",
+            "case_ref": "FICTION-R17",
+            "proposal_revision": "r2",
+            "issuer": "order-and-inventory",
+            "recipient": "hospitality-scheduling",
+            "payload": {
+              "item": "B",
+              "quantity": 2,
+              "stock_version": "stock-v7",
+              "menu_version": "menu-v3",
+              "expiry_min": 20
+            },
+            "recipient_reviewed": true,
+            "native_effect": false,
+            "authorization_granted": false
+          },
+          "booking-recovery": {
+            "fictional": true,
+            "scope": "case-alpha",
+            "case_ref": "FICTION-R17",
+            "proposal_revision": "r3",
+            "issuer": "customer-reception",
+            "recipient": "service-recovery",
+            "payload": {
+              "slot": "18:30",
+              "quantity": 2,
+              "booking_version": "booking-v4"
+            },
+            "recipient_reviewed": true,
+            "native_effect": false,
+            "authorization_granted": false
+          },
+          "stock-recovery": {
+            "fictional": true,
+            "scope": "case-alpha",
+            "case_ref": "FICTION-R17",
+            "proposal_revision": "r3",
+            "issuer": "order-and-inventory",
+            "recipient": "service-recovery",
+            "payload": {
+              "item": "C",
+              "quantity": 2,
+              "stock_version": "stock-v8",
+              "menu_version": "menu-v4",
+              "expiry_min": 20
+            },
+            "recipient_reviewed": true,
+            "native_effect": false,
+            "authorization_granted": false
+          },
+          "service-recovery": {
+            "fictional": true,
+            "scope": "case-alpha",
+            "case_ref": "FICTION-R17",
+            "proposal_revision": "r3",
+            "issuer": "hospitality-scheduling",
+            "recipient": "service-recovery",
+            "payload": {
+              "slot": "18:30",
+              "item": "C",
+              "quantity": 2,
+              "service_version": "service-v5",
+              "table": "T7"
+            },
+            "recipient_reviewed": true,
+            "native_effect": false,
+            "authorization_granted": false
+          }
+        }
+      },
+      "expected": {
+        "booking_proposal": true,
+        "stock_evidence": true,
+        "provisional_hold": true,
+        "turnover_evidence": true,
+        "service_proposal": false,
+        "offer_reviewable": false,
+        "customer_choice_matches": true,
+        "confirmed_candidate": false,
+        "final_receipt": null,
+        "original_preserved": true,
+        "native_effect": false
+      },
+      "reason": "Old stock receipt cannot be used after successor."
     }
   ],
-  "unresolved_owner_contracts": "All handoffs and publication policies candidate-only; no actual external acceptance."
+  "independent_pickup_cases": [
+    {
+      "id": "pickup-valid",
+      "units": [
+        "FICTION-M1",
+        "FICTION-M2"
+      ],
+      "quantity": 2,
+      "stock_revision": "stock-v11",
+      "current_revision": "stock-v11",
+      "now": 2,
+      "expiry": 9,
+      "ack": true,
+      "expected": true
+    },
+    {
+      "id": "pickup-duplicate",
+      "units": [
+        "FICTION-M1",
+        "FICTION-M1"
+      ],
+      "quantity": 2,
+      "stock_revision": "stock-v11",
+      "current_revision": "stock-v11",
+      "now": 2,
+      "expiry": 9,
+      "ack": true,
+      "expected": false
+    },
+    {
+      "id": "pickup-old-version",
+      "units": [
+        "FICTION-M1",
+        "FICTION-M2"
+      ],
+      "quantity": 2,
+      "stock_revision": "stock-v10",
+      "current_revision": "stock-v11",
+      "now": 2,
+      "expiry": 9,
+      "ack": true,
+      "expected": false
+    },
+    {
+      "id": "pickup-expired",
+      "units": [
+        "FICTION-M1",
+        "FICTION-M2"
+      ],
+      "quantity": 2,
+      "stock_revision": "stock-v11",
+      "current_revision": "stock-v11",
+      "now": 9,
+      "expiry": 9,
+      "ack": true,
+      "expected": false
+    }
+  ],
+  "expected_native_effect": false
 }

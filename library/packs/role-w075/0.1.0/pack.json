@@ -4,7 +4,7 @@
   "version": "0.1.0",
   "status": "candidate_design_only",
   "title": "Warehouse material handler — A torn carton in transfer T9",
-  "description": "Role laboratory for workflow:W075. Design-time candidate only; original roles, decision evidence, patterns and authority remain with their owners. The handler sees the physical label before a batch receipt can hide a one-carton exception.",
+  "description": "W075 multi-role carton-level transfer reconciliation with fictional packaging-only label evidence, blocked damage case and follow-up, intact receipt and signed raw-scan amendment, exact missing/duplicate ID metric.",
   "upstream_sha256": "b5185c6e79050a05210c9f7508c788d7708b186d7a8decb2b765a561a3228a8f",
   "source_refs": [
     "workflow:W075",
@@ -12,25 +12,30 @@
     "pattern:M41",
     "pattern:M11",
     "pattern:M36",
-    "pattern:M23"
+    "pattern:M23",
+    "workflow:W058",
+    "workflow:W076",
+    "workflow:W080"
   ],
   "source_records": [],
   "models": [
     {
       "id": "capability",
       "title": "Warehouse material handler capability: A torn carton in transfer T9",
-      "summary": "Candidate local rehearsal boundary. The handler sees the physical label before a batch receipt can hide a one-carton exception. Record packaging observations only. Leave any decision about the contents or final disposition to the authorized reviewer.",
+      "summary": "Reconcile a transfer at individual carton-label level, preserve external packaging observation, exclude a blocked unit from routine receipt, record accepted reviewer follow-up, retain original scans, correct and re-sign partial receipt, and count missing/duplicate IDs. No contents inspection, disposition, real inventory or receipt effect.",
       "facets": {
         "spheres": [
           "professional",
-          "civic"
+          "associative"
         ],
         "scales": [
-          "organization",
-          "team"
+          "team",
+          "organization"
         ],
         "domains": [
-          "transport-production"
+          "warehouse",
+          "logistics",
+          "inventory-reconciliation"
         ],
         "capabilities": [
           "coordinate",
@@ -51,14 +56,23 @@
           "id": "warehouse-supervisor",
           "title": "Warehouse supervisor",
           "workflow_refs": [
-            "workflow:W075"
+            "workflow:W075",
+            "workflow:W058"
           ]
         },
         {
           "id": "receiving-clerk",
           "title": "Receiving clerk",
           "workflow_refs": [
-            "workflow:W075"
+            "workflow:W075",
+            "workflow:W076"
+          ]
+        },
+        {
+          "id": "damage-reviewer",
+          "title": "Damage reviewer (supporting assignment recipient)",
+          "workflow_refs": [
+            "workflow:W080"
           ]
         }
       ],
@@ -68,41 +82,61 @@
         "pattern:M41",
         "pattern:M11",
         "pattern:M36",
-        "pattern:M23"
+        "pattern:M23",
+        "workflow:W058",
+        "workflow:W076",
+        "workflow:W080"
       ],
       "dossiers": [
         {
-          "id": "intake",
-          "title": "Intake and context",
+          "id": "arrival",
+          "title": "Transfer labels and packaging observation",
           "classification": "fictional",
-          "scope": "Original scenario only",
-          "question": "One of 12 cartons on transfer T9 arrives with a torn corner. The receiving team needs to know which 11 it can count.",
+          "scope": "Original transfer label inventory and packaging-only evidence",
+          "question": "Which external label identifies the observed torn packaging without making a claim about the contents?",
           "source_refs": [
-            "workflow:W075"
+            "workflow:W075",
+            "pattern:M17"
           ],
           "freshness": "not_applicable",
           "review_on": null
         },
         {
-          "id": "review",
-          "title": "Exception evidence",
+          "id": "hold",
+          "title": "Blocked carton and reviewer acceptance",
           "classification": "fictional",
-          "scope": "Affected checkpoint only",
-          "question": "A label scan appears twice — which reviewed evidence resolves this?",
+          "scope": "Held carton and exact reviewer assignment; missing acceptance is not disposition",
+          "question": "Is the damaged identifier excluded from routine batch receipt, and has a reviewer accepted follow-up rather than decided disposition?",
           "source_refs": [
-            "workflow:W075"
+            "workflow:W075",
+            "pattern:M41",
+            "pattern:M11"
           ],
           "freshness": "not_applicable",
           "review_on": null
         },
         {
-          "id": "revision",
-          "title": "Correction candidate",
+          "id": "transfer",
+          "title": "Independent donation-transfer receipt",
           "classification": "fictional",
-          "scope": "Separate correction scenario",
-          "question": "A duplicated scan inflates receipt count; retain the raw scans but count one verified unique label.",
+          "scope": "Separate cooperative transfer; overlapping local label codes across transfers are not shared identities",
+          "question": "Which receipt and hold apply to this exact transfer when a second transfer also contains the same label code?",
           "source_refs": [
-            "workflow:W075"
+            "workflow:W075",
+            "pattern:M36"
+          ],
+          "freshness": "not_applicable",
+          "review_on": null
+        },
+        {
+          "id": "reconciliation",
+          "title": "Duplicate masks missing carton",
+          "classification": "fictional",
+          "scope": "Raw scan history and amended receipt; count equal to expected is not proof of identity completeness",
+          "question": "Which ID is missing or duplicated, and has a new verified scan and signed amendment restored an exact one-to-one balance?",
+          "source_refs": [
+            "workflow:W075",
+            "pattern:M23"
           ],
           "freshness": "not_applicable",
           "review_on": null
@@ -113,17 +147,17 @@
           "id": "original",
           "title": "A torn carton in transfer T9",
           "classification": "fictional_simulation",
-          "trigger": "Fictional source-pattern rehearsal: One of 12 cartons on transfer T9 arrives with a torn corner. The receiving team needs to know which 11 it can count.",
-          "outcome": "Expected fictional finish: The receiving team acknowledges 11 intact cartons. Carton 08 has its own damage case and a named follow-up owner. Measurement: Number of carton IDs missing or counted twice across the receipt and damage case.",
+          "trigger": "12 fictional cartons on T9 arrive; carton 08 shows a torn exterior corner. Receiving needs the exact 11 other IDs.",
+          "outcome": "Fictional reconciliation: 11 carton IDs on amended receipt and 08 only on damage case with accepted follow-up; missing or repeated IDs 1 → 0. Contents/final disposition remain unresolved.",
           "steps": [
             {
               "id": "step-01",
               "role": "warehouse-material-handler",
               "pattern_ref": "pattern:M17",
               "needs": [],
-              "action": "Fictional checkpoint: Record the 12 carton IDs and link the torn corner to the label on carton 08.",
-              "proof": "Candidate evidence: Dated arrival count with an image of the 08 label",
-              "scope": "original-private-context"
+              "action": "Record all 12 label IDs and link exterior observation only to carton 08.",
+              "proof": "Dated arrival, 12 distinct scoped labels, external observation and exact synthetic label illustration digest for 08.",
+              "scope": "fiction-a-transfer-private"
             },
             {
               "id": "step-02",
@@ -132,9 +166,9 @@
               "needs": [
                 "step-01"
               ],
-              "action": "Fictional checkpoint: Block 08 on the receiving list and verify that a routine batch selection excludes it.",
-              "proof": "Candidate evidence: One blocked ID on T9 with the original transfer link",
-              "scope": "original-private-context"
+              "action": "Block carton 08 on T9; verify routine batch includes all other IDs and no blocked carton.",
+              "proof": "Single blocked ID and exact routine selection of 11 non-held labels.",
+              "scope": "fiction-a-transfer-private"
             },
             {
               "id": "step-03",
@@ -143,9 +177,9 @@
               "needs": [
                 "step-02"
               ],
-              "action": "Fictional checkpoint: Obtain a reviewer’s acceptance of the damage case and set the follow-up date.",
-              "proof": "Candidate evidence: Accepted damage assignment with a review date",
-              "scope": "original-private-context"
+              "action": "Propose damage case T9-08-damage; obtain fictional reviewer acceptance and follow-up date, not disposition.",
+              "proof": "Accepted review assignment at 2030-04-12T08:18:00; due 2030-04-12T17:00:00; contents and disposition unassessed.",
+              "scope": "fiction-a-transfer-private"
             },
             {
               "id": "step-04",
@@ -154,9 +188,9 @@
               "needs": [
                 "step-02"
               ],
-              "action": "Fictional checkpoint: Compare the remaining labels with T9 and sign for the 11 intact cartons.",
-              "proof": "Candidate evidence: Partial receipt lists 01–07 and 09–12",
-              "scope": "original-private-context"
+              "action": "Record signed partial receipt for 11 non-held labels while independent review proceeds.",
+              "proof": "Original historical signed receipt T9-receipt revision 1, exactly 11 non-held IDs.",
+              "scope": "fiction-a-transfer-private"
             },
             {
               "id": "step-05",
@@ -166,34 +200,34 @@
                 "step-03",
                 "step-04"
               ],
-              "action": "Fictional checkpoint: Reconcile the signed receipt and the damage case with the 12 original labels.",
-              "proof": "Candidate evidence: Eleven received and one held with no missing or repeated ID",
-              "scope": "original-private-context"
+              "action": "Compare amended signed receipt and accepted damage assignment with original label set; calculate missing/repeated ID count.",
+              "proof": "Revision 3 signed amendment, raw scan history preserved, exact verified scan mapping, reconciled 11 receipt + 1 damage case = 12 unique original IDs; no disposition.",
+              "scope": "fiction-a-transfer-private"
             }
           ],
           "interruption": {
             "before": "step-05",
             "owner": "receiving-clerk",
-            "condition": "A label scan appears twice",
-            "recovery": "Retain the scan history, correct the receipt count and sign the amended list before reconciliation.",
-            "proof": "One verified receipt entry per intact carton"
+            "condition": "Carton 06 scan appears twice in the draft produced after the signed partial receipt.",
+            "recovery": "Preserve both raw scan events and the original signed receipt; mark duplicate event, compare labels and sign amended list 01–07 and 09–12.",
+            "proof": "Original raw scans and signed receipt remain traceable; new verification where needed; revision 3 amended signature and one receipt entry per expected non-held carton."
           }
         },
         {
           "id": "transfer",
-          "title": "Transfer to community storage cooperative",
+          "title": "Independent donation warehouse transfer",
           "classification": "fictional_simulation",
-          "trigger": "A transfer carton shows damaged packaging; record the item and request an owner review.",
-          "outcome": "A reviewed local candidate addresses this trigger with an equivalent evidence route. Measurement: elapsed minutes from alternative report to reviewed candidate; original measure remains Number of carton IDs missing or counted twice across the receipt and damage case.",
+          "trigger": "Eight fictional donated supplies cartons arrive; carton 05 has a dented outer edge. Separate transfer DON-T18 also has a local carton 06.",
+          "outcome": "Fictional reconciliation: 7 carton IDs on amended receipt and 05 only on damage case with accepted follow-up; missing or repeated IDs 1 → 0. Contents/final disposition remain unresolved.",
           "steps": [
             {
               "id": "step-01",
               "role": "warehouse-material-handler",
               "pattern_ref": "pattern:M17",
               "needs": [],
-              "action": "Apply the analogous checkpoint in community storage cooperative: Record the 12 carton IDs and link the torn corner to the label on carton 08.",
-              "proof": "Candidate evidence: Dated arrival count with an image of the 08 label",
-              "scope": "alternate-private-context"
+              "action": "Record all 8 label IDs and link exterior observation only to carton 05.",
+              "proof": "Dated arrival, 8 distinct scoped labels, external observation and exact synthetic label illustration digest for 05.",
+              "scope": "fiction-b-transfer-private"
             },
             {
               "id": "step-02",
@@ -202,9 +236,9 @@
               "needs": [
                 "step-01"
               ],
-              "action": "Apply the analogous checkpoint in community storage cooperative: Block 08 on the receiving list and verify that a routine batch selection excludes it.",
-              "proof": "Candidate evidence: One blocked ID on T9 with the original transfer link",
-              "scope": "alternate-private-context"
+              "action": "Block carton 05 on DON-T17; verify routine batch includes all other IDs and no blocked carton.",
+              "proof": "Single blocked ID and exact routine selection of 7 non-held labels.",
+              "scope": "fiction-b-transfer-private"
             },
             {
               "id": "step-03",
@@ -213,9 +247,9 @@
               "needs": [
                 "step-02"
               ],
-              "action": "Apply the analogous checkpoint in community storage cooperative: Obtain a reviewer’s acceptance of the damage case and set the follow-up date.",
-              "proof": "Candidate evidence: Accepted damage assignment with a review date",
-              "scope": "alternate-private-context"
+              "action": "Propose damage case DON-T17-05-damage; obtain fictional reviewer acceptance and follow-up date, not disposition.",
+              "proof": "Accepted review assignment at 2030-06-08T08:18:00; due 2030-06-08T17:00:00; contents and disposition unassessed.",
+              "scope": "fiction-b-transfer-private"
             },
             {
               "id": "step-04",
@@ -224,9 +258,9 @@
               "needs": [
                 "step-02"
               ],
-              "action": "Apply the analogous checkpoint in community storage cooperative: Compare the remaining labels with T9 and sign for the 11 intact cartons.",
-              "proof": "Candidate evidence: Partial receipt lists 01–07 and 09–12",
-              "scope": "alternate-private-context"
+              "action": "Record signed partial receipt for 7 non-held labels while independent review proceeds.",
+              "proof": "Original historical signed receipt DON-T17-receipt revision 1, exactly 7 non-held IDs.",
+              "scope": "fiction-b-transfer-private"
             },
             {
               "id": "step-05",
@@ -236,34 +270,34 @@
                 "step-03",
                 "step-04"
               ],
-              "action": "Apply the analogous checkpoint in community storage cooperative: Reconcile the signed receipt and the damage case with the 12 original labels. Adapt the source item to the alternative trigger.",
-              "proof": "Candidate evidence: Eleven received and one held with no missing or repeated ID; explicit item and revision match required.",
-              "scope": "alternate-private-context"
+              "action": "Compare amended signed receipt and accepted damage assignment with original label set; calculate missing/repeated ID count.",
+              "proof": "Revision 3 signed amendment, raw scan history preserved, exact verified scan mapping, reconciled 7 receipt + 1 damage case = 8 unique original IDs; no disposition.",
+              "scope": "fiction-b-transfer-private"
             }
           ],
           "interruption": {
             "before": "step-05",
             "owner": "receiving-clerk",
-            "condition": "The alternative record is not yet attributable to the correct item and revision. A transfer carton shows damaged packaging; record the item and request an owner review.",
-            "recovery": "Adapt the source exception review to the alternate item: Retain the scan history, correct the receipt count and sign the amended list before reconciliation. Require a locally reviewed evidence reference, never an actual owner approval.",
-            "proof": "Alternate context review note identifying item, scope and version; One verified receipt entry per intact carton is the source analogy."
+            "condition": "Raw scan for DON-T17 carton 06 is duplicated; DON-T18 carton 06 must not be merged or altered.",
+            "recovery": "Keep DON-T17 raw scan history, sign one verified entry per intact DON-T17 carton and preserve independent DON-T18 record.",
+            "proof": "Original raw scans and signed receipt remain traceable; new verification where needed; revision 3 amended signature and one receipt entry per expected non-held carton."
           }
         },
         {
           "id": "correction",
-          "title": "Correction and evidence withdrawal",
+          "title": "Matching total conceals missing label",
           "classification": "fictional_simulation",
-          "trigger": "A duplicated scan inflates receipt count; retain the raw scans but count one verified unique label.",
-          "outcome": "Affected candidate remains held until the revised evidence is verified. Unaffected completed checkpoints are retained. Measure: blocked decisions before/after review and time to revised evidence; source: Number of carton IDs missing or counted twice across the receipt and damage case.",
+          "trigger": "Ten fictional cartons arrive; 04 has a split exterior seam. A draft later has nine receipt rows but repeated 03 replaces 07.",
+          "outcome": "Fictional reconciliation: 9 carton IDs on amended receipt and 04 only on damage case with accepted follow-up; missing or repeated IDs 2 → 0. Contents/final disposition remain unresolved.",
           "steps": [
             {
               "id": "step-01",
               "role": "warehouse-material-handler",
               "pattern_ref": "pattern:M17",
               "needs": [],
-              "action": "Re-review only the affected checkpoint: Record the 12 carton IDs and link the torn corner to the label on carton 08.",
-              "proof": "Candidate evidence: Dated arrival count with an image of the 08 label",
-              "scope": "correction-private-context"
+              "action": "Record all 10 label IDs and link exterior observation only to carton 04.",
+              "proof": "Dated arrival, 10 distinct scoped labels, external observation and exact synthetic label illustration digest for 04.",
+              "scope": "fiction-c-transfer-private"
             },
             {
               "id": "step-02",
@@ -272,9 +306,9 @@
               "needs": [
                 "step-01"
               ],
-              "action": "Re-review only the affected checkpoint: Block 08 on the receiving list and verify that a routine batch selection excludes it.",
-              "proof": "Candidate evidence: One blocked ID on T9 with the original transfer link",
-              "scope": "correction-private-context"
+              "action": "Block carton 04 on WRK-T32; verify routine batch includes all other IDs and no blocked carton.",
+              "proof": "Single blocked ID and exact routine selection of 9 non-held labels.",
+              "scope": "fiction-c-transfer-private"
             },
             {
               "id": "step-03",
@@ -283,9 +317,9 @@
               "needs": [
                 "step-02"
               ],
-              "action": "Re-review only the affected checkpoint: Obtain a reviewer’s acceptance of the damage case and set the follow-up date.",
-              "proof": "Candidate evidence: Accepted damage assignment with a review date",
-              "scope": "correction-private-context"
+              "action": "Propose damage case WRK-T32-04-damage; obtain fictional reviewer acceptance and follow-up date, not disposition.",
+              "proof": "Accepted review assignment at 2030-09-03T08:18:00; due 2030-09-03T17:00:00; contents and disposition unassessed.",
+              "scope": "fiction-c-transfer-private"
             },
             {
               "id": "step-04",
@@ -294,9 +328,9 @@
               "needs": [
                 "step-02"
               ],
-              "action": "Re-review only the affected checkpoint: Compare the remaining labels with T9 and sign for the 11 intact cartons.",
-              "proof": "Candidate evidence: Partial receipt lists 01–07 and 09–12",
-              "scope": "correction-private-context"
+              "action": "Record signed partial receipt for 9 non-held labels while independent review proceeds.",
+              "proof": "Original historical signed receipt WRK-T32-receipt revision 1, exactly 9 non-held IDs.",
+              "scope": "fiction-c-transfer-private"
             },
             {
               "id": "step-05",
@@ -306,17 +340,17 @@
                 "step-03",
                 "step-04"
               ],
-              "action": "Re-review only the affected checkpoint: Reconcile the signed receipt and the damage case with the 12 original labels. Verify revised evidence before proposing the next action.",
-              "proof": "Candidate evidence: Eleven received and one held with no missing or repeated ID; explicit item and revision match required.",
-              "scope": "correction-private-context"
+              "action": "Compare amended signed receipt and accepted damage assignment with original label set; calculate missing/repeated ID count.",
+              "proof": "Revision 3 signed amendment, raw scan history preserved, exact verified scan mapping, reconciled 9 receipt + 1 damage case = 10 unique original IDs; no disposition.",
+              "scope": "fiction-c-transfer-private"
             }
           ],
           "interruption": {
             "before": "step-05",
             "owner": "receiving-clerk",
-            "condition": "A duplicated scan inflates receipt count; retain the raw scans but count one verified unique label.",
-            "recovery": "Do not use withdrawn or ambiguous material; preserve permitted history and seek a current, correctly scoped owner-review proposal. Source analogue: Retain the scan history, correct the receipt count and sign the amended list before reconciliation.",
-            "proof": "Fictional replacement evidence token, source version and review note; original evidence type: One verified receipt entry per intact carton"
+            "condition": "The receipt total appears correct; one missing ID and one repeated ID prevent reconciliation.",
+            "recovery": "Retain original scan history, record a new verified scan for 07 from the arrival label set, annotate duplicate 03, and sign amended exact list.",
+            "proof": "Original raw scans and signed receipt remain traceable; new verification where needed; revision 3 amended signature and one receipt entry per expected non-held carton."
           }
         }
       ]
@@ -325,8 +359,8 @@
   "recipes": [
     {
       "id": "focused",
-      "title": "Focused role laboratory",
-      "summary": "Focused multi-actor laboratory in one bounded candidate model.",
+      "title": "One transfer packaging-exception laboratory",
+      "summary": "One receipt coordination context with handler, supervisor, receiving clerk and supporting damage reviewer.",
       "worlds": [
         {
           "key": "lab",
@@ -343,25 +377,25 @@
     },
     {
       "id": "review-context",
-      "title": "Laboratory and separate review context",
-      "summary": "Independent local contexts with no native grant or shared private state.",
+      "title": "Independent sending and receiving collaboration laboratories",
+      "summary": "Independent transfer scopes reuse the same capability; only a separately approved summary reference may cross a proposed design boundary, never raw labels or disposition.",
       "worlds": [
         {
           "key": "lab",
           "model": "capability"
         },
         {
-          "key": "review",
+          "key": "partner",
           "model": "capability"
         }
       ],
       "default_world": "lab",
       "relations": [
         {
-          "from": "review",
+          "from": "partner",
           "to": "lab",
           "type": "references",
-          "purpose": "Review may consume an owner-authorized publication receipt only; no private source access."
+          "purpose": "Candidate reference to owner-reviewed transfer balance summary, not raw scans, damage case access, contents or disposition."
         }
       ],
       "parameters": [

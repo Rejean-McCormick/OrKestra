@@ -4,69 +4,146 @@
     "P009"
   ],
   "failure_cases": [
-    "invalid-payload",
-    "reference-unavailable",
-    "port-unavailable",
-    "port-denied-or-unqualified",
-    "controlled-error"
+    "scope/subject/policy denied or stale",
+    "unsupported diagnostic owner",
+    "source or predecessor digest drift",
+    "missing/invalid port or correlation",
+    "receipt absent/unpinned, mismatch, expired, future, wrong version, wrong subject/plan/target or policy",
+    "duplicate target/event conflict",
+    "invalid or over-capacity store chain",
+    "malformed/oversize input"
   ],
-  "fixtures": [
+  "fixture_paths": [
+    "fixtures/fictional-scenario.json",
     "fixtures/request-append_audit.json",
-    "fixtures/result-append_audit.json",
-    "fixtures/result-append_audit-blocked.json",
+    "fixtures/request-blocked-evidence.json",
+    "fixtures/request-denied-scope.json",
     "fixtures/request-derive_health.json",
-    "fixtures/result-derive_health.json",
-    "fixtures/result-derive_health-blocked.json",
+    "fixtures/request-expired-receipt.json",
+    "fixtures/request-failed.json",
+    "fixtures/request-malformed.json",
+    "fixtures/request-missing-diagnostic.json",
+    "fixtures/request-not-tested.json",
+    "fixtures/request-repeat-append.json",
     "fixtures/request-report_validation.json",
+    "fixtures/request-unsupported-graph.json",
+    "fixtures/request-wrong-pin.json",
+    "fixtures/request-wrong-target-version.json",
+    "fixtures/result-append_audit.json",
+    "fixtures/result-blocked-evidence.json",
+    "fixtures/result-denied-scope.json",
+    "fixtures/result-derive_health.json",
+    "fixtures/result-expired-receipt.json",
+    "fixtures/result-failed.json",
+    "fixtures/result-malformed.json",
+    "fixtures/result-missing-diagnostic.json",
+    "fixtures/result-not-tested.json",
+    "fixtures/result-repeat-append.json",
     "fixtures/result-report_validation.json",
-    "fixtures/result-report_validation-blocked.json"
+    "fixtures/result-unsupported-graph.json",
+    "fixtures/result-wrong-pin.json",
+    "fixtures/result-wrong-target-version.json"
   ],
+  "frozen_source_pins": {
+    "ecosystem_sha256": "e26a3388ac1531936b3dcac4f99a3f95f057613c8c54118ba5f920cfc8615783",
+    "upstream_sha256": "b5185c6e79050a05210c9f7508c788d7708b186d7a8decb2b765a561a3228a8f"
+  },
+  "limits": {
+    "input_bytes": 65536,
+    "max_events": 128,
+    "max_targets": 32,
+    "port_json_bytes": 262144,
+    "receipt_max_ttl_seconds": 86400
+  },
+  "native_effect": false,
   "operations": {
     "append_audit": {
-      "expected_key": "event",
       "request_schema": {
         "additionalProperties": false,
         "properties": {
+          "classification": {
+            "const": "fictional"
+          },
           "event": {
             "additionalProperties": false,
             "properties": {
-              "digest": {
-                "maxLength": 4096,
-                "minLength": 1,
-                "type": "string"
-              },
               "id": {
-                "maxLength": 4096,
+                "maxLength": 64,
                 "minLength": 1,
+                "pattern": "^[a-z][a-z0-9-]{0,63}$(?![\\s\\S])",
                 "type": "string"
               },
               "kind": {
-                "maxLength": 4096,
+                "enum": [
+                  "plan-reviewed",
+                  "validation-observation",
+                  "qualification-reference",
+                  "interruption"
+                ]
+              },
+              "outcome": {
+                "enum": [
+                  "observed",
+                  "blocked",
+                  "failed",
+                  "passed-fixture"
+                ]
+              }
+            },
+            "required": [
+              "id",
+              "kind",
+              "outcome"
+            ],
+            "type": "object"
+          },
+          "plan": {
+            "additionalProperties": false,
+            "properties": {
+              "id": {
+                "maxLength": 64,
                 "minLength": 1,
+                "pattern": "^[a-z][a-z0-9-]{0,63}$(?![\\s\\S])",
                 "type": "string"
               },
-              "scope": {
-                "maxLength": 4096,
+              "sha256": {
+                "maxLength": 64,
                 "minLength": 1,
+                "pattern": "^[0-9a-f]{64}$(?![\\s\\S])",
+                "type": "string"
+              },
+              "version": {
+                "maxLength": 20,
+                "minLength": 1,
+                "pattern": "^[0-9]{1,6}\\.[0-9]{1,6}\\.[0-9]{1,6}$(?![\\s\\S])",
                 "type": "string"
               }
             },
             "required": [
               "id",
-              "scope",
-              "kind",
-              "digest"
+              "version",
+              "sha256"
             ],
             "type": "object"
           },
           "scope": {
-            "maxLength": 4096,
+            "maxLength": 64,
             "minLength": 1,
+            "pattern": "^[a-z][a-z0-9-]{0,63}$(?![\\s\\S])",
+            "type": "string"
+          },
+          "subject": {
+            "maxLength": 64,
+            "minLength": 1,
+            "pattern": "^[a-z][a-z0-9-]{0,63}$(?![\\s\\S])",
             "type": "string"
           }
         },
         "required": [
           "scope",
+          "subject",
+          "plan",
+          "classification",
           "event"
         ],
         "type": "object"
@@ -74,193 +151,853 @@
       "result_schema": {
         "additionalProperties": false,
         "properties": {
-          "event": {
+          "authorization_granted": {
+            "const": false
+          },
+          "entry": {
+            "additionalProperties": false,
+            "properties": {
+              "event": {
+                "additionalProperties": false,
+                "properties": {
+                  "id": {
+                    "maxLength": 64,
+                    "minLength": 1,
+                    "pattern": "^[a-z][a-z0-9-]{0,63}$(?![\\s\\S])",
+                    "type": "string"
+                  },
+                  "kind": {
+                    "enum": [
+                      "plan-reviewed",
+                      "validation-observation",
+                      "qualification-reference",
+                      "interruption"
+                    ]
+                  },
+                  "outcome": {
+                    "enum": [
+                      "observed",
+                      "blocked",
+                      "failed",
+                      "passed-fixture"
+                    ]
+                  }
+                },
+                "required": [
+                  "id",
+                  "kind",
+                  "outcome"
+                ],
+                "type": "object"
+              },
+              "previous_sha256": {
+                "maxLength": 64,
+                "minLength": 1,
+                "pattern": "^[0-9a-f]{64}$(?![\\s\\S])",
+                "type": "string"
+              },
+              "sequence": {
+                "maximum": 128,
+                "minimum": 1,
+                "type": "integer"
+              },
+              "sha256": {
+                "maxLength": 64,
+                "minLength": 1,
+                "pattern": "^[0-9a-f]{64}$(?![\\s\\S])",
+                "type": "string"
+              }
+            },
+            "required": [
+              "sequence",
+              "previous_sha256",
+              "event",
+              "sha256"
+            ],
             "type": "object"
           },
-          "event_digest": {
+          "idempotent": {
+            "type": "boolean"
+          },
+          "live_health": {
+            "const": null
+          },
+          "native_qualification": {
+            "const": "unresolved"
+          },
+          "plan": {
+            "additionalProperties": false,
+            "properties": {
+              "id": {
+                "maxLength": 64,
+                "minLength": 1,
+                "pattern": "^[a-z][a-z0-9-]{0,63}$(?![\\s\\S])",
+                "type": "string"
+              },
+              "sha256": {
+                "maxLength": 64,
+                "minLength": 1,
+                "pattern": "^[0-9a-f]{64}$(?![\\s\\S])",
+                "type": "string"
+              },
+              "version": {
+                "maxLength": 20,
+                "minLength": 1,
+                "pattern": "^[0-9]{1,6}\\.[0-9]{1,6}\\.[0-9]{1,6}$(?![\\s\\S])",
+                "type": "string"
+              }
+            },
+            "required": [
+              "id",
+              "version",
+              "sha256"
+            ],
+            "type": "object"
+          },
+          "publication_allowed": {
+            "const": false
+          },
+          "revision": {
+            "maximum": 128,
+            "minimum": 1,
+            "type": "integer"
+          },
+          "scope": {
+            "maxLength": 64,
+            "minLength": 1,
+            "pattern": "^[a-z][a-z0-9-]{0,63}$(?![\\s\\S])",
             "type": "string"
           },
-          "private": {
-            "type": "boolean"
+          "subject": {
+            "maxLength": 64,
+            "minLength": 1,
+            "pattern": "^[a-z][a-z0-9-]{0,63}$(?![\\s\\S])",
+            "type": "string"
+          },
+          "visibility": {
+            "const": "private-fixture"
           }
         },
         "required": [
-          "event",
-          "event_digest",
-          "private"
+          "entry",
+          "revision",
+          "idempotent",
+          "visibility",
+          "live_health",
+          "native_qualification",
+          "authorization_granted",
+          "publication_allowed",
+          "scope",
+          "subject",
+          "plan"
         ],
         "type": "object"
       }
     },
     "derive_health": {
-      "expected_key": "evidence_status",
       "request_schema": {
         "additionalProperties": false,
         "properties": {
-          "as_of": {
-            "maxLength": 4096,
+          "classification": {
+            "const": "fictional"
+          },
+          "plan": {
+            "additionalProperties": false,
+            "properties": {
+              "id": {
+                "maxLength": 64,
+                "minLength": 1,
+                "pattern": "^[a-z][a-z0-9-]{0,63}$(?![\\s\\S])",
+                "type": "string"
+              },
+              "sha256": {
+                "maxLength": 64,
+                "minLength": 1,
+                "pattern": "^[0-9a-f]{64}$(?![\\s\\S])",
+                "type": "string"
+              },
+              "version": {
+                "maxLength": 20,
+                "minLength": 1,
+                "pattern": "^[0-9]{1,6}\\.[0-9]{1,6}\\.[0-9]{1,6}$(?![\\s\\S])",
+                "type": "string"
+              }
+            },
+            "required": [
+              "id",
+              "version",
+              "sha256"
+            ],
+            "type": "object"
+          },
+          "scope": {
+            "maxLength": 64,
             "minLength": 1,
+            "pattern": "^[a-z][a-z0-9-]{0,63}$(?![\\s\\S])",
             "type": "string"
           },
-          "expected_digest": {
-            "maxLength": 4096,
+          "subject": {
+            "maxLength": 64,
             "minLength": 1,
+            "pattern": "^[a-z][a-z0-9-]{0,63}$(?![\\s\\S])",
             "type": "string"
           },
-          "expected_version": {
-            "maxLength": 4096,
-            "minLength": 1,
-            "type": "string"
-          },
-          "receipts": {
+          "targets": {
             "items": {
               "additionalProperties": false,
               "properties": {
-                "digest": {
-                  "maxLength": 4096,
-                  "minLength": 1,
-                  "type": "string"
-                },
-                "expires": {
-                  "maxLength": 4096,
-                  "minLength": 1,
-                  "type": "string"
-                },
                 "owner": {
-                  "maxLength": 4096,
-                  "minLength": 1,
-                  "type": "string"
+                  "enum": [
+                    "konnaxiondiag.capsule-qualification",
+                    "levelupdiag-orgo.orgo-qualification",
+                    "kordiag.kor-qualification",
+                    "koa-audit.private-audit",
+                    "koa-graph.architecture-view",
+                    "koa-linux-koali.platform-admission"
+                  ]
                 },
-                "scope": {
-                  "maxLength": 4096,
-                  "minLength": 1,
-                  "type": "string"
+                "receipt": {
+                  "anyOf": [
+                    {
+                      "additionalProperties": false,
+                      "properties": {
+                        "id": {
+                          "maxLength": 64,
+                          "minLength": 1,
+                          "pattern": "^[a-z][a-z0-9-]{0,63}$(?![\\s\\S])",
+                          "type": "string"
+                        },
+                        "sha256": {
+                          "maxLength": 64,
+                          "minLength": 1,
+                          "pattern": "^[0-9a-f]{64}$(?![\\s\\S])",
+                          "type": "string"
+                        }
+                      },
+                      "required": [
+                        "id",
+                        "sha256"
+                      ],
+                      "type": "object"
+                    },
+                    {
+                      "const": null
+                    }
+                  ]
                 },
-                "status": {
-                  "maxLength": 4096,
-                  "minLength": 1,
-                  "type": "string"
-                },
-                "version": {
-                  "maxLength": 4096,
-                  "minLength": 1,
-                  "type": "string"
+                "target": {
+                  "additionalProperties": false,
+                  "properties": {
+                    "id": {
+                      "maxLength": 64,
+                      "minLength": 1,
+                      "pattern": "^[a-z][a-z0-9-]{0,63}$(?![\\s\\S])",
+                      "type": "string"
+                    },
+                    "sha256": {
+                      "maxLength": 64,
+                      "minLength": 1,
+                      "pattern": "^[0-9a-f]{64}$(?![\\s\\S])",
+                      "type": "string"
+                    },
+                    "version": {
+                      "maxLength": 20,
+                      "minLength": 1,
+                      "pattern": "^[0-9]{1,6}\\.[0-9]{1,6}\\.[0-9]{1,6}$(?![\\s\\S])",
+                      "type": "string"
+                    }
+                  },
+                  "required": [
+                    "id",
+                    "version",
+                    "sha256"
+                  ],
+                  "type": "object"
                 }
               },
               "required": [
                 "owner",
-                "scope",
-                "version",
-                "digest",
-                "expires",
-                "status"
+                "target",
+                "receipt"
               ],
               "type": "object"
             },
-            "maxItems": 1000,
+            "maxItems": 32,
+            "minItems": 1,
             "type": "array"
-          },
-          "scope": {
-            "maxLength": 4096,
-            "minLength": 1,
-            "type": "string"
           }
         },
         "required": [
           "scope",
-          "receipts",
-          "expected_version",
-          "expected_digest",
-          "as_of"
+          "subject",
+          "plan",
+          "classification",
+          "targets"
         ],
         "type": "object"
       },
       "result_schema": {
         "additionalProperties": false,
         "properties": {
+          "authorization_granted": {
+            "const": false
+          },
+          "diagnostics": {
+            "items": {
+              "additionalProperties": false,
+              "properties": {
+                "evidence_status": {
+                  "enum": [
+                    "not-tested",
+                    "blocked",
+                    "failed",
+                    "qualified-evidence"
+                  ]
+                },
+                "owner": {
+                  "enum": [
+                    "konnaxiondiag.capsule-qualification",
+                    "levelupdiag-orgo.orgo-qualification",
+                    "kordiag.kor-qualification"
+                  ]
+                },
+                "receipt": {
+                  "anyOf": [
+                    {
+                      "additionalProperties": false,
+                      "properties": {
+                        "id": {
+                          "maxLength": 64,
+                          "minLength": 1,
+                          "pattern": "^[a-z][a-z0-9-]{0,63}$(?![\\s\\S])",
+                          "type": "string"
+                        },
+                        "sha256": {
+                          "maxLength": 64,
+                          "minLength": 1,
+                          "pattern": "^[0-9a-f]{64}$(?![\\s\\S])",
+                          "type": "string"
+                        }
+                      },
+                      "required": [
+                        "id",
+                        "sha256"
+                      ],
+                      "type": "object"
+                    },
+                    {
+                      "const": null
+                    }
+                  ]
+                },
+                "target": {
+                  "additionalProperties": false,
+                  "properties": {
+                    "id": {
+                      "maxLength": 64,
+                      "minLength": 1,
+                      "pattern": "^[a-z][a-z0-9-]{0,63}$(?![\\s\\S])",
+                      "type": "string"
+                    },
+                    "sha256": {
+                      "maxLength": 64,
+                      "minLength": 1,
+                      "pattern": "^[0-9a-f]{64}$(?![\\s\\S])",
+                      "type": "string"
+                    },
+                    "version": {
+                      "maxLength": 20,
+                      "minLength": 1,
+                      "pattern": "^[0-9]{1,6}\\.[0-9]{1,6}\\.[0-9]{1,6}$(?![\\s\\S])",
+                      "type": "string"
+                    }
+                  },
+                  "required": [
+                    "id",
+                    "version",
+                    "sha256"
+                  ],
+                  "type": "object"
+                }
+              },
+              "required": [
+                "owner",
+                "target",
+                "receipt",
+                "evidence_status"
+              ],
+              "type": "object"
+            },
+            "maxItems": 32,
+            "minItems": 1,
+            "type": "array"
+          },
           "evidence_status": {
-            "type": "string"
+            "enum": [
+              "not-tested",
+              "blocked",
+              "failed",
+              "qualified-evidence"
+            ]
           },
           "live_health": {
-            "type": [
-              "null",
-              "string"
-            ]
+            "const": null
+          },
+          "native_qualification": {
+            "const": "unresolved"
+          },
+          "plan": {
+            "additionalProperties": false,
+            "properties": {
+              "id": {
+                "maxLength": 64,
+                "minLength": 1,
+                "pattern": "^[a-z][a-z0-9-]{0,63}$(?![\\s\\S])",
+                "type": "string"
+              },
+              "sha256": {
+                "maxLength": 64,
+                "minLength": 1,
+                "pattern": "^[0-9a-f]{64}$(?![\\s\\S])",
+                "type": "string"
+              },
+              "version": {
+                "maxLength": 20,
+                "minLength": 1,
+                "pattern": "^[0-9]{1,6}\\.[0-9]{1,6}\\.[0-9]{1,6}$(?![\\s\\S])",
+                "type": "string"
+              }
+            },
+            "required": [
+              "id",
+              "version",
+              "sha256"
+            ],
+            "type": "object"
+          },
+          "publication_allowed": {
+            "const": false
+          },
+          "scope": {
+            "maxLength": 64,
+            "minLength": 1,
+            "pattern": "^[a-z][a-z0-9-]{0,63}$(?![\\s\\S])",
+            "type": "string"
+          },
+          "subject": {
+            "maxLength": 64,
+            "minLength": 1,
+            "pattern": "^[a-z][a-z0-9-]{0,63}$(?![\\s\\S])",
+            "type": "string"
+          },
+          "visibility": {
+            "const": "private-fixture"
           }
         },
         "required": [
           "evidence_status",
-          "live_health"
+          "diagnostics",
+          "visibility",
+          "live_health",
+          "native_qualification",
+          "authorization_granted",
+          "publication_allowed",
+          "scope",
+          "subject",
+          "plan"
         ],
         "type": "object"
       }
     },
     "report_validation": {
-      "expected_key": "events",
       "request_schema": {
         "additionalProperties": false,
         "properties": {
-          "events": {
+          "classification": {
+            "const": "fictional"
+          },
+          "plan": {
+            "additionalProperties": false,
+            "properties": {
+              "id": {
+                "maxLength": 64,
+                "minLength": 1,
+                "pattern": "^[a-z][a-z0-9-]{0,63}$(?![\\s\\S])",
+                "type": "string"
+              },
+              "sha256": {
+                "maxLength": 64,
+                "minLength": 1,
+                "pattern": "^[0-9a-f]{64}$(?![\\s\\S])",
+                "type": "string"
+              },
+              "version": {
+                "maxLength": 20,
+                "minLength": 1,
+                "pattern": "^[0-9]{1,6}\\.[0-9]{1,6}\\.[0-9]{1,6}$(?![\\s\\S])",
+                "type": "string"
+              }
+            },
+            "required": [
+              "id",
+              "version",
+              "sha256"
+            ],
+            "type": "object"
+          },
+          "scope": {
+            "maxLength": 64,
+            "minLength": 1,
+            "pattern": "^[a-z][a-z0-9-]{0,63}$(?![\\s\\S])",
+            "type": "string"
+          },
+          "subject": {
+            "maxLength": 64,
+            "minLength": 1,
+            "pattern": "^[a-z][a-z0-9-]{0,63}$(?![\\s\\S])",
+            "type": "string"
+          },
+          "targets": {
             "items": {
               "additionalProperties": false,
               "properties": {
-                "digest": {
-                  "maxLength": 4096,
-                  "minLength": 1,
-                  "type": "string"
+                "owner": {
+                  "enum": [
+                    "konnaxiondiag.capsule-qualification",
+                    "levelupdiag-orgo.orgo-qualification",
+                    "kordiag.kor-qualification",
+                    "koa-audit.private-audit",
+                    "koa-graph.architecture-view",
+                    "koa-linux-koali.platform-admission"
+                  ]
                 },
-                "id": {
-                  "maxLength": 4096,
-                  "minLength": 1,
-                  "type": "string"
+                "receipt": {
+                  "anyOf": [
+                    {
+                      "additionalProperties": false,
+                      "properties": {
+                        "id": {
+                          "maxLength": 64,
+                          "minLength": 1,
+                          "pattern": "^[a-z][a-z0-9-]{0,63}$(?![\\s\\S])",
+                          "type": "string"
+                        },
+                        "sha256": {
+                          "maxLength": 64,
+                          "minLength": 1,
+                          "pattern": "^[0-9a-f]{64}$(?![\\s\\S])",
+                          "type": "string"
+                        }
+                      },
+                      "required": [
+                        "id",
+                        "sha256"
+                      ],
+                      "type": "object"
+                    },
+                    {
+                      "const": null
+                    }
+                  ]
                 },
-                "kind": {
-                  "maxLength": 4096,
-                  "minLength": 1,
-                  "type": "string"
-                },
-                "scope": {
-                  "maxLength": 4096,
-                  "minLength": 1,
-                  "type": "string"
+                "target": {
+                  "additionalProperties": false,
+                  "properties": {
+                    "id": {
+                      "maxLength": 64,
+                      "minLength": 1,
+                      "pattern": "^[a-z][a-z0-9-]{0,63}$(?![\\s\\S])",
+                      "type": "string"
+                    },
+                    "sha256": {
+                      "maxLength": 64,
+                      "minLength": 1,
+                      "pattern": "^[0-9a-f]{64}$(?![\\s\\S])",
+                      "type": "string"
+                    },
+                    "version": {
+                      "maxLength": 20,
+                      "minLength": 1,
+                      "pattern": "^[0-9]{1,6}\\.[0-9]{1,6}\\.[0-9]{1,6}$(?![\\s\\S])",
+                      "type": "string"
+                    }
+                  },
+                  "required": [
+                    "id",
+                    "version",
+                    "sha256"
+                  ],
+                  "type": "object"
                 }
               },
               "required": [
-                "id",
-                "scope",
-                "kind",
-                "digest"
+                "owner",
+                "target",
+                "receipt"
               ],
               "type": "object"
             },
-            "maxItems": 1000,
+            "maxItems": 32,
+            "minItems": 1,
             "type": "array"
-          },
-          "scope": {
-            "maxLength": 4096,
-            "minLength": 1,
-            "type": "string"
           }
         },
         "required": [
           "scope",
-          "events"
+          "subject",
+          "plan",
+          "classification",
+          "targets"
         ],
         "type": "object"
       },
       "result_schema": {
         "additionalProperties": false,
         "properties": {
-          "events": {
+          "authorization_granted": {
+            "const": false
+          },
+          "diagnostics": {
+            "items": {
+              "additionalProperties": false,
+              "properties": {
+                "evidence_status": {
+                  "enum": [
+                    "not-tested",
+                    "blocked",
+                    "failed",
+                    "qualified-evidence"
+                  ]
+                },
+                "owner": {
+                  "enum": [
+                    "konnaxiondiag.capsule-qualification",
+                    "levelupdiag-orgo.orgo-qualification",
+                    "kordiag.kor-qualification"
+                  ]
+                },
+                "receipt": {
+                  "anyOf": [
+                    {
+                      "additionalProperties": false,
+                      "properties": {
+                        "id": {
+                          "maxLength": 64,
+                          "minLength": 1,
+                          "pattern": "^[a-z][a-z0-9-]{0,63}$(?![\\s\\S])",
+                          "type": "string"
+                        },
+                        "sha256": {
+                          "maxLength": 64,
+                          "minLength": 1,
+                          "pattern": "^[0-9a-f]{64}$(?![\\s\\S])",
+                          "type": "string"
+                        }
+                      },
+                      "required": [
+                        "id",
+                        "sha256"
+                      ],
+                      "type": "object"
+                    },
+                    {
+                      "const": null
+                    }
+                  ]
+                },
+                "target": {
+                  "additionalProperties": false,
+                  "properties": {
+                    "id": {
+                      "maxLength": 64,
+                      "minLength": 1,
+                      "pattern": "^[a-z][a-z0-9-]{0,63}$(?![\\s\\S])",
+                      "type": "string"
+                    },
+                    "sha256": {
+                      "maxLength": 64,
+                      "minLength": 1,
+                      "pattern": "^[0-9a-f]{64}$(?![\\s\\S])",
+                      "type": "string"
+                    },
+                    "version": {
+                      "maxLength": 20,
+                      "minLength": 1,
+                      "pattern": "^[0-9]{1,6}\\.[0-9]{1,6}\\.[0-9]{1,6}$(?![\\s\\S])",
+                      "type": "string"
+                    }
+                  },
+                  "required": [
+                    "id",
+                    "version",
+                    "sha256"
+                  ],
+                  "type": "object"
+                }
+              },
+              "required": [
+                "owner",
+                "target",
+                "receipt",
+                "evidence_status"
+              ],
+              "type": "object"
+            },
+            "maxItems": 32,
+            "minItems": 1,
             "type": "array"
           },
-          "qualification": {
+          "events": {
+            "items": {
+              "additionalProperties": false,
+              "properties": {
+                "event": {
+                  "additionalProperties": false,
+                  "properties": {
+                    "id": {
+                      "maxLength": 64,
+                      "minLength": 1,
+                      "pattern": "^[a-z][a-z0-9-]{0,63}$(?![\\s\\S])",
+                      "type": "string"
+                    },
+                    "kind": {
+                      "enum": [
+                        "plan-reviewed",
+                        "validation-observation",
+                        "qualification-reference",
+                        "interruption"
+                      ]
+                    },
+                    "outcome": {
+                      "enum": [
+                        "observed",
+                        "blocked",
+                        "failed",
+                        "passed-fixture"
+                      ]
+                    }
+                  },
+                  "required": [
+                    "id",
+                    "kind",
+                    "outcome"
+                  ],
+                  "type": "object"
+                },
+                "previous_sha256": {
+                  "maxLength": 64,
+                  "minLength": 1,
+                  "pattern": "^[0-9a-f]{64}$(?![\\s\\S])",
+                  "type": "string"
+                },
+                "sequence": {
+                  "maximum": 128,
+                  "minimum": 1,
+                  "type": "integer"
+                },
+                "sha256": {
+                  "maxLength": 64,
+                  "minLength": 1,
+                  "pattern": "^[0-9a-f]{64}$(?![\\s\\S])",
+                  "type": "string"
+                }
+              },
+              "required": [
+                "sequence",
+                "previous_sha256",
+                "event",
+                "sha256"
+              ],
+              "type": "object"
+            },
+            "maxItems": 128,
+            "minItems": 0,
+            "type": "array"
+          },
+          "evidence_status": {
+            "enum": [
+              "not-tested",
+              "blocked",
+              "failed",
+              "qualified-evidence"
+            ]
+          },
+          "live_health": {
+            "const": null
+          },
+          "logs_are_qualification": {
+            "const": false
+          },
+          "native_qualification": {
+            "const": "unresolved"
+          },
+          "plan": {
+            "additionalProperties": false,
+            "properties": {
+              "id": {
+                "maxLength": 64,
+                "minLength": 1,
+                "pattern": "^[a-z][a-z0-9-]{0,63}$(?![\\s\\S])",
+                "type": "string"
+              },
+              "sha256": {
+                "maxLength": 64,
+                "minLength": 1,
+                "pattern": "^[0-9a-f]{64}$(?![\\s\\S])",
+                "type": "string"
+              },
+              "version": {
+                "maxLength": 20,
+                "minLength": 1,
+                "pattern": "^[0-9]{1,6}\\.[0-9]{1,6}\\.[0-9]{1,6}$(?![\\s\\S])",
+                "type": "string"
+              }
+            },
+            "required": [
+              "id",
+              "version",
+              "sha256"
+            ],
+            "type": "object"
+          },
+          "publication_allowed": {
+            "const": false
+          },
+          "revision": {
+            "maximum": 128,
+            "minimum": 0,
+            "type": "integer"
+          },
+          "scope": {
+            "maxLength": 64,
+            "minLength": 1,
+            "pattern": "^[a-z][a-z0-9-]{0,63}$(?![\\s\\S])",
             "type": "string"
+          },
+          "subject": {
+            "maxLength": 64,
+            "minLength": 1,
+            "pattern": "^[a-z][a-z0-9-]{0,63}$(?![\\s\\S])",
+            "type": "string"
+          },
+          "visibility": {
+            "const": "private-fixture"
           }
         },
         "required": [
+          "evidence_status",
+          "diagnostics",
+          "visibility",
+          "live_health",
+          "native_qualification",
+          "authorization_granted",
+          "publication_allowed",
           "events",
-          "qualification"
+          "revision",
+          "logs_are_qualification",
+          "scope",
+          "subject",
+          "plan"
         ],
         "type": "object"
       }
@@ -268,86 +1005,8 @@
   },
   "owner_dependencies": [
     {
-      "capability_id": "koa-audit.private-audit",
-      "evidence": [
-        {
-          "locator": "README.md",
-          "sha256": "6b1dbeb8bb1d3a7b5bb160a09a36e4361e48ea3140909f25417b950603de5a99"
-        }
-      ],
-      "evidence_level": "pinned-source-reference",
-      "mode": "injected-fixture-only",
-      "native_contract_digest": null,
-      "native_contract_version": null,
-      "owner_boundary": "Private audit evidence not public portfolio or qualification.",
-      "permission_prerequisite": "Separate owner adoption and exact scoped grant",
-      "review": "Owner review pending"
-    },
-    {
-      "capability_id": "koa-graph.architecture-view",
-      "evidence": [
-        {
-          "locator": "README.md",
-          "sha256": "e7f98b2d0018a7a8b555132816659eabbea68a0b858db8a3b637343d4f5376a6"
-        }
-      ],
-      "evidence_level": "pinned-source-reference",
-      "mode": "injected-fixture-only",
-      "native_contract_digest": null,
-      "native_contract_version": null,
-      "owner_boundary": "Read-only public C0 projection not runtime registry.",
-      "permission_prerequisite": "Separate owner adoption and exact scoped grant",
-      "review": "Owner review pending"
-    },
-    {
-      "capability_id": "konnaxiondiag.capsule-qualification",
-      "evidence": [
-        {
-          "locator": "docs/GO_LIVE_V6116_CONTINUATION.md",
-          "sha256": "6e3efa3007dcf91e35a72ae56a71b71abcdecaec42e9460a5e1a3f63566fa6ba"
-        }
-      ],
-      "evidence_level": "pinned-source-reference",
-      "mode": "injected-fixture-only",
-      "native_contract_digest": null,
-      "native_contract_version": null,
-      "owner_boundary": "Independent version-scoped diagnostic; not self-qualification.",
-      "permission_prerequisite": "Separate owner adoption and exact scoped grant",
-      "review": "Owner review pending"
-    },
-    {
-      "capability_id": "levelupdiag-orgo.orgo-qualification",
-      "evidence": [
-        {
-          "locator": "README.md",
-          "sha256": "d259af72a26a5ef5d84691475f7e10a545c42e53fa88de9860a3bc7a9b3befe4"
-        }
-      ],
-      "evidence_level": "pinned-source-reference",
-      "mode": "injected-fixture-only",
-      "native_contract_digest": null,
-      "native_contract_version": null,
-      "owner_boundary": "Independent scoped diagnostic evidence.",
-      "permission_prerequisite": "Separate owner adoption and exact scoped grant",
-      "review": "Owner review pending"
-    },
-    {
-      "capability_id": "kordiag.kor-qualification",
-      "evidence": [
-        {
-          "locator": "README.md",
-          "sha256": "3db2d50df44b1c4670c1d6fe09c0d8b89299207fdf098d85124e3a2b46ec3e35"
-        }
-      ],
-      "evidence_level": "pinned-source-reference",
-      "mode": "injected-fixture-only",
-      "native_contract_digest": null,
-      "native_contract_version": null,
-      "owner_boundary": "Kor-specific diagnostics, no permission grant.",
-      "permission_prerequisite": "Separate owner adoption and exact scoped grant",
-      "review": "Owner review pending"
-    },
-    {
+      "archive_sha256": "1d79d5f16959d50029295695a9fd53ef273cdc4445890643cc541f4e4feba309",
+      "boundary": "Platform owner release admission; privileged agent effects only by owner.",
       "capability_id": "koa-linux-koali.platform-admission",
       "evidence": [
         {
@@ -355,63 +1014,2672 @@
           "sha256": "7503165e679c4ac19b31cc033115119c4aa880d694f5982342b0d1590f580179"
         }
       ],
-      "evidence_level": "pinned-source-reference",
-      "mode": "injected-fixture-only",
+      "evidence_level": "verified-source-bytes-only",
+      "expected_review": "Owner and I003/I004/I005 review exact subject, contract/version/digest, disclosure, validity, authority and actual qualification; no native adapter available.",
+      "mode": "documentary reference or explicit fictional diagnostic fixture; no owner-native effects",
       "native_contract_digest": null,
+      "native_contract_status": "unresolved",
       "native_contract_version": null,
-      "owner_boundary": "Platform owner release admission; privileged agent effects only by owner.",
-      "permission_prerequisite": "Separate owner adoption and exact scoped grant",
-      "review": "Owner review pending"
+      "observed_owner_contract_evidence": [
+        {
+          "locator": "docs/status/README.md",
+          "scope": "Dated evidence dimensions, not scalar maturity.",
+          "sha256": "6eb282d127d826a8a290b9261babc3a51d1bbf0396af5729312168201f3a0d0a"
+        },
+        {
+          "locator": "docs/09-conformance/08-contract-validation.md",
+          "scope": "Contract validation separate from activation.",
+          "sha256": "2ad3463abda087a3994837124b29e8901975339cef713b77ea35cdb369d69187"
+        },
+        {
+          "locator": "AGENTS.md",
+          "scope": "Owner instructions, not admission.",
+          "sha256": "a053be945b2bbb4067c962638fd15150b7fe1c718ea0e4cdc4be19f3a4eb26c1"
+        }
+      ],
+      "owner": "kOA-Linux-Koali",
+      "permission_prerequisite": "Separate exact owner-authorized scope, independently verified signature/receipt, fresh policy and actual supported mode.",
+      "source_archive": "kOA-Linux-Koali_Code_snapshot.zip"
+    },
+    {
+      "archive_sha256": "b1be2e13aff1641a16479df4f384bdf4321e8364ce15c06fb8b34582dcae01cf",
+      "boundary": "Independent version-scoped diagnostic; not self-qualification.",
+      "capability_id": "konnaxiondiag.capsule-qualification",
+      "evidence": [
+        {
+          "locator": "docs/GO_LIVE_V6116_CONTINUATION.md",
+          "sha256": "6e3efa3007dcf91e35a72ae56a71b71abcdecaec42e9460a5e1a3f63566fa6ba"
+        }
+      ],
+      "evidence_level": "verified-source-bytes-only",
+      "expected_review": "Owner and I003/I004/I005 review exact subject, contract/version/digest, disclosure, validity, authority and actual qualification; no native adapter available.",
+      "mode": "documentary reference or explicit fictional diagnostic fixture; no owner-native effects",
+      "native_contract_digest": null,
+      "native_contract_status": "unresolved",
+      "native_contract_version": null,
+      "observed_owner_contract_evidence": [
+        {
+          "locator": "schemas/attestation.schema.json",
+          "scope": "konnaxiondiag.attestation.v1; native signed proof contract not adopted.",
+          "sha256": "ebdaf171ae98b643564f5c570d0c9c60fe1d884f0d4ea35d73287fd41fceed90"
+        },
+        {
+          "locator": "schemas/release-verdict.schema.json",
+          "scope": "konnaxiondiag.release-verdict.v5; not a P022 contract.",
+          "sha256": "caece5596c1f9ad5b9098ceb20f7c416acd24fd34f9a2e234e44a4fe3527c62f"
+        },
+        {
+          "locator": "docs/CAPSULE_OFFLINE_RELEASESET_V6.md",
+          "scope": "4.2.5/V6 ReleaseSet exact measured component scope; independent native proof needed.",
+          "sha256": "ab06b3f6e2460f77ec90d9dcf0059bfa9963dbd029b28ce2989411e408b99782"
+        },
+        {
+          "locator": "AGENTS.md",
+          "scope": "Owner instructions, not admission.",
+          "sha256": "9e6d8d7a64b5f6a75fbb54dc067ff4506c02517d27fd64d191b37e851adb0c08"
+        }
+      ],
+      "owner": "KonnaxionDiag",
+      "permission_prerequisite": "Separate exact owner-authorized scope, independently verified signature/receipt, fresh policy and actual supported mode.",
+      "source_archive": "KonnaxionDiag_Code_snapshot.zip"
+    },
+    {
+      "archive_sha256": "2761deb668724c49c60f83a2dafea620b3e70d8500dab0c9bdf705ea47d2524c",
+      "boundary": "Independent scoped diagnostic evidence.",
+      "capability_id": "levelupdiag-orgo.orgo-qualification",
+      "evidence": [
+        {
+          "locator": "README.md",
+          "sha256": "d259af72a26a5ef5d84691475f7e10a545c42e53fa88de9860a3bc7a9b3befe4"
+        }
+      ],
+      "evidence_level": "verified-source-bytes-only",
+      "expected_review": "Owner and I003/I004/I005 review exact subject, contract/version/digest, disclosure, validity, authority and actual qualification; no native adapter available.",
+      "mode": "documentary reference or explicit fictional diagnostic fixture; no owner-native effects",
+      "native_contract_digest": null,
+      "native_contract_status": "unresolved",
+      "native_contract_version": null,
+      "observed_owner_contract_evidence": [
+        {
+          "locator": "AGENTS.md",
+          "scope": "Owner instructions, not admission.",
+          "sha256": "f325fa38627cb22667f1603cc29815b588be221f4ed44addef71e04c3d6a2381"
+        },
+        {
+          "locator": "schemas/campaign-summary.schema.json",
+          "scope": "Observed source-pinned campaign summary/seal evidence; local hashes are not signatures or P022 adoption.",
+          "sha256": "15fcf651edb2b25dae64ab1914bf3ce2e87aac7a7500e6e31cf5e6e931f4d75c"
+        },
+        {
+          "locator": "docs/TANDEM_TOUR_LEVELUPDIAG_EVIDENCE_2026-10-19.md",
+          "scope": "Observed source-pinned campaign summary/seal evidence; local hashes are not signatures or P022 adoption.",
+          "sha256": "730f3e4cdc02907b0667debb42e3d73b89c28257ffa7a548f8f42c5eaebb0e1c"
+        }
+      ],
+      "owner": "LevelUpDiag-Orgo",
+      "permission_prerequisite": "Separate exact owner-authorized scope, independently verified signature/receipt, fresh policy and actual supported mode.",
+      "source_archive": "LevelUpDiag-Orgo_Code_snapshot.zip"
+    },
+    {
+      "archive_sha256": "b40e7db2f78380271de269e17d9cb08e3ebadfe1d8eee57463a659177d794ebc",
+      "boundary": "Kor-specific diagnostics, no permission grant.",
+      "capability_id": "kordiag.kor-qualification",
+      "evidence": [
+        {
+          "locator": "README.md",
+          "sha256": "3db2d50df44b1c4670c1d6fe09c0d8b89299207fdf098d85124e3a2b46ec3e35"
+        }
+      ],
+      "evidence_level": "verified-source-bytes-only",
+      "expected_review": "Owner and I003/I004/I005 review exact subject, contract/version/digest, disclosure, validity, authority and actual qualification; no native adapter available.",
+      "mode": "documentary reference or explicit fictional diagnostic fixture; no owner-native effects",
+      "native_contract_digest": null,
+      "native_contract_status": "unresolved",
+      "native_contract_version": null,
+      "observed_owner_contract_evidence": [
+        {
+          "locator": "schemas/qualification.schema.json",
+          "scope": "Observed native qualification schema; no adoption.",
+          "sha256": "cf050f9941095c7c8ae4dce23b145a1a60b177a4b62d7cf5733876382829aa8d"
+        },
+        {
+          "locator": "AGENTS.md",
+          "scope": "Owner instructions, not admission.",
+          "sha256": "a7c5cc4f225cdca7b46f38a9435959a93c3bbf4cd2244a77130a71f396cb358f"
+        }
+      ],
+      "owner": "KorDiag",
+      "permission_prerequisite": "Separate exact owner-authorized scope, independently verified signature/receipt, fresh policy and actual supported mode.",
+      "source_archive": "KorDiag_Code_snapshot.zip"
+    },
+    {
+      "archive_sha256": "1de66683b91b1e12ba63297634ce3e0c9ef7016ea08dfb4adb2a7fa54d08e024",
+      "boundary": "Private audit evidence not public portfolio or qualification.",
+      "capability_id": "koa-audit.private-audit",
+      "evidence": [
+        {
+          "locator": "README.md",
+          "sha256": "6b1dbeb8bb1d3a7b5bb160a09a36e4361e48ea3140909f25417b950603de5a99"
+        }
+      ],
+      "evidence_level": "verified-source-bytes-only",
+      "expected_review": "Owner and I003/I004/I005 review exact subject, contract/version/digest, disclosure, validity, authority and actual qualification; no native adapter available.",
+      "mode": "documentary reference or explicit fictional diagnostic fixture; no owner-native effects",
+      "native_contract_digest": null,
+      "native_contract_status": "unresolved",
+      "native_contract_version": null,
+      "observed_owner_contract_evidence": [
+        {
+          "locator": "docs/ECOSYSTEM_DIAG_BRIDGE.md",
+          "scope": "v0.22.0 passive private campaign metadata import, not certification.",
+          "sha256": "7cf23092ec92ec22d3005d4de3b6b466ac122ca27b4c431288179ad51b884752"
+        },
+        {
+          "locator": "docs/ALIGNMENT-OBSERVATORY-A18.md",
+          "scope": "koa.qualification-readiness-projection.v1 private/not evaluated; not public or native qualification.",
+          "sha256": "420c48fbe48a66c7fcdfe0a9eb69ecaadc819a1f64761fe63ec4f4f9a4c4e653"
+        },
+        {
+          "locator": "AGENTS.md",
+          "scope": "Owner instructions, not admission.",
+          "sha256": "e35ba42d2c1cdb7b1513cb2a6b5c25b3e58b7e8a0ad608ddabe0e4dd91fa0f40"
+        }
+      ],
+      "owner": "kOA-Audit",
+      "permission_prerequisite": "Separate exact owner-authorized scope, independently verified signature/receipt, fresh policy and actual supported mode.",
+      "source_archive": "kOA-Audit_Code_snapshot.zip"
+    },
+    {
+      "archive_sha256": "72ad309c79e10e99515a431fb327a37ec81b4f6ad9018baaa3acf665341966c8",
+      "boundary": "Read-only public C0 projection not runtime registry.",
+      "capability_id": "koa-graph.architecture-view",
+      "evidence": [
+        {
+          "locator": "README.md",
+          "sha256": "e7f98b2d0018a7a8b555132816659eabbea68a0b858db8a3b637343d4f5376a6"
+        }
+      ],
+      "evidence_level": "verified-source-bytes-only",
+      "expected_review": "Owner and I003/I004/I005 review exact subject, contract/version/digest, disclosure, validity, authority and actual qualification; no native adapter available.",
+      "mode": "documentary reference or explicit fictional diagnostic fixture; no owner-native effects",
+      "native_contract_digest": null,
+      "native_contract_status": "unresolved",
+      "native_contract_version": null,
+      "observed_owner_contract_evidence": [],
+      "owner": "kOA-Graph",
+      "permission_prerequisite": "Separate exact owner-authorized scope, independently verified signature/receipt, fresh policy and actual supported mode.",
+      "source_archive": "kOA-Graph_Code_snapshot.zip"
     }
   ],
   "ports": {
     "P009": {
-      "request": {
-        "operation": "string",
-        "scope": "string",
-        "simulation_only": true,
-        "version": "0.1.0"
+      "mode": "injected-fixture-only",
+      "operations": {
+        "authorize_action_intent": {
+          "request": {
+            "additionalProperties": false,
+            "properties": {
+              "identity_version": {
+                "maxLength": 20,
+                "minLength": 1,
+                "pattern": "^[0-9]{1,6}\\.[0-9]{1,6}\\.[0-9]{1,6}$",
+                "type": "string"
+              },
+              "intent": {
+                "maxLength": 64,
+                "minLength": 1,
+                "pattern": "^[a-z][a-z0-9-]{0,63}$",
+                "type": "string"
+              },
+              "owner": {
+                "enum": [
+                  "konnaxion.civic-context",
+                  "orgo.operational-work",
+                  "koali-spaces.host-surfaces",
+                  "kor.mobile-projection",
+                  "konfid.policy-binding"
+                ]
+              },
+              "projection": {
+                "maxProperties": 0,
+                "type": "object"
+              },
+              "resource": {
+                "maxLength": 64,
+                "minLength": 1,
+                "pattern": "^[a-z][a-z0-9-]{0,63}$",
+                "type": "string"
+              },
+              "resource_digest": {
+                "maxLength": 64,
+                "minLength": 1,
+                "pattern": "^[a-f0-9]{64}$",
+                "type": "string"
+              },
+              "role": {
+                "maxLength": 64,
+                "minLength": 1,
+                "pattern": "^[a-z][a-z0-9-]{0,63}$",
+                "type": "string"
+              },
+              "scope": {
+                "maxLength": 64,
+                "minLength": 1,
+                "pattern": "^[a-z][a-z0-9-]{0,63}$",
+                "type": "string"
+              },
+              "source_version": {
+                "maxLength": 10,
+                "minLength": 1,
+                "pattern": "^[0-9]{4}-[0-9]{2}-[0-9]{2}$",
+                "type": "string"
+              },
+              "subject": {
+                "maxLength": 64,
+                "minLength": 1,
+                "pattern": "^[a-z][a-z0-9-]{0,63}$",
+                "type": "string"
+              },
+              "version": {
+                "maxLength": 20,
+                "minLength": 1,
+                "pattern": "^[0-9]{1,6}\\.[0-9]{1,6}\\.[0-9]{1,6}$",
+                "type": "string"
+              }
+            },
+            "required": [
+              "scope",
+              "subject",
+              "owner",
+              "resource",
+              "version",
+              "resource_digest",
+              "identity_version",
+              "source_version",
+              "role",
+              "projection",
+              "intent"
+            ],
+            "type": "object"
+          },
+          "result": {
+            "additionalProperties": false,
+            "properties": {
+              "fixture_allow": {
+                "const": true
+              },
+              "native_action_approved": {
+                "const": false
+              },
+              "native_handoff_state": {
+                "const": "blocked"
+              },
+              "native_qualification": {
+                "const": "unresolved"
+              },
+              "view": {
+                "additionalProperties": false,
+                "properties": {},
+                "required": [],
+                "type": "object"
+              }
+            },
+            "required": [
+              "view",
+              "fixture_allow",
+              "native_action_approved",
+              "native_handoff_state",
+              "native_qualification"
+            ],
+            "type": "object"
+          }
+        },
+        "authorize_read": {
+          "request": {
+            "additionalProperties": false,
+            "properties": {
+              "identity_version": {
+                "maxLength": 20,
+                "minLength": 1,
+                "pattern": "^[0-9]{1,6}\\.[0-9]{1,6}\\.[0-9]{1,6}$",
+                "type": "string"
+              },
+              "owner": {
+                "enum": [
+                  "konnaxion.civic-context",
+                  "orgo.operational-work",
+                  "koali-spaces.host-surfaces",
+                  "kor.mobile-projection",
+                  "konfid.policy-binding"
+                ]
+              },
+              "projection": {
+                "additionalProperties": true,
+                "maxProperties": 64,
+                "propertyNames": {
+                  "maxLength": 64,
+                  "type": "string"
+                },
+                "type": "object"
+              },
+              "resource": {
+                "maxLength": 64,
+                "minLength": 1,
+                "pattern": "^[a-z][a-z0-9-]{0,63}$",
+                "type": "string"
+              },
+              "resource_digest": {
+                "maxLength": 64,
+                "minLength": 1,
+                "pattern": "^[a-f0-9]{64}$",
+                "type": "string"
+              },
+              "role": {
+                "maxLength": 64,
+                "minLength": 1,
+                "pattern": "^[a-z][a-z0-9-]{0,63}$",
+                "type": "string"
+              },
+              "scope": {
+                "maxLength": 64,
+                "minLength": 1,
+                "pattern": "^[a-z][a-z0-9-]{0,63}$",
+                "type": "string"
+              },
+              "source_version": {
+                "maxLength": 10,
+                "minLength": 1,
+                "pattern": "^[0-9]{4}-[0-9]{2}-[0-9]{2}$",
+                "type": "string"
+              },
+              "subject": {
+                "maxLength": 64,
+                "minLength": 1,
+                "pattern": "^[a-z][a-z0-9-]{0,63}$",
+                "type": "string"
+              },
+              "version": {
+                "maxLength": 20,
+                "minLength": 1,
+                "pattern": "^[0-9]{1,6}\\.[0-9]{1,6}\\.[0-9]{1,6}$",
+                "type": "string"
+              }
+            },
+            "required": [
+              "scope",
+              "subject",
+              "owner",
+              "resource",
+              "version",
+              "resource_digest",
+              "identity_version",
+              "source_version",
+              "role",
+              "projection"
+            ],
+            "type": "object"
+          },
+          "result": {
+            "additionalProperties": false,
+            "properties": {
+              "fixture_allow": {
+                "const": true
+              },
+              "native_action_approved": {
+                "const": false
+              },
+              "native_handoff_state": {
+                "const": "blocked"
+              },
+              "native_qualification": {
+                "const": "unresolved"
+              },
+              "view": {
+                "additionalProperties": false,
+                "properties": {
+                  "state": {
+                    "enum": [
+                      "draft",
+                      "review-pending",
+                      "reference-only"
+                    ]
+                  },
+                  "summary": {
+                    "maxLength": 320,
+                    "minLength": 1,
+                    "type": "string"
+                  },
+                  "title": {
+                    "maxLength": 160,
+                    "minLength": 1,
+                    "type": "string"
+                  }
+                },
+                "required": [],
+                "type": "object"
+              }
+            },
+            "required": [
+              "view",
+              "fixture_allow",
+              "native_action_approved",
+              "native_handoff_state",
+              "native_qualification"
+            ],
+            "type": "object"
+          }
+        }
       },
-      "response": {
-        "allowed": "boolean",
-        "scope": "exact scope",
-        "simulation_only": true,
-        "version": "0.1.0"
-      }
+      "response_boundary": "Frozen correlated result envelope; exact operation/request_id; simulation_only=true; native_effect=false; status ok and issues=[]; strict successful payload. No owner approval.",
+      "workstream": "access-policy"
     },
     "P015": {
+      "mode": "injected-fixture-only",
+      "operations": {
+        "resolve_ref": {
+          "request": {
+            "additionalProperties": false,
+            "properties": {
+              "expected_digest": {
+                "maxLength": 64,
+                "minLength": 64,
+                "pattern": "^[0-9a-f]{64}$",
+                "type": "string"
+              },
+              "reference": {
+                "additionalProperties": false,
+                "properties": {
+                  "digest": {
+                    "maxLength": 64,
+                    "minLength": 64,
+                    "pattern": "^[0-9a-f]{64}$",
+                    "type": "string"
+                  },
+                  "id": {
+                    "maxLength": 512,
+                    "minLength": 1,
+                    "type": "string"
+                  },
+                  "owner": {
+                    "maxLength": 129,
+                    "pattern": "^[a-z][a-z0-9-]{0,63}\\.[a-z][a-z0-9-]{0,63}$",
+                    "type": "string"
+                  },
+                  "scope": {
+                    "maxLength": 128,
+                    "minLength": 1,
+                    "pattern": "^[A-Za-z0-9][A-Za-z0-9._:-]{0,127}$",
+                    "type": "string"
+                  },
+                  "version": {
+                    "maxLength": 64,
+                    "minLength": 1,
+                    "type": "string"
+                  }
+                },
+                "required": [
+                  "owner",
+                  "id",
+                  "version",
+                  "digest",
+                  "scope"
+                ],
+                "type": "object"
+              },
+              "scope": {
+                "maxLength": 128,
+                "minLength": 1,
+                "pattern": "^[A-Za-z0-9][A-Za-z0-9._:-]{0,127}$",
+                "type": "string"
+              },
+              "verification": {
+                "default": "catalogue_reference",
+                "enum": [
+                  "catalogue_reference",
+                  "archive_member"
+                ]
+              }
+            },
+            "required": [
+              "scope",
+              "reference",
+              "expected_digest"
+            ],
+            "type": "object"
+          },
+          "result": {
+            "additionalProperties": false,
+            "properties": {
+              "evidence_level": {
+                "enum": [
+                  "pinned-catalogue-member-reference-only",
+                  "verified-pinned-archive-member-bytes"
+                ]
+              },
+              "reference": {
+                "additionalProperties": false,
+                "properties": {
+                  "digest": {
+                    "maxLength": 64,
+                    "minLength": 64,
+                    "pattern": "^[0-9a-f]{64}$",
+                    "type": "string"
+                  },
+                  "id": {
+                    "maxLength": 512,
+                    "minLength": 1,
+                    "type": "string"
+                  },
+                  "owner": {
+                    "maxLength": 129,
+                    "pattern": "^[a-z][a-z0-9-]{0,63}\\.[a-z][a-z0-9-]{0,63}$",
+                    "type": "string"
+                  },
+                  "scope": {
+                    "maxLength": 128,
+                    "minLength": 1,
+                    "pattern": "^[A-Za-z0-9][A-Za-z0-9._:-]{0,127}$",
+                    "type": "string"
+                  },
+                  "version": {
+                    "maxLength": 64,
+                    "minLength": 1,
+                    "type": "string"
+                  }
+                },
+                "required": [
+                  "owner",
+                  "id",
+                  "version",
+                  "digest",
+                  "scope"
+                ],
+                "type": "object"
+              }
+            },
+            "required": [
+              "reference",
+              "evidence_level"
+            ],
+            "type": "object"
+          }
+        },
+        "verify_digest": {
+          "request": {
+            "additionalProperties": false,
+            "properties": {
+              "content": {
+                "maxLength": 699052,
+                "type": "string"
+              },
+              "encoding": {
+                "default": "utf-8",
+                "enum": [
+                  "utf-8",
+                  "base64"
+                ]
+              },
+              "expected_digest": {
+                "maxLength": 64,
+                "minLength": 64,
+                "pattern": "^[0-9a-f]{64}$",
+                "type": "string"
+              },
+              "scope": {
+                "maxLength": 128,
+                "minLength": 1,
+                "pattern": "^[A-Za-z0-9][A-Za-z0-9._:-]{0,127}$",
+                "type": "string"
+              }
+            },
+            "required": [
+              "scope",
+              "content",
+              "expected_digest"
+            ],
+            "type": "object"
+          },
+          "result": {
+            "additionalProperties": false,
+            "properties": {
+              "digest": {
+                "maxLength": 64,
+                "minLength": 64,
+                "pattern": "^[0-9a-f]{64}$",
+                "type": "string"
+              },
+              "integrity_only": {
+                "const": true
+              }
+            },
+            "required": [
+              "digest",
+              "integrity_only"
+            ],
+            "type": "object"
+          }
+        }
+      },
+      "response_boundary": "Frozen correlated result envelope; exact operation/request_id; simulation_only=true; native_effect=false; status ok and issues=[]; strict successful payload. No owner approval.",
+      "workstream": "provenance"
+    },
+    "diagnostic-fixture": {
+      "mode": "Fictional independent diagnostic reference lookup only; exact target, scope, owner, source date, receipt pin and expiry; no native signature or receipt generated.",
       "request": {
-        "operation": "string",
-        "scope": "string",
-        "simulation_only": true,
-        "version": "0.1.0"
+        "additionalProperties": false,
+        "properties": {
+          "operation": {
+            "enum": [
+              "derive_health",
+              "report_validation"
+            ]
+          },
+          "payload_sha256": {
+            "maxLength": 64,
+            "minLength": 1,
+            "pattern": "^[0-9a-f]{64}$(?![\\s\\S])",
+            "type": "string"
+          },
+          "plan": {
+            "additionalProperties": false,
+            "properties": {
+              "id": {
+                "maxLength": 64,
+                "minLength": 1,
+                "pattern": "^[a-z][a-z0-9-]{0,63}$(?![\\s\\S])",
+                "type": "string"
+              },
+              "sha256": {
+                "maxLength": 64,
+                "minLength": 1,
+                "pattern": "^[0-9a-f]{64}$(?![\\s\\S])",
+                "type": "string"
+              },
+              "version": {
+                "maxLength": 20,
+                "minLength": 1,
+                "pattern": "^[0-9]{1,6}\\.[0-9]{1,6}\\.[0-9]{1,6}$(?![\\s\\S])",
+                "type": "string"
+              }
+            },
+            "required": [
+              "id",
+              "version",
+              "sha256"
+            ],
+            "type": "object"
+          },
+          "request_id": {
+            "maxLength": 128,
+            "minLength": 1,
+            "type": "string"
+          },
+          "scope": {
+            "maxLength": 64,
+            "minLength": 1,
+            "pattern": "^[a-z][a-z0-9-]{0,63}$(?![\\s\\S])",
+            "type": "string"
+          },
+          "selection": {
+            "additionalProperties": false,
+            "properties": {
+              "owner": {
+                "enum": [
+                  "konnaxiondiag.capsule-qualification",
+                  "levelupdiag-orgo.orgo-qualification",
+                  "kordiag.kor-qualification"
+                ]
+              },
+              "receipt": {
+                "anyOf": [
+                  {
+                    "additionalProperties": false,
+                    "properties": {
+                      "id": {
+                        "maxLength": 64,
+                        "minLength": 1,
+                        "pattern": "^[a-z][a-z0-9-]{0,63}$(?![\\s\\S])",
+                        "type": "string"
+                      },
+                      "sha256": {
+                        "maxLength": 64,
+                        "minLength": 1,
+                        "pattern": "^[0-9a-f]{64}$(?![\\s\\S])",
+                        "type": "string"
+                      }
+                    },
+                    "required": [
+                      "id",
+                      "sha256"
+                    ],
+                    "type": "object"
+                  },
+                  {
+                    "const": null
+                  }
+                ]
+              },
+              "target": {
+                "additionalProperties": false,
+                "properties": {
+                  "id": {
+                    "maxLength": 64,
+                    "minLength": 1,
+                    "pattern": "^[a-z][a-z0-9-]{0,63}$(?![\\s\\S])",
+                    "type": "string"
+                  },
+                  "sha256": {
+                    "maxLength": 64,
+                    "minLength": 1,
+                    "pattern": "^[0-9a-f]{64}$(?![\\s\\S])",
+                    "type": "string"
+                  },
+                  "version": {
+                    "maxLength": 20,
+                    "minLength": 1,
+                    "pattern": "^[0-9]{1,6}\\.[0-9]{1,6}\\.[0-9]{1,6}$(?![\\s\\S])",
+                    "type": "string"
+                  }
+                },
+                "required": [
+                  "id",
+                  "version",
+                  "sha256"
+                ],
+                "type": "object"
+              }
+            },
+            "required": [
+              "owner",
+              "target",
+              "receipt"
+            ],
+            "type": "object"
+          },
+          "simulation_only": {
+            "const": true
+          },
+          "source_version": {
+            "const": "2026-12-23"
+          },
+          "subject": {
+            "maxLength": 64,
+            "minLength": 1,
+            "pattern": "^[a-z][a-z0-9-]{0,63}$(?![\\s\\S])",
+            "type": "string"
+          },
+          "version": {
+            "const": "0.1.0"
+          }
+        },
+        "required": [
+          "scope",
+          "subject",
+          "plan",
+          "request_id",
+          "payload_sha256",
+          "version",
+          "simulation_only",
+          "operation",
+          "selection",
+          "source_version"
+        ],
+        "type": "object"
       },
       "response": {
-        "allowed": "boolean",
-        "scope": "exact scope",
-        "simulation_only": true,
-        "version": "0.1.0"
+        "oneOf": [
+          {
+            "additionalProperties": false,
+            "properties": {
+              "allowed": {
+                "type": "boolean"
+              },
+              "echo": {
+                "additionalProperties": false,
+                "properties": {
+                  "operation": {
+                    "enum": [
+                      "derive_health",
+                      "report_validation"
+                    ]
+                  },
+                  "payload_sha256": {
+                    "maxLength": 64,
+                    "minLength": 1,
+                    "pattern": "^[0-9a-f]{64}$(?![\\s\\S])",
+                    "type": "string"
+                  },
+                  "plan": {
+                    "additionalProperties": false,
+                    "properties": {
+                      "id": {
+                        "maxLength": 64,
+                        "minLength": 1,
+                        "pattern": "^[a-z][a-z0-9-]{0,63}$(?![\\s\\S])",
+                        "type": "string"
+                      },
+                      "sha256": {
+                        "maxLength": 64,
+                        "minLength": 1,
+                        "pattern": "^[0-9a-f]{64}$(?![\\s\\S])",
+                        "type": "string"
+                      },
+                      "version": {
+                        "maxLength": 20,
+                        "minLength": 1,
+                        "pattern": "^[0-9]{1,6}\\.[0-9]{1,6}\\.[0-9]{1,6}$(?![\\s\\S])",
+                        "type": "string"
+                      }
+                    },
+                    "required": [
+                      "id",
+                      "version",
+                      "sha256"
+                    ],
+                    "type": "object"
+                  },
+                  "request_id": {
+                    "maxLength": 128,
+                    "minLength": 1,
+                    "type": "string"
+                  },
+                  "scope": {
+                    "maxLength": 64,
+                    "minLength": 1,
+                    "pattern": "^[a-z][a-z0-9-]{0,63}$(?![\\s\\S])",
+                    "type": "string"
+                  },
+                  "selection": {
+                    "additionalProperties": false,
+                    "properties": {
+                      "owner": {
+                        "enum": [
+                          "konnaxiondiag.capsule-qualification",
+                          "levelupdiag-orgo.orgo-qualification",
+                          "kordiag.kor-qualification"
+                        ]
+                      },
+                      "receipt": {
+                        "anyOf": [
+                          {
+                            "additionalProperties": false,
+                            "properties": {
+                              "id": {
+                                "maxLength": 64,
+                                "minLength": 1,
+                                "pattern": "^[a-z][a-z0-9-]{0,63}$(?![\\s\\S])",
+                                "type": "string"
+                              },
+                              "sha256": {
+                                "maxLength": 64,
+                                "minLength": 1,
+                                "pattern": "^[0-9a-f]{64}$(?![\\s\\S])",
+                                "type": "string"
+                              }
+                            },
+                            "required": [
+                              "id",
+                              "sha256"
+                            ],
+                            "type": "object"
+                          },
+                          {
+                            "const": null
+                          }
+                        ]
+                      },
+                      "target": {
+                        "additionalProperties": false,
+                        "properties": {
+                          "id": {
+                            "maxLength": 64,
+                            "minLength": 1,
+                            "pattern": "^[a-z][a-z0-9-]{0,63}$(?![\\s\\S])",
+                            "type": "string"
+                          },
+                          "sha256": {
+                            "maxLength": 64,
+                            "minLength": 1,
+                            "pattern": "^[0-9a-f]{64}$(?![\\s\\S])",
+                            "type": "string"
+                          },
+                          "version": {
+                            "maxLength": 20,
+                            "minLength": 1,
+                            "pattern": "^[0-9]{1,6}\\.[0-9]{1,6}\\.[0-9]{1,6}$(?![\\s\\S])",
+                            "type": "string"
+                          }
+                        },
+                        "required": [
+                          "id",
+                          "version",
+                          "sha256"
+                        ],
+                        "type": "object"
+                      }
+                    },
+                    "required": [
+                      "owner",
+                      "target",
+                      "receipt"
+                    ],
+                    "type": "object"
+                  },
+                  "simulation_only": {
+                    "const": true
+                  },
+                  "source_version": {
+                    "const": "2026-12-23"
+                  },
+                  "subject": {
+                    "maxLength": 64,
+                    "minLength": 1,
+                    "pattern": "^[a-z][a-z0-9-]{0,63}$(?![\\s\\S])",
+                    "type": "string"
+                  },
+                  "version": {
+                    "const": "0.1.0"
+                  }
+                },
+                "required": [
+                  "scope",
+                  "subject",
+                  "plan",
+                  "request_id",
+                  "payload_sha256",
+                  "version",
+                  "simulation_only",
+                  "operation",
+                  "selection",
+                  "source_version"
+                ],
+                "type": "object"
+              },
+              "fixture_only": {
+                "const": true
+              },
+              "receipt": {
+                "additionalProperties": false,
+                "properties": {
+                  "classification": {
+                    "const": "fictional"
+                  },
+                  "epoch": {
+                    "maximum": 1000000000000,
+                    "minimum": 0,
+                    "type": "integer"
+                  },
+                  "expires_at": {
+                    "maximum": 1000000000000,
+                    "minimum": 0,
+                    "type": "integer"
+                  },
+                  "format": {
+                    "const": "p022.fictional-diagnostic/1"
+                  },
+                  "id": {
+                    "maxLength": 64,
+                    "minLength": 1,
+                    "pattern": "^[a-z][a-z0-9-]{0,63}$(?![\\s\\S])",
+                    "type": "string"
+                  },
+                  "independent": {
+                    "const": true
+                  },
+                  "issued_at": {
+                    "maximum": 1000000000000,
+                    "minimum": 0,
+                    "type": "integer"
+                  },
+                  "outcome": {
+                    "enum": [
+                      "qualified-fixture",
+                      "blocked",
+                      "failed"
+                    ]
+                  },
+                  "owner": {
+                    "enum": [
+                      "konnaxiondiag.capsule-qualification",
+                      "levelupdiag-orgo.orgo-qualification",
+                      "kordiag.kor-qualification"
+                    ]
+                  },
+                  "plan": {
+                    "additionalProperties": false,
+                    "properties": {
+                      "id": {
+                        "maxLength": 64,
+                        "minLength": 1,
+                        "pattern": "^[a-z][a-z0-9-]{0,63}$(?![\\s\\S])",
+                        "type": "string"
+                      },
+                      "sha256": {
+                        "maxLength": 64,
+                        "minLength": 1,
+                        "pattern": "^[0-9a-f]{64}$(?![\\s\\S])",
+                        "type": "string"
+                      },
+                      "version": {
+                        "maxLength": 20,
+                        "minLength": 1,
+                        "pattern": "^[0-9]{1,6}\\.[0-9]{1,6}\\.[0-9]{1,6}$(?![\\s\\S])",
+                        "type": "string"
+                      }
+                    },
+                    "required": [
+                      "id",
+                      "version",
+                      "sha256"
+                    ],
+                    "type": "object"
+                  },
+                  "policy_digest": {
+                    "maxLength": 64,
+                    "minLength": 1,
+                    "pattern": "^[0-9a-f]{64}$(?![\\s\\S])",
+                    "type": "string"
+                  },
+                  "scope": {
+                    "maxLength": 64,
+                    "minLength": 1,
+                    "pattern": "^[a-z][a-z0-9-]{0,63}$(?![\\s\\S])",
+                    "type": "string"
+                  },
+                  "source_version": {
+                    "const": "2026-12-23"
+                  },
+                  "subject": {
+                    "maxLength": 64,
+                    "minLength": 1,
+                    "pattern": "^[a-z][a-z0-9-]{0,63}$(?![\\s\\S])",
+                    "type": "string"
+                  },
+                  "target": {
+                    "additionalProperties": false,
+                    "properties": {
+                      "id": {
+                        "maxLength": 64,
+                        "minLength": 1,
+                        "pattern": "^[a-z][a-z0-9-]{0,63}$(?![\\s\\S])",
+                        "type": "string"
+                      },
+                      "sha256": {
+                        "maxLength": 64,
+                        "minLength": 1,
+                        "pattern": "^[0-9a-f]{64}$(?![\\s\\S])",
+                        "type": "string"
+                      },
+                      "version": {
+                        "maxLength": 20,
+                        "minLength": 1,
+                        "pattern": "^[0-9]{1,6}\\.[0-9]{1,6}\\.[0-9]{1,6}$(?![\\s\\S])",
+                        "type": "string"
+                      }
+                    },
+                    "required": [
+                      "id",
+                      "version",
+                      "sha256"
+                    ],
+                    "type": "object"
+                  }
+                },
+                "required": [
+                  "format",
+                  "classification",
+                  "independent",
+                  "scope",
+                  "subject",
+                  "plan",
+                  "owner",
+                  "target",
+                  "id",
+                  "source_version",
+                  "policy_digest",
+                  "epoch",
+                  "issued_at",
+                  "expires_at",
+                  "outcome"
+                ],
+                "type": "object"
+              },
+              "revoked": {
+                "type": "boolean"
+              },
+              "state": {
+                "const": "receipt"
+              }
+            },
+            "required": [
+              "echo",
+              "fixture_only",
+              "allowed",
+              "revoked",
+              "state",
+              "receipt"
+            ],
+            "type": "object"
+          },
+          {
+            "additionalProperties": false,
+            "properties": {
+              "allowed": {
+                "type": "boolean"
+              },
+              "echo": {
+                "additionalProperties": false,
+                "properties": {
+                  "operation": {
+                    "enum": [
+                      "derive_health",
+                      "report_validation"
+                    ]
+                  },
+                  "payload_sha256": {
+                    "maxLength": 64,
+                    "minLength": 1,
+                    "pattern": "^[0-9a-f]{64}$(?![\\s\\S])",
+                    "type": "string"
+                  },
+                  "plan": {
+                    "additionalProperties": false,
+                    "properties": {
+                      "id": {
+                        "maxLength": 64,
+                        "minLength": 1,
+                        "pattern": "^[a-z][a-z0-9-]{0,63}$(?![\\s\\S])",
+                        "type": "string"
+                      },
+                      "sha256": {
+                        "maxLength": 64,
+                        "minLength": 1,
+                        "pattern": "^[0-9a-f]{64}$(?![\\s\\S])",
+                        "type": "string"
+                      },
+                      "version": {
+                        "maxLength": 20,
+                        "minLength": 1,
+                        "pattern": "^[0-9]{1,6}\\.[0-9]{1,6}\\.[0-9]{1,6}$(?![\\s\\S])",
+                        "type": "string"
+                      }
+                    },
+                    "required": [
+                      "id",
+                      "version",
+                      "sha256"
+                    ],
+                    "type": "object"
+                  },
+                  "request_id": {
+                    "maxLength": 128,
+                    "minLength": 1,
+                    "type": "string"
+                  },
+                  "scope": {
+                    "maxLength": 64,
+                    "minLength": 1,
+                    "pattern": "^[a-z][a-z0-9-]{0,63}$(?![\\s\\S])",
+                    "type": "string"
+                  },
+                  "selection": {
+                    "additionalProperties": false,
+                    "properties": {
+                      "owner": {
+                        "enum": [
+                          "konnaxiondiag.capsule-qualification",
+                          "levelupdiag-orgo.orgo-qualification",
+                          "kordiag.kor-qualification"
+                        ]
+                      },
+                      "receipt": {
+                        "anyOf": [
+                          {
+                            "additionalProperties": false,
+                            "properties": {
+                              "id": {
+                                "maxLength": 64,
+                                "minLength": 1,
+                                "pattern": "^[a-z][a-z0-9-]{0,63}$(?![\\s\\S])",
+                                "type": "string"
+                              },
+                              "sha256": {
+                                "maxLength": 64,
+                                "minLength": 1,
+                                "pattern": "^[0-9a-f]{64}$(?![\\s\\S])",
+                                "type": "string"
+                              }
+                            },
+                            "required": [
+                              "id",
+                              "sha256"
+                            ],
+                            "type": "object"
+                          },
+                          {
+                            "const": null
+                          }
+                        ]
+                      },
+                      "target": {
+                        "additionalProperties": false,
+                        "properties": {
+                          "id": {
+                            "maxLength": 64,
+                            "minLength": 1,
+                            "pattern": "^[a-z][a-z0-9-]{0,63}$(?![\\s\\S])",
+                            "type": "string"
+                          },
+                          "sha256": {
+                            "maxLength": 64,
+                            "minLength": 1,
+                            "pattern": "^[0-9a-f]{64}$(?![\\s\\S])",
+                            "type": "string"
+                          },
+                          "version": {
+                            "maxLength": 20,
+                            "minLength": 1,
+                            "pattern": "^[0-9]{1,6}\\.[0-9]{1,6}\\.[0-9]{1,6}$(?![\\s\\S])",
+                            "type": "string"
+                          }
+                        },
+                        "required": [
+                          "id",
+                          "version",
+                          "sha256"
+                        ],
+                        "type": "object"
+                      }
+                    },
+                    "required": [
+                      "owner",
+                      "target",
+                      "receipt"
+                    ],
+                    "type": "object"
+                  },
+                  "simulation_only": {
+                    "const": true
+                  },
+                  "source_version": {
+                    "const": "2026-12-23"
+                  },
+                  "subject": {
+                    "maxLength": 64,
+                    "minLength": 1,
+                    "pattern": "^[a-z][a-z0-9-]{0,63}$(?![\\s\\S])",
+                    "type": "string"
+                  },
+                  "version": {
+                    "const": "0.1.0"
+                  }
+                },
+                "required": [
+                  "scope",
+                  "subject",
+                  "plan",
+                  "request_id",
+                  "payload_sha256",
+                  "version",
+                  "simulation_only",
+                  "operation",
+                  "selection",
+                  "source_version"
+                ],
+                "type": "object"
+              },
+              "fixture_only": {
+                "const": true
+              },
+              "revoked": {
+                "type": "boolean"
+              },
+              "state": {
+                "enum": [
+                  "not-tested",
+                  "unavailable"
+                ]
+              }
+            },
+            "required": [
+              "echo",
+              "fixture_only",
+              "allowed",
+              "revoked",
+              "state"
+            ],
+            "type": "object"
+          }
+        ]
       }
     },
     "fixture-authority": {
+      "mode": "fictional only; trust boundary, not real authentication; binds every exact request and diagnostic selection; clock/epoch reread before disclosure or append.",
       "request": {
-        "operation": "string",
-        "payload_digest": "SHA-256 fingerprint of exact local JSON payload",
-        "scope": "string",
-        "simulation_only": true,
-        "version": "0.1.0"
+        "additionalProperties": false,
+        "properties": {
+          "operation": {
+            "enum": [
+              "append_audit",
+              "derive_health",
+              "report_validation"
+            ]
+          },
+          "payload_sha256": {
+            "maxLength": 64,
+            "minLength": 1,
+            "pattern": "^[0-9a-f]{64}$(?![\\s\\S])",
+            "type": "string"
+          },
+          "phase": {
+            "enum": [
+              "before",
+              "after"
+            ]
+          },
+          "plan": {
+            "additionalProperties": false,
+            "properties": {
+              "id": {
+                "maxLength": 64,
+                "minLength": 1,
+                "pattern": "^[a-z][a-z0-9-]{0,63}$(?![\\s\\S])",
+                "type": "string"
+              },
+              "sha256": {
+                "maxLength": 64,
+                "minLength": 1,
+                "pattern": "^[0-9a-f]{64}$(?![\\s\\S])",
+                "type": "string"
+              },
+              "version": {
+                "maxLength": 20,
+                "minLength": 1,
+                "pattern": "^[0-9]{1,6}\\.[0-9]{1,6}\\.[0-9]{1,6}$(?![\\s\\S])",
+                "type": "string"
+              }
+            },
+            "required": [
+              "id",
+              "version",
+              "sha256"
+            ],
+            "type": "object"
+          },
+          "request_id": {
+            "maxLength": 128,
+            "minLength": 1,
+            "type": "string"
+          },
+          "scope": {
+            "maxLength": 64,
+            "minLength": 1,
+            "pattern": "^[a-z][a-z0-9-]{0,63}$(?![\\s\\S])",
+            "type": "string"
+          },
+          "simulation_only": {
+            "const": true
+          },
+          "subject": {
+            "maxLength": 64,
+            "minLength": 1,
+            "pattern": "^[a-z][a-z0-9-]{0,63}$(?![\\s\\S])",
+            "type": "string"
+          },
+          "version": {
+            "const": "0.1.0"
+          }
+        },
+        "required": [
+          "scope",
+          "subject",
+          "plan",
+          "request_id",
+          "payload_sha256",
+          "version",
+          "simulation_only",
+          "operation",
+          "phase"
+        ],
+        "type": "object"
       },
       "response": {
-        "allowed": "boolean",
-        "payload_digest": "Same digest, scoped fixture acknowledgement only",
-        "scope": "exact scope",
-        "simulation_only": true,
-        "version": "0.1.0"
+        "additionalProperties": false,
+        "properties": {
+          "allowed": {
+            "type": "boolean"
+          },
+          "echo": {
+            "additionalProperties": false,
+            "properties": {
+              "operation": {
+                "enum": [
+                  "append_audit",
+                  "derive_health",
+                  "report_validation"
+                ]
+              },
+              "payload_sha256": {
+                "maxLength": 64,
+                "minLength": 1,
+                "pattern": "^[0-9a-f]{64}$(?![\\s\\S])",
+                "type": "string"
+              },
+              "phase": {
+                "enum": [
+                  "before",
+                  "after"
+                ]
+              },
+              "plan": {
+                "additionalProperties": false,
+                "properties": {
+                  "id": {
+                    "maxLength": 64,
+                    "minLength": 1,
+                    "pattern": "^[a-z][a-z0-9-]{0,63}$(?![\\s\\S])",
+                    "type": "string"
+                  },
+                  "sha256": {
+                    "maxLength": 64,
+                    "minLength": 1,
+                    "pattern": "^[0-9a-f]{64}$(?![\\s\\S])",
+                    "type": "string"
+                  },
+                  "version": {
+                    "maxLength": 20,
+                    "minLength": 1,
+                    "pattern": "^[0-9]{1,6}\\.[0-9]{1,6}\\.[0-9]{1,6}$(?![\\s\\S])",
+                    "type": "string"
+                  }
+                },
+                "required": [
+                  "id",
+                  "version",
+                  "sha256"
+                ],
+                "type": "object"
+              },
+              "request_id": {
+                "maxLength": 128,
+                "minLength": 1,
+                "type": "string"
+              },
+              "scope": {
+                "maxLength": 64,
+                "minLength": 1,
+                "pattern": "^[a-z][a-z0-9-]{0,63}$(?![\\s\\S])",
+                "type": "string"
+              },
+              "simulation_only": {
+                "const": true
+              },
+              "subject": {
+                "maxLength": 64,
+                "minLength": 1,
+                "pattern": "^[a-z][a-z0-9-]{0,63}$(?![\\s\\S])",
+                "type": "string"
+              },
+              "version": {
+                "const": "0.1.0"
+              }
+            },
+            "required": [
+              "scope",
+              "subject",
+              "plan",
+              "request_id",
+              "payload_sha256",
+              "version",
+              "simulation_only",
+              "operation",
+              "phase"
+            ],
+            "type": "object"
+          },
+          "epoch": {
+            "maximum": 1000000000000,
+            "minimum": 0,
+            "type": "integer"
+          },
+          "fixture_only": {
+            "const": true
+          },
+          "now": {
+            "maximum": 1000000000000,
+            "minimum": 0,
+            "type": "integer"
+          },
+          "policy_context": {
+            "additionalProperties": false,
+            "properties": {
+              "identity_version": {
+                "maxLength": 20,
+                "minLength": 1,
+                "pattern": "^[0-9]{1,6}\\.[0-9]{1,6}\\.[0-9]{1,6}$(?![\\s\\S])",
+                "type": "string"
+              },
+              "owner": {
+                "enum": [
+                  "konnaxion.civic-context",
+                  "orgo.operational-work",
+                  "koali-spaces.host-surfaces"
+                ]
+              },
+              "role": {
+                "maxLength": 64,
+                "minLength": 1,
+                "pattern": "^[a-z][a-z0-9-]{0,63}$(?![\\s\\S])",
+                "type": "string"
+              }
+            },
+            "required": [
+              "owner",
+              "role",
+              "identity_version"
+            ],
+            "type": "object"
+          },
+          "policy_digest": {
+            "maxLength": 64,
+            "minLength": 1,
+            "pattern": "^[0-9a-f]{64}$(?![\\s\\S])",
+            "type": "string"
+          },
+          "revoked": {
+            "type": "boolean"
+          }
+        },
+        "required": [
+          "echo",
+          "fixture_only",
+          "allowed",
+          "revoked",
+          "now",
+          "epoch",
+          "policy_digest",
+          "policy_context"
+        ],
+        "type": "object"
+      }
+    },
+    "fixture-store": {
+      "mode": "Caller-provided dedicated local CAS fixture store, exact scope/subject/plan key. Never native storage.",
+      "request": {
+        "oneOf": [
+          {
+            "additionalProperties": false,
+            "properties": {
+              "operation": {
+                "const": "read"
+              },
+              "payload_sha256": {
+                "maxLength": 64,
+                "minLength": 1,
+                "pattern": "^[0-9a-f]{64}$(?![\\s\\S])",
+                "type": "string"
+              },
+              "plan": {
+                "additionalProperties": false,
+                "properties": {
+                  "id": {
+                    "maxLength": 64,
+                    "minLength": 1,
+                    "pattern": "^[a-z][a-z0-9-]{0,63}$(?![\\s\\S])",
+                    "type": "string"
+                  },
+                  "sha256": {
+                    "maxLength": 64,
+                    "minLength": 1,
+                    "pattern": "^[0-9a-f]{64}$(?![\\s\\S])",
+                    "type": "string"
+                  },
+                  "version": {
+                    "maxLength": 20,
+                    "minLength": 1,
+                    "pattern": "^[0-9]{1,6}\\.[0-9]{1,6}\\.[0-9]{1,6}$(?![\\s\\S])",
+                    "type": "string"
+                  }
+                },
+                "required": [
+                  "id",
+                  "version",
+                  "sha256"
+                ],
+                "type": "object"
+              },
+              "request_id": {
+                "maxLength": 128,
+                "minLength": 1,
+                "type": "string"
+              },
+              "scope": {
+                "maxLength": 64,
+                "minLength": 1,
+                "pattern": "^[a-z][a-z0-9-]{0,63}$(?![\\s\\S])",
+                "type": "string"
+              },
+              "simulation_only": {
+                "const": true
+              },
+              "subject": {
+                "maxLength": 64,
+                "minLength": 1,
+                "pattern": "^[a-z][a-z0-9-]{0,63}$(?![\\s\\S])",
+                "type": "string"
+              },
+              "version": {
+                "const": "0.1.0"
+              }
+            },
+            "required": [
+              "scope",
+              "subject",
+              "plan",
+              "request_id",
+              "payload_sha256",
+              "version",
+              "simulation_only",
+              "operation"
+            ],
+            "type": "object"
+          },
+          {
+            "additionalProperties": false,
+            "properties": {
+              "entry": {
+                "additionalProperties": false,
+                "properties": {
+                  "event": {
+                    "additionalProperties": false,
+                    "properties": {
+                      "id": {
+                        "maxLength": 64,
+                        "minLength": 1,
+                        "pattern": "^[a-z][a-z0-9-]{0,63}$(?![\\s\\S])",
+                        "type": "string"
+                      },
+                      "kind": {
+                        "enum": [
+                          "plan-reviewed",
+                          "validation-observation",
+                          "qualification-reference",
+                          "interruption"
+                        ]
+                      },
+                      "outcome": {
+                        "enum": [
+                          "observed",
+                          "blocked",
+                          "failed",
+                          "passed-fixture"
+                        ]
+                      }
+                    },
+                    "required": [
+                      "id",
+                      "kind",
+                      "outcome"
+                    ],
+                    "type": "object"
+                  },
+                  "previous_sha256": {
+                    "maxLength": 64,
+                    "minLength": 1,
+                    "pattern": "^[0-9a-f]{64}$(?![\\s\\S])",
+                    "type": "string"
+                  },
+                  "sequence": {
+                    "maximum": 128,
+                    "minimum": 1,
+                    "type": "integer"
+                  },
+                  "sha256": {
+                    "maxLength": 64,
+                    "minLength": 1,
+                    "pattern": "^[0-9a-f]{64}$(?![\\s\\S])",
+                    "type": "string"
+                  }
+                },
+                "required": [
+                  "sequence",
+                  "previous_sha256",
+                  "event",
+                  "sha256"
+                ],
+                "type": "object"
+              },
+              "expected_head": {
+                "maxLength": 64,
+                "minLength": 1,
+                "pattern": "^[0-9a-f]{64}$(?![\\s\\S])",
+                "type": "string"
+              },
+              "expected_revision": {
+                "maximum": 127,
+                "minimum": 0,
+                "type": "integer"
+              },
+              "operation": {
+                "const": "compare_append"
+              },
+              "payload_sha256": {
+                "maxLength": 64,
+                "minLength": 1,
+                "pattern": "^[0-9a-f]{64}$(?![\\s\\S])",
+                "type": "string"
+              },
+              "plan": {
+                "additionalProperties": false,
+                "properties": {
+                  "id": {
+                    "maxLength": 64,
+                    "minLength": 1,
+                    "pattern": "^[a-z][a-z0-9-]{0,63}$(?![\\s\\S])",
+                    "type": "string"
+                  },
+                  "sha256": {
+                    "maxLength": 64,
+                    "minLength": 1,
+                    "pattern": "^[0-9a-f]{64}$(?![\\s\\S])",
+                    "type": "string"
+                  },
+                  "version": {
+                    "maxLength": 20,
+                    "minLength": 1,
+                    "pattern": "^[0-9]{1,6}\\.[0-9]{1,6}\\.[0-9]{1,6}$(?![\\s\\S])",
+                    "type": "string"
+                  }
+                },
+                "required": [
+                  "id",
+                  "version",
+                  "sha256"
+                ],
+                "type": "object"
+              },
+              "request_id": {
+                "maxLength": 128,
+                "minLength": 1,
+                "type": "string"
+              },
+              "scope": {
+                "maxLength": 64,
+                "minLength": 1,
+                "pattern": "^[a-z][a-z0-9-]{0,63}$(?![\\s\\S])",
+                "type": "string"
+              },
+              "simulation_only": {
+                "const": true
+              },
+              "subject": {
+                "maxLength": 64,
+                "minLength": 1,
+                "pattern": "^[a-z][a-z0-9-]{0,63}$(?![\\s\\S])",
+                "type": "string"
+              },
+              "version": {
+                "const": "0.1.0"
+              }
+            },
+            "required": [
+              "scope",
+              "subject",
+              "plan",
+              "request_id",
+              "payload_sha256",
+              "version",
+              "simulation_only",
+              "operation",
+              "expected_revision",
+              "expected_head",
+              "entry"
+            ],
+            "type": "object"
+          }
+        ]
+      },
+      "response": {
+        "oneOf": [
+          {
+            "additionalProperties": false,
+            "properties": {
+              "echo": {
+                "oneOf": [
+                  {
+                    "additionalProperties": false,
+                    "properties": {
+                      "operation": {
+                        "const": "read"
+                      },
+                      "payload_sha256": {
+                        "maxLength": 64,
+                        "minLength": 1,
+                        "pattern": "^[0-9a-f]{64}$(?![\\s\\S])",
+                        "type": "string"
+                      },
+                      "plan": {
+                        "additionalProperties": false,
+                        "properties": {
+                          "id": {
+                            "maxLength": 64,
+                            "minLength": 1,
+                            "pattern": "^[a-z][a-z0-9-]{0,63}$(?![\\s\\S])",
+                            "type": "string"
+                          },
+                          "sha256": {
+                            "maxLength": 64,
+                            "minLength": 1,
+                            "pattern": "^[0-9a-f]{64}$(?![\\s\\S])",
+                            "type": "string"
+                          },
+                          "version": {
+                            "maxLength": 20,
+                            "minLength": 1,
+                            "pattern": "^[0-9]{1,6}\\.[0-9]{1,6}\\.[0-9]{1,6}$(?![\\s\\S])",
+                            "type": "string"
+                          }
+                        },
+                        "required": [
+                          "id",
+                          "version",
+                          "sha256"
+                        ],
+                        "type": "object"
+                      },
+                      "request_id": {
+                        "maxLength": 128,
+                        "minLength": 1,
+                        "type": "string"
+                      },
+                      "scope": {
+                        "maxLength": 64,
+                        "minLength": 1,
+                        "pattern": "^[a-z][a-z0-9-]{0,63}$(?![\\s\\S])",
+                        "type": "string"
+                      },
+                      "simulation_only": {
+                        "const": true
+                      },
+                      "subject": {
+                        "maxLength": 64,
+                        "minLength": 1,
+                        "pattern": "^[a-z][a-z0-9-]{0,63}$(?![\\s\\S])",
+                        "type": "string"
+                      },
+                      "version": {
+                        "const": "0.1.0"
+                      }
+                    },
+                    "required": [
+                      "scope",
+                      "subject",
+                      "plan",
+                      "request_id",
+                      "payload_sha256",
+                      "version",
+                      "simulation_only",
+                      "operation"
+                    ],
+                    "type": "object"
+                  },
+                  {
+                    "additionalProperties": false,
+                    "properties": {
+                      "entry": {
+                        "additionalProperties": false,
+                        "properties": {
+                          "event": {
+                            "additionalProperties": false,
+                            "properties": {
+                              "id": {
+                                "maxLength": 64,
+                                "minLength": 1,
+                                "pattern": "^[a-z][a-z0-9-]{0,63}$(?![\\s\\S])",
+                                "type": "string"
+                              },
+                              "kind": {
+                                "enum": [
+                                  "plan-reviewed",
+                                  "validation-observation",
+                                  "qualification-reference",
+                                  "interruption"
+                                ]
+                              },
+                              "outcome": {
+                                "enum": [
+                                  "observed",
+                                  "blocked",
+                                  "failed",
+                                  "passed-fixture"
+                                ]
+                              }
+                            },
+                            "required": [
+                              "id",
+                              "kind",
+                              "outcome"
+                            ],
+                            "type": "object"
+                          },
+                          "previous_sha256": {
+                            "maxLength": 64,
+                            "minLength": 1,
+                            "pattern": "^[0-9a-f]{64}$(?![\\s\\S])",
+                            "type": "string"
+                          },
+                          "sequence": {
+                            "maximum": 128,
+                            "minimum": 1,
+                            "type": "integer"
+                          },
+                          "sha256": {
+                            "maxLength": 64,
+                            "minLength": 1,
+                            "pattern": "^[0-9a-f]{64}$(?![\\s\\S])",
+                            "type": "string"
+                          }
+                        },
+                        "required": [
+                          "sequence",
+                          "previous_sha256",
+                          "event",
+                          "sha256"
+                        ],
+                        "type": "object"
+                      },
+                      "expected_head": {
+                        "maxLength": 64,
+                        "minLength": 1,
+                        "pattern": "^[0-9a-f]{64}$(?![\\s\\S])",
+                        "type": "string"
+                      },
+                      "expected_revision": {
+                        "maximum": 127,
+                        "minimum": 0,
+                        "type": "integer"
+                      },
+                      "operation": {
+                        "const": "compare_append"
+                      },
+                      "payload_sha256": {
+                        "maxLength": 64,
+                        "minLength": 1,
+                        "pattern": "^[0-9a-f]{64}$(?![\\s\\S])",
+                        "type": "string"
+                      },
+                      "plan": {
+                        "additionalProperties": false,
+                        "properties": {
+                          "id": {
+                            "maxLength": 64,
+                            "minLength": 1,
+                            "pattern": "^[a-z][a-z0-9-]{0,63}$(?![\\s\\S])",
+                            "type": "string"
+                          },
+                          "sha256": {
+                            "maxLength": 64,
+                            "minLength": 1,
+                            "pattern": "^[0-9a-f]{64}$(?![\\s\\S])",
+                            "type": "string"
+                          },
+                          "version": {
+                            "maxLength": 20,
+                            "minLength": 1,
+                            "pattern": "^[0-9]{1,6}\\.[0-9]{1,6}\\.[0-9]{1,6}$(?![\\s\\S])",
+                            "type": "string"
+                          }
+                        },
+                        "required": [
+                          "id",
+                          "version",
+                          "sha256"
+                        ],
+                        "type": "object"
+                      },
+                      "request_id": {
+                        "maxLength": 128,
+                        "minLength": 1,
+                        "type": "string"
+                      },
+                      "scope": {
+                        "maxLength": 64,
+                        "minLength": 1,
+                        "pattern": "^[a-z][a-z0-9-]{0,63}$(?![\\s\\S])",
+                        "type": "string"
+                      },
+                      "simulation_only": {
+                        "const": true
+                      },
+                      "subject": {
+                        "maxLength": 64,
+                        "minLength": 1,
+                        "pattern": "^[a-z][a-z0-9-]{0,63}$(?![\\s\\S])",
+                        "type": "string"
+                      },
+                      "version": {
+                        "const": "0.1.0"
+                      }
+                    },
+                    "required": [
+                      "scope",
+                      "subject",
+                      "plan",
+                      "request_id",
+                      "payload_sha256",
+                      "version",
+                      "simulation_only",
+                      "operation",
+                      "expected_revision",
+                      "expected_head",
+                      "entry"
+                    ],
+                    "type": "object"
+                  }
+                ]
+              },
+              "fixture_only": {
+                "const": true
+              },
+              "snapshot": {
+                "additionalProperties": false,
+                "properties": {
+                  "entries": {
+                    "items": {
+                      "additionalProperties": false,
+                      "properties": {
+                        "event": {
+                          "additionalProperties": false,
+                          "properties": {
+                            "id": {
+                              "maxLength": 64,
+                              "minLength": 1,
+                              "pattern": "^[a-z][a-z0-9-]{0,63}$(?![\\s\\S])",
+                              "type": "string"
+                            },
+                            "kind": {
+                              "enum": [
+                                "plan-reviewed",
+                                "validation-observation",
+                                "qualification-reference",
+                                "interruption"
+                              ]
+                            },
+                            "outcome": {
+                              "enum": [
+                                "observed",
+                                "blocked",
+                                "failed",
+                                "passed-fixture"
+                              ]
+                            }
+                          },
+                          "required": [
+                            "id",
+                            "kind",
+                            "outcome"
+                          ],
+                          "type": "object"
+                        },
+                        "previous_sha256": {
+                          "maxLength": 64,
+                          "minLength": 1,
+                          "pattern": "^[0-9a-f]{64}$(?![\\s\\S])",
+                          "type": "string"
+                        },
+                        "sequence": {
+                          "maximum": 128,
+                          "minimum": 1,
+                          "type": "integer"
+                        },
+                        "sha256": {
+                          "maxLength": 64,
+                          "minLength": 1,
+                          "pattern": "^[0-9a-f]{64}$(?![\\s\\S])",
+                          "type": "string"
+                        }
+                      },
+                      "required": [
+                        "sequence",
+                        "previous_sha256",
+                        "event",
+                        "sha256"
+                      ],
+                      "type": "object"
+                    },
+                    "maxItems": 128,
+                    "minItems": 0,
+                    "type": "array"
+                  },
+                  "revision": {
+                    "maximum": 128,
+                    "minimum": 0,
+                    "type": "integer"
+                  }
+                },
+                "required": [
+                  "revision",
+                  "entries"
+                ],
+                "type": "object"
+              },
+              "status": {
+                "const": "ok"
+              }
+            },
+            "required": [
+              "echo",
+              "fixture_only",
+              "status",
+              "snapshot"
+            ],
+            "type": "object"
+          },
+          {
+            "additionalProperties": false,
+            "properties": {
+              "echo": {
+                "oneOf": [
+                  {
+                    "additionalProperties": false,
+                    "properties": {
+                      "operation": {
+                        "const": "read"
+                      },
+                      "payload_sha256": {
+                        "maxLength": 64,
+                        "minLength": 1,
+                        "pattern": "^[0-9a-f]{64}$(?![\\s\\S])",
+                        "type": "string"
+                      },
+                      "plan": {
+                        "additionalProperties": false,
+                        "properties": {
+                          "id": {
+                            "maxLength": 64,
+                            "minLength": 1,
+                            "pattern": "^[a-z][a-z0-9-]{0,63}$(?![\\s\\S])",
+                            "type": "string"
+                          },
+                          "sha256": {
+                            "maxLength": 64,
+                            "minLength": 1,
+                            "pattern": "^[0-9a-f]{64}$(?![\\s\\S])",
+                            "type": "string"
+                          },
+                          "version": {
+                            "maxLength": 20,
+                            "minLength": 1,
+                            "pattern": "^[0-9]{1,6}\\.[0-9]{1,6}\\.[0-9]{1,6}$(?![\\s\\S])",
+                            "type": "string"
+                          }
+                        },
+                        "required": [
+                          "id",
+                          "version",
+                          "sha256"
+                        ],
+                        "type": "object"
+                      },
+                      "request_id": {
+                        "maxLength": 128,
+                        "minLength": 1,
+                        "type": "string"
+                      },
+                      "scope": {
+                        "maxLength": 64,
+                        "minLength": 1,
+                        "pattern": "^[a-z][a-z0-9-]{0,63}$(?![\\s\\S])",
+                        "type": "string"
+                      },
+                      "simulation_only": {
+                        "const": true
+                      },
+                      "subject": {
+                        "maxLength": 64,
+                        "minLength": 1,
+                        "pattern": "^[a-z][a-z0-9-]{0,63}$(?![\\s\\S])",
+                        "type": "string"
+                      },
+                      "version": {
+                        "const": "0.1.0"
+                      }
+                    },
+                    "required": [
+                      "scope",
+                      "subject",
+                      "plan",
+                      "request_id",
+                      "payload_sha256",
+                      "version",
+                      "simulation_only",
+                      "operation"
+                    ],
+                    "type": "object"
+                  },
+                  {
+                    "additionalProperties": false,
+                    "properties": {
+                      "entry": {
+                        "additionalProperties": false,
+                        "properties": {
+                          "event": {
+                            "additionalProperties": false,
+                            "properties": {
+                              "id": {
+                                "maxLength": 64,
+                                "minLength": 1,
+                                "pattern": "^[a-z][a-z0-9-]{0,63}$(?![\\s\\S])",
+                                "type": "string"
+                              },
+                              "kind": {
+                                "enum": [
+                                  "plan-reviewed",
+                                  "validation-observation",
+                                  "qualification-reference",
+                                  "interruption"
+                                ]
+                              },
+                              "outcome": {
+                                "enum": [
+                                  "observed",
+                                  "blocked",
+                                  "failed",
+                                  "passed-fixture"
+                                ]
+                              }
+                            },
+                            "required": [
+                              "id",
+                              "kind",
+                              "outcome"
+                            ],
+                            "type": "object"
+                          },
+                          "previous_sha256": {
+                            "maxLength": 64,
+                            "minLength": 1,
+                            "pattern": "^[0-9a-f]{64}$(?![\\s\\S])",
+                            "type": "string"
+                          },
+                          "sequence": {
+                            "maximum": 128,
+                            "minimum": 1,
+                            "type": "integer"
+                          },
+                          "sha256": {
+                            "maxLength": 64,
+                            "minLength": 1,
+                            "pattern": "^[0-9a-f]{64}$(?![\\s\\S])",
+                            "type": "string"
+                          }
+                        },
+                        "required": [
+                          "sequence",
+                          "previous_sha256",
+                          "event",
+                          "sha256"
+                        ],
+                        "type": "object"
+                      },
+                      "expected_head": {
+                        "maxLength": 64,
+                        "minLength": 1,
+                        "pattern": "^[0-9a-f]{64}$(?![\\s\\S])",
+                        "type": "string"
+                      },
+                      "expected_revision": {
+                        "maximum": 127,
+                        "minimum": 0,
+                        "type": "integer"
+                      },
+                      "operation": {
+                        "const": "compare_append"
+                      },
+                      "payload_sha256": {
+                        "maxLength": 64,
+                        "minLength": 1,
+                        "pattern": "^[0-9a-f]{64}$(?![\\s\\S])",
+                        "type": "string"
+                      },
+                      "plan": {
+                        "additionalProperties": false,
+                        "properties": {
+                          "id": {
+                            "maxLength": 64,
+                            "minLength": 1,
+                            "pattern": "^[a-z][a-z0-9-]{0,63}$(?![\\s\\S])",
+                            "type": "string"
+                          },
+                          "sha256": {
+                            "maxLength": 64,
+                            "minLength": 1,
+                            "pattern": "^[0-9a-f]{64}$(?![\\s\\S])",
+                            "type": "string"
+                          },
+                          "version": {
+                            "maxLength": 20,
+                            "minLength": 1,
+                            "pattern": "^[0-9]{1,6}\\.[0-9]{1,6}\\.[0-9]{1,6}$(?![\\s\\S])",
+                            "type": "string"
+                          }
+                        },
+                        "required": [
+                          "id",
+                          "version",
+                          "sha256"
+                        ],
+                        "type": "object"
+                      },
+                      "request_id": {
+                        "maxLength": 128,
+                        "minLength": 1,
+                        "type": "string"
+                      },
+                      "scope": {
+                        "maxLength": 64,
+                        "minLength": 1,
+                        "pattern": "^[a-z][a-z0-9-]{0,63}$(?![\\s\\S])",
+                        "type": "string"
+                      },
+                      "simulation_only": {
+                        "const": true
+                      },
+                      "subject": {
+                        "maxLength": 64,
+                        "minLength": 1,
+                        "pattern": "^[a-z][a-z0-9-]{0,63}$(?![\\s\\S])",
+                        "type": "string"
+                      },
+                      "version": {
+                        "const": "0.1.0"
+                      }
+                    },
+                    "required": [
+                      "scope",
+                      "subject",
+                      "plan",
+                      "request_id",
+                      "payload_sha256",
+                      "version",
+                      "simulation_only",
+                      "operation",
+                      "expected_revision",
+                      "expected_head",
+                      "entry"
+                    ],
+                    "type": "object"
+                  }
+                ]
+              },
+              "fixture_only": {
+                "const": true
+              },
+              "status": {
+                "const": "conflict"
+              }
+            },
+            "required": [
+              "echo",
+              "fixture_only",
+              "status"
+            ],
+            "type": "object"
+          }
+        ]
       }
     }
   },
-  "security_boundary": "Fictional scope, explicit injected fixture port only, no network or native effects",
-  "state_ownership": "Caller-provided data-only candidate state; no owner records persisted",
+  "predecessor_pins": {
+    "P009": {
+      "contract_sha256": "4dfca08da93078058396db3b050c580485b54c5f683c6902ec2234e3f2880614",
+      "module_sha256": "f3d35d2235d93174c06d0887d1ec99e2329330908a5547f1836538beef265762",
+      "path": "workstreams/platform/access-policy",
+      "status": "received-review-candidate-not-admitted",
+      "version": "0.1.0"
+    },
+    "P015": {
+      "contract_sha256": "252315b936c7d3d7cc89344188b026bbdf24c45109c09434ed36295402ebf01a",
+      "module_sha256": "b60e7bd790eeef007759280b0fddae42f1f8eede4f1d315c8fc4c38e7c285204",
+      "path": "workstreams/platform/provenance",
+      "status": "received-review-candidate-not-admitted",
+      "version": "0.1.0"
+    }
+  },
+  "revision_status": "replacement review candidate",
+  "schemas": {
+    "diagnostic_receipt": {
+      "additionalProperties": false,
+      "properties": {
+        "classification": {
+          "const": "fictional"
+        },
+        "epoch": {
+          "maximum": 1000000000000,
+          "minimum": 0,
+          "type": "integer"
+        },
+        "expires_at": {
+          "maximum": 1000000000000,
+          "minimum": 0,
+          "type": "integer"
+        },
+        "format": {
+          "const": "p022.fictional-diagnostic/1"
+        },
+        "id": {
+          "maxLength": 64,
+          "minLength": 1,
+          "pattern": "^[a-z][a-z0-9-]{0,63}$(?![\\s\\S])",
+          "type": "string"
+        },
+        "independent": {
+          "const": true
+        },
+        "issued_at": {
+          "maximum": 1000000000000,
+          "minimum": 0,
+          "type": "integer"
+        },
+        "outcome": {
+          "enum": [
+            "qualified-fixture",
+            "blocked",
+            "failed"
+          ]
+        },
+        "owner": {
+          "enum": [
+            "konnaxiondiag.capsule-qualification",
+            "levelupdiag-orgo.orgo-qualification",
+            "kordiag.kor-qualification"
+          ]
+        },
+        "plan": {
+          "additionalProperties": false,
+          "properties": {
+            "id": {
+              "maxLength": 64,
+              "minLength": 1,
+              "pattern": "^[a-z][a-z0-9-]{0,63}$(?![\\s\\S])",
+              "type": "string"
+            },
+            "sha256": {
+              "maxLength": 64,
+              "minLength": 1,
+              "pattern": "^[0-9a-f]{64}$(?![\\s\\S])",
+              "type": "string"
+            },
+            "version": {
+              "maxLength": 20,
+              "minLength": 1,
+              "pattern": "^[0-9]{1,6}\\.[0-9]{1,6}\\.[0-9]{1,6}$(?![\\s\\S])",
+              "type": "string"
+            }
+          },
+          "required": [
+            "id",
+            "version",
+            "sha256"
+          ],
+          "type": "object"
+        },
+        "policy_digest": {
+          "maxLength": 64,
+          "minLength": 1,
+          "pattern": "^[0-9a-f]{64}$(?![\\s\\S])",
+          "type": "string"
+        },
+        "scope": {
+          "maxLength": 64,
+          "minLength": 1,
+          "pattern": "^[a-z][a-z0-9-]{0,63}$(?![\\s\\S])",
+          "type": "string"
+        },
+        "source_version": {
+          "const": "2026-12-23"
+        },
+        "subject": {
+          "maxLength": 64,
+          "minLength": 1,
+          "pattern": "^[a-z][a-z0-9-]{0,63}$(?![\\s\\S])",
+          "type": "string"
+        },
+        "target": {
+          "additionalProperties": false,
+          "properties": {
+            "id": {
+              "maxLength": 64,
+              "minLength": 1,
+              "pattern": "^[a-z][a-z0-9-]{0,63}$(?![\\s\\S])",
+              "type": "string"
+            },
+            "sha256": {
+              "maxLength": 64,
+              "minLength": 1,
+              "pattern": "^[0-9a-f]{64}$(?![\\s\\S])",
+              "type": "string"
+            },
+            "version": {
+              "maxLength": 20,
+              "minLength": 1,
+              "pattern": "^[0-9]{1,6}\\.[0-9]{1,6}\\.[0-9]{1,6}$(?![\\s\\S])",
+              "type": "string"
+            }
+          },
+          "required": [
+            "id",
+            "version",
+            "sha256"
+          ],
+          "type": "object"
+        }
+      },
+      "required": [
+        "format",
+        "classification",
+        "independent",
+        "scope",
+        "subject",
+        "plan",
+        "owner",
+        "target",
+        "id",
+        "source_version",
+        "policy_digest",
+        "epoch",
+        "issued_at",
+        "expires_at",
+        "outcome"
+      ],
+      "type": "object"
+    },
+    "snapshot": {
+      "additionalProperties": false,
+      "properties": {
+        "entries": {
+          "items": {
+            "additionalProperties": false,
+            "properties": {
+              "event": {
+                "additionalProperties": false,
+                "properties": {
+                  "id": {
+                    "maxLength": 64,
+                    "minLength": 1,
+                    "pattern": "^[a-z][a-z0-9-]{0,63}$(?![\\s\\S])",
+                    "type": "string"
+                  },
+                  "kind": {
+                    "enum": [
+                      "plan-reviewed",
+                      "validation-observation",
+                      "qualification-reference",
+                      "interruption"
+                    ]
+                  },
+                  "outcome": {
+                    "enum": [
+                      "observed",
+                      "blocked",
+                      "failed",
+                      "passed-fixture"
+                    ]
+                  }
+                },
+                "required": [
+                  "id",
+                  "kind",
+                  "outcome"
+                ],
+                "type": "object"
+              },
+              "previous_sha256": {
+                "maxLength": 64,
+                "minLength": 1,
+                "pattern": "^[0-9a-f]{64}$(?![\\s\\S])",
+                "type": "string"
+              },
+              "sequence": {
+                "maximum": 128,
+                "minimum": 1,
+                "type": "integer"
+              },
+              "sha256": {
+                "maxLength": 64,
+                "minLength": 1,
+                "pattern": "^[0-9a-f]{64}$(?![\\s\\S])",
+                "type": "string"
+              }
+            },
+            "required": [
+              "sequence",
+              "previous_sha256",
+              "event",
+              "sha256"
+            ],
+            "type": "object"
+          },
+          "maxItems": 128,
+          "minItems": 0,
+          "type": "array"
+        },
+        "revision": {
+          "maximum": 128,
+          "minimum": 0,
+          "type": "integer"
+        }
+      },
+      "required": [
+        "revision",
+        "entries"
+      ],
+      "type": "object"
+    }
+  },
+  "security_boundary": "Only closed fictional data; no free text, raw private observations, public graph publication, native effects, auth grants or live health. P009 scope host gate and separate diagnostic fixture authority; P015 integrity is not truth/adoption.",
+  "simulation_only": true,
+  "state_ownership": "Scoped fictional plan event chain in caller-injected dedicated local CAS fixture store, no native diagnostic/admission state or public projection.",
   "task_id": "P022",
   "version": "0.1.0",
   "workstream": "observability"

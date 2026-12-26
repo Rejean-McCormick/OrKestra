@@ -97,119 +97,423 @@
   },
   "success_measure": "Minutes from the first mismatch to a named quality reviewer accepting the hold record.",
   "privacy_boundary": "Simulate records and handoffs only. Quality staff decide the scope and disposition under site procedures. This exercise grants no release.",
-  "initial": {
-    "scope": "fiction-a",
-    "completed": [],
-    "native_effect": false
-  },
   "projection": {
-    "private": {
-      "source_note": "SYNTHETIC-PRIVATE-W092",
-      "restricted_receipt": "SYNTHETIC-OWNER-REVIEW-ONLY"
-    },
     "allowed_candidate_fields": [
-      "case_ref",
-      "review_status"
+      "cart_ref",
+      "hold_ref",
+      "hold_status",
+      "review_owner",
+      "review_packet_ref",
+      "review_ack_ref"
     ],
-    "candidate": {
-      "case_ref": "FICTION-W092",
-      "review_status": "candidate only"
-    },
-    "public_release_authorized": false
+    "private_fields": [
+      "raw_observations",
+      "issued_order",
+      "label_example",
+      "transfer_list",
+      "quality_queue",
+      "duty_roster",
+      "follow_up_contact",
+      "unrelated_records"
+    ],
+    "public_release_authorized": false,
+    "review_required": true,
+    "release_authorized": false
   },
   "scenarios": [
     {
       "scenario": "original",
-      "trigger": "Fictional source-pattern rehearsal: At a simulated packing station, a carton reads P8 while the work order shows P9. Several cartons are already on the transfer cart.",
-      "outcome": "Expected fictional finish: The affected cartons remain on hold. Quality staff acknowledge the discrepancy and the next shift can locate the review record. Measurement: Minutes from the first mismatch to a named quality reviewer accepting the hold record.",
+      "scope": "training-station-p9",
+      "title": "Simulated P8/P9 packing discrepancy",
+      "trigger": "A carton reads P8 against issued order P9 at a simulated packing station; four cartons are recorded on the affected transfer cart.",
+      "outcome": "Cart and related entries stay on hold; named quality reviewer acknowledges the preserved packet and incoming lead confirms visibility.",
+      "initial": {
+        "date": "2031-06-06",
+        "first_mismatch_minute": 480,
+        "cart": "training-station-p9-C17",
+        "location": "training-station-p9-simulated-station",
+        "cartons": [
+          {
+            "carton": "training-station-p9-carton-01",
+            "visible_run": "P8",
+            "cart": "training-station-p9-C17",
+            "location": "training-station-p9-simulated-station"
+          },
+          {
+            "carton": "training-station-p9-carton-02",
+            "visible_run": "P8",
+            "cart": "training-station-p9-C17",
+            "location": "training-station-p9-simulated-station"
+          },
+          {
+            "carton": "training-station-p9-carton-03",
+            "visible_run": "P8",
+            "cart": "training-station-p9-C17",
+            "location": "training-station-p9-simulated-station"
+          },
+          {
+            "carton": "training-station-p9-carton-04",
+            "visible_run": "P9",
+            "cart": "training-station-p9-C17",
+            "location": "training-station-p9-simulated-station"
+          }
+        ],
+        "transfer_entries": [
+          {
+            "entry": "training-station-p9-transfer-01",
+            "cart": "training-station-p9-C17",
+            "carton": "training-station-p9-carton-01",
+            "transfer_list": "training-station-p9-list-a"
+          },
+          {
+            "entry": "training-station-p9-transfer-02",
+            "cart": "training-station-p9-C17",
+            "carton": "training-station-p9-carton-02",
+            "transfer_list": "training-station-p9-list-a"
+          },
+          {
+            "entry": "training-station-p9-transfer-03",
+            "cart": "training-station-p9-C17",
+            "carton": "training-station-p9-carton-03",
+            "transfer_list": "training-station-p9-list-a"
+          },
+          {
+            "entry": "training-station-p9-transfer-04",
+            "cart": "training-station-p9-C17",
+            "carton": "training-station-p9-carton-04",
+            "transfer_list": "training-station-p9-list-a"
+          }
+        ],
+        "expected_issued_order_ref": "training-station-p9-issued-order",
+        "expected_order_run": "P9",
+        "completed": [],
+        "native_effect": false,
+        "private_register": {
+          "unrelated_record": {
+            "id": "training-station-p9-unrelated-record",
+            "cart": "training-station-p9-other-cart",
+            "status": "separate-record-not-reviewed",
+            "fixture_evidence_ref": "training-station-p9-separate-evidence"
+          },
+          "other_order": "FICTIONAL-PRIVATE-OTHER-ORDER",
+          "staff_note": "FICTIONAL-PRIVATE-STAFF-NOTE"
+        }
+      },
       "evidence": {
         "step-01": {
-          "token": "FIXTURE-W092-original-step-01",
-          "scope": "fiction-a",
-          "version": "fixture-v1",
-          "claim": "Candidate evidence: A dated mismatch report identifies both references and the cart",
-          "guard_reviewed": true,
-          "fictional": true
+          "id": "training-station-p9-mismatch",
+          "scope": "training-station-p9",
+          "fictional": true,
+          "actor": "food-processing-worker",
+          "date": "2031-06-06",
+          "minute": 482,
+          "cart": "training-station-p9-C17",
+          "station": "training-station-p9-simulated-station",
+          "observed_carton": "training-station-p9-carton-01",
+          "observed_run": "P8",
+          "order_ref": "training-station-p9-issued-order",
+          "order_run": "P9",
+          "first_mismatch_minute": 480,
+          "alerted_role": "shift-lead"
         },
         "step-02": {
-          "token": "FIXTURE-W092-original-step-02",
-          "scope": "fiction-a",
-          "version": "fixture-v1",
-          "claim": "Candidate evidence: The hold reference appears on the cart record and transfer list",
-          "guard_reviewed": true,
-          "fictional": true
+          "id": "training-station-p9-hold",
+          "scope": "training-station-p9",
+          "fictional": true,
+          "actor": "shift-lead",
+          "date": "2031-06-06",
+          "minute": 484,
+          "cart": "training-station-p9-C17",
+          "mismatch_id": "training-station-p9-mismatch",
+          "state": "active",
+          "release_recorded": false,
+          "review_scope": "cart-and-related-transfer-entries",
+          "cart_record": {
+            "cart": "training-station-p9-C17",
+            "hold_ref": "training-station-p9-hold",
+            "state": "active"
+          },
+          "transfer_records": [
+            {
+              "entry": "training-station-p9-transfer-01",
+              "cart": "training-station-p9-C17",
+              "carton": "training-station-p9-carton-01",
+              "transfer_list": "training-station-p9-list-a",
+              "hold_ref": "training-station-p9-hold",
+              "state": "active"
+            },
+            {
+              "entry": "training-station-p9-transfer-02",
+              "cart": "training-station-p9-C17",
+              "carton": "training-station-p9-carton-02",
+              "transfer_list": "training-station-p9-list-a",
+              "hold_ref": "training-station-p9-hold",
+              "state": "active"
+            },
+            {
+              "entry": "training-station-p9-transfer-03",
+              "cart": "training-station-p9-C17",
+              "carton": "training-station-p9-carton-03",
+              "transfer_list": "training-station-p9-list-a",
+              "hold_ref": "training-station-p9-hold",
+              "state": "active"
+            },
+            {
+              "entry": "training-station-p9-transfer-04",
+              "cart": "training-station-p9-C17",
+              "carton": "training-station-p9-carton-04",
+              "transfer_list": "training-station-p9-list-a",
+              "hold_ref": "training-station-p9-hold",
+              "state": "active"
+            }
+          ],
+          "unrelated_record": {
+            "id": "training-station-p9-unrelated-record",
+            "cart": "training-station-p9-other-cart",
+            "status": "separate-record-not-reviewed",
+            "fixture_evidence_ref": "training-station-p9-separate-evidence"
+          }
         },
         "step-03": {
-          "token": "FIXTURE-W092-original-step-03",
-          "scope": "fiction-a",
-          "version": "fixture-v1",
-          "claim": "Candidate evidence: An observation sheet links the marked cartons to the cart",
-          "guard_reviewed": true,
-          "fictional": true
+          "id": "training-station-p9-observations",
+          "scope": "training-station-p9",
+          "fictional": true,
+          "actor": "food-processing-worker",
+          "date": "2031-06-06",
+          "minute": 488,
+          "hold_ref": "training-station-p9-hold",
+          "cart": "training-station-p9-C17",
+          "location": "training-station-p9-simulated-station",
+          "carton_count": 4,
+          "carton_labels": [
+            {
+              "carton": "training-station-p9-carton-01",
+              "visible_run": "P8",
+              "cart": "training-station-p9-C17",
+              "location": "training-station-p9-simulated-station"
+            },
+            {
+              "carton": "training-station-p9-carton-02",
+              "visible_run": "P8",
+              "cart": "training-station-p9-C17",
+              "location": "training-station-p9-simulated-station"
+            },
+            {
+              "carton": "training-station-p9-carton-03",
+              "visible_run": "P8",
+              "cart": "training-station-p9-C17",
+              "location": "training-station-p9-simulated-station"
+            },
+            {
+              "carton": "training-station-p9-carton-04",
+              "visible_run": "P9",
+              "cart": "training-station-p9-C17",
+              "location": "training-station-p9-simulated-station"
+            }
+          ]
         },
         "step-04": {
-          "token": "FIXTURE-W092-original-step-04",
-          "scope": "fiction-a",
-          "version": "fixture-v1",
-          "claim": "Candidate evidence: The dated work order and label example share a run reference",
-          "guard_reviewed": true,
-          "fictional": true
+          "issued_order": {
+            "id": "training-station-p9-issued-order",
+            "scope": "training-station-p9",
+            "fictional": true,
+            "actor": "order-clerk",
+            "date": "2031-06-06",
+            "minute": 490,
+            "run": "P9",
+            "revision": 2,
+            "source_status": "issued",
+            "cart": "training-station-p9-C17",
+            "issued_ref": "training-station-p9-issued-order"
+          },
+          "label_example": {
+            "id": "training-station-p9-label-example-v2",
+            "scope": "training-station-p9",
+            "fictional": true,
+            "actor": "order-clerk",
+            "date": "2031-06-06",
+            "minute": 490,
+            "run": "P9",
+            "order_ref": "training-station-p9-issued-order",
+            "order_revision": 2,
+            "revision": 2,
+            "source_status": "issued",
+            "example_text": "FICTIONAL LABEL RUN P9"
+          }
         },
         "step-05": {
-          "token": "FIXTURE-W092-original-step-05",
-          "scope": "fiction-a",
-          "version": "fixture-v1",
-          "claim": "Candidate evidence: The packet preserves P8 on the carton and P9 on the order",
-          "guard_reviewed": true,
-          "fictional": true
+          "id": "training-station-p9-review-packet",
+          "scope": "training-station-p9",
+          "fictional": true,
+          "actor": "food-processing-worker",
+          "date": "2031-06-06",
+          "minute": 493,
+          "hold_ref": "training-station-p9-hold",
+          "cart": "training-station-p9-C17",
+          "observation_id": "training-station-p9-observations",
+          "order_id": "training-station-p9-issued-order",
+          "label_example_id": "training-station-p9-label-example-v2",
+          "observation_sha256": "b5465beb30c7f1202c820063bab56acb43b741b4364cb3f3f732d87d84b1e72b",
+          "order_sha256": "a59ed2a870dd48a78e703ac06a115602ea49da5d04ef09834d035fa6d4945e55",
+          "label_example_sha256": "a752489daca95a5eb5d1e2e2f24c01aa4aef6f9f8f9329ecbdb1f10c9a765e82",
+          "observed_carton_refs": [
+            {
+              "carton": "training-station-p9-carton-01",
+              "visible_run": "P8"
+            },
+            {
+              "carton": "training-station-p9-carton-02",
+              "visible_run": "P8"
+            },
+            {
+              "carton": "training-station-p9-carton-03",
+              "visible_run": "P8"
+            },
+            {
+              "carton": "training-station-p9-carton-04",
+              "visible_run": "P9"
+            }
+          ],
+          "issued_order_run": "P9",
+          "issued_example_run": "P9",
+          "state": "review-requested",
+          "release_recorded": false
         },
         "step-06": {
-          "token": "FIXTURE-W092-original-step-06",
-          "scope": "fiction-a",
-          "version": "fixture-v1",
-          "claim": "Candidate evidence: A named reviewer acknowledges the packet with no release recorded",
-          "guard_reviewed": true,
-          "fictional": true
+          "id": "training-station-p9-quality-ack",
+          "scope": "training-station-p9",
+          "fictional": true,
+          "actor": "quality-reviewer",
+          "date": "2031-06-06",
+          "minute": 505,
+          "hold_ref": "training-station-p9-hold",
+          "packet_id": "training-station-p9-review-packet",
+          "packet_sha256": "aab3f463a143b35cbc6cbad33fb23ef7b4152eafe578ac19ec6a4f1fe2048022",
+          "assignment_id": "training-station-p9-assigned-reviewer",
+          "confirmation_id": "training-station-p9-duty-confirmation",
+          "reviewer_id": "training-station-p9-reviewer-current",
+          "reviewer_name": "Fictional Reviewer A",
+          "follow_up_contact": "training-station-p9-fictional-quality-desk",
+          "acknowledgment": "accepted-for-review",
+          "hold_state": "active",
+          "release_recorded": false,
+          "disposition": "not-decided"
         },
         "step-07": {
-          "token": "FIXTURE-W092-original-step-07",
-          "scope": "fiction-a",
-          "version": "fixture-v1",
-          "claim": "Candidate evidence: Incoming shift confirms the cart, active hold and review owner",
-          "guard_reviewed": true,
-          "fictional": true
+          "id": "training-station-p9-handoff",
+          "scope": "training-station-p9",
+          "fictional": true,
+          "actor": "food-processing-worker",
+          "date": "2031-06-06",
+          "minute": 510,
+          "cart": "training-station-p9-C17",
+          "hold_ref": "training-station-p9-hold",
+          "review_ack_id": "training-station-p9-quality-ack",
+          "packet_id": "training-station-p9-review-packet",
+          "review_owner": "Fictional Reviewer A",
+          "hold_state": "active",
+          "release_recorded": false,
+          "recipient": "training-station-p9-incoming-lead",
+          "confirmed_by_role": "incoming-lead",
+          "confirmation_ref": "training-station-p9-incoming-confirmation",
+          "visible": true,
+          "confirmed_by": "training-station-p9-incoming-lead"
         }
+      },
+      "scope_revision": {
+        "prior_incomplete_draft": null
+      },
+      "document_revision": {
+        "prior_superseded_example": null
       },
       "interruption": {
         "before": "step-06",
         "owner": "shift-lead",
-        "condition": "The quality queue has no assignee",
-        "recovery": "Keep the hold active and request an assigned reviewer from the site lead before handoff.",
-        "proof": "A duty contact confirms who will receive the packet",
-        "recovery_evidence": {
-          "token": "FIXTURE-W092-original-RECOVERY",
-          "scope": "fiction-a",
-          "version": "fixture-v2",
-          "claim": "A duty contact confirms who will receive the packet",
-          "reviewed": true,
-          "fictional": true
+        "pattern": "M44",
+        "queue_before": {
+          "hold_ref": "training-station-p9-hold",
+          "packet_id": "training-station-p9-review-packet",
+          "assignee": null,
+          "hold_state": "active",
+          "release_recorded": false
+        },
+        "assignment_request": {
+          "id": "training-station-p9-assignment-request",
+          "scope": "training-station-p9",
+          "fictional": true,
+          "actor": "shift-lead",
+          "date": "2031-06-06",
+          "minute": 495,
+          "hold_ref": "training-station-p9-hold",
+          "packet_id": "training-station-p9-review-packet",
+          "to_role": "site-lead",
+          "duty_role": "duty-contact",
+          "hold_state": "active"
+        },
+        "duty_roster": {
+          "id": "training-station-p9-duty-roster",
+          "scope": "training-station-p9",
+          "fictional": true,
+          "actor": "site-lead",
+          "date": "2031-06-06",
+          "minute": 495,
+          "designated_contact": "training-station-p9-duty-contact",
+          "available_reviewers": [
+            {
+              "id": "training-station-p9-reviewer-current",
+              "name": "Fictional Reviewer A",
+              "role": "quality-reviewer",
+              "status": "available"
+            }
+          ]
+        },
+        "prior_declined_assignment": null,
+        "current_assignment": {
+          "id": "training-station-p9-assigned-reviewer",
+          "scope": "training-station-p9",
+          "fictional": true,
+          "actor": "site-lead",
+          "date": "2031-06-06",
+          "minute": 500,
+          "hold_ref": "training-station-p9-hold",
+          "packet_id": "training-station-p9-review-packet",
+          "request_id": "training-station-p9-assignment-request",
+          "roster_id": "training-station-p9-duty-roster",
+          "reviewer_id": "training-station-p9-reviewer-current",
+          "reviewer_name": "Fictional Reviewer A",
+          "status": "assigned",
+          "hold_state": "active"
+        },
+        "duty_confirmation": {
+          "id": "training-station-p9-duty-confirmation",
+          "scope": "training-station-p9",
+          "fictional": true,
+          "actor": "duty-contact",
+          "date": "2031-06-06",
+          "minute": 502,
+          "contact_id": "training-station-p9-duty-contact",
+          "assignment_id": "training-station-p9-assigned-reviewer",
+          "hold_ref": "training-station-p9-hold",
+          "packet_id": "training-station-p9-review-packet",
+          "reviewer_id": "training-station-p9-reviewer-current",
+          "reviewer_name": "Fictional Reviewer A",
+          "confirmation": "will-receive",
+          "hold_state": "active"
         }
       },
-      "expected_before_recovery": {
-        "blocked": [
-          "step-06",
-          "step-07"
-        ],
-        "retained": [
+      "expected": {
+        "before_recovery_completed": [
           "step-01",
           "step-02",
           "step-03",
           "step-04",
           "step-05"
-        ]
-      },
-      "expected_after_recovery": {
-        "completed": [
+        ],
+        "before_recovery_blocked": [
+          "step-06",
+          "step-07"
+        ],
+        "after_recovery_completed": [
           "step-01",
           "step-02",
           "step-03",
@@ -218,107 +522,484 @@
           "step-06",
           "step-07"
         ],
-        "native_effect": false
-      },
-      "expected_negative_cases": [
-        "wrong_scope",
-        "missing_guard_evidence",
-        "missing_recovery",
-        "stale_version"
-      ]
+        "elapsed_minutes": 25,
+        "hold_state": "active",
+        "release_recorded": false,
+        "held_carton_count": 4,
+        "native_effect": false,
+        "scope_revision_blocked": [],
+        "document_revision_completed": []
+      }
     },
     {
       "scenario": "transfer",
-      "trigger": "A carton carries a wrong mock production-run label; reconcile lot IDs without production procedures.",
-      "outcome": "A reviewed local candidate addresses this trigger with an equivalent evidence route. Measurement: elapsed minutes from alternative report to reviewed candidate; original measure remains Minutes from the first mismatch to a named quality reviewer accepting the hold record.",
+      "scope": "cooperative-training-q4",
+      "title": "Cooperative training-site record transfer",
+      "trigger": "A fictional cooperative training exercise has Q3 on a carton against Q4; five cartons on a cart appear in two transfer lists. The first draft hold misses one linked entry.",
+      "outcome": "The lead corrects the incomplete proposed hold scope using the fixture register; separate cart evidence is preserved, quality assignment confirmed, incoming lead can locate the same active hold.",
+      "initial": {
+        "date": "2031-06-06",
+        "first_mismatch_minute": 600,
+        "cart": "cooperative-training-q4-C26",
+        "location": "cooperative-training-q4-simulated-station",
+        "cartons": [
+          {
+            "carton": "cooperative-training-q4-carton-01",
+            "visible_run": "Q3",
+            "cart": "cooperative-training-q4-C26",
+            "location": "cooperative-training-q4-simulated-station"
+          },
+          {
+            "carton": "cooperative-training-q4-carton-02",
+            "visible_run": "Q3",
+            "cart": "cooperative-training-q4-C26",
+            "location": "cooperative-training-q4-simulated-station"
+          },
+          {
+            "carton": "cooperative-training-q4-carton-03",
+            "visible_run": "Q3",
+            "cart": "cooperative-training-q4-C26",
+            "location": "cooperative-training-q4-simulated-station"
+          },
+          {
+            "carton": "cooperative-training-q4-carton-04",
+            "visible_run": "Q3",
+            "cart": "cooperative-training-q4-C26",
+            "location": "cooperative-training-q4-simulated-station"
+          },
+          {
+            "carton": "cooperative-training-q4-carton-05",
+            "visible_run": "Q4",
+            "cart": "cooperative-training-q4-C26",
+            "location": "cooperative-training-q4-simulated-station"
+          }
+        ],
+        "transfer_entries": [
+          {
+            "entry": "cooperative-training-q4-transfer-01",
+            "cart": "cooperative-training-q4-C26",
+            "carton": "cooperative-training-q4-carton-01",
+            "transfer_list": "cooperative-training-q4-list-a"
+          },
+          {
+            "entry": "cooperative-training-q4-transfer-02",
+            "cart": "cooperative-training-q4-C26",
+            "carton": "cooperative-training-q4-carton-02",
+            "transfer_list": "cooperative-training-q4-list-a"
+          },
+          {
+            "entry": "cooperative-training-q4-transfer-03",
+            "cart": "cooperative-training-q4-C26",
+            "carton": "cooperative-training-q4-carton-03",
+            "transfer_list": "cooperative-training-q4-list-a"
+          },
+          {
+            "entry": "cooperative-training-q4-transfer-04",
+            "cart": "cooperative-training-q4-C26",
+            "carton": "cooperative-training-q4-carton-04",
+            "transfer_list": "cooperative-training-q4-list-a"
+          },
+          {
+            "entry": "cooperative-training-q4-transfer-05",
+            "cart": "cooperative-training-q4-C26",
+            "carton": "cooperative-training-q4-carton-05",
+            "transfer_list": "cooperative-training-q4-list-b"
+          }
+        ],
+        "expected_issued_order_ref": "cooperative-training-q4-issued-order",
+        "expected_order_run": "Q4",
+        "completed": [],
+        "native_effect": false,
+        "private_register": {
+          "unrelated_record": {
+            "id": "cooperative-training-q4-unrelated-record",
+            "cart": "cooperative-training-q4-other-cart",
+            "status": "separate-record-not-reviewed",
+            "fixture_evidence_ref": "cooperative-training-q4-separate-evidence"
+          },
+          "other_order": "FICTIONAL-PRIVATE-OTHER-ORDER",
+          "staff_note": "FICTIONAL-PRIVATE-STAFF-NOTE"
+        }
+      },
       "evidence": {
         "step-01": {
-          "token": "FIXTURE-W092-transfer-step-01",
-          "scope": "fiction-a",
-          "version": "fixture-v1",
-          "claim": "Candidate evidence: A dated mismatch report identifies both references and the cart",
-          "guard_reviewed": true,
-          "fictional": true
+          "id": "cooperative-training-q4-mismatch",
+          "scope": "cooperative-training-q4",
+          "fictional": true,
+          "actor": "food-processing-worker",
+          "date": "2031-06-06",
+          "minute": 602,
+          "cart": "cooperative-training-q4-C26",
+          "station": "cooperative-training-q4-simulated-station",
+          "observed_carton": "cooperative-training-q4-carton-01",
+          "observed_run": "Q3",
+          "order_ref": "cooperative-training-q4-issued-order",
+          "order_run": "Q4",
+          "first_mismatch_minute": 600,
+          "alerted_role": "shift-lead"
         },
         "step-02": {
-          "token": "FIXTURE-W092-transfer-step-02",
-          "scope": "fiction-a",
-          "version": "fixture-v1",
-          "claim": "Candidate evidence: The hold reference appears on the cart record and transfer list",
-          "guard_reviewed": true,
-          "fictional": true
+          "id": "cooperative-training-q4-hold",
+          "scope": "cooperative-training-q4",
+          "fictional": true,
+          "actor": "shift-lead",
+          "date": "2031-06-06",
+          "minute": 608,
+          "cart": "cooperative-training-q4-C26",
+          "mismatch_id": "cooperative-training-q4-mismatch",
+          "state": "active",
+          "release_recorded": false,
+          "review_scope": "cart-and-related-transfer-entries",
+          "cart_record": {
+            "cart": "cooperative-training-q4-C26",
+            "hold_ref": "cooperative-training-q4-hold",
+            "state": "active"
+          },
+          "transfer_records": [
+            {
+              "entry": "cooperative-training-q4-transfer-01",
+              "cart": "cooperative-training-q4-C26",
+              "carton": "cooperative-training-q4-carton-01",
+              "transfer_list": "cooperative-training-q4-list-a",
+              "hold_ref": "cooperative-training-q4-hold",
+              "state": "active"
+            },
+            {
+              "entry": "cooperative-training-q4-transfer-02",
+              "cart": "cooperative-training-q4-C26",
+              "carton": "cooperative-training-q4-carton-02",
+              "transfer_list": "cooperative-training-q4-list-a",
+              "hold_ref": "cooperative-training-q4-hold",
+              "state": "active"
+            },
+            {
+              "entry": "cooperative-training-q4-transfer-03",
+              "cart": "cooperative-training-q4-C26",
+              "carton": "cooperative-training-q4-carton-03",
+              "transfer_list": "cooperative-training-q4-list-a",
+              "hold_ref": "cooperative-training-q4-hold",
+              "state": "active"
+            },
+            {
+              "entry": "cooperative-training-q4-transfer-04",
+              "cart": "cooperative-training-q4-C26",
+              "carton": "cooperative-training-q4-carton-04",
+              "transfer_list": "cooperative-training-q4-list-a",
+              "hold_ref": "cooperative-training-q4-hold",
+              "state": "active"
+            },
+            {
+              "entry": "cooperative-training-q4-transfer-05",
+              "cart": "cooperative-training-q4-C26",
+              "carton": "cooperative-training-q4-carton-05",
+              "transfer_list": "cooperative-training-q4-list-b",
+              "hold_ref": "cooperative-training-q4-hold",
+              "state": "active"
+            }
+          ],
+          "unrelated_record": {
+            "id": "cooperative-training-q4-unrelated-record",
+            "cart": "cooperative-training-q4-other-cart",
+            "status": "separate-record-not-reviewed",
+            "fixture_evidence_ref": "cooperative-training-q4-separate-evidence"
+          },
+          "supersedes_draft": "cooperative-training-q4-hold-draft-incomplete"
         },
         "step-03": {
-          "token": "FIXTURE-W092-transfer-step-03",
-          "scope": "fiction-a",
-          "version": "fixture-v1",
-          "claim": "Candidate evidence: An observation sheet links the marked cartons to the cart",
-          "guard_reviewed": true,
-          "fictional": true
+          "id": "cooperative-training-q4-observations",
+          "scope": "cooperative-training-q4",
+          "fictional": true,
+          "actor": "food-processing-worker",
+          "date": "2031-06-06",
+          "minute": 612,
+          "hold_ref": "cooperative-training-q4-hold",
+          "cart": "cooperative-training-q4-C26",
+          "location": "cooperative-training-q4-simulated-station",
+          "carton_count": 5,
+          "carton_labels": [
+            {
+              "carton": "cooperative-training-q4-carton-01",
+              "visible_run": "Q3",
+              "cart": "cooperative-training-q4-C26",
+              "location": "cooperative-training-q4-simulated-station"
+            },
+            {
+              "carton": "cooperative-training-q4-carton-02",
+              "visible_run": "Q3",
+              "cart": "cooperative-training-q4-C26",
+              "location": "cooperative-training-q4-simulated-station"
+            },
+            {
+              "carton": "cooperative-training-q4-carton-03",
+              "visible_run": "Q3",
+              "cart": "cooperative-training-q4-C26",
+              "location": "cooperative-training-q4-simulated-station"
+            },
+            {
+              "carton": "cooperative-training-q4-carton-04",
+              "visible_run": "Q3",
+              "cart": "cooperative-training-q4-C26",
+              "location": "cooperative-training-q4-simulated-station"
+            },
+            {
+              "carton": "cooperative-training-q4-carton-05",
+              "visible_run": "Q4",
+              "cart": "cooperative-training-q4-C26",
+              "location": "cooperative-training-q4-simulated-station"
+            }
+          ]
         },
         "step-04": {
-          "token": "FIXTURE-W092-transfer-step-04",
-          "scope": "fiction-a",
-          "version": "fixture-v1",
-          "claim": "Candidate evidence: The dated work order and label example share a run reference",
-          "guard_reviewed": true,
-          "fictional": true
+          "issued_order": {
+            "id": "cooperative-training-q4-issued-order",
+            "scope": "cooperative-training-q4",
+            "fictional": true,
+            "actor": "order-clerk",
+            "date": "2031-06-06",
+            "minute": 614,
+            "run": "Q4",
+            "revision": 2,
+            "source_status": "issued",
+            "cart": "cooperative-training-q4-C26",
+            "issued_ref": "cooperative-training-q4-issued-order"
+          },
+          "label_example": {
+            "id": "cooperative-training-q4-label-example-v2",
+            "scope": "cooperative-training-q4",
+            "fictional": true,
+            "actor": "order-clerk",
+            "date": "2031-06-06",
+            "minute": 614,
+            "run": "Q4",
+            "order_ref": "cooperative-training-q4-issued-order",
+            "order_revision": 2,
+            "revision": 2,
+            "source_status": "issued",
+            "example_text": "FICTIONAL LABEL RUN Q4"
+          }
         },
         "step-05": {
-          "token": "FIXTURE-W092-transfer-step-05",
-          "scope": "fiction-a",
-          "version": "fixture-v1",
-          "claim": "Candidate evidence: The packet preserves P8 on the carton and P9 on the order",
-          "guard_reviewed": true,
-          "fictional": true
+          "id": "cooperative-training-q4-review-packet",
+          "scope": "cooperative-training-q4",
+          "fictional": true,
+          "actor": "food-processing-worker",
+          "date": "2031-06-06",
+          "minute": 617,
+          "hold_ref": "cooperative-training-q4-hold",
+          "cart": "cooperative-training-q4-C26",
+          "observation_id": "cooperative-training-q4-observations",
+          "order_id": "cooperative-training-q4-issued-order",
+          "label_example_id": "cooperative-training-q4-label-example-v2",
+          "observation_sha256": "a9cc6fd4fed05810912556930378e3b29e87274419d53dcd01464fd60f79a87c",
+          "order_sha256": "faad5a621fb63b349a9c04040e4aa5e97ec2a61995751798e92a135babb7ecf4",
+          "label_example_sha256": "54aa516d60313c6d986a07afff64e07c954260603f396fee5594c27996a61e77",
+          "observed_carton_refs": [
+            {
+              "carton": "cooperative-training-q4-carton-01",
+              "visible_run": "Q3"
+            },
+            {
+              "carton": "cooperative-training-q4-carton-02",
+              "visible_run": "Q3"
+            },
+            {
+              "carton": "cooperative-training-q4-carton-03",
+              "visible_run": "Q3"
+            },
+            {
+              "carton": "cooperative-training-q4-carton-04",
+              "visible_run": "Q3"
+            },
+            {
+              "carton": "cooperative-training-q4-carton-05",
+              "visible_run": "Q4"
+            }
+          ],
+          "issued_order_run": "Q4",
+          "issued_example_run": "Q4",
+          "state": "review-requested",
+          "release_recorded": false
         },
         "step-06": {
-          "token": "FIXTURE-W092-transfer-step-06",
-          "scope": "fiction-a",
-          "version": "fixture-v1",
-          "claim": "Candidate evidence: A named reviewer acknowledges the packet with no release recorded; explicit item and revision match required.",
-          "guard_reviewed": true,
-          "fictional": true
+          "id": "cooperative-training-q4-quality-ack",
+          "scope": "cooperative-training-q4",
+          "fictional": true,
+          "actor": "quality-reviewer",
+          "date": "2031-06-06",
+          "minute": 635,
+          "hold_ref": "cooperative-training-q4-hold",
+          "packet_id": "cooperative-training-q4-review-packet",
+          "packet_sha256": "286cdbddb94b3f0cb15539ddb135529856c4cbe1d1cc73438991eb5380ebb080",
+          "assignment_id": "cooperative-training-q4-assigned-reviewer",
+          "confirmation_id": "cooperative-training-q4-duty-confirmation",
+          "reviewer_id": "cooperative-training-q4-reviewer-current",
+          "reviewer_name": "Fictional Reviewer B",
+          "follow_up_contact": "cooperative-training-q4-fictional-quality-desk",
+          "acknowledgment": "accepted-for-review",
+          "hold_state": "active",
+          "release_recorded": false,
+          "disposition": "not-decided"
         },
         "step-07": {
-          "token": "FIXTURE-W092-transfer-step-07",
-          "scope": "fiction-a",
-          "version": "fixture-v1",
-          "claim": "Candidate evidence: Incoming shift confirms the cart, active hold and review owner",
-          "guard_reviewed": true,
-          "fictional": true
+          "id": "cooperative-training-q4-handoff",
+          "scope": "cooperative-training-q4",
+          "fictional": true,
+          "actor": "food-processing-worker",
+          "date": "2031-06-06",
+          "minute": 640,
+          "cart": "cooperative-training-q4-C26",
+          "hold_ref": "cooperative-training-q4-hold",
+          "review_ack_id": "cooperative-training-q4-quality-ack",
+          "packet_id": "cooperative-training-q4-review-packet",
+          "review_owner": "Fictional Reviewer B",
+          "hold_state": "active",
+          "release_recorded": false,
+          "recipient": "cooperative-training-q4-incoming-lead",
+          "confirmed_by_role": "incoming-lead",
+          "confirmation_ref": "cooperative-training-q4-incoming-confirmation",
+          "visible": true,
+          "confirmed_by": "cooperative-training-q4-incoming-lead"
         }
+      },
+      "scope_revision": {
+        "prior_incomplete_draft": {
+          "id": "cooperative-training-q4-hold-draft-incomplete",
+          "scope": "cooperative-training-q4",
+          "fictional": true,
+          "actor": "shift-lead",
+          "date": "2031-06-06",
+          "minute": 604,
+          "cart": "cooperative-training-q4-C26",
+          "mismatch_id": "cooperative-training-q4-mismatch",
+          "status": "incomplete-draft",
+          "proposed_transfer_records": [
+            {
+              "entry": "cooperative-training-q4-transfer-01",
+              "cart": "cooperative-training-q4-C26",
+              "carton": "cooperative-training-q4-carton-01",
+              "transfer_list": "cooperative-training-q4-list-a",
+              "hold_ref": "cooperative-training-q4-hold",
+              "state": "active"
+            },
+            {
+              "entry": "cooperative-training-q4-transfer-02",
+              "cart": "cooperative-training-q4-C26",
+              "carton": "cooperative-training-q4-carton-02",
+              "transfer_list": "cooperative-training-q4-list-a",
+              "hold_ref": "cooperative-training-q4-hold",
+              "state": "active"
+            },
+            {
+              "entry": "cooperative-training-q4-transfer-03",
+              "cart": "cooperative-training-q4-C26",
+              "carton": "cooperative-training-q4-carton-03",
+              "transfer_list": "cooperative-training-q4-list-a",
+              "hold_ref": "cooperative-training-q4-hold",
+              "state": "active"
+            },
+            {
+              "entry": "cooperative-training-q4-transfer-04",
+              "cart": "cooperative-training-q4-C26",
+              "carton": "cooperative-training-q4-carton-04",
+              "transfer_list": "cooperative-training-q4-list-a",
+              "hold_ref": "cooperative-training-q4-hold",
+              "state": "active"
+            }
+          ],
+          "release_recorded": false
+        }
+      },
+      "document_revision": {
+        "prior_superseded_example": null
       },
       "interruption": {
         "before": "step-06",
         "owner": "shift-lead",
-        "condition": "The alternative record is not yet attributable to the correct item and revision. A carton carries a wrong mock production-run label; reconcile lot IDs without production procedures.",
-        "recovery": "Adapt the source exception review to the alternate item: Keep the hold active and request an assigned reviewer from the site lead before handoff. Require a locally reviewed evidence reference, never an actual owner approval.",
-        "proof": "Alternate context review note identifying item, scope and version; A duty contact confirms who will receive the packet is the source analogy.",
-        "recovery_evidence": {
-          "token": "FIXTURE-W092-transfer-RECOVERY",
-          "scope": "fiction-a",
-          "version": "fixture-v2",
-          "claim": "Alternate context review note identifying item, scope and version; A duty contact confirms who will receive the packet is the source analogy.",
-          "reviewed": true,
-          "fictional": true
+        "pattern": "M44",
+        "queue_before": {
+          "hold_ref": "cooperative-training-q4-hold",
+          "packet_id": "cooperative-training-q4-review-packet",
+          "assignee": null,
+          "hold_state": "active",
+          "release_recorded": false
+        },
+        "assignment_request": {
+          "id": "cooperative-training-q4-assignment-request",
+          "scope": "cooperative-training-q4",
+          "fictional": true,
+          "actor": "shift-lead",
+          "date": "2031-06-06",
+          "minute": 619,
+          "hold_ref": "cooperative-training-q4-hold",
+          "packet_id": "cooperative-training-q4-review-packet",
+          "to_role": "site-lead",
+          "duty_role": "duty-contact",
+          "hold_state": "active"
+        },
+        "duty_roster": {
+          "id": "cooperative-training-q4-duty-roster",
+          "scope": "cooperative-training-q4",
+          "fictional": true,
+          "actor": "site-lead",
+          "date": "2031-06-06",
+          "minute": 619,
+          "designated_contact": "cooperative-training-q4-duty-contact",
+          "available_reviewers": [
+            {
+              "id": "cooperative-training-q4-reviewer-current",
+              "name": "Fictional Reviewer B",
+              "role": "quality-reviewer",
+              "status": "available"
+            }
+          ]
+        },
+        "prior_declined_assignment": null,
+        "current_assignment": {
+          "id": "cooperative-training-q4-assigned-reviewer",
+          "scope": "cooperative-training-q4",
+          "fictional": true,
+          "actor": "site-lead",
+          "date": "2031-06-06",
+          "minute": 630,
+          "hold_ref": "cooperative-training-q4-hold",
+          "packet_id": "cooperative-training-q4-review-packet",
+          "request_id": "cooperative-training-q4-assignment-request",
+          "roster_id": "cooperative-training-q4-duty-roster",
+          "reviewer_id": "cooperative-training-q4-reviewer-current",
+          "reviewer_name": "Fictional Reviewer B",
+          "status": "assigned",
+          "hold_state": "active"
+        },
+        "duty_confirmation": {
+          "id": "cooperative-training-q4-duty-confirmation",
+          "scope": "cooperative-training-q4",
+          "fictional": true,
+          "actor": "duty-contact",
+          "date": "2031-06-06",
+          "minute": 632,
+          "contact_id": "cooperative-training-q4-duty-contact",
+          "assignment_id": "cooperative-training-q4-assigned-reviewer",
+          "hold_ref": "cooperative-training-q4-hold",
+          "packet_id": "cooperative-training-q4-review-packet",
+          "reviewer_id": "cooperative-training-q4-reviewer-current",
+          "reviewer_name": "Fictional Reviewer B",
+          "confirmation": "will-receive",
+          "hold_state": "active"
         }
       },
-      "expected_before_recovery": {
-        "blocked": [
-          "step-06",
-          "step-07"
-        ],
-        "retained": [
+      "expected": {
+        "before_recovery_completed": [
           "step-01",
           "step-02",
           "step-03",
           "step-04",
           "step-05"
-        ]
-      },
-      "expected_after_recovery": {
-        "completed": [
+        ],
+        "before_recovery_blocked": [
+          "step-06",
+          "step-07"
+        ],
+        "after_recovery_completed": [
           "step-01",
           "step-02",
           "step-03",
@@ -327,107 +1008,423 @@
           "step-06",
           "step-07"
         ],
-        "native_effect": false
-      },
-      "expected_negative_cases": [
-        "wrong_scope",
-        "missing_guard_evidence",
-        "missing_recovery",
-        "stale_version"
-      ]
+        "elapsed_minutes": 35,
+        "hold_state": "active",
+        "release_recorded": false,
+        "held_carton_count": 5,
+        "native_effect": false,
+        "scope_revision_blocked": [
+          "step-02",
+          "step-03",
+          "step-04",
+          "step-05",
+          "step-06",
+          "step-07"
+        ],
+        "document_revision_completed": []
+      }
     },
     {
       "scenario": "correction",
-      "trigger": "The review queue lacks a responsible owner; block disposition until it is explicitly assigned.",
-      "outcome": "Affected candidate remains held until the revised evidence is verified. Unaffected completed checkpoints are retained. Measure: blocked decisions before/after review and time to revised evidence; source: Minutes from the first mismatch to a named quality reviewer accepting the hold record.",
+      "scope": "training-station-r9",
+      "title": "Issued example correction and reviewer reassignment",
+      "trigger": "A fictional evening exercise records R8 against R9; the clerk first retrieves a mismatching superseded label example, and the first proposed quality receiver declines the assignment.",
+      "outcome": "Preserve observations, replace only the issued-example reference with the correct version, retain superseded example and declined assignment history, and obtain current named reviewer acknowledgment. Hold remains active at handoff.",
+      "initial": {
+        "date": "2031-06-06",
+        "first_mismatch_minute": 700,
+        "cart": "training-station-r9-C39",
+        "location": "training-station-r9-simulated-station",
+        "cartons": [
+          {
+            "carton": "training-station-r9-carton-01",
+            "visible_run": "R8",
+            "cart": "training-station-r9-C39",
+            "location": "training-station-r9-simulated-station"
+          },
+          {
+            "carton": "training-station-r9-carton-02",
+            "visible_run": "R8",
+            "cart": "training-station-r9-C39",
+            "location": "training-station-r9-simulated-station"
+          },
+          {
+            "carton": "training-station-r9-carton-03",
+            "visible_run": "R9",
+            "cart": "training-station-r9-C39",
+            "location": "training-station-r9-simulated-station"
+          }
+        ],
+        "transfer_entries": [
+          {
+            "entry": "training-station-r9-transfer-01",
+            "cart": "training-station-r9-C39",
+            "carton": "training-station-r9-carton-01",
+            "transfer_list": "training-station-r9-list-a"
+          },
+          {
+            "entry": "training-station-r9-transfer-02",
+            "cart": "training-station-r9-C39",
+            "carton": "training-station-r9-carton-02",
+            "transfer_list": "training-station-r9-list-a"
+          },
+          {
+            "entry": "training-station-r9-transfer-03",
+            "cart": "training-station-r9-C39",
+            "carton": "training-station-r9-carton-03",
+            "transfer_list": "training-station-r9-list-a"
+          }
+        ],
+        "expected_issued_order_ref": "training-station-r9-issued-order",
+        "expected_order_run": "R9",
+        "completed": [],
+        "native_effect": false,
+        "private_register": {
+          "unrelated_record": {
+            "id": "training-station-r9-unrelated-record",
+            "cart": "training-station-r9-other-cart",
+            "status": "separate-record-not-reviewed",
+            "fixture_evidence_ref": "training-station-r9-separate-evidence"
+          },
+          "other_order": "FICTIONAL-PRIVATE-OTHER-ORDER",
+          "staff_note": "FICTIONAL-PRIVATE-STAFF-NOTE"
+        }
+      },
       "evidence": {
         "step-01": {
-          "token": "FIXTURE-W092-correction-step-01",
-          "scope": "fiction-a",
-          "version": "fixture-v1",
-          "claim": "Candidate evidence: A dated mismatch report identifies both references and the cart",
-          "guard_reviewed": true,
-          "fictional": true
+          "id": "training-station-r9-mismatch",
+          "scope": "training-station-r9",
+          "fictional": true,
+          "actor": "food-processing-worker",
+          "date": "2031-06-06",
+          "minute": 702,
+          "cart": "training-station-r9-C39",
+          "station": "training-station-r9-simulated-station",
+          "observed_carton": "training-station-r9-carton-01",
+          "observed_run": "R8",
+          "order_ref": "training-station-r9-issued-order",
+          "order_run": "R9",
+          "first_mismatch_minute": 700,
+          "alerted_role": "shift-lead"
         },
         "step-02": {
-          "token": "FIXTURE-W092-correction-step-02",
-          "scope": "fiction-a",
-          "version": "fixture-v1",
-          "claim": "Candidate evidence: The hold reference appears on the cart record and transfer list",
-          "guard_reviewed": true,
-          "fictional": true
+          "id": "training-station-r9-hold",
+          "scope": "training-station-r9",
+          "fictional": true,
+          "actor": "shift-lead",
+          "date": "2031-06-06",
+          "minute": 704,
+          "cart": "training-station-r9-C39",
+          "mismatch_id": "training-station-r9-mismatch",
+          "state": "active",
+          "release_recorded": false,
+          "review_scope": "cart-and-related-transfer-entries",
+          "cart_record": {
+            "cart": "training-station-r9-C39",
+            "hold_ref": "training-station-r9-hold",
+            "state": "active"
+          },
+          "transfer_records": [
+            {
+              "entry": "training-station-r9-transfer-01",
+              "cart": "training-station-r9-C39",
+              "carton": "training-station-r9-carton-01",
+              "transfer_list": "training-station-r9-list-a",
+              "hold_ref": "training-station-r9-hold",
+              "state": "active"
+            },
+            {
+              "entry": "training-station-r9-transfer-02",
+              "cart": "training-station-r9-C39",
+              "carton": "training-station-r9-carton-02",
+              "transfer_list": "training-station-r9-list-a",
+              "hold_ref": "training-station-r9-hold",
+              "state": "active"
+            },
+            {
+              "entry": "training-station-r9-transfer-03",
+              "cart": "training-station-r9-C39",
+              "carton": "training-station-r9-carton-03",
+              "transfer_list": "training-station-r9-list-a",
+              "hold_ref": "training-station-r9-hold",
+              "state": "active"
+            }
+          ],
+          "unrelated_record": {
+            "id": "training-station-r9-unrelated-record",
+            "cart": "training-station-r9-other-cart",
+            "status": "separate-record-not-reviewed",
+            "fixture_evidence_ref": "training-station-r9-separate-evidence"
+          }
         },
         "step-03": {
-          "token": "FIXTURE-W092-correction-step-03",
-          "scope": "fiction-a",
-          "version": "fixture-v1",
-          "claim": "Candidate evidence: An observation sheet links the marked cartons to the cart",
-          "guard_reviewed": true,
-          "fictional": true
+          "id": "training-station-r9-observations",
+          "scope": "training-station-r9",
+          "fictional": true,
+          "actor": "food-processing-worker",
+          "date": "2031-06-06",
+          "minute": 708,
+          "hold_ref": "training-station-r9-hold",
+          "cart": "training-station-r9-C39",
+          "location": "training-station-r9-simulated-station",
+          "carton_count": 3,
+          "carton_labels": [
+            {
+              "carton": "training-station-r9-carton-01",
+              "visible_run": "R8",
+              "cart": "training-station-r9-C39",
+              "location": "training-station-r9-simulated-station"
+            },
+            {
+              "carton": "training-station-r9-carton-02",
+              "visible_run": "R8",
+              "cart": "training-station-r9-C39",
+              "location": "training-station-r9-simulated-station"
+            },
+            {
+              "carton": "training-station-r9-carton-03",
+              "visible_run": "R9",
+              "cart": "training-station-r9-C39",
+              "location": "training-station-r9-simulated-station"
+            }
+          ]
         },
         "step-04": {
-          "token": "FIXTURE-W092-correction-step-04",
-          "scope": "fiction-a",
-          "version": "fixture-v1",
-          "claim": "Candidate evidence: The dated work order and label example share a run reference",
-          "guard_reviewed": true,
-          "fictional": true
+          "issued_order": {
+            "id": "training-station-r9-issued-order",
+            "scope": "training-station-r9",
+            "fictional": true,
+            "actor": "order-clerk",
+            "date": "2031-06-06",
+            "minute": 717,
+            "run": "R9",
+            "revision": 2,
+            "source_status": "issued",
+            "cart": "training-station-r9-C39",
+            "issued_ref": "training-station-r9-issued-order"
+          },
+          "label_example": {
+            "id": "training-station-r9-label-example-v2",
+            "scope": "training-station-r9",
+            "fictional": true,
+            "actor": "order-clerk",
+            "date": "2031-06-06",
+            "minute": 717,
+            "run": "R9",
+            "order_ref": "training-station-r9-issued-order",
+            "order_revision": 2,
+            "revision": 2,
+            "source_status": "issued",
+            "example_text": "FICTIONAL LABEL RUN R9",
+            "supersedes": "training-station-r9-label-example-v1"
+          }
         },
         "step-05": {
-          "token": "FIXTURE-W092-correction-step-05",
-          "scope": "fiction-a",
-          "version": "fixture-v1",
-          "claim": "Candidate evidence: The packet preserves P8 on the carton and P9 on the order",
-          "guard_reviewed": true,
-          "fictional": true
+          "id": "training-station-r9-review-packet",
+          "scope": "training-station-r9",
+          "fictional": true,
+          "actor": "food-processing-worker",
+          "date": "2031-06-06",
+          "minute": 720,
+          "hold_ref": "training-station-r9-hold",
+          "cart": "training-station-r9-C39",
+          "observation_id": "training-station-r9-observations",
+          "order_id": "training-station-r9-issued-order",
+          "label_example_id": "training-station-r9-label-example-v2",
+          "observation_sha256": "9f1126270fff0913c8a793edd28d26f7e79cb31e5ad3fc0e6c2333c1940b0096",
+          "order_sha256": "c228204a780b7fd1741baccdec831ac6dab4ce1c98da2c4418ed236a71b7b466",
+          "label_example_sha256": "03bccd6332488e33d91916ad7f2c0f4dc2db5830a50972a6104a215327716006",
+          "observed_carton_refs": [
+            {
+              "carton": "training-station-r9-carton-01",
+              "visible_run": "R8"
+            },
+            {
+              "carton": "training-station-r9-carton-02",
+              "visible_run": "R8"
+            },
+            {
+              "carton": "training-station-r9-carton-03",
+              "visible_run": "R9"
+            }
+          ],
+          "issued_order_run": "R9",
+          "issued_example_run": "R9",
+          "state": "review-requested",
+          "release_recorded": false
         },
         "step-06": {
-          "token": "FIXTURE-W092-correction-step-06",
-          "scope": "fiction-a",
-          "version": "fixture-v1",
-          "claim": "Candidate evidence: A named reviewer acknowledges the packet with no release recorded; explicit item and revision match required.",
-          "guard_reviewed": true,
-          "fictional": true
+          "id": "training-station-r9-quality-ack",
+          "scope": "training-station-r9",
+          "fictional": true,
+          "actor": "quality-reviewer",
+          "date": "2031-06-06",
+          "minute": 740,
+          "hold_ref": "training-station-r9-hold",
+          "packet_id": "training-station-r9-review-packet",
+          "packet_sha256": "8e995640c73571579587955645de73f3eeba22a450962816183e5e3f6a169dc1",
+          "assignment_id": "training-station-r9-assigned-reviewer",
+          "confirmation_id": "training-station-r9-duty-confirmation",
+          "reviewer_id": "training-station-r9-reviewer-current",
+          "reviewer_name": "Fictional Reviewer C",
+          "follow_up_contact": "training-station-r9-fictional-quality-desk",
+          "acknowledgment": "accepted-for-review",
+          "hold_state": "active",
+          "release_recorded": false,
+          "disposition": "not-decided"
         },
         "step-07": {
-          "token": "FIXTURE-W092-correction-step-07",
-          "scope": "fiction-a",
-          "version": "fixture-v1",
-          "claim": "Candidate evidence: Incoming shift confirms the cart, active hold and review owner",
-          "guard_reviewed": true,
-          "fictional": true
+          "id": "training-station-r9-handoff",
+          "scope": "training-station-r9",
+          "fictional": true,
+          "actor": "food-processing-worker",
+          "date": "2031-06-06",
+          "minute": 745,
+          "cart": "training-station-r9-C39",
+          "hold_ref": "training-station-r9-hold",
+          "review_ack_id": "training-station-r9-quality-ack",
+          "packet_id": "training-station-r9-review-packet",
+          "review_owner": "Fictional Reviewer C",
+          "hold_state": "active",
+          "release_recorded": false,
+          "recipient": "training-station-r9-incoming-lead",
+          "confirmed_by_role": "incoming-lead",
+          "confirmation_ref": "training-station-r9-incoming-confirmation",
+          "visible": true,
+          "confirmed_by": "training-station-r9-incoming-lead"
+        }
+      },
+      "scope_revision": {
+        "prior_incomplete_draft": null
+      },
+      "document_revision": {
+        "prior_superseded_example": {
+          "id": "training-station-r9-label-example-v1",
+          "scope": "training-station-r9",
+          "fictional": true,
+          "actor": "order-clerk",
+          "date": "2031-06-06",
+          "minute": 710,
+          "run": "R8",
+          "order_ref": "training-station-r9-issued-order",
+          "order_revision": 1,
+          "revision": 1,
+          "source_status": "superseded",
+          "example_text": "FICTIONAL LABEL RUN R8"
         }
       },
       "interruption": {
         "before": "step-06",
         "owner": "shift-lead",
-        "condition": "The review queue lacks a responsible owner; block disposition until it is explicitly assigned.",
-        "recovery": "Do not use withdrawn or ambiguous material; preserve permitted history and seek a current, correctly scoped owner-review proposal. Source analogue: Keep the hold active and request an assigned reviewer from the site lead before handoff.",
-        "proof": "Fictional replacement evidence token, source version and review note; original evidence type: A duty contact confirms who will receive the packet",
-        "recovery_evidence": {
-          "token": "FIXTURE-W092-correction-RECOVERY",
-          "scope": "fiction-a",
-          "version": "fixture-v2",
-          "claim": "Fictional replacement evidence token, source version and review note; original evidence type: A duty contact confirms who will receive the packet",
-          "reviewed": true,
-          "fictional": true
+        "pattern": "M44",
+        "queue_before": {
+          "hold_ref": "training-station-r9-hold",
+          "packet_id": "training-station-r9-review-packet",
+          "assignee": null,
+          "hold_state": "active",
+          "release_recorded": false
+        },
+        "assignment_request": {
+          "id": "training-station-r9-assignment-request",
+          "scope": "training-station-r9",
+          "fictional": true,
+          "actor": "shift-lead",
+          "date": "2031-06-06",
+          "minute": 722,
+          "hold_ref": "training-station-r9-hold",
+          "packet_id": "training-station-r9-review-packet",
+          "to_role": "site-lead",
+          "duty_role": "duty-contact",
+          "hold_state": "active"
+        },
+        "duty_roster": {
+          "id": "training-station-r9-duty-roster",
+          "scope": "training-station-r9",
+          "fictional": true,
+          "actor": "site-lead",
+          "date": "2031-06-06",
+          "minute": 722,
+          "designated_contact": "training-station-r9-duty-contact",
+          "available_reviewers": [
+            {
+              "id": "training-station-r9-reviewer-current",
+              "name": "Fictional Reviewer C",
+              "role": "quality-reviewer",
+              "status": "available"
+            },
+            {
+              "id": "training-station-r9-reviewer-prior",
+              "name": "Fictional Reviewer D",
+              "role": "quality-reviewer",
+              "status": "unavailable"
+            }
+          ]
+        },
+        "prior_declined_assignment": {
+          "id": "training-station-r9-prior-assignment",
+          "scope": "training-station-r9",
+          "fictional": true,
+          "actor": "site-lead",
+          "date": "2031-06-06",
+          "minute": 724,
+          "hold_ref": "training-station-r9-hold",
+          "packet_id": "training-station-r9-review-packet",
+          "request_id": "training-station-r9-assignment-request",
+          "roster_id": "training-station-r9-duty-roster",
+          "reviewer_id": "training-station-r9-reviewer-prior",
+          "reviewer_name": "Fictional Reviewer D",
+          "status": "declined",
+          "hold_state": "active",
+          "declined_by": "training-station-r9-reviewer-prior",
+          "decline_ref": "training-station-r9-prior-assignment-fictional-decline"
+        },
+        "current_assignment": {
+          "id": "training-station-r9-assigned-reviewer",
+          "scope": "training-station-r9",
+          "fictional": true,
+          "actor": "site-lead",
+          "date": "2031-06-06",
+          "minute": 735,
+          "hold_ref": "training-station-r9-hold",
+          "packet_id": "training-station-r9-review-packet",
+          "request_id": "training-station-r9-assignment-request",
+          "roster_id": "training-station-r9-duty-roster",
+          "reviewer_id": "training-station-r9-reviewer-current",
+          "reviewer_name": "Fictional Reviewer C",
+          "status": "assigned",
+          "hold_state": "active",
+          "supersedes": "training-station-r9-prior-assignment"
+        },
+        "duty_confirmation": {
+          "id": "training-station-r9-duty-confirmation",
+          "scope": "training-station-r9",
+          "fictional": true,
+          "actor": "duty-contact",
+          "date": "2031-06-06",
+          "minute": 737,
+          "contact_id": "training-station-r9-duty-contact",
+          "assignment_id": "training-station-r9-assigned-reviewer",
+          "hold_ref": "training-station-r9-hold",
+          "packet_id": "training-station-r9-review-packet",
+          "reviewer_id": "training-station-r9-reviewer-current",
+          "reviewer_name": "Fictional Reviewer C",
+          "confirmation": "will-receive",
+          "hold_state": "active"
         }
       },
-      "expected_before_recovery": {
-        "blocked": [
-          "step-06",
-          "step-07"
-        ],
-        "retained": [
+      "expected": {
+        "before_recovery_completed": [
           "step-01",
           "step-02",
           "step-03",
           "step-04",
           "step-05"
-        ]
-      },
-      "expected_after_recovery": {
-        "completed": [
+        ],
+        "before_recovery_blocked": [
+          "step-06",
+          "step-07"
+        ],
+        "after_recovery_completed": [
           "step-01",
           "step-02",
           "step-03",
@@ -436,14 +1433,197 @@
           "step-06",
           "step-07"
         ],
-        "native_effect": false
-      },
-      "expected_negative_cases": [
-        "wrong_scope",
-        "missing_guard_evidence",
-        "missing_recovery",
-        "stale_version"
+        "elapsed_minutes": 40,
+        "hold_state": "active",
+        "release_recorded": false,
+        "held_carton_count": 3,
+        "native_effect": false,
+        "scope_revision_blocked": [],
+        "document_revision_completed": [
+          "step-01",
+          "step-02",
+          "step-03"
+        ]
+      }
+    }
+  ],
+  "handoff_review": {
+    "classification": "fictional_simulation",
+    "scope": "training-station-p9-review",
+    "source_scope": "training-station-p9",
+    "recipient": "training-station-p9-incoming-lead",
+    "candidate": {
+      "cart_ref": "training-station-p9-C17",
+      "hold_ref": "training-station-p9-hold",
+      "hold_status": "active",
+      "review_owner": "Fictional Reviewer A",
+      "review_packet_ref": "training-station-p9-review-packet",
+      "review_ack_ref": "training-station-p9-quality-ack"
+    },
+    "expected_reviewed_projection": {
+      "cart_ref": "training-station-p9-C17",
+      "hold_ref": "training-station-p9-hold",
+      "hold_status": "active",
+      "review_owner": "Fictional Reviewer A",
+      "review_packet_ref": "training-station-p9-review-packet",
+      "review_ack_ref": "training-station-p9-quality-ack"
+    },
+    "expected_before_review": {
+      "completed": [
+        "review-ack"
+      ],
+      "blocked": [
+        "review-visibility"
       ]
+    },
+    "expected_after_review": {
+      "completed": [
+        "review-ack",
+        "review-visibility"
+      ],
+      "blocked": []
+    },
+    "native_effect": false,
+    "public_release_authorized": false,
+    "release_authorized": false
+  },
+  "owner_evidence": [
+    {
+      "capability_id": "orgo.operational-work",
+      "archive": "Orgo_Code_snapshot.zip",
+      "archive_sha256": "19623cc260fb0e310b4ea1f85b1d296794ebd8f575b9abb3ca333fab7bf5dec1",
+      "evidence": [
+        {
+          "locator": "README.md",
+          "sha256": "43b5050baa59d0a1068a43843bfa0e7e5065eded22b2158d142739ab37cc80cc"
+        }
+      ],
+      "availability": "snapshot_reference_only",
+      "adopted_contract": null
+    },
+    {
+      "capability_id": "orgo-worlds.operational-simulation",
+      "archive": "Orgo-Worlds_Code_snapshot.zip",
+      "archive_sha256": "1a8e974c0647c33d77d0e609b7a88d6687cc7adb326eeddf00fe4a2aa6954f67",
+      "evidence": [
+        {
+          "locator": "AGENTS.md",
+          "sha256": "1e42483589a47f7bea7828f4b72dcba71e2fd5789b46def0f0f0eea768ff957d"
+        }
+      ],
+      "availability": "snapshot_reference_only",
+      "adopted_contract": null
+    },
+    {
+      "capability_id": "koa-workflow.role-rehearsal",
+      "archive": "kOA-Workflow_Code_snapshot.zip",
+      "archive_sha256": "3a890166f25207e3c912606d6dd4ca2f99036948073aa6a0e8bebb953ed687eb",
+      "evidence": [
+        {
+          "locator": "docs/roles.md",
+          "sha256": "d9202a2399cee3ee74df639880ccfba90d6239adf88bff2cb89463c8dce5f1d6"
+        }
+      ],
+      "availability": "snapshot_reference_only",
+      "adopted_contract": null
+    },
+    {
+      "capability_id": "kontexte.mission-frames",
+      "archive": "Kontexte_Code_snapshot.zip",
+      "archive_sha256": "c55ee91b4170f4e769d3f9cdffaac5157dbbc9503d5b8868e1a5c220b06f06b8",
+      "evidence": [
+        {
+          "locator": "docs/banque-worlds/INDEX_TRAMES_EXISTANTES.md",
+          "sha256": "71cb9588dabbc226e8e08899d2cd74816e88ddfaa27e11eccc2d430de9966854"
+        },
+        {
+          "locator": "docs/ekole-orgo/03_FRAME_UNIVERSEL_ROLES_ET_MISSIONS.md",
+          "sha256": "e0196cccf2d8c219afe11af1208be8a7ce87c8f1c5514d91b11c5e2a87624da9"
+        }
+      ],
+      "availability": "snapshot_reference_only",
+      "adopted_contract": null
+    },
+    {
+      "capability_id": "kristal-manager.federation-registry",
+      "archive": "Kristal-Manager_Code_snapshot.zip",
+      "archive_sha256": "0f09a1a0a49ab9411551d4d9917ed565fc19facd85249c139d03851ad6baac6d",
+      "evidence": [
+        {
+          "locator": "docs/FEDERATION_CURRENT_R9.md",
+          "sha256": "f3363ff691271fbaf2bfb96756359fe976af46cc439ad2e0ac2753ef04371636"
+        },
+        {
+          "locator": "docs/SEMANTIC_RECONCILIATION_V515.md",
+          "sha256": "c4f9fefb12fce6636f3f010f263f76558d2705f0553ac4dd54082e27ff3117f0"
+        }
+      ],
+      "availability": "snapshot_reference_only",
+      "adopted_contract": null
+    },
+    {
+      "capability_id": "mediatheque.evidence-custody",
+      "archive": "Mediatheque_Code_snapshot.zip",
+      "archive_sha256": "0699a16a3a55023af540f4bfe2b8f0638ffc9380e6844777b1079485cae1fc1d",
+      "evidence": [
+        {
+          "locator": "README.md",
+          "sha256": "985c98fae169eb68d6788958501435ade478cebb2b2645298bd79c8fc72a8990"
+        }
+      ],
+      "availability": "snapshot_reference_only",
+      "adopted_contract": null
+    }
+  ],
+  "role_source_evidence": [
+    {
+      "workflow_ref": "workflow:W092",
+      "locator": "data/roles/W092.json",
+      "sha256": "e494265982ee55ec6ac63bf1ffaa17c8ae425620dd2cc5dbe18913825e58d806",
+      "source_role": "Food processing worker",
+      "source_title": "The wrong run on the carton"
+    },
+    {
+      "workflow_ref": "workflow:W062",
+      "locator": "data/roles/W062.json",
+      "sha256": "cbefa3116bfe815185b534a973ffe04d19b18389c475ed8038206e29c79690ee",
+      "source_role": "Construction foreperson",
+      "source_title": "Who has the noon shift?"
+    },
+    {
+      "workflow_ref": "workflow:W097",
+      "locator": "data/roles/W097.json",
+      "sha256": "656b88c04b6b85d3f4d62eec3e2daf3736a847b7c39b916a78dc77155a9ae768",
+      "source_role": "Records officer",
+      "source_title": "Two files called final"
+    },
+    {
+      "workflow_ref": "workflow:W076",
+      "locator": "data/roles/W076.json",
+      "sha256": "dbc2e942fa0fdab4b8ff7f1ffde82dc36ad4f5ae848e9f086662a0bbec08b92f",
+      "source_role": "Shipping and receiving clerk",
+      "source_title": "The blank line on packing slip B24"
+    },
+    {
+      "workflow_ref": "workflow:W080",
+      "locator": "data/roles/W080.json",
+      "sha256": "48af67a2d9262a8fd317d59fcc448f51dc6d0e5e2ba10dd560d683e440b1a978",
+      "source_role": "Quality inspector",
+      "source_title": "One scratch on table 17"
+    },
+    {
+      "workflow_ref": "workflow:W069",
+      "locator": "data/roles/W069.json",
+      "sha256": "e14605a837040c4f8cdeb14ee6292d63cbe8cc79c18070614df3f242a2a6e7cc",
+      "source_role": "Building superintendent",
+      "source_title": "The elevator notice and the library booking"
+    },
+    {
+      "workflow_ref": "workflow:W079",
+      "locator": "data/roles/W079.json",
+      "sha256": "dcde001fb7d3c72c63673a2ab462bd2c9229aedb7257b73a399f1bae55ce005d",
+      "source_role": "Production machine operator",
+      "source_title": "A missing accent on the first label"
     }
   ]
 }

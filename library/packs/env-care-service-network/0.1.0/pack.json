@@ -13,31 +13,38 @@
     "workflow:W026",
     "workflow:W007",
     "workflow:W022",
+    "pattern:M04",
+    "pattern:M29",
+    "pattern:M10",
+    "pattern:M37",
+    "pattern:M42",
+    "pattern:M32",
     "workflow:W021",
     "workflow:W025",
     "workflow:W023",
+    "pattern:M40",
+    "pattern:M30",
+    "pattern:M27",
+    "pattern:M59",
     "workflow:W030",
     "workflow:W028",
     "workflow:W024",
+    "pattern:M26",
+    "pattern:M07",
+    "pattern:M24",
+    "pattern:M33",
     "workflow:W003",
     "workflow:W029",
     "workflow:W027",
-    "pattern:M03",
-    "pattern:M22",
     "pattern:M38",
-    "pattern:M33",
-    "pattern:M26",
-    "pattern:M42",
-    "pattern:M39",
-    "pattern:M14",
-    "pattern:M58"
+    "pattern:M25"
   ],
   "source_records": [],
   "models": [
     {
       "id": "access-and-reception",
       "title": "Access and reception",
-      "summary": "Independent work boundary for appointment access. Review a fictional scoped change; private source content stays with its owner. Old slot and unaccepted handoff held; no clinical action.",
+      "summary": "Reception owns scheduling metadata, not referral contents. Participant confirms slot, consent and channel; referring office retains follow-up responsibility.",
       "facets": {
         "spheres": [
           "professional",
@@ -87,23 +94,30 @@
         "workflow:W026",
         "workflow:W007",
         "workflow:W022",
-        "pattern:M03",
-        "pattern:M22",
-        "pattern:M38",
-        "pattern:M33",
-        "pattern:M26",
+        "pattern:M04",
+        "pattern:M29",
+        "pattern:M10",
+        "pattern:M37",
         "pattern:M42",
-        "pattern:M39",
-        "pattern:M14",
-        "pattern:M58"
+        "pattern:M32"
       ],
       "dossiers": [
         {
           "id": "work-record",
-          "title": "Appointment access",
+          "title": "Booking revision",
           "classification": "fictional",
-          "scope": "care-demo-a/access-and-reception",
-          "question": "What does the revision change in the appointment access, who may accept its scoped outcome, and what remains private?",
+          "scope": "care-demo-a/access-and-reception; reception only",
+          "question": "Which exact booking and site were matched, and which slot and field list did the participant confirm?",
+          "source_refs": [],
+          "freshness": "not_applicable",
+          "review_on": null
+        },
+        {
+          "id": "callback-review",
+          "title": "Administrative callback",
+          "classification": "fictional",
+          "scope": "care-demo-a/access-and-reception; referring office only",
+          "question": "Who remains accountable if the receiving desk does not acknowledge the referral?",
           "source_refs": [],
           "freshness": "not_applicable",
           "review_on": null
@@ -112,84 +126,83 @@
       "scenarios": [
         {
           "id": "revision-rehearsal",
-          "title": "Review and revise appointment access",
+          "title": "Reschedule the intended fictional booking",
           "classification": "fictional_simulation",
-          "trigger": "Fictional revision notification: visit moves from slot A to B; referral requires explicit consent and handoff acceptance.",
-          "outcome": "One candidate receipt for appointment access revision r2 is accepted within care-demo-a/access-and-reception after review or remains explicitly held. Revision r1 is historical; no native effect.",
+          "trigger": "Reschedule the intended fictional booking. BOOK-A moves from Slot A to Slot B; BOOK-B is unrelated.",
+          "outcome": "One BOOK-A/r2 scheduling proposal and participant readback; BOOK-B unchanged; no actual booking.",
           "steps": [
             {
-              "id": "scope-record",
+              "id": "match",
               "role": "w026",
-              "pattern_ref": "pattern:M03",
+              "pattern_ref": "pattern:M04",
               "needs": [],
-              "action": "Specify the appointment access for care-demo-a, baseline revision r1, audience and accepting role. Require local owner mandate check.",
-              "proof": "access-and-reception/scope-r1: artifact=appointment access, owner-role=w026, audience=care-demo-a, revision=r1",
+              "action": "Match exact BOOK-A/r1 and site DEMO-A; do not select by name or expose BOOK-B.",
+              "proof": "Exact match or hold.",
               "scope": "care-demo-a/access-and-reception"
             },
             {
-              "id": "review-source",
-              "role": "w007",
-              "pattern_ref": "pattern:M38",
-              "needs": [
-                "scope-record"
-              ],
-              "action": "Compare candidate revision r2 (visit moves from slot A to B; referral requires explicit consent and handoff acceptance) with the r1 scope and source identity; preserve unresolved uncertainties.",
-              "proof": "access-and-reception/source-check-r2: scope match or hold; source version r2; reviewer=w007",
-              "scope": "care-demo-a/access-and-reception"
-            },
-            {
-              "id": "record-impact",
-              "role": "w026",
-              "pattern_ref": "pattern:M22",
-              "needs": [
-                "scope-record"
-              ],
-              "action": "Record what changes in appointment access and which other records it affects. Restrict patient contact and household note to the local record owner.",
-              "proof": "access-and-reception/impact-r2: change, dependency impact, r1 history, restricted fields excluded from transfer",
-              "scope": "care-demo-a/access-and-reception"
-            },
-            {
-              "id": "input-w022",
+              "id": "callback",
               "role": "w022",
-              "pattern_ref": "pattern:M22",
+              "pattern_ref": "pattern:M29",
               "needs": [
-                "scope-record"
+                "match"
               ],
-              "action": "Contribute an independent family physician-perspective note on the appointment access; no role grants inferred.",
-              "proof": "access-and-reception/input-w022-r2: attributed scoped contribution or not-applicable response",
+              "action": "Independently propose the referring office callback owner and fallback; no referral reason leaves its source.",
+              "proof": "REF-A follow-up proposal.",
               "scope": "care-demo-a/access-and-reception"
             },
             {
-              "id": "review-decision",
-              "role": "w007",
-              "pattern_ref": "pattern:M33",
-              "needs": [
-                "review-source",
-                "record-impact",
-                "input-w022"
-              ],
-              "action": "Review the combined appointment access evidence. If uncertainty persists, record the hold: old slot and unaccepted handoff held; no clinical action. Do not silently authorize.",
-              "proof": "access-and-reception/review-r2: candidate accepted for scoped planning or held; reviewer role and reason",
-              "scope": "care-demo-a/access-and-reception"
-            },
-            {
-              "id": "accept-receipt",
+              "id": "slot",
               "role": "w026",
-              "pattern_ref": "pattern:M26",
+              "pattern_ref": "pattern:M10",
               "needs": [
-                "review-decision"
+                "match"
               ],
-              "action": "If locally accepted, acknowledge exact appointment access revision r2. Proposed handoff excludes patient contact and household note. Otherwise leave pending until correction and explicit acceptance.",
-              "proof": "access-and-reception/receipt-r2: simulation scope, revision, review and status; not native approval",
+              "action": "Hold Slot B in fictional DEMO-A while preserving r1 pending decision.",
+              "proof": "Provisional slot B/site.",
+              "scope": "care-demo-a/access-and-reception"
+            },
+            {
+              "id": "consent",
+              "role": "w007",
+              "pattern_ref": "pattern:M37",
+              "needs": [
+                "callback",
+                "slot"
+              ],
+              "action": "Participant reads back slot and chooses private channel; separately approves recipient team-desk and only booking_ref, revision, slot at r2.",
+              "proof": "C-A-r2 scoped fields; no voicemail; no blanket sharing.",
+              "scope": "care-demo-a/access-and-reception"
+            },
+            {
+              "id": "correct",
+              "role": "w026",
+              "pattern_ref": "pattern:M42",
+              "needs": [
+                "consent"
+              ],
+              "action": "Prepare BOOK-A/r2 superseding r1, compare BOOK-B unchanged.",
+              "proof": "Candidate r2/B and preserved history.",
+              "scope": "care-demo-a/access-and-reception"
+            },
+            {
+              "id": "receipt",
+              "role": "w026",
+              "pattern_ref": "pattern:M32",
+              "needs": [
+                "correct"
+              ],
+              "action": "Check participant readback and owner scope; issue simulated scheduling proposal, not downstream acceptance.",
+              "proof": "BOOK-A/r2/B; no native receipt.",
               "scope": "care-demo-a/access-and-reception"
             }
           ],
           "interruption": {
-            "before": "review-decision",
-            "owner": "w007",
-            "condition": "old slot and unaccepted handoff held; no clinical action",
-            "recovery": "Hold appointment access in the affected scope; request the owner check, correct with a successor version if needed, and require new review and acceptance. Other scopes remain unchanged.",
-            "proof": "access-and-reception/exception: scope, prior/revised version, discrepancy, correction evidence and review status"
+            "before": "slot",
+            "owner": "w026",
+            "condition": "Wrong site or ambiguous booking identity.",
+            "recovery": "Hold locally, discard wrong offer, verify identity/site, get fresh consent if changed.",
+            "proof": "Corrected match or explicit hold; adjacent booking unchanged."
           }
         }
       ]
@@ -197,7 +210,7 @@
     {
       "id": "team-handoff",
       "title": "Team handoff",
-      "summary": "Independent work boundary for accepted handoff. Review a fictional scoped change; private source content stays with its owner. Old slot and unaccepted handoff held; no clinical action.",
+      "summary": "Outgoing and receiving desks hold distinct administrative responsibilities; source versions and time meanings remain owner-local. No clinical decision.",
       "facets": {
         "spheres": [
           "professional",
@@ -238,6 +251,13 @@
           "workflow_refs": [
             "workflow:W023"
           ]
+        },
+        {
+          "id": "w022",
+          "title": "Family physician",
+          "workflow_refs": [
+            "workflow:W022"
+          ]
         }
       ],
       "source_refs": [
@@ -247,23 +267,31 @@
         "workflow:W021",
         "workflow:W025",
         "workflow:W023",
-        "pattern:M03",
-        "pattern:M22",
-        "pattern:M38",
-        "pattern:M33",
-        "pattern:M26",
+        "workflow:W022",
+        "pattern:M40",
+        "pattern:M30",
         "pattern:M42",
-        "pattern:M39",
-        "pattern:M14",
-        "pattern:M58"
+        "pattern:M04",
+        "pattern:M27",
+        "pattern:M59"
       ],
       "dossiers": [
         {
           "id": "work-record",
-          "title": "Accepted handoff",
+          "title": "Incoming handoff",
           "classification": "fictional",
-          "scope": "care-demo-a/team-handoff",
-          "question": "What does the revision change in the accepted handoff, who may accept its scoped outcome, and what remains private?",
+          "scope": "care-demo-a/team-handoff; assigned desks only",
+          "question": "Which source revision, recipient mandate and remaining task were acknowledged?",
+          "source_refs": [],
+          "freshness": "not_applicable",
+          "review_on": null
+        },
+        {
+          "id": "exception-review",
+          "title": "Correction and refusal",
+          "classification": "fictional",
+          "scope": "care-demo-a/team-handoff; local reviewer only",
+          "question": "Was stale evidence, ambiguity or refusal recorded, and what successor clears the hold?",
           "source_refs": [],
           "freshness": "not_applicable",
           "review_on": null
@@ -272,84 +300,83 @@
       "scenarios": [
         {
           "id": "revision-rehearsal",
-          "title": "Review and revise accepted handoff",
+          "title": "Accept the corrected administrative handoff",
           "classification": "fictional_simulation",
-          "trigger": "Fictional revision notification: visit moves from slot A to B; referral requires explicit consent and handoff acceptance.",
-          "outcome": "One candidate receipt for accepted handoff revision r2 is accepted within care-demo-a/team-handoff after review or remains explicitly held. Revision r1 is historical; no native effect.",
+          "trigger": "Accept the corrected administrative handoff. An old bookmark and competing time labels remain.",
+          "outcome": "Exactly one designated receiving desk acceptance of r2; outgoing owner remains accountable until acceptance. Roster unaffected by hold.",
           "steps": [
             {
-              "id": "scope-record",
+              "id": "flag",
               "role": "w021",
-              "pattern_ref": "pattern:M03",
+              "pattern_ref": "pattern:M40",
               "needs": [],
-              "action": "Specify the accepted handoff for care-demo-a, baseline revision r1, audience and accepting role. Require local owner mandate check.",
-              "proof": "team-handoff/scope-r1: artifact=accepted handoff, owner-role=w021, audience=care-demo-a, revision=r1",
+              "action": "Flag old r1 marker and distinguish scheduling time from receipt time.",
+              "proof": "Two labelled timestamps; stale marker held.",
               "scope": "care-demo-a/team-handoff"
             },
             {
-              "id": "review-source",
+              "id": "roster",
               "role": "w025",
-              "pattern_ref": "pattern:M38",
+              "pattern_ref": "pattern:M30",
               "needs": [
-                "scope-record"
+                "flag"
               ],
-              "action": "Compare candidate revision r2 (visit moves from slot A to B; referral requires explicit consent and handoff acceptance) with the r1 scope and source identity; preserve unresolved uncertainties.",
-              "proof": "team-handoff/source-check-r2: scope match or hold; source version r2; reviewer=w025",
+              "action": "Independently check fictional room and return window; no actual reservation.",
+              "proof": "Room/return proposal for slot B.",
               "scope": "care-demo-a/team-handoff"
             },
             {
-              "id": "record-impact",
-              "role": "w021",
-              "pattern_ref": "pattern:M22",
-              "needs": [
-                "scope-record"
-              ],
-              "action": "Record what changes in accepted handoff and which other records it affects. Restrict patient contact and household note to the local record owner.",
-              "proof": "team-handoff/impact-r2: change, dependency impact, r1 history, restricted fields excluded from transfer",
-              "scope": "care-demo-a/team-handoff"
-            },
-            {
-              "id": "input-w023",
+              "id": "amend",
               "role": "w023",
-              "pattern_ref": "pattern:M22",
+              "pattern_ref": "pattern:M42",
               "needs": [
-                "scope-record"
+                "flag"
               ],
-              "action": "Contribute an independent specialist physician-perspective note on the accepted handoff; no role grants inferred.",
-              "proof": "team-handoff/input-w023-r2: attributed scoped contribution or not-applicable response",
+              "action": "Correct administrative cover recipient and preserve r1; no substantive report read or alteration.",
+              "proof": "Routing cover r2 supersedes r1.",
               "scope": "care-demo-a/team-handoff"
             },
             {
-              "id": "review-decision",
-              "role": "w025",
-              "pattern_ref": "pattern:M33",
+              "id": "verify",
+              "role": "w022",
+              "pattern_ref": "pattern:M04",
               "needs": [
-                "review-source",
-                "record-impact",
-                "input-w023"
+                "amend"
               ],
-              "action": "Review the combined accepted handoff evidence. If uncertainty persists, record the hold: old slot and unaccepted handoff held; no clinical action. Do not silently authorize.",
-              "proof": "team-handoff/review-r2: candidate accepted for scoped planning or held; reviewer role and reason",
+              "action": "Match REF-A and BOOK-A/r2, named receiver and callback owner.",
+              "proof": "Exact source and owner match.",
               "scope": "care-demo-a/team-handoff"
             },
             {
-              "id": "accept-receipt",
+              "id": "accept",
               "role": "w021",
-              "pattern_ref": "pattern:M26",
+              "pattern_ref": "pattern:M27",
               "needs": [
-                "review-decision"
+                "roster",
+                "verify"
               ],
-              "action": "If locally accepted, acknowledge exact accepted handoff revision r2. Proposed handoff excludes patient contact and household note. Otherwise leave pending until correction and explicit acceptance.",
-              "proof": "team-handoff/receipt-r2: simulation scope, revision, review and status; not native approval",
+              "action": "Incoming desk instance separately checks consent, local permission, exact r2 and open task before accepting.",
+              "proof": "H-A/r2 accepted by named receiver, or hold.",
+              "scope": "care-demo-a/team-handoff"
+            },
+            {
+              "id": "close",
+              "role": "w025",
+              "pattern_ref": "pattern:M59",
+              "needs": [
+                "accept"
+              ],
+              "action": "Mark rehearsal checkpoint complete only after acceptance; not service delivery.",
+              "proof": "One handoff acceptance; no real effects.",
               "scope": "care-demo-a/team-handoff"
             }
           ],
           "interruption": {
-            "before": "review-decision",
-            "owner": "w025",
-            "condition": "old slot and unaccepted handoff held; no clinical action",
-            "recovery": "Hold accepted handoff in the affected scope; request the owner check, correct with a successor version if needed, and require new review and acceptance. Other scopes remain unchanged.",
-            "proof": "team-handoff/exception: scope, prior/revised version, discrepancy, correction evidence and review status"
+            "before": "accept",
+            "owner": "w021",
+            "condition": "Receiver opens stale r1 or refuses.",
+            "recovery": "Hold handoff and keep outgoing responsibility; verify r2 and named receiver; reoffer only after review.",
+            "proof": "Exact current acceptance or explicit hold; unrelated roster remains."
           }
         }
       ]
@@ -357,7 +384,7 @@
     {
       "id": "accessibility-and-interpreter",
       "title": "Accessibility and interpreter",
-      "summary": "Independent work boundary for interpretation scope. Review a fictional scoped change; private source content stays with its owner. Old slot and unaccepted handoff held; no clinical action.",
+      "summary": "Participant chooses accessible communication format; interpreter derives logistical message from exact authorized source and independent review. No clinical interpretation.",
       "facets": {
         "spheres": [
           "professional",
@@ -398,6 +425,13 @@
           "workflow_refs": [
             "workflow:W024"
           ]
+        },
+        {
+          "id": "w007",
+          "title": "Patient",
+          "workflow_refs": [
+            "workflow:W007"
+          ]
         }
       ],
       "source_refs": [
@@ -407,23 +441,21 @@
         "workflow:W030",
         "workflow:W028",
         "workflow:W024",
-        "pattern:M03",
-        "pattern:M22",
-        "pattern:M38",
-        "pattern:M33",
+        "workflow:W007",
+        "pattern:M40",
+        "pattern:M37",
         "pattern:M26",
-        "pattern:M42",
-        "pattern:M39",
-        "pattern:M14",
-        "pattern:M58"
+        "pattern:M07",
+        "pattern:M24",
+        "pattern:M33"
       ],
       "dossiers": [
         {
           "id": "work-record",
-          "title": "Interpretation scope",
+          "title": "Accessible logistics message",
           "classification": "fictional",
-          "scope": "care-demo-a/accessibility-and-interpreter",
-          "question": "What does the revision change in the interpretation scope, who may accept its scoped outcome, and what remains private?",
+          "scope": "care-demo-a/accessibility-and-interpreter; assigned interpreter and participant",
+          "question": "Which format, source revision, logistical fields and independent review match the participant readback?",
           "source_refs": [],
           "freshness": "not_applicable",
           "review_on": null
@@ -432,84 +464,94 @@
       "scenarios": [
         {
           "id": "revision-rehearsal",
-          "title": "Review and revise interpretation scope",
+          "title": "Correct stale logistical directions",
           "classification": "fictional_simulation",
-          "trigger": "Fictional revision notification: visit moves from slot A to B; referral requires explicit consent and handoff acceptance.",
-          "outcome": "One candidate receipt for interpretation scope revision r2 is accepted within care-demo-a/accessibility-and-interpreter after review or remains explicitly held. Revision r1 is historical; no native effect.",
+          "trigger": "Correct stale logistical directions. Current print is Slot B / ROOM-B while saved draft is A / ROOM-A.",
+          "outcome": "One reviewed r2 message and matching participant readback, with stale copy unavailable.",
           "steps": [
             {
-              "id": "scope-record",
+              "id": "flag",
               "role": "w030",
-              "pattern_ref": "pattern:M03",
+              "pattern_ref": "pattern:M40",
               "needs": [],
-              "action": "Specify the interpretation scope for care-demo-a, baseline revision r1, audience and accepting role. Require local owner mandate check.",
-              "proof": "accessibility-and-interpreter/scope-r1: artifact=interpretation scope, owner-role=w030, audience=care-demo-a, revision=r1",
+              "action": "Flag and hold obsolete logistical draft.",
+              "proof": "r1 held.",
               "scope": "care-demo-a/accessibility-and-interpreter"
             },
             {
-              "id": "review-source",
-              "role": "w028",
-              "pattern_ref": "pattern:M38",
+              "id": "format",
+              "role": "w007",
+              "pattern_ref": "pattern:M37",
               "needs": [
-                "scope-record"
+                "flag"
               ],
-              "action": "Compare candidate revision r2 (visit moves from slot A to B; referral requires explicit consent and handoff acceptance) with the r1 scope and source identity; preserve unresolved uncertainties.",
-              "proof": "accessibility-and-interpreter/source-check-r2: scope match or hold; source version r2; reviewer=w028",
+              "action": "Choose fictional accessible text format; consent only to slot and room for named interpreter.",
+              "proof": "C-L-r2, en-text-demo.",
               "scope": "care-demo-a/accessibility-and-interpreter"
             },
             {
-              "id": "record-impact",
-              "role": "w030",
-              "pattern_ref": "pattern:M22",
-              "needs": [
-                "scope-record"
-              ],
-              "action": "Record what changes in interpretation scope and which other records it affects. Restrict patient contact and household note to the local record owner.",
-              "proof": "accessibility-and-interpreter/impact-r2: change, dependency impact, r1 history, restricted fields excluded from transfer",
-              "scope": "care-demo-a/accessibility-and-interpreter"
-            },
-            {
-              "id": "input-w024",
+              "id": "route",
               "role": "w024",
-              "pattern_ref": "pattern:M22",
-              "needs": [
-                "scope-record"
-              ],
-              "action": "Contribute an independent orderly-perspective note on the interpretation scope; no role grants inferred.",
-              "proof": "accessibility-and-interpreter/input-w024-r2: attributed scoped contribution or not-applicable response",
-              "scope": "care-demo-a/accessibility-and-interpreter"
-            },
-            {
-              "id": "review-decision",
-              "role": "w028",
-              "pattern_ref": "pattern:M33",
-              "needs": [
-                "review-source",
-                "record-impact",
-                "input-w024"
-              ],
-              "action": "Review the combined interpretation scope evidence. If uncertainty persists, record the hold: old slot and unaccepted handoff held; no clinical action. Do not silently authorize.",
-              "proof": "accessibility-and-interpreter/review-r2: candidate accepted for scoped planning or held; reviewer role and reason",
-              "scope": "care-demo-a/accessibility-and-interpreter"
-            },
-            {
-              "id": "accept-receipt",
-              "role": "w030",
               "pattern_ref": "pattern:M26",
               "needs": [
-                "review-decision"
+                "flag"
               ],
-              "action": "If locally accepted, acknowledge exact interpretation scope revision r2. Proposed handoff excludes patient contact and household note. Otherwise leave pending until correction and explicit acceptance.",
-              "proof": "accessibility-and-interpreter/receipt-r2: simulation scope, revision, review and status; not native approval",
+              "action": "Obtain desk acknowledgement of ROOM-B and slot B without any actual escort.",
+              "proof": "Owner-local room reference r2.",
+              "scope": "care-demo-a/accessibility-and-interpreter"
+            },
+            {
+              "id": "scope",
+              "role": "w028",
+              "pattern_ref": "pattern:M07",
+              "needs": [
+                "format"
+              ],
+              "action": "Check participant consent scope against requested fields and recipient.",
+              "proof": "Minimal confirmed field set.",
+              "scope": "care-demo-a/accessibility-and-interpreter"
+            },
+            {
+              "id": "adapt",
+              "role": "w030",
+              "pattern_ref": "pattern:M24",
+              "needs": [
+                "scope",
+                "route"
+              ],
+              "action": "Prepare text draft from exact r2; version derived message separately.",
+              "proof": "Slot B / ROOM-B.",
+              "scope": "care-demo-a/accessibility-and-interpreter"
+            },
+            {
+              "id": "review",
+              "role": "w030",
+              "pattern_ref": "pattern:M33",
+              "needs": [
+                "adapt"
+              ],
+              "action": "A separately nominated language-reviewer instance checks exact source and message match.",
+              "proof": "Independent review R-L-r2.",
+              "scope": "care-demo-a/accessibility-and-interpreter"
+            },
+            {
+              "id": "readback",
+              "role": "w007",
+              "pattern_ref": "pattern:M37",
+              "needs": [
+                "review"
+              ],
+              "action": "Read back time and room from reviewed text; old copy unusable.",
+              "proof": "Matching readback, no clinical content.",
               "scope": "care-demo-a/accessibility-and-interpreter"
             }
           ],
           "interruption": {
-            "before": "review-decision",
-            "owner": "w028",
-            "condition": "old slot and unaccepted handoff held; no clinical action",
-            "recovery": "Hold interpretation scope in the affected scope; request the owner check, correct with a successor version if needed, and require new review and acceptance. Other scopes remain unchanged.",
-            "proof": "accessibility-and-interpreter/exception: scope, prior/revised version, discrepancy, correction evidence and review status"
+            "before": "readback",
+            "owner": "w030",
+            "condition": "Cache uses r1 or reviewer saw different source.",
+            "recovery": "Suppress old copy; rebuild from r2 and obtain exact independent review/readback; withdrawal returns unavailable.",
+            "proof": "Verified current copy or hold."
           }
         }
       ]
@@ -517,7 +559,7 @@
     {
       "id": "community-support",
       "title": "Community support",
-      "summary": "Independent work boundary for community support record. Review a fictional scoped change; private source content stays with its owner. Old slot and unaccepted handoff held; no clinical action.",
+      "summary": "Community liaison proposes nonclinical support visits; host/participant consent, caregiver availability, assigned worker acceptance and pharmacist notification metadata are separate. External providers require future authorized references.",
       "facets": {
         "spheres": [
           "professional",
@@ -558,6 +600,20 @@
           "workflow_refs": [
             "workflow:W027"
           ]
+        },
+        {
+          "id": "w007",
+          "title": "Patient",
+          "workflow_refs": [
+            "workflow:W007"
+          ]
+        },
+        {
+          "id": "w028",
+          "title": "Social worker",
+          "workflow_refs": [
+            "workflow:W028"
+          ]
         }
       ],
       "source_refs": [
@@ -567,33 +623,22 @@
         "workflow:W003",
         "workflow:W029",
         "workflow:W027",
-        "pattern:M03",
-        "pattern:M22",
+        "workflow:W007",
+        "workflow:W028",
+        "pattern:M40",
+        "pattern:M07",
         "pattern:M38",
-        "pattern:M33",
-        "pattern:M26",
-        "pattern:M42",
-        "pattern:M39",
-        "pattern:M14",
-        "pattern:M58"
+        "pattern:M37",
+        "pattern:M25",
+        "pattern:M59"
       ],
       "dossiers": [
         {
           "id": "work-record",
-          "title": "Community support record",
+          "title": "Replacement visit decision and exception",
           "classification": "fictional",
-          "scope": "care-demo-a/community-support",
-          "question": "What does the revision change in the community support record, who may accept its scoped outcome, and what remains private?",
-          "source_refs": [],
-          "freshness": "not_applicable",
-          "review_on": null
-        },
-        {
-          "id": "exception-review",
-          "title": "Community support: correction and exception record",
-          "classification": "fictional",
-          "scope": "care-demo-a/community-support",
-          "question": "What evidence permits recovery from this hold: old slot and unaccepted handoff held; no clinical action? Which prior version stays historical?",
+          "scope": "care-demo-a/community-support; liaison and assigned worker only",
+          "question": "Which historical missed visit, replacement scope and recipient are confirmed, and why is acceptance not completion?",
           "source_refs": [],
           "freshness": "not_applicable",
           "review_on": null
@@ -602,84 +647,94 @@
       "scenarios": [
         {
           "id": "revision-rehearsal",
-          "title": "Review and revise community support record",
+          "title": "Replace a missed support visit",
           "classification": "fictional_simulation",
-          "trigger": "Fictional revision notification: visit moves from slot A to B; referral requires explicit consent and handoff acceptance.",
-          "outcome": "One candidate receipt for community support record revision r2 is accepted within care-demo-a/community-support after review or remains explicitly held. Revision r1 is historical; no native effect.",
+          "trigger": "Replace a missed support visit. VIS-A/r1 was missed; slot B proposed, duplicate reminder isolated.",
+          "outcome": "One accepted replacement proposal, r1 remains missed, unrelated reminder unchanged; no service-completion claim.",
           "steps": [
             {
-              "id": "scope-record",
-              "role": "w003",
-              "pattern_ref": "pattern:M03",
+              "id": "missed",
+              "role": "w029",
+              "pattern_ref": "pattern:M40",
               "needs": [],
-              "action": "Specify the community support record for care-demo-a, baseline revision r1, audience and accepting role. Require local owner mandate check.",
-              "proof": "community-support/scope-r1: artifact=community support record, owner-role=w003, audience=care-demo-a, revision=r1",
+              "action": "Record missed r1 without rewriting it as performed.",
+              "proof": "Historical missed VIS-A/r1.",
               "scope": "care-demo-a/community-support"
             },
             {
-              "id": "review-source",
-              "role": "w029",
+              "id": "availability",
+              "role": "w003",
+              "pattern_ref": "pattern:M07",
+              "needs": [
+                "missed"
+              ],
+              "action": "Ask host about permitted visitor/time; caregiver proposes availability, not consent for participant.",
+              "proof": "Host availability proposal.",
+              "scope": "care-demo-a/community-support"
+            },
+            {
+              "id": "reminder",
+              "role": "w027",
               "pattern_ref": "pattern:M38",
               "needs": [
-                "scope-record"
+                "missed"
               ],
-              "action": "Compare candidate revision r2 (visit moves from slot A to B; referral requires explicit consent and handoff acceptance) with the r1 scope and source identity; preserve unresolved uncertainties.",
-              "proof": "community-support/source-check-r2: scope match or hold; source version r2; reviewer=w029",
+              "action": "Independently check reminder event/version only; no product or medication information.",
+              "proof": "Old reminder isolated.",
               "scope": "care-demo-a/community-support"
             },
             {
-              "id": "record-impact",
-              "role": "w003",
-              "pattern_ref": "pattern:M22",
+              "id": "consent",
+              "role": "w007",
+              "pattern_ref": "pattern:M37",
               "needs": [
-                "scope-record"
+                "availability"
               ],
-              "action": "Record what changes in community support record and which other records it affects. Restrict patient contact and household note to the local record owner.",
-              "proof": "community-support/impact-r2: change, dependency impact, r1 history, restricted fields excluded from transfer",
+              "action": "Confirm slot B, named support-desk and allowed visit_ref,revision,slot. No household detail.",
+              "proof": "C-S-r2 scoped consent.",
               "scope": "care-demo-a/community-support"
             },
             {
-              "id": "input-w027",
-              "role": "w027",
-              "pattern_ref": "pattern:M22",
+              "id": "offer",
+              "role": "w028",
+              "pattern_ref": "pattern:M25",
               "needs": [
-                "scope-record"
+                "consent"
               ],
-              "action": "Contribute an independent pharmacist-perspective note on the community support record; no role grants inferred.",
-              "proof": "community-support/input-w027-r2: attributed scoped contribution or not-applicable response",
+              "action": "Offer exact r2 minimal liaison reference; no external assignment.",
+              "proof": "VIS-A/r2 offer.",
               "scope": "care-demo-a/community-support"
             },
             {
-              "id": "review-decision",
+              "id": "accept",
               "role": "w029",
-              "pattern_ref": "pattern:M33",
+              "pattern_ref": "pattern:M25",
               "needs": [
-                "review-source",
-                "record-impact",
-                "input-w027"
+                "offer"
               ],
-              "action": "Review the combined community support record evidence. If uncertainty persists, record the hold: old slot and unaccepted handoff held; no clinical action. Do not silently authorize.",
-              "proof": "community-support/review-r2: candidate accepted for scoped planning or held; reviewer role and reason",
+              "action": "Designated receiving-worker instance checks consent, local policy and exact r2, then acknowledges explicitly.",
+              "proof": "S-A/r2 acknowledgement, or hold.",
               "scope": "care-demo-a/community-support"
             },
             {
-              "id": "accept-receipt",
-              "role": "w003",
-              "pattern_ref": "pattern:M26",
+              "id": "followup",
+              "role": "w029",
+              "pattern_ref": "pattern:M59",
               "needs": [
-                "review-decision"
+                "accept",
+                "reminder"
               ],
-              "action": "If locally accepted, acknowledge exact community support record revision r2. Proposed handoff excludes patient contact and household note. Otherwise leave pending until correction and explicit acceptance.",
-              "proof": "community-support/receipt-r2: simulation scope, revision, review and status; not native approval",
+              "action": "Record accepted not performed; retain missed r1 and isolated reminder.",
+              "proof": "One acceptance; no actual delivery.",
               "scope": "care-demo-a/community-support"
             }
           ],
           "interruption": {
-            "before": "review-decision",
+            "before": "accept",
             "owner": "w029",
-            "condition": "old slot and unaccepted handoff held; no clinical action",
-            "recovery": "Hold community support record in the affected scope; request the owner check, correct with a successor version if needed, and require new review and acceptance. Other scopes remain unchanged.",
-            "proof": "community-support/exception: scope, prior/revised version, discrepancy, correction evidence and review status"
+            "condition": "Consent withdrawn, receiver changed or old roster remains.",
+            "recovery": "Hold; suppress denied metadata; request fresh owner-authorized consent and assignment before new acceptance.",
+            "proof": "Fresh r3 evidence or unresolved hold."
           }
         }
       ]
@@ -689,7 +744,7 @@
     {
       "id": "lean-starter",
       "title": "Lean starter — entry and review",
-      "summary": "Fictional local work composition; roles, owners and scope remain distinct; no access granted.",
+      "summary": "Small fictional practice: reception and handoff only; external accessibility or support requires separate authorized publication reference.",
       "worlds": [
         {
           "key": "access-and-reception",
@@ -705,7 +760,7 @@
         {
           "from": "team-handoff",
           "to": "access-and-reception",
-          "type": "references",
+          "type": "depends_on",
           "purpose": "Team handoff refers to a proposed version-pinned Access and reception output after separate owner review; not a read grant."
         }
       ],
@@ -718,7 +773,7 @@
     {
       "id": "full-environment",
       "title": "Full multi-role environment",
-      "summary": "Fictional local work composition; roles, owners and scope remain distinct; no access granted.",
+      "summary": "One fictional institution with four work boundaries. Community liaison is internal; external providers and membership remain independent.",
       "worlds": [
         {
           "key": "access-and-reception",
@@ -742,7 +797,7 @@
         {
           "from": "team-handoff",
           "to": "access-and-reception",
-          "type": "references",
+          "type": "depends_on",
           "purpose": "Team handoff refers to a proposed version-pinned Access and reception output after separate owner review; not a read grant."
         },
         {
@@ -756,6 +811,12 @@
           "to": "accessibility-and-interpreter",
           "type": "references",
           "purpose": "Community support refers to a proposed version-pinned Accessibility and interpreter output after separate owner review; not a read grant."
+        },
+        {
+          "from": "community-support",
+          "to": "access-and-reception",
+          "type": "coordinates",
+          "purpose": "Candidate coordination of timing only; no inferred data access."
         }
       ],
       "parameters": [

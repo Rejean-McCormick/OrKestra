@@ -1,31 +1,50 @@
-# R013 Review
+# R013 revised candidate review
 
-Status: candidate design only; locally generated and source-mapped. Native qualification unresolved.
+**Disposition:** locally tested revised candidate; not immutable admission, owner qualification, actual academic assessment or release.
 
-- Source: kOA-Workflow_Code_snapshot.zip / data/roles/W013.json, SHA-256 `060dc76c8ec37721ca70ed397713a2324f59212877790bbf1afdb34e506e1072` matched exact source bytes and frozen index. All source decision/pattern IDs and exception mapping preserved; all roles trace to a verified authored actor or focal workflow record. No assumption of native role grant.
-- Pack SHA-256: `665eece2e073fda5f3fee53f9cd9315de6ea3bc76a65f6dff9dbd81f1b49093b`; binding SHA-256: `87440ae59d0ea66a538ba78faca07c12c0ca927482e015dfcc597da4bbeb9d8c`.
-- Source index SHA-256: `b5185c6e79050a05210c9f7508c788d7708b186d7a8decb2b765a561a3228a8f`; ecosystem SHA-256: `e26a3388ac1531936b3dcac4f99a3f95f057613c8c54118ba5f920cfc8615783`.
-- Verified candidate owner evidence bytes in prompt:
-- koa-workflow.role-rehearsal: docs/roles.md SHA-256 d9202a2399cee3ee74df639880ccfba90d6239adf88bff2cb89463c8dce5f1d6
-- kontexte.mission-frames: docs/banque-worlds/INDEX_TRAMES_EXISTANTES.md SHA-256 71cb9588dabbc226e8e08899d2cd74816e88ddfaa27e11eccc2d430de9966854, docs/ekole-orgo/03_FRAME_UNIVERSEL_ROLES_ET_MISSIONS.md SHA-256 e0196cccf2d8c219afe11af1208be8a7ce87c8f1c5514d91b11c5e2a87624da9
-- uckk.academic-site: README.md SHA-256 0346c4a1e35ffa2080a6b4e337d581b4dc70a41139b20b01d3247634d65eda9d
-- uckk-assets.academic-content: README.md SHA-256 d89b579921d9408b487442ae0dec85f51a2ae89f930433aca932f7813de16b0b
-- lattik.knowledge-navigation: README.md SHA-256 ba6a29aa24f75cb1445c20df2f424f288fdd893f10ab1bdaf121797b513a012d
-- inkuisite.assessment: README.md SHA-256 98cf4bddf999fbf2640edda5940c4873bb804aa0e8bf35217045cb6336628f55
-- Rights: source references/decision labels are for the supplied private design exercise; no upstream licensing or redistribution right asserted. No external factual source or personal data used. Capture is partial and source contract versions are not adopted.
-- Scope/privacy: Use aggregate queue times. Publish only agreed credits and keep individual assessment notes in the course record. The replay checker uses synthetic evidence and holds unauthorized projection; no clinical, legal, financial, hiring or construction advice/decision, live credentials or actual owner data. Edge/reference semantics need owner review.
-- Remaining gap: adaptation variants are design-level analogies using the same decision pattern route and fictional evidence tokens, not validated native scenario conversions. The local checker validates the declared graph and synthetic token checks, not domain evidence authenticity, rights, or true approvals. Domain reviewer must evaluate substantive analogy and source scope before reuse.
-- Local test status: schema/semantic pack and sidecar validation passed during build. Replay, composition and scoped assembly results recorded below after execution.
+## Audit and changes
 
-## Executed scoped checks
+- Checkpoint preserved the source graph but reused generic scenario language, opaque proof tokens, a repeated model in the fuller recipe, and a projection without the actual dated observations or agreed credits.
+- Kept W013 six decisions, W/M references, source flags, prerequisites, success measure and exact exception before D06. Added explicit aggregate stopwatch windows, two independent schematic positions, calculated waits (original 3 and 7 minutes), a fictional reader trial, distinct library workshop and credit-withdrawal variants, and concrete width-40 text preview showing a cropped footer and corrected caption. Both original credits and the two observations remain visible with recovery; field partner acceptance is pinned to exact map and preview hashes. Authored counts 3/3, 2/3 and 2/3; partial trial results are explicitly follow-up findings, not empirical learning outcomes.
+- New contribution-review model uses verified W019 professor role as analogy, not a new W013 decision. Optional Inkuisite and UCKK-Assets reference bindings; actual academic handoff proposal and individual feedback proposal remain blocked. LattiK not selected because knowledge navigation is not a physical campus schematic.
+- All 1769 original archive members outside the reserved directory match the frozen checkpoint byte-for-byte, including R011/R012 baseline candidates. Their revised candidates have not been merged. No shared code/index/schema changes.
 
-- `python check_replay.py`: PASS, 27 fixture assertions/check groups across 3 scenarios; no native effect.
-- Composition via baseline `orkestra.core.preview`: PASS with exact pack pin.
-- Assembly via baseline `orkestra.ecosystem.assembly` against isolated candidate root: PASS; two independently scoped contexts and required unresolved owner handoff blocked. Plan fingerprint `00e017b5aabf1cf2d9abfd7050acc822992be7db5325d8c48d8606b276a883a2`.
-- Negative exact sidecar pin rejection: PASS. No inherited permission/native effect/cross-scope data access.
+## Source identity and rights
 
-- Shared test on role-only integration stage: /opt/codex/runtimes/codex-primary-runtime/dependencies/python/bin/python -m orkestra validate — PASS.
+- W013 SHA-256 `060dc76c8ec37721ca70ed397713a2324f59212877790bbf1afdb34e506e1072`; source graph, exception, privacy boundary and measure checked against actual W013 bytes. W019 SHA-256 `561e441c8ceb327e2c31ae795198a9684c6fb6e12676dade8ec52e053bbe14a5`; verified professor role and separation of private review and agreed credits. Pattern file hash checked against index.
+- Frozen source index `b5185c6e79050a05210c9f7508c788d7708b186d7a8decb2b765a561a3228a8f` and ecosystem catalogue `e26a3388ac1531936b3dcac4f99a3f95f057613c8c54118ba5f920cfc8615783`. All six prompt owner archives and their catalogue evidence verified, including UCKK's UTF-16 encoded README by raw bytes. Consulted actual UCKK/Moodle authority and public projection contract, UCKK-Assets content boundary, LattiK derived navigation boundary, prior shared Workflow/Kontexte/Inkuisite owner guidance; supplementary pointers/hashes are in source-verification.json. Owner-specific UCKK projection contracts are not adopted OrKestra interoperability contracts.
+- Actual Kontexte journal-exploration confirmed in neutral catalogue v0.2, suggested primary-3, not university-level course approval or content licence. Use as thematic analogy only.
+- Actual sites or campus wait times not verified/asserted; fictional sample dates, locations, times, credits, response records and feedback. Source references and limited design adaptations, no redistribution licence granted. Actual editorial/source rights, learner/teacher review, consent and permission remain for appropriate owners.
 
-- Shared test on role-only integration stage: /opt/codex/runtimes/codex-primary-runtime/dependencies/python/bin/python -m unittest discover -s tests -v — FAIL/NOT RUN (exit 1); see central role-validation summary. Baseline tests must remain unchanged in branch work..
+## Exact byte changes
 
-- Shared test on role-only integration stage: node --test tests/launchpad.test.js — PASS.
+| File | Checkpoint SHA-256 | Revised SHA-256 |
+|---|---|---|
+| pack.json | `665eece2e073fda5f3fee53f9cd9315de6ea3bc76a65f6dff9dbd81f1b49093b` | `b6be74a0ea1559618880e571ec6046a372433562b5395b4fe5b0fd2804b0c855` |
+| bindings.json | `87440ae59d0ea66a538ba78faca07c12c0ca927482e015dfcc597da4bbeb9d8c` | `2371690ddea1c5c5fd368daf81e50886882b7b6f728c4dfb1b744e537e5cda85` |
+
+Checkpoint archive SHA-256 `70ce4adf860dab40f32a01328c13902938a73b18994d4186845bb5e7ff7b7d34`. Same reserved ID/version as instructed; alternate bytes require maintainer adjudication and explicit version/review decision. Do not silently replace an admitted revision.
+
+## Executed checks
+
+| Check | Result |
+|---|---|
+| python -m orkestra validate | PASS: 143 packs, 143 overlays, 401 upstream refs, 55 owner components |
+| python -m unittest discover -s tests -v | PASS: 42 tests |
+| node --test tests/launchpad.test.js | PASS: 5 tests |
+| python library/packs/role-w013/0.1.0/check_replay.py | PASS: 11 methods with positive/negative subcases, including independent D02/D03, preview agreement/refusal, field partner digest binding, invalid window/coordinates, forecast wording, private feedback and scope projection |
+| Text preview artifact | PASS: reconstructed draft and corrected text match exhibit-preview.txt exactly; narrow footer crop confirmed, two full credits and both points shown after recovery |
+| python -m orkestra preview .../composition.json | PASS: candidate only, not native importable; fingerprint `92a55350af7efefeda42050617c7844efa1654877095311ea28b68f09d1cc229` |
+| python -m orkestra assembly .../assembly.json | PASS: three scoped context candidate plans, all required native handoffs blocked, no owner approval/grants/native import/effect/cross-scope data; fingerprint `103a8937eaf6c7b9d14f7e48bb9a31d39457f6333471833e182452392f28b3e0` |
+| python -m orkestra assembly .../negative-binding-pin.json | EXPECTED REJECTION: exit 2; missing overlay or digest mismatch |
+
+Outputs, requests, source evidence and checkpoint digests included. Execution demonstrates fixed fictional fixture checks, not native workflow run, actual responsive website rendering, academic assessment, empirical forecast or production privacy compliance.
+
+## Limitations and gates
+
+- Review actual educational suitability, age/level, source rights, accessibility, credit consent, locale adaptation, editorial scope, participant privacy, and real owner policy. No assets copied, no personal identities, grades or real course records present.
+- Fixture width is character cells and map positions abstract integers, not a native UI or real campus map. Wrong forecast and partial reader responses are authored examples needing follow-up, not automatic claim of successful teaching.
+- Required UCKK native exhibit / private academic review handoff remains blocked without adopted exact owner interface, verified scoped identity and authorization, qualification and receipts. Owner-native rehearsal and deployment not run. Optional UCKK-Assets/Inkuisite references do not provide permission; no LattiK acquisition or external grade/credential transfer.
+- I001 must adjudicate alternate digest, source rights and potential overlaps with R019 and educational compositions. No changes to shared contracts requested.
+
+Native effect: false. Deployment and actual publication: none.

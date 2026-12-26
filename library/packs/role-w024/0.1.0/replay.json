@@ -1,20 +1,14 @@
 {
-  "classification": "fictional_simulation",
-  "assignment": "R024",
-  "workflow_ref": "workflow:W024",
-  "workflow_sha256": "3edf156c4a0a953fcf0f855d8367ab9de93a6f8aaa8077db57e2b555edd13ba4",
-  "source_frame": {
-    "id": "itineraire-sur",
-    "evidence_locator": "docs/banque-worlds/INDEX_TRAMES_EXISTANTES.md",
-    "relationship": "candidate analogy only"
-  },
+  "classification": "fictional_administrative_escort_handoff_only",
+  "native_effect": false,
+  "measure": "Count duplicate escort requests created when a destination changes during a shift handoff.",
   "decision_mapping": [
     {
       "native_decision": "D01",
       "local_step": "step-01",
       "pattern": "M39",
       "actor": "Orderly",
-      "scope_place_reference": "HospitalOps · Trip E19 → Pause",
+      "station": "HospitalOps · Trip E19 → Pause",
       "source_guard": false,
       "needs": []
     },
@@ -23,7 +17,7 @@
       "local_step": "step-02",
       "pattern": "M26",
       "actor": "Receiving clerk",
-      "scope_place_reference": "HospitalOps · Interview desk → E19",
+      "station": "HospitalOps · Interview desk → E19",
       "source_guard": true,
       "needs": [
         "step-01"
@@ -34,7 +28,7 @@
       "local_step": "step-03",
       "pattern": "M11",
       "actor": "Shift coordinator",
-      "scope_place_reference": "Orgo · Escort roster → Next shift",
+      "station": "Orgo · Escort roster → Next shift",
       "source_guard": false,
       "needs": [
         "step-01"
@@ -45,7 +39,7 @@
       "local_step": "step-04",
       "pattern": "M27",
       "actor": "Orderly",
-      "scope_place_reference": "Orgo · E19 → Shift handoff",
+      "station": "Orgo · E19 → Shift handoff",
       "source_guard": true,
       "needs": [
         "step-02",
@@ -57,7 +51,7 @@
       "local_step": "step-05",
       "pattern": "M31",
       "actor": "Incoming orderly",
-      "scope_place_reference": "HospitalOps · Paused trips → E19",
+      "station": "HospitalOps · Paused trips → E19",
       "source_guard": false,
       "needs": [
         "step-04"
@@ -68,7 +62,7 @@
       "local_step": "step-06",
       "pattern": "M53",
       "actor": "Receiving clerk",
-      "scope_place_reference": "HospitalOps · Room G6 → Arrival",
+      "station": "HospitalOps · Room G6 → Arrival",
       "source_guard": true,
       "needs": [
         "step-05"
@@ -76,119 +70,144 @@
     }
   ],
   "source_exception": {
-    "before": "step-05",
-    "native_before": "D05",
+    "before": "D05",
     "pattern": "M41",
-    "owner": "shift-coordinator",
-    "condition": "The trip list opens a duplicate",
+    "actor": "Shift coordinator",
+    "station": "Orgo · Escort roster → Duplicate review",
+    "action": "Compare the two request references and set aside the extra entry.",
     "recovery": "Reopen the original handoff receipt and restore its link on the incoming shift.",
     "proof": "Duplicate linked to E19 and removed from the active list"
   },
-  "success_measure": "Count duplicate escort requests created when a destination changes during a shift handoff.",
-  "privacy_boundary": "Rehearse the handoff in a fictional building. Limit the transport board to the trip reference, location and status.",
-  "initial": {
-    "scope": "fiction-a",
-    "completed": [],
-    "native_effect": false
-  },
-  "projection": {
-    "private": {
-      "source_note": "SYNTHETIC-PRIVATE-W024",
-      "restricted_receipt": "SYNTHETIC-OWNER-REVIEW-ONLY"
-    },
-    "allowed_candidate_fields": [
-      "case_ref",
-      "review_status"
-    ],
-    "candidate": {
-      "case_ref": "FICTION-W024",
-      "review_status": "candidate only"
-    },
-    "public_release_authorized": false
-  },
   "scenarios": [
     {
-      "scenario": "original",
-      "trigger": "Fictional source-pattern rehearsal: An escort to the hospital interview desk pauses at the atrium when the desk changes rooms. The shift is ending.",
-      "outcome": "Expected fictional finish: The receiving clerk confirms arrival at the new room under the original escort request. The shift list has one completed trip. Measurement: Count duplicate escort requests created when a destination changes during a shift handoff.",
-      "evidence": {
-        "step-01": {
-          "token": "FIXTURE-W024-original-step-01",
-          "scope": "fiction-a",
-          "version": "fixture-v1",
-          "claim": "Candidate evidence: E19 paused at the atrium pending a room confirmation",
-          "guard_reviewed": true,
-          "fictional": true
-        },
-        "step-02": {
-          "token": "FIXTURE-W024-original-step-02",
-          "scope": "fiction-a",
-          "version": "fixture-v1",
-          "claim": "Candidate evidence: Room G6 confirmation linked to E19",
-          "guard_reviewed": true,
-          "fictional": true
-        },
-        "step-03": {
-          "token": "FIXTURE-W024-original-step-03",
-          "scope": "fiction-a",
-          "version": "fixture-v1",
-          "claim": "Candidate evidence: Accepted cover assignment for E19 at the atrium",
-          "guard_reviewed": true,
-          "fictional": true
-        },
-        "step-04": {
-          "token": "FIXTURE-W024-original-step-04",
-          "scope": "fiction-a",
-          "version": "fixture-v1",
-          "claim": "Candidate evidence: Handoff receipt naming G6 and the atrium",
-          "guard_reviewed": true,
-          "fictional": true
-        },
-        "step-05": {
-          "token": "FIXTURE-W024-original-step-05",
-          "scope": "fiction-a",
-          "version": "fixture-v1",
-          "claim": "Candidate evidence: Continuation entry on the original trip",
-          "guard_reviewed": true,
-          "fictional": true
-        },
-        "step-06": {
-          "token": "FIXTURE-W024-original-step-06",
-          "scope": "fiction-a",
-          "version": "fixture-v1",
-          "claim": "Candidate evidence: One completed trip and a dated G6 receipt",
-          "guard_reviewed": true,
-          "fictional": true
-        }
+      "id": "original",
+      "scope": "fiction-hospital-a",
+      "trip_ref": "E19",
+      "principals": {
+        "receiving-clerk": "fiction-hospital-a:receiving-clerk",
+        "incoming-orderly": "fiction-hospital-a:incoming-orderly",
+        "shift-coordinator": "fiction-hospital-a:shift-coordinator",
+        "orderly": "fiction-hospital-a:orderly"
       },
+      "initial": {
+        "original": {
+          "path": "fixtures/original-original-request.json",
+          "sha256": "7ea1c22b35cc8bff1ba0125ec8fb6f8e3fafd448075e96b7d8d1552c94277ece"
+        },
+        "last_stop": "Atrium",
+        "destination": "G6",
+        "arrival_contact": "mock-desk-g6",
+        "current_destination_revision": 1,
+        "completed": [],
+        "native_effect": false
+      },
+      "evidence": [
+        {
+          "step": "step-01",
+          "role": "orderly",
+          "principal": "fiction-hospital-a:orderly",
+          "source_guard": false,
+          "scope": "fiction-hospital-a",
+          "artifact": {
+            "path": "fixtures/original-pause.json",
+            "sha256": "8ebbd26a9e346c8659019ad9614f032ce656ec7f647c00af97288441771dc862"
+          }
+        },
+        {
+          "step": "step-02",
+          "role": "receiving-clerk",
+          "principal": "fiction-hospital-a:receiving-clerk",
+          "source_guard": true,
+          "scope": "fiction-hospital-a",
+          "artifact": {
+            "path": "fixtures/original-destination-r1.json",
+            "sha256": "458c05b28ee90c0f9eef7cae10bb432bdfcf555300570a9dfd1b56bac639b824"
+          }
+        },
+        {
+          "step": "step-03",
+          "role": "shift-coordinator",
+          "principal": "fiction-hospital-a:shift-coordinator",
+          "source_guard": false,
+          "scope": "fiction-hospital-a",
+          "artifact": {
+            "path": "fixtures/original-cover-accepted.json",
+            "sha256": "c4f87cd5a79dd1a6abcb64eacc5a723c64283449416569abad615bb7d636a9b8"
+          }
+        },
+        {
+          "step": "step-04",
+          "role": "orderly",
+          "principal": "fiction-hospital-a:orderly",
+          "source_guard": true,
+          "scope": "fiction-hospital-a",
+          "artifact": {
+            "path": "fixtures/original-handoff-current.json",
+            "sha256": "f970143bd9dc7616203f9633b6bd2e6ada6cd37e720e31a3da3e0d976c1bdf9f"
+          }
+        },
+        {
+          "step": "step-05",
+          "role": "incoming-orderly",
+          "principal": "fiction-hospital-a:incoming-orderly",
+          "source_guard": false,
+          "scope": "fiction-hospital-a",
+          "artifact": {
+            "path": "fixtures/original-continuation.json",
+            "sha256": "72238c86a86151795b386480f4fe2f51ec1905f485ce0339705469c94f070547"
+          }
+        },
+        {
+          "step": "step-06",
+          "role": "receiving-clerk",
+          "principal": "fiction-hospital-a:receiving-clerk",
+          "source_guard": true,
+          "scope": "fiction-hospital-a",
+          "artifact": {
+            "path": "fixtures/original-arrival.json",
+            "sha256": "46103a265ce33997c88852ec3160e9f887faf50b22331c95b7ef312202259981"
+          }
+        }
+      ],
       "interruption": {
+        "kind": "duplicate",
         "before": "step-05",
         "owner": "shift-coordinator",
-        "condition": "The trip list opens a duplicate",
-        "recovery": "Reopen the original handoff receipt and restore its link on the incoming shift.",
-        "proof": "Duplicate linked to E19 and removed from the active list",
-        "recovery_evidence": {
-          "token": "FIXTURE-W024-original-RECOVERY",
-          "scope": "fiction-a",
-          "version": "fixture-v2",
-          "claim": "Duplicate linked to E19 and removed from the active list",
-          "reviewed": true,
-          "fictional": true
-        }
-      },
-      "expected_before_recovery": {
-        "blocked": [
-          "step-05",
-          "step-06"
-        ],
+        "condition": "Incoming shift list opens a duplicate E19-EXTRA.",
+        "rejected_artifact": {
+          "path": "fixtures/original-duplicate-open.json",
+          "sha256": "6c6e681ddf25dbbf5ff09dfbd7ee3a6a4258837a172250b26704064506839919"
+        },
+        "withdrawn_destination": null,
+        "withdrawal": null,
+        "recovery_artifact": {
+          "path": "fixtures/original-duplicate-recovery.json",
+          "sha256": "97c53582aaeb76a1eb7709ac24fedf59514985b095bb963a5bcf3ae9066dddb2"
+        },
         "retained": [
           "step-01",
           "step-02",
           "step-03",
           "step-04"
-        ]
+        ],
+        "blocked": [
+          "step-05",
+          "step-06"
+        ],
+        "invalidated": [],
+        "recovery": "Reopen the exact original handoff, link the duplicate to E19 in the review record, remove it from the active list, restore the exact link on the incoming shift. Retain D01–D04."
       },
-      "expected_after_recovery": {
+      "creation_history": [
+        {
+          "path": "fixtures/original-original-request.json",
+          "sha256": "7ea1c22b35cc8bff1ba0125ec8fb6f8e3fafd448075e96b7d8d1552c94277ece"
+        },
+        {
+          "path": "fixtures/original-duplicate-open.json",
+          "sha256": "6c6e681ddf25dbbf5ff09dfbd7ee3a6a4258837a172250b26704064506839919"
+        }
+      ],
+      "expected": {
         "completed": [
           "step-01",
           "step-02",
@@ -197,97 +216,145 @@
           "step-05",
           "step-06"
         ],
+        "duplicate_requests_created": 1,
+        "active_duplicates_final": 0,
+        "completed_trips": 1,
+        "board": [
+          {
+            "trip_ref": "E19",
+            "location": "G6",
+            "status": "completed"
+          }
+        ],
+        "public_or_foreign_board": [],
         "native_effect": false
-      },
-      "expected_negative_cases": [
-        "wrong_scope",
-        "missing_guard_evidence",
-        "missing_recovery",
-        "stale_version"
-      ]
+      }
     },
     {
-      "scenario": "transfer",
-      "trigger": "An escorted administrative interview destination changes rooms; pause and reconcile the route sheet.",
-      "outcome": "A reviewed local candidate addresses this trigger with an equivalent evidence route. Measurement: elapsed minutes from alternative report to reviewed candidate; original measure remains Count duplicate escort requests created when a destination changes during a shift handoff.",
-      "evidence": {
-        "step-01": {
-          "token": "FIXTURE-W024-transfer-step-01",
-          "scope": "fiction-a",
-          "version": "fixture-v1",
-          "claim": "Candidate evidence: E19 paused at the atrium pending a room confirmation",
-          "guard_reviewed": true,
-          "fictional": true
-        },
-        "step-02": {
-          "token": "FIXTURE-W024-transfer-step-02",
-          "scope": "fiction-a",
-          "version": "fixture-v1",
-          "claim": "Candidate evidence: Room G6 confirmation linked to E19",
-          "guard_reviewed": true,
-          "fictional": true
-        },
-        "step-03": {
-          "token": "FIXTURE-W024-transfer-step-03",
-          "scope": "fiction-a",
-          "version": "fixture-v1",
-          "claim": "Candidate evidence: Accepted cover assignment for E19 at the atrium",
-          "guard_reviewed": true,
-          "fictional": true
-        },
-        "step-04": {
-          "token": "FIXTURE-W024-transfer-step-04",
-          "scope": "fiction-a",
-          "version": "fixture-v1",
-          "claim": "Candidate evidence: Handoff receipt naming G6 and the atrium",
-          "guard_reviewed": true,
-          "fictional": true
-        },
-        "step-05": {
-          "token": "FIXTURE-W024-transfer-step-05",
-          "scope": "fiction-a",
-          "version": "fixture-v1",
-          "claim": "Candidate evidence: Continuation entry on the original trip; explicit item and revision match required.",
-          "guard_reviewed": true,
-          "fictional": true
-        },
-        "step-06": {
-          "token": "FIXTURE-W024-transfer-step-06",
-          "scope": "fiction-a",
-          "version": "fixture-v1",
-          "claim": "Candidate evidence: One completed trip and a dated G6 receipt",
-          "guard_reviewed": true,
-          "fictional": true
-        }
+      "id": "alternative-context",
+      "scope": "fiction-community-b",
+      "trip_ref": "C42",
+      "principals": {
+        "receiving-clerk": "fiction-community-b:receiving-clerk",
+        "incoming-orderly": "fiction-community-b:incoming-orderly",
+        "shift-coordinator": "fiction-community-b:shift-coordinator",
+        "orderly": "fiction-community-b:orderly"
       },
+      "initial": {
+        "original": {
+          "path": "fixtures/alternative-context-original-request.json",
+          "sha256": "b13dc61d3a6f65afa6c7f9ff07b77b12a80eb2f8191d080ea83d3650af5343b5"
+        },
+        "last_stop": "Welcome desk",
+        "destination": "Workshop desk B",
+        "arrival_contact": "mock-workshop-desk-b",
+        "current_destination_revision": 1,
+        "completed": [],
+        "native_effect": false
+      },
+      "evidence": [
+        {
+          "step": "step-01",
+          "role": "orderly",
+          "principal": "fiction-community-b:orderly",
+          "source_guard": false,
+          "scope": "fiction-community-b",
+          "artifact": {
+            "path": "fixtures/alternative-context-pause.json",
+            "sha256": "c7951a283afb825e56f550c05699d22c0cc1d2207f1c7db37b9dc57f0c1dae10"
+          }
+        },
+        {
+          "step": "step-02",
+          "role": "receiving-clerk",
+          "principal": "fiction-community-b:receiving-clerk",
+          "source_guard": true,
+          "scope": "fiction-community-b",
+          "artifact": {
+            "path": "fixtures/alternative-context-destination-r1.json",
+            "sha256": "c5cc347f26f6c9c0ef494f561c646cbb3eac5f0790e6a759218c40a4b3a7352e"
+          }
+        },
+        {
+          "step": "step-03",
+          "role": "shift-coordinator",
+          "principal": "fiction-community-b:shift-coordinator",
+          "source_guard": false,
+          "scope": "fiction-community-b",
+          "artifact": {
+            "path": "fixtures/alternative-context-cover-accepted.json",
+            "sha256": "17d49f1ad8d3beedfaf92f3b7c7f6870cabfa012bd3a384e71001b7bf890ad47"
+          }
+        },
+        {
+          "step": "step-04",
+          "role": "orderly",
+          "principal": "fiction-community-b:orderly",
+          "source_guard": true,
+          "scope": "fiction-community-b",
+          "artifact": {
+            "path": "fixtures/alternative-context-handoff-current.json",
+            "sha256": "56cf88af48811e413cea7bbc3a17e92af427468f9f6bf3a71a7bcd992e41a424"
+          }
+        },
+        {
+          "step": "step-05",
+          "role": "incoming-orderly",
+          "principal": "fiction-community-b:incoming-orderly",
+          "source_guard": false,
+          "scope": "fiction-community-b",
+          "artifact": {
+            "path": "fixtures/alternative-context-continuation.json",
+            "sha256": "aa48ebafe81c92d82c45a407fa844872b411d6a87a6735467371282027983442"
+          }
+        },
+        {
+          "step": "step-06",
+          "role": "receiving-clerk",
+          "principal": "fiction-community-b:receiving-clerk",
+          "source_guard": true,
+          "scope": "fiction-community-b",
+          "artifact": {
+            "path": "fixtures/alternative-context-arrival.json",
+            "sha256": "cea8c5c496c2fd13bca91ab89a21e225b8b0bd72e3ad0b7311afbba960246307"
+          }
+        }
+      ],
       "interruption": {
-        "before": "step-05",
+        "kind": "declined-cover",
+        "before": "step-03",
         "owner": "shift-coordinator",
-        "condition": "The alternative record is not yet attributable to the correct item and revision. An escorted administrative interview destination changes rooms; pause and reconcile the route sheet.",
-        "recovery": "Adapt the source exception review to the alternate item: Reopen the original handoff receipt and restore its link on the incoming shift. Require a locally reviewed evidence reference, never an actual owner approval.",
-        "proof": "Alternate context review note identifying item, scope and version; Duplicate linked to E19 and removed from the active list is the source analogy.",
-        "recovery_evidence": {
-          "token": "FIXTURE-W024-transfer-RECOVERY",
-          "scope": "fiction-a",
-          "version": "fixture-v2",
-          "claim": "Alternate context review note identifying item, scope and version; Duplicate linked to E19 and removed from the active list is the source analogy.",
-          "reviewed": true,
-          "fictional": true
-        }
-      },
-      "expected_before_recovery": {
+        "condition": "The proposed replacement declines; no accepted cover evidence.",
+        "rejected_artifact": {
+          "path": "fixtures/alternative-context-cover-declined.json",
+          "sha256": "1af1366b78d1a3367f492f1235870706135f53ec068dd404f2ba9a79e6d49ff7"
+        },
+        "withdrawn_destination": null,
+        "withdrawal": null,
+        "recovery_artifact": {
+          "path": "fixtures/alternative-context-cover-accepted.json",
+          "sha256": "17d49f1ad8d3beedfaf92f3b7c7f6870cabfa012bd3a384e71001b7bf890ad47"
+        },
+        "retained": [
+          "step-01",
+          "step-02"
+        ],
         "blocked": [
+          "step-03",
+          "step-04",
           "step-05",
           "step-06"
         ],
-        "retained": [
-          "step-01",
-          "step-02",
-          "step-03",
-          "step-04"
-        ]
+        "invalidated": [],
+        "recovery": "Do not create a fresh request or silently reassign; retain D01 and D02, obtain new explicit cover acceptance for the same C42 and last stop."
       },
-      "expected_after_recovery": {
+      "creation_history": [
+        {
+          "path": "fixtures/alternative-context-original-request.json",
+          "sha256": "b13dc61d3a6f65afa6c7f9ff07b77b12a80eb2f8191d080ea83d3650af5343b5"
+        }
+      ],
+      "expected": {
         "completed": [
           "step-01",
           "step-02",
@@ -296,97 +363,152 @@
           "step-05",
           "step-06"
         ],
+        "duplicate_requests_created": 0,
+        "active_duplicates_final": 0,
+        "completed_trips": 1,
+        "board": [
+          {
+            "trip_ref": "C42",
+            "location": "Workshop desk B",
+            "status": "completed"
+          }
+        ],
+        "public_or_foreign_board": [],
         "native_effect": false
-      },
-      "expected_negative_cases": [
-        "wrong_scope",
-        "missing_guard_evidence",
-        "missing_recovery",
-        "stale_version"
-      ]
+      }
     },
     {
-      "scenario": "correction",
-      "trigger": "A duplicate destination entry exists; confirm the booking reference before any resumption proposal.",
-      "outcome": "Affected candidate remains held until the revised evidence is verified. Unaffected completed checkpoints are retained. Measure: blocked decisions before/after review and time to revised evidence; source: Count duplicate escort requests created when a destination changes during a shift handoff.",
-      "evidence": {
-        "step-01": {
-          "token": "FIXTURE-W024-correction-step-01",
-          "scope": "fiction-a",
-          "version": "fixture-v1",
-          "claim": "Candidate evidence: E19 paused at the atrium pending a room confirmation",
-          "guard_reviewed": true,
-          "fictional": true
-        },
-        "step-02": {
-          "token": "FIXTURE-W024-correction-step-02",
-          "scope": "fiction-a",
-          "version": "fixture-v1",
-          "claim": "Candidate evidence: Room G6 confirmation linked to E19",
-          "guard_reviewed": true,
-          "fictional": true
-        },
-        "step-03": {
-          "token": "FIXTURE-W024-correction-step-03",
-          "scope": "fiction-a",
-          "version": "fixture-v1",
-          "claim": "Candidate evidence: Accepted cover assignment for E19 at the atrium",
-          "guard_reviewed": true,
-          "fictional": true
-        },
-        "step-04": {
-          "token": "FIXTURE-W024-correction-step-04",
-          "scope": "fiction-a",
-          "version": "fixture-v1",
-          "claim": "Candidate evidence: Handoff receipt naming G6 and the atrium",
-          "guard_reviewed": true,
-          "fictional": true
-        },
-        "step-05": {
-          "token": "FIXTURE-W024-correction-step-05",
-          "scope": "fiction-a",
-          "version": "fixture-v1",
-          "claim": "Candidate evidence: Continuation entry on the original trip; explicit item and revision match required.",
-          "guard_reviewed": true,
-          "fictional": true
-        },
-        "step-06": {
-          "token": "FIXTURE-W024-correction-step-06",
-          "scope": "fiction-a",
-          "version": "fixture-v1",
-          "claim": "Candidate evidence: One completed trip and a dated G6 receipt",
-          "guard_reviewed": true,
-          "fictional": true
-        }
+      "id": "correction",
+      "scope": "fiction-hospital-c",
+      "trip_ref": "E19",
+      "principals": {
+        "receiving-clerk": "fiction-hospital-c:receiving-clerk",
+        "incoming-orderly": "fiction-hospital-c:incoming-orderly",
+        "shift-coordinator": "fiction-hospital-c:shift-coordinator",
+        "orderly": "fiction-hospital-c:orderly"
       },
+      "initial": {
+        "original": {
+          "path": "fixtures/correction-original-request.json",
+          "sha256": "5dc02d94f6b9cbff49cbd1a9d57df9db61f05323ca663710c43b5e4e9af32478"
+        },
+        "last_stop": "Waiting alcove",
+        "destination": "J4",
+        "arrival_contact": "mock-desk-j4",
+        "current_destination_revision": 2,
+        "completed": [],
+        "native_effect": false
+      },
+      "evidence": [
+        {
+          "step": "step-01",
+          "role": "orderly",
+          "principal": "fiction-hospital-c:orderly",
+          "source_guard": false,
+          "scope": "fiction-hospital-c",
+          "artifact": {
+            "path": "fixtures/correction-pause.json",
+            "sha256": "2eab5a6fe1ccf7440496c47620cf46d7494696a0e9474f561dfac5d83f69f333"
+          }
+        },
+        {
+          "step": "step-02",
+          "role": "receiving-clerk",
+          "principal": "fiction-hospital-c:receiving-clerk",
+          "source_guard": true,
+          "scope": "fiction-hospital-c",
+          "artifact": {
+            "path": "fixtures/correction-destination-r2.json",
+            "sha256": "d9d85cbe8b68badf102ab919df3203c5b7029e8256e8e4baea4ed61de4e24445"
+          }
+        },
+        {
+          "step": "step-03",
+          "role": "shift-coordinator",
+          "principal": "fiction-hospital-c:shift-coordinator",
+          "source_guard": false,
+          "scope": "fiction-hospital-c",
+          "artifact": {
+            "path": "fixtures/correction-cover-accepted.json",
+            "sha256": "d2f39c27d9c427f340ad577782df1d85670eca901570c49751fc5606f0a866be"
+          }
+        },
+        {
+          "step": "step-04",
+          "role": "orderly",
+          "principal": "fiction-hospital-c:orderly",
+          "source_guard": true,
+          "scope": "fiction-hospital-c",
+          "artifact": {
+            "path": "fixtures/correction-handoff-current.json",
+            "sha256": "7b8a06969d84b765a2f3627a492f805f3404a1236c5d02bd912f37fcd5a41218"
+          }
+        },
+        {
+          "step": "step-05",
+          "role": "incoming-orderly",
+          "principal": "fiction-hospital-c:incoming-orderly",
+          "source_guard": false,
+          "scope": "fiction-hospital-c",
+          "artifact": {
+            "path": "fixtures/correction-continuation.json",
+            "sha256": "43b511136e5107c6b8e6d1cbe0b90b3d20f14fe64dfd4388a806bf1d460c3743"
+          }
+        },
+        {
+          "step": "step-06",
+          "role": "receiving-clerk",
+          "principal": "fiction-hospital-c:receiving-clerk",
+          "source_guard": true,
+          "scope": "fiction-hospital-c",
+          "artifact": {
+            "path": "fixtures/correction-arrival.json",
+            "sha256": "e73f5a1edf58d398619e2f446004cfb950adae0065947118375bd61bb31404c1"
+          }
+        }
+      ],
       "interruption": {
-        "before": "step-05",
-        "owner": "shift-coordinator",
-        "condition": "A duplicate destination entry exists; confirm the booking reference before any resumption proposal.",
-        "recovery": "Do not use withdrawn or ambiguous material; preserve permitted history and seek a current, correctly scoped owner-review proposal. Source analogue: Reopen the original handoff receipt and restore its link on the incoming shift.",
-        "proof": "Fictional replacement evidence token, source version and review note; original evidence type: Duplicate linked to E19 and removed from the active list",
-        "recovery_evidence": {
-          "token": "FIXTURE-W024-correction-RECOVERY",
-          "scope": "fiction-a",
-          "version": "fixture-v2",
-          "claim": "Fictional replacement evidence token, source version and review note; original evidence type: Duplicate linked to E19 and removed from the active list",
-          "reviewed": true,
-          "fictional": true
-        }
-      },
-      "expected_before_recovery": {
+        "kind": "room-revision",
+        "before": "step-04",
+        "owner": "orderly",
+        "condition": "Earlier J2 confirmation is withdrawn after D03; stale handoff cannot be accepted.",
+        "rejected_artifact": {
+          "path": "fixtures/correction-handoff-stale.json",
+          "sha256": "ddd30c3115baf3e76f7f7a0fcb5b7c472bcfef49b1cb40bcb08fb65a109fad0c"
+        },
+        "withdrawn_destination": {
+          "path": "fixtures/correction-destination-r1.json",
+          "sha256": "1cd8cbd9d0203d53a27488e4f30c942cc61ac7566cccc25e736be3f449b1aee9"
+        },
+        "withdrawal": {
+          "path": "fixtures/correction-destination-withdrawal.json",
+          "sha256": "de287c41320f3bfc44ede4911adce3ebf2afacb4a8a6a62453e1cded5aab91df"
+        },
+        "recovery_artifact": {
+          "path": "fixtures/correction-destination-r2.json",
+          "sha256": "d9d85cbe8b68badf102ab919df3203c5b7029e8256e8e4baea4ed61de4e24445"
+        },
+        "retained": [
+          "step-01",
+          "step-03"
+        ],
         "blocked": [
+          "step-04",
           "step-05",
           "step-06"
         ],
-        "retained": [
-          "step-01",
-          "step-02",
-          "step-03",
-          "step-04"
-        ]
+        "invalidated": [
+          "step-02"
+        ],
+        "recovery": "Preserve D01 and D03 (cover is for original trip and last stop, not J2); replace D02 with exact J4 confirmation, reject stale handoff, then check both prerequisites before D04."
       },
-      "expected_after_recovery": {
+      "creation_history": [
+        {
+          "path": "fixtures/correction-original-request.json",
+          "sha256": "5dc02d94f6b9cbff49cbd1a9d57df9db61f05323ca663710c43b5e4e9af32478"
+        }
+      ],
+      "expected": {
         "completed": [
           "step-01",
           "step-02",
@@ -395,14 +517,19 @@
           "step-05",
           "step-06"
         ],
+        "duplicate_requests_created": 0,
+        "active_duplicates_final": 0,
+        "completed_trips": 1,
+        "board": [
+          {
+            "trip_ref": "E19",
+            "location": "J4",
+            "status": "completed"
+          }
+        ],
+        "public_or_foreign_board": [],
         "native_effect": false
-      },
-      "expected_negative_cases": [
-        "wrong_scope",
-        "missing_guard_evidence",
-        "missing_recovery",
-        "stale_version"
-      ]
+      }
     }
   ]
 }

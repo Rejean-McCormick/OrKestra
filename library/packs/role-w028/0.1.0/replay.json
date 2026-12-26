@@ -1,20 +1,14 @@
 {
-  "classification": "fictional_simulation",
-  "assignment": "R028",
-  "workflow_ref": "workflow:W028",
-  "workflow_sha256": "c2f30fb1ffb03a098e3323b2b428e1b05d4aa59f0a190ccbc79450f6e572ff51",
-  "source_frame": {
-    "id": "photo-ou-pas",
-    "evidence_locator": "docs/banque-worlds/INDEX_TRAMES_EXISTANTES.md",
-    "relationship": "candidate analogy only"
-  },
+  "classification": "fictional_resident_scoped_intake_only",
+  "native_effect": false,
+  "measure": "Days from the resident’s permission to their confirmation of an intake appointment.",
   "decision_mapping": [
     {
       "native_decision": "D01",
       "local_step": "step-01",
       "pattern": "M01",
       "actor": "Social worker",
-      "scope_place_reference": "Orgo · Housing support → Intake request",
+      "station": "Orgo · Housing support → Intake request",
       "source_guard": false,
       "needs": []
     },
@@ -23,7 +17,7 @@
       "local_step": "step-02",
       "pattern": "M07",
       "actor": "Resident",
-      "scope_place_reference": "Kor · Sharing choices → H38",
+      "station": "Kor · Sharing choices → H38",
       "source_guard": true,
       "needs": [
         "step-01"
@@ -34,7 +28,7 @@
       "local_step": "step-03",
       "pattern": "M10",
       "actor": "Intake coordinator",
-      "scope_place_reference": "Orgo · Housing intake → Open times",
+      "station": "Orgo · Housing intake → Open times",
       "source_guard": false,
       "needs": [
         "step-01"
@@ -45,7 +39,7 @@
       "local_step": "step-04",
       "pattern": "M25",
       "actor": "Social worker",
-      "scope_place_reference": "Orgo · H38 → Intake handoff",
+      "station": "Orgo · H38 → Intake handoff",
       "source_guard": true,
       "needs": [
         "step-02",
@@ -57,7 +51,7 @@
       "local_step": "step-05",
       "pattern": "M26",
       "actor": "Intake coordinator",
-      "scope_place_reference": "Orgo · Intake queue → H38",
+      "station": "Orgo · Intake queue → H38",
       "source_guard": false,
       "needs": [
         "step-04"
@@ -68,7 +62,7 @@
       "local_step": "step-06",
       "pattern": "M37",
       "actor": "Social worker",
-      "scope_place_reference": "Orgo · H38 → Resident follow-up",
+      "station": "Orgo · H38 → Resident follow-up",
       "source_guard": true,
       "needs": [
         "step-05"
@@ -76,119 +70,142 @@
     }
   ],
   "source_exception": {
-    "before": "step-04",
-    "native_before": "D04",
+    "before": "D04",
     "pattern": "M07",
-    "owner": "resident",
-    "condition": "The resident narrows the permission",
+    "actor": "Resident",
+    "station": "Kor · H38 → Review sharing",
+    "action": "Remove the alternate number and check that only the preferred callback number remains.",
     "recovery": "Return the draft to the social worker and repeat the preview before sharing.",
     "proof": "Fresh permission for the smaller set of fields"
   },
-  "success_measure": "Days from the resident’s permission to their confirmation of an intake appointment.",
-  "privacy_boundary": "Keep personal history in the restricted file. Share only the intake fields the resident approves for this referral.",
-  "initial": {
-    "scope": "fiction-a",
-    "completed": [],
-    "native_effect": false
-  },
-  "projection": {
-    "private": {
-      "source_note": "SYNTHETIC-PRIVATE-W028",
-      "restricted_receipt": "SYNTHETIC-OWNER-REVIEW-ONLY"
-    },
-    "allowed_candidate_fields": [
-      "case_ref",
-      "review_status"
-    ],
-    "candidate": {
-      "case_ref": "FICTION-W028",
-      "review_status": "candidate only"
-    },
-    "public_release_authorized": false
-  },
   "scenarios": [
     {
-      "scenario": "original",
-      "trigger": "Fictional source-pattern rehearsal: A resident wants a housing appointment and can take private calls at lunch. The shared phone rules out voicemail.",
-      "outcome": "Expected fictional finish: The intake desk accepts the referral and the resident confirms a private appointment time and contact method. Measurement: Days from the resident’s permission to their confirmation of an intake appointment.",
-      "evidence": {
-        "step-01": {
-          "token": "FIXTURE-W028-original-step-01",
-          "scope": "fiction-a",
-          "version": "fixture-v1",
-          "claim": "Candidate evidence: Request H38 with a callback window and no voicemail",
-          "guard_reviewed": true,
-          "fictional": true
-        },
-        "step-02": {
-          "token": "FIXTURE-W028-original-step-02",
-          "scope": "fiction-a",
-          "version": "fixture-v1",
-          "claim": "Candidate evidence: Permission naming the intake desk and approved contact details",
-          "guard_reviewed": true,
-          "fictional": true
-        },
-        "step-03": {
-          "token": "FIXTURE-W028-original-step-03",
-          "scope": "fiction-a",
-          "version": "fixture-v1",
-          "claim": "Candidate evidence: Held appointment linked to an enquiry code",
-          "guard_reviewed": true,
-          "fictional": true
-        },
-        "step-04": {
-          "token": "FIXTURE-W028-original-step-04",
-          "scope": "fiction-a",
-          "version": "fixture-v1",
-          "claim": "Candidate evidence: Transfer record with permission reference and callback limits",
-          "guard_reviewed": true,
-          "fictional": true
-        },
-        "step-05": {
-          "token": "FIXTURE-W028-original-step-05",
-          "scope": "fiction-a",
-          "version": "fixture-v1",
-          "claim": "Candidate evidence: Intake receipt naming the appointment and desk contact",
-          "guard_reviewed": true,
-          "fictional": true
-        },
-        "step-06": {
-          "token": "FIXTURE-W028-original-step-06",
-          "scope": "fiction-a",
-          "version": "fixture-v1",
-          "claim": "Candidate evidence: Resident confirmation of the appointment and contact route",
-          "guard_reviewed": true,
-          "fictional": true
-        }
+      "id": "original",
+      "scope": "fiction-housing-a",
+      "referral_ref": "H38",
+      "principals": {
+        "intake-coordinator": "fiction-housing-a:intake-coordinator",
+        "resident": "fiction-housing-a:resident",
+        "social-worker": "fiction-housing-a:social-worker"
       },
+      "initial": {
+        "enquiry_code": "ANON-H38-A",
+        "named_desk": "mock-housing-desk-a",
+        "window": [
+          "12:00",
+          "13:00"
+        ],
+        "restricted_file": {
+          "path": "fixtures/original-restricted-file.json",
+          "sha256": "4359f6c99e790e1fb48ad52d30cadb26d4786eb0c560f1c41912c77e5a2c9bca"
+        },
+        "completed": [],
+        "native_effect": false
+      },
+      "evidence": [
+        {
+          "step": "step-01",
+          "role": "social-worker",
+          "principal": "fiction-housing-a:social-worker",
+          "scope": "fiction-housing-a",
+          "source_guard": false,
+          "artifact": {
+            "path": "fixtures/original-request.json",
+            "sha256": "f027c5aab1533dca1b4824f4112fc08e309e67e969939953e2234a88dab41313"
+          }
+        },
+        {
+          "step": "step-02",
+          "role": "resident",
+          "principal": "fiction-housing-a:resident",
+          "scope": "fiction-housing-a",
+          "source_guard": true,
+          "artifact": {
+            "path": "fixtures/original-permission-current.json",
+            "sha256": "55940dbfd7f1cb325c0600b7339e7b9240f03d8cb9faf5cc26e421d0cb618411"
+          }
+        },
+        {
+          "step": "step-03",
+          "role": "intake-coordinator",
+          "principal": "fiction-housing-a:intake-coordinator",
+          "scope": "fiction-housing-a",
+          "source_guard": false,
+          "artifact": {
+            "path": "fixtures/original-slot-current.json",
+            "sha256": "3cd80b4d79589ca372b6e1f1c0d755390173725e84c25715a54555b1a7941daa"
+          }
+        },
+        {
+          "step": "step-04",
+          "role": "social-worker",
+          "principal": "fiction-housing-a:social-worker",
+          "scope": "fiction-housing-a",
+          "source_guard": true,
+          "artifact": {
+            "path": "fixtures/original-transfer-current.json",
+            "sha256": "f8f0212d67819da12e6bf9f9ae2939089f4fdc978eda6775c573724652c3e818"
+          }
+        },
+        {
+          "step": "step-05",
+          "role": "intake-coordinator",
+          "principal": "fiction-housing-a:intake-coordinator",
+          "scope": "fiction-housing-a",
+          "source_guard": false,
+          "artifact": {
+            "path": "fixtures/original-intake-receipt.json",
+            "sha256": "1c4794cbb901741ac5d648b4f62330d39517664e3020a81988466aaa6874d38e"
+          }
+        },
+        {
+          "step": "step-06",
+          "role": "social-worker",
+          "principal": "fiction-housing-a:social-worker",
+          "scope": "fiction-housing-a",
+          "source_guard": true,
+          "artifact": {
+            "path": "fixtures/original-resident-confirmation.json",
+            "sha256": "03c4934159b79011c7875c8a6a55bfeaf4dc0038791c879bbb365dc8ee4750a2"
+          }
+        }
+      ],
       "interruption": {
+        "kind": "narrowed",
         "before": "step-04",
         "owner": "resident",
-        "condition": "The resident narrows the permission",
-        "recovery": "Return the draft to the social worker and repeat the preview before sharing.",
-        "proof": "Fresh permission for the smaller set of fields",
-        "recovery_evidence": {
-          "token": "FIXTURE-W028-original-RECOVERY",
-          "scope": "fiction-a",
-          "version": "fixture-v2",
-          "claim": "Fresh permission for the smaller set of fields",
-          "reviewed": true,
-          "fictional": true
-        }
-      },
-      "expected_before_recovery": {
+        "condition": "Resident removes alternate callback token from permission before D04.",
+        "prior_permission": {
+          "path": "fixtures/original-permission-initial.json",
+          "sha256": "047399bb86257a34366e1f8a2a333ab7568e76be6feef79b97f6093b250b6372"
+        },
+        "revision": {
+          "path": "fixtures/original-permission-revision.json",
+          "sha256": "c1e0120d4f61a3b3051be6554f2008aa01b448783d4ee79976ba11ba212c6c79"
+        },
+        "rejected_artifact": {
+          "path": "fixtures/original-transfer-rejected.json",
+          "sha256": "282cb126bd764a66fff022d9f2ffb218795d7bd376fc2ef1a393aeeff0b847c1"
+        },
+        "recovery_artifact": {
+          "path": "fixtures/original-permission-current.json",
+          "sha256": "55940dbfd7f1cb325c0600b7339e7b9240f03d8cb9faf5cc26e421d0cb618411"
+        },
+        "retained": [
+          "step-01",
+          "step-03"
+        ],
+        "invalidated": [
+          "step-02"
+        ],
         "blocked": [
           "step-04",
           "step-05",
           "step-06"
         ],
-        "retained": [
-          "step-01",
-          "step-02",
-          "step-03"
-        ]
+        "recovery": "Revoke prior draft permission for transfer, ask social worker to rebuild exact smaller preview without alternate token, obtain fresh permission. Reuse independent anonymous held slot."
       },
-      "expected_after_recovery": {
+      "expected": {
         "completed": [
           "step-01",
           "step-02",
@@ -197,97 +214,150 @@
           "step-05",
           "step-06"
         ],
+        "days_from_effective_permission": 2,
+        "approved_fields": {
+          "appointment_type": "housing-intake",
+          "callback_window": [
+            "12:00",
+            "13:00"
+          ],
+          "preferred_contact_token": "MOCK-PREFERRED-fiction-housing-a",
+          "contact_method": "private-call",
+          "no_voicemail": true
+        },
+        "intake_accepted": true,
+        "anonymous_slot_projection": {
+          "enquiry_code": "ANON-H38-A",
+          "named_desk": "mock-housing-desk-a",
+          "window": [
+            "12:00",
+            "13:00"
+          ]
+        },
+        "foreign_or_public_projection": {},
         "native_effect": false
-      },
-      "expected_negative_cases": [
-        "wrong_scope",
-        "missing_guard_evidence",
-        "missing_recovery",
-        "stale_version"
-      ]
+      }
     },
     {
-      "scenario": "transfer",
-      "trigger": "A resident changes their preference for an intake referral; preserve a restricted intake copy.",
-      "outcome": "A reviewed local candidate addresses this trigger with an equivalent evidence route. Measurement: elapsed minutes from alternative report to reviewed candidate; original measure remains Days from the resident’s permission to their confirmation of an intake appointment.",
-      "evidence": {
-        "step-01": {
-          "token": "FIXTURE-W028-transfer-step-01",
-          "scope": "fiction-a",
-          "version": "fixture-v1",
-          "claim": "Candidate evidence: Request H38 with a callback window and no voicemail",
-          "guard_reviewed": true,
-          "fictional": true
-        },
-        "step-02": {
-          "token": "FIXTURE-W028-transfer-step-02",
-          "scope": "fiction-a",
-          "version": "fixture-v1",
-          "claim": "Candidate evidence: Permission naming the intake desk and approved contact details",
-          "guard_reviewed": true,
-          "fictional": true
-        },
-        "step-03": {
-          "token": "FIXTURE-W028-transfer-step-03",
-          "scope": "fiction-a",
-          "version": "fixture-v1",
-          "claim": "Candidate evidence: Held appointment linked to an enquiry code",
-          "guard_reviewed": true,
-          "fictional": true
-        },
-        "step-04": {
-          "token": "FIXTURE-W028-transfer-step-04",
-          "scope": "fiction-a",
-          "version": "fixture-v1",
-          "claim": "Candidate evidence: Transfer record with permission reference and callback limits; explicit item and revision match required.",
-          "guard_reviewed": true,
-          "fictional": true
-        },
-        "step-05": {
-          "token": "FIXTURE-W028-transfer-step-05",
-          "scope": "fiction-a",
-          "version": "fixture-v1",
-          "claim": "Candidate evidence: Intake receipt naming the appointment and desk contact",
-          "guard_reviewed": true,
-          "fictional": true
-        },
-        "step-06": {
-          "token": "FIXTURE-W028-transfer-step-06",
-          "scope": "fiction-a",
-          "version": "fixture-v1",
-          "claim": "Candidate evidence: Resident confirmation of the appointment and contact route",
-          "guard_reviewed": true,
-          "fictional": true
-        }
+      "id": "alternative-context",
+      "scope": "fiction-community-b",
+      "referral_ref": "C19",
+      "principals": {
+        "intake-coordinator": "fiction-community-b:intake-coordinator",
+        "resident": "fiction-community-b:resident",
+        "social-worker": "fiction-community-b:social-worker"
       },
+      "initial": {
+        "enquiry_code": "ANON-C19-B",
+        "named_desk": "mock-community-intake-b",
+        "window": [
+          "16:00",
+          "17:00"
+        ],
+        "restricted_file": {
+          "path": "fixtures/alternative-context-restricted-file.json",
+          "sha256": "d47e7b2a4c8a5dad204da1da98c2f0fa94900cd212b51e9444f44f111d988739"
+        },
+        "completed": [],
+        "native_effect": false
+      },
+      "evidence": [
+        {
+          "step": "step-01",
+          "role": "social-worker",
+          "principal": "fiction-community-b:social-worker",
+          "scope": "fiction-community-b",
+          "source_guard": false,
+          "artifact": {
+            "path": "fixtures/alternative-context-request.json",
+            "sha256": "640b3dea42abd2c0e50b57f8b05ae4c964b49f6d0218c8464bf08809cbfcd3aa"
+          }
+        },
+        {
+          "step": "step-02",
+          "role": "resident",
+          "principal": "fiction-community-b:resident",
+          "scope": "fiction-community-b",
+          "source_guard": true,
+          "artifact": {
+            "path": "fixtures/alternative-context-permission-initial.json",
+            "sha256": "b46647a84b2d0183be6a21e72fcd15851c1781b6433271c6cb3203ffa1d75179"
+          }
+        },
+        {
+          "step": "step-03",
+          "role": "intake-coordinator",
+          "principal": "fiction-community-b:intake-coordinator",
+          "scope": "fiction-community-b",
+          "source_guard": false,
+          "artifact": {
+            "path": "fixtures/alternative-context-slot-current.json",
+            "sha256": "2b663052cba067d584728bc67eab6ed6216ae28be402137b6d99fc6c64fdc439"
+          }
+        },
+        {
+          "step": "step-04",
+          "role": "social-worker",
+          "principal": "fiction-community-b:social-worker",
+          "scope": "fiction-community-b",
+          "source_guard": true,
+          "artifact": {
+            "path": "fixtures/alternative-context-transfer-current.json",
+            "sha256": "0bc323f5109af488d9bbc23702cf843d81233f69120c9d30abe8e1d3f57966bc"
+          }
+        },
+        {
+          "step": "step-05",
+          "role": "intake-coordinator",
+          "principal": "fiction-community-b:intake-coordinator",
+          "scope": "fiction-community-b",
+          "source_guard": false,
+          "artifact": {
+            "path": "fixtures/alternative-context-intake-receipt.json",
+            "sha256": "fe2b03bcadc0bc5f265ef4d263023123e8ca1670cd0f5d6803a9dd30277f4a92"
+          }
+        },
+        {
+          "step": "step-06",
+          "role": "social-worker",
+          "principal": "fiction-community-b:social-worker",
+          "scope": "fiction-community-b",
+          "source_guard": true,
+          "artifact": {
+            "path": "fixtures/alternative-context-resident-confirmation.json",
+            "sha256": "81a3dd1237a988adbe5eaa2ebf5a1bafd44ad6dae813b94b8ce2fc884ddcf363"
+          }
+        }
+      ],
       "interruption": {
-        "before": "step-04",
-        "owner": "resident",
-        "condition": "The alternative record is not yet attributable to the correct item and revision. A resident changes their preference for an intake referral; preserve a restricted intake copy.",
-        "recovery": "Adapt the source exception review to the alternate item: Return the draft to the social worker and repeat the preview before sharing. Require a locally reviewed evidence reference, never an actual owner approval.",
-        "proof": "Alternate context review note identifying item, scope and version; Fresh permission for the smaller set of fields is the source analogy.",
-        "recovery_evidence": {
-          "token": "FIXTURE-W028-transfer-RECOVERY",
-          "scope": "fiction-a",
-          "version": "fixture-v2",
-          "claim": "Alternate context review note identifying item, scope and version; Fresh permission for the smaller set of fields is the source analogy.",
-          "reviewed": true,
-          "fictional": true
-        }
-      },
-      "expected_before_recovery": {
+        "kind": "outside-window",
+        "before": "step-03",
+        "owner": "intake-coordinator",
+        "condition": "Initial anonymous slot is offered at 14:30 outside 16:00–17:00.",
+        "prior_permission": null,
+        "revision": null,
+        "rejected_artifact": {
+          "path": "fixtures/alternative-context-slot-outside-window.json",
+          "sha256": "6527d544d3dacffe7b0f35dd0a9dba95ad21b8daead5c876c130c64165a01b1b"
+        },
+        "recovery_artifact": {
+          "path": "fixtures/alternative-context-slot-current.json",
+          "sha256": "2b663052cba067d584728bc67eab6ed6216ae28be402137b6d99fc6c64fdc439"
+        },
+        "retained": [
+          "step-01",
+          "step-02"
+        ],
+        "invalidated": [],
         "blocked": [
+          "step-03",
           "step-04",
           "step-05",
           "step-06"
         ],
-        "retained": [
-          "step-01",
-          "step-02",
-          "step-03"
-        ]
+        "recovery": "Retain D01 and D02 and contact restrictions; discard invalid slot proposal and obtain a new anonymous slot inside agreed window, without sharing contact or history."
       },
-      "expected_after_recovery": {
+      "expected": {
         "completed": [
           "step-01",
           "step-02",
@@ -296,97 +366,157 @@
           "step-05",
           "step-06"
         ],
+        "days_from_effective_permission": 3,
+        "approved_fields": {
+          "appointment_type": "community-orientation-intake",
+          "callback_window": [
+            "16:00",
+            "17:00"
+          ],
+          "preferred_contact_token": "MOCK-PREFERRED-fiction-community-b",
+          "contact_method": "private-message",
+          "no_voicemail": true
+        },
+        "intake_accepted": true,
+        "anonymous_slot_projection": {
+          "enquiry_code": "ANON-C19-B",
+          "named_desk": "mock-community-intake-b",
+          "window": [
+            "16:00",
+            "17:00"
+          ]
+        },
+        "foreign_or_public_projection": {},
         "native_effect": false
-      },
-      "expected_negative_cases": [
-        "wrong_scope",
-        "missing_guard_evidence",
-        "missing_recovery",
-        "stale_version"
-      ]
+      }
     },
     {
-      "scenario": "correction",
-      "trigger": "The resident narrows permission again before transfer; remove the disallowed fields and request a new scoped acceptance.",
-      "outcome": "Affected candidate remains held until the revised evidence is verified. Unaffected completed checkpoints are retained. Measure: blocked decisions before/after review and time to revised evidence; source: Days from the resident’s permission to their confirmation of an intake appointment.",
-      "evidence": {
-        "step-01": {
-          "token": "FIXTURE-W028-correction-step-01",
-          "scope": "fiction-a",
-          "version": "fixture-v1",
-          "claim": "Candidate evidence: Request H38 with a callback window and no voicemail",
-          "guard_reviewed": true,
-          "fictional": true
-        },
-        "step-02": {
-          "token": "FIXTURE-W028-correction-step-02",
-          "scope": "fiction-a",
-          "version": "fixture-v1",
-          "claim": "Candidate evidence: Permission naming the intake desk and approved contact details",
-          "guard_reviewed": true,
-          "fictional": true
-        },
-        "step-03": {
-          "token": "FIXTURE-W028-correction-step-03",
-          "scope": "fiction-a",
-          "version": "fixture-v1",
-          "claim": "Candidate evidence: Held appointment linked to an enquiry code",
-          "guard_reviewed": true,
-          "fictional": true
-        },
-        "step-04": {
-          "token": "FIXTURE-W028-correction-step-04",
-          "scope": "fiction-a",
-          "version": "fixture-v1",
-          "claim": "Candidate evidence: Transfer record with permission reference and callback limits; explicit item and revision match required.",
-          "guard_reviewed": true,
-          "fictional": true
-        },
-        "step-05": {
-          "token": "FIXTURE-W028-correction-step-05",
-          "scope": "fiction-a",
-          "version": "fixture-v1",
-          "claim": "Candidate evidence: Intake receipt naming the appointment and desk contact",
-          "guard_reviewed": true,
-          "fictional": true
-        },
-        "step-06": {
-          "token": "FIXTURE-W028-correction-step-06",
-          "scope": "fiction-a",
-          "version": "fixture-v1",
-          "claim": "Candidate evidence: Resident confirmation of the appointment and contact route",
-          "guard_reviewed": true,
-          "fictional": true
-        }
+      "id": "correction",
+      "scope": "fiction-housing-c",
+      "referral_ref": "H38",
+      "principals": {
+        "intake-coordinator": "fiction-housing-c:intake-coordinator",
+        "resident": "fiction-housing-c:resident",
+        "social-worker": "fiction-housing-c:social-worker"
       },
+      "initial": {
+        "enquiry_code": "ANON-H38-C",
+        "named_desk": "mock-housing-desk-c",
+        "window": [
+          "12:00",
+          "13:00"
+        ],
+        "restricted_file": {
+          "path": "fixtures/correction-restricted-file.json",
+          "sha256": "dc6dfeeb422daf25b1b095ee9da7622b210759a85bafa696935bd2693ba2be8f"
+        },
+        "completed": [],
+        "native_effect": false
+      },
+      "evidence": [
+        {
+          "step": "step-01",
+          "role": "social-worker",
+          "principal": "fiction-housing-c:social-worker",
+          "scope": "fiction-housing-c",
+          "source_guard": false,
+          "artifact": {
+            "path": "fixtures/correction-request.json",
+            "sha256": "0bb5a7e11e373fa87b6d7c345ee341a60bd98ee5a20c09f3d13a341420f70119"
+          }
+        },
+        {
+          "step": "step-02",
+          "role": "resident",
+          "principal": "fiction-housing-c:resident",
+          "scope": "fiction-housing-c",
+          "source_guard": true,
+          "artifact": {
+            "path": "fixtures/correction-permission-current.json",
+            "sha256": "d36e87e86352dc60e0604230e81bd05d92e82019802f1b404df46f3c921c9d45"
+          }
+        },
+        {
+          "step": "step-03",
+          "role": "intake-coordinator",
+          "principal": "fiction-housing-c:intake-coordinator",
+          "scope": "fiction-housing-c",
+          "source_guard": false,
+          "artifact": {
+            "path": "fixtures/correction-slot-current.json",
+            "sha256": "d9eb232ec4eb08d52d6122faf58c455b2c0109c6b291d984934f6a0afc94aa91"
+          }
+        },
+        {
+          "step": "step-04",
+          "role": "social-worker",
+          "principal": "fiction-housing-c:social-worker",
+          "scope": "fiction-housing-c",
+          "source_guard": true,
+          "artifact": {
+            "path": "fixtures/correction-transfer-current.json",
+            "sha256": "fddea800866032fd23caf0781bdb24134d5cbc0d950fc8fef4b8ff5023296374"
+          }
+        },
+        {
+          "step": "step-05",
+          "role": "intake-coordinator",
+          "principal": "fiction-housing-c:intake-coordinator",
+          "scope": "fiction-housing-c",
+          "source_guard": false,
+          "artifact": {
+            "path": "fixtures/correction-intake-receipt.json",
+            "sha256": "3fe063a175d881959ac0ba765c46d64bee590f49d259c08fcea9d79e11df199d"
+          }
+        },
+        {
+          "step": "step-06",
+          "role": "social-worker",
+          "principal": "fiction-housing-c:social-worker",
+          "scope": "fiction-housing-c",
+          "source_guard": true,
+          "artifact": {
+            "path": "fixtures/correction-resident-confirmation.json",
+            "sha256": "5a561334cb2c52018c304c407c1a3ab0c33a32ae9399fdb6e338950e05b3e072"
+          }
+        }
+      ],
       "interruption": {
+        "kind": "withdrawn-contact",
         "before": "step-04",
         "owner": "resident",
-        "condition": "The resident narrows permission again before transfer; remove the disallowed fields and request a new scoped acceptance.",
-        "recovery": "Do not use withdrawn or ambiguous material; preserve permitted history and seek a current, correctly scoped owner-review proposal. Source analogue: Return the draft to the social worker and repeat the preview before sharing.",
-        "proof": "Fictional replacement evidence token, source version and review note; original evidence type: Fresh permission for the smaller set of fields",
-        "recovery_evidence": {
-          "token": "FIXTURE-W028-correction-RECOVERY",
-          "scope": "fiction-a",
-          "version": "fixture-v2",
-          "claim": "Fictional replacement evidence token, source version and review note; original evidence type: Fresh permission for the smaller set of fields",
-          "reviewed": true,
-          "fictional": true
-        }
-      },
-      "expected_before_recovery": {
+        "condition": "Original contact method and token withdrawn before D04, even though a valid slot exists.",
+        "prior_permission": {
+          "path": "fixtures/correction-permission-initial.json",
+          "sha256": "d0022dcd11fb8d1443179e0b4f27bec34a798c51dca29dc38639d5b9744c90d0"
+        },
+        "revision": {
+          "path": "fixtures/correction-permission-revision.json",
+          "sha256": "c2b5decf3656c688ad67d7576bf4974f29c3fec1fbcd955eaac5b0d25b3714a8"
+        },
+        "rejected_artifact": {
+          "path": "fixtures/correction-transfer-rejected.json",
+          "sha256": "b5d381c5ef491a9c1e76b0ad3886a3924dd4a6df974b16a5c945a46e881fc958"
+        },
+        "recovery_artifact": {
+          "path": "fixtures/correction-permission-current.json",
+          "sha256": "d36e87e86352dc60e0604230e81bd05d92e82019802f1b404df46f3c921c9d45"
+        },
+        "retained": [
+          "step-01",
+          "step-03"
+        ],
+        "invalidated": [
+          "step-02"
+        ],
         "blocked": [
           "step-04",
           "step-05",
           "step-06"
         ],
-        "retained": [
-          "step-01",
-          "step-02",
-          "step-03"
-        ]
+        "recovery": "Never use withdrawn route; retain D01/D03, invalidate D02, repeat preview with new explicit resident-chosen private method and token; fresh permission solely for same named desk and referral."
       },
-      "expected_after_recovery": {
+      "expected": {
         "completed": [
           "step-01",
           "step-02",
@@ -395,14 +525,29 @@
           "step-05",
           "step-06"
         ],
+        "days_from_effective_permission": 4,
+        "approved_fields": {
+          "appointment_type": "housing-intake",
+          "callback_window": [
+            "12:00",
+            "13:00"
+          ],
+          "preferred_contact_token": "MOCK-REPLACEMENT-fiction-housing-c",
+          "contact_method": "private-message",
+          "no_voicemail": true
+        },
+        "intake_accepted": true,
+        "anonymous_slot_projection": {
+          "enquiry_code": "ANON-H38-C",
+          "named_desk": "mock-housing-desk-c",
+          "window": [
+            "12:00",
+            "13:00"
+          ]
+        },
+        "foreign_or_public_projection": {},
         "native_effect": false
-      },
-      "expected_negative_cases": [
-        "wrong_scope",
-        "missing_guard_evidence",
-        "missing_recovery",
-        "stale_version"
-      ]
+      }
     }
   ]
 }

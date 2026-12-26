@@ -1,20 +1,14 @@
 {
-  "classification": "fictional_simulation",
-  "assignment": "R029",
-  "workflow_ref": "workflow:W029",
-  "workflow_sha256": "749285f669af3054941107328ee3d75807fd6cbe6da24f15cb12dcad0eafc7c9",
-  "source_frame": {
-    "id": "horaires-contradictoires",
-    "evidence_locator": "docs/banque-worlds/INDEX_TRAMES_EXISTANTES.md",
-    "relationship": "candidate analogy only"
-  },
+  "classification": "fictional_visit_record_coordination_only",
+  "native_effect": false,
+  "measure": "Hours from the missed-visit report to a replacement time accepted by the resident.",
   "decision_mapping": [
     {
       "native_decision": "D01",
       "local_step": "step-01",
       "pattern": "M40",
       "actor": "Home support worker",
-      "scope_place_reference": "Orgo · My visits → Tuesday V32",
+      "station": "Orgo · My visits → Tuesday V32",
       "source_guard": false,
       "needs": []
     },
@@ -23,7 +17,7 @@
       "local_step": "step-02",
       "pattern": "M11",
       "actor": "Roster coordinator",
-      "scope_place_reference": "Orgo · Coverage → Wednesday",
+      "station": "Orgo · Coverage → Wednesday",
       "source_guard": false,
       "needs": [
         "step-01"
@@ -34,7 +28,7 @@
       "local_step": "step-03",
       "pattern": "M07",
       "actor": "Resident",
-      "scope_place_reference": "Kor · My visits → Replacement offer",
+      "station": "Kor · My visits → Replacement offer",
       "source_guard": true,
       "needs": [
         "step-02"
@@ -45,7 +39,7 @@
       "local_step": "step-04",
       "pattern": "M25",
       "actor": "Home support worker",
-      "scope_place_reference": "Orgo · V32 → Replacement V33",
+      "station": "Orgo · V32 → Replacement V33",
       "source_guard": false,
       "needs": [
         "step-03"
@@ -56,7 +50,7 @@
       "local_step": "step-05",
       "pattern": "M22",
       "actor": "Replacement worker",
-      "scope_place_reference": "Orgo · My visits → V33",
+      "station": "Orgo · My visits → V33",
       "source_guard": false,
       "needs": [
         "step-04"
@@ -67,7 +61,7 @@
       "local_step": "step-06",
       "pattern": "M59",
       "actor": "Home support worker",
-      "scope_place_reference": "Orgo · Coverage review → V32",
+      "station": "Orgo · Coverage review → V32",
       "source_guard": true,
       "needs": [
         "step-05"
@@ -75,119 +69,139 @@
     }
   ],
   "source_exception": {
-    "before": "step-05",
-    "native_before": "D05",
+    "before": "D05",
     "pattern": "M31",
-    "owner": "replacement-worker",
-    "condition": "An old roster still lists Tuesday’s worker",
+    "actor": "Replacement worker",
+    "station": "Orgo · My visits → Assignment refresh",
+    "action": "Reopen V33 from the accepted handoff and compare the current assignment.",
     "recovery": "Ask the roster coordinator to correct the assignment and refresh the visit list.",
     "proof": "V33 displays the agreed replacement worker"
   },
-  "success_measure": "Hours from the missed-visit report to a replacement time accepted by the resident.",
-  "privacy_boundary": "Keep entry details and household notes in the assigned worker’s private view. Use a visit code on the roster.",
-  "initial": {
-    "scope": "fiction-a",
-    "completed": [],
-    "native_effect": false
-  },
-  "projection": {
-    "private": {
-      "source_note": "SYNTHETIC-PRIVATE-W029",
-      "restricted_receipt": "SYNTHETIC-OWNER-REVIEW-ONLY"
-    },
-    "allowed_candidate_fields": [
-      "case_ref",
-      "review_status"
-    ],
-    "candidate": {
-      "case_ref": "FICTION-W029",
-      "review_status": "candidate only"
-    },
-    "public_release_authorized": false
-  },
   "scenarios": [
     {
-      "scenario": "original",
-      "trigger": "Fictional source-pattern rehearsal: A resident reports that Tuesday’s agreed home support visit did not take place. A replacement worker has an opening on Wednesday.",
-      "outcome": "Expected fictional finish: The resident confirms the replacement visit took place. The missed Tuesday visit remains visible in the service record. Measurement: Hours from the missed-visit report to a replacement time accepted by the resident.",
-      "evidence": {
-        "step-01": {
-          "token": "FIXTURE-W029-original-step-01",
-          "scope": "fiction-a",
-          "version": "fixture-v1",
-          "claim": "Candidate evidence: V32 marked missed with the report time",
-          "guard_reviewed": true,
-          "fictional": true
-        },
-        "step-02": {
-          "token": "FIXTURE-W029-original-step-02",
-          "scope": "fiction-a",
-          "version": "fixture-v1",
-          "claim": "Candidate evidence: Worker acceptance with a proposed arrival window",
-          "guard_reviewed": true,
-          "fictional": true
-        },
-        "step-03": {
-          "token": "FIXTURE-W029-original-step-03",
-          "scope": "fiction-a",
-          "version": "fixture-v1",
-          "claim": "Candidate evidence: Resident agreement to the new worker and time",
-          "guard_reviewed": true,
-          "fictional": true
-        },
-        "step-04": {
-          "token": "FIXTURE-W029-original-step-04",
-          "scope": "fiction-a",
-          "version": "fixture-v1",
-          "claim": "Candidate evidence: Linked visits with an accepted list of outstanding items",
-          "guard_reviewed": true,
-          "fictional": true
-        },
-        "step-05": {
-          "token": "FIXTURE-W029-original-step-05",
-          "scope": "fiction-a",
-          "version": "fixture-v1",
-          "claim": "Candidate evidence: V33 visit note and resident confirmation of completion",
-          "guard_reviewed": true,
-          "fictional": true
-        },
-        "step-06": {
-          "token": "FIXTURE-W029-original-step-06",
-          "scope": "fiction-a",
-          "version": "fixture-v1",
-          "claim": "Candidate evidence: V33 completed and V32 retained as a missed visit",
-          "guard_reviewed": true,
-          "fictional": true
-        }
+      "id": "original",
+      "scope": "fiction-home-a",
+      "case_ref": "V32",
+      "principals": {
+        "resident": "fiction-home-a:resident",
+        "replacement-worker": "fiction-home-a:replacement-worker",
+        "home-support-worker": "fiction-home-a:home-support-worker",
+        "roster-coordinator": "fiction-home-a:roster-coordinator"
       },
+      "initial": {
+        "scheduled": {
+          "path": "fixtures/original-scheduled-original.json",
+          "sha256": "41d41c839971a787a5171668a886797e9ff52b3a02ea3929fbd460bcaa9053d7"
+        },
+        "replacement_code": "V33",
+        "original_worker": "fiction-home-a:original-worker",
+        "completed": [],
+        "native_effect": false
+      },
+      "roster": {
+        "path": "fixtures/original-roster-current.json",
+        "sha256": "1cf79f810a0893c50d2bfd88c97bcd71fcf340790a7d7f9d448279baf5d888ca"
+      },
+      "private_view": {
+        "path": "fixtures/original-assigned-private-view.json",
+        "sha256": "c876e5cfff1eece0f435c696f77884545c93fc99d10ee74c7c64ff131efc20b6"
+      },
+      "evidence": [
+        {
+          "step": "step-01",
+          "role": "home-support-worker",
+          "principal": "fiction-home-a:home-support-worker",
+          "scope": "fiction-home-a",
+          "source_guard": false,
+          "artifact": {
+            "path": "fixtures/original-missed-record.json",
+            "sha256": "f007d14a4a8bc0ba5b61bf27d5b7fd259c54547c45022d6d9ada1e53691074bc"
+          }
+        },
+        {
+          "step": "step-02",
+          "role": "roster-coordinator",
+          "principal": "fiction-home-a:roster-coordinator",
+          "scope": "fiction-home-a",
+          "source_guard": false,
+          "artifact": {
+            "path": "fixtures/original-offer-current.json",
+            "sha256": "9e17640a30fa93e2a504618f2804e500756b0a633eab2158af0445064e8486eb"
+          }
+        },
+        {
+          "step": "step-03",
+          "role": "resident",
+          "principal": "fiction-home-a:resident",
+          "scope": "fiction-home-a",
+          "source_guard": true,
+          "artifact": {
+            "path": "fixtures/original-resident-acceptance.json",
+            "sha256": "88d6bdec2f31ce0fe97a47aed9b04ad6d99e26a002372d7807c7cd43fa8b3a4e"
+          }
+        },
+        {
+          "step": "step-04",
+          "role": "home-support-worker",
+          "principal": "fiction-home-a:home-support-worker",
+          "scope": "fiction-home-a",
+          "source_guard": false,
+          "artifact": {
+            "path": "fixtures/original-handoff.json",
+            "sha256": "e8962462624356e2cb986888e7521962d1a21eef7be0c5002b3b2230c128b09e"
+          }
+        },
+        {
+          "step": "step-05",
+          "role": "replacement-worker",
+          "principal": "fiction-home-a:replacement-worker",
+          "scope": "fiction-home-a",
+          "source_guard": false,
+          "artifact": {
+            "path": "fixtures/original-visit-review.json",
+            "sha256": "99291460aa41f0a1910461608e39a47f911497f9cdddaae59a34d7a425f80795"
+          }
+        },
+        {
+          "step": "step-06",
+          "role": "home-support-worker",
+          "principal": "fiction-home-a:home-support-worker",
+          "scope": "fiction-home-a",
+          "source_guard": true,
+          "artifact": {
+            "path": "fixtures/original-closure.json",
+            "sha256": "bc7e04cd6eecc584221579a7dc9d68274de0cd13e2c5c0ca5bd6bd5d6e561eed"
+          }
+        }
+      ],
       "interruption": {
+        "kind": "stale-roster",
         "before": "step-05",
         "owner": "replacement-worker",
-        "condition": "An old roster still lists Tuesday’s worker",
-        "recovery": "Ask the roster coordinator to correct the assignment and refresh the visit list.",
-        "proof": "V33 displays the agreed replacement worker",
-        "recovery_evidence": {
-          "token": "FIXTURE-W029-original-RECOVERY",
-          "scope": "fiction-a",
-          "version": "fixture-v2",
-          "claim": "V33 displays the agreed replacement worker",
-          "reviewed": true,
-          "fictional": true
-        }
-      },
-      "expected_before_recovery": {
-        "blocked": [
-          "step-05",
-          "step-06"
-        ],
+        "condition": "Old roster for V33 still names Tuesday’s worker.",
+        "rejected_artifact": {
+          "path": "fixtures/original-roster-stale.json",
+          "sha256": "67d41bfe361c4e3e6abf0c109a66ea0ebbb7a7bf862caeba1a4015073d7d4204"
+        },
+        "prior_note": null,
+        "recovery_artifact": {
+          "path": "fixtures/original-roster-refresh.json",
+          "sha256": "fa47f3e06b186bd688db6520ec3c8cd2084b99a4e400cc69cd570ef24ecac2c6"
+        },
         "retained": [
           "step-01",
           "step-02",
           "step-03",
           "step-04"
-        ]
+        ],
+        "invalidated": [],
+        "blocked": [
+          "step-05",
+          "step-06"
+        ],
+        "recovery": "Reopen exact accepted handoff, compare assignment, request coordinator correction and refresh visit list. Retain D01–D04; show agreed replacement worker only."
       },
-      "expected_after_recovery": {
+      "expected": {
         "completed": [
           "step-01",
           "step-02",
@@ -196,97 +210,146 @@
           "step-05",
           "step-06"
         ],
+        "hours_to_resident_acceptance": 3,
+        "missed_status": "missed",
+        "replacement_status": "completed",
+        "roster_projection": {
+          "visit_code": "V33",
+          "worker_label": "MOCK-REPLACEMENT-fiction-home-a",
+          "arrival_window": [
+            "2030-08-07T10:00:00Z",
+            "2030-08-07T11:00:00Z"
+          ],
+          "status": "scheduled"
+        },
+        "public_or_foreign_projection": {},
         "native_effect": false
-      },
-      "expected_negative_cases": [
-        "wrong_scope",
-        "missing_guard_evidence",
-        "missing_recovery",
-        "stale_version"
-      ]
+      }
     },
     {
-      "scenario": "transfer",
-      "trigger": "A missed volunteer visit is replaced with a different appointment; preserve the missed record.",
-      "outcome": "A reviewed local candidate addresses this trigger with an equivalent evidence route. Measurement: elapsed minutes from alternative report to reviewed candidate; original measure remains Hours from the missed-visit report to a replacement time accepted by the resident.",
-      "evidence": {
-        "step-01": {
-          "token": "FIXTURE-W029-transfer-step-01",
-          "scope": "fiction-a",
-          "version": "fixture-v1",
-          "claim": "Candidate evidence: V32 marked missed with the report time",
-          "guard_reviewed": true,
-          "fictional": true
-        },
-        "step-02": {
-          "token": "FIXTURE-W029-transfer-step-02",
-          "scope": "fiction-a",
-          "version": "fixture-v1",
-          "claim": "Candidate evidence: Worker acceptance with a proposed arrival window",
-          "guard_reviewed": true,
-          "fictional": true
-        },
-        "step-03": {
-          "token": "FIXTURE-W029-transfer-step-03",
-          "scope": "fiction-a",
-          "version": "fixture-v1",
-          "claim": "Candidate evidence: Resident agreement to the new worker and time",
-          "guard_reviewed": true,
-          "fictional": true
-        },
-        "step-04": {
-          "token": "FIXTURE-W029-transfer-step-04",
-          "scope": "fiction-a",
-          "version": "fixture-v1",
-          "claim": "Candidate evidence: Linked visits with an accepted list of outstanding items",
-          "guard_reviewed": true,
-          "fictional": true
-        },
-        "step-05": {
-          "token": "FIXTURE-W029-transfer-step-05",
-          "scope": "fiction-a",
-          "version": "fixture-v1",
-          "claim": "Candidate evidence: V33 visit note and resident confirmation of completion; explicit item and revision match required.",
-          "guard_reviewed": true,
-          "fictional": true
-        },
-        "step-06": {
-          "token": "FIXTURE-W029-transfer-step-06",
-          "scope": "fiction-a",
-          "version": "fixture-v1",
-          "claim": "Candidate evidence: V33 completed and V32 retained as a missed visit",
-          "guard_reviewed": true,
-          "fictional": true
-        }
+      "id": "alternative-context",
+      "scope": "fiction-community-b",
+      "case_ref": "C12",
+      "principals": {
+        "resident": "fiction-community-b:resident",
+        "replacement-worker": "fiction-community-b:replacement-worker",
+        "home-support-worker": "fiction-community-b:home-support-worker",
+        "roster-coordinator": "fiction-community-b:roster-coordinator"
       },
+      "initial": {
+        "scheduled": {
+          "path": "fixtures/alternative-context-scheduled-original.json",
+          "sha256": "9cc2022bbe6ea58615e95fee02b6597f2d627fa92bc5f596dde28b961365e413"
+        },
+        "replacement_code": "C13",
+        "original_worker": "fiction-community-b:original-worker",
+        "completed": [],
+        "native_effect": false
+      },
+      "roster": {
+        "path": "fixtures/alternative-context-roster-current.json",
+        "sha256": "389ee7bb9bee39f398a58498f661401bbc7e993c6f21208a151d85d0809f5a30"
+      },
+      "private_view": {
+        "path": "fixtures/alternative-context-assigned-private-view.json",
+        "sha256": "fa8bab650edd26bb4782d89fbc056035ffd3e3ad425630eac318aa8d7b02d381"
+      },
+      "evidence": [
+        {
+          "step": "step-01",
+          "role": "home-support-worker",
+          "principal": "fiction-community-b:home-support-worker",
+          "scope": "fiction-community-b",
+          "source_guard": false,
+          "artifact": {
+            "path": "fixtures/alternative-context-missed-record.json",
+            "sha256": "eecc0095752e475d70217c68e613cb1726dac50eb27f8b4e40935044c897f75a"
+          }
+        },
+        {
+          "step": "step-02",
+          "role": "roster-coordinator",
+          "principal": "fiction-community-b:roster-coordinator",
+          "scope": "fiction-community-b",
+          "source_guard": false,
+          "artifact": {
+            "path": "fixtures/alternative-context-offer-current.json",
+            "sha256": "ff448e1e496c3f0b47c07abffb32ea50eedcc36ffc2312c1c51fe44c7df00ef6"
+          }
+        },
+        {
+          "step": "step-03",
+          "role": "resident",
+          "principal": "fiction-community-b:resident",
+          "scope": "fiction-community-b",
+          "source_guard": true,
+          "artifact": {
+            "path": "fixtures/alternative-context-resident-acceptance.json",
+            "sha256": "42d0d99f47c1976ff39d1db82d083425e2cc5d74862b6a2eb0357f51f42325d8"
+          }
+        },
+        {
+          "step": "step-04",
+          "role": "home-support-worker",
+          "principal": "fiction-community-b:home-support-worker",
+          "scope": "fiction-community-b",
+          "source_guard": false,
+          "artifact": {
+            "path": "fixtures/alternative-context-handoff.json",
+            "sha256": "340640c2fdcd3827595b98e719a3de6a88d9c482de94a37f3e6f20acbb9a014d"
+          }
+        },
+        {
+          "step": "step-05",
+          "role": "replacement-worker",
+          "principal": "fiction-community-b:replacement-worker",
+          "scope": "fiction-community-b",
+          "source_guard": false,
+          "artifact": {
+            "path": "fixtures/alternative-context-visit-review.json",
+            "sha256": "666a6dc8e8506473ba4c68a2aadbad83e794dfb35a4322d79e857917d617f9ea"
+          }
+        },
+        {
+          "step": "step-06",
+          "role": "home-support-worker",
+          "principal": "fiction-community-b:home-support-worker",
+          "scope": "fiction-community-b",
+          "source_guard": true,
+          "artifact": {
+            "path": "fixtures/alternative-context-closure.json",
+            "sha256": "3dc2de29ed735dffc891eb870328257557969841e576dc5eca9982a7c1cb6a49"
+          }
+        }
+      ],
       "interruption": {
-        "before": "step-05",
-        "owner": "replacement-worker",
-        "condition": "The alternative record is not yet attributable to the correct item and revision. A missed volunteer visit is replaced with a different appointment; preserve the missed record.",
-        "recovery": "Adapt the source exception review to the alternate item: Ask the roster coordinator to correct the assignment and refresh the visit list. Require a locally reviewed evidence reference, never an actual owner approval.",
-        "proof": "Alternate context review note identifying item, scope and version; V33 displays the agreed replacement worker is the source analogy.",
-        "recovery_evidence": {
-          "token": "FIXTURE-W029-transfer-RECOVERY",
-          "scope": "fiction-a",
-          "version": "fixture-v2",
-          "claim": "Alternate context review note identifying item, scope and version; V33 displays the agreed replacement worker is the source analogy.",
-          "reviewed": true,
-          "fictional": true
-        }
-      },
-      "expected_before_recovery": {
+        "kind": "worker-declines",
+        "before": "step-02",
+        "owner": "roster-coordinator",
+        "condition": "First proposed cover volunteer explicitly declines; no worker acceptance.",
+        "rejected_artifact": {
+          "path": "fixtures/alternative-context-offer-declined.json",
+          "sha256": "0289d173537757394df48c48814aa620d530ed6bebf581113cd585e50fa96ddd"
+        },
+        "prior_note": null,
+        "recovery_artifact": {
+          "path": "fixtures/alternative-context-offer-current.json",
+          "sha256": "ff448e1e496c3f0b47c07abffb32ea50eedcc36ffc2312c1c51fe44c7df00ef6"
+        },
+        "retained": [
+          "step-01"
+        ],
+        "invalidated": [],
         "blocked": [
+          "step-02",
+          "step-03",
+          "step-04",
           "step-05",
           "step-06"
         ],
-        "retained": [
-          "step-01",
-          "step-02",
-          "step-03",
-          "step-04"
-        ]
+        "recovery": "Retain D01 missed record; obtain independent explicit cover acceptance from the second volunteer before seeking resident agreement. Do not silently reassign."
       },
-      "expected_after_recovery": {
+      "expected": {
         "completed": [
           "step-01",
           "step-02",
@@ -295,97 +358,150 @@
           "step-05",
           "step-06"
         ],
+        "hours_to_resident_acceptance": 5,
+        "missed_status": "missed",
+        "replacement_status": "completed",
+        "roster_projection": {
+          "visit_code": "C13",
+          "worker_label": "MOCK-REPLACEMENT-fiction-community-b",
+          "arrival_window": [
+            "2030-08-07T13:00:00Z",
+            "2030-08-07T14:00:00Z"
+          ],
+          "status": "scheduled"
+        },
+        "public_or_foreign_projection": {},
         "native_effect": false
-      },
-      "expected_negative_cases": [
-        "wrong_scope",
-        "missing_guard_evidence",
-        "missing_recovery",
-        "stale_version"
-      ]
+      }
     },
     {
-      "scenario": "correction",
-      "trigger": "The assignment roster references an old substitute; hold the replacement until an explicit current acceptance.",
-      "outcome": "Affected candidate remains held until the revised evidence is verified. Unaffected completed checkpoints are retained. Measure: blocked decisions before/after review and time to revised evidence; source: Hours from the missed-visit report to a replacement time accepted by the resident.",
-      "evidence": {
-        "step-01": {
-          "token": "FIXTURE-W029-correction-step-01",
-          "scope": "fiction-a",
-          "version": "fixture-v1",
-          "claim": "Candidate evidence: V32 marked missed with the report time",
-          "guard_reviewed": true,
-          "fictional": true
-        },
-        "step-02": {
-          "token": "FIXTURE-W029-correction-step-02",
-          "scope": "fiction-a",
-          "version": "fixture-v1",
-          "claim": "Candidate evidence: Worker acceptance with a proposed arrival window",
-          "guard_reviewed": true,
-          "fictional": true
-        },
-        "step-03": {
-          "token": "FIXTURE-W029-correction-step-03",
-          "scope": "fiction-a",
-          "version": "fixture-v1",
-          "claim": "Candidate evidence: Resident agreement to the new worker and time",
-          "guard_reviewed": true,
-          "fictional": true
-        },
-        "step-04": {
-          "token": "FIXTURE-W029-correction-step-04",
-          "scope": "fiction-a",
-          "version": "fixture-v1",
-          "claim": "Candidate evidence: Linked visits with an accepted list of outstanding items",
-          "guard_reviewed": true,
-          "fictional": true
-        },
-        "step-05": {
-          "token": "FIXTURE-W029-correction-step-05",
-          "scope": "fiction-a",
-          "version": "fixture-v1",
-          "claim": "Candidate evidence: V33 visit note and resident confirmation of completion; explicit item and revision match required.",
-          "guard_reviewed": true,
-          "fictional": true
-        },
-        "step-06": {
-          "token": "FIXTURE-W029-correction-step-06",
-          "scope": "fiction-a",
-          "version": "fixture-v1",
-          "claim": "Candidate evidence: V33 completed and V32 retained as a missed visit",
-          "guard_reviewed": true,
-          "fictional": true
-        }
+      "id": "correction",
+      "scope": "fiction-home-c",
+      "case_ref": "V32",
+      "principals": {
+        "resident": "fiction-home-c:resident",
+        "replacement-worker": "fiction-home-c:replacement-worker",
+        "home-support-worker": "fiction-home-c:home-support-worker",
+        "roster-coordinator": "fiction-home-c:roster-coordinator"
       },
+      "initial": {
+        "scheduled": {
+          "path": "fixtures/correction-scheduled-original.json",
+          "sha256": "1da4d0f3e4c18e15569ea4e6dc2e74fa2183ca31460dab0a542f5cd1e037efec"
+        },
+        "replacement_code": "V33",
+        "original_worker": "fiction-home-c:original-worker",
+        "completed": [],
+        "native_effect": false
+      },
+      "roster": {
+        "path": "fixtures/correction-roster-current.json",
+        "sha256": "69799fdab000e7ef9eae8d364ad310ddab2aa8f4e32402213f96531c25c71af9"
+      },
+      "private_view": {
+        "path": "fixtures/correction-assigned-private-view.json",
+        "sha256": "1ce6c47b6149cb8680b08c1765e2f1237885493a29e9fb51c2b79ced70607971"
+      },
+      "evidence": [
+        {
+          "step": "step-01",
+          "role": "home-support-worker",
+          "principal": "fiction-home-c:home-support-worker",
+          "scope": "fiction-home-c",
+          "source_guard": false,
+          "artifact": {
+            "path": "fixtures/correction-missed-record.json",
+            "sha256": "6d8c2d9d917a812ade60c87c80c40596cc47bb914055c9c9c45c7d0b2c3368c5"
+          }
+        },
+        {
+          "step": "step-02",
+          "role": "roster-coordinator",
+          "principal": "fiction-home-c:roster-coordinator",
+          "scope": "fiction-home-c",
+          "source_guard": false,
+          "artifact": {
+            "path": "fixtures/correction-offer-current.json",
+            "sha256": "3b055a4309c6843569332e836255f355e91356e3a25d9c803544d82844a38dc7"
+          }
+        },
+        {
+          "step": "step-03",
+          "role": "resident",
+          "principal": "fiction-home-c:resident",
+          "scope": "fiction-home-c",
+          "source_guard": true,
+          "artifact": {
+            "path": "fixtures/correction-resident-acceptance.json",
+            "sha256": "be5774d4611ecd0a5a2de1b75281dc405ec091c80fef0fd7acdcdf14b93b278e"
+          }
+        },
+        {
+          "step": "step-04",
+          "role": "home-support-worker",
+          "principal": "fiction-home-c:home-support-worker",
+          "scope": "fiction-home-c",
+          "source_guard": false,
+          "artifact": {
+            "path": "fixtures/correction-handoff.json",
+            "sha256": "befdd276856493894132b3ad08c095f2a4e1b044c9df04403f0c1c522f8b70e4"
+          }
+        },
+        {
+          "step": "step-05",
+          "role": "replacement-worker",
+          "principal": "fiction-home-c:replacement-worker",
+          "scope": "fiction-home-c",
+          "source_guard": false,
+          "artifact": {
+            "path": "fixtures/correction-visit-review.json",
+            "sha256": "527c560cff4265ee085375ac4d3dfca7bbe22d064b2125acc719558333212134"
+          }
+        },
+        {
+          "step": "step-06",
+          "role": "home-support-worker",
+          "principal": "fiction-home-c:home-support-worker",
+          "scope": "fiction-home-c",
+          "source_guard": true,
+          "artifact": {
+            "path": "fixtures/correction-closure.json",
+            "sha256": "315e591301b7244f017b91f701f63e9feacd9b5ddffce172a78155fe58ce9853"
+          }
+        }
+      ],
       "interruption": {
-        "before": "step-05",
-        "owner": "replacement-worker",
-        "condition": "The assignment roster references an old substitute; hold the replacement until an explicit current acceptance.",
-        "recovery": "Do not use withdrawn or ambiguous material; preserve permitted history and seek a current, correctly scoped owner-review proposal. Source analogue: Ask the roster coordinator to correct the assignment and refresh the visit list.",
-        "proof": "Fictional replacement evidence token, source version and review note; original evidence type: V33 displays the agreed replacement worker",
-        "recovery_evidence": {
-          "token": "FIXTURE-W029-correction-RECOVERY",
-          "scope": "fiction-a",
-          "version": "fixture-v2",
-          "claim": "Fictional replacement evidence token, source version and review note; original evidence type: V33 displays the agreed replacement worker",
-          "reviewed": true,
-          "fictional": true
-        }
-      },
-      "expected_before_recovery": {
-        "blocked": [
-          "step-05",
-          "step-06"
-        ],
+        "kind": "incomplete-note",
+        "before": "step-06",
+        "owner": "home-support-worker",
+        "condition": "Provisional D05 note is incomplete; resident does not confirm completion.",
+        "rejected_artifact": {
+          "path": "fixtures/correction-resident-confirmation-partial.json",
+          "sha256": "43a22ef9691f83d5fb3c794b336df52249ccead140e82c3c5f9d5b56032f6e41"
+        },
+        "prior_note": {
+          "path": "fixtures/correction-visit-note-partial.json",
+          "sha256": "d99b0a12d45c9b3635745fa98746784bc7994042b653df6ab36da8725d2afc19"
+        },
+        "recovery_artifact": {
+          "path": "fixtures/correction-visit-review.json",
+          "sha256": "527c560cff4265ee085375ac4d3dfca7bbe22d064b2125acc719558333212134"
+        },
         "retained": [
           "step-01",
           "step-02",
           "step-03",
           "step-04"
-        ]
+        ],
+        "invalidated": [
+          "step-05"
+        ],
+        "blocked": [
+          "step-06"
+        ],
+        "recovery": "Do not close or fabricate completion. Keep D01–D04; retain partial note and resident refusal, verify revised note recording agreed items during the accepted visit window and obtain fresh exact resident confirmation before D06."
       },
-      "expected_after_recovery": {
+      "expected": {
         "completed": [
           "step-01",
           "step-02",
@@ -394,14 +510,21 @@
           "step-05",
           "step-06"
         ],
+        "hours_to_resident_acceptance": 4,
+        "missed_status": "missed",
+        "replacement_status": "completed",
+        "roster_projection": {
+          "visit_code": "V33",
+          "worker_label": "MOCK-REPLACEMENT-fiction-home-c",
+          "arrival_window": [
+            "2030-08-07T11:00:00Z",
+            "2030-08-07T12:00:00Z"
+          ],
+          "status": "scheduled"
+        },
+        "public_or_foreign_projection": {},
         "native_effect": false
-      },
-      "expected_negative_cases": [
-        "wrong_scope",
-        "missing_guard_evidence",
-        "missing_recovery",
-        "stale_version"
-      ]
+      }
     }
   ]
 }

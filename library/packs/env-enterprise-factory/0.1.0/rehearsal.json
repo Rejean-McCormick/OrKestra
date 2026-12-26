@@ -2,181 +2,2605 @@
   "format": "orkestra.environment-rehearsal-fixture/proposed-0.1",
   "assignment": "E030",
   "classification": "fictional_simulation",
-  "mandatory_rehearsal": "One batch fails review and holds only affected shipment; an alternate shift must accept before reassignment.",
-  "model_order": [
-    "production-operations",
-    "maintenance-coordination",
-    "quality-review",
-    "sales-and-administration",
-    "people-and-coverage"
-  ],
-  "inputs": {
-    "primary_scope": "batch-a",
-    "independent_scope": "fictional-other-scope",
-    "baseline_revision": "r1",
-    "candidate_revision": "r2",
-    "change": "batch A fails review; replacement coverage candidate B",
-    "exception": "batch A held; batch B independent; shift not reassigned before acceptance",
-    "private_field_categories": "personnel and maintenance diagnostics",
-    "candidate_projection": "affected shipment status and accepted shift coverage",
-    "owner_contract_adopted": false,
-    "authorization_granted": false
+  "scope": "Synthetic administrative decision table only; no native policy, industrial operation or owner application execution.",
+  "digest_profile": "Sorted compact UTF-8 JSON SHA-256 fixture only; not native canonicalization.",
+  "end_to_end": {
+    "entry": "BATCH-A/r1 failed; BATCH-B/r1 separately accepted; SHIFT-A/r1 outgoing-A; MT-A stale acknowledgement.",
+    "checkpoints": [
+      {
+        "model": "production-operations",
+        "proof": "A isolated; B unchanged; quality review task offered and accepted separately."
+      },
+      {
+        "model": "maintenance-coordination",
+        "proof": "MT-A remains held until exact review-task acceptance; never a quality clearance."
+      },
+      {
+        "model": "quality-review",
+        "proof": "Q-A/r1 failed; Q-B/r1 independently accepted."
+      },
+      {
+        "model": "sales-and-administration",
+        "proof": "SHIP-A held; SHIP-B candidate-ready with exact Q-B and separate shipping acceptance."
+      },
+      {
+        "model": "people-and-coverage",
+        "proof": "SHIFT-A/r2 alternate relief-B acceptance required, no actual assignment change."
+      }
+    ],
+    "exit": "One held shipment (A), one candidate shipment (B), one accepted alternate proposal; zero real effects. Refused relief leaves outgoing-A accountable. Correction needs exact new quality review and shipping acceptance.",
+    "privacy": "No staff details, compensation, supplier prices, machinery instructions or raw evidence transferred. Only minimal fictional scope-specific references; Beta independent."
   },
-  "checkpoints": [
+  "cases": [
     {
-      "model": "production-operations",
-      "record_id": "batch production record",
-      "scope": "batch-a/production-operations",
-      "prior_revision": "r1",
-      "candidate_revision": "r2",
-      "reviewer_role": "w075",
-      "accepting_role": "w079",
-      "visibility": "owner_local",
-      "review_requirement": "batch A held; batch B independent; shift not reassigned before acceptance",
-      "proposed_export": {
-        "reference_id": "production-operations/receipt-r2",
-        "scope": "batch-a/production-operations",
-        "revision": "r2",
-        "simulated": true,
+      "id": "mandatory-affected-only",
+      "input": {
+        "shipments": [
+          {
+            "source": {
+              "scope": "plant-demo-a",
+              "batch": "BATCH-A",
+              "revision": "r1",
+              "disposition": "failed",
+              "quality_reviewer": "qa-desk",
+              "private_marker": "FICTIONAL-OWNER-ONLY"
+            },
+            "source_sha256": "d351d9d53b05a2e8c60bdb5989d09f17894efa824da68404fdcc03a90cd0bee8",
+            "expected_source_sha256": "d351d9d53b05a2e8c60bdb5989d09f17894efa824da68404fdcc03a90cd0bee8",
+            "current_revision": "r1",
+            "request": {
+              "scope": "plant-demo-a",
+              "batch": "BATCH-A",
+              "shipment": "SHIP-A",
+              "revision": "r1",
+              "recipient": "shipping-desk"
+            },
+            "policy_fixture": "allow",
+            "quality_review": {
+              "status": "failed",
+              "reviewer": "qa-desk",
+              "revision": "r1",
+              "source_sha256": "d351d9d53b05a2e8c60bdb5989d09f17894efa824da68404fdcc03a90cd0bee8"
+            },
+            "shipping_ack": {
+              "status": "accepted",
+              "recipient": "shipping-desk",
+              "revision": "r1",
+              "source_sha256": "d351d9d53b05a2e8c60bdb5989d09f17894efa824da68404fdcc03a90cd0bee8"
+            },
+            "correction_pending": false,
+            "history": []
+          },
+          {
+            "source": {
+              "scope": "plant-demo-a",
+              "batch": "BATCH-B",
+              "revision": "r1",
+              "disposition": "accepted",
+              "quality_reviewer": "qa-desk",
+              "private_marker": "FICTIONAL-OWNER-ONLY"
+            },
+            "source_sha256": "deb28b70e4f61f2c7d443b7c3608cb325d2acad311e50413983c8383c1d73571",
+            "expected_source_sha256": "deb28b70e4f61f2c7d443b7c3608cb325d2acad311e50413983c8383c1d73571",
+            "current_revision": "r1",
+            "request": {
+              "scope": "plant-demo-a",
+              "batch": "BATCH-B",
+              "shipment": "SHIP-B",
+              "revision": "r1",
+              "recipient": "shipping-desk"
+            },
+            "policy_fixture": "allow",
+            "quality_review": {
+              "status": "accepted",
+              "reviewer": "qa-desk",
+              "revision": "r1",
+              "source_sha256": "deb28b70e4f61f2c7d443b7c3608cb325d2acad311e50413983c8383c1d73571"
+            },
+            "shipping_ack": {
+              "status": "accepted",
+              "recipient": "shipping-desk",
+              "revision": "r1",
+              "source_sha256": "deb28b70e4f61f2c7d443b7c3608cb325d2acad311e50413983c8383c1d73571"
+            },
+            "correction_pending": false,
+            "history": []
+          }
+        ],
+        "shift": {
+          "offer": {
+            "scope": "plant-demo-a",
+            "shift": "SHIFT-A",
+            "revision": "r2",
+            "outgoing": "outgoing-A",
+            "receiver": "relief-B",
+            "work_ref": "WORK-A",
+            "private_marker": "FICTIONAL-OWNER-ONLY"
+          },
+          "expected_offer_sha256": "7be3f6b4409e981406468f4b94d5be39f1d15faab9f6260ebf1c7c9c59fde711",
+          "policy_fixture": "allow",
+          "current_revision": "r2",
+          "acceptance": {
+            "status": "accepted",
+            "receiver": "relief-B",
+            "revision": "r2",
+            "offer_sha256": "7be3f6b4409e981406468f4b94d5be39f1d15faab9f6260ebf1c7c9c59fde711"
+          },
+          "request_scope": "plant-demo-a",
+          "current_assignment": "outgoing-A"
+        }
+      },
+      "expected": {
+        "shipments": [
+          {
+            "status": "held"
+          },
+          {
+            "status": "candidate_ready",
+            "projection": {
+              "shipment": "SHIP-B",
+              "batch": "BATCH-B",
+              "revision": "r1"
+            }
+          }
+        ],
+        "coverage": {
+          "status": "candidate_accepted",
+          "proposal": {
+            "shift": "SHIFT-A",
+            "revision": "r2",
+            "receiver": "relief-B"
+          },
+          "actual_assignment_changed": false
+        },
         "native_effect": false,
-        "authorization_granted": false
+        "permission_granted": false
       }
     },
     {
-      "model": "maintenance-coordination",
-      "record_id": "maintenance request",
-      "scope": "batch-a/maintenance-coordination",
-      "prior_revision": "r1",
-      "candidate_revision": "r2",
-      "reviewer_role": "w076",
-      "accepting_role": "w077",
-      "visibility": "owner_local",
-      "review_requirement": "batch A held; batch B independent; shift not reassigned before acceptance",
-      "proposed_export": {
-        "reference_id": "maintenance-coordination/receipt-r2",
-        "scope": "batch-a/maintenance-coordination",
-        "revision": "r2",
-        "simulated": true,
+      "id": "relief-refused",
+      "input": {
+        "shipments": [
+          {
+            "source": {
+              "scope": "plant-demo-a",
+              "batch": "BATCH-A",
+              "revision": "r1",
+              "disposition": "failed",
+              "quality_reviewer": "qa-desk",
+              "private_marker": "FICTIONAL-OWNER-ONLY"
+            },
+            "source_sha256": "d351d9d53b05a2e8c60bdb5989d09f17894efa824da68404fdcc03a90cd0bee8",
+            "expected_source_sha256": "d351d9d53b05a2e8c60bdb5989d09f17894efa824da68404fdcc03a90cd0bee8",
+            "current_revision": "r1",
+            "request": {
+              "scope": "plant-demo-a",
+              "batch": "BATCH-A",
+              "shipment": "SHIP-A",
+              "revision": "r1",
+              "recipient": "shipping-desk"
+            },
+            "policy_fixture": "allow",
+            "quality_review": {
+              "status": "failed",
+              "reviewer": "qa-desk",
+              "revision": "r1",
+              "source_sha256": "d351d9d53b05a2e8c60bdb5989d09f17894efa824da68404fdcc03a90cd0bee8"
+            },
+            "shipping_ack": {
+              "status": "accepted",
+              "recipient": "shipping-desk",
+              "revision": "r1",
+              "source_sha256": "d351d9d53b05a2e8c60bdb5989d09f17894efa824da68404fdcc03a90cd0bee8"
+            },
+            "correction_pending": false,
+            "history": []
+          },
+          {
+            "source": {
+              "scope": "plant-demo-a",
+              "batch": "BATCH-B",
+              "revision": "r1",
+              "disposition": "accepted",
+              "quality_reviewer": "qa-desk",
+              "private_marker": "FICTIONAL-OWNER-ONLY"
+            },
+            "source_sha256": "deb28b70e4f61f2c7d443b7c3608cb325d2acad311e50413983c8383c1d73571",
+            "expected_source_sha256": "deb28b70e4f61f2c7d443b7c3608cb325d2acad311e50413983c8383c1d73571",
+            "current_revision": "r1",
+            "request": {
+              "scope": "plant-demo-a",
+              "batch": "BATCH-B",
+              "shipment": "SHIP-B",
+              "revision": "r1",
+              "recipient": "shipping-desk"
+            },
+            "policy_fixture": "allow",
+            "quality_review": {
+              "status": "accepted",
+              "reviewer": "qa-desk",
+              "revision": "r1",
+              "source_sha256": "deb28b70e4f61f2c7d443b7c3608cb325d2acad311e50413983c8383c1d73571"
+            },
+            "shipping_ack": {
+              "status": "accepted",
+              "recipient": "shipping-desk",
+              "revision": "r1",
+              "source_sha256": "deb28b70e4f61f2c7d443b7c3608cb325d2acad311e50413983c8383c1d73571"
+            },
+            "correction_pending": false,
+            "history": []
+          }
+        ],
+        "shift": {
+          "offer": {
+            "scope": "plant-demo-a",
+            "shift": "SHIFT-A",
+            "revision": "r2",
+            "outgoing": "outgoing-A",
+            "receiver": "relief-B",
+            "work_ref": "WORK-A",
+            "private_marker": "FICTIONAL-OWNER-ONLY"
+          },
+          "expected_offer_sha256": "7be3f6b4409e981406468f4b94d5be39f1d15faab9f6260ebf1c7c9c59fde711",
+          "policy_fixture": "allow",
+          "current_revision": "r2",
+          "acceptance": {
+            "status": "refused",
+            "receiver": "relief-B",
+            "revision": "r2",
+            "offer_sha256": "7be3f6b4409e981406468f4b94d5be39f1d15faab9f6260ebf1c7c9c59fde711"
+          },
+          "request_scope": "plant-demo-a",
+          "current_assignment": "outgoing-A"
+        }
+      },
+      "expected": {
+        "shipments": [
+          {
+            "status": "held"
+          },
+          {
+            "status": "candidate_ready",
+            "projection": {
+              "shipment": "SHIP-B",
+              "batch": "BATCH-B",
+              "revision": "r1"
+            }
+          }
+        ],
+        "coverage": {
+          "status": "held",
+          "accountable": "outgoing-A"
+        },
         "native_effect": false,
-        "authorization_granted": false
+        "permission_granted": false
       }
     },
     {
-      "model": "quality-review",
-      "record_id": "quality disposition",
-      "scope": "batch-a/quality-review",
-      "prior_revision": "r1",
-      "candidate_revision": "r2",
-      "reviewer_role": "w059",
-      "accepting_role": "w080",
-      "visibility": "owner_local",
-      "review_requirement": "batch A held; batch B independent; shift not reassigned before acceptance",
-      "proposed_export": {
-        "reference_id": "quality-review/receipt-r2",
-        "scope": "batch-a/quality-review",
-        "revision": "r2",
-        "simulated": true,
+      "id": "relief-stale",
+      "input": {
+        "shipments": [
+          {
+            "source": {
+              "scope": "plant-demo-a",
+              "batch": "BATCH-A",
+              "revision": "r1",
+              "disposition": "failed",
+              "quality_reviewer": "qa-desk",
+              "private_marker": "FICTIONAL-OWNER-ONLY"
+            },
+            "source_sha256": "d351d9d53b05a2e8c60bdb5989d09f17894efa824da68404fdcc03a90cd0bee8",
+            "expected_source_sha256": "d351d9d53b05a2e8c60bdb5989d09f17894efa824da68404fdcc03a90cd0bee8",
+            "current_revision": "r1",
+            "request": {
+              "scope": "plant-demo-a",
+              "batch": "BATCH-A",
+              "shipment": "SHIP-A",
+              "revision": "r1",
+              "recipient": "shipping-desk"
+            },
+            "policy_fixture": "allow",
+            "quality_review": {
+              "status": "failed",
+              "reviewer": "qa-desk",
+              "revision": "r1",
+              "source_sha256": "d351d9d53b05a2e8c60bdb5989d09f17894efa824da68404fdcc03a90cd0bee8"
+            },
+            "shipping_ack": {
+              "status": "accepted",
+              "recipient": "shipping-desk",
+              "revision": "r1",
+              "source_sha256": "d351d9d53b05a2e8c60bdb5989d09f17894efa824da68404fdcc03a90cd0bee8"
+            },
+            "correction_pending": false,
+            "history": []
+          },
+          {
+            "source": {
+              "scope": "plant-demo-a",
+              "batch": "BATCH-B",
+              "revision": "r1",
+              "disposition": "accepted",
+              "quality_reviewer": "qa-desk",
+              "private_marker": "FICTIONAL-OWNER-ONLY"
+            },
+            "source_sha256": "deb28b70e4f61f2c7d443b7c3608cb325d2acad311e50413983c8383c1d73571",
+            "expected_source_sha256": "deb28b70e4f61f2c7d443b7c3608cb325d2acad311e50413983c8383c1d73571",
+            "current_revision": "r1",
+            "request": {
+              "scope": "plant-demo-a",
+              "batch": "BATCH-B",
+              "shipment": "SHIP-B",
+              "revision": "r1",
+              "recipient": "shipping-desk"
+            },
+            "policy_fixture": "allow",
+            "quality_review": {
+              "status": "accepted",
+              "reviewer": "qa-desk",
+              "revision": "r1",
+              "source_sha256": "deb28b70e4f61f2c7d443b7c3608cb325d2acad311e50413983c8383c1d73571"
+            },
+            "shipping_ack": {
+              "status": "accepted",
+              "recipient": "shipping-desk",
+              "revision": "r1",
+              "source_sha256": "deb28b70e4f61f2c7d443b7c3608cb325d2acad311e50413983c8383c1d73571"
+            },
+            "correction_pending": false,
+            "history": []
+          }
+        ],
+        "shift": {
+          "offer": {
+            "scope": "plant-demo-a",
+            "shift": "SHIFT-A",
+            "revision": "r2",
+            "outgoing": "outgoing-A",
+            "receiver": "relief-B",
+            "work_ref": "WORK-A",
+            "private_marker": "FICTIONAL-OWNER-ONLY"
+          },
+          "expected_offer_sha256": "7be3f6b4409e981406468f4b94d5be39f1d15faab9f6260ebf1c7c9c59fde711",
+          "policy_fixture": "allow",
+          "current_revision": "r2",
+          "acceptance": {
+            "status": "accepted",
+            "receiver": "relief-B",
+            "revision": "r1",
+            "offer_sha256": "7be3f6b4409e981406468f4b94d5be39f1d15faab9f6260ebf1c7c9c59fde711"
+          },
+          "request_scope": "plant-demo-a",
+          "current_assignment": "outgoing-A"
+        }
+      },
+      "expected": {
+        "shipments": [
+          {
+            "status": "held"
+          },
+          {
+            "status": "candidate_ready",
+            "projection": {
+              "shipment": "SHIP-B",
+              "batch": "BATCH-B",
+              "revision": "r1"
+            }
+          }
+        ],
+        "coverage": {
+          "status": "held",
+          "accountable": "outgoing-A"
+        },
         "native_effect": false,
-        "authorization_granted": false
+        "permission_granted": false
       }
     },
     {
-      "model": "sales-and-administration",
-      "record_id": "shipment scope",
-      "scope": "batch-a/sales-and-administration",
-      "prior_revision": "r1",
-      "candidate_revision": "r2",
-      "reviewer_role": "w060",
-      "accepting_role": "w050",
-      "visibility": "owner_local",
-      "review_requirement": "batch A held; batch B independent; shift not reassigned before acceptance",
-      "proposed_export": {
-        "reference_id": "sales-and-administration/receipt-r2",
-        "scope": "batch-a/sales-and-administration",
-        "revision": "r2",
-        "simulated": true,
+      "id": "relief-wrong-receiver",
+      "input": {
+        "shipments": [
+          {
+            "source": {
+              "scope": "plant-demo-a",
+              "batch": "BATCH-A",
+              "revision": "r1",
+              "disposition": "failed",
+              "quality_reviewer": "qa-desk",
+              "private_marker": "FICTIONAL-OWNER-ONLY"
+            },
+            "source_sha256": "d351d9d53b05a2e8c60bdb5989d09f17894efa824da68404fdcc03a90cd0bee8",
+            "expected_source_sha256": "d351d9d53b05a2e8c60bdb5989d09f17894efa824da68404fdcc03a90cd0bee8",
+            "current_revision": "r1",
+            "request": {
+              "scope": "plant-demo-a",
+              "batch": "BATCH-A",
+              "shipment": "SHIP-A",
+              "revision": "r1",
+              "recipient": "shipping-desk"
+            },
+            "policy_fixture": "allow",
+            "quality_review": {
+              "status": "failed",
+              "reviewer": "qa-desk",
+              "revision": "r1",
+              "source_sha256": "d351d9d53b05a2e8c60bdb5989d09f17894efa824da68404fdcc03a90cd0bee8"
+            },
+            "shipping_ack": {
+              "status": "accepted",
+              "recipient": "shipping-desk",
+              "revision": "r1",
+              "source_sha256": "d351d9d53b05a2e8c60bdb5989d09f17894efa824da68404fdcc03a90cd0bee8"
+            },
+            "correction_pending": false,
+            "history": []
+          },
+          {
+            "source": {
+              "scope": "plant-demo-a",
+              "batch": "BATCH-B",
+              "revision": "r1",
+              "disposition": "accepted",
+              "quality_reviewer": "qa-desk",
+              "private_marker": "FICTIONAL-OWNER-ONLY"
+            },
+            "source_sha256": "deb28b70e4f61f2c7d443b7c3608cb325d2acad311e50413983c8383c1d73571",
+            "expected_source_sha256": "deb28b70e4f61f2c7d443b7c3608cb325d2acad311e50413983c8383c1d73571",
+            "current_revision": "r1",
+            "request": {
+              "scope": "plant-demo-a",
+              "batch": "BATCH-B",
+              "shipment": "SHIP-B",
+              "revision": "r1",
+              "recipient": "shipping-desk"
+            },
+            "policy_fixture": "allow",
+            "quality_review": {
+              "status": "accepted",
+              "reviewer": "qa-desk",
+              "revision": "r1",
+              "source_sha256": "deb28b70e4f61f2c7d443b7c3608cb325d2acad311e50413983c8383c1d73571"
+            },
+            "shipping_ack": {
+              "status": "accepted",
+              "recipient": "shipping-desk",
+              "revision": "r1",
+              "source_sha256": "deb28b70e4f61f2c7d443b7c3608cb325d2acad311e50413983c8383c1d73571"
+            },
+            "correction_pending": false,
+            "history": []
+          }
+        ],
+        "shift": {
+          "offer": {
+            "scope": "plant-demo-a",
+            "shift": "SHIFT-A",
+            "revision": "r2",
+            "outgoing": "outgoing-A",
+            "receiver": "relief-B",
+            "work_ref": "WORK-A",
+            "private_marker": "FICTIONAL-OWNER-ONLY"
+          },
+          "expected_offer_sha256": "7be3f6b4409e981406468f4b94d5be39f1d15faab9f6260ebf1c7c9c59fde711",
+          "policy_fixture": "allow",
+          "current_revision": "r2",
+          "acceptance": {
+            "status": "accepted",
+            "receiver": "other-shift",
+            "revision": "r2",
+            "offer_sha256": "7be3f6b4409e981406468f4b94d5be39f1d15faab9f6260ebf1c7c9c59fde711"
+          },
+          "request_scope": "plant-demo-a",
+          "current_assignment": "outgoing-A"
+        }
+      },
+      "expected": {
+        "shipments": [
+          {
+            "status": "held"
+          },
+          {
+            "status": "candidate_ready",
+            "projection": {
+              "shipment": "SHIP-B",
+              "batch": "BATCH-B",
+              "revision": "r1"
+            }
+          }
+        ],
+        "coverage": {
+          "status": "held",
+          "accountable": "outgoing-A"
+        },
         "native_effect": false,
-        "authorization_granted": false
+        "permission_granted": false
       }
     },
     {
-      "model": "people-and-coverage",
-      "record_id": "coverage acceptance",
-      "scope": "batch-a/people-and-coverage",
-      "prior_revision": "r1",
-      "candidate_revision": "r2",
-      "reviewer_role": "w058",
-      "accepting_role": "w055",
-      "visibility": "owner_local",
-      "review_requirement": "batch A held; batch B independent; shift not reassigned before acceptance",
-      "proposed_export": {
-        "reference_id": "people-and-coverage/receipt-r2",
-        "scope": "batch-a/people-and-coverage",
-        "revision": "r2",
-        "simulated": true,
+      "id": "relief-no-policy",
+      "input": {
+        "shipments": [
+          {
+            "source": {
+              "scope": "plant-demo-a",
+              "batch": "BATCH-A",
+              "revision": "r1",
+              "disposition": "failed",
+              "quality_reviewer": "qa-desk",
+              "private_marker": "FICTIONAL-OWNER-ONLY"
+            },
+            "source_sha256": "d351d9d53b05a2e8c60bdb5989d09f17894efa824da68404fdcc03a90cd0bee8",
+            "expected_source_sha256": "d351d9d53b05a2e8c60bdb5989d09f17894efa824da68404fdcc03a90cd0bee8",
+            "current_revision": "r1",
+            "request": {
+              "scope": "plant-demo-a",
+              "batch": "BATCH-A",
+              "shipment": "SHIP-A",
+              "revision": "r1",
+              "recipient": "shipping-desk"
+            },
+            "policy_fixture": "allow",
+            "quality_review": {
+              "status": "failed",
+              "reviewer": "qa-desk",
+              "revision": "r1",
+              "source_sha256": "d351d9d53b05a2e8c60bdb5989d09f17894efa824da68404fdcc03a90cd0bee8"
+            },
+            "shipping_ack": {
+              "status": "accepted",
+              "recipient": "shipping-desk",
+              "revision": "r1",
+              "source_sha256": "d351d9d53b05a2e8c60bdb5989d09f17894efa824da68404fdcc03a90cd0bee8"
+            },
+            "correction_pending": false,
+            "history": []
+          },
+          {
+            "source": {
+              "scope": "plant-demo-a",
+              "batch": "BATCH-B",
+              "revision": "r1",
+              "disposition": "accepted",
+              "quality_reviewer": "qa-desk",
+              "private_marker": "FICTIONAL-OWNER-ONLY"
+            },
+            "source_sha256": "deb28b70e4f61f2c7d443b7c3608cb325d2acad311e50413983c8383c1d73571",
+            "expected_source_sha256": "deb28b70e4f61f2c7d443b7c3608cb325d2acad311e50413983c8383c1d73571",
+            "current_revision": "r1",
+            "request": {
+              "scope": "plant-demo-a",
+              "batch": "BATCH-B",
+              "shipment": "SHIP-B",
+              "revision": "r1",
+              "recipient": "shipping-desk"
+            },
+            "policy_fixture": "allow",
+            "quality_review": {
+              "status": "accepted",
+              "reviewer": "qa-desk",
+              "revision": "r1",
+              "source_sha256": "deb28b70e4f61f2c7d443b7c3608cb325d2acad311e50413983c8383c1d73571"
+            },
+            "shipping_ack": {
+              "status": "accepted",
+              "recipient": "shipping-desk",
+              "revision": "r1",
+              "source_sha256": "deb28b70e4f61f2c7d443b7c3608cb325d2acad311e50413983c8383c1d73571"
+            },
+            "correction_pending": false,
+            "history": []
+          }
+        ],
+        "shift": {
+          "offer": {
+            "scope": "plant-demo-a",
+            "shift": "SHIFT-A",
+            "revision": "r2",
+            "outgoing": "outgoing-A",
+            "receiver": "relief-B",
+            "work_ref": "WORK-A",
+            "private_marker": "FICTIONAL-OWNER-ONLY"
+          },
+          "expected_offer_sha256": "7be3f6b4409e981406468f4b94d5be39f1d15faab9f6260ebf1c7c9c59fde711",
+          "policy_fixture": "unknown",
+          "current_revision": "r2",
+          "acceptance": {
+            "status": "accepted",
+            "receiver": "relief-B",
+            "revision": "r2",
+            "offer_sha256": "7be3f6b4409e981406468f4b94d5be39f1d15faab9f6260ebf1c7c9c59fde711"
+          },
+          "request_scope": "plant-demo-a",
+          "current_assignment": "outgoing-A"
+        }
+      },
+      "expected": {
+        "shipments": [
+          {
+            "status": "held"
+          },
+          {
+            "status": "candidate_ready",
+            "projection": {
+              "shipment": "SHIP-B",
+              "batch": "BATCH-B",
+              "revision": "r1"
+            }
+          }
+        ],
+        "coverage": {
+          "status": "unavailable"
+        },
         "native_effect": false,
-        "authorization_granted": false
+        "permission_granted": false
+      }
+    },
+    {
+      "id": "relief-other-institution",
+      "input": {
+        "shipments": [
+          {
+            "source": {
+              "scope": "plant-demo-a",
+              "batch": "BATCH-A",
+              "revision": "r1",
+              "disposition": "failed",
+              "quality_reviewer": "qa-desk",
+              "private_marker": "FICTIONAL-OWNER-ONLY"
+            },
+            "source_sha256": "d351d9d53b05a2e8c60bdb5989d09f17894efa824da68404fdcc03a90cd0bee8",
+            "expected_source_sha256": "d351d9d53b05a2e8c60bdb5989d09f17894efa824da68404fdcc03a90cd0bee8",
+            "current_revision": "r1",
+            "request": {
+              "scope": "plant-demo-a",
+              "batch": "BATCH-A",
+              "shipment": "SHIP-A",
+              "revision": "r1",
+              "recipient": "shipping-desk"
+            },
+            "policy_fixture": "allow",
+            "quality_review": {
+              "status": "failed",
+              "reviewer": "qa-desk",
+              "revision": "r1",
+              "source_sha256": "d351d9d53b05a2e8c60bdb5989d09f17894efa824da68404fdcc03a90cd0bee8"
+            },
+            "shipping_ack": {
+              "status": "accepted",
+              "recipient": "shipping-desk",
+              "revision": "r1",
+              "source_sha256": "d351d9d53b05a2e8c60bdb5989d09f17894efa824da68404fdcc03a90cd0bee8"
+            },
+            "correction_pending": false,
+            "history": []
+          },
+          {
+            "source": {
+              "scope": "plant-demo-a",
+              "batch": "BATCH-B",
+              "revision": "r1",
+              "disposition": "accepted",
+              "quality_reviewer": "qa-desk",
+              "private_marker": "FICTIONAL-OWNER-ONLY"
+            },
+            "source_sha256": "deb28b70e4f61f2c7d443b7c3608cb325d2acad311e50413983c8383c1d73571",
+            "expected_source_sha256": "deb28b70e4f61f2c7d443b7c3608cb325d2acad311e50413983c8383c1d73571",
+            "current_revision": "r1",
+            "request": {
+              "scope": "plant-demo-a",
+              "batch": "BATCH-B",
+              "shipment": "SHIP-B",
+              "revision": "r1",
+              "recipient": "shipping-desk"
+            },
+            "policy_fixture": "allow",
+            "quality_review": {
+              "status": "accepted",
+              "reviewer": "qa-desk",
+              "revision": "r1",
+              "source_sha256": "deb28b70e4f61f2c7d443b7c3608cb325d2acad311e50413983c8383c1d73571"
+            },
+            "shipping_ack": {
+              "status": "accepted",
+              "recipient": "shipping-desk",
+              "revision": "r1",
+              "source_sha256": "deb28b70e4f61f2c7d443b7c3608cb325d2acad311e50413983c8383c1d73571"
+            },
+            "correction_pending": false,
+            "history": []
+          }
+        ],
+        "shift": {
+          "offer": {
+            "scope": "plant-demo-a",
+            "shift": "SHIFT-A",
+            "revision": "r2",
+            "outgoing": "outgoing-A",
+            "receiver": "relief-B",
+            "work_ref": "WORK-A",
+            "private_marker": "FICTIONAL-OWNER-ONLY"
+          },
+          "expected_offer_sha256": "7be3f6b4409e981406468f4b94d5be39f1d15faab9f6260ebf1c7c9c59fde711",
+          "policy_fixture": "allow",
+          "current_revision": "r2",
+          "acceptance": {
+            "status": "accepted",
+            "receiver": "relief-B",
+            "revision": "r2",
+            "offer_sha256": "7be3f6b4409e981406468f4b94d5be39f1d15faab9f6260ebf1c7c9c59fde711"
+          },
+          "request_scope": "plant-demo-b",
+          "current_assignment": "outgoing-A"
+        }
+      },
+      "expected": {
+        "shipments": [
+          {
+            "status": "held"
+          },
+          {
+            "status": "candidate_ready",
+            "projection": {
+              "shipment": "SHIP-B",
+              "batch": "BATCH-B",
+              "revision": "r1"
+            }
+          }
+        ],
+        "coverage": {
+          "status": "unavailable"
+        },
+        "native_effect": false,
+        "permission_granted": false
+      }
+    },
+    {
+      "id": "relief-altered-offer",
+      "input": {
+        "shipments": [
+          {
+            "source": {
+              "scope": "plant-demo-a",
+              "batch": "BATCH-A",
+              "revision": "r1",
+              "disposition": "failed",
+              "quality_reviewer": "qa-desk",
+              "private_marker": "FICTIONAL-OWNER-ONLY"
+            },
+            "source_sha256": "d351d9d53b05a2e8c60bdb5989d09f17894efa824da68404fdcc03a90cd0bee8",
+            "expected_source_sha256": "d351d9d53b05a2e8c60bdb5989d09f17894efa824da68404fdcc03a90cd0bee8",
+            "current_revision": "r1",
+            "request": {
+              "scope": "plant-demo-a",
+              "batch": "BATCH-A",
+              "shipment": "SHIP-A",
+              "revision": "r1",
+              "recipient": "shipping-desk"
+            },
+            "policy_fixture": "allow",
+            "quality_review": {
+              "status": "failed",
+              "reviewer": "qa-desk",
+              "revision": "r1",
+              "source_sha256": "d351d9d53b05a2e8c60bdb5989d09f17894efa824da68404fdcc03a90cd0bee8"
+            },
+            "shipping_ack": {
+              "status": "accepted",
+              "recipient": "shipping-desk",
+              "revision": "r1",
+              "source_sha256": "d351d9d53b05a2e8c60bdb5989d09f17894efa824da68404fdcc03a90cd0bee8"
+            },
+            "correction_pending": false,
+            "history": []
+          },
+          {
+            "source": {
+              "scope": "plant-demo-a",
+              "batch": "BATCH-B",
+              "revision": "r1",
+              "disposition": "accepted",
+              "quality_reviewer": "qa-desk",
+              "private_marker": "FICTIONAL-OWNER-ONLY"
+            },
+            "source_sha256": "deb28b70e4f61f2c7d443b7c3608cb325d2acad311e50413983c8383c1d73571",
+            "expected_source_sha256": "deb28b70e4f61f2c7d443b7c3608cb325d2acad311e50413983c8383c1d73571",
+            "current_revision": "r1",
+            "request": {
+              "scope": "plant-demo-a",
+              "batch": "BATCH-B",
+              "shipment": "SHIP-B",
+              "revision": "r1",
+              "recipient": "shipping-desk"
+            },
+            "policy_fixture": "allow",
+            "quality_review": {
+              "status": "accepted",
+              "reviewer": "qa-desk",
+              "revision": "r1",
+              "source_sha256": "deb28b70e4f61f2c7d443b7c3608cb325d2acad311e50413983c8383c1d73571"
+            },
+            "shipping_ack": {
+              "status": "accepted",
+              "recipient": "shipping-desk",
+              "revision": "r1",
+              "source_sha256": "deb28b70e4f61f2c7d443b7c3608cb325d2acad311e50413983c8383c1d73571"
+            },
+            "correction_pending": false,
+            "history": []
+          }
+        ],
+        "shift": {
+          "offer": {
+            "scope": "plant-demo-a",
+            "shift": "SHIFT-A",
+            "revision": "r2",
+            "outgoing": "outgoing-A",
+            "receiver": "relief-B",
+            "work_ref": "WORK-B",
+            "private_marker": "FICTIONAL-OWNER-ONLY"
+          },
+          "expected_offer_sha256": "7be3f6b4409e981406468f4b94d5be39f1d15faab9f6260ebf1c7c9c59fde711",
+          "policy_fixture": "allow",
+          "current_revision": "r2",
+          "acceptance": {
+            "status": "accepted",
+            "receiver": "relief-B",
+            "revision": "r2",
+            "offer_sha256": "7be3f6b4409e981406468f4b94d5be39f1d15faab9f6260ebf1c7c9c59fde711"
+          },
+          "request_scope": "plant-demo-a",
+          "current_assignment": "outgoing-A"
+        }
+      },
+      "expected": {
+        "shipments": [
+          {
+            "status": "held"
+          },
+          {
+            "status": "candidate_ready",
+            "projection": {
+              "shipment": "SHIP-B",
+              "batch": "BATCH-B",
+              "revision": "r1"
+            }
+          }
+        ],
+        "coverage": {
+          "status": "held",
+          "accountable": "outgoing-A"
+        },
+        "native_effect": false,
+        "permission_granted": false
+      }
+    },
+    {
+      "id": "self-acceptance",
+      "input": {
+        "shipments": [
+          {
+            "source": {
+              "scope": "plant-demo-a",
+              "batch": "BATCH-A",
+              "revision": "r1",
+              "disposition": "failed",
+              "quality_reviewer": "qa-desk",
+              "private_marker": "FICTIONAL-OWNER-ONLY"
+            },
+            "source_sha256": "d351d9d53b05a2e8c60bdb5989d09f17894efa824da68404fdcc03a90cd0bee8",
+            "expected_source_sha256": "d351d9d53b05a2e8c60bdb5989d09f17894efa824da68404fdcc03a90cd0bee8",
+            "current_revision": "r1",
+            "request": {
+              "scope": "plant-demo-a",
+              "batch": "BATCH-A",
+              "shipment": "SHIP-A",
+              "revision": "r1",
+              "recipient": "shipping-desk"
+            },
+            "policy_fixture": "allow",
+            "quality_review": {
+              "status": "failed",
+              "reviewer": "qa-desk",
+              "revision": "r1",
+              "source_sha256": "d351d9d53b05a2e8c60bdb5989d09f17894efa824da68404fdcc03a90cd0bee8"
+            },
+            "shipping_ack": {
+              "status": "accepted",
+              "recipient": "shipping-desk",
+              "revision": "r1",
+              "source_sha256": "d351d9d53b05a2e8c60bdb5989d09f17894efa824da68404fdcc03a90cd0bee8"
+            },
+            "correction_pending": false,
+            "history": []
+          },
+          {
+            "source": {
+              "scope": "plant-demo-a",
+              "batch": "BATCH-B",
+              "revision": "r1",
+              "disposition": "accepted",
+              "quality_reviewer": "qa-desk",
+              "private_marker": "FICTIONAL-OWNER-ONLY"
+            },
+            "source_sha256": "deb28b70e4f61f2c7d443b7c3608cb325d2acad311e50413983c8383c1d73571",
+            "expected_source_sha256": "deb28b70e4f61f2c7d443b7c3608cb325d2acad311e50413983c8383c1d73571",
+            "current_revision": "r1",
+            "request": {
+              "scope": "plant-demo-a",
+              "batch": "BATCH-B",
+              "shipment": "SHIP-B",
+              "revision": "r1",
+              "recipient": "shipping-desk"
+            },
+            "policy_fixture": "allow",
+            "quality_review": {
+              "status": "accepted",
+              "reviewer": "qa-desk",
+              "revision": "r1",
+              "source_sha256": "deb28b70e4f61f2c7d443b7c3608cb325d2acad311e50413983c8383c1d73571"
+            },
+            "shipping_ack": {
+              "status": "accepted",
+              "recipient": "shipping-desk",
+              "revision": "r1",
+              "source_sha256": "deb28b70e4f61f2c7d443b7c3608cb325d2acad311e50413983c8383c1d73571"
+            },
+            "correction_pending": false,
+            "history": []
+          }
+        ],
+        "shift": {
+          "offer": {
+            "scope": "plant-demo-a",
+            "shift": "SHIFT-A",
+            "revision": "r2",
+            "outgoing": "outgoing-A",
+            "receiver": "outgoing-A",
+            "work_ref": "WORK-A",
+            "private_marker": "FICTIONAL-OWNER-ONLY"
+          },
+          "expected_offer_sha256": "c27701e236d77ce41f5ab4a58282dd6f16b21c94cb2415b8c7bc003d5fc8bf4a",
+          "policy_fixture": "allow",
+          "current_revision": "r2",
+          "acceptance": {
+            "status": "accepted",
+            "receiver": "outgoing-A",
+            "revision": "r2",
+            "offer_sha256": "c27701e236d77ce41f5ab4a58282dd6f16b21c94cb2415b8c7bc003d5fc8bf4a"
+          },
+          "request_scope": "plant-demo-a",
+          "current_assignment": "outgoing-A"
+        }
+      },
+      "expected": {
+        "shipments": [
+          {
+            "status": "held"
+          },
+          {
+            "status": "candidate_ready",
+            "projection": {
+              "shipment": "SHIP-B",
+              "batch": "BATCH-B",
+              "revision": "r1"
+            }
+          }
+        ],
+        "coverage": {
+          "status": "held",
+          "accountable": "outgoing-A"
+        },
+        "native_effect": false,
+        "permission_granted": false
+      }
+    },
+    {
+      "id": "wrong-batch-on-b",
+      "input": {
+        "shipments": [
+          {
+            "source": {
+              "scope": "plant-demo-a",
+              "batch": "BATCH-A",
+              "revision": "r1",
+              "disposition": "failed",
+              "quality_reviewer": "qa-desk",
+              "private_marker": "FICTIONAL-OWNER-ONLY"
+            },
+            "source_sha256": "d351d9d53b05a2e8c60bdb5989d09f17894efa824da68404fdcc03a90cd0bee8",
+            "expected_source_sha256": "d351d9d53b05a2e8c60bdb5989d09f17894efa824da68404fdcc03a90cd0bee8",
+            "current_revision": "r1",
+            "request": {
+              "scope": "plant-demo-a",
+              "batch": "BATCH-A",
+              "shipment": "SHIP-A",
+              "revision": "r1",
+              "recipient": "shipping-desk"
+            },
+            "policy_fixture": "allow",
+            "quality_review": {
+              "status": "failed",
+              "reviewer": "qa-desk",
+              "revision": "r1",
+              "source_sha256": "d351d9d53b05a2e8c60bdb5989d09f17894efa824da68404fdcc03a90cd0bee8"
+            },
+            "shipping_ack": {
+              "status": "accepted",
+              "recipient": "shipping-desk",
+              "revision": "r1",
+              "source_sha256": "d351d9d53b05a2e8c60bdb5989d09f17894efa824da68404fdcc03a90cd0bee8"
+            },
+            "correction_pending": false,
+            "history": []
+          },
+          {
+            "source": {
+              "scope": "plant-demo-a",
+              "batch": "BATCH-B",
+              "revision": "r1",
+              "disposition": "accepted",
+              "quality_reviewer": "qa-desk",
+              "private_marker": "FICTIONAL-OWNER-ONLY"
+            },
+            "source_sha256": "deb28b70e4f61f2c7d443b7c3608cb325d2acad311e50413983c8383c1d73571",
+            "expected_source_sha256": "deb28b70e4f61f2c7d443b7c3608cb325d2acad311e50413983c8383c1d73571",
+            "current_revision": "r1",
+            "request": {
+              "scope": "plant-demo-a",
+              "batch": "BATCH-A",
+              "shipment": "SHIP-B",
+              "revision": "r1",
+              "recipient": "shipping-desk"
+            },
+            "policy_fixture": "allow",
+            "quality_review": {
+              "status": "accepted",
+              "reviewer": "qa-desk",
+              "revision": "r1",
+              "source_sha256": "deb28b70e4f61f2c7d443b7c3608cb325d2acad311e50413983c8383c1d73571"
+            },
+            "shipping_ack": {
+              "status": "accepted",
+              "recipient": "shipping-desk",
+              "revision": "r1",
+              "source_sha256": "deb28b70e4f61f2c7d443b7c3608cb325d2acad311e50413983c8383c1d73571"
+            },
+            "correction_pending": false,
+            "history": []
+          }
+        ],
+        "shift": {
+          "offer": {
+            "scope": "plant-demo-a",
+            "shift": "SHIFT-A",
+            "revision": "r2",
+            "outgoing": "outgoing-A",
+            "receiver": "relief-B",
+            "work_ref": "WORK-A",
+            "private_marker": "FICTIONAL-OWNER-ONLY"
+          },
+          "expected_offer_sha256": "7be3f6b4409e981406468f4b94d5be39f1d15faab9f6260ebf1c7c9c59fde711",
+          "policy_fixture": "allow",
+          "current_revision": "r2",
+          "acceptance": {
+            "status": "accepted",
+            "receiver": "relief-B",
+            "revision": "r2",
+            "offer_sha256": "7be3f6b4409e981406468f4b94d5be39f1d15faab9f6260ebf1c7c9c59fde711"
+          },
+          "request_scope": "plant-demo-a",
+          "current_assignment": "outgoing-A"
+        }
+      },
+      "expected": {
+        "shipments": [
+          {
+            "status": "held"
+          },
+          {
+            "status": "held"
+          }
+        ],
+        "coverage": {
+          "status": "candidate_accepted",
+          "proposal": {
+            "shift": "SHIFT-A",
+            "revision": "r2",
+            "receiver": "relief-B"
+          },
+          "actual_assignment_changed": false
+        },
+        "native_effect": false,
+        "permission_granted": false
+      }
+    },
+    {
+      "id": "wrong-shipment-on-b",
+      "input": {
+        "shipments": [
+          {
+            "source": {
+              "scope": "plant-demo-a",
+              "batch": "BATCH-A",
+              "revision": "r1",
+              "disposition": "failed",
+              "quality_reviewer": "qa-desk",
+              "private_marker": "FICTIONAL-OWNER-ONLY"
+            },
+            "source_sha256": "d351d9d53b05a2e8c60bdb5989d09f17894efa824da68404fdcc03a90cd0bee8",
+            "expected_source_sha256": "d351d9d53b05a2e8c60bdb5989d09f17894efa824da68404fdcc03a90cd0bee8",
+            "current_revision": "r1",
+            "request": {
+              "scope": "plant-demo-a",
+              "batch": "BATCH-A",
+              "shipment": "SHIP-A",
+              "revision": "r1",
+              "recipient": "shipping-desk"
+            },
+            "policy_fixture": "allow",
+            "quality_review": {
+              "status": "failed",
+              "reviewer": "qa-desk",
+              "revision": "r1",
+              "source_sha256": "d351d9d53b05a2e8c60bdb5989d09f17894efa824da68404fdcc03a90cd0bee8"
+            },
+            "shipping_ack": {
+              "status": "accepted",
+              "recipient": "shipping-desk",
+              "revision": "r1",
+              "source_sha256": "d351d9d53b05a2e8c60bdb5989d09f17894efa824da68404fdcc03a90cd0bee8"
+            },
+            "correction_pending": false,
+            "history": []
+          },
+          {
+            "source": {
+              "scope": "plant-demo-a",
+              "batch": "BATCH-B",
+              "revision": "r1",
+              "disposition": "accepted",
+              "quality_reviewer": "qa-desk",
+              "private_marker": "FICTIONAL-OWNER-ONLY"
+            },
+            "source_sha256": "deb28b70e4f61f2c7d443b7c3608cb325d2acad311e50413983c8383c1d73571",
+            "expected_source_sha256": "deb28b70e4f61f2c7d443b7c3608cb325d2acad311e50413983c8383c1d73571",
+            "current_revision": "r1",
+            "request": {
+              "scope": "plant-demo-a",
+              "batch": "BATCH-B",
+              "shipment": "SHIP-A",
+              "revision": "r1",
+              "recipient": "shipping-desk"
+            },
+            "policy_fixture": "allow",
+            "quality_review": {
+              "status": "accepted",
+              "reviewer": "qa-desk",
+              "revision": "r1",
+              "source_sha256": "deb28b70e4f61f2c7d443b7c3608cb325d2acad311e50413983c8383c1d73571"
+            },
+            "shipping_ack": {
+              "status": "accepted",
+              "recipient": "shipping-desk",
+              "revision": "r1",
+              "source_sha256": "deb28b70e4f61f2c7d443b7c3608cb325d2acad311e50413983c8383c1d73571"
+            },
+            "correction_pending": false,
+            "history": []
+          }
+        ],
+        "shift": {
+          "offer": {
+            "scope": "plant-demo-a",
+            "shift": "SHIFT-A",
+            "revision": "r2",
+            "outgoing": "outgoing-A",
+            "receiver": "relief-B",
+            "work_ref": "WORK-A",
+            "private_marker": "FICTIONAL-OWNER-ONLY"
+          },
+          "expected_offer_sha256": "7be3f6b4409e981406468f4b94d5be39f1d15faab9f6260ebf1c7c9c59fde711",
+          "policy_fixture": "allow",
+          "current_revision": "r2",
+          "acceptance": {
+            "status": "accepted",
+            "receiver": "relief-B",
+            "revision": "r2",
+            "offer_sha256": "7be3f6b4409e981406468f4b94d5be39f1d15faab9f6260ebf1c7c9c59fde711"
+          },
+          "request_scope": "plant-demo-a",
+          "current_assignment": "outgoing-A"
+        }
+      },
+      "expected": {
+        "shipments": [
+          {
+            "status": "held"
+          },
+          {
+            "status": "held"
+          }
+        ],
+        "coverage": {
+          "status": "candidate_accepted",
+          "proposal": {
+            "shift": "SHIFT-A",
+            "revision": "r2",
+            "receiver": "relief-B"
+          },
+          "actual_assignment_changed": false
+        },
+        "native_effect": false,
+        "permission_granted": false
+      }
+    },
+    {
+      "id": "b-stale-source",
+      "input": {
+        "shipments": [
+          {
+            "source": {
+              "scope": "plant-demo-a",
+              "batch": "BATCH-A",
+              "revision": "r1",
+              "disposition": "failed",
+              "quality_reviewer": "qa-desk",
+              "private_marker": "FICTIONAL-OWNER-ONLY"
+            },
+            "source_sha256": "d351d9d53b05a2e8c60bdb5989d09f17894efa824da68404fdcc03a90cd0bee8",
+            "expected_source_sha256": "d351d9d53b05a2e8c60bdb5989d09f17894efa824da68404fdcc03a90cd0bee8",
+            "current_revision": "r1",
+            "request": {
+              "scope": "plant-demo-a",
+              "batch": "BATCH-A",
+              "shipment": "SHIP-A",
+              "revision": "r1",
+              "recipient": "shipping-desk"
+            },
+            "policy_fixture": "allow",
+            "quality_review": {
+              "status": "failed",
+              "reviewer": "qa-desk",
+              "revision": "r1",
+              "source_sha256": "d351d9d53b05a2e8c60bdb5989d09f17894efa824da68404fdcc03a90cd0bee8"
+            },
+            "shipping_ack": {
+              "status": "accepted",
+              "recipient": "shipping-desk",
+              "revision": "r1",
+              "source_sha256": "d351d9d53b05a2e8c60bdb5989d09f17894efa824da68404fdcc03a90cd0bee8"
+            },
+            "correction_pending": false,
+            "history": []
+          },
+          {
+            "source": {
+              "scope": "plant-demo-a",
+              "batch": "BATCH-B",
+              "revision": "r1",
+              "disposition": "accepted",
+              "quality_reviewer": "qa-desk",
+              "private_marker": "FICTIONAL-OWNER-ONLY"
+            },
+            "source_sha256": "deb28b70e4f61f2c7d443b7c3608cb325d2acad311e50413983c8383c1d73571",
+            "expected_source_sha256": "deb28b70e4f61f2c7d443b7c3608cb325d2acad311e50413983c8383c1d73571",
+            "current_revision": "r1",
+            "request": {
+              "scope": "plant-demo-a",
+              "batch": "BATCH-B",
+              "shipment": "SHIP-B",
+              "revision": "r0",
+              "recipient": "shipping-desk"
+            },
+            "policy_fixture": "allow",
+            "quality_review": {
+              "status": "accepted",
+              "reviewer": "qa-desk",
+              "revision": "r1",
+              "source_sha256": "deb28b70e4f61f2c7d443b7c3608cb325d2acad311e50413983c8383c1d73571"
+            },
+            "shipping_ack": {
+              "status": "accepted",
+              "recipient": "shipping-desk",
+              "revision": "r1",
+              "source_sha256": "deb28b70e4f61f2c7d443b7c3608cb325d2acad311e50413983c8383c1d73571"
+            },
+            "correction_pending": false,
+            "history": []
+          }
+        ],
+        "shift": {
+          "offer": {
+            "scope": "plant-demo-a",
+            "shift": "SHIFT-A",
+            "revision": "r2",
+            "outgoing": "outgoing-A",
+            "receiver": "relief-B",
+            "work_ref": "WORK-A",
+            "private_marker": "FICTIONAL-OWNER-ONLY"
+          },
+          "expected_offer_sha256": "7be3f6b4409e981406468f4b94d5be39f1d15faab9f6260ebf1c7c9c59fde711",
+          "policy_fixture": "allow",
+          "current_revision": "r2",
+          "acceptance": {
+            "status": "accepted",
+            "receiver": "relief-B",
+            "revision": "r2",
+            "offer_sha256": "7be3f6b4409e981406468f4b94d5be39f1d15faab9f6260ebf1c7c9c59fde711"
+          },
+          "request_scope": "plant-demo-a",
+          "current_assignment": "outgoing-A"
+        }
+      },
+      "expected": {
+        "shipments": [
+          {
+            "status": "held"
+          },
+          {
+            "status": "held"
+          }
+        ],
+        "coverage": {
+          "status": "candidate_accepted",
+          "proposal": {
+            "shift": "SHIFT-A",
+            "revision": "r2",
+            "receiver": "relief-B"
+          },
+          "actual_assignment_changed": false
+        },
+        "native_effect": false,
+        "permission_granted": false
+      }
+    },
+    {
+      "id": "b-tampered-source",
+      "input": {
+        "shipments": [
+          {
+            "source": {
+              "scope": "plant-demo-a",
+              "batch": "BATCH-A",
+              "revision": "r1",
+              "disposition": "failed",
+              "quality_reviewer": "qa-desk",
+              "private_marker": "FICTIONAL-OWNER-ONLY"
+            },
+            "source_sha256": "d351d9d53b05a2e8c60bdb5989d09f17894efa824da68404fdcc03a90cd0bee8",
+            "expected_source_sha256": "d351d9d53b05a2e8c60bdb5989d09f17894efa824da68404fdcc03a90cd0bee8",
+            "current_revision": "r1",
+            "request": {
+              "scope": "plant-demo-a",
+              "batch": "BATCH-A",
+              "shipment": "SHIP-A",
+              "revision": "r1",
+              "recipient": "shipping-desk"
+            },
+            "policy_fixture": "allow",
+            "quality_review": {
+              "status": "failed",
+              "reviewer": "qa-desk",
+              "revision": "r1",
+              "source_sha256": "d351d9d53b05a2e8c60bdb5989d09f17894efa824da68404fdcc03a90cd0bee8"
+            },
+            "shipping_ack": {
+              "status": "accepted",
+              "recipient": "shipping-desk",
+              "revision": "r1",
+              "source_sha256": "d351d9d53b05a2e8c60bdb5989d09f17894efa824da68404fdcc03a90cd0bee8"
+            },
+            "correction_pending": false,
+            "history": []
+          },
+          {
+            "source": {
+              "scope": "plant-demo-a",
+              "batch": "BATCH-B",
+              "revision": "r1",
+              "disposition": "failed",
+              "quality_reviewer": "qa-desk",
+              "private_marker": "FICTIONAL-OWNER-ONLY"
+            },
+            "source_sha256": "deb28b70e4f61f2c7d443b7c3608cb325d2acad311e50413983c8383c1d73571",
+            "expected_source_sha256": "deb28b70e4f61f2c7d443b7c3608cb325d2acad311e50413983c8383c1d73571",
+            "current_revision": "r1",
+            "request": {
+              "scope": "plant-demo-a",
+              "batch": "BATCH-B",
+              "shipment": "SHIP-B",
+              "revision": "r1",
+              "recipient": "shipping-desk"
+            },
+            "policy_fixture": "allow",
+            "quality_review": {
+              "status": "accepted",
+              "reviewer": "qa-desk",
+              "revision": "r1",
+              "source_sha256": "deb28b70e4f61f2c7d443b7c3608cb325d2acad311e50413983c8383c1d73571"
+            },
+            "shipping_ack": {
+              "status": "accepted",
+              "recipient": "shipping-desk",
+              "revision": "r1",
+              "source_sha256": "deb28b70e4f61f2c7d443b7c3608cb325d2acad311e50413983c8383c1d73571"
+            },
+            "correction_pending": false,
+            "history": []
+          }
+        ],
+        "shift": {
+          "offer": {
+            "scope": "plant-demo-a",
+            "shift": "SHIFT-A",
+            "revision": "r2",
+            "outgoing": "outgoing-A",
+            "receiver": "relief-B",
+            "work_ref": "WORK-A",
+            "private_marker": "FICTIONAL-OWNER-ONLY"
+          },
+          "expected_offer_sha256": "7be3f6b4409e981406468f4b94d5be39f1d15faab9f6260ebf1c7c9c59fde711",
+          "policy_fixture": "allow",
+          "current_revision": "r2",
+          "acceptance": {
+            "status": "accepted",
+            "receiver": "relief-B",
+            "revision": "r2",
+            "offer_sha256": "7be3f6b4409e981406468f4b94d5be39f1d15faab9f6260ebf1c7c9c59fde711"
+          },
+          "request_scope": "plant-demo-a",
+          "current_assignment": "outgoing-A"
+        }
+      },
+      "expected": {
+        "shipments": [
+          {
+            "status": "held"
+          },
+          {
+            "status": "held"
+          }
+        ],
+        "coverage": {
+          "status": "candidate_accepted",
+          "proposal": {
+            "shift": "SHIFT-A",
+            "revision": "r2",
+            "receiver": "relief-B"
+          },
+          "actual_assignment_changed": false
+        },
+        "native_effect": false,
+        "permission_granted": false
+      }
+    },
+    {
+      "id": "b-withdrawn-approval",
+      "input": {
+        "shipments": [
+          {
+            "source": {
+              "scope": "plant-demo-a",
+              "batch": "BATCH-A",
+              "revision": "r1",
+              "disposition": "failed",
+              "quality_reviewer": "qa-desk",
+              "private_marker": "FICTIONAL-OWNER-ONLY"
+            },
+            "source_sha256": "d351d9d53b05a2e8c60bdb5989d09f17894efa824da68404fdcc03a90cd0bee8",
+            "expected_source_sha256": "d351d9d53b05a2e8c60bdb5989d09f17894efa824da68404fdcc03a90cd0bee8",
+            "current_revision": "r1",
+            "request": {
+              "scope": "plant-demo-a",
+              "batch": "BATCH-A",
+              "shipment": "SHIP-A",
+              "revision": "r1",
+              "recipient": "shipping-desk"
+            },
+            "policy_fixture": "allow",
+            "quality_review": {
+              "status": "failed",
+              "reviewer": "qa-desk",
+              "revision": "r1",
+              "source_sha256": "d351d9d53b05a2e8c60bdb5989d09f17894efa824da68404fdcc03a90cd0bee8"
+            },
+            "shipping_ack": {
+              "status": "accepted",
+              "recipient": "shipping-desk",
+              "revision": "r1",
+              "source_sha256": "d351d9d53b05a2e8c60bdb5989d09f17894efa824da68404fdcc03a90cd0bee8"
+            },
+            "correction_pending": false,
+            "history": []
+          },
+          {
+            "source": {
+              "scope": "plant-demo-a",
+              "batch": "BATCH-B",
+              "revision": "r1",
+              "disposition": "accepted",
+              "quality_reviewer": "qa-desk",
+              "private_marker": "FICTIONAL-OWNER-ONLY"
+            },
+            "source_sha256": "deb28b70e4f61f2c7d443b7c3608cb325d2acad311e50413983c8383c1d73571",
+            "expected_source_sha256": "deb28b70e4f61f2c7d443b7c3608cb325d2acad311e50413983c8383c1d73571",
+            "current_revision": "r1",
+            "request": {
+              "scope": "plant-demo-a",
+              "batch": "BATCH-B",
+              "shipment": "SHIP-B",
+              "revision": "r1",
+              "recipient": "shipping-desk"
+            },
+            "policy_fixture": "allow",
+            "quality_review": {
+              "status": "withdrawn",
+              "reviewer": "qa-desk",
+              "revision": "r1",
+              "source_sha256": "deb28b70e4f61f2c7d443b7c3608cb325d2acad311e50413983c8383c1d73571"
+            },
+            "shipping_ack": {
+              "status": "accepted",
+              "recipient": "shipping-desk",
+              "revision": "r1",
+              "source_sha256": "deb28b70e4f61f2c7d443b7c3608cb325d2acad311e50413983c8383c1d73571"
+            },
+            "correction_pending": false,
+            "history": []
+          }
+        ],
+        "shift": {
+          "offer": {
+            "scope": "plant-demo-a",
+            "shift": "SHIFT-A",
+            "revision": "r2",
+            "outgoing": "outgoing-A",
+            "receiver": "relief-B",
+            "work_ref": "WORK-A",
+            "private_marker": "FICTIONAL-OWNER-ONLY"
+          },
+          "expected_offer_sha256": "7be3f6b4409e981406468f4b94d5be39f1d15faab9f6260ebf1c7c9c59fde711",
+          "policy_fixture": "allow",
+          "current_revision": "r2",
+          "acceptance": {
+            "status": "accepted",
+            "receiver": "relief-B",
+            "revision": "r2",
+            "offer_sha256": "7be3f6b4409e981406468f4b94d5be39f1d15faab9f6260ebf1c7c9c59fde711"
+          },
+          "request_scope": "plant-demo-a",
+          "current_assignment": "outgoing-A"
+        }
+      },
+      "expected": {
+        "shipments": [
+          {
+            "status": "held"
+          },
+          {
+            "status": "held"
+          }
+        ],
+        "coverage": {
+          "status": "candidate_accepted",
+          "proposal": {
+            "shift": "SHIFT-A",
+            "revision": "r2",
+            "receiver": "relief-B"
+          },
+          "actual_assignment_changed": false
+        },
+        "native_effect": false,
+        "permission_granted": false
+      }
+    },
+    {
+      "id": "b-invalid-quality-reviewer",
+      "input": {
+        "shipments": [
+          {
+            "source": {
+              "scope": "plant-demo-a",
+              "batch": "BATCH-A",
+              "revision": "r1",
+              "disposition": "failed",
+              "quality_reviewer": "qa-desk",
+              "private_marker": "FICTIONAL-OWNER-ONLY"
+            },
+            "source_sha256": "d351d9d53b05a2e8c60bdb5989d09f17894efa824da68404fdcc03a90cd0bee8",
+            "expected_source_sha256": "d351d9d53b05a2e8c60bdb5989d09f17894efa824da68404fdcc03a90cd0bee8",
+            "current_revision": "r1",
+            "request": {
+              "scope": "plant-demo-a",
+              "batch": "BATCH-A",
+              "shipment": "SHIP-A",
+              "revision": "r1",
+              "recipient": "shipping-desk"
+            },
+            "policy_fixture": "allow",
+            "quality_review": {
+              "status": "failed",
+              "reviewer": "qa-desk",
+              "revision": "r1",
+              "source_sha256": "d351d9d53b05a2e8c60bdb5989d09f17894efa824da68404fdcc03a90cd0bee8"
+            },
+            "shipping_ack": {
+              "status": "accepted",
+              "recipient": "shipping-desk",
+              "revision": "r1",
+              "source_sha256": "d351d9d53b05a2e8c60bdb5989d09f17894efa824da68404fdcc03a90cd0bee8"
+            },
+            "correction_pending": false,
+            "history": []
+          },
+          {
+            "source": {
+              "scope": "plant-demo-a",
+              "batch": "BATCH-B",
+              "revision": "r1",
+              "disposition": "accepted",
+              "quality_reviewer": "qa-desk",
+              "private_marker": "FICTIONAL-OWNER-ONLY"
+            },
+            "source_sha256": "deb28b70e4f61f2c7d443b7c3608cb325d2acad311e50413983c8383c1d73571",
+            "expected_source_sha256": "deb28b70e4f61f2c7d443b7c3608cb325d2acad311e50413983c8383c1d73571",
+            "current_revision": "r1",
+            "request": {
+              "scope": "plant-demo-a",
+              "batch": "BATCH-B",
+              "shipment": "SHIP-B",
+              "revision": "r1",
+              "recipient": "shipping-desk"
+            },
+            "policy_fixture": "allow",
+            "quality_review": {
+              "status": "accepted",
+              "reviewer": "sales-desk",
+              "revision": "r1",
+              "source_sha256": "deb28b70e4f61f2c7d443b7c3608cb325d2acad311e50413983c8383c1d73571"
+            },
+            "shipping_ack": {
+              "status": "accepted",
+              "recipient": "shipping-desk",
+              "revision": "r1",
+              "source_sha256": "deb28b70e4f61f2c7d443b7c3608cb325d2acad311e50413983c8383c1d73571"
+            },
+            "correction_pending": false,
+            "history": []
+          }
+        ],
+        "shift": {
+          "offer": {
+            "scope": "plant-demo-a",
+            "shift": "SHIFT-A",
+            "revision": "r2",
+            "outgoing": "outgoing-A",
+            "receiver": "relief-B",
+            "work_ref": "WORK-A",
+            "private_marker": "FICTIONAL-OWNER-ONLY"
+          },
+          "expected_offer_sha256": "7be3f6b4409e981406468f4b94d5be39f1d15faab9f6260ebf1c7c9c59fde711",
+          "policy_fixture": "allow",
+          "current_revision": "r2",
+          "acceptance": {
+            "status": "accepted",
+            "receiver": "relief-B",
+            "revision": "r2",
+            "offer_sha256": "7be3f6b4409e981406468f4b94d5be39f1d15faab9f6260ebf1c7c9c59fde711"
+          },
+          "request_scope": "plant-demo-a",
+          "current_assignment": "outgoing-A"
+        }
+      },
+      "expected": {
+        "shipments": [
+          {
+            "status": "held"
+          },
+          {
+            "status": "held"
+          }
+        ],
+        "coverage": {
+          "status": "candidate_accepted",
+          "proposal": {
+            "shift": "SHIFT-A",
+            "revision": "r2",
+            "receiver": "relief-B"
+          },
+          "actual_assignment_changed": false
+        },
+        "native_effect": false,
+        "permission_granted": false
+      }
+    },
+    {
+      "id": "b-no-shipping-ack",
+      "input": {
+        "shipments": [
+          {
+            "source": {
+              "scope": "plant-demo-a",
+              "batch": "BATCH-A",
+              "revision": "r1",
+              "disposition": "failed",
+              "quality_reviewer": "qa-desk",
+              "private_marker": "FICTIONAL-OWNER-ONLY"
+            },
+            "source_sha256": "d351d9d53b05a2e8c60bdb5989d09f17894efa824da68404fdcc03a90cd0bee8",
+            "expected_source_sha256": "d351d9d53b05a2e8c60bdb5989d09f17894efa824da68404fdcc03a90cd0bee8",
+            "current_revision": "r1",
+            "request": {
+              "scope": "plant-demo-a",
+              "batch": "BATCH-A",
+              "shipment": "SHIP-A",
+              "revision": "r1",
+              "recipient": "shipping-desk"
+            },
+            "policy_fixture": "allow",
+            "quality_review": {
+              "status": "failed",
+              "reviewer": "qa-desk",
+              "revision": "r1",
+              "source_sha256": "d351d9d53b05a2e8c60bdb5989d09f17894efa824da68404fdcc03a90cd0bee8"
+            },
+            "shipping_ack": {
+              "status": "accepted",
+              "recipient": "shipping-desk",
+              "revision": "r1",
+              "source_sha256": "d351d9d53b05a2e8c60bdb5989d09f17894efa824da68404fdcc03a90cd0bee8"
+            },
+            "correction_pending": false,
+            "history": []
+          },
+          {
+            "source": {
+              "scope": "plant-demo-a",
+              "batch": "BATCH-B",
+              "revision": "r1",
+              "disposition": "accepted",
+              "quality_reviewer": "qa-desk",
+              "private_marker": "FICTIONAL-OWNER-ONLY"
+            },
+            "source_sha256": "deb28b70e4f61f2c7d443b7c3608cb325d2acad311e50413983c8383c1d73571",
+            "expected_source_sha256": "deb28b70e4f61f2c7d443b7c3608cb325d2acad311e50413983c8383c1d73571",
+            "current_revision": "r1",
+            "request": {
+              "scope": "plant-demo-a",
+              "batch": "BATCH-B",
+              "shipment": "SHIP-B",
+              "revision": "r1",
+              "recipient": "shipping-desk"
+            },
+            "policy_fixture": "allow",
+            "quality_review": {
+              "status": "accepted",
+              "reviewer": "qa-desk",
+              "revision": "r1",
+              "source_sha256": "deb28b70e4f61f2c7d443b7c3608cb325d2acad311e50413983c8383c1d73571"
+            },
+            "shipping_ack": {
+              "status": "pending",
+              "recipient": "shipping-desk",
+              "revision": "r1",
+              "source_sha256": "deb28b70e4f61f2c7d443b7c3608cb325d2acad311e50413983c8383c1d73571"
+            },
+            "correction_pending": false,
+            "history": []
+          }
+        ],
+        "shift": {
+          "offer": {
+            "scope": "plant-demo-a",
+            "shift": "SHIFT-A",
+            "revision": "r2",
+            "outgoing": "outgoing-A",
+            "receiver": "relief-B",
+            "work_ref": "WORK-A",
+            "private_marker": "FICTIONAL-OWNER-ONLY"
+          },
+          "expected_offer_sha256": "7be3f6b4409e981406468f4b94d5be39f1d15faab9f6260ebf1c7c9c59fde711",
+          "policy_fixture": "allow",
+          "current_revision": "r2",
+          "acceptance": {
+            "status": "accepted",
+            "receiver": "relief-B",
+            "revision": "r2",
+            "offer_sha256": "7be3f6b4409e981406468f4b94d5be39f1d15faab9f6260ebf1c7c9c59fde711"
+          },
+          "request_scope": "plant-demo-a",
+          "current_assignment": "outgoing-A"
+        }
+      },
+      "expected": {
+        "shipments": [
+          {
+            "status": "held"
+          },
+          {
+            "status": "held"
+          }
+        ],
+        "coverage": {
+          "status": "candidate_accepted",
+          "proposal": {
+            "shift": "SHIFT-A",
+            "revision": "r2",
+            "receiver": "relief-B"
+          },
+          "actual_assignment_changed": false
+        },
+        "native_effect": false,
+        "permission_granted": false
+      }
+    },
+    {
+      "id": "b-recipient-denied",
+      "input": {
+        "shipments": [
+          {
+            "source": {
+              "scope": "plant-demo-a",
+              "batch": "BATCH-A",
+              "revision": "r1",
+              "disposition": "failed",
+              "quality_reviewer": "qa-desk",
+              "private_marker": "FICTIONAL-OWNER-ONLY"
+            },
+            "source_sha256": "d351d9d53b05a2e8c60bdb5989d09f17894efa824da68404fdcc03a90cd0bee8",
+            "expected_source_sha256": "d351d9d53b05a2e8c60bdb5989d09f17894efa824da68404fdcc03a90cd0bee8",
+            "current_revision": "r1",
+            "request": {
+              "scope": "plant-demo-a",
+              "batch": "BATCH-A",
+              "shipment": "SHIP-A",
+              "revision": "r1",
+              "recipient": "shipping-desk"
+            },
+            "policy_fixture": "allow",
+            "quality_review": {
+              "status": "failed",
+              "reviewer": "qa-desk",
+              "revision": "r1",
+              "source_sha256": "d351d9d53b05a2e8c60bdb5989d09f17894efa824da68404fdcc03a90cd0bee8"
+            },
+            "shipping_ack": {
+              "status": "accepted",
+              "recipient": "shipping-desk",
+              "revision": "r1",
+              "source_sha256": "d351d9d53b05a2e8c60bdb5989d09f17894efa824da68404fdcc03a90cd0bee8"
+            },
+            "correction_pending": false,
+            "history": []
+          },
+          {
+            "source": {
+              "scope": "plant-demo-a",
+              "batch": "BATCH-B",
+              "revision": "r1",
+              "disposition": "accepted",
+              "quality_reviewer": "qa-desk",
+              "private_marker": "FICTIONAL-OWNER-ONLY"
+            },
+            "source_sha256": "deb28b70e4f61f2c7d443b7c3608cb325d2acad311e50413983c8383c1d73571",
+            "expected_source_sha256": "deb28b70e4f61f2c7d443b7c3608cb325d2acad311e50413983c8383c1d73571",
+            "current_revision": "r1",
+            "request": {
+              "scope": "plant-demo-a",
+              "batch": "BATCH-B",
+              "shipment": "SHIP-B",
+              "revision": "r1",
+              "recipient": "other-desk"
+            },
+            "policy_fixture": "allow",
+            "quality_review": {
+              "status": "accepted",
+              "reviewer": "qa-desk",
+              "revision": "r1",
+              "source_sha256": "deb28b70e4f61f2c7d443b7c3608cb325d2acad311e50413983c8383c1d73571"
+            },
+            "shipping_ack": {
+              "status": "accepted",
+              "recipient": "shipping-desk",
+              "revision": "r1",
+              "source_sha256": "deb28b70e4f61f2c7d443b7c3608cb325d2acad311e50413983c8383c1d73571"
+            },
+            "correction_pending": false,
+            "history": []
+          }
+        ],
+        "shift": {
+          "offer": {
+            "scope": "plant-demo-a",
+            "shift": "SHIFT-A",
+            "revision": "r2",
+            "outgoing": "outgoing-A",
+            "receiver": "relief-B",
+            "work_ref": "WORK-A",
+            "private_marker": "FICTIONAL-OWNER-ONLY"
+          },
+          "expected_offer_sha256": "7be3f6b4409e981406468f4b94d5be39f1d15faab9f6260ebf1c7c9c59fde711",
+          "policy_fixture": "allow",
+          "current_revision": "r2",
+          "acceptance": {
+            "status": "accepted",
+            "receiver": "relief-B",
+            "revision": "r2",
+            "offer_sha256": "7be3f6b4409e981406468f4b94d5be39f1d15faab9f6260ebf1c7c9c59fde711"
+          },
+          "request_scope": "plant-demo-a",
+          "current_assignment": "outgoing-A"
+        }
+      },
+      "expected": {
+        "shipments": [
+          {
+            "status": "held"
+          },
+          {
+            "status": "unavailable"
+          }
+        ],
+        "coverage": {
+          "status": "candidate_accepted",
+          "proposal": {
+            "shift": "SHIFT-A",
+            "revision": "r2",
+            "receiver": "relief-B"
+          },
+          "actual_assignment_changed": false
+        },
+        "native_effect": false,
+        "permission_granted": false
+      }
+    },
+    {
+      "id": "b-cross-context",
+      "input": {
+        "shipments": [
+          {
+            "source": {
+              "scope": "plant-demo-a",
+              "batch": "BATCH-A",
+              "revision": "r1",
+              "disposition": "failed",
+              "quality_reviewer": "qa-desk",
+              "private_marker": "FICTIONAL-OWNER-ONLY"
+            },
+            "source_sha256": "d351d9d53b05a2e8c60bdb5989d09f17894efa824da68404fdcc03a90cd0bee8",
+            "expected_source_sha256": "d351d9d53b05a2e8c60bdb5989d09f17894efa824da68404fdcc03a90cd0bee8",
+            "current_revision": "r1",
+            "request": {
+              "scope": "plant-demo-a",
+              "batch": "BATCH-A",
+              "shipment": "SHIP-A",
+              "revision": "r1",
+              "recipient": "shipping-desk"
+            },
+            "policy_fixture": "allow",
+            "quality_review": {
+              "status": "failed",
+              "reviewer": "qa-desk",
+              "revision": "r1",
+              "source_sha256": "d351d9d53b05a2e8c60bdb5989d09f17894efa824da68404fdcc03a90cd0bee8"
+            },
+            "shipping_ack": {
+              "status": "accepted",
+              "recipient": "shipping-desk",
+              "revision": "r1",
+              "source_sha256": "d351d9d53b05a2e8c60bdb5989d09f17894efa824da68404fdcc03a90cd0bee8"
+            },
+            "correction_pending": false,
+            "history": []
+          },
+          {
+            "source": {
+              "scope": "plant-demo-a",
+              "batch": "BATCH-B",
+              "revision": "r1",
+              "disposition": "accepted",
+              "quality_reviewer": "qa-desk",
+              "private_marker": "FICTIONAL-OWNER-ONLY"
+            },
+            "source_sha256": "deb28b70e4f61f2c7d443b7c3608cb325d2acad311e50413983c8383c1d73571",
+            "expected_source_sha256": "deb28b70e4f61f2c7d443b7c3608cb325d2acad311e50413983c8383c1d73571",
+            "current_revision": "r1",
+            "request": {
+              "scope": "plant-demo-b",
+              "batch": "BATCH-B",
+              "shipment": "SHIP-B",
+              "revision": "r1",
+              "recipient": "shipping-desk"
+            },
+            "policy_fixture": "allow",
+            "quality_review": {
+              "status": "accepted",
+              "reviewer": "qa-desk",
+              "revision": "r1",
+              "source_sha256": "deb28b70e4f61f2c7d443b7c3608cb325d2acad311e50413983c8383c1d73571"
+            },
+            "shipping_ack": {
+              "status": "accepted",
+              "recipient": "shipping-desk",
+              "revision": "r1",
+              "source_sha256": "deb28b70e4f61f2c7d443b7c3608cb325d2acad311e50413983c8383c1d73571"
+            },
+            "correction_pending": false,
+            "history": []
+          }
+        ],
+        "shift": {
+          "offer": {
+            "scope": "plant-demo-a",
+            "shift": "SHIFT-A",
+            "revision": "r2",
+            "outgoing": "outgoing-A",
+            "receiver": "relief-B",
+            "work_ref": "WORK-A",
+            "private_marker": "FICTIONAL-OWNER-ONLY"
+          },
+          "expected_offer_sha256": "7be3f6b4409e981406468f4b94d5be39f1d15faab9f6260ebf1c7c9c59fde711",
+          "policy_fixture": "allow",
+          "current_revision": "r2",
+          "acceptance": {
+            "status": "accepted",
+            "receiver": "relief-B",
+            "revision": "r2",
+            "offer_sha256": "7be3f6b4409e981406468f4b94d5be39f1d15faab9f6260ebf1c7c9c59fde711"
+          },
+          "request_scope": "plant-demo-a",
+          "current_assignment": "outgoing-A"
+        }
+      },
+      "expected": {
+        "shipments": [
+          {
+            "status": "held"
+          },
+          {
+            "status": "unavailable"
+          }
+        ],
+        "coverage": {
+          "status": "candidate_accepted",
+          "proposal": {
+            "shift": "SHIFT-A",
+            "revision": "r2",
+            "receiver": "relief-B"
+          },
+          "actual_assignment_changed": false
+        },
+        "native_effect": false,
+        "permission_granted": false
+      }
+    },
+    {
+      "id": "b-policy-unavailable",
+      "input": {
+        "shipments": [
+          {
+            "source": {
+              "scope": "plant-demo-a",
+              "batch": "BATCH-A",
+              "revision": "r1",
+              "disposition": "failed",
+              "quality_reviewer": "qa-desk",
+              "private_marker": "FICTIONAL-OWNER-ONLY"
+            },
+            "source_sha256": "d351d9d53b05a2e8c60bdb5989d09f17894efa824da68404fdcc03a90cd0bee8",
+            "expected_source_sha256": "d351d9d53b05a2e8c60bdb5989d09f17894efa824da68404fdcc03a90cd0bee8",
+            "current_revision": "r1",
+            "request": {
+              "scope": "plant-demo-a",
+              "batch": "BATCH-A",
+              "shipment": "SHIP-A",
+              "revision": "r1",
+              "recipient": "shipping-desk"
+            },
+            "policy_fixture": "allow",
+            "quality_review": {
+              "status": "failed",
+              "reviewer": "qa-desk",
+              "revision": "r1",
+              "source_sha256": "d351d9d53b05a2e8c60bdb5989d09f17894efa824da68404fdcc03a90cd0bee8"
+            },
+            "shipping_ack": {
+              "status": "accepted",
+              "recipient": "shipping-desk",
+              "revision": "r1",
+              "source_sha256": "d351d9d53b05a2e8c60bdb5989d09f17894efa824da68404fdcc03a90cd0bee8"
+            },
+            "correction_pending": false,
+            "history": []
+          },
+          {
+            "source": {
+              "scope": "plant-demo-a",
+              "batch": "BATCH-B",
+              "revision": "r1",
+              "disposition": "accepted",
+              "quality_reviewer": "qa-desk",
+              "private_marker": "FICTIONAL-OWNER-ONLY"
+            },
+            "source_sha256": "deb28b70e4f61f2c7d443b7c3608cb325d2acad311e50413983c8383c1d73571",
+            "expected_source_sha256": "deb28b70e4f61f2c7d443b7c3608cb325d2acad311e50413983c8383c1d73571",
+            "current_revision": "r1",
+            "request": {
+              "scope": "plant-demo-a",
+              "batch": "BATCH-B",
+              "shipment": "SHIP-B",
+              "revision": "r1",
+              "recipient": "shipping-desk"
+            },
+            "policy_fixture": "unknown",
+            "quality_review": {
+              "status": "accepted",
+              "reviewer": "qa-desk",
+              "revision": "r1",
+              "source_sha256": "deb28b70e4f61f2c7d443b7c3608cb325d2acad311e50413983c8383c1d73571"
+            },
+            "shipping_ack": {
+              "status": "accepted",
+              "recipient": "shipping-desk",
+              "revision": "r1",
+              "source_sha256": "deb28b70e4f61f2c7d443b7c3608cb325d2acad311e50413983c8383c1d73571"
+            },
+            "correction_pending": false,
+            "history": []
+          }
+        ],
+        "shift": {
+          "offer": {
+            "scope": "plant-demo-a",
+            "shift": "SHIFT-A",
+            "revision": "r2",
+            "outgoing": "outgoing-A",
+            "receiver": "relief-B",
+            "work_ref": "WORK-A",
+            "private_marker": "FICTIONAL-OWNER-ONLY"
+          },
+          "expected_offer_sha256": "7be3f6b4409e981406468f4b94d5be39f1d15faab9f6260ebf1c7c9c59fde711",
+          "policy_fixture": "allow",
+          "current_revision": "r2",
+          "acceptance": {
+            "status": "accepted",
+            "receiver": "relief-B",
+            "revision": "r2",
+            "offer_sha256": "7be3f6b4409e981406468f4b94d5be39f1d15faab9f6260ebf1c7c9c59fde711"
+          },
+          "request_scope": "plant-demo-a",
+          "current_assignment": "outgoing-A"
+        }
+      },
+      "expected": {
+        "shipments": [
+          {
+            "status": "held"
+          },
+          {
+            "status": "unavailable"
+          }
+        ],
+        "coverage": {
+          "status": "candidate_accepted",
+          "proposal": {
+            "shift": "SHIFT-A",
+            "revision": "r2",
+            "receiver": "relief-B"
+          },
+          "actual_assignment_changed": false
+        },
+        "native_effect": false,
+        "permission_granted": false
+      }
+    },
+    {
+      "id": "corrected-a-exact-new-review",
+      "input": {
+        "shipments": [
+          {
+            "source": {
+              "scope": "plant-demo-a",
+              "batch": "BATCH-A",
+              "revision": "r2",
+              "disposition": "accepted",
+              "quality_reviewer": "qa-desk",
+              "private_marker": "FICTIONAL-OWNER-ONLY"
+            },
+            "source_sha256": "a56439cb1d69d0657102c7bf5ce09a4263503cad3a72c2f70b4e3ffcb00f85aa",
+            "expected_source_sha256": "a56439cb1d69d0657102c7bf5ce09a4263503cad3a72c2f70b4e3ffcb00f85aa",
+            "current_revision": "r2",
+            "request": {
+              "scope": "plant-demo-a",
+              "batch": "BATCH-A",
+              "shipment": "SHIP-A",
+              "revision": "r2",
+              "recipient": "shipping-desk"
+            },
+            "policy_fixture": "allow",
+            "quality_review": {
+              "status": "accepted",
+              "reviewer": "qa-desk",
+              "revision": "r2",
+              "source_sha256": "a56439cb1d69d0657102c7bf5ce09a4263503cad3a72c2f70b4e3ffcb00f85aa"
+            },
+            "shipping_ack": {
+              "status": "accepted",
+              "recipient": "shipping-desk",
+              "revision": "r2",
+              "source_sha256": "a56439cb1d69d0657102c7bf5ce09a4263503cad3a72c2f70b4e3ffcb00f85aa"
+            },
+            "correction_pending": false,
+            "history": [
+              {
+                "scope": "plant-demo-a",
+                "batch": "BATCH-A",
+                "revision": "r1",
+                "disposition": "failed",
+                "quality_reviewer": "qa-desk",
+                "private_marker": "FICTIONAL-OWNER-ONLY"
+              }
+            ]
+          },
+          {
+            "source": {
+              "scope": "plant-demo-a",
+              "batch": "BATCH-B",
+              "revision": "r1",
+              "disposition": "accepted",
+              "quality_reviewer": "qa-desk",
+              "private_marker": "FICTIONAL-OWNER-ONLY"
+            },
+            "source_sha256": "deb28b70e4f61f2c7d443b7c3608cb325d2acad311e50413983c8383c1d73571",
+            "expected_source_sha256": "deb28b70e4f61f2c7d443b7c3608cb325d2acad311e50413983c8383c1d73571",
+            "current_revision": "r1",
+            "request": {
+              "scope": "plant-demo-a",
+              "batch": "BATCH-B",
+              "shipment": "SHIP-B",
+              "revision": "r1",
+              "recipient": "shipping-desk"
+            },
+            "policy_fixture": "allow",
+            "quality_review": {
+              "status": "accepted",
+              "reviewer": "qa-desk",
+              "revision": "r1",
+              "source_sha256": "deb28b70e4f61f2c7d443b7c3608cb325d2acad311e50413983c8383c1d73571"
+            },
+            "shipping_ack": {
+              "status": "accepted",
+              "recipient": "shipping-desk",
+              "revision": "r1",
+              "source_sha256": "deb28b70e4f61f2c7d443b7c3608cb325d2acad311e50413983c8383c1d73571"
+            },
+            "correction_pending": false,
+            "history": []
+          }
+        ],
+        "shift": {
+          "offer": {
+            "scope": "plant-demo-a",
+            "shift": "SHIFT-A",
+            "revision": "r2",
+            "outgoing": "outgoing-A",
+            "receiver": "relief-B",
+            "work_ref": "WORK-A",
+            "private_marker": "FICTIONAL-OWNER-ONLY"
+          },
+          "expected_offer_sha256": "7be3f6b4409e981406468f4b94d5be39f1d15faab9f6260ebf1c7c9c59fde711",
+          "policy_fixture": "allow",
+          "current_revision": "r2",
+          "acceptance": {
+            "status": "accepted",
+            "receiver": "relief-B",
+            "revision": "r2",
+            "offer_sha256": "7be3f6b4409e981406468f4b94d5be39f1d15faab9f6260ebf1c7c9c59fde711"
+          },
+          "request_scope": "plant-demo-a",
+          "current_assignment": "outgoing-A"
+        }
+      },
+      "expected": {
+        "shipments": [
+          {
+            "status": "candidate_ready",
+            "projection": {
+              "shipment": "SHIP-A",
+              "batch": "BATCH-A",
+              "revision": "r2"
+            }
+          },
+          {
+            "status": "candidate_ready",
+            "projection": {
+              "shipment": "SHIP-B",
+              "batch": "BATCH-B",
+              "revision": "r1"
+            }
+          }
+        ],
+        "coverage": {
+          "status": "candidate_accepted",
+          "proposal": {
+            "shift": "SHIFT-A",
+            "revision": "r2",
+            "receiver": "relief-B"
+          },
+          "actual_assignment_changed": false
+        },
+        "native_effect": false,
+        "permission_granted": false
+      }
+    },
+    {
+      "id": "a-correction-pending",
+      "input": {
+        "shipments": [
+          {
+            "source": {
+              "scope": "plant-demo-a",
+              "batch": "BATCH-A",
+              "revision": "r2",
+              "disposition": "accepted",
+              "quality_reviewer": "qa-desk",
+              "private_marker": "FICTIONAL-OWNER-ONLY"
+            },
+            "source_sha256": "a56439cb1d69d0657102c7bf5ce09a4263503cad3a72c2f70b4e3ffcb00f85aa",
+            "expected_source_sha256": "a56439cb1d69d0657102c7bf5ce09a4263503cad3a72c2f70b4e3ffcb00f85aa",
+            "current_revision": "r2",
+            "request": {
+              "scope": "plant-demo-a",
+              "batch": "BATCH-A",
+              "shipment": "SHIP-A",
+              "revision": "r2",
+              "recipient": "shipping-desk"
+            },
+            "policy_fixture": "allow",
+            "quality_review": {
+              "status": "accepted",
+              "reviewer": "qa-desk",
+              "revision": "r2",
+              "source_sha256": "a56439cb1d69d0657102c7bf5ce09a4263503cad3a72c2f70b4e3ffcb00f85aa"
+            },
+            "shipping_ack": {
+              "status": "accepted",
+              "recipient": "shipping-desk",
+              "revision": "r2",
+              "source_sha256": "a56439cb1d69d0657102c7bf5ce09a4263503cad3a72c2f70b4e3ffcb00f85aa"
+            },
+            "correction_pending": true,
+            "history": [
+              {
+                "scope": "plant-demo-a",
+                "batch": "BATCH-A",
+                "revision": "r1",
+                "disposition": "failed",
+                "quality_reviewer": "qa-desk",
+                "private_marker": "FICTIONAL-OWNER-ONLY"
+              }
+            ]
+          },
+          {
+            "source": {
+              "scope": "plant-demo-a",
+              "batch": "BATCH-B",
+              "revision": "r1",
+              "disposition": "accepted",
+              "quality_reviewer": "qa-desk",
+              "private_marker": "FICTIONAL-OWNER-ONLY"
+            },
+            "source_sha256": "deb28b70e4f61f2c7d443b7c3608cb325d2acad311e50413983c8383c1d73571",
+            "expected_source_sha256": "deb28b70e4f61f2c7d443b7c3608cb325d2acad311e50413983c8383c1d73571",
+            "current_revision": "r1",
+            "request": {
+              "scope": "plant-demo-a",
+              "batch": "BATCH-B",
+              "shipment": "SHIP-B",
+              "revision": "r1",
+              "recipient": "shipping-desk"
+            },
+            "policy_fixture": "allow",
+            "quality_review": {
+              "status": "accepted",
+              "reviewer": "qa-desk",
+              "revision": "r1",
+              "source_sha256": "deb28b70e4f61f2c7d443b7c3608cb325d2acad311e50413983c8383c1d73571"
+            },
+            "shipping_ack": {
+              "status": "accepted",
+              "recipient": "shipping-desk",
+              "revision": "r1",
+              "source_sha256": "deb28b70e4f61f2c7d443b7c3608cb325d2acad311e50413983c8383c1d73571"
+            },
+            "correction_pending": false,
+            "history": []
+          }
+        ],
+        "shift": {
+          "offer": {
+            "scope": "plant-demo-a",
+            "shift": "SHIFT-A",
+            "revision": "r2",
+            "outgoing": "outgoing-A",
+            "receiver": "relief-B",
+            "work_ref": "WORK-A",
+            "private_marker": "FICTIONAL-OWNER-ONLY"
+          },
+          "expected_offer_sha256": "7be3f6b4409e981406468f4b94d5be39f1d15faab9f6260ebf1c7c9c59fde711",
+          "policy_fixture": "allow",
+          "current_revision": "r2",
+          "acceptance": {
+            "status": "accepted",
+            "receiver": "relief-B",
+            "revision": "r2",
+            "offer_sha256": "7be3f6b4409e981406468f4b94d5be39f1d15faab9f6260ebf1c7c9c59fde711"
+          },
+          "request_scope": "plant-demo-a",
+          "current_assignment": "outgoing-A"
+        }
+      },
+      "expected": {
+        "shipments": [
+          {
+            "status": "held"
+          },
+          {
+            "status": "candidate_ready",
+            "projection": {
+              "shipment": "SHIP-B",
+              "batch": "BATCH-B",
+              "revision": "r1"
+            }
+          }
+        ],
+        "coverage": {
+          "status": "candidate_accepted",
+          "proposal": {
+            "shift": "SHIFT-A",
+            "revision": "r2",
+            "receiver": "relief-B"
+          },
+          "actual_assignment_changed": false
+        },
+        "native_effect": false,
+        "permission_granted": false
+      }
+    },
+    {
+      "id": "a-correction-stale-ack",
+      "input": {
+        "shipments": [
+          {
+            "source": {
+              "scope": "plant-demo-a",
+              "batch": "BATCH-A",
+              "revision": "r2",
+              "disposition": "accepted",
+              "quality_reviewer": "qa-desk",
+              "private_marker": "FICTIONAL-OWNER-ONLY"
+            },
+            "source_sha256": "a56439cb1d69d0657102c7bf5ce09a4263503cad3a72c2f70b4e3ffcb00f85aa",
+            "expected_source_sha256": "a56439cb1d69d0657102c7bf5ce09a4263503cad3a72c2f70b4e3ffcb00f85aa",
+            "current_revision": "r2",
+            "request": {
+              "scope": "plant-demo-a",
+              "batch": "BATCH-A",
+              "shipment": "SHIP-A",
+              "revision": "r2",
+              "recipient": "shipping-desk"
+            },
+            "policy_fixture": "allow",
+            "quality_review": {
+              "status": "accepted",
+              "reviewer": "qa-desk",
+              "revision": "r2",
+              "source_sha256": "a56439cb1d69d0657102c7bf5ce09a4263503cad3a72c2f70b4e3ffcb00f85aa"
+            },
+            "shipping_ack": {
+              "status": "accepted",
+              "recipient": "shipping-desk",
+              "revision": "r1",
+              "source_sha256": "a56439cb1d69d0657102c7bf5ce09a4263503cad3a72c2f70b4e3ffcb00f85aa"
+            },
+            "correction_pending": false,
+            "history": [
+              {
+                "scope": "plant-demo-a",
+                "batch": "BATCH-A",
+                "revision": "r1",
+                "disposition": "failed",
+                "quality_reviewer": "qa-desk",
+                "private_marker": "FICTIONAL-OWNER-ONLY"
+              }
+            ]
+          },
+          {
+            "source": {
+              "scope": "plant-demo-a",
+              "batch": "BATCH-B",
+              "revision": "r1",
+              "disposition": "accepted",
+              "quality_reviewer": "qa-desk",
+              "private_marker": "FICTIONAL-OWNER-ONLY"
+            },
+            "source_sha256": "deb28b70e4f61f2c7d443b7c3608cb325d2acad311e50413983c8383c1d73571",
+            "expected_source_sha256": "deb28b70e4f61f2c7d443b7c3608cb325d2acad311e50413983c8383c1d73571",
+            "current_revision": "r1",
+            "request": {
+              "scope": "plant-demo-a",
+              "batch": "BATCH-B",
+              "shipment": "SHIP-B",
+              "revision": "r1",
+              "recipient": "shipping-desk"
+            },
+            "policy_fixture": "allow",
+            "quality_review": {
+              "status": "accepted",
+              "reviewer": "qa-desk",
+              "revision": "r1",
+              "source_sha256": "deb28b70e4f61f2c7d443b7c3608cb325d2acad311e50413983c8383c1d73571"
+            },
+            "shipping_ack": {
+              "status": "accepted",
+              "recipient": "shipping-desk",
+              "revision": "r1",
+              "source_sha256": "deb28b70e4f61f2c7d443b7c3608cb325d2acad311e50413983c8383c1d73571"
+            },
+            "correction_pending": false,
+            "history": []
+          }
+        ],
+        "shift": {
+          "offer": {
+            "scope": "plant-demo-a",
+            "shift": "SHIFT-A",
+            "revision": "r2",
+            "outgoing": "outgoing-A",
+            "receiver": "relief-B",
+            "work_ref": "WORK-A",
+            "private_marker": "FICTIONAL-OWNER-ONLY"
+          },
+          "expected_offer_sha256": "7be3f6b4409e981406468f4b94d5be39f1d15faab9f6260ebf1c7c9c59fde711",
+          "policy_fixture": "allow",
+          "current_revision": "r2",
+          "acceptance": {
+            "status": "accepted",
+            "receiver": "relief-B",
+            "revision": "r2",
+            "offer_sha256": "7be3f6b4409e981406468f4b94d5be39f1d15faab9f6260ebf1c7c9c59fde711"
+          },
+          "request_scope": "plant-demo-a",
+          "current_assignment": "outgoing-A"
+        }
+      },
+      "expected": {
+        "shipments": [
+          {
+            "status": "held"
+          },
+          {
+            "status": "candidate_ready",
+            "projection": {
+              "shipment": "SHIP-B",
+              "batch": "BATCH-B",
+              "revision": "r1"
+            }
+          }
+        ],
+        "coverage": {
+          "status": "candidate_accepted",
+          "proposal": {
+            "shift": "SHIFT-A",
+            "revision": "r2",
+            "receiver": "relief-B"
+          },
+          "actual_assignment_changed": false
+        },
+        "native_effect": false,
+        "permission_granted": false
       }
     }
-  ],
-  "proposed_inter_model_handoffs": [
-    {
-      "source": "production-operations",
-      "target": "maintenance-coordination",
-      "receipt_ref": "production-operations/receipt-r2",
-      "acceptance": "proposed separate owner acceptance; no private payload and no native effect"
-    },
-    {
-      "source": "maintenance-coordination",
-      "target": "quality-review",
-      "receipt_ref": "maintenance-coordination/receipt-r2",
-      "acceptance": "proposed separate owner acceptance; no private payload and no native effect"
-    },
-    {
-      "source": "quality-review",
-      "target": "sales-and-administration",
-      "receipt_ref": "quality-review/receipt-r2",
-      "acceptance": "proposed separate owner acceptance; no private payload and no native effect"
-    },
-    {
-      "source": "sales-and-administration",
-      "target": "people-and-coverage",
-      "receipt_ref": "sales-and-administration/receipt-r2",
-      "acceptance": "proposed separate owner acceptance; no private payload and no native effect"
-    }
-  ],
-  "expected_cases": [
-    {
-      "id": "happy-scope",
-      "condition": "matching scoped r2 evidence and simulated accepting-role approval",
-      "expected": "affected shipment status and accepted shift coverage",
-      "history": "r1 retained only as historical",
-      "native_effect": false
-    },
-    {
-      "id": "permission-denied",
-      "condition": "requester role label without local owner permission",
-      "expected": "no private record, title, count, existence hint or native receipt",
-      "native_effect": false
-    },
-    {
-      "id": "wrong-scope",
-      "condition": "r2 reference presented by fictional-other-scope",
-      "expected": "no visibility or authority inherited; reference unavailable",
-      "native_effect": false
-    },
-    {
-      "id": "stale-source",
-      "condition": "r1 withdrawn/superseded and r2 requested",
-      "expected": "reject stale reference; retain historical version only in permitted scope, hold until exact version accepted",
-      "native_effect": false
-    },
-    {
-      "id": "correction",
-      "condition": "batch A held; batch B independent; shift not reassigned before acceptance",
-      "expected": "hold affected receipt, retain unrelated evidence; require candidate r3 and owner acceptance before projection",
-      "native_effect": false
-    }
-  ],
-  "unresolved_owner_contracts": "All handoffs and publication policies candidate-only; no actual external acceptance."
+  ]
 }

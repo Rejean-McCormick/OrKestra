@@ -2,155 +2,1129 @@
   "format": "orkestra.environment-rehearsal-fixture/proposed-0.1",
   "assignment": "E038",
   "classification": "fictional_simulation",
-  "mandatory_rehearsal": "A fictional referral or visit time changes; consent and accepted handoffs preserve confidentiality; no clinical diagnosis or treatment.",
-  "model_order": [
-    "access-and-reception",
-    "team-handoff",
-    "accessibility-and-interpreter",
-    "community-support"
-  ],
-  "inputs": {
-    "primary_scope": "care-demo-a",
-    "independent_scope": "fictional-other-scope",
-    "baseline_revision": "r1",
-    "candidate_revision": "r2",
-    "change": "visit moves from slot A to B; referral requires explicit consent and handoff acceptance",
-    "exception": "old slot and unaccepted handoff held; no clinical action",
-    "private_field_categories": "patient contact and household note",
-    "candidate_projection": "nonclinical confirmed time and accepted scope only",
-    "owner_contract_adopted": false,
-    "authorization_granted": false
+  "scope": "Nonclinical design-only examples. No owner application or native policy executed.",
+  "digest_profile": "Fixture-only SHA-256 of sorted compact UTF-8 JSON; not native canonicalization.",
+  "end_to_end": {
+    "entry": "BOOK-A / r1 / Slot A, unrelated BOOK-B unchanged; no actual person.",
+    "sequence": [
+      {
+        "stage": "access-and-reception",
+        "case": "positive-access-and-reception",
+        "evidence": {
+          "booking_ref": "BOOK-A",
+          "revision": "r2",
+          "slot": "B"
+        },
+        "recipient": "team-desk",
+        "consent_ref": "C-A-r2"
+      },
+      {
+        "stage": "team-handoff",
+        "case": "positive-team-handoff",
+        "evidence": {
+          "referral_ref": "REF-A",
+          "revision": "r2",
+          "slot": "B"
+        },
+        "recipient": "incoming-desk",
+        "consent_ref": "C-H-r2"
+      },
+      {
+        "stage": "accessibility-and-interpreter",
+        "case": "positive-accessibility-and-interpreter",
+        "evidence": {
+          "revision": "r2",
+          "slot": "B",
+          "room": "ROOM-B"
+        },
+        "recipient": "interpreter",
+        "consent_ref": "C-L-r2"
+      },
+      {
+        "stage": "community-support",
+        "case": "positive-community-support",
+        "evidence": {
+          "visit_ref": "VIS-A",
+          "revision": "r2",
+          "slot": "B"
+        },
+        "recipient": "support-desk",
+        "consent_ref": "C-S-r2"
+      }
+    ],
+    "exit": "Four separately accepted local candidate handoffs; slot B; old versions historical; missed VIS-A/r1 remains missed; no real effects. External provider remains unavailable.",
+    "note": "Each stage has separate recipient/version/consent. The handoff passes only a candidate reference; no inherited scope, shared case or clinical payload. Independent cases do not mutate one another."
   },
-  "checkpoints": [
+  "cases": [
     {
-      "model": "access-and-reception",
-      "record_id": "appointment access",
-      "scope": "care-demo-a/access-and-reception",
-      "prior_revision": "r1",
-      "candidate_revision": "r2",
-      "reviewer_role": "w007",
-      "accepting_role": "w026",
-      "visibility": "owner_local",
-      "review_requirement": "old slot and unaccepted handoff held; no clinical action",
-      "proposed_export": {
-        "reference_id": "access-and-reception/receipt-r2",
-        "scope": "care-demo-a/access-and-reception",
-        "revision": "r2",
-        "simulated": true,
+      "id": "positive-access-and-reception",
+      "input": {
+        "model": "access-and-reception",
+        "source": {
+          "scope": "care-demo-a",
+          "model": "access-and-reception",
+          "record": "BOOK-A",
+          "revision": "r2",
+          "payload": {
+            "booking_ref": "BOOK-A",
+            "revision": "r2",
+            "slot": "B"
+          },
+          "private_marker": "FICTIONAL-OWNER-ONLY"
+        },
+        "source_sha256": "e720fe6887763faab1504d1fac693c664db095d499c5b2bcf8e73eae6c9f6986",
+        "expected_source_sha256": "e720fe6887763faab1504d1fac693c664db095d499c5b2bcf8e73eae6c9f6986",
+        "request": {
+          "scope": "care-demo-a",
+          "receiver": "team-desk",
+          "revision": "r2",
+          "fields": [
+            "booking_ref",
+            "revision",
+            "slot"
+          ]
+        },
+        "consent": {
+          "id": "C-A-r2",
+          "status": "active",
+          "scope": "care-demo-a",
+          "receiver": "team-desk",
+          "revision": "r2",
+          "fields": [
+            "booking_ref",
+            "revision",
+            "slot"
+          ]
+        },
+        "local_policy_fixture": "allow",
+        "acceptance": {
+          "status": "accepted",
+          "receiver": "team-desk",
+          "revision": "r2",
+          "source_sha256": "e720fe6887763faab1504d1fac693c664db095d499c5b2bcf8e73eae6c9f6986"
+        },
+        "prior_revision": "r1",
+        "current_revision": "r2",
+        "history": "superseded",
+        "correction_pending": false
+      },
+      "expected": {
+        "status": "candidate_accepted",
         "native_effect": false,
-        "authorization_granted": false
+        "permission_granted": false,
+        "projection": {
+          "booking_ref": "BOOK-A",
+          "revision": "r2",
+          "slot": "B"
+        }
       }
     },
     {
-      "model": "team-handoff",
-      "record_id": "accepted handoff",
-      "scope": "care-demo-a/team-handoff",
-      "prior_revision": "r1",
-      "candidate_revision": "r2",
-      "reviewer_role": "w025",
-      "accepting_role": "w021",
-      "visibility": "owner_local",
-      "review_requirement": "old slot and unaccepted handoff held; no clinical action",
-      "proposed_export": {
-        "reference_id": "team-handoff/receipt-r2",
-        "scope": "care-demo-a/team-handoff",
-        "revision": "r2",
-        "simulated": true,
+      "id": "positive-team-handoff",
+      "input": {
+        "model": "team-handoff",
+        "source": {
+          "scope": "care-demo-a",
+          "model": "team-handoff",
+          "record": "REF-A",
+          "revision": "r2",
+          "payload": {
+            "referral_ref": "REF-A",
+            "revision": "r2",
+            "slot": "B"
+          },
+          "private_marker": "FICTIONAL-OWNER-ONLY"
+        },
+        "source_sha256": "6425513b17649be08212ae1b0f5c10c8185537682501f24177b529f946124f34",
+        "expected_source_sha256": "6425513b17649be08212ae1b0f5c10c8185537682501f24177b529f946124f34",
+        "request": {
+          "scope": "care-demo-a",
+          "receiver": "incoming-desk",
+          "revision": "r2",
+          "fields": [
+            "referral_ref",
+            "revision",
+            "slot"
+          ]
+        },
+        "consent": {
+          "id": "C-H-r2",
+          "status": "active",
+          "scope": "care-demo-a",
+          "receiver": "incoming-desk",
+          "revision": "r2",
+          "fields": [
+            "referral_ref",
+            "revision",
+            "slot"
+          ]
+        },
+        "local_policy_fixture": "allow",
+        "acceptance": {
+          "status": "accepted",
+          "receiver": "incoming-desk",
+          "revision": "r2",
+          "source_sha256": "6425513b17649be08212ae1b0f5c10c8185537682501f24177b529f946124f34"
+        },
+        "prior_revision": "r1",
+        "current_revision": "r2",
+        "history": "superseded",
+        "correction_pending": false
+      },
+      "expected": {
+        "status": "candidate_accepted",
         "native_effect": false,
-        "authorization_granted": false
+        "permission_granted": false,
+        "projection": {
+          "referral_ref": "REF-A",
+          "revision": "r2",
+          "slot": "B"
+        }
       }
     },
     {
-      "model": "accessibility-and-interpreter",
-      "record_id": "interpretation scope",
-      "scope": "care-demo-a/accessibility-and-interpreter",
-      "prior_revision": "r1",
-      "candidate_revision": "r2",
-      "reviewer_role": "w028",
-      "accepting_role": "w030",
-      "visibility": "owner_local",
-      "review_requirement": "old slot and unaccepted handoff held; no clinical action",
-      "proposed_export": {
-        "reference_id": "accessibility-and-interpreter/receipt-r2",
-        "scope": "care-demo-a/accessibility-and-interpreter",
-        "revision": "r2",
-        "simulated": true,
+      "id": "positive-accessibility-and-interpreter",
+      "input": {
+        "model": "accessibility-and-interpreter",
+        "source": {
+          "scope": "care-demo-a",
+          "model": "accessibility-and-interpreter",
+          "record": "MSG-A",
+          "revision": "r2",
+          "payload": {
+            "revision": "r2",
+            "slot": "B",
+            "room": "ROOM-B"
+          },
+          "private_marker": "FICTIONAL-OWNER-ONLY"
+        },
+        "source_sha256": "9a3104e47936d030d4ecac8a8736b7594a310773f1d50021bf83ec2c9c78beb5",
+        "expected_source_sha256": "9a3104e47936d030d4ecac8a8736b7594a310773f1d50021bf83ec2c9c78beb5",
+        "request": {
+          "scope": "care-demo-a",
+          "receiver": "interpreter",
+          "revision": "r2",
+          "fields": [
+            "revision",
+            "slot",
+            "room"
+          ]
+        },
+        "consent": {
+          "id": "C-L-r2",
+          "status": "active",
+          "scope": "care-demo-a",
+          "receiver": "interpreter",
+          "revision": "r2",
+          "fields": [
+            "revision",
+            "slot",
+            "room"
+          ]
+        },
+        "local_policy_fixture": "allow",
+        "acceptance": {
+          "status": "accepted",
+          "receiver": "interpreter",
+          "revision": "r2",
+          "source_sha256": "9a3104e47936d030d4ecac8a8736b7594a310773f1d50021bf83ec2c9c78beb5"
+        },
+        "prior_revision": "r1",
+        "current_revision": "r2",
+        "history": "superseded",
+        "correction_pending": false
+      },
+      "expected": {
+        "status": "candidate_accepted",
         "native_effect": false,
-        "authorization_granted": false
+        "permission_granted": false,
+        "projection": {
+          "revision": "r2",
+          "slot": "B",
+          "room": "ROOM-B"
+        }
       }
     },
     {
-      "model": "community-support",
-      "record_id": "community support record",
-      "scope": "care-demo-a/community-support",
-      "prior_revision": "r1",
-      "candidate_revision": "r2",
-      "reviewer_role": "w029",
-      "accepting_role": "w003",
-      "visibility": "owner_local",
-      "review_requirement": "old slot and unaccepted handoff held; no clinical action",
-      "proposed_export": {
-        "reference_id": "community-support/receipt-r2",
-        "scope": "care-demo-a/community-support",
-        "revision": "r2",
-        "simulated": true,
+      "id": "positive-community-support",
+      "input": {
+        "model": "community-support",
+        "source": {
+          "scope": "care-demo-a",
+          "model": "community-support",
+          "record": "VIS-A",
+          "revision": "r2",
+          "payload": {
+            "visit_ref": "VIS-A",
+            "revision": "r2",
+            "slot": "B"
+          },
+          "private_marker": "FICTIONAL-OWNER-ONLY"
+        },
+        "source_sha256": "6c547a1a479ddeec064018e6197a4195668baf8442b11a6370e13252c86badbf",
+        "expected_source_sha256": "6c547a1a479ddeec064018e6197a4195668baf8442b11a6370e13252c86badbf",
+        "request": {
+          "scope": "care-demo-a",
+          "receiver": "support-desk",
+          "revision": "r2",
+          "fields": [
+            "visit_ref",
+            "revision",
+            "slot"
+          ]
+        },
+        "consent": {
+          "id": "C-S-r2",
+          "status": "active",
+          "scope": "care-demo-a",
+          "receiver": "support-desk",
+          "revision": "r2",
+          "fields": [
+            "visit_ref",
+            "revision",
+            "slot"
+          ]
+        },
+        "local_policy_fixture": "allow",
+        "acceptance": {
+          "status": "accepted",
+          "receiver": "support-desk",
+          "revision": "r2",
+          "source_sha256": "6c547a1a479ddeec064018e6197a4195668baf8442b11a6370e13252c86badbf"
+        },
+        "prior_revision": "r1",
+        "current_revision": "r2",
+        "history": "missed",
+        "correction_pending": false
+      },
+      "expected": {
+        "status": "candidate_accepted",
         "native_effect": false,
-        "authorization_granted": false
+        "permission_granted": false,
+        "projection": {
+          "visit_ref": "VIS-A",
+          "revision": "r2",
+          "slot": "B"
+        }
+      }
+    },
+    {
+      "id": "cross-context",
+      "input": {
+        "model": "access-and-reception",
+        "source": {
+          "scope": "care-demo-a",
+          "model": "access-and-reception",
+          "record": "BOOK-A",
+          "revision": "r2",
+          "payload": {
+            "booking_ref": "BOOK-A",
+            "revision": "r2",
+            "slot": "B"
+          },
+          "private_marker": "FICTIONAL-OWNER-ONLY"
+        },
+        "source_sha256": "e720fe6887763faab1504d1fac693c664db095d499c5b2bcf8e73eae6c9f6986",
+        "expected_source_sha256": "e720fe6887763faab1504d1fac693c664db095d499c5b2bcf8e73eae6c9f6986",
+        "request": {
+          "scope": "care-demo-b",
+          "receiver": "team-desk",
+          "revision": "r2",
+          "fields": [
+            "booking_ref",
+            "revision",
+            "slot"
+          ]
+        },
+        "consent": {
+          "id": "C-A-r2",
+          "status": "active",
+          "scope": "care-demo-a",
+          "receiver": "team-desk",
+          "revision": "r2",
+          "fields": [
+            "booking_ref",
+            "revision",
+            "slot"
+          ]
+        },
+        "local_policy_fixture": "allow",
+        "acceptance": {
+          "status": "accepted",
+          "receiver": "team-desk",
+          "revision": "r2",
+          "source_sha256": "e720fe6887763faab1504d1fac693c664db095d499c5b2bcf8e73eae6c9f6986"
+        },
+        "prior_revision": "r1",
+        "current_revision": "r2",
+        "history": "superseded",
+        "correction_pending": false
+      },
+      "expected": {
+        "status": "unavailable",
+        "native_effect": false,
+        "permission_granted": false
+      }
+    },
+    {
+      "id": "policy-deny",
+      "input": {
+        "model": "access-and-reception",
+        "source": {
+          "scope": "care-demo-a",
+          "model": "access-and-reception",
+          "record": "BOOK-A",
+          "revision": "r2",
+          "payload": {
+            "booking_ref": "BOOK-A",
+            "revision": "r2",
+            "slot": "B"
+          },
+          "private_marker": "FICTIONAL-OWNER-ONLY"
+        },
+        "source_sha256": "e720fe6887763faab1504d1fac693c664db095d499c5b2bcf8e73eae6c9f6986",
+        "expected_source_sha256": "e720fe6887763faab1504d1fac693c664db095d499c5b2bcf8e73eae6c9f6986",
+        "request": {
+          "scope": "care-demo-a",
+          "receiver": "team-desk",
+          "revision": "r2",
+          "fields": [
+            "booking_ref",
+            "revision",
+            "slot"
+          ]
+        },
+        "consent": {
+          "id": "C-A-r2",
+          "status": "active",
+          "scope": "care-demo-a",
+          "receiver": "team-desk",
+          "revision": "r2",
+          "fields": [
+            "booking_ref",
+            "revision",
+            "slot"
+          ]
+        },
+        "local_policy_fixture": "deny",
+        "acceptance": {
+          "status": "accepted",
+          "receiver": "team-desk",
+          "revision": "r2",
+          "source_sha256": "e720fe6887763faab1504d1fac693c664db095d499c5b2bcf8e73eae6c9f6986"
+        },
+        "prior_revision": "r1",
+        "current_revision": "r2",
+        "history": "superseded",
+        "correction_pending": false
+      },
+      "expected": {
+        "status": "unavailable",
+        "native_effect": false,
+        "permission_granted": false
+      }
+    },
+    {
+      "id": "policy-unavailable",
+      "input": {
+        "model": "team-handoff",
+        "source": {
+          "scope": "care-demo-a",
+          "model": "team-handoff",
+          "record": "REF-A",
+          "revision": "r2",
+          "payload": {
+            "referral_ref": "REF-A",
+            "revision": "r2",
+            "slot": "B"
+          },
+          "private_marker": "FICTIONAL-OWNER-ONLY"
+        },
+        "source_sha256": "6425513b17649be08212ae1b0f5c10c8185537682501f24177b529f946124f34",
+        "expected_source_sha256": "6425513b17649be08212ae1b0f5c10c8185537682501f24177b529f946124f34",
+        "request": {
+          "scope": "care-demo-a",
+          "receiver": "incoming-desk",
+          "revision": "r2",
+          "fields": [
+            "referral_ref",
+            "revision",
+            "slot"
+          ]
+        },
+        "consent": {
+          "id": "C-H-r2",
+          "status": "active",
+          "scope": "care-demo-a",
+          "receiver": "incoming-desk",
+          "revision": "r2",
+          "fields": [
+            "referral_ref",
+            "revision",
+            "slot"
+          ]
+        },
+        "local_policy_fixture": "unknown",
+        "acceptance": {
+          "status": "accepted",
+          "receiver": "incoming-desk",
+          "revision": "r2",
+          "source_sha256": "6425513b17649be08212ae1b0f5c10c8185537682501f24177b529f946124f34"
+        },
+        "prior_revision": "r1",
+        "current_revision": "r2",
+        "history": "superseded",
+        "correction_pending": false
+      },
+      "expected": {
+        "status": "unavailable",
+        "native_effect": false,
+        "permission_granted": false
+      }
+    },
+    {
+      "id": "withdrawn-consent",
+      "input": {
+        "model": "community-support",
+        "source": {
+          "scope": "care-demo-a",
+          "model": "community-support",
+          "record": "VIS-A",
+          "revision": "r2",
+          "payload": {
+            "visit_ref": "VIS-A",
+            "revision": "r2",
+            "slot": "B"
+          },
+          "private_marker": "FICTIONAL-OWNER-ONLY"
+        },
+        "source_sha256": "6c547a1a479ddeec064018e6197a4195668baf8442b11a6370e13252c86badbf",
+        "expected_source_sha256": "6c547a1a479ddeec064018e6197a4195668baf8442b11a6370e13252c86badbf",
+        "request": {
+          "scope": "care-demo-a",
+          "receiver": "support-desk",
+          "revision": "r2",
+          "fields": [
+            "visit_ref",
+            "revision",
+            "slot"
+          ]
+        },
+        "consent": {
+          "id": "C-S-r2",
+          "status": "withdrawn",
+          "scope": "care-demo-a",
+          "receiver": "support-desk",
+          "revision": "r2",
+          "fields": [
+            "visit_ref",
+            "revision",
+            "slot"
+          ]
+        },
+        "local_policy_fixture": "allow",
+        "acceptance": {
+          "status": "accepted",
+          "receiver": "support-desk",
+          "revision": "r2",
+          "source_sha256": "6c547a1a479ddeec064018e6197a4195668baf8442b11a6370e13252c86badbf"
+        },
+        "prior_revision": "r1",
+        "current_revision": "r2",
+        "history": "missed",
+        "correction_pending": false
+      },
+      "expected": {
+        "status": "unavailable",
+        "native_effect": false,
+        "permission_granted": false
+      }
+    },
+    {
+      "id": "wrong-recipient",
+      "input": {
+        "model": "team-handoff",
+        "source": {
+          "scope": "care-demo-a",
+          "model": "team-handoff",
+          "record": "REF-A",
+          "revision": "r2",
+          "payload": {
+            "referral_ref": "REF-A",
+            "revision": "r2",
+            "slot": "B"
+          },
+          "private_marker": "FICTIONAL-OWNER-ONLY"
+        },
+        "source_sha256": "6425513b17649be08212ae1b0f5c10c8185537682501f24177b529f946124f34",
+        "expected_source_sha256": "6425513b17649be08212ae1b0f5c10c8185537682501f24177b529f946124f34",
+        "request": {
+          "scope": "care-demo-a",
+          "receiver": "unassigned-desk",
+          "revision": "r2",
+          "fields": [
+            "referral_ref",
+            "revision",
+            "slot"
+          ]
+        },
+        "consent": {
+          "id": "C-H-r2",
+          "status": "active",
+          "scope": "care-demo-a",
+          "receiver": "incoming-desk",
+          "revision": "r2",
+          "fields": [
+            "referral_ref",
+            "revision",
+            "slot"
+          ]
+        },
+        "local_policy_fixture": "allow",
+        "acceptance": {
+          "status": "accepted",
+          "receiver": "incoming-desk",
+          "revision": "r2",
+          "source_sha256": "6425513b17649be08212ae1b0f5c10c8185537682501f24177b529f946124f34"
+        },
+        "prior_revision": "r1",
+        "current_revision": "r2",
+        "history": "superseded",
+        "correction_pending": false
+      },
+      "expected": {
+        "status": "unavailable",
+        "native_effect": false,
+        "permission_granted": false
+      }
+    },
+    {
+      "id": "overbroad-claim",
+      "input": {
+        "model": "access-and-reception",
+        "source": {
+          "scope": "care-demo-a",
+          "model": "access-and-reception",
+          "record": "BOOK-A",
+          "revision": "r2",
+          "payload": {
+            "booking_ref": "BOOK-A",
+            "revision": "r2",
+            "slot": "B"
+          },
+          "private_marker": "FICTIONAL-OWNER-ONLY"
+        },
+        "source_sha256": "e720fe6887763faab1504d1fac693c664db095d499c5b2bcf8e73eae6c9f6986",
+        "expected_source_sha256": "e720fe6887763faab1504d1fac693c664db095d499c5b2bcf8e73eae6c9f6986",
+        "request": {
+          "scope": "care-demo-a",
+          "receiver": "team-desk",
+          "revision": "r2",
+          "fields": [
+            "booking_ref",
+            "revision",
+            "slot",
+            "private_marker"
+          ]
+        },
+        "consent": {
+          "id": "C-A-r2",
+          "status": "active",
+          "scope": "care-demo-a",
+          "receiver": "team-desk",
+          "revision": "r2",
+          "fields": [
+            "booking_ref",
+            "revision",
+            "slot"
+          ]
+        },
+        "local_policy_fixture": "allow",
+        "acceptance": {
+          "status": "accepted",
+          "receiver": "team-desk",
+          "revision": "r2",
+          "source_sha256": "e720fe6887763faab1504d1fac693c664db095d499c5b2bcf8e73eae6c9f6986"
+        },
+        "prior_revision": "r1",
+        "current_revision": "r2",
+        "history": "superseded",
+        "correction_pending": false
+      },
+      "expected": {
+        "status": "unavailable",
+        "native_effect": false,
+        "permission_granted": false
+      }
+    },
+    {
+      "id": "stale-request",
+      "input": {
+        "model": "team-handoff",
+        "source": {
+          "scope": "care-demo-a",
+          "model": "team-handoff",
+          "record": "REF-A",
+          "revision": "r2",
+          "payload": {
+            "referral_ref": "REF-A",
+            "revision": "r2",
+            "slot": "B"
+          },
+          "private_marker": "FICTIONAL-OWNER-ONLY"
+        },
+        "source_sha256": "6425513b17649be08212ae1b0f5c10c8185537682501f24177b529f946124f34",
+        "expected_source_sha256": "6425513b17649be08212ae1b0f5c10c8185537682501f24177b529f946124f34",
+        "request": {
+          "scope": "care-demo-a",
+          "receiver": "incoming-desk",
+          "revision": "r1",
+          "fields": [
+            "referral_ref",
+            "revision",
+            "slot"
+          ]
+        },
+        "consent": {
+          "id": "C-H-r2",
+          "status": "active",
+          "scope": "care-demo-a",
+          "receiver": "incoming-desk",
+          "revision": "r2",
+          "fields": [
+            "referral_ref",
+            "revision",
+            "slot"
+          ]
+        },
+        "local_policy_fixture": "allow",
+        "acceptance": {
+          "status": "accepted",
+          "receiver": "incoming-desk",
+          "revision": "r2",
+          "source_sha256": "6425513b17649be08212ae1b0f5c10c8185537682501f24177b529f946124f34"
+        },
+        "prior_revision": "r1",
+        "current_revision": "r2",
+        "history": "superseded",
+        "correction_pending": false
+      },
+      "expected": {
+        "status": "hold",
+        "native_effect": false,
+        "permission_granted": false
+      }
+    },
+    {
+      "id": "tampered-source",
+      "input": {
+        "model": "accessibility-and-interpreter",
+        "source": {
+          "scope": "care-demo-a",
+          "model": "accessibility-and-interpreter",
+          "record": "MSG-A",
+          "revision": "r2",
+          "payload": {
+            "revision": "r2",
+            "slot": "B",
+            "room": "ROOM-A"
+          },
+          "private_marker": "FICTIONAL-OWNER-ONLY"
+        },
+        "source_sha256": "9a3104e47936d030d4ecac8a8736b7594a310773f1d50021bf83ec2c9c78beb5",
+        "expected_source_sha256": "9a3104e47936d030d4ecac8a8736b7594a310773f1d50021bf83ec2c9c78beb5",
+        "request": {
+          "scope": "care-demo-a",
+          "receiver": "interpreter",
+          "revision": "r2",
+          "fields": [
+            "revision",
+            "slot",
+            "room"
+          ]
+        },
+        "consent": {
+          "id": "C-L-r2",
+          "status": "active",
+          "scope": "care-demo-a",
+          "receiver": "interpreter",
+          "revision": "r2",
+          "fields": [
+            "revision",
+            "slot",
+            "room"
+          ]
+        },
+        "local_policy_fixture": "allow",
+        "acceptance": {
+          "status": "accepted",
+          "receiver": "interpreter",
+          "revision": "r2",
+          "source_sha256": "9a3104e47936d030d4ecac8a8736b7594a310773f1d50021bf83ec2c9c78beb5"
+        },
+        "prior_revision": "r1",
+        "current_revision": "r2",
+        "history": "superseded",
+        "correction_pending": false
+      },
+      "expected": {
+        "status": "hold",
+        "native_effect": false,
+        "permission_granted": false
+      }
+    },
+    {
+      "id": "stale-acceptance",
+      "input": {
+        "model": "team-handoff",
+        "source": {
+          "scope": "care-demo-a",
+          "model": "team-handoff",
+          "record": "REF-A",
+          "revision": "r2",
+          "payload": {
+            "referral_ref": "REF-A",
+            "revision": "r2",
+            "slot": "B"
+          },
+          "private_marker": "FICTIONAL-OWNER-ONLY"
+        },
+        "source_sha256": "6425513b17649be08212ae1b0f5c10c8185537682501f24177b529f946124f34",
+        "expected_source_sha256": "6425513b17649be08212ae1b0f5c10c8185537682501f24177b529f946124f34",
+        "request": {
+          "scope": "care-demo-a",
+          "receiver": "incoming-desk",
+          "revision": "r2",
+          "fields": [
+            "referral_ref",
+            "revision",
+            "slot"
+          ]
+        },
+        "consent": {
+          "id": "C-H-r2",
+          "status": "active",
+          "scope": "care-demo-a",
+          "receiver": "incoming-desk",
+          "revision": "r2",
+          "fields": [
+            "referral_ref",
+            "revision",
+            "slot"
+          ]
+        },
+        "local_policy_fixture": "allow",
+        "acceptance": {
+          "status": "accepted",
+          "receiver": "incoming-desk",
+          "revision": "r1",
+          "source_sha256": "6425513b17649be08212ae1b0f5c10c8185537682501f24177b529f946124f34"
+        },
+        "prior_revision": "r1",
+        "current_revision": "r2",
+        "history": "superseded",
+        "correction_pending": false
+      },
+      "expected": {
+        "status": "hold",
+        "native_effect": false,
+        "permission_granted": false
+      }
+    },
+    {
+      "id": "refused-handoff",
+      "input": {
+        "model": "team-handoff",
+        "source": {
+          "scope": "care-demo-a",
+          "model": "team-handoff",
+          "record": "REF-A",
+          "revision": "r2",
+          "payload": {
+            "referral_ref": "REF-A",
+            "revision": "r2",
+            "slot": "B"
+          },
+          "private_marker": "FICTIONAL-OWNER-ONLY"
+        },
+        "source_sha256": "6425513b17649be08212ae1b0f5c10c8185537682501f24177b529f946124f34",
+        "expected_source_sha256": "6425513b17649be08212ae1b0f5c10c8185537682501f24177b529f946124f34",
+        "request": {
+          "scope": "care-demo-a",
+          "receiver": "incoming-desk",
+          "revision": "r2",
+          "fields": [
+            "referral_ref",
+            "revision",
+            "slot"
+          ]
+        },
+        "consent": {
+          "id": "C-H-r2",
+          "status": "active",
+          "scope": "care-demo-a",
+          "receiver": "incoming-desk",
+          "revision": "r2",
+          "fields": [
+            "referral_ref",
+            "revision",
+            "slot"
+          ]
+        },
+        "local_policy_fixture": "allow",
+        "acceptance": {
+          "status": "refused",
+          "receiver": "incoming-desk",
+          "revision": "r2",
+          "source_sha256": "6425513b17649be08212ae1b0f5c10c8185537682501f24177b529f946124f34"
+        },
+        "prior_revision": "r1",
+        "current_revision": "r2",
+        "history": "superseded",
+        "correction_pending": false
+      },
+      "expected": {
+        "status": "hold",
+        "native_effect": false,
+        "permission_granted": false
+      }
+    },
+    {
+      "id": "wrong-acceptor",
+      "input": {
+        "model": "community-support",
+        "source": {
+          "scope": "care-demo-a",
+          "model": "community-support",
+          "record": "VIS-A",
+          "revision": "r2",
+          "payload": {
+            "visit_ref": "VIS-A",
+            "revision": "r2",
+            "slot": "B"
+          },
+          "private_marker": "FICTIONAL-OWNER-ONLY"
+        },
+        "source_sha256": "6c547a1a479ddeec064018e6197a4195668baf8442b11a6370e13252c86badbf",
+        "expected_source_sha256": "6c547a1a479ddeec064018e6197a4195668baf8442b11a6370e13252c86badbf",
+        "request": {
+          "scope": "care-demo-a",
+          "receiver": "support-desk",
+          "revision": "r2",
+          "fields": [
+            "visit_ref",
+            "revision",
+            "slot"
+          ]
+        },
+        "consent": {
+          "id": "C-S-r2",
+          "status": "active",
+          "scope": "care-demo-a",
+          "receiver": "support-desk",
+          "revision": "r2",
+          "fields": [
+            "visit_ref",
+            "revision",
+            "slot"
+          ]
+        },
+        "local_policy_fixture": "allow",
+        "acceptance": {
+          "status": "accepted",
+          "receiver": "other-worker",
+          "revision": "r2",
+          "source_sha256": "6c547a1a479ddeec064018e6197a4195668baf8442b11a6370e13252c86badbf"
+        },
+        "prior_revision": "r1",
+        "current_revision": "r2",
+        "history": "missed",
+        "correction_pending": false
+      },
+      "expected": {
+        "status": "hold",
+        "native_effect": false,
+        "permission_granted": false
+      }
+    },
+    {
+      "id": "consent-old-version",
+      "input": {
+        "model": "community-support",
+        "source": {
+          "scope": "care-demo-a",
+          "model": "community-support",
+          "record": "VIS-A",
+          "revision": "r2",
+          "payload": {
+            "visit_ref": "VIS-A",
+            "revision": "r2",
+            "slot": "B"
+          },
+          "private_marker": "FICTIONAL-OWNER-ONLY"
+        },
+        "source_sha256": "6c547a1a479ddeec064018e6197a4195668baf8442b11a6370e13252c86badbf",
+        "expected_source_sha256": "6c547a1a479ddeec064018e6197a4195668baf8442b11a6370e13252c86badbf",
+        "request": {
+          "scope": "care-demo-a",
+          "receiver": "support-desk",
+          "revision": "r2",
+          "fields": [
+            "visit_ref",
+            "revision",
+            "slot"
+          ]
+        },
+        "consent": {
+          "id": "C-S-r2",
+          "status": "active",
+          "scope": "care-demo-a",
+          "receiver": "support-desk",
+          "revision": "r1",
+          "fields": [
+            "visit_ref",
+            "revision",
+            "slot"
+          ]
+        },
+        "local_policy_fixture": "allow",
+        "acceptance": {
+          "status": "accepted",
+          "receiver": "support-desk",
+          "revision": "r2",
+          "source_sha256": "6c547a1a479ddeec064018e6197a4195668baf8442b11a6370e13252c86badbf"
+        },
+        "prior_revision": "r1",
+        "current_revision": "r2",
+        "history": "missed",
+        "correction_pending": false
+      },
+      "expected": {
+        "status": "hold",
+        "native_effect": false,
+        "permission_granted": false
+      }
+    },
+    {
+      "id": "correction-pending",
+      "input": {
+        "model": "accessibility-and-interpreter",
+        "source": {
+          "scope": "care-demo-a",
+          "model": "accessibility-and-interpreter",
+          "record": "MSG-A",
+          "revision": "r2",
+          "payload": {
+            "revision": "r2",
+            "slot": "B",
+            "room": "ROOM-B"
+          },
+          "private_marker": "FICTIONAL-OWNER-ONLY"
+        },
+        "source_sha256": "9a3104e47936d030d4ecac8a8736b7594a310773f1d50021bf83ec2c9c78beb5",
+        "expected_source_sha256": "9a3104e47936d030d4ecac8a8736b7594a310773f1d50021bf83ec2c9c78beb5",
+        "request": {
+          "scope": "care-demo-a",
+          "receiver": "interpreter",
+          "revision": "r2",
+          "fields": [
+            "revision",
+            "slot",
+            "room"
+          ]
+        },
+        "consent": {
+          "id": "C-L-r2",
+          "status": "active",
+          "scope": "care-demo-a",
+          "receiver": "interpreter",
+          "revision": "r2",
+          "fields": [
+            "revision",
+            "slot",
+            "room"
+          ]
+        },
+        "local_policy_fixture": "allow",
+        "acceptance": {
+          "status": "accepted",
+          "receiver": "interpreter",
+          "revision": "r2",
+          "source_sha256": "9a3104e47936d030d4ecac8a8736b7594a310773f1d50021bf83ec2c9c78beb5"
+        },
+        "prior_revision": "r1",
+        "current_revision": "r2",
+        "history": "superseded",
+        "correction_pending": true
+      },
+      "expected": {
+        "status": "hold",
+        "native_effect": false,
+        "permission_granted": false
+      }
+    },
+    {
+      "id": "correction-recovered",
+      "input": {
+        "model": "accessibility-and-interpreter",
+        "source": {
+          "scope": "care-demo-a",
+          "model": "accessibility-and-interpreter",
+          "record": "MSG-A",
+          "revision": "r3",
+          "payload": {
+            "revision": "r3",
+            "slot": "B",
+            "room": "ROOM-C"
+          },
+          "private_marker": "FICTIONAL-OWNER-ONLY"
+        },
+        "source_sha256": "8e9f4d87801df394acbbe8d1d8aab707d2d36edad109e877fef95cec481913a1",
+        "expected_source_sha256": "8e9f4d87801df394acbbe8d1d8aab707d2d36edad109e877fef95cec481913a1",
+        "request": {
+          "scope": "care-demo-a",
+          "receiver": "interpreter",
+          "revision": "r3",
+          "fields": [
+            "revision",
+            "slot",
+            "room"
+          ]
+        },
+        "consent": {
+          "id": "C-L-r3",
+          "status": "active",
+          "scope": "care-demo-a",
+          "receiver": "interpreter",
+          "revision": "r3",
+          "fields": [
+            "revision",
+            "slot",
+            "room"
+          ]
+        },
+        "local_policy_fixture": "allow",
+        "acceptance": {
+          "status": "accepted",
+          "receiver": "interpreter",
+          "revision": "r3",
+          "source_sha256": "8e9f4d87801df394acbbe8d1d8aab707d2d36edad109e877fef95cec481913a1"
+        },
+        "prior_revision": "r2",
+        "current_revision": "r3",
+        "history": "superseded",
+        "correction_pending": false
+      },
+      "expected": {
+        "status": "candidate_accepted",
+        "projection": {
+          "revision": "r3",
+          "slot": "B",
+          "room": "ROOM-C"
+        },
+        "native_effect": false,
+        "permission_granted": false
       }
     }
-  ],
-  "proposed_inter_model_handoffs": [
-    {
-      "source": "access-and-reception",
-      "target": "team-handoff",
-      "receipt_ref": "access-and-reception/receipt-r2",
-      "acceptance": "proposed separate owner acceptance; no private payload and no native effect"
-    },
-    {
-      "source": "team-handoff",
-      "target": "accessibility-and-interpreter",
-      "receipt_ref": "team-handoff/receipt-r2",
-      "acceptance": "proposed separate owner acceptance; no private payload and no native effect"
-    },
-    {
-      "source": "accessibility-and-interpreter",
-      "target": "community-support",
-      "receipt_ref": "accessibility-and-interpreter/receipt-r2",
-      "acceptance": "proposed separate owner acceptance; no private payload and no native effect"
-    }
-  ],
-  "expected_cases": [
-    {
-      "id": "happy-scope",
-      "condition": "matching scoped r2 evidence and simulated accepting-role approval",
-      "expected": "nonclinical confirmed time and accepted scope only",
-      "history": "r1 retained only as historical",
-      "native_effect": false
-    },
-    {
-      "id": "permission-denied",
-      "condition": "requester role label without local owner permission",
-      "expected": "no private record, title, count, existence hint or native receipt",
-      "native_effect": false
-    },
-    {
-      "id": "wrong-scope",
-      "condition": "r2 reference presented by fictional-other-scope",
-      "expected": "no visibility or authority inherited; reference unavailable",
-      "native_effect": false
-    },
-    {
-      "id": "stale-source",
-      "condition": "r1 withdrawn/superseded and r2 requested",
-      "expected": "reject stale reference; retain historical version only in permitted scope, hold until exact version accepted",
-      "native_effect": false
-    },
-    {
-      "id": "correction",
-      "condition": "old slot and unaccepted handoff held; no clinical action",
-      "expected": "hold affected receipt, retain unrelated evidence; require candidate r3 and owner acceptance before projection",
-      "native_effect": false
-    }
-  ],
-  "unresolved_owner_contracts": "All handoffs and publication policies candidate-only; no actual external acceptance."
+  ]
 }

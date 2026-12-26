@@ -87,106 +87,901 @@
   "success_measure": "Number of cartons in the original gap still unexplained after comparing both periods.",
   "privacy_boundary": "Work with sample reporting extracts. Keep the two original close reports intact and leave any formal adjustment to a separate review.",
   "initial": {
-    "scope": "fiction-a",
-    "completed": [],
-    "native_effect": false
+    "fictional": true,
+    "native_effect": false,
+    "adjustment_effect": false,
+    "note": "Independent sample report and dispatch snapshots; no real reporting or accounting changes."
   },
   "projection": {
-    "private": {
-      "source_note": "SYNTHETIC-PRIVATE-W054",
-      "restricted_receipt": "SYNTHETIC-OWNER-REVIEW-ONLY"
-    },
-    "allowed_candidate_fields": [
-      "case_ref",
-      "review_status"
+    "allowed_aggregate_fields": [
+      "observed_gap",
+      "unexplained_count",
+      "totals",
+      "movement_count"
     ],
-    "candidate": {
-      "case_ref": "FICTION-W054",
-      "review_status": "candidate only"
-    },
-    "public_release_authorized": false
+    "private_fields": [
+      "report_rows",
+      "shipments",
+      "depots",
+      "carrier_references",
+      "contact_info",
+      "formal_adjustment",
+      "accounting_entries"
+    ],
+    "public_release_authorized": false,
+    "note": "Only synthetic aggregates from reviewed local comparison, not actual business reporting or publication."
   },
   "scenarios": [
     {
       "scenario": "original",
-      "trigger": "Fictional source-pattern rehearsal: A warehouse report shows a jump in May dispatches. April and May exports label their date columns differently.",
-      "outcome": "Expected fictional finish: The reporting lead can reproduce the gap and trace it to cartons counted by different dates. Measurement: Number of cartons in the original gap still unexplained after comparing both periods.",
+      "scope": "fiction-a",
+      "trigger": "May dispatch report using pickup dates jumps above April packing-date report. Two different depot/carrier records reuse carton C-07.",
+      "outcome": "The two distinct shipment records are resolved, both date rules are compared for both periods, and the original two-carton gap is independently reproduced and fully explained.",
+      "initial": {
+        "fictional": true,
+        "scope": "fiction-a",
+        "case_id": "fiction-a-case",
+        "months": [
+          "2040-04",
+          "2040-05"
+        ],
+        "reports": [
+          {
+            "body": {
+              "report_id": "fiction-a-report-1",
+              "scope": "fiction-a",
+              "report_version": "v1",
+              "period": "2040-04",
+              "run_date": "2040-05-05",
+              "headings": [
+                "Row",
+                "Carton",
+                "Depot",
+                "Carrier reference",
+                "Packed on"
+              ],
+              "rows": [
+                {
+                  "Row": "fiction-a-report-1-row-1",
+                  "Carton": "C-07",
+                  "Depot": "fiction-a-north",
+                  "Carrier reference": "fiction-a-carrier-1",
+                  "Packed on": "2040-04-28"
+                },
+                {
+                  "Row": "fiction-a-report-1-row-2",
+                  "Carton": "C-08",
+                  "Depot": "fiction-a-north",
+                  "Carrier reference": "fiction-a-carrier-2",
+                  "Packed on": "2040-04-29"
+                },
+                {
+                  "Row": "fiction-a-report-1-row-3",
+                  "Carton": "C-09",
+                  "Depot": "fiction-a-north",
+                  "Carrier reference": "fiction-a-carrier-3",
+                  "Packed on": "2040-04-10"
+                }
+              ],
+              "row_count": 3,
+              "read_only": true
+            },
+            "fixture_sha256": "3169d0d22d8ad3d56fca85910a5284eee3c38462b3298232243458a8b5cc6a58"
+          },
+          {
+            "body": {
+              "report_id": "fiction-a-report-2",
+              "scope": "fiction-a",
+              "report_version": "v2",
+              "period": "2040-05",
+              "run_date": "2040-06-05",
+              "headings": [
+                "Row",
+                "Carton",
+                "Depot",
+                "Carrier reference",
+                "Collected on"
+              ],
+              "rows": [
+                {
+                  "Row": "fiction-a-report-2-row-1",
+                  "Carton": "C-07",
+                  "Depot": "fiction-a-north",
+                  "Carrier reference": "fiction-a-carrier-1",
+                  "Collected on": "2040-05-02"
+                },
+                {
+                  "Row": "fiction-a-report-2-row-2",
+                  "Carton": "C-08",
+                  "Depot": "fiction-a-north",
+                  "Carrier reference": "fiction-a-carrier-2",
+                  "Collected on": "2040-05-04"
+                },
+                {
+                  "Row": "fiction-a-report-2-row-4",
+                  "Carton": "C-07",
+                  "Depot": "fiction-a-south",
+                  "Carrier reference": "fiction-a-carrier-4",
+                  "Collected on": "2040-05-11"
+                },
+                {
+                  "Row": "fiction-a-report-2-row-5",
+                  "Carton": "C-10",
+                  "Depot": "fiction-a-south",
+                  "Carrier reference": "fiction-a-carrier-5",
+                  "Collected on": "2040-05-12"
+                },
+                {
+                  "Row": "fiction-a-report-2-row-6",
+                  "Carton": "C-11",
+                  "Depot": "fiction-a-south",
+                  "Carrier reference": "fiction-a-carrier-6",
+                  "Collected on": "2040-05-31"
+                }
+              ],
+              "row_count": 5,
+              "read_only": true
+            },
+            "fixture_sha256": "480791e11a17df65d5401d063f7022e66ad76f58da69e6ca05eb3547a4665b76"
+          }
+        ],
+        "dated_definitions": [
+          {
+            "report_id": "fiction-a-report-1",
+            "report_version": "v1",
+            "report_sha256": "3169d0d22d8ad3d56fca85910a5284eee3c38462b3298232243458a8b5cc6a58",
+            "scope": "fiction-a",
+            "date_column": "Packed on",
+            "date_rule": "packed_date",
+            "dated_definition": "2040-04-01",
+            "reviewed_fixture": true
+          },
+          {
+            "report_id": "fiction-a-report-2",
+            "report_version": "v2",
+            "report_sha256": "480791e11a17df65d5401d063f7022e66ad76f58da69e6ca05eb3547a4665b76",
+            "scope": "fiction-a",
+            "date_column": "Collected on",
+            "date_rule": "pickup_date",
+            "dated_definition": "2040-05-01",
+            "reviewed_fixture": true
+          }
+        ],
+        "dispatch_log": [
+          {
+            "shipment_id": "fiction-a-shipment-1",
+            "carton_number": "C-07",
+            "depot": "fiction-a-north",
+            "carrier_ref": "fiction-a-carrier-1",
+            "packed_date": "2040-04-28",
+            "pickup_date": "2040-05-02",
+            "scope": "fiction-a"
+          },
+          {
+            "shipment_id": "fiction-a-shipment-2",
+            "carton_number": "C-08",
+            "depot": "fiction-a-north",
+            "carrier_ref": "fiction-a-carrier-2",
+            "packed_date": "2040-04-29",
+            "pickup_date": "2040-05-04",
+            "scope": "fiction-a"
+          },
+          {
+            "shipment_id": "fiction-a-shipment-3",
+            "carton_number": "C-09",
+            "depot": "fiction-a-north",
+            "carrier_ref": "fiction-a-carrier-3",
+            "packed_date": "2040-04-10",
+            "pickup_date": "2040-04-11",
+            "scope": "fiction-a"
+          },
+          {
+            "shipment_id": "fiction-a-shipment-4",
+            "carton_number": "C-07",
+            "depot": "fiction-a-south",
+            "carrier_ref": "fiction-a-carrier-4",
+            "packed_date": "2040-05-10",
+            "pickup_date": "2040-05-11",
+            "scope": "fiction-a"
+          },
+          {
+            "shipment_id": "fiction-a-shipment-5",
+            "carton_number": "C-10",
+            "depot": "fiction-a-south",
+            "carrier_ref": "fiction-a-carrier-5",
+            "packed_date": "2040-05-11",
+            "pickup_date": "2040-05-12",
+            "scope": "fiction-a"
+          },
+          {
+            "shipment_id": "fiction-a-shipment-6",
+            "carton_number": "C-11",
+            "depot": "fiction-a-south",
+            "carrier_ref": "fiction-a-carrier-6",
+            "packed_date": "2040-05-30",
+            "pickup_date": "2040-05-31",
+            "scope": "fiction-a"
+          }
+        ],
+        "dispatch_log_sha256": "709c1abfe3147c7dc35c0959b21d075396dae3a557e500f3bfd98a5004acbe03",
+        "carrier_records": [
+          {
+            "scope": "fiction-a",
+            "shipment_id": "fiction-a-shipment-1",
+            "depot": "fiction-a-north",
+            "carrier_ref": "fiction-a-carrier-1",
+            "record_revision": "1",
+            "reviewed_fixture": true,
+            "withdrawn": false
+          },
+          {
+            "scope": "fiction-a",
+            "shipment_id": "fiction-a-shipment-2",
+            "depot": "fiction-a-north",
+            "carrier_ref": "fiction-a-carrier-2",
+            "record_revision": "1",
+            "reviewed_fixture": true,
+            "withdrawn": false
+          },
+          {
+            "scope": "fiction-a",
+            "shipment_id": "fiction-a-shipment-3",
+            "depot": "fiction-a-north",
+            "carrier_ref": "fiction-a-carrier-3",
+            "record_revision": "1",
+            "reviewed_fixture": true,
+            "withdrawn": false
+          },
+          {
+            "scope": "fiction-a",
+            "shipment_id": "fiction-a-shipment-4",
+            "depot": "fiction-a-south",
+            "carrier_ref": "fiction-a-carrier-4",
+            "record_revision": "1",
+            "reviewed_fixture": true,
+            "withdrawn": false
+          },
+          {
+            "scope": "fiction-a",
+            "shipment_id": "fiction-a-shipment-5",
+            "depot": "fiction-a-south",
+            "carrier_ref": "fiction-a-carrier-5",
+            "record_revision": "1",
+            "reviewed_fixture": true,
+            "withdrawn": false
+          },
+          {
+            "scope": "fiction-a",
+            "shipment_id": "fiction-a-shipment-6",
+            "depot": "fiction-a-south",
+            "carrier_ref": "fiction-a-carrier-6",
+            "record_revision": "1",
+            "reviewed_fixture": true,
+            "withdrawn": false
+          }
+        ],
+        "withdrawn_pairing": null,
+        "accountant_id": "fiction-a-accountant",
+        "analyst_id": "fiction-a-analyst",
+        "private": {
+          "carrier_contacts": "FICTIONAL PRIVATE fiction-a contact ref",
+          "formal_adjustment": {
+            "sample_id": "fiction-a-adjustment",
+            "state": "not-requested"
+          },
+          "accounting_entries": [
+            {
+              "sample_id": "fiction-a-entry",
+              "state": "unchanged"
+            }
+          ]
+        },
+        "native_effect": false,
+        "adjustment_effect": false
+      },
       "evidence": {
         "step-01": {
-          "token": "FIXTURE-W054-original-step-01",
+          "fictional": true,
           "scope": "fiction-a",
-          "version": "fixture-v1",
-          "claim": "Candidate evidence: Two read-only extracts with recorded totals",
-          "guard_reviewed": true,
-          "fictional": true
+          "case_id": "fiction-a-case",
+          "actor": "Accountant",
+          "version": "1",
+          "payload": {
+            "saved_reports": [
+              {
+                "body": {
+                  "report_id": "fiction-a-report-1",
+                  "scope": "fiction-a",
+                  "report_version": "v1",
+                  "period": "2040-04",
+                  "run_date": "2040-05-05",
+                  "headings": [
+                    "Row",
+                    "Carton",
+                    "Depot",
+                    "Carrier reference",
+                    "Packed on"
+                  ],
+                  "rows": [
+                    {
+                      "Row": "fiction-a-report-1-row-1",
+                      "Carton": "C-07",
+                      "Depot": "fiction-a-north",
+                      "Carrier reference": "fiction-a-carrier-1",
+                      "Packed on": "2040-04-28"
+                    },
+                    {
+                      "Row": "fiction-a-report-1-row-2",
+                      "Carton": "C-08",
+                      "Depot": "fiction-a-north",
+                      "Carrier reference": "fiction-a-carrier-2",
+                      "Packed on": "2040-04-29"
+                    },
+                    {
+                      "Row": "fiction-a-report-1-row-3",
+                      "Carton": "C-09",
+                      "Depot": "fiction-a-north",
+                      "Carrier reference": "fiction-a-carrier-3",
+                      "Packed on": "2040-04-10"
+                    }
+                  ],
+                  "row_count": 3,
+                  "read_only": true
+                },
+                "fixture_sha256": "3169d0d22d8ad3d56fca85910a5284eee3c38462b3298232243458a8b5cc6a58"
+              },
+              {
+                "body": {
+                  "report_id": "fiction-a-report-2",
+                  "scope": "fiction-a",
+                  "report_version": "v2",
+                  "period": "2040-05",
+                  "run_date": "2040-06-05",
+                  "headings": [
+                    "Row",
+                    "Carton",
+                    "Depot",
+                    "Carrier reference",
+                    "Collected on"
+                  ],
+                  "rows": [
+                    {
+                      "Row": "fiction-a-report-2-row-1",
+                      "Carton": "C-07",
+                      "Depot": "fiction-a-north",
+                      "Carrier reference": "fiction-a-carrier-1",
+                      "Collected on": "2040-05-02"
+                    },
+                    {
+                      "Row": "fiction-a-report-2-row-2",
+                      "Carton": "C-08",
+                      "Depot": "fiction-a-north",
+                      "Carrier reference": "fiction-a-carrier-2",
+                      "Collected on": "2040-05-04"
+                    },
+                    {
+                      "Row": "fiction-a-report-2-row-4",
+                      "Carton": "C-07",
+                      "Depot": "fiction-a-south",
+                      "Carrier reference": "fiction-a-carrier-4",
+                      "Collected on": "2040-05-11"
+                    },
+                    {
+                      "Row": "fiction-a-report-2-row-5",
+                      "Carton": "C-10",
+                      "Depot": "fiction-a-south",
+                      "Carrier reference": "fiction-a-carrier-5",
+                      "Collected on": "2040-05-12"
+                    },
+                    {
+                      "Row": "fiction-a-report-2-row-6",
+                      "Carton": "C-11",
+                      "Depot": "fiction-a-south",
+                      "Carrier reference": "fiction-a-carrier-6",
+                      "Collected on": "2040-05-31"
+                    }
+                  ],
+                  "row_count": 5,
+                  "read_only": true
+                },
+                "fixture_sha256": "480791e11a17df65d5401d063f7022e66ad76f58da69e6ca05eb3547a4665b76"
+              }
+            ],
+            "recorded_totals": [
+              {
+                "report_id": "fiction-a-report-1",
+                "run_date": "2040-05-05",
+                "row_count": 3,
+                "headings": [
+                  "Row",
+                  "Carton",
+                  "Depot",
+                  "Carrier reference",
+                  "Packed on"
+                ],
+                "fixture_sha256": "3169d0d22d8ad3d56fca85910a5284eee3c38462b3298232243458a8b5cc6a58"
+              },
+              {
+                "report_id": "fiction-a-report-2",
+                "run_date": "2040-06-05",
+                "row_count": 5,
+                "headings": [
+                  "Row",
+                  "Carton",
+                  "Depot",
+                  "Carrier reference",
+                  "Collected on"
+                ],
+                "fixture_sha256": "480791e11a17df65d5401d063f7022e66ad76f58da69e6ca05eb3547a4665b76"
+              }
+            ]
+          }
         },
         "step-02": {
-          "token": "FIXTURE-W054-original-step-02",
+          "fictional": true,
           "scope": "fiction-a",
-          "version": "fixture-v1",
-          "claim": "Candidate evidence: Dated definitions for both report versions",
-          "guard_reviewed": true,
-          "fictional": true
+          "case_id": "fiction-a-case",
+          "actor": "Reporting analyst",
+          "version": "1",
+          "payload": {
+            "guard_reviewed": true,
+            "definitions": [
+              {
+                "report_id": "fiction-a-report-1",
+                "report_version": "v1",
+                "report_sha256": "3169d0d22d8ad3d56fca85910a5284eee3c38462b3298232243458a8b5cc6a58",
+                "scope": "fiction-a",
+                "date_column": "Packed on",
+                "date_rule": "packed_date",
+                "dated_definition": "2040-04-01",
+                "reviewed_fixture": true
+              },
+              {
+                "report_id": "fiction-a-report-2",
+                "report_version": "v2",
+                "report_sha256": "480791e11a17df65d5401d063f7022e66ad76f58da69e6ca05eb3547a4665b76",
+                "scope": "fiction-a",
+                "date_column": "Collected on",
+                "date_rule": "pickup_date",
+                "dated_definition": "2040-05-01",
+                "reviewed_fixture": true
+              }
+            ]
+          }
         },
         "step-03": {
-          "token": "FIXTURE-W054-original-step-03",
+          "fictional": true,
           "scope": "fiction-a",
-          "version": "fixture-v1",
-          "claim": "Candidate evidence: Carton identifiers with both recorded dates",
-          "guard_reviewed": true,
-          "fictional": true
+          "case_id": "fiction-a-case",
+          "actor": "Dispatch clerk",
+          "version": "1",
+          "payload": {
+            "dispatch_log": [
+              {
+                "shipment_id": "fiction-a-shipment-1",
+                "carton_number": "C-07",
+                "depot": "fiction-a-north",
+                "carrier_ref": "fiction-a-carrier-1",
+                "packed_date": "2040-04-28",
+                "pickup_date": "2040-05-02",
+                "scope": "fiction-a"
+              },
+              {
+                "shipment_id": "fiction-a-shipment-2",
+                "carton_number": "C-08",
+                "depot": "fiction-a-north",
+                "carrier_ref": "fiction-a-carrier-2",
+                "packed_date": "2040-04-29",
+                "pickup_date": "2040-05-04",
+                "scope": "fiction-a"
+              },
+              {
+                "shipment_id": "fiction-a-shipment-3",
+                "carton_number": "C-09",
+                "depot": "fiction-a-north",
+                "carrier_ref": "fiction-a-carrier-3",
+                "packed_date": "2040-04-10",
+                "pickup_date": "2040-04-11",
+                "scope": "fiction-a"
+              },
+              {
+                "shipment_id": "fiction-a-shipment-4",
+                "carton_number": "C-07",
+                "depot": "fiction-a-south",
+                "carrier_ref": "fiction-a-carrier-4",
+                "packed_date": "2040-05-10",
+                "pickup_date": "2040-05-11",
+                "scope": "fiction-a"
+              },
+              {
+                "shipment_id": "fiction-a-shipment-5",
+                "carton_number": "C-10",
+                "depot": "fiction-a-south",
+                "carrier_ref": "fiction-a-carrier-5",
+                "packed_date": "2040-05-11",
+                "pickup_date": "2040-05-12",
+                "scope": "fiction-a"
+              },
+              {
+                "shipment_id": "fiction-a-shipment-6",
+                "carton_number": "C-11",
+                "depot": "fiction-a-south",
+                "carrier_ref": "fiction-a-carrier-6",
+                "packed_date": "2040-05-30",
+                "pickup_date": "2040-05-31",
+                "scope": "fiction-a"
+              }
+            ],
+            "log_sha256": "709c1abfe3147c7dc35c0959b21d075396dae3a557e500f3bfd98a5004acbe03",
+            "april_to_may": [
+              "fiction-a-shipment-1",
+              "fiction-a-shipment-2"
+            ]
+          }
         },
         "step-04": {
-          "token": "FIXTURE-W054-original-step-04",
+          "fictional": true,
           "scope": "fiction-a",
-          "version": "fixture-v1",
-          "claim": "Candidate evidence: Side-by-side totals and the affected carton list",
-          "guard_reviewed": true,
-          "fictional": true
+          "case_id": "fiction-a-case",
+          "actor": "Accountant",
+          "version": "1",
+          "payload": {
+            "guard_reviewed": true,
+            "comparison": {
+              "totals": {
+                "2040-04": {
+                  "packed_date": 3,
+                  "pickup_date": 1
+                },
+                "2040-05": {
+                  "packed_date": 3,
+                  "pickup_date": 5
+                }
+              },
+              "movements": [
+                {
+                  "shipment_id": "fiction-a-shipment-1",
+                  "packed_period": "2040-04",
+                  "pickup_period": "2040-05"
+                },
+                {
+                  "shipment_id": "fiction-a-shipment-2",
+                  "packed_period": "2040-04",
+                  "pickup_period": "2040-05"
+                }
+              ],
+              "observed_gap": 2,
+              "may_date_rule_delta": 2,
+              "packing_baseline_delta": 0,
+              "remaining_unexplained": 0
+            },
+            "pairing_digest": "a7445e0f18c95fd36f1022cfc1a8e8c1685d4f11aa1e2cec917f1147cc66f747"
+          }
         },
         "step-05": {
-          "token": "FIXTURE-W054-original-step-05",
+          "fictional": true,
           "scope": "fiction-a",
-          "version": "fixture-v1",
-          "claim": "Candidate evidence: Worked example linked to the full difference",
-          "guard_reviewed": true,
-          "fictional": true
+          "case_id": "fiction-a-case",
+          "actor": "Accountant",
+          "version": "1",
+          "payload": {
+            "worked_example": {
+              "shipment_id": "fiction-a-shipment-1",
+              "packed_period": "2040-04",
+              "pickup_period": "2040-05",
+              "report_row_refs": [
+                "fiction-a-report-1-row-1",
+                "fiction-a-report-2-row-1"
+              ],
+              "full_comparison_digest": "3b7c3cb7851f91790a2d5e96831446e404b66635af294f86550eca73d4d2854c"
+            }
+          }
         },
         "step-06": {
-          "token": "FIXTURE-W054-original-step-06",
+          "fictional": true,
           "scope": "fiction-a",
-          "version": "fixture-v1",
-          "claim": "Candidate evidence: Same gap reproduced with every carton accounted for",
-          "guard_reviewed": true,
-          "fictional": true
+          "case_id": "fiction-a-case",
+          "actor": "Reporting analyst",
+          "version": "1",
+          "payload": {
+            "guard_reviewed": true,
+            "reviewer_fixture": {
+              "fictional": true,
+              "scope": "fiction-a",
+              "case_id": "fiction-a-case",
+              "reviewer": "fiction-a-analyst",
+              "role": "reporting-analyst",
+              "reviewed": true,
+              "revoked": false
+            },
+            "reproduced_comparison": {
+              "totals": {
+                "2040-04": {
+                  "packed_date": 3,
+                  "pickup_date": 1
+                },
+                "2040-05": {
+                  "packed_date": 3,
+                  "pickup_date": 5
+                }
+              },
+              "movements": [
+                {
+                  "shipment_id": "fiction-a-shipment-1",
+                  "packed_period": "2040-04",
+                  "pickup_period": "2040-05"
+                },
+                {
+                  "shipment_id": "fiction-a-shipment-2",
+                  "packed_period": "2040-04",
+                  "pickup_period": "2040-05"
+                }
+              ],
+              "observed_gap": 2,
+              "may_date_rule_delta": 2,
+              "packing_baseline_delta": 0,
+              "remaining_unexplained": 0
+            },
+            "original_report_sha256s": [
+              "3169d0d22d8ad3d56fca85910a5284eee3c38462b3298232243458a8b5cc6a58",
+              "480791e11a17df65d5401d063f7022e66ad76f58da69e6ca05eb3547a4665b76"
+            ],
+            "dispatch_log_sha256": "709c1abfe3147c7dc35c0959b21d075396dae3a557e500f3bfd98a5004acbe03",
+            "reports_after": [
+              {
+                "body": {
+                  "report_id": "fiction-a-report-1",
+                  "scope": "fiction-a",
+                  "report_version": "v1",
+                  "period": "2040-04",
+                  "run_date": "2040-05-05",
+                  "headings": [
+                    "Row",
+                    "Carton",
+                    "Depot",
+                    "Carrier reference",
+                    "Packed on"
+                  ],
+                  "rows": [
+                    {
+                      "Row": "fiction-a-report-1-row-1",
+                      "Carton": "C-07",
+                      "Depot": "fiction-a-north",
+                      "Carrier reference": "fiction-a-carrier-1",
+                      "Packed on": "2040-04-28"
+                    },
+                    {
+                      "Row": "fiction-a-report-1-row-2",
+                      "Carton": "C-08",
+                      "Depot": "fiction-a-north",
+                      "Carrier reference": "fiction-a-carrier-2",
+                      "Packed on": "2040-04-29"
+                    },
+                    {
+                      "Row": "fiction-a-report-1-row-3",
+                      "Carton": "C-09",
+                      "Depot": "fiction-a-north",
+                      "Carrier reference": "fiction-a-carrier-3",
+                      "Packed on": "2040-04-10"
+                    }
+                  ],
+                  "row_count": 3,
+                  "read_only": true
+                },
+                "fixture_sha256": "3169d0d22d8ad3d56fca85910a5284eee3c38462b3298232243458a8b5cc6a58"
+              },
+              {
+                "body": {
+                  "report_id": "fiction-a-report-2",
+                  "scope": "fiction-a",
+                  "report_version": "v2",
+                  "period": "2040-05",
+                  "run_date": "2040-06-05",
+                  "headings": [
+                    "Row",
+                    "Carton",
+                    "Depot",
+                    "Carrier reference",
+                    "Collected on"
+                  ],
+                  "rows": [
+                    {
+                      "Row": "fiction-a-report-2-row-1",
+                      "Carton": "C-07",
+                      "Depot": "fiction-a-north",
+                      "Carrier reference": "fiction-a-carrier-1",
+                      "Collected on": "2040-05-02"
+                    },
+                    {
+                      "Row": "fiction-a-report-2-row-2",
+                      "Carton": "C-08",
+                      "Depot": "fiction-a-north",
+                      "Carrier reference": "fiction-a-carrier-2",
+                      "Collected on": "2040-05-04"
+                    },
+                    {
+                      "Row": "fiction-a-report-2-row-4",
+                      "Carton": "C-07",
+                      "Depot": "fiction-a-south",
+                      "Carrier reference": "fiction-a-carrier-4",
+                      "Collected on": "2040-05-11"
+                    },
+                    {
+                      "Row": "fiction-a-report-2-row-5",
+                      "Carton": "C-10",
+                      "Depot": "fiction-a-south",
+                      "Carrier reference": "fiction-a-carrier-5",
+                      "Collected on": "2040-05-12"
+                    },
+                    {
+                      "Row": "fiction-a-report-2-row-6",
+                      "Carton": "C-11",
+                      "Depot": "fiction-a-south",
+                      "Carrier reference": "fiction-a-carrier-6",
+                      "Collected on": "2040-05-31"
+                    }
+                  ],
+                  "row_count": 5,
+                  "read_only": true
+                },
+                "fixture_sha256": "480791e11a17df65d5401d063f7022e66ad76f58da69e6ca05eb3547a4665b76"
+              }
+            ],
+            "formal_adjustment_after": {
+              "sample_id": "fiction-a-adjustment",
+              "state": "not-requested"
+            },
+            "accounting_entries_after": [
+              {
+                "sample_id": "fiction-a-entry",
+                "state": "unchanged"
+              }
+            ],
+            "native_effect": false,
+            "adjustment_effect": false
+          }
         }
       },
       "interruption": {
         "before": "step-04",
-        "owner": "dispatch-clerk",
-        "condition": "A carton number was reused",
-        "recovery": "Pair each row with its depot and carrier record, then repeat the carton comparison.",
-        "proof": "Two distinct shipment references",
+        "kind": "reused-number",
         "recovery_evidence": {
-          "token": "FIXTURE-W054-original-RECOVERY",
+          "fictional": true,
           "scope": "fiction-a",
-          "version": "fixture-v2",
-          "claim": "Two distinct shipment references",
-          "reviewed": true,
-          "fictional": true
+          "case_id": "fiction-a-case",
+          "actor": "Dispatch clerk",
+          "version": "2",
+          "payload": {
+            "reviewed_fixture": true,
+            "mapping_revision": "2",
+            "pairs": [
+              {
+                "carton_number": "C-07",
+                "depot": "fiction-a-north",
+                "carrier_ref": "fiction-a-carrier-1",
+                "shipment_id": "fiction-a-shipment-1",
+                "carrier_record_revision": "1",
+                "scope": "fiction-a"
+              },
+              {
+                "carton_number": "C-08",
+                "depot": "fiction-a-north",
+                "carrier_ref": "fiction-a-carrier-2",
+                "shipment_id": "fiction-a-shipment-2",
+                "carrier_record_revision": "1",
+                "scope": "fiction-a"
+              },
+              {
+                "carton_number": "C-09",
+                "depot": "fiction-a-north",
+                "carrier_ref": "fiction-a-carrier-3",
+                "shipment_id": "fiction-a-shipment-3",
+                "carrier_record_revision": "1",
+                "scope": "fiction-a"
+              },
+              {
+                "carton_number": "C-07",
+                "depot": "fiction-a-south",
+                "carrier_ref": "fiction-a-carrier-4",
+                "shipment_id": "fiction-a-shipment-4",
+                "carrier_record_revision": "1",
+                "scope": "fiction-a"
+              },
+              {
+                "carton_number": "C-10",
+                "depot": "fiction-a-south",
+                "carrier_ref": "fiction-a-carrier-5",
+                "shipment_id": "fiction-a-shipment-5",
+                "carrier_record_revision": "1",
+                "scope": "fiction-a"
+              },
+              {
+                "carton_number": "C-11",
+                "depot": "fiction-a-south",
+                "carrier_ref": "fiction-a-carrier-6",
+                "shipment_id": "fiction-a-shipment-6",
+                "carrier_record_revision": "1",
+                "scope": "fiction-a"
+              }
+            ],
+            "reused_carton": "C-07",
+            "distinct_shipment_refs": [
+              "fiction-a-shipment-1",
+              "fiction-a-shipment-4"
+            ],
+            "carrier_records": [
+              {
+                "scope": "fiction-a",
+                "shipment_id": "fiction-a-shipment-1",
+                "depot": "fiction-a-north",
+                "carrier_ref": "fiction-a-carrier-1",
+                "record_revision": "1",
+                "reviewed_fixture": true,
+                "withdrawn": false
+              },
+              {
+                "scope": "fiction-a",
+                "shipment_id": "fiction-a-shipment-2",
+                "depot": "fiction-a-north",
+                "carrier_ref": "fiction-a-carrier-2",
+                "record_revision": "1",
+                "reviewed_fixture": true,
+                "withdrawn": false
+              },
+              {
+                "scope": "fiction-a",
+                "shipment_id": "fiction-a-shipment-3",
+                "depot": "fiction-a-north",
+                "carrier_ref": "fiction-a-carrier-3",
+                "record_revision": "1",
+                "reviewed_fixture": true,
+                "withdrawn": false
+              },
+              {
+                "scope": "fiction-a",
+                "shipment_id": "fiction-a-shipment-4",
+                "depot": "fiction-a-south",
+                "carrier_ref": "fiction-a-carrier-4",
+                "record_revision": "1",
+                "reviewed_fixture": true,
+                "withdrawn": false
+              },
+              {
+                "scope": "fiction-a",
+                "shipment_id": "fiction-a-shipment-5",
+                "depot": "fiction-a-south",
+                "carrier_ref": "fiction-a-carrier-5",
+                "record_revision": "1",
+                "reviewed_fixture": true,
+                "withdrawn": false
+              },
+              {
+                "scope": "fiction-a",
+                "shipment_id": "fiction-a-shipment-6",
+                "depot": "fiction-a-south",
+                "carrier_ref": "fiction-a-carrier-6",
+                "record_revision": "1",
+                "reviewed_fixture": true,
+                "withdrawn": false
+              }
+            ],
+            "withdrawn_pairing": null
+          }
         }
       },
       "expected_before_recovery": {
+        "completed": [
+          "step-01",
+          "step-02",
+          "step-03"
+        ],
         "blocked": [
           "step-04",
           "step-05",
           "step-06"
         ],
-        "retained": [
-          "step-01",
-          "step-02",
-          "step-03"
-        ]
+        "observed_gap": 2,
+        "unexplained_count": 2
       },
       "expected_after_recovery": {
         "completed": [
@@ -197,95 +992,881 @@
           "step-05",
           "step-06"
         ],
-        "native_effect": false
-      },
-      "expected_negative_cases": [
-        "wrong_scope",
-        "missing_guard_evidence",
-        "missing_recovery",
-        "stale_version"
-      ]
+        "blocked": [],
+        "observed_gap": 2,
+        "unexplained_count": 0,
+        "totals": {
+          "2040-04": {
+            "packed_date": 3,
+            "pickup_date": 1
+          },
+          "2040-05": {
+            "packed_date": 3,
+            "pickup_date": 5
+          }
+        },
+        "movement_count": 2
+      }
     },
     {
       "scenario": "transfer",
-      "trigger": "Delivery documents cross a simulated reporting-period boundary; link evidence by receipt.",
-      "outcome": "A reviewed local candidate addresses this trigger with an equivalent evidence route. Measurement: elapsed minutes from alternative report to reviewed candidate; original measure remains Number of cartons in the original gap still unexplained after comparing both periods.",
+      "scope": "fiction-b",
+      "trigger": "A library supply network reports a one-carton May increase, but two cartons packed in April arrive at carriers in May and one May-packed carton is collected in June; depot label C-07 recurs.",
+      "outcome": "Both incoming and outgoing May boundary movements explain the net increase; neither is silently dropped. Independent reviewer reproduces both period counts.",
+      "initial": {
+        "fictional": true,
+        "scope": "fiction-b",
+        "case_id": "fiction-b-case",
+        "months": [
+          "2040-04",
+          "2040-05"
+        ],
+        "reports": [
+          {
+            "body": {
+              "report_id": "fiction-b-report-1",
+              "scope": "fiction-b",
+              "report_version": "v1",
+              "period": "2040-04",
+              "run_date": "2040-05-05",
+              "headings": [
+                "Row",
+                "Carton",
+                "Depot",
+                "Carrier reference",
+                "Packed on"
+              ],
+              "rows": [
+                {
+                  "Row": "fiction-b-report-1-row-1",
+                  "Carton": "C-07",
+                  "Depot": "fiction-b-north",
+                  "Carrier reference": "fiction-b-carrier-1",
+                  "Packed on": "2040-04-28"
+                },
+                {
+                  "Row": "fiction-b-report-1-row-2",
+                  "Carton": "C-08",
+                  "Depot": "fiction-b-north",
+                  "Carrier reference": "fiction-b-carrier-2",
+                  "Packed on": "2040-04-29"
+                },
+                {
+                  "Row": "fiction-b-report-1-row-3",
+                  "Carton": "C-09",
+                  "Depot": "fiction-b-north",
+                  "Carrier reference": "fiction-b-carrier-3",
+                  "Packed on": "2040-04-10"
+                }
+              ],
+              "row_count": 3,
+              "read_only": true
+            },
+            "fixture_sha256": "b0e714bba63b3d4b1e1d0dffcaeee46d9612a3c44734453008226d045746da01"
+          },
+          {
+            "body": {
+              "report_id": "fiction-b-report-2",
+              "scope": "fiction-b",
+              "report_version": "v2",
+              "period": "2040-05",
+              "run_date": "2040-06-05",
+              "headings": [
+                "Row",
+                "Carton",
+                "Depot",
+                "Carrier reference",
+                "Collected on"
+              ],
+              "rows": [
+                {
+                  "Row": "fiction-b-report-2-row-1",
+                  "Carton": "C-07",
+                  "Depot": "fiction-b-north",
+                  "Carrier reference": "fiction-b-carrier-1",
+                  "Collected on": "2040-05-02"
+                },
+                {
+                  "Row": "fiction-b-report-2-row-2",
+                  "Carton": "C-08",
+                  "Depot": "fiction-b-north",
+                  "Carrier reference": "fiction-b-carrier-2",
+                  "Collected on": "2040-05-04"
+                },
+                {
+                  "Row": "fiction-b-report-2-row-4",
+                  "Carton": "C-07",
+                  "Depot": "fiction-b-south",
+                  "Carrier reference": "fiction-b-carrier-4",
+                  "Collected on": "2040-05-11"
+                },
+                {
+                  "Row": "fiction-b-report-2-row-5",
+                  "Carton": "C-10",
+                  "Depot": "fiction-b-south",
+                  "Carrier reference": "fiction-b-carrier-5",
+                  "Collected on": "2040-05-12"
+                }
+              ],
+              "row_count": 4,
+              "read_only": true
+            },
+            "fixture_sha256": "35756a091729cad9d7ade870f4c50c6a0b8fc4154774a4d155ccf0359977591e"
+          }
+        ],
+        "dated_definitions": [
+          {
+            "report_id": "fiction-b-report-1",
+            "report_version": "v1",
+            "report_sha256": "b0e714bba63b3d4b1e1d0dffcaeee46d9612a3c44734453008226d045746da01",
+            "scope": "fiction-b",
+            "date_column": "Packed on",
+            "date_rule": "packed_date",
+            "dated_definition": "2040-04-01",
+            "reviewed_fixture": true
+          },
+          {
+            "report_id": "fiction-b-report-2",
+            "report_version": "v2",
+            "report_sha256": "35756a091729cad9d7ade870f4c50c6a0b8fc4154774a4d155ccf0359977591e",
+            "scope": "fiction-b",
+            "date_column": "Collected on",
+            "date_rule": "pickup_date",
+            "dated_definition": "2040-05-01",
+            "reviewed_fixture": true
+          }
+        ],
+        "dispatch_log": [
+          {
+            "shipment_id": "fiction-b-shipment-1",
+            "carton_number": "C-07",
+            "depot": "fiction-b-north",
+            "carrier_ref": "fiction-b-carrier-1",
+            "packed_date": "2040-04-28",
+            "pickup_date": "2040-05-02",
+            "scope": "fiction-b"
+          },
+          {
+            "shipment_id": "fiction-b-shipment-2",
+            "carton_number": "C-08",
+            "depot": "fiction-b-north",
+            "carrier_ref": "fiction-b-carrier-2",
+            "packed_date": "2040-04-29",
+            "pickup_date": "2040-05-04",
+            "scope": "fiction-b"
+          },
+          {
+            "shipment_id": "fiction-b-shipment-3",
+            "carton_number": "C-09",
+            "depot": "fiction-b-north",
+            "carrier_ref": "fiction-b-carrier-3",
+            "packed_date": "2040-04-10",
+            "pickup_date": "2040-04-11",
+            "scope": "fiction-b"
+          },
+          {
+            "shipment_id": "fiction-b-shipment-4",
+            "carton_number": "C-07",
+            "depot": "fiction-b-south",
+            "carrier_ref": "fiction-b-carrier-4",
+            "packed_date": "2040-05-10",
+            "pickup_date": "2040-05-11",
+            "scope": "fiction-b"
+          },
+          {
+            "shipment_id": "fiction-b-shipment-5",
+            "carton_number": "C-10",
+            "depot": "fiction-b-south",
+            "carrier_ref": "fiction-b-carrier-5",
+            "packed_date": "2040-05-11",
+            "pickup_date": "2040-05-12",
+            "scope": "fiction-b"
+          },
+          {
+            "shipment_id": "fiction-b-shipment-6",
+            "carton_number": "C-11",
+            "depot": "fiction-b-south",
+            "carrier_ref": "fiction-b-carrier-6",
+            "packed_date": "2040-05-30",
+            "pickup_date": "2040-06-01",
+            "scope": "fiction-b"
+          }
+        ],
+        "dispatch_log_sha256": "bd3c6b2107413a0a98af96da3c2724821f1dbee63aac17ebfd5514d9927ffd92",
+        "carrier_records": [
+          {
+            "scope": "fiction-b",
+            "shipment_id": "fiction-b-shipment-1",
+            "depot": "fiction-b-north",
+            "carrier_ref": "fiction-b-carrier-1",
+            "record_revision": "1",
+            "reviewed_fixture": true,
+            "withdrawn": false
+          },
+          {
+            "scope": "fiction-b",
+            "shipment_id": "fiction-b-shipment-2",
+            "depot": "fiction-b-north",
+            "carrier_ref": "fiction-b-carrier-2",
+            "record_revision": "1",
+            "reviewed_fixture": true,
+            "withdrawn": false
+          },
+          {
+            "scope": "fiction-b",
+            "shipment_id": "fiction-b-shipment-3",
+            "depot": "fiction-b-north",
+            "carrier_ref": "fiction-b-carrier-3",
+            "record_revision": "1",
+            "reviewed_fixture": true,
+            "withdrawn": false
+          },
+          {
+            "scope": "fiction-b",
+            "shipment_id": "fiction-b-shipment-4",
+            "depot": "fiction-b-south",
+            "carrier_ref": "fiction-b-carrier-4",
+            "record_revision": "1",
+            "reviewed_fixture": true,
+            "withdrawn": false
+          },
+          {
+            "scope": "fiction-b",
+            "shipment_id": "fiction-b-shipment-5",
+            "depot": "fiction-b-south",
+            "carrier_ref": "fiction-b-carrier-5",
+            "record_revision": "1",
+            "reviewed_fixture": true,
+            "withdrawn": false
+          },
+          {
+            "scope": "fiction-b",
+            "shipment_id": "fiction-b-shipment-6",
+            "depot": "fiction-b-south",
+            "carrier_ref": "fiction-b-carrier-6",
+            "record_revision": "1",
+            "reviewed_fixture": true,
+            "withdrawn": false
+          }
+        ],
+        "withdrawn_pairing": null,
+        "accountant_id": "fiction-b-accountant",
+        "analyst_id": "fiction-b-analyst",
+        "private": {
+          "carrier_contacts": "FICTIONAL PRIVATE fiction-b contact ref",
+          "formal_adjustment": {
+            "sample_id": "fiction-b-adjustment",
+            "state": "not-requested"
+          },
+          "accounting_entries": [
+            {
+              "sample_id": "fiction-b-entry",
+              "state": "unchanged"
+            }
+          ]
+        },
+        "native_effect": false,
+        "adjustment_effect": false
+      },
       "evidence": {
         "step-01": {
-          "token": "FIXTURE-W054-transfer-step-01",
-          "scope": "fiction-a",
-          "version": "fixture-v1",
-          "claim": "Candidate evidence: Two read-only extracts with recorded totals",
-          "guard_reviewed": true,
-          "fictional": true
+          "fictional": true,
+          "scope": "fiction-b",
+          "case_id": "fiction-b-case",
+          "actor": "Accountant",
+          "version": "1",
+          "payload": {
+            "saved_reports": [
+              {
+                "body": {
+                  "report_id": "fiction-b-report-1",
+                  "scope": "fiction-b",
+                  "report_version": "v1",
+                  "period": "2040-04",
+                  "run_date": "2040-05-05",
+                  "headings": [
+                    "Row",
+                    "Carton",
+                    "Depot",
+                    "Carrier reference",
+                    "Packed on"
+                  ],
+                  "rows": [
+                    {
+                      "Row": "fiction-b-report-1-row-1",
+                      "Carton": "C-07",
+                      "Depot": "fiction-b-north",
+                      "Carrier reference": "fiction-b-carrier-1",
+                      "Packed on": "2040-04-28"
+                    },
+                    {
+                      "Row": "fiction-b-report-1-row-2",
+                      "Carton": "C-08",
+                      "Depot": "fiction-b-north",
+                      "Carrier reference": "fiction-b-carrier-2",
+                      "Packed on": "2040-04-29"
+                    },
+                    {
+                      "Row": "fiction-b-report-1-row-3",
+                      "Carton": "C-09",
+                      "Depot": "fiction-b-north",
+                      "Carrier reference": "fiction-b-carrier-3",
+                      "Packed on": "2040-04-10"
+                    }
+                  ],
+                  "row_count": 3,
+                  "read_only": true
+                },
+                "fixture_sha256": "b0e714bba63b3d4b1e1d0dffcaeee46d9612a3c44734453008226d045746da01"
+              },
+              {
+                "body": {
+                  "report_id": "fiction-b-report-2",
+                  "scope": "fiction-b",
+                  "report_version": "v2",
+                  "period": "2040-05",
+                  "run_date": "2040-06-05",
+                  "headings": [
+                    "Row",
+                    "Carton",
+                    "Depot",
+                    "Carrier reference",
+                    "Collected on"
+                  ],
+                  "rows": [
+                    {
+                      "Row": "fiction-b-report-2-row-1",
+                      "Carton": "C-07",
+                      "Depot": "fiction-b-north",
+                      "Carrier reference": "fiction-b-carrier-1",
+                      "Collected on": "2040-05-02"
+                    },
+                    {
+                      "Row": "fiction-b-report-2-row-2",
+                      "Carton": "C-08",
+                      "Depot": "fiction-b-north",
+                      "Carrier reference": "fiction-b-carrier-2",
+                      "Collected on": "2040-05-04"
+                    },
+                    {
+                      "Row": "fiction-b-report-2-row-4",
+                      "Carton": "C-07",
+                      "Depot": "fiction-b-south",
+                      "Carrier reference": "fiction-b-carrier-4",
+                      "Collected on": "2040-05-11"
+                    },
+                    {
+                      "Row": "fiction-b-report-2-row-5",
+                      "Carton": "C-10",
+                      "Depot": "fiction-b-south",
+                      "Carrier reference": "fiction-b-carrier-5",
+                      "Collected on": "2040-05-12"
+                    }
+                  ],
+                  "row_count": 4,
+                  "read_only": true
+                },
+                "fixture_sha256": "35756a091729cad9d7ade870f4c50c6a0b8fc4154774a4d155ccf0359977591e"
+              }
+            ],
+            "recorded_totals": [
+              {
+                "report_id": "fiction-b-report-1",
+                "run_date": "2040-05-05",
+                "row_count": 3,
+                "headings": [
+                  "Row",
+                  "Carton",
+                  "Depot",
+                  "Carrier reference",
+                  "Packed on"
+                ],
+                "fixture_sha256": "b0e714bba63b3d4b1e1d0dffcaeee46d9612a3c44734453008226d045746da01"
+              },
+              {
+                "report_id": "fiction-b-report-2",
+                "run_date": "2040-06-05",
+                "row_count": 4,
+                "headings": [
+                  "Row",
+                  "Carton",
+                  "Depot",
+                  "Carrier reference",
+                  "Collected on"
+                ],
+                "fixture_sha256": "35756a091729cad9d7ade870f4c50c6a0b8fc4154774a4d155ccf0359977591e"
+              }
+            ]
+          }
         },
         "step-02": {
-          "token": "FIXTURE-W054-transfer-step-02",
-          "scope": "fiction-a",
-          "version": "fixture-v1",
-          "claim": "Candidate evidence: Dated definitions for both report versions",
-          "guard_reviewed": true,
-          "fictional": true
+          "fictional": true,
+          "scope": "fiction-b",
+          "case_id": "fiction-b-case",
+          "actor": "Reporting analyst",
+          "version": "1",
+          "payload": {
+            "guard_reviewed": true,
+            "definitions": [
+              {
+                "report_id": "fiction-b-report-1",
+                "report_version": "v1",
+                "report_sha256": "b0e714bba63b3d4b1e1d0dffcaeee46d9612a3c44734453008226d045746da01",
+                "scope": "fiction-b",
+                "date_column": "Packed on",
+                "date_rule": "packed_date",
+                "dated_definition": "2040-04-01",
+                "reviewed_fixture": true
+              },
+              {
+                "report_id": "fiction-b-report-2",
+                "report_version": "v2",
+                "report_sha256": "35756a091729cad9d7ade870f4c50c6a0b8fc4154774a4d155ccf0359977591e",
+                "scope": "fiction-b",
+                "date_column": "Collected on",
+                "date_rule": "pickup_date",
+                "dated_definition": "2040-05-01",
+                "reviewed_fixture": true
+              }
+            ]
+          }
         },
         "step-03": {
-          "token": "FIXTURE-W054-transfer-step-03",
-          "scope": "fiction-a",
-          "version": "fixture-v1",
-          "claim": "Candidate evidence: Carton identifiers with both recorded dates",
-          "guard_reviewed": true,
-          "fictional": true
+          "fictional": true,
+          "scope": "fiction-b",
+          "case_id": "fiction-b-case",
+          "actor": "Dispatch clerk",
+          "version": "1",
+          "payload": {
+            "dispatch_log": [
+              {
+                "shipment_id": "fiction-b-shipment-1",
+                "carton_number": "C-07",
+                "depot": "fiction-b-north",
+                "carrier_ref": "fiction-b-carrier-1",
+                "packed_date": "2040-04-28",
+                "pickup_date": "2040-05-02",
+                "scope": "fiction-b"
+              },
+              {
+                "shipment_id": "fiction-b-shipment-2",
+                "carton_number": "C-08",
+                "depot": "fiction-b-north",
+                "carrier_ref": "fiction-b-carrier-2",
+                "packed_date": "2040-04-29",
+                "pickup_date": "2040-05-04",
+                "scope": "fiction-b"
+              },
+              {
+                "shipment_id": "fiction-b-shipment-3",
+                "carton_number": "C-09",
+                "depot": "fiction-b-north",
+                "carrier_ref": "fiction-b-carrier-3",
+                "packed_date": "2040-04-10",
+                "pickup_date": "2040-04-11",
+                "scope": "fiction-b"
+              },
+              {
+                "shipment_id": "fiction-b-shipment-4",
+                "carton_number": "C-07",
+                "depot": "fiction-b-south",
+                "carrier_ref": "fiction-b-carrier-4",
+                "packed_date": "2040-05-10",
+                "pickup_date": "2040-05-11",
+                "scope": "fiction-b"
+              },
+              {
+                "shipment_id": "fiction-b-shipment-5",
+                "carton_number": "C-10",
+                "depot": "fiction-b-south",
+                "carrier_ref": "fiction-b-carrier-5",
+                "packed_date": "2040-05-11",
+                "pickup_date": "2040-05-12",
+                "scope": "fiction-b"
+              },
+              {
+                "shipment_id": "fiction-b-shipment-6",
+                "carton_number": "C-11",
+                "depot": "fiction-b-south",
+                "carrier_ref": "fiction-b-carrier-6",
+                "packed_date": "2040-05-30",
+                "pickup_date": "2040-06-01",
+                "scope": "fiction-b"
+              }
+            ],
+            "log_sha256": "bd3c6b2107413a0a98af96da3c2724821f1dbee63aac17ebfd5514d9927ffd92",
+            "april_to_may": [
+              "fiction-b-shipment-1",
+              "fiction-b-shipment-2"
+            ]
+          }
         },
         "step-04": {
-          "token": "FIXTURE-W054-transfer-step-04",
-          "scope": "fiction-a",
-          "version": "fixture-v1",
-          "claim": "Candidate evidence: Side-by-side totals and the affected carton list; explicit item and revision match required.",
-          "guard_reviewed": true,
-          "fictional": true
+          "fictional": true,
+          "scope": "fiction-b",
+          "case_id": "fiction-b-case",
+          "actor": "Accountant",
+          "version": "1",
+          "payload": {
+            "guard_reviewed": true,
+            "comparison": {
+              "totals": {
+                "2040-04": {
+                  "packed_date": 3,
+                  "pickup_date": 1
+                },
+                "2040-05": {
+                  "packed_date": 3,
+                  "pickup_date": 4
+                }
+              },
+              "movements": [
+                {
+                  "shipment_id": "fiction-b-shipment-1",
+                  "packed_period": "2040-04",
+                  "pickup_period": "2040-05"
+                },
+                {
+                  "shipment_id": "fiction-b-shipment-2",
+                  "packed_period": "2040-04",
+                  "pickup_period": "2040-05"
+                },
+                {
+                  "shipment_id": "fiction-b-shipment-6",
+                  "packed_period": "2040-05",
+                  "pickup_period": "2040-06"
+                }
+              ],
+              "observed_gap": 1,
+              "may_date_rule_delta": 1,
+              "packing_baseline_delta": 0,
+              "remaining_unexplained": 0
+            },
+            "pairing_digest": "4dd3565e5a714782a387940fd71a4f1aab1599a1aeaac219201f58d03cb05693"
+          }
         },
         "step-05": {
-          "token": "FIXTURE-W054-transfer-step-05",
-          "scope": "fiction-a",
-          "version": "fixture-v1",
-          "claim": "Candidate evidence: Worked example linked to the full difference",
-          "guard_reviewed": true,
-          "fictional": true
+          "fictional": true,
+          "scope": "fiction-b",
+          "case_id": "fiction-b-case",
+          "actor": "Accountant",
+          "version": "1",
+          "payload": {
+            "worked_example": {
+              "shipment_id": "fiction-b-shipment-1",
+              "packed_period": "2040-04",
+              "pickup_period": "2040-05",
+              "report_row_refs": [
+                "fiction-b-report-1-row-1",
+                "fiction-b-report-2-row-1"
+              ],
+              "full_comparison_digest": "37f0ccb1fb8b7473c5e287971fb14cf86faac64dc5d99bd90fdcfae3696f6e77"
+            }
+          }
         },
         "step-06": {
-          "token": "FIXTURE-W054-transfer-step-06",
-          "scope": "fiction-a",
-          "version": "fixture-v1",
-          "claim": "Candidate evidence: Same gap reproduced with every carton accounted for",
-          "guard_reviewed": true,
-          "fictional": true
+          "fictional": true,
+          "scope": "fiction-b",
+          "case_id": "fiction-b-case",
+          "actor": "Reporting analyst",
+          "version": "1",
+          "payload": {
+            "guard_reviewed": true,
+            "reviewer_fixture": {
+              "fictional": true,
+              "scope": "fiction-b",
+              "case_id": "fiction-b-case",
+              "reviewer": "fiction-b-analyst",
+              "role": "reporting-analyst",
+              "reviewed": true,
+              "revoked": false
+            },
+            "reproduced_comparison": {
+              "totals": {
+                "2040-04": {
+                  "packed_date": 3,
+                  "pickup_date": 1
+                },
+                "2040-05": {
+                  "packed_date": 3,
+                  "pickup_date": 4
+                }
+              },
+              "movements": [
+                {
+                  "shipment_id": "fiction-b-shipment-1",
+                  "packed_period": "2040-04",
+                  "pickup_period": "2040-05"
+                },
+                {
+                  "shipment_id": "fiction-b-shipment-2",
+                  "packed_period": "2040-04",
+                  "pickup_period": "2040-05"
+                },
+                {
+                  "shipment_id": "fiction-b-shipment-6",
+                  "packed_period": "2040-05",
+                  "pickup_period": "2040-06"
+                }
+              ],
+              "observed_gap": 1,
+              "may_date_rule_delta": 1,
+              "packing_baseline_delta": 0,
+              "remaining_unexplained": 0
+            },
+            "original_report_sha256s": [
+              "b0e714bba63b3d4b1e1d0dffcaeee46d9612a3c44734453008226d045746da01",
+              "35756a091729cad9d7ade870f4c50c6a0b8fc4154774a4d155ccf0359977591e"
+            ],
+            "dispatch_log_sha256": "bd3c6b2107413a0a98af96da3c2724821f1dbee63aac17ebfd5514d9927ffd92",
+            "reports_after": [
+              {
+                "body": {
+                  "report_id": "fiction-b-report-1",
+                  "scope": "fiction-b",
+                  "report_version": "v1",
+                  "period": "2040-04",
+                  "run_date": "2040-05-05",
+                  "headings": [
+                    "Row",
+                    "Carton",
+                    "Depot",
+                    "Carrier reference",
+                    "Packed on"
+                  ],
+                  "rows": [
+                    {
+                      "Row": "fiction-b-report-1-row-1",
+                      "Carton": "C-07",
+                      "Depot": "fiction-b-north",
+                      "Carrier reference": "fiction-b-carrier-1",
+                      "Packed on": "2040-04-28"
+                    },
+                    {
+                      "Row": "fiction-b-report-1-row-2",
+                      "Carton": "C-08",
+                      "Depot": "fiction-b-north",
+                      "Carrier reference": "fiction-b-carrier-2",
+                      "Packed on": "2040-04-29"
+                    },
+                    {
+                      "Row": "fiction-b-report-1-row-3",
+                      "Carton": "C-09",
+                      "Depot": "fiction-b-north",
+                      "Carrier reference": "fiction-b-carrier-3",
+                      "Packed on": "2040-04-10"
+                    }
+                  ],
+                  "row_count": 3,
+                  "read_only": true
+                },
+                "fixture_sha256": "b0e714bba63b3d4b1e1d0dffcaeee46d9612a3c44734453008226d045746da01"
+              },
+              {
+                "body": {
+                  "report_id": "fiction-b-report-2",
+                  "scope": "fiction-b",
+                  "report_version": "v2",
+                  "period": "2040-05",
+                  "run_date": "2040-06-05",
+                  "headings": [
+                    "Row",
+                    "Carton",
+                    "Depot",
+                    "Carrier reference",
+                    "Collected on"
+                  ],
+                  "rows": [
+                    {
+                      "Row": "fiction-b-report-2-row-1",
+                      "Carton": "C-07",
+                      "Depot": "fiction-b-north",
+                      "Carrier reference": "fiction-b-carrier-1",
+                      "Collected on": "2040-05-02"
+                    },
+                    {
+                      "Row": "fiction-b-report-2-row-2",
+                      "Carton": "C-08",
+                      "Depot": "fiction-b-north",
+                      "Carrier reference": "fiction-b-carrier-2",
+                      "Collected on": "2040-05-04"
+                    },
+                    {
+                      "Row": "fiction-b-report-2-row-4",
+                      "Carton": "C-07",
+                      "Depot": "fiction-b-south",
+                      "Carrier reference": "fiction-b-carrier-4",
+                      "Collected on": "2040-05-11"
+                    },
+                    {
+                      "Row": "fiction-b-report-2-row-5",
+                      "Carton": "C-10",
+                      "Depot": "fiction-b-south",
+                      "Carrier reference": "fiction-b-carrier-5",
+                      "Collected on": "2040-05-12"
+                    }
+                  ],
+                  "row_count": 4,
+                  "read_only": true
+                },
+                "fixture_sha256": "35756a091729cad9d7ade870f4c50c6a0b8fc4154774a4d155ccf0359977591e"
+              }
+            ],
+            "formal_adjustment_after": {
+              "sample_id": "fiction-b-adjustment",
+              "state": "not-requested"
+            },
+            "accounting_entries_after": [
+              {
+                "sample_id": "fiction-b-entry",
+                "state": "unchanged"
+              }
+            ],
+            "native_effect": false,
+            "adjustment_effect": false
+          }
         }
       },
       "interruption": {
         "before": "step-04",
-        "owner": "dispatch-clerk",
-        "condition": "The alternative record is not yet attributable to the correct item and revision. Delivery documents cross a simulated reporting-period boundary; link evidence by receipt.",
-        "recovery": "Adapt the source exception review to the alternate item: Pair each row with its depot and carrier record, then repeat the carton comparison. Require a locally reviewed evidence reference, never an actual owner approval.",
-        "proof": "Alternate context review note identifying item, scope and version; Two distinct shipment references is the source analogy.",
+        "kind": "two-boundaries",
         "recovery_evidence": {
-          "token": "FIXTURE-W054-transfer-RECOVERY",
-          "scope": "fiction-a",
-          "version": "fixture-v2",
-          "claim": "Alternate context review note identifying item, scope and version; Two distinct shipment references is the source analogy.",
-          "reviewed": true,
-          "fictional": true
+          "fictional": true,
+          "scope": "fiction-b",
+          "case_id": "fiction-b-case",
+          "actor": "Dispatch clerk",
+          "version": "2",
+          "payload": {
+            "reviewed_fixture": true,
+            "mapping_revision": "2",
+            "pairs": [
+              {
+                "carton_number": "C-07",
+                "depot": "fiction-b-north",
+                "carrier_ref": "fiction-b-carrier-1",
+                "shipment_id": "fiction-b-shipment-1",
+                "carrier_record_revision": "1",
+                "scope": "fiction-b"
+              },
+              {
+                "carton_number": "C-08",
+                "depot": "fiction-b-north",
+                "carrier_ref": "fiction-b-carrier-2",
+                "shipment_id": "fiction-b-shipment-2",
+                "carrier_record_revision": "1",
+                "scope": "fiction-b"
+              },
+              {
+                "carton_number": "C-09",
+                "depot": "fiction-b-north",
+                "carrier_ref": "fiction-b-carrier-3",
+                "shipment_id": "fiction-b-shipment-3",
+                "carrier_record_revision": "1",
+                "scope": "fiction-b"
+              },
+              {
+                "carton_number": "C-07",
+                "depot": "fiction-b-south",
+                "carrier_ref": "fiction-b-carrier-4",
+                "shipment_id": "fiction-b-shipment-4",
+                "carrier_record_revision": "1",
+                "scope": "fiction-b"
+              },
+              {
+                "carton_number": "C-10",
+                "depot": "fiction-b-south",
+                "carrier_ref": "fiction-b-carrier-5",
+                "shipment_id": "fiction-b-shipment-5",
+                "carrier_record_revision": "1",
+                "scope": "fiction-b"
+              },
+              {
+                "carton_number": "C-11",
+                "depot": "fiction-b-south",
+                "carrier_ref": "fiction-b-carrier-6",
+                "shipment_id": "fiction-b-shipment-6",
+                "carrier_record_revision": "1",
+                "scope": "fiction-b"
+              }
+            ],
+            "reused_carton": "C-07",
+            "distinct_shipment_refs": [
+              "fiction-b-shipment-1",
+              "fiction-b-shipment-4"
+            ],
+            "carrier_records": [
+              {
+                "scope": "fiction-b",
+                "shipment_id": "fiction-b-shipment-1",
+                "depot": "fiction-b-north",
+                "carrier_ref": "fiction-b-carrier-1",
+                "record_revision": "1",
+                "reviewed_fixture": true,
+                "withdrawn": false
+              },
+              {
+                "scope": "fiction-b",
+                "shipment_id": "fiction-b-shipment-2",
+                "depot": "fiction-b-north",
+                "carrier_ref": "fiction-b-carrier-2",
+                "record_revision": "1",
+                "reviewed_fixture": true,
+                "withdrawn": false
+              },
+              {
+                "scope": "fiction-b",
+                "shipment_id": "fiction-b-shipment-3",
+                "depot": "fiction-b-north",
+                "carrier_ref": "fiction-b-carrier-3",
+                "record_revision": "1",
+                "reviewed_fixture": true,
+                "withdrawn": false
+              },
+              {
+                "scope": "fiction-b",
+                "shipment_id": "fiction-b-shipment-4",
+                "depot": "fiction-b-south",
+                "carrier_ref": "fiction-b-carrier-4",
+                "record_revision": "1",
+                "reviewed_fixture": true,
+                "withdrawn": false
+              },
+              {
+                "scope": "fiction-b",
+                "shipment_id": "fiction-b-shipment-5",
+                "depot": "fiction-b-south",
+                "carrier_ref": "fiction-b-carrier-5",
+                "record_revision": "1",
+                "reviewed_fixture": true,
+                "withdrawn": false
+              },
+              {
+                "scope": "fiction-b",
+                "shipment_id": "fiction-b-shipment-6",
+                "depot": "fiction-b-south",
+                "carrier_ref": "fiction-b-carrier-6",
+                "record_revision": "1",
+                "reviewed_fixture": true,
+                "withdrawn": false
+              }
+            ],
+            "withdrawn_pairing": null
+          }
         }
       },
       "expected_before_recovery": {
+        "completed": [
+          "step-01",
+          "step-02",
+          "step-03"
+        ],
         "blocked": [
           "step-04",
           "step-05",
           "step-06"
         ],
-        "retained": [
-          "step-01",
-          "step-02",
-          "step-03"
-        ]
+        "observed_gap": 1,
+        "unexplained_count": 1
       },
       "expected_after_recovery": {
         "completed": [
@@ -296,95 +1877,908 @@
           "step-05",
           "step-06"
         ],
-        "native_effect": false
-      },
-      "expected_negative_cases": [
-        "wrong_scope",
-        "missing_guard_evidence",
-        "missing_recovery",
-        "stale_version"
-      ]
+        "blocked": [],
+        "observed_gap": 1,
+        "unexplained_count": 0,
+        "totals": {
+          "2040-04": {
+            "packed_date": 3,
+            "pickup_date": 1
+          },
+          "2040-05": {
+            "packed_date": 3,
+            "pickup_date": 4
+          }
+        },
+        "movement_count": 3
+      }
     },
     {
       "scenario": "correction",
-      "trigger": "A reused carton ID makes the evidence ambiguous; hold only that reconciliation pending independent identity review.",
-      "outcome": "Affected candidate remains held until the revised evidence is verified. Unaffected completed checkpoints are retained. Measure: blocked decisions before/after review and time to revised evidence; source: Number of cartons in the original gap still unexplained after comparing both periods.",
+      "scope": "fiction-c",
+      "trigger": "Two cartons share C-07. An initial proposed pairing attributes both to one shipment; that pairing is explicitly withdrawn before comparison.",
+      "outcome": "Preserve report extracts and the independent definitions/log evidence, reject the stale pairing, use a separately reviewed replacement depot/carrier mapping and repeat the comparison. The reproduced gap is fully explained only after the replacement.",
+      "initial": {
+        "fictional": true,
+        "scope": "fiction-c",
+        "case_id": "fiction-c-case",
+        "months": [
+          "2040-04",
+          "2040-05"
+        ],
+        "reports": [
+          {
+            "body": {
+              "report_id": "fiction-c-report-1",
+              "scope": "fiction-c",
+              "report_version": "v1",
+              "period": "2040-04",
+              "run_date": "2040-05-05",
+              "headings": [
+                "Row",
+                "Carton",
+                "Depot",
+                "Carrier reference",
+                "Packed on"
+              ],
+              "rows": [
+                {
+                  "Row": "fiction-c-report-1-row-1",
+                  "Carton": "C-07",
+                  "Depot": "fiction-c-north",
+                  "Carrier reference": "fiction-c-carrier-1",
+                  "Packed on": "2040-04-28"
+                },
+                {
+                  "Row": "fiction-c-report-1-row-2",
+                  "Carton": "C-08",
+                  "Depot": "fiction-c-north",
+                  "Carrier reference": "fiction-c-carrier-2",
+                  "Packed on": "2040-04-29"
+                },
+                {
+                  "Row": "fiction-c-report-1-row-3",
+                  "Carton": "C-09",
+                  "Depot": "fiction-c-north",
+                  "Carrier reference": "fiction-c-carrier-3",
+                  "Packed on": "2040-04-10"
+                }
+              ],
+              "row_count": 3,
+              "read_only": true
+            },
+            "fixture_sha256": "d0e01ae0a361c98d31d3fc1ee166316bfadd4c11a18cfb40e065ad50b696eceb"
+          },
+          {
+            "body": {
+              "report_id": "fiction-c-report-2",
+              "scope": "fiction-c",
+              "report_version": "v2",
+              "period": "2040-05",
+              "run_date": "2040-06-05",
+              "headings": [
+                "Row",
+                "Carton",
+                "Depot",
+                "Carrier reference",
+                "Collected on"
+              ],
+              "rows": [
+                {
+                  "Row": "fiction-c-report-2-row-1",
+                  "Carton": "C-07",
+                  "Depot": "fiction-c-north",
+                  "Carrier reference": "fiction-c-carrier-1",
+                  "Collected on": "2040-05-02"
+                },
+                {
+                  "Row": "fiction-c-report-2-row-2",
+                  "Carton": "C-08",
+                  "Depot": "fiction-c-north",
+                  "Carrier reference": "fiction-c-carrier-2",
+                  "Collected on": "2040-05-04"
+                },
+                {
+                  "Row": "fiction-c-report-2-row-4",
+                  "Carton": "C-07",
+                  "Depot": "fiction-c-south",
+                  "Carrier reference": "fiction-c-carrier-4",
+                  "Collected on": "2040-05-11"
+                },
+                {
+                  "Row": "fiction-c-report-2-row-5",
+                  "Carton": "C-10",
+                  "Depot": "fiction-c-south",
+                  "Carrier reference": "fiction-c-carrier-5",
+                  "Collected on": "2040-05-12"
+                },
+                {
+                  "Row": "fiction-c-report-2-row-6",
+                  "Carton": "C-11",
+                  "Depot": "fiction-c-south",
+                  "Carrier reference": "fiction-c-carrier-6",
+                  "Collected on": "2040-05-31"
+                }
+              ],
+              "row_count": 5,
+              "read_only": true
+            },
+            "fixture_sha256": "f35f1698a89d7ada2cf157b2711748d0ab34755a9764ae991339b25046a1218e"
+          }
+        ],
+        "dated_definitions": [
+          {
+            "report_id": "fiction-c-report-1",
+            "report_version": "v1",
+            "report_sha256": "d0e01ae0a361c98d31d3fc1ee166316bfadd4c11a18cfb40e065ad50b696eceb",
+            "scope": "fiction-c",
+            "date_column": "Packed on",
+            "date_rule": "packed_date",
+            "dated_definition": "2040-04-01",
+            "reviewed_fixture": true
+          },
+          {
+            "report_id": "fiction-c-report-2",
+            "report_version": "v2",
+            "report_sha256": "f35f1698a89d7ada2cf157b2711748d0ab34755a9764ae991339b25046a1218e",
+            "scope": "fiction-c",
+            "date_column": "Collected on",
+            "date_rule": "pickup_date",
+            "dated_definition": "2040-05-01",
+            "reviewed_fixture": true
+          }
+        ],
+        "dispatch_log": [
+          {
+            "shipment_id": "fiction-c-shipment-1",
+            "carton_number": "C-07",
+            "depot": "fiction-c-north",
+            "carrier_ref": "fiction-c-carrier-1",
+            "packed_date": "2040-04-28",
+            "pickup_date": "2040-05-02",
+            "scope": "fiction-c"
+          },
+          {
+            "shipment_id": "fiction-c-shipment-2",
+            "carton_number": "C-08",
+            "depot": "fiction-c-north",
+            "carrier_ref": "fiction-c-carrier-2",
+            "packed_date": "2040-04-29",
+            "pickup_date": "2040-05-04",
+            "scope": "fiction-c"
+          },
+          {
+            "shipment_id": "fiction-c-shipment-3",
+            "carton_number": "C-09",
+            "depot": "fiction-c-north",
+            "carrier_ref": "fiction-c-carrier-3",
+            "packed_date": "2040-04-10",
+            "pickup_date": "2040-04-11",
+            "scope": "fiction-c"
+          },
+          {
+            "shipment_id": "fiction-c-shipment-4",
+            "carton_number": "C-07",
+            "depot": "fiction-c-south",
+            "carrier_ref": "fiction-c-carrier-4",
+            "packed_date": "2040-05-10",
+            "pickup_date": "2040-05-11",
+            "scope": "fiction-c"
+          },
+          {
+            "shipment_id": "fiction-c-shipment-5",
+            "carton_number": "C-10",
+            "depot": "fiction-c-south",
+            "carrier_ref": "fiction-c-carrier-5",
+            "packed_date": "2040-05-11",
+            "pickup_date": "2040-05-12",
+            "scope": "fiction-c"
+          },
+          {
+            "shipment_id": "fiction-c-shipment-6",
+            "carton_number": "C-11",
+            "depot": "fiction-c-south",
+            "carrier_ref": "fiction-c-carrier-6",
+            "packed_date": "2040-05-30",
+            "pickup_date": "2040-05-31",
+            "scope": "fiction-c"
+          }
+        ],
+        "dispatch_log_sha256": "cb08a5a5ec35845f51d3da3b17896f529857ca1684b5eb3fb7f1a76d12e01654",
+        "carrier_records": [
+          {
+            "scope": "fiction-c",
+            "shipment_id": "fiction-c-shipment-1",
+            "depot": "fiction-c-north",
+            "carrier_ref": "fiction-c-carrier-1",
+            "record_revision": "1",
+            "reviewed_fixture": true,
+            "withdrawn": false
+          },
+          {
+            "scope": "fiction-c",
+            "shipment_id": "fiction-c-shipment-2",
+            "depot": "fiction-c-north",
+            "carrier_ref": "fiction-c-carrier-2",
+            "record_revision": "1",
+            "reviewed_fixture": true,
+            "withdrawn": false
+          },
+          {
+            "scope": "fiction-c",
+            "shipment_id": "fiction-c-shipment-3",
+            "depot": "fiction-c-north",
+            "carrier_ref": "fiction-c-carrier-3",
+            "record_revision": "1",
+            "reviewed_fixture": true,
+            "withdrawn": false
+          },
+          {
+            "scope": "fiction-c",
+            "shipment_id": "fiction-c-shipment-4",
+            "depot": "fiction-c-south",
+            "carrier_ref": "fiction-c-carrier-4",
+            "record_revision": "2",
+            "reviewed_fixture": true,
+            "withdrawn": false
+          },
+          {
+            "scope": "fiction-c",
+            "shipment_id": "fiction-c-shipment-5",
+            "depot": "fiction-c-south",
+            "carrier_ref": "fiction-c-carrier-5",
+            "record_revision": "1",
+            "reviewed_fixture": true,
+            "withdrawn": false
+          },
+          {
+            "scope": "fiction-c",
+            "shipment_id": "fiction-c-shipment-6",
+            "depot": "fiction-c-south",
+            "carrier_ref": "fiction-c-carrier-6",
+            "record_revision": "1",
+            "reviewed_fixture": true,
+            "withdrawn": false
+          }
+        ],
+        "withdrawn_pairing": {
+          "scope": "fiction-c",
+          "mapping_revision": "1",
+          "carton_number": "C-07",
+          "depot": "fiction-c-south",
+          "carrier_ref": "fiction-c-carrier-4",
+          "incorrect_shipment_id": "fiction-c-shipment-1",
+          "withdrawn": true
+        },
+        "accountant_id": "fiction-c-accountant",
+        "analyst_id": "fiction-c-analyst",
+        "private": {
+          "carrier_contacts": "FICTIONAL PRIVATE fiction-c contact ref",
+          "formal_adjustment": {
+            "sample_id": "fiction-c-adjustment",
+            "state": "not-requested"
+          },
+          "accounting_entries": [
+            {
+              "sample_id": "fiction-c-entry",
+              "state": "unchanged"
+            }
+          ]
+        },
+        "native_effect": false,
+        "adjustment_effect": false
+      },
       "evidence": {
         "step-01": {
-          "token": "FIXTURE-W054-correction-step-01",
-          "scope": "fiction-a",
-          "version": "fixture-v1",
-          "claim": "Candidate evidence: Two read-only extracts with recorded totals",
-          "guard_reviewed": true,
-          "fictional": true
+          "fictional": true,
+          "scope": "fiction-c",
+          "case_id": "fiction-c-case",
+          "actor": "Accountant",
+          "version": "1",
+          "payload": {
+            "saved_reports": [
+              {
+                "body": {
+                  "report_id": "fiction-c-report-1",
+                  "scope": "fiction-c",
+                  "report_version": "v1",
+                  "period": "2040-04",
+                  "run_date": "2040-05-05",
+                  "headings": [
+                    "Row",
+                    "Carton",
+                    "Depot",
+                    "Carrier reference",
+                    "Packed on"
+                  ],
+                  "rows": [
+                    {
+                      "Row": "fiction-c-report-1-row-1",
+                      "Carton": "C-07",
+                      "Depot": "fiction-c-north",
+                      "Carrier reference": "fiction-c-carrier-1",
+                      "Packed on": "2040-04-28"
+                    },
+                    {
+                      "Row": "fiction-c-report-1-row-2",
+                      "Carton": "C-08",
+                      "Depot": "fiction-c-north",
+                      "Carrier reference": "fiction-c-carrier-2",
+                      "Packed on": "2040-04-29"
+                    },
+                    {
+                      "Row": "fiction-c-report-1-row-3",
+                      "Carton": "C-09",
+                      "Depot": "fiction-c-north",
+                      "Carrier reference": "fiction-c-carrier-3",
+                      "Packed on": "2040-04-10"
+                    }
+                  ],
+                  "row_count": 3,
+                  "read_only": true
+                },
+                "fixture_sha256": "d0e01ae0a361c98d31d3fc1ee166316bfadd4c11a18cfb40e065ad50b696eceb"
+              },
+              {
+                "body": {
+                  "report_id": "fiction-c-report-2",
+                  "scope": "fiction-c",
+                  "report_version": "v2",
+                  "period": "2040-05",
+                  "run_date": "2040-06-05",
+                  "headings": [
+                    "Row",
+                    "Carton",
+                    "Depot",
+                    "Carrier reference",
+                    "Collected on"
+                  ],
+                  "rows": [
+                    {
+                      "Row": "fiction-c-report-2-row-1",
+                      "Carton": "C-07",
+                      "Depot": "fiction-c-north",
+                      "Carrier reference": "fiction-c-carrier-1",
+                      "Collected on": "2040-05-02"
+                    },
+                    {
+                      "Row": "fiction-c-report-2-row-2",
+                      "Carton": "C-08",
+                      "Depot": "fiction-c-north",
+                      "Carrier reference": "fiction-c-carrier-2",
+                      "Collected on": "2040-05-04"
+                    },
+                    {
+                      "Row": "fiction-c-report-2-row-4",
+                      "Carton": "C-07",
+                      "Depot": "fiction-c-south",
+                      "Carrier reference": "fiction-c-carrier-4",
+                      "Collected on": "2040-05-11"
+                    },
+                    {
+                      "Row": "fiction-c-report-2-row-5",
+                      "Carton": "C-10",
+                      "Depot": "fiction-c-south",
+                      "Carrier reference": "fiction-c-carrier-5",
+                      "Collected on": "2040-05-12"
+                    },
+                    {
+                      "Row": "fiction-c-report-2-row-6",
+                      "Carton": "C-11",
+                      "Depot": "fiction-c-south",
+                      "Carrier reference": "fiction-c-carrier-6",
+                      "Collected on": "2040-05-31"
+                    }
+                  ],
+                  "row_count": 5,
+                  "read_only": true
+                },
+                "fixture_sha256": "f35f1698a89d7ada2cf157b2711748d0ab34755a9764ae991339b25046a1218e"
+              }
+            ],
+            "recorded_totals": [
+              {
+                "report_id": "fiction-c-report-1",
+                "run_date": "2040-05-05",
+                "row_count": 3,
+                "headings": [
+                  "Row",
+                  "Carton",
+                  "Depot",
+                  "Carrier reference",
+                  "Packed on"
+                ],
+                "fixture_sha256": "d0e01ae0a361c98d31d3fc1ee166316bfadd4c11a18cfb40e065ad50b696eceb"
+              },
+              {
+                "report_id": "fiction-c-report-2",
+                "run_date": "2040-06-05",
+                "row_count": 5,
+                "headings": [
+                  "Row",
+                  "Carton",
+                  "Depot",
+                  "Carrier reference",
+                  "Collected on"
+                ],
+                "fixture_sha256": "f35f1698a89d7ada2cf157b2711748d0ab34755a9764ae991339b25046a1218e"
+              }
+            ]
+          }
         },
         "step-02": {
-          "token": "FIXTURE-W054-correction-step-02",
-          "scope": "fiction-a",
-          "version": "fixture-v1",
-          "claim": "Candidate evidence: Dated definitions for both report versions",
-          "guard_reviewed": true,
-          "fictional": true
+          "fictional": true,
+          "scope": "fiction-c",
+          "case_id": "fiction-c-case",
+          "actor": "Reporting analyst",
+          "version": "1",
+          "payload": {
+            "guard_reviewed": true,
+            "definitions": [
+              {
+                "report_id": "fiction-c-report-1",
+                "report_version": "v1",
+                "report_sha256": "d0e01ae0a361c98d31d3fc1ee166316bfadd4c11a18cfb40e065ad50b696eceb",
+                "scope": "fiction-c",
+                "date_column": "Packed on",
+                "date_rule": "packed_date",
+                "dated_definition": "2040-04-01",
+                "reviewed_fixture": true
+              },
+              {
+                "report_id": "fiction-c-report-2",
+                "report_version": "v2",
+                "report_sha256": "f35f1698a89d7ada2cf157b2711748d0ab34755a9764ae991339b25046a1218e",
+                "scope": "fiction-c",
+                "date_column": "Collected on",
+                "date_rule": "pickup_date",
+                "dated_definition": "2040-05-01",
+                "reviewed_fixture": true
+              }
+            ]
+          }
         },
         "step-03": {
-          "token": "FIXTURE-W054-correction-step-03",
-          "scope": "fiction-a",
-          "version": "fixture-v1",
-          "claim": "Candidate evidence: Carton identifiers with both recorded dates",
-          "guard_reviewed": true,
-          "fictional": true
+          "fictional": true,
+          "scope": "fiction-c",
+          "case_id": "fiction-c-case",
+          "actor": "Dispatch clerk",
+          "version": "1",
+          "payload": {
+            "dispatch_log": [
+              {
+                "shipment_id": "fiction-c-shipment-1",
+                "carton_number": "C-07",
+                "depot": "fiction-c-north",
+                "carrier_ref": "fiction-c-carrier-1",
+                "packed_date": "2040-04-28",
+                "pickup_date": "2040-05-02",
+                "scope": "fiction-c"
+              },
+              {
+                "shipment_id": "fiction-c-shipment-2",
+                "carton_number": "C-08",
+                "depot": "fiction-c-north",
+                "carrier_ref": "fiction-c-carrier-2",
+                "packed_date": "2040-04-29",
+                "pickup_date": "2040-05-04",
+                "scope": "fiction-c"
+              },
+              {
+                "shipment_id": "fiction-c-shipment-3",
+                "carton_number": "C-09",
+                "depot": "fiction-c-north",
+                "carrier_ref": "fiction-c-carrier-3",
+                "packed_date": "2040-04-10",
+                "pickup_date": "2040-04-11",
+                "scope": "fiction-c"
+              },
+              {
+                "shipment_id": "fiction-c-shipment-4",
+                "carton_number": "C-07",
+                "depot": "fiction-c-south",
+                "carrier_ref": "fiction-c-carrier-4",
+                "packed_date": "2040-05-10",
+                "pickup_date": "2040-05-11",
+                "scope": "fiction-c"
+              },
+              {
+                "shipment_id": "fiction-c-shipment-5",
+                "carton_number": "C-10",
+                "depot": "fiction-c-south",
+                "carrier_ref": "fiction-c-carrier-5",
+                "packed_date": "2040-05-11",
+                "pickup_date": "2040-05-12",
+                "scope": "fiction-c"
+              },
+              {
+                "shipment_id": "fiction-c-shipment-6",
+                "carton_number": "C-11",
+                "depot": "fiction-c-south",
+                "carrier_ref": "fiction-c-carrier-6",
+                "packed_date": "2040-05-30",
+                "pickup_date": "2040-05-31",
+                "scope": "fiction-c"
+              }
+            ],
+            "log_sha256": "cb08a5a5ec35845f51d3da3b17896f529857ca1684b5eb3fb7f1a76d12e01654",
+            "april_to_may": [
+              "fiction-c-shipment-1",
+              "fiction-c-shipment-2"
+            ]
+          }
         },
         "step-04": {
-          "token": "FIXTURE-W054-correction-step-04",
-          "scope": "fiction-a",
-          "version": "fixture-v1",
-          "claim": "Candidate evidence: Side-by-side totals and the affected carton list; explicit item and revision match required.",
-          "guard_reviewed": true,
-          "fictional": true
+          "fictional": true,
+          "scope": "fiction-c",
+          "case_id": "fiction-c-case",
+          "actor": "Accountant",
+          "version": "1",
+          "payload": {
+            "guard_reviewed": true,
+            "comparison": {
+              "totals": {
+                "2040-04": {
+                  "packed_date": 3,
+                  "pickup_date": 1
+                },
+                "2040-05": {
+                  "packed_date": 3,
+                  "pickup_date": 5
+                }
+              },
+              "movements": [
+                {
+                  "shipment_id": "fiction-c-shipment-1",
+                  "packed_period": "2040-04",
+                  "pickup_period": "2040-05"
+                },
+                {
+                  "shipment_id": "fiction-c-shipment-2",
+                  "packed_period": "2040-04",
+                  "pickup_period": "2040-05"
+                }
+              ],
+              "observed_gap": 2,
+              "may_date_rule_delta": 2,
+              "packing_baseline_delta": 0,
+              "remaining_unexplained": 0
+            },
+            "pairing_digest": "f0bfff10e83f078bfce27492c03638cdab008df7108b26c1820d092330bd8c46"
+          }
         },
         "step-05": {
-          "token": "FIXTURE-W054-correction-step-05",
-          "scope": "fiction-a",
-          "version": "fixture-v1",
-          "claim": "Candidate evidence: Worked example linked to the full difference",
-          "guard_reviewed": true,
-          "fictional": true
+          "fictional": true,
+          "scope": "fiction-c",
+          "case_id": "fiction-c-case",
+          "actor": "Accountant",
+          "version": "1",
+          "payload": {
+            "worked_example": {
+              "shipment_id": "fiction-c-shipment-1",
+              "packed_period": "2040-04",
+              "pickup_period": "2040-05",
+              "report_row_refs": [
+                "fiction-c-report-1-row-1",
+                "fiction-c-report-2-row-1"
+              ],
+              "full_comparison_digest": "73a74effd365129dddf14957f377b031ce52c582a9f18971d4157910beaa7812"
+            }
+          }
         },
         "step-06": {
-          "token": "FIXTURE-W054-correction-step-06",
-          "scope": "fiction-a",
-          "version": "fixture-v1",
-          "claim": "Candidate evidence: Same gap reproduced with every carton accounted for",
-          "guard_reviewed": true,
-          "fictional": true
+          "fictional": true,
+          "scope": "fiction-c",
+          "case_id": "fiction-c-case",
+          "actor": "Reporting analyst",
+          "version": "1",
+          "payload": {
+            "guard_reviewed": true,
+            "reviewer_fixture": {
+              "fictional": true,
+              "scope": "fiction-c",
+              "case_id": "fiction-c-case",
+              "reviewer": "fiction-c-analyst",
+              "role": "reporting-analyst",
+              "reviewed": true,
+              "revoked": false
+            },
+            "reproduced_comparison": {
+              "totals": {
+                "2040-04": {
+                  "packed_date": 3,
+                  "pickup_date": 1
+                },
+                "2040-05": {
+                  "packed_date": 3,
+                  "pickup_date": 5
+                }
+              },
+              "movements": [
+                {
+                  "shipment_id": "fiction-c-shipment-1",
+                  "packed_period": "2040-04",
+                  "pickup_period": "2040-05"
+                },
+                {
+                  "shipment_id": "fiction-c-shipment-2",
+                  "packed_period": "2040-04",
+                  "pickup_period": "2040-05"
+                }
+              ],
+              "observed_gap": 2,
+              "may_date_rule_delta": 2,
+              "packing_baseline_delta": 0,
+              "remaining_unexplained": 0
+            },
+            "original_report_sha256s": [
+              "d0e01ae0a361c98d31d3fc1ee166316bfadd4c11a18cfb40e065ad50b696eceb",
+              "f35f1698a89d7ada2cf157b2711748d0ab34755a9764ae991339b25046a1218e"
+            ],
+            "dispatch_log_sha256": "cb08a5a5ec35845f51d3da3b17896f529857ca1684b5eb3fb7f1a76d12e01654",
+            "reports_after": [
+              {
+                "body": {
+                  "report_id": "fiction-c-report-1",
+                  "scope": "fiction-c",
+                  "report_version": "v1",
+                  "period": "2040-04",
+                  "run_date": "2040-05-05",
+                  "headings": [
+                    "Row",
+                    "Carton",
+                    "Depot",
+                    "Carrier reference",
+                    "Packed on"
+                  ],
+                  "rows": [
+                    {
+                      "Row": "fiction-c-report-1-row-1",
+                      "Carton": "C-07",
+                      "Depot": "fiction-c-north",
+                      "Carrier reference": "fiction-c-carrier-1",
+                      "Packed on": "2040-04-28"
+                    },
+                    {
+                      "Row": "fiction-c-report-1-row-2",
+                      "Carton": "C-08",
+                      "Depot": "fiction-c-north",
+                      "Carrier reference": "fiction-c-carrier-2",
+                      "Packed on": "2040-04-29"
+                    },
+                    {
+                      "Row": "fiction-c-report-1-row-3",
+                      "Carton": "C-09",
+                      "Depot": "fiction-c-north",
+                      "Carrier reference": "fiction-c-carrier-3",
+                      "Packed on": "2040-04-10"
+                    }
+                  ],
+                  "row_count": 3,
+                  "read_only": true
+                },
+                "fixture_sha256": "d0e01ae0a361c98d31d3fc1ee166316bfadd4c11a18cfb40e065ad50b696eceb"
+              },
+              {
+                "body": {
+                  "report_id": "fiction-c-report-2",
+                  "scope": "fiction-c",
+                  "report_version": "v2",
+                  "period": "2040-05",
+                  "run_date": "2040-06-05",
+                  "headings": [
+                    "Row",
+                    "Carton",
+                    "Depot",
+                    "Carrier reference",
+                    "Collected on"
+                  ],
+                  "rows": [
+                    {
+                      "Row": "fiction-c-report-2-row-1",
+                      "Carton": "C-07",
+                      "Depot": "fiction-c-north",
+                      "Carrier reference": "fiction-c-carrier-1",
+                      "Collected on": "2040-05-02"
+                    },
+                    {
+                      "Row": "fiction-c-report-2-row-2",
+                      "Carton": "C-08",
+                      "Depot": "fiction-c-north",
+                      "Carrier reference": "fiction-c-carrier-2",
+                      "Collected on": "2040-05-04"
+                    },
+                    {
+                      "Row": "fiction-c-report-2-row-4",
+                      "Carton": "C-07",
+                      "Depot": "fiction-c-south",
+                      "Carrier reference": "fiction-c-carrier-4",
+                      "Collected on": "2040-05-11"
+                    },
+                    {
+                      "Row": "fiction-c-report-2-row-5",
+                      "Carton": "C-10",
+                      "Depot": "fiction-c-south",
+                      "Carrier reference": "fiction-c-carrier-5",
+                      "Collected on": "2040-05-12"
+                    },
+                    {
+                      "Row": "fiction-c-report-2-row-6",
+                      "Carton": "C-11",
+                      "Depot": "fiction-c-south",
+                      "Carrier reference": "fiction-c-carrier-6",
+                      "Collected on": "2040-05-31"
+                    }
+                  ],
+                  "row_count": 5,
+                  "read_only": true
+                },
+                "fixture_sha256": "f35f1698a89d7ada2cf157b2711748d0ab34755a9764ae991339b25046a1218e"
+              }
+            ],
+            "formal_adjustment_after": {
+              "sample_id": "fiction-c-adjustment",
+              "state": "not-requested"
+            },
+            "accounting_entries_after": [
+              {
+                "sample_id": "fiction-c-entry",
+                "state": "unchanged"
+              }
+            ],
+            "native_effect": false,
+            "adjustment_effect": false
+          }
         }
       },
       "interruption": {
         "before": "step-04",
-        "owner": "dispatch-clerk",
-        "condition": "A reused carton ID makes the evidence ambiguous; hold only that reconciliation pending independent identity review.",
-        "recovery": "Do not use withdrawn or ambiguous material; preserve permitted history and seek a current, correctly scoped owner-review proposal. Source analogue: Pair each row with its depot and carrier record, then repeat the carton comparison.",
-        "proof": "Fictional replacement evidence token, source version and review note; original evidence type: Two distinct shipment references",
+        "kind": "withdrawn-pairing",
         "recovery_evidence": {
-          "token": "FIXTURE-W054-correction-RECOVERY",
-          "scope": "fiction-a",
-          "version": "fixture-v2",
-          "claim": "Fictional replacement evidence token, source version and review note; original evidence type: Two distinct shipment references",
-          "reviewed": true,
-          "fictional": true
+          "fictional": true,
+          "scope": "fiction-c",
+          "case_id": "fiction-c-case",
+          "actor": "Dispatch clerk",
+          "version": "2",
+          "payload": {
+            "reviewed_fixture": true,
+            "mapping_revision": "2",
+            "pairs": [
+              {
+                "carton_number": "C-07",
+                "depot": "fiction-c-north",
+                "carrier_ref": "fiction-c-carrier-1",
+                "shipment_id": "fiction-c-shipment-1",
+                "carrier_record_revision": "1",
+                "scope": "fiction-c"
+              },
+              {
+                "carton_number": "C-08",
+                "depot": "fiction-c-north",
+                "carrier_ref": "fiction-c-carrier-2",
+                "shipment_id": "fiction-c-shipment-2",
+                "carrier_record_revision": "1",
+                "scope": "fiction-c"
+              },
+              {
+                "carton_number": "C-09",
+                "depot": "fiction-c-north",
+                "carrier_ref": "fiction-c-carrier-3",
+                "shipment_id": "fiction-c-shipment-3",
+                "carrier_record_revision": "1",
+                "scope": "fiction-c"
+              },
+              {
+                "carton_number": "C-07",
+                "depot": "fiction-c-south",
+                "carrier_ref": "fiction-c-carrier-4",
+                "shipment_id": "fiction-c-shipment-4",
+                "carrier_record_revision": "2",
+                "scope": "fiction-c"
+              },
+              {
+                "carton_number": "C-10",
+                "depot": "fiction-c-south",
+                "carrier_ref": "fiction-c-carrier-5",
+                "shipment_id": "fiction-c-shipment-5",
+                "carrier_record_revision": "1",
+                "scope": "fiction-c"
+              },
+              {
+                "carton_number": "C-11",
+                "depot": "fiction-c-south",
+                "carrier_ref": "fiction-c-carrier-6",
+                "shipment_id": "fiction-c-shipment-6",
+                "carrier_record_revision": "1",
+                "scope": "fiction-c"
+              }
+            ],
+            "reused_carton": "C-07",
+            "distinct_shipment_refs": [
+              "fiction-c-shipment-1",
+              "fiction-c-shipment-4"
+            ],
+            "carrier_records": [
+              {
+                "scope": "fiction-c",
+                "shipment_id": "fiction-c-shipment-1",
+                "depot": "fiction-c-north",
+                "carrier_ref": "fiction-c-carrier-1",
+                "record_revision": "1",
+                "reviewed_fixture": true,
+                "withdrawn": false
+              },
+              {
+                "scope": "fiction-c",
+                "shipment_id": "fiction-c-shipment-2",
+                "depot": "fiction-c-north",
+                "carrier_ref": "fiction-c-carrier-2",
+                "record_revision": "1",
+                "reviewed_fixture": true,
+                "withdrawn": false
+              },
+              {
+                "scope": "fiction-c",
+                "shipment_id": "fiction-c-shipment-3",
+                "depot": "fiction-c-north",
+                "carrier_ref": "fiction-c-carrier-3",
+                "record_revision": "1",
+                "reviewed_fixture": true,
+                "withdrawn": false
+              },
+              {
+                "scope": "fiction-c",
+                "shipment_id": "fiction-c-shipment-4",
+                "depot": "fiction-c-south",
+                "carrier_ref": "fiction-c-carrier-4",
+                "record_revision": "2",
+                "reviewed_fixture": true,
+                "withdrawn": false
+              },
+              {
+                "scope": "fiction-c",
+                "shipment_id": "fiction-c-shipment-5",
+                "depot": "fiction-c-south",
+                "carrier_ref": "fiction-c-carrier-5",
+                "record_revision": "1",
+                "reviewed_fixture": true,
+                "withdrawn": false
+              },
+              {
+                "scope": "fiction-c",
+                "shipment_id": "fiction-c-shipment-6",
+                "depot": "fiction-c-south",
+                "carrier_ref": "fiction-c-carrier-6",
+                "record_revision": "1",
+                "reviewed_fixture": true,
+                "withdrawn": false
+              }
+            ],
+            "withdrawn_pairing": {
+              "scope": "fiction-c",
+              "mapping_revision": "1",
+              "carton_number": "C-07",
+              "depot": "fiction-c-south",
+              "carrier_ref": "fiction-c-carrier-4",
+              "incorrect_shipment_id": "fiction-c-shipment-1",
+              "withdrawn": true
+            }
+          }
         }
       },
       "expected_before_recovery": {
+        "completed": [
+          "step-01",
+          "step-02",
+          "step-03"
+        ],
         "blocked": [
           "step-04",
           "step-05",
           "step-06"
         ],
-        "retained": [
-          "step-01",
-          "step-02",
-          "step-03"
-        ]
+        "observed_gap": 2,
+        "unexplained_count": 2
       },
       "expected_after_recovery": {
         "completed": [
@@ -395,14 +2789,21 @@
           "step-05",
           "step-06"
         ],
-        "native_effect": false
-      },
-      "expected_negative_cases": [
-        "wrong_scope",
-        "missing_guard_evidence",
-        "missing_recovery",
-        "stale_version"
-      ]
+        "blocked": [],
+        "observed_gap": 2,
+        "unexplained_count": 0,
+        "totals": {
+          "2040-04": {
+            "packed_date": 3,
+            "pickup_date": 1
+          },
+          "2040-05": {
+            "packed_date": 3,
+            "pickup_date": 5
+          }
+        },
+        "movement_count": 2
+      }
     }
   ]
 }

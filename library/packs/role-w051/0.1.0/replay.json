@@ -87,106 +87,370 @@
   "success_measure": "Count of active invitations or links still pointing to Tuesday after the update.",
   "privacy_boundary": "Put the approved agenda in the invitation. Keep draft comments and the chair’s private notes in the committee workspace.",
   "initial": {
-    "scope": "fiction-a",
-    "completed": [],
-    "native_effect": false
+    "fictional": true,
+    "native_effect": false,
+    "note": "Each scenario has independent initial records and a distinct scope; source mappings are design references."
   },
   "projection": {
-    "private": {
-      "source_note": "SYNTHETIC-PRIVATE-W051",
-      "restricted_receipt": "SYNTHETIC-OWNER-REVIEW-ONLY"
-    },
     "allowed_candidate_fields": [
-      "case_ref",
-      "review_status"
+      "event_id",
+      "day",
+      "room",
+      "agenda_id",
+      "items"
     ],
-    "candidate": {
-      "case_ref": "FICTION-W051",
-      "review_status": "candidate only"
-    },
-    "public_release_authorized": false
+    "allowed_item_fields": [
+      "id",
+      "title",
+      "start",
+      "end"
+    ],
+    "private_fields": [
+      "draft_comments",
+      "chair_notes",
+      "guest_contact",
+      "refused_revision",
+      "origin",
+      "sources"
+    ],
+    "public_release_authorized": false,
+    "note": "Fictional attendee-only projection, not a grant or receipt."
   },
   "scenarios": [
     {
       "scenario": "original",
-      "trigger": "Fictional source-pattern rehearsal: A committee moves its meeting to Thursday. One Tuesday agenda includes a vote and another adds a guest speaker.",
-      "outcome": "Expected fictional finish: The Thursday invitation opens one approved agenda with the vote, the speaker and the correct room. Measurement: Count of active invitations or links still pointing to Tuesday after the update.",
+      "scope": "fiction-a",
+      "trigger": "Fictional facilities committee moves Tuesday to Thursday; one draft adds a vote on a storage proposal and another adds a guest briefing.",
+      "outcome": "The saved event opens the approved Thursday agenda in Room Cedar; the guest briefing and storage vote have distinct slots.",
+      "initial": {
+        "event": {
+          "event_id": "fiction-a-event",
+          "day": "Tuesday",
+          "room": "Room Old",
+          "agenda_id": "fiction-a-agenda-v0"
+        },
+        "baseline": {
+          "id": "fiction-a-agenda-v0",
+          "approved": true,
+          "day": "Tuesday"
+        },
+        "drafts": [
+          {
+            "id": "fiction-a-vote-draft",
+            "base_id": "fiction-a-agenda-v0",
+            "items": [
+              {
+                "id": "vote",
+                "title": "Storage proposal vote",
+                "start": 575,
+                "end": 585,
+                "origin": "fiction-a-vote-draft"
+              }
+            ]
+          },
+          {
+            "id": "fiction-a-guest-draft",
+            "base_id": "fiction-a-agenda-v0",
+            "items": [
+              {
+                "id": "guest",
+                "title": "Guest facilities briefing",
+                "start": 570,
+                "end": 590,
+                "origin": "fiction-a-guest-draft"
+              }
+            ]
+          }
+        ],
+        "links": [
+          {
+            "id": "fiction-a-calendar",
+            "active": true,
+            "event_id": "fiction-a-event",
+            "day": "Tuesday",
+            "agenda_id": "fiction-a-agenda-v0"
+          },
+          {
+            "id": "fiction-a-saved-invitation",
+            "active": true,
+            "event_id": "fiction-a-event",
+            "day": "Tuesday",
+            "agenda_id": "fiction-a-agenda-v0"
+          },
+          {
+            "id": "fiction-a-committee-reminder",
+            "active": true,
+            "event_id": "fiction-a-event",
+            "day": "Tuesday",
+            "agenda_id": "fiction-a-agenda-v0"
+          }
+        ],
+        "private": {
+          "draft_comments": "FICTIONAL INTERNAL: check vote wording",
+          "chair_notes": "FICTIONAL PRIVATE: chair review note",
+          "guest_contact": "FICTIONAL PRIVATE: guest coordination only",
+          "refused_revision": "fiction-a-agenda-v3"
+        },
+        "native_effect": false
+      },
       "evidence": {
         "step-01": {
-          "token": "FIXTURE-W051-original-step-01",
+          "fictional": true,
           "scope": "fiction-a",
+          "event_id": "fiction-a-event",
           "version": "fixture-v1",
-          "claim": "Candidate evidence: Event identifier and baseline agenda",
-          "guard_reviewed": true,
-          "fictional": true
+          "actor": "Administrative assistant",
+          "payload": {
+            "event": {
+              "event_id": "fiction-a-event",
+              "day": "Tuesday",
+              "room": "Room Old",
+              "agenda_id": "fiction-a-agenda-v0"
+            },
+            "baseline_agenda_id": "fiction-a-agenda-v0"
+          }
         },
         "step-02": {
-          "token": "FIXTURE-W051-original-step-02",
+          "fictional": true,
           "scope": "fiction-a",
+          "event_id": "fiction-a-event",
           "version": "fixture-v1",
-          "claim": "Candidate evidence: Thursday room receipt for the same committee",
-          "guard_reviewed": true,
-          "fictional": true
+          "actor": "Room coordinator",
+          "payload": {
+            "event_id": "fiction-a-event",
+            "day": "Thursday",
+            "room": "Room Cedar",
+            "start": 540,
+            "end": 630,
+            "old_booking_released": true,
+            "receipt_id": "fiction-a-room-receipt"
+          }
         },
         "step-03": {
-          "token": "FIXTURE-W051-original-step-03",
+          "fictional": true,
           "scope": "fiction-a",
+          "event_id": "fiction-a-event",
           "version": "fixture-v1",
-          "claim": "Candidate evidence: One draft retaining both additions and their sources",
-          "guard_reviewed": true,
-          "fictional": true
+          "actor": "Administrative assistant",
+          "payload": {
+            "id": "fiction-a-agenda-v3",
+            "day": "Thursday",
+            "sources": [
+              "fiction-a-vote-draft",
+              "fiction-a-guest-draft"
+            ],
+            "items": [
+              {
+                "id": "vote",
+                "title": "Storage proposal vote",
+                "start": 575,
+                "end": 585,
+                "origin": "fiction-a-vote-draft"
+              },
+              {
+                "id": "guest",
+                "title": "Guest facilities briefing",
+                "start": 570,
+                "end": 590,
+                "origin": "fiction-a-guest-draft"
+              }
+            ]
+          }
         },
         "step-04": {
-          "token": "FIXTURE-W051-original-step-04",
+          "fictional": true,
           "scope": "fiction-a",
+          "event_id": "fiction-a-event",
           "version": "fixture-v1",
-          "claim": "Candidate evidence: Chair’s approval of the dated agenda",
-          "guard_reviewed": true,
-          "fictional": true
+          "actor": "Committee chair",
+          "payload": {
+            "agenda_id": "fiction-a-agenda-v4",
+            "room_receipt_id": "fiction-a-room-receipt",
+            "day": "Thursday",
+            "room": "Room Cedar",
+            "decision": "accepted",
+            "guard_reviewed": true
+          }
         },
         "step-05": {
-          "token": "FIXTURE-W051-original-step-05",
+          "fictional": true,
           "scope": "fiction-a",
+          "event_id": "fiction-a-event",
           "version": "fixture-v1",
-          "claim": "Candidate evidence: Calendar update retaining the original event identifier",
-          "guard_reviewed": true,
-          "fictional": true
+          "actor": "Administrative assistant",
+          "payload": {
+            "view": {
+              "event_id": "fiction-a-event",
+              "day": "Thursday",
+              "room": "Room Cedar",
+              "agenda_id": "fiction-a-agenda-v4",
+              "items": [
+                {
+                  "id": "guest",
+                  "title": "Guest facilities briefing",
+                  "start": 570,
+                  "end": 590
+                },
+                {
+                  "id": "vote",
+                  "title": "Storage proposal vote",
+                  "start": 600,
+                  "end": 610
+                }
+              ]
+            },
+            "links": [
+              {
+                "id": "fiction-a-calendar",
+                "active": true,
+                "event_id": "fiction-a-event",
+                "day": "Thursday",
+                "agenda_id": "fiction-a-agenda-v4"
+              },
+              {
+                "id": "fiction-a-saved-invitation",
+                "active": true,
+                "event_id": "fiction-a-event",
+                "day": "Thursday",
+                "agenda_id": "fiction-a-agenda-v4"
+              },
+              {
+                "id": "fiction-a-committee-reminder",
+                "active": true,
+                "event_id": "fiction-a-event",
+                "day": "Thursday",
+                "agenda_id": "fiction-a-agenda-v4"
+              }
+            ],
+            "approval_agenda_id": "fiction-a-agenda-v4"
+          }
         },
         "step-06": {
-          "token": "FIXTURE-W051-original-step-06",
+          "fictional": true,
           "scope": "fiction-a",
+          "event_id": "fiction-a-event",
           "version": "fixture-v1",
-          "claim": "Candidate evidence: One Thursday event opening the approved agenda",
-          "guard_reviewed": true,
-          "fictional": true
+          "actor": "Administrative assistant",
+          "payload": {
+            "observed_view": {
+              "event_id": "fiction-a-event",
+              "day": "Thursday",
+              "room": "Room Cedar",
+              "agenda_id": "fiction-a-agenda-v4",
+              "items": [
+                {
+                  "id": "guest",
+                  "title": "Guest facilities briefing",
+                  "start": 570,
+                  "end": 590
+                },
+                {
+                  "id": "vote",
+                  "title": "Storage proposal vote",
+                  "start": 600,
+                  "end": 610
+                }
+              ]
+            },
+            "observed_links": [
+              {
+                "id": "fiction-a-calendar",
+                "active": true,
+                "event_id": "fiction-a-event",
+                "day": "Thursday",
+                "agenda_id": "fiction-a-agenda-v4"
+              },
+              {
+                "id": "fiction-a-saved-invitation",
+                "active": true,
+                "event_id": "fiction-a-event",
+                "day": "Thursday",
+                "agenda_id": "fiction-a-agenda-v4"
+              },
+              {
+                "id": "fiction-a-committee-reminder",
+                "active": true,
+                "event_id": "fiction-a-event",
+                "day": "Thursday",
+                "agenda_id": "fiction-a-agenda-v4"
+              }
+            ],
+            "guard_reviewed": true,
+            "reader_fixture": {
+              "scope": "fiction-a",
+              "audience": "invited-attendee",
+              "reviewed": true,
+              "revoked": false,
+              "fictional": true
+            }
+          }
         }
       },
       "interruption": {
         "before": "step-04",
-        "owner": "committee-chair",
-        "condition": "The speaker and vote overlap",
-        "recovery": "Move the vote to an agreed open slot and return the revised agenda for approval.",
-        "proof": "Revised running order with distinct time slots",
+        "kind": "overlap",
+        "condition_receipt": {
+          "agenda_id": "fiction-a-agenda-v3",
+          "decision": "held",
+          "guest_confirmation": "fixed-window"
+        },
         "recovery_evidence": {
-          "token": "FIXTURE-W051-original-RECOVERY",
+          "fictional": true,
           "scope": "fiction-a",
+          "event_id": "fiction-a-event",
           "version": "fixture-v2",
-          "claim": "Revised running order with distinct time slots",
-          "reviewed": true,
-          "fictional": true
+          "actor": "Committee chair",
+          "payload": {
+            "previous_agenda_id": "fiction-a-agenda-v3",
+            "revised_agenda": {
+              "id": "fiction-a-agenda-v4",
+              "day": "Thursday",
+              "sources": [
+                "fiction-a-vote-draft",
+                "fiction-a-guest-draft"
+              ],
+              "items": [
+                {
+                  "id": "guest",
+                  "title": "Guest facilities briefing",
+                  "start": 570,
+                  "end": 590,
+                  "origin": "fiction-a-guest-draft"
+                },
+                {
+                  "id": "vote",
+                  "title": "Storage proposal vote",
+                  "start": 600,
+                  "end": 610,
+                  "origin": "fiction-a-vote-draft"
+                }
+              ]
+            },
+            "confirmed_guest_slot": [
+              570,
+              590
+            ],
+            "agreed_vote_slot": [
+              600,
+              610
+            ],
+            "withdrawn_confirmation_replaced": false,
+            "returned_for_review": true
+          }
         }
       },
       "expected_before_recovery": {
+        "retained": [
+          "step-01",
+          "step-02",
+          "step-03"
+        ],
         "blocked": [
           "step-04",
           "step-05",
           "step-06"
         ],
-        "retained": [
-          "step-01",
-          "step-02",
-          "step-03"
-        ]
+        "stale_count": 3
       },
       "expected_after_recovery": {
         "completed": [
@@ -197,95 +461,349 @@
           "step-05",
           "step-06"
         ],
-        "native_effect": false
+        "blocked": [],
+        "stale_count": 0,
+        "attendee_view": {
+          "event_id": "fiction-a-event",
+          "day": "Thursday",
+          "room": "Room Cedar",
+          "agenda_id": "fiction-a-agenda-v4",
+          "items": [
+            {
+              "id": "guest",
+              "title": "Guest facilities briefing",
+              "start": 570,
+              "end": 590
+            },
+            {
+              "id": "vote",
+              "title": "Storage proposal vote",
+              "start": 600,
+              "end": 610
+            }
+          ]
+        }
       },
-      "expected_negative_cases": [
-        "wrong_scope",
-        "missing_guard_evidence",
-        "missing_recovery",
-        "stale_version"
+      "private_fields": [
+        "draft_comments",
+        "chair_notes",
+        "guest_contact",
+        "refused_revision"
       ]
     },
     {
       "scenario": "transfer",
-      "trigger": "Two versions of a volunteer meeting agenda circulate; reconcile the speaking and decision windows.",
-      "outcome": "A reviewed local candidate addresses this trigger with an equivalent evidence route. Measurement: elapsed minutes from alternative report to reviewed candidate; original measure remains Count of active invitations or links still pointing to Tuesday after the update.",
+      "scope": "fiction-b",
+      "trigger": "A volunteer arts assembly moves Tuesday rehearsal planning to Thursday; its two drafts include a rehearsal budget ballot and a remote guest demonstration. The guest can join only during the fixed briefing window.",
+      "outcome": "The original assembly invitation opens Thursday in Studio Birch with the remote demonstration and ballot; the fixed guest slot stays unchanged and both saved links point to the updated event.",
+      "initial": {
+        "event": {
+          "event_id": "fiction-b-event",
+          "day": "Tuesday",
+          "room": "Room Old",
+          "agenda_id": "fiction-b-agenda-v0"
+        },
+        "baseline": {
+          "id": "fiction-b-agenda-v0",
+          "approved": true,
+          "day": "Tuesday"
+        },
+        "drafts": [
+          {
+            "id": "fiction-b-vote-draft",
+            "base_id": "fiction-b-agenda-v0",
+            "items": [
+              {
+                "id": "vote",
+                "title": "Rehearsal budget ballot",
+                "start": 1115,
+                "end": 1125,
+                "origin": "fiction-b-vote-draft"
+              }
+            ]
+          },
+          {
+            "id": "fiction-b-guest-draft",
+            "base_id": "fiction-b-agenda-v0",
+            "items": [
+              {
+                "id": "guest",
+                "title": "Remote guest demonstration",
+                "start": 1110,
+                "end": 1130,
+                "origin": "fiction-b-guest-draft"
+              }
+            ]
+          }
+        ],
+        "links": [
+          {
+            "id": "fiction-b-calendar",
+            "active": true,
+            "event_id": "fiction-b-event",
+            "day": "Tuesday",
+            "agenda_id": "fiction-b-agenda-v0"
+          },
+          {
+            "id": "fiction-b-volunteer-board-link",
+            "active": true,
+            "event_id": "fiction-b-event",
+            "day": "Tuesday",
+            "agenda_id": "fiction-b-agenda-v0"
+          }
+        ],
+        "private": {
+          "draft_comments": "FICTIONAL INTERNAL: check vote wording",
+          "chair_notes": "FICTIONAL PRIVATE: chair review note",
+          "guest_contact": "FICTIONAL PRIVATE: guest coordination only",
+          "refused_revision": "fiction-b-agenda-v3"
+        },
+        "native_effect": false
+      },
       "evidence": {
         "step-01": {
-          "token": "FIXTURE-W051-transfer-step-01",
-          "scope": "fiction-a",
+          "fictional": true,
+          "scope": "fiction-b",
+          "event_id": "fiction-b-event",
           "version": "fixture-v1",
-          "claim": "Candidate evidence: Event identifier and baseline agenda",
-          "guard_reviewed": true,
-          "fictional": true
+          "actor": "Administrative assistant",
+          "payload": {
+            "event": {
+              "event_id": "fiction-b-event",
+              "day": "Tuesday",
+              "room": "Room Old",
+              "agenda_id": "fiction-b-agenda-v0"
+            },
+            "baseline_agenda_id": "fiction-b-agenda-v0"
+          }
         },
         "step-02": {
-          "token": "FIXTURE-W051-transfer-step-02",
-          "scope": "fiction-a",
+          "fictional": true,
+          "scope": "fiction-b",
+          "event_id": "fiction-b-event",
           "version": "fixture-v1",
-          "claim": "Candidate evidence: Thursday room receipt for the same committee",
-          "guard_reviewed": true,
-          "fictional": true
+          "actor": "Room coordinator",
+          "payload": {
+            "event_id": "fiction-b-event",
+            "day": "Thursday",
+            "room": "Studio Birch",
+            "start": 1080,
+            "end": 1170,
+            "old_booking_released": true,
+            "receipt_id": "fiction-b-room-receipt"
+          }
         },
         "step-03": {
-          "token": "FIXTURE-W051-transfer-step-03",
-          "scope": "fiction-a",
+          "fictional": true,
+          "scope": "fiction-b",
+          "event_id": "fiction-b-event",
           "version": "fixture-v1",
-          "claim": "Candidate evidence: One draft retaining both additions and their sources",
-          "guard_reviewed": true,
-          "fictional": true
+          "actor": "Administrative assistant",
+          "payload": {
+            "id": "fiction-b-agenda-v3",
+            "day": "Thursday",
+            "sources": [
+              "fiction-b-vote-draft",
+              "fiction-b-guest-draft"
+            ],
+            "items": [
+              {
+                "id": "vote",
+                "title": "Rehearsal budget ballot",
+                "start": 1115,
+                "end": 1125,
+                "origin": "fiction-b-vote-draft"
+              },
+              {
+                "id": "guest",
+                "title": "Remote guest demonstration",
+                "start": 1110,
+                "end": 1130,
+                "origin": "fiction-b-guest-draft"
+              }
+            ]
+          }
         },
         "step-04": {
-          "token": "FIXTURE-W051-transfer-step-04",
-          "scope": "fiction-a",
+          "fictional": true,
+          "scope": "fiction-b",
+          "event_id": "fiction-b-event",
           "version": "fixture-v1",
-          "claim": "Candidate evidence: Chair’s approval of the dated agenda; explicit item and revision match required.",
-          "guard_reviewed": true,
-          "fictional": true
+          "actor": "Committee chair",
+          "payload": {
+            "agenda_id": "fiction-b-agenda-v4",
+            "room_receipt_id": "fiction-b-room-receipt",
+            "day": "Thursday",
+            "room": "Studio Birch",
+            "decision": "accepted",
+            "guard_reviewed": true
+          }
         },
         "step-05": {
-          "token": "FIXTURE-W051-transfer-step-05",
-          "scope": "fiction-a",
+          "fictional": true,
+          "scope": "fiction-b",
+          "event_id": "fiction-b-event",
           "version": "fixture-v1",
-          "claim": "Candidate evidence: Calendar update retaining the original event identifier",
-          "guard_reviewed": true,
-          "fictional": true
+          "actor": "Administrative assistant",
+          "payload": {
+            "view": {
+              "event_id": "fiction-b-event",
+              "day": "Thursday",
+              "room": "Studio Birch",
+              "agenda_id": "fiction-b-agenda-v4",
+              "items": [
+                {
+                  "id": "guest",
+                  "title": "Remote guest demonstration",
+                  "start": 1110,
+                  "end": 1130
+                },
+                {
+                  "id": "vote",
+                  "title": "Rehearsal budget ballot",
+                  "start": 1140,
+                  "end": 1150
+                }
+              ]
+            },
+            "links": [
+              {
+                "id": "fiction-b-calendar",
+                "active": true,
+                "event_id": "fiction-b-event",
+                "day": "Thursday",
+                "agenda_id": "fiction-b-agenda-v4"
+              },
+              {
+                "id": "fiction-b-volunteer-board-link",
+                "active": true,
+                "event_id": "fiction-b-event",
+                "day": "Thursday",
+                "agenda_id": "fiction-b-agenda-v4"
+              }
+            ],
+            "approval_agenda_id": "fiction-b-agenda-v4"
+          }
         },
         "step-06": {
-          "token": "FIXTURE-W051-transfer-step-06",
-          "scope": "fiction-a",
+          "fictional": true,
+          "scope": "fiction-b",
+          "event_id": "fiction-b-event",
           "version": "fixture-v1",
-          "claim": "Candidate evidence: One Thursday event opening the approved agenda",
-          "guard_reviewed": true,
-          "fictional": true
+          "actor": "Administrative assistant",
+          "payload": {
+            "observed_view": {
+              "event_id": "fiction-b-event",
+              "day": "Thursday",
+              "room": "Studio Birch",
+              "agenda_id": "fiction-b-agenda-v4",
+              "items": [
+                {
+                  "id": "guest",
+                  "title": "Remote guest demonstration",
+                  "start": 1110,
+                  "end": 1130
+                },
+                {
+                  "id": "vote",
+                  "title": "Rehearsal budget ballot",
+                  "start": 1140,
+                  "end": 1150
+                }
+              ]
+            },
+            "observed_links": [
+              {
+                "id": "fiction-b-calendar",
+                "active": true,
+                "event_id": "fiction-b-event",
+                "day": "Thursday",
+                "agenda_id": "fiction-b-agenda-v4"
+              },
+              {
+                "id": "fiction-b-volunteer-board-link",
+                "active": true,
+                "event_id": "fiction-b-event",
+                "day": "Thursday",
+                "agenda_id": "fiction-b-agenda-v4"
+              }
+            ],
+            "guard_reviewed": true,
+            "reader_fixture": {
+              "scope": "fiction-b",
+              "audience": "invited-attendee",
+              "reviewed": true,
+              "revoked": false,
+              "fictional": true
+            }
+          }
         }
       },
       "interruption": {
         "before": "step-04",
-        "owner": "committee-chair",
-        "condition": "The alternative record is not yet attributable to the correct item and revision. Two versions of a volunteer meeting agenda circulate; reconcile the speaking and decision windows.",
-        "recovery": "Adapt the source exception review to the alternate item: Move the vote to an agreed open slot and return the revised agenda for approval. Require a locally reviewed evidence reference, never an actual owner approval.",
-        "proof": "Alternate context review note identifying item, scope and version; Revised running order with distinct time slots is the source analogy.",
+        "kind": "fixed-guest",
+        "condition_receipt": {
+          "agenda_id": "fiction-b-agenda-v3",
+          "decision": "held",
+          "guest_confirmation": "fixed-window"
+        },
         "recovery_evidence": {
-          "token": "FIXTURE-W051-transfer-RECOVERY",
-          "scope": "fiction-a",
+          "fictional": true,
+          "scope": "fiction-b",
+          "event_id": "fiction-b-event",
           "version": "fixture-v2",
-          "claim": "Alternate context review note identifying item, scope and version; Revised running order with distinct time slots is the source analogy.",
-          "reviewed": true,
-          "fictional": true
+          "actor": "Committee chair",
+          "payload": {
+            "previous_agenda_id": "fiction-b-agenda-v3",
+            "revised_agenda": {
+              "id": "fiction-b-agenda-v4",
+              "day": "Thursday",
+              "sources": [
+                "fiction-b-vote-draft",
+                "fiction-b-guest-draft"
+              ],
+              "items": [
+                {
+                  "id": "guest",
+                  "title": "Remote guest demonstration",
+                  "start": 1110,
+                  "end": 1130,
+                  "origin": "fiction-b-guest-draft"
+                },
+                {
+                  "id": "vote",
+                  "title": "Rehearsal budget ballot",
+                  "start": 1140,
+                  "end": 1150,
+                  "origin": "fiction-b-vote-draft"
+                }
+              ]
+            },
+            "confirmed_guest_slot": [
+              1110,
+              1130
+            ],
+            "agreed_vote_slot": [
+              1140,
+              1150
+            ],
+            "withdrawn_confirmation_replaced": false,
+            "returned_for_review": true
+          }
         }
       },
       "expected_before_recovery": {
+        "retained": [
+          "step-01",
+          "step-02",
+          "step-03"
+        ],
         "blocked": [
           "step-04",
           "step-05",
           "step-06"
         ],
-        "retained": [
-          "step-01",
-          "step-02",
-          "step-03"
-        ]
+        "stale_count": 2
       },
       "expected_after_recovery": {
         "completed": [
@@ -296,95 +814,391 @@
           "step-05",
           "step-06"
         ],
-        "native_effect": false
+        "blocked": [],
+        "stale_count": 0,
+        "attendee_view": {
+          "event_id": "fiction-b-event",
+          "day": "Thursday",
+          "room": "Studio Birch",
+          "agenda_id": "fiction-b-agenda-v4",
+          "items": [
+            {
+              "id": "guest",
+              "title": "Remote guest demonstration",
+              "start": 1110,
+              "end": 1130
+            },
+            {
+              "id": "vote",
+              "title": "Rehearsal budget ballot",
+              "start": 1140,
+              "end": 1150
+            }
+          ]
+        }
       },
-      "expected_negative_cases": [
-        "wrong_scope",
-        "missing_guard_evidence",
-        "missing_recovery",
-        "stale_version"
+      "private_fields": [
+        "draft_comments",
+        "chair_notes",
+        "guest_contact",
+        "refused_revision"
       ]
     },
     {
       "scenario": "correction",
-      "trigger": "A later item overlaps a confirmed slot; propose revision without overriding the accepted item.",
-      "outcome": "Affected candidate remains held until the revised evidence is verified. Unaffected completed checkpoints are retained. Measure: blocked decisions before/after review and time to revised evidence; source: Count of active invitations or links still pointing to Tuesday after the update.",
+      "scope": "fiction-c",
+      "trigger": "After Tuesday is moved to Thursday, the committee chair refuses a non-overlapping draft because the guest withdrew the earlier availability confirmation; the room booking remains valid.",
+      "outcome": "The replacement guest confirmation is reviewed against a revised agenda and the original event is updated; stale invitations are eliminated and the refused revision remains private.",
+      "initial": {
+        "event": {
+          "event_id": "fiction-c-event",
+          "day": "Tuesday",
+          "room": "Room Old",
+          "agenda_id": "fiction-c-agenda-v0"
+        },
+        "baseline": {
+          "id": "fiction-c-agenda-v0",
+          "approved": true,
+          "day": "Tuesday"
+        },
+        "drafts": [
+          {
+            "id": "fiction-c-vote-draft",
+            "base_id": "fiction-c-agenda-v0",
+            "items": [
+              {
+                "id": "vote",
+                "title": "Community notice vote",
+                "start": 880,
+                "end": 890,
+                "origin": "fiction-c-vote-draft"
+              }
+            ]
+          },
+          {
+            "id": "fiction-c-guest-draft",
+            "base_id": "fiction-c-agenda-v0",
+            "items": [
+              {
+                "id": "guest",
+                "title": "Guest accessibility briefing",
+                "start": 850,
+                "end": 870,
+                "origin": "fiction-c-guest-draft"
+              }
+            ]
+          }
+        ],
+        "links": [
+          {
+            "id": "fiction-c-calendar",
+            "active": true,
+            "event_id": "fiction-c-event",
+            "day": "Tuesday",
+            "agenda_id": "fiction-c-agenda-v0"
+          },
+          {
+            "id": "fiction-c-saved-invitation",
+            "active": true,
+            "event_id": "fiction-c-event",
+            "day": "Tuesday",
+            "agenda_id": "fiction-c-agenda-v0"
+          },
+          {
+            "id": "fiction-c-noticeboard-link",
+            "active": true,
+            "event_id": "fiction-c-event",
+            "day": "Tuesday",
+            "agenda_id": "fiction-c-agenda-v0"
+          },
+          {
+            "id": "fiction-c-email-reminder",
+            "active": true,
+            "event_id": "fiction-c-event",
+            "day": "Tuesday",
+            "agenda_id": "fiction-c-agenda-v0"
+          }
+        ],
+        "private": {
+          "draft_comments": "FICTIONAL INTERNAL: check vote wording",
+          "chair_notes": "FICTIONAL PRIVATE: chair review note",
+          "guest_contact": "FICTIONAL PRIVATE: guest coordination only",
+          "refused_revision": "fiction-c-agenda-v3"
+        },
+        "native_effect": false
+      },
       "evidence": {
         "step-01": {
-          "token": "FIXTURE-W051-correction-step-01",
-          "scope": "fiction-a",
+          "fictional": true,
+          "scope": "fiction-c",
+          "event_id": "fiction-c-event",
           "version": "fixture-v1",
-          "claim": "Candidate evidence: Event identifier and baseline agenda",
-          "guard_reviewed": true,
-          "fictional": true
+          "actor": "Administrative assistant",
+          "payload": {
+            "event": {
+              "event_id": "fiction-c-event",
+              "day": "Tuesday",
+              "room": "Room Old",
+              "agenda_id": "fiction-c-agenda-v0"
+            },
+            "baseline_agenda_id": "fiction-c-agenda-v0"
+          }
         },
         "step-02": {
-          "token": "FIXTURE-W051-correction-step-02",
-          "scope": "fiction-a",
+          "fictional": true,
+          "scope": "fiction-c",
+          "event_id": "fiction-c-event",
           "version": "fixture-v1",
-          "claim": "Candidate evidence: Thursday room receipt for the same committee",
-          "guard_reviewed": true,
-          "fictional": true
+          "actor": "Room coordinator",
+          "payload": {
+            "event_id": "fiction-c-event",
+            "day": "Thursday",
+            "room": "Room Juniper",
+            "start": 840,
+            "end": 930,
+            "old_booking_released": true,
+            "receipt_id": "fiction-c-room-receipt"
+          }
         },
         "step-03": {
-          "token": "FIXTURE-W051-correction-step-03",
-          "scope": "fiction-a",
+          "fictional": true,
+          "scope": "fiction-c",
+          "event_id": "fiction-c-event",
           "version": "fixture-v1",
-          "claim": "Candidate evidence: One draft retaining both additions and their sources",
-          "guard_reviewed": true,
-          "fictional": true
+          "actor": "Administrative assistant",
+          "payload": {
+            "id": "fiction-c-agenda-v3",
+            "day": "Thursday",
+            "sources": [
+              "fiction-c-vote-draft",
+              "fiction-c-guest-draft"
+            ],
+            "items": [
+              {
+                "id": "vote",
+                "title": "Community notice vote",
+                "start": 880,
+                "end": 890,
+                "origin": "fiction-c-vote-draft"
+              },
+              {
+                "id": "guest",
+                "title": "Guest accessibility briefing",
+                "start": 850,
+                "end": 870,
+                "origin": "fiction-c-guest-draft"
+              }
+            ]
+          }
         },
         "step-04": {
-          "token": "FIXTURE-W051-correction-step-04",
-          "scope": "fiction-a",
+          "fictional": true,
+          "scope": "fiction-c",
+          "event_id": "fiction-c-event",
           "version": "fixture-v1",
-          "claim": "Candidate evidence: Chair’s approval of the dated agenda; explicit item and revision match required.",
-          "guard_reviewed": true,
-          "fictional": true
+          "actor": "Committee chair",
+          "payload": {
+            "agenda_id": "fiction-c-agenda-v4",
+            "room_receipt_id": "fiction-c-room-receipt",
+            "day": "Thursday",
+            "room": "Room Juniper",
+            "decision": "accepted",
+            "guard_reviewed": true
+          }
         },
         "step-05": {
-          "token": "FIXTURE-W051-correction-step-05",
-          "scope": "fiction-a",
+          "fictional": true,
+          "scope": "fiction-c",
+          "event_id": "fiction-c-event",
           "version": "fixture-v1",
-          "claim": "Candidate evidence: Calendar update retaining the original event identifier",
-          "guard_reviewed": true,
-          "fictional": true
+          "actor": "Administrative assistant",
+          "payload": {
+            "view": {
+              "event_id": "fiction-c-event",
+              "day": "Thursday",
+              "room": "Room Juniper",
+              "agenda_id": "fiction-c-agenda-v4",
+              "items": [
+                {
+                  "id": "vote",
+                  "title": "Community notice vote",
+                  "start": 880,
+                  "end": 890
+                },
+                {
+                  "id": "guest",
+                  "title": "Guest accessibility briefing",
+                  "start": 900,
+                  "end": 920
+                }
+              ]
+            },
+            "links": [
+              {
+                "id": "fiction-c-calendar",
+                "active": true,
+                "event_id": "fiction-c-event",
+                "day": "Thursday",
+                "agenda_id": "fiction-c-agenda-v4"
+              },
+              {
+                "id": "fiction-c-saved-invitation",
+                "active": true,
+                "event_id": "fiction-c-event",
+                "day": "Thursday",
+                "agenda_id": "fiction-c-agenda-v4"
+              },
+              {
+                "id": "fiction-c-noticeboard-link",
+                "active": true,
+                "event_id": "fiction-c-event",
+                "day": "Thursday",
+                "agenda_id": "fiction-c-agenda-v4"
+              },
+              {
+                "id": "fiction-c-email-reminder",
+                "active": true,
+                "event_id": "fiction-c-event",
+                "day": "Thursday",
+                "agenda_id": "fiction-c-agenda-v4"
+              }
+            ],
+            "approval_agenda_id": "fiction-c-agenda-v4"
+          }
         },
         "step-06": {
-          "token": "FIXTURE-W051-correction-step-06",
-          "scope": "fiction-a",
+          "fictional": true,
+          "scope": "fiction-c",
+          "event_id": "fiction-c-event",
           "version": "fixture-v1",
-          "claim": "Candidate evidence: One Thursday event opening the approved agenda",
-          "guard_reviewed": true,
-          "fictional": true
+          "actor": "Administrative assistant",
+          "payload": {
+            "observed_view": {
+              "event_id": "fiction-c-event",
+              "day": "Thursday",
+              "room": "Room Juniper",
+              "agenda_id": "fiction-c-agenda-v4",
+              "items": [
+                {
+                  "id": "vote",
+                  "title": "Community notice vote",
+                  "start": 880,
+                  "end": 890
+                },
+                {
+                  "id": "guest",
+                  "title": "Guest accessibility briefing",
+                  "start": 900,
+                  "end": 920
+                }
+              ]
+            },
+            "observed_links": [
+              {
+                "id": "fiction-c-calendar",
+                "active": true,
+                "event_id": "fiction-c-event",
+                "day": "Thursday",
+                "agenda_id": "fiction-c-agenda-v4"
+              },
+              {
+                "id": "fiction-c-saved-invitation",
+                "active": true,
+                "event_id": "fiction-c-event",
+                "day": "Thursday",
+                "agenda_id": "fiction-c-agenda-v4"
+              },
+              {
+                "id": "fiction-c-noticeboard-link",
+                "active": true,
+                "event_id": "fiction-c-event",
+                "day": "Thursday",
+                "agenda_id": "fiction-c-agenda-v4"
+              },
+              {
+                "id": "fiction-c-email-reminder",
+                "active": true,
+                "event_id": "fiction-c-event",
+                "day": "Thursday",
+                "agenda_id": "fiction-c-agenda-v4"
+              }
+            ],
+            "guard_reviewed": true,
+            "reader_fixture": {
+              "scope": "fiction-c",
+              "audience": "invited-attendee",
+              "reviewed": true,
+              "revoked": false,
+              "fictional": true
+            }
+          }
         }
       },
       "interruption": {
         "before": "step-04",
-        "owner": "committee-chair",
-        "condition": "A later item overlaps a confirmed slot; propose revision without overriding the accepted item.",
-        "recovery": "Do not use withdrawn or ambiguous material; preserve permitted history and seek a current, correctly scoped owner-review proposal. Source analogue: Move the vote to an agreed open slot and return the revised agenda for approval.",
-        "proof": "Fictional replacement evidence token, source version and review note; original evidence type: Revised running order with distinct time slots",
+        "kind": "withdrawn-confirmation",
+        "condition_receipt": {
+          "agenda_id": "fiction-c-agenda-v3",
+          "decision": "refused",
+          "guest_confirmation": "withdrawn"
+        },
         "recovery_evidence": {
-          "token": "FIXTURE-W051-correction-RECOVERY",
-          "scope": "fiction-a",
+          "fictional": true,
+          "scope": "fiction-c",
+          "event_id": "fiction-c-event",
           "version": "fixture-v2",
-          "claim": "Fictional replacement evidence token, source version and review note; original evidence type: Revised running order with distinct time slots",
-          "reviewed": true,
-          "fictional": true
+          "actor": "Committee chair",
+          "payload": {
+            "previous_agenda_id": "fiction-c-agenda-v3",
+            "revised_agenda": {
+              "id": "fiction-c-agenda-v4",
+              "day": "Thursday",
+              "sources": [
+                "fiction-c-vote-draft",
+                "fiction-c-guest-draft"
+              ],
+              "items": [
+                {
+                  "id": "vote",
+                  "title": "Community notice vote",
+                  "start": 880,
+                  "end": 890,
+                  "origin": "fiction-c-vote-draft"
+                },
+                {
+                  "id": "guest",
+                  "title": "Guest accessibility briefing",
+                  "start": 900,
+                  "end": 920,
+                  "origin": "fiction-c-guest-draft"
+                }
+              ]
+            },
+            "confirmed_guest_slot": [
+              900,
+              920
+            ],
+            "agreed_vote_slot": [
+              880,
+              890
+            ],
+            "withdrawn_confirmation_replaced": true,
+            "returned_for_review": true
+          }
         }
       },
       "expected_before_recovery": {
+        "retained": [
+          "step-01",
+          "step-02",
+          "step-03"
+        ],
         "blocked": [
           "step-04",
           "step-05",
           "step-06"
         ],
-        "retained": [
-          "step-01",
-          "step-02",
-          "step-03"
-        ]
+        "stale_count": 4
       },
       "expected_after_recovery": {
         "completed": [
@@ -395,13 +1209,34 @@
           "step-05",
           "step-06"
         ],
-        "native_effect": false
+        "blocked": [],
+        "stale_count": 0,
+        "attendee_view": {
+          "event_id": "fiction-c-event",
+          "day": "Thursday",
+          "room": "Room Juniper",
+          "agenda_id": "fiction-c-agenda-v4",
+          "items": [
+            {
+              "id": "vote",
+              "title": "Community notice vote",
+              "start": 880,
+              "end": 890
+            },
+            {
+              "id": "guest",
+              "title": "Guest accessibility briefing",
+              "start": 900,
+              "end": 920
+            }
+          ]
+        }
       },
-      "expected_negative_cases": [
-        "wrong_scope",
-        "missing_guard_evidence",
-        "missing_recovery",
-        "stale_version"
+      "private_fields": [
+        "draft_comments",
+        "chair_notes",
+        "guest_contact",
+        "refused_revision"
       ]
     }
   ]

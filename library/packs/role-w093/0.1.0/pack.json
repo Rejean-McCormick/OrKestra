@@ -14,7 +14,8 @@
     "pattern:M27",
     "pattern:M19",
     "pattern:M11",
-    "pattern:M60"
+    "pattern:M60",
+    "workflow:W080"
   ],
   "source_records": [],
   "models": [
@@ -32,7 +33,8 @@
           "team"
         ],
         "domains": [
-          "specialist-services"
+          "specialist-services",
+          "furniture-production"
         ],
         "capabilities": [
           "coordinate",
@@ -62,6 +64,13 @@
           "workflow_refs": [
             "workflow:W093"
           ]
+        },
+        {
+          "id": "designated-inspector",
+          "title": "Designated inspector",
+          "workflow_refs": [
+            "workflow:W080"
+          ]
         }
       ],
       "source_refs": [
@@ -72,15 +81,16 @@
         "pattern:M27",
         "pattern:M19",
         "pattern:M11",
-        "pattern:M60"
+        "pattern:M60",
+        "workflow:W080"
       ],
       "dossiers": [
         {
-          "id": "intake",
-          "title": "Intake and context",
+          "id": "tally",
+          "title": "Physical tally versus screen",
           "classification": "fictional",
-          "scope": "Original scenario only",
-          "question": "The day shift finished table 12 on order B24. A preview of table 13 stayed open, and the evening shift may count it as finished.",
+          "scope": "Private shift record in each order",
+          "question": "Which unique physically built identifiers are supported, and which are only previews?",
           "source_refs": [
             "workflow:W093"
           ],
@@ -88,23 +98,48 @@
           "review_on": null
         },
         {
-          "id": "review",
-          "title": "Exception evidence",
+          "id": "drawing",
+          "title": "Drawing revision and orientation",
           "classification": "fictional",
-          "scope": "Affected checkpoint only",
-          "question": "The handoff printout hides status — which reviewed evidence resolves this?",
+          "scope": "Private drawing clerk evidence",
+          "question": "Which drawing revision is current and what identifies the reader side?",
           "source_refs": [
             "workflow:W093"
+          ],
+          "freshness": "not_applicable",
+          "review_on": null
+        },
+        {
+          "id": "transition",
+          "title": "Handoff status exception",
+          "classification": "fictional",
+          "scope": "Only affected handoff decision",
+          "question": "Does the attached transition sheet distinguish the last built item from the next preview?",
+          "source_refs": [
+            "workflow:W093"
+          ],
+          "freshness": "not_applicable",
+          "review_on": null
+        },
+        {
+          "id": "inspection",
+          "title": "Independent inspection queue",
+          "classification": "fictional",
+          "scope": "Designated inspector and submitting worker only",
+          "question": "Which built item is awaiting inspection rather than accepted?",
+          "source_refs": [
+            "workflow:W093",
+            "workflow:W080"
           ],
           "freshness": "not_applicable",
           "review_on": null
         },
         {
           "id": "revision",
-          "title": "Correction candidate",
+          "title": "Withdrawn drawing",
           "classification": "fictional",
-          "scope": "Separate correction scenario",
-          "question": "A printed record lacks status; stop accepting that projection and seek the current reviewed reference.",
+          "scope": "Correction context only",
+          "question": "What did the withdrawal invalidate, and which cart evidence can be retained?",
           "source_refs": [
             "workflow:W093"
           ],
@@ -117,17 +152,17 @@
           "id": "original",
           "title": "Table 13 was open on the screen",
           "classification": "fictional_simulation",
-          "trigger": "Fictional source-pattern rehearsal: The day shift finished table 12 on order B24. A preview of table 13 stayed open, and the evening shift may count it as finished.",
-          "outcome": "Expected fictional finish: The evening cabinetmaker takes over at table 13 and submits it for inspection. The order shows 13 built, with 14 next. Measurement: Minutes needed at handoff to name the next unbuilt table and open the approved drawing.",
+          "trigger": "Fictional: The day shift built tables 01–12; table 13 is only an open preview.",
+          "outcome": "13 built, table 13 awaiting inspection, 14 next; no inspection acceptance. Measure minutes from handoff start to identifying the next unbuilt item and opening the current approved drawing.",
           "steps": [
             {
               "id": "step-01",
               "role": "day-shift-lead",
               "pattern_ref": "pattern:M22",
               "needs": [],
-              "action": "Fictional checkpoint: Mark 01–12 built, including the first piece, and identify 13 as a preview only.",
-              "proof": "Candidate evidence: The outgoing tally contains twelve distinct table numbers",
-              "scope": "original-private-context"
+              "action": "Record B24 table numbers 01–12 as built; mark 13 preview only.",
+              "proof": "Unique built IDs 01, 02, 03, 04, 05, 06, 07, 08, 09, 10, 11, 12; preview 13 excluded.",
+              "scope": "fiction-a"
             },
             {
               "id": "step-02",
@@ -136,9 +171,9 @@
               "needs": [
                 "step-01"
               ],
-              "action": "Fictional checkpoint: Trace the library’s approval to plan B and mark the reader’s side on the view.",
-              "proof": "Candidate evidence: A link to the approved plan shows the reader’s orientation",
-              "scope": "original-private-context"
+              "action": "Link the approved drawing B for B24; identify the reader side.",
+              "proof": "Current drawing B, approval reference and reader-side orientation.",
+              "scope": "fiction-a"
             },
             {
               "id": "step-03",
@@ -147,9 +182,9 @@
               "needs": [
                 "step-01"
               ],
-              "action": "Fictional checkpoint: Find table 12 on the cart and check its tag against the last physical piece recorded.",
-              "proof": "Candidate evidence: A cart note identifies 12 as the last completed piece",
-              "scope": "original-private-context"
+              "action": "Compare the cart tag 12 with the last physical table, not the open preview.",
+              "proof": "Physical tag 12 in order B24.",
+              "scope": "fiction-a"
             },
             {
               "id": "step-04",
@@ -159,9 +194,9 @@
                 "step-02",
                 "step-03"
               ],
-              "action": "Fictional checkpoint: Accept 13–24 under plan B and tell the day lead which piece will come first.",
-              "proof": "Candidate evidence: The handoff starts at 13 with twelve pieces remaining",
-              "scope": "original-private-context"
+              "action": "Confirm the remaining range 13–24 under drawing B and acknowledge the first item to the lead.",
+              "proof": "Lead acknowledgement, first 13, 12 remaining, drawing B.",
+              "scope": "fiction-a"
             },
             {
               "id": "step-05",
@@ -170,9 +205,9 @@
               "needs": [
                 "step-04"
               ],
-              "action": "Fictional checkpoint: Complete table 13 to plan B and attach a photo taken from the reader’s side.",
-              "proof": "Candidate evidence: A build entry links table 13, plan B and its photo",
-              "scope": "original-private-context"
+              "action": "Record fictional completion of table 13 under drawing B; link the reader-side photo reference.",
+              "proof": "Build entry 13, drawing B, reader-side fictional photo reference.",
+              "scope": "fiction-a"
             },
             {
               "id": "step-06",
@@ -181,34 +216,34 @@
               "needs": [
                 "step-05"
               ],
-              "action": "Fictional checkpoint: Assign 13 for inspection and verify the build tally before opening table 14.",
-              "proof": "Candidate evidence: Thirteen built, table 13 awaiting inspection and 14 next",
-              "scope": "original-private-context"
+              "action": "Propose inspection for table 13 to the designated inspector; reconcile 13 built and 14 next.",
+              "proof": "13 built, table 13 awaiting inspection, 14 next; no inspection acceptance.",
+              "scope": "fiction-a"
             }
           ],
           "interruption": {
             "before": "step-04",
             "owner": "day-shift-lead",
-            "condition": "The handoff printout hides status",
-            "recovery": "Print a separate transition sheet with both rows and attach it to the shift record.",
-            "proof": "The printed rows for 12 and 13 distinguish built from preview"
+            "condition": "The fictional printout omits status.",
+            "recovery": "Attach a reviewed transition sheet identifying 12 as built and 13 as preview.",
+            "proof": "Current order-specific transition row pair, attached to shift record."
           }
         },
         {
           "id": "transfer",
-          "title": "Transfer to fictional furniture maker showcase",
+          "title": "Cooperative exhibition plinth handoff",
           "classification": "fictional_simulation",
-          "trigger": "A display status shows an object available while the handoff says otherwise; reconcile the item record.",
-          "outcome": "A reviewed local candidate addresses this trigger with an equivalent evidence route. Measurement: elapsed minutes from alternative report to reviewed candidate; original measure remains Minutes needed at handoff to name the next unbuilt table and open the approved drawing.",
+          "trigger": "Fictional: A cooperative exhibition workshop shares a preparation cart: the schedule displays plinth 03 as ready but two physical plinths are complete.",
+          "outcome": "3 built, display plinth 03 awaiting inspection, 04 next; no inspection acceptance. Measure minutes from handoff start to identifying the next unbuilt item and opening the current approved drawing.",
           "steps": [
             {
               "id": "step-01",
               "role": "day-shift-lead",
               "pattern_ref": "pattern:M22",
               "needs": [],
-              "action": "Apply the analogous checkpoint in fictional furniture maker showcase: Mark 01–12 built, including the first piece, and identify 13 as a preview only.",
-              "proof": "Candidate evidence: The outgoing tally contains twelve distinct table numbers",
-              "scope": "alternate-private-context"
+              "action": "Record EX6 display plinth numbers 01–02 as built; mark 03 preview only.",
+              "proof": "Unique built IDs 01, 02; preview 03 excluded.",
+              "scope": "fiction-b"
             },
             {
               "id": "step-02",
@@ -217,9 +252,9 @@
               "needs": [
                 "step-01"
               ],
-              "action": "Apply the analogous checkpoint in fictional furniture maker showcase: Trace the library’s approval to plan B and mark the reader’s side on the view.",
-              "proof": "Candidate evidence: A link to the approved plan shows the reader’s orientation",
-              "scope": "alternate-private-context"
+              "action": "Link the approved drawing C for EX6; identify the reader side.",
+              "proof": "Current drawing C, approval reference and reader-side orientation.",
+              "scope": "fiction-b"
             },
             {
               "id": "step-03",
@@ -228,9 +263,9 @@
               "needs": [
                 "step-01"
               ],
-              "action": "Apply the analogous checkpoint in fictional furniture maker showcase: Find table 12 on the cart and check its tag against the last physical piece recorded.",
-              "proof": "Candidate evidence: A cart note identifies 12 as the last completed piece",
-              "scope": "alternate-private-context"
+              "action": "Compare the cart tag 02 with the last physical display plinth, not the open preview.",
+              "proof": "Physical tag 02 in order EX6.",
+              "scope": "fiction-b"
             },
             {
               "id": "step-04",
@@ -240,9 +275,9 @@
                 "step-02",
                 "step-03"
               ],
-              "action": "Apply the analogous checkpoint in fictional furniture maker showcase: Accept 13–24 under plan B and tell the day lead which piece will come first. Adapt the source item to the alternative trigger.",
-              "proof": "Candidate evidence: The handoff starts at 13 with twelve pieces remaining; explicit item and revision match required.",
-              "scope": "alternate-private-context"
+              "action": "Confirm the remaining range 03–06 under drawing C and acknowledge the first item to the lead.",
+              "proof": "Lead acknowledgement, first 03, 4 remaining, drawing C.",
+              "scope": "fiction-b"
             },
             {
               "id": "step-05",
@@ -251,9 +286,9 @@
               "needs": [
                 "step-04"
               ],
-              "action": "Apply the analogous checkpoint in fictional furniture maker showcase: Complete table 13 to plan B and attach a photo taken from the reader’s side.",
-              "proof": "Candidate evidence: A build entry links table 13, plan B and its photo",
-              "scope": "alternate-private-context"
+              "action": "Record fictional completion of display plinth 03 under drawing C; link the reader-side photo reference.",
+              "proof": "Build entry 03, drawing C, reader-side fictional photo reference.",
+              "scope": "fiction-b"
             },
             {
               "id": "step-06",
@@ -262,34 +297,34 @@
               "needs": [
                 "step-05"
               ],
-              "action": "Apply the analogous checkpoint in fictional furniture maker showcase: Assign 13 for inspection and verify the build tally before opening table 14.",
-              "proof": "Candidate evidence: Thirteen built, table 13 awaiting inspection and 14 next",
-              "scope": "alternate-private-context"
+              "action": "Propose inspection for display plinth 03 to the designated inspector; reconcile 3 built and 04 next.",
+              "proof": "3 built, display plinth 03 awaiting inspection, 04 next; no inspection acceptance.",
+              "scope": "fiction-b"
             }
           ],
           "interruption": {
             "before": "step-04",
             "owner": "day-shift-lead",
-            "condition": "The alternative record is not yet attributable to the correct item and revision. A display status shows an object available while the handoff says otherwise; reconcile the item record.",
-            "recovery": "Adapt the source exception review to the alternate item: Print a separate transition sheet with both rows and attach it to the shift record. Require a locally reviewed evidence reference, never an actual owner approval.",
-            "proof": "Alternate context review note identifying item, scope and version; The printed rows for 12 and 13 distinguish built from preview is the source analogy."
+            "condition": "The cart note is valid but a borrowed shift sheet refers to the wrong workshop.",
+            "recovery": "Replace the foreign sheet with an EX6-only sheet distinguishing 02 built and 03 preview.",
+            "proof": "Current order-specific transition row pair, attached to shift record."
           }
         },
         {
           "id": "correction",
-          "title": "Correction and evidence withdrawal",
+          "title": "Withdrawn drawing before cabinet handoff",
           "classification": "fictional_simulation",
-          "trigger": "A printed record lacks status; stop accepting that projection and seek the current reviewed reference.",
-          "outcome": "Affected candidate remains held until the revised evidence is verified. Unaffected completed checkpoints are retained. Measure: blocked decisions before/after review and time to revised evidence; source: Minutes needed at handoff to name the next unbuilt table and open the approved drawing.",
+          "trigger": "Fictional: A library exhibit sample order has four built cabinets. The next cabinet is previewed under drawing D, which has been withdrawn before handoff.",
+          "outcome": "5 built, sample cabinet 05 awaiting inspection, 06 next; no inspection acceptance. Measure minutes from handoff start to identifying the next unbuilt item and opening the current approved drawing.",
           "steps": [
             {
               "id": "step-01",
               "role": "day-shift-lead",
               "pattern_ref": "pattern:M22",
               "needs": [],
-              "action": "Re-review only the affected checkpoint: Mark 01–12 built, including the first piece, and identify 13 as a preview only.",
-              "proof": "Candidate evidence: The outgoing tally contains twelve distinct table numbers",
-              "scope": "correction-private-context"
+              "action": "Record LIB8 sample cabinet numbers 01–04 as built; mark 05 preview only.",
+              "proof": "Unique built IDs 01, 02, 03, 04; preview 05 excluded.",
+              "scope": "fiction-c"
             },
             {
               "id": "step-02",
@@ -298,9 +333,9 @@
               "needs": [
                 "step-01"
               ],
-              "action": "Re-review only the affected checkpoint: Trace the library’s approval to plan B and mark the reader’s side on the view.",
-              "proof": "Candidate evidence: A link to the approved plan shows the reader’s orientation",
-              "scope": "correction-private-context"
+              "action": "Link the approved drawing E for LIB8; identify the reader side.",
+              "proof": "Current drawing E, approval reference and reader-side orientation.",
+              "scope": "fiction-c"
             },
             {
               "id": "step-03",
@@ -309,9 +344,9 @@
               "needs": [
                 "step-01"
               ],
-              "action": "Re-review only the affected checkpoint: Find table 12 on the cart and check its tag against the last physical piece recorded.",
-              "proof": "Candidate evidence: A cart note identifies 12 as the last completed piece",
-              "scope": "correction-private-context"
+              "action": "Compare the cart tag 04 with the last physical sample cabinet, not the open preview.",
+              "proof": "Physical tag 04 in order LIB8.",
+              "scope": "fiction-c"
             },
             {
               "id": "step-04",
@@ -321,9 +356,9 @@
                 "step-02",
                 "step-03"
               ],
-              "action": "Re-review only the affected checkpoint: Accept 13–24 under plan B and tell the day lead which piece will come first. Verify revised evidence before proposing the next action.",
-              "proof": "Candidate evidence: The handoff starts at 13 with twelve pieces remaining; explicit item and revision match required.",
-              "scope": "correction-private-context"
+              "action": "Confirm the remaining range 05–08 under drawing E and acknowledge the first item to the lead.",
+              "proof": "Lead acknowledgement, first 05, 4 remaining, drawing E.",
+              "scope": "fiction-c"
             },
             {
               "id": "step-05",
@@ -332,9 +367,9 @@
               "needs": [
                 "step-04"
               ],
-              "action": "Re-review only the affected checkpoint: Complete table 13 to plan B and attach a photo taken from the reader’s side.",
-              "proof": "Candidate evidence: A build entry links table 13, plan B and its photo",
-              "scope": "correction-private-context"
+              "action": "Record fictional completion of sample cabinet 05 under drawing E; link the reader-side photo reference.",
+              "proof": "Build entry 05, drawing E, reader-side fictional photo reference.",
+              "scope": "fiction-c"
             },
             {
               "id": "step-06",
@@ -343,17 +378,17 @@
               "needs": [
                 "step-05"
               ],
-              "action": "Re-review only the affected checkpoint: Assign 13 for inspection and verify the build tally before opening table 14.",
-              "proof": "Candidate evidence: Thirteen built, table 13 awaiting inspection and 14 next",
-              "scope": "correction-private-context"
+              "action": "Propose inspection for sample cabinet 05 to the designated inspector; reconcile 5 built and 06 next.",
+              "proof": "5 built, sample cabinet 05 awaiting inspection, 06 next; no inspection acceptance.",
+              "scope": "fiction-c"
             }
           ],
           "interruption": {
-            "before": "step-04",
-            "owner": "day-shift-lead",
-            "condition": "A printed record lacks status; stop accepting that projection and seek the current reviewed reference.",
-            "recovery": "Do not use withdrawn or ambiguous material; preserve permitted history and seek a current, correctly scoped owner-review proposal. Source analogue: Print a separate transition sheet with both rows and attach it to the shift record.",
-            "proof": "Fictional replacement evidence token, source version and review note; original evidence type: The printed rows for 12 and 13 distinguish built from preview"
+            "before": "step-02",
+            "owner": "drawing-clerk",
+            "condition": "The drawing reference D is superseded; only the drawing branch and descendants must be held.",
+            "recovery": "Supply the reviewed current drawing E with reader-side orientation; keep physical tally and cart note unchanged.",
+            "proof": "Drawing E confirmation and superseded D reference; cart and tally retained."
           }
         }
       ]

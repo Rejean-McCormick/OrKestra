@@ -6,7 +6,7 @@
   "source_frame": {
     "id": "reparer-pour-un-autre",
     "evidence_locator": "docs/banque-worlds/INDEX_TRAMES_EXISTANTES.md",
-    "relationship": "candidate analogy only"
+    "relationship": "Verified neutral frame index; candidate analogy only, not native mission or World admission"
   },
   "decision_mapping": [
     {
@@ -87,78 +87,456 @@
   "success_measure": "Count bookings that overlap another appointment for the same volunteer or table.",
   "privacy_boundary": "Use the public calendar for appointment times and broad repair types. Keep patron details and volunteer contact information private.",
   "initial": {
-    "scope": "fiction-a",
     "completed": [],
-    "native_effect": false
+    "native_effect": false,
+    "scopes_independent": true
   },
   "projection": {
-    "private": {
-      "source_note": "SYNTHETIC-PRIVATE-W087",
-      "restricted_receipt": "SYNTHETIC-OWNER-REVIEW-ONLY"
-    },
-    "allowed_candidate_fields": [
-      "case_ref",
-      "review_status"
+    "public_fields": [
+      "slot_ref",
+      "start",
+      "end",
+      "repair_type"
     ],
-    "candidate": {
-      "case_ref": "FICTION-W087",
-      "review_status": "candidate only"
-    },
-    "public_release_authorized": false
+    "slot_ref": "Opaque fictional handle, not volunteer/table/patron identifier.",
+    "private_fields": [
+      "volunteer identity/contact",
+      "patron identity/contact",
+      "table assignments",
+      "room conflicts",
+      "private confirmations",
+      "roster revision and route internals"
+    ],
+    "publication_authorized": false
   },
   "scenarios": [
     {
       "scenario": "original",
-      "trigger": "Fictional source-pattern rehearsal: A library advertises a two-hour mending clinic. One volunteer offers both hours and another can cover only the second hour.",
-      "outcome": "Expected fictional finish: The calendar offers six half-hour appointments across three confirmed volunteer hours. Each booking has a table and a volunteer. Measurement: Count bookings that overlap another appointment for the same volunteer or table.",
+      "classification": "fictional_simulation",
+      "initial": {
+        "scope": "fiction-library",
+        "event": "FICTION-MENDING",
+        "fictional": true,
+        "clinic_room": "library-clinic",
+        "other_room": "library-other-room",
+        "date": "2026-12-05",
+        "current_commitment_revision": 2,
+        "withdrawn_commitment_refs": [],
+        "expected_clinic_slots": 6,
+        "private_fields": [
+          "patron identity and contact",
+          "volunteer contact details",
+          "private roster and commitments"
+        ],
+        "private_contact_values_present": false,
+        "completed": [],
+        "native_effect": false
+      },
       "evidence": {
         "step-01": {
-          "token": "FIXTURE-W087-original-step-01",
-          "scope": "fiction-a",
-          "version": "fixture-v1",
-          "claim": "Candidate evidence: A slot requires a table and one confirmed volunteer",
-          "guard_reviewed": true,
-          "fictional": true
+          "scope": "fiction-library",
+          "event": "FICTION-MENDING",
+          "fictional": true,
+          "duration_minutes": 120,
+          "slot_minutes": 30,
+          "repair_type": "hand-sewing repair",
+          "required_skill": "hand-sewing",
+          "one_volunteer_and_table": true,
+          "one_repair_per_slot": true
         },
         "step-02": {
-          "token": "FIXTURE-W087-original-step-02",
-          "scope": "fiction-a",
-          "version": "fixture-v1",
-          "claim": "Candidate evidence: Three table-hours on the branch calendar",
-          "guard_reviewed": true,
-          "fictional": true
+          "scope": "fiction-library",
+          "event": "FICTION-MENDING",
+          "fictional": true,
+          "revision": 1,
+          "reservations": [
+            {
+              "scope": "fiction-library",
+              "event": "FICTION-MENDING",
+              "fictional": true,
+              "table": "T1",
+              "room": "library-clinic",
+              "start": 0,
+              "end": 120,
+              "confirmed": true,
+              "revision": 1
+            },
+            {
+              "scope": "fiction-library",
+              "event": "FICTION-MENDING",
+              "fictional": true,
+              "table": "T2",
+              "room": "library-clinic",
+              "start": 60,
+              "end": 120,
+              "confirmed": true,
+              "revision": 1
+            },
+            {
+              "scope": "fiction-library",
+              "event": "FICTION-MENDING",
+              "fictional": true,
+              "table": "T3",
+              "room": "library-other-room",
+              "start": 60,
+              "end": 120,
+              "confirmed": true,
+              "revision": 1
+            }
+          ],
+          "confirmed": true,
+          "clinic_table_minutes": 180
         },
         "step-03": {
-          "token": "FIXTURE-W087-original-step-03",
-          "scope": "fiction-a",
-          "version": "fixture-v1",
-          "claim": "Candidate evidence: Two replies covering the first table and the extra hour",
-          "guard_reviewed": true,
-          "fictional": true
+          "scope": "fiction-library",
+          "event": "FICTION-MENDING",
+          "fictional": true,
+          "revision": 1,
+          "confirmed": true,
+          "commitments": [
+            {
+              "scope": "fiction-library",
+              "event": "FICTION-MENDING",
+              "fictional": true,
+              "commitment_ref": "FICTION-MENDING-C1",
+              "volunteer": "V1",
+              "room": "library-clinic",
+              "start": 0,
+              "end": 120,
+              "skills": [
+                "hand-sewing"
+              ],
+              "confirmed": true,
+              "status": "confirmed",
+              "revision": 1
+            },
+            {
+              "scope": "fiction-library",
+              "event": "FICTION-MENDING",
+              "fictional": true,
+              "commitment_ref": "FICTION-MENDING-C2",
+              "volunteer": "V2",
+              "room": "library-clinic",
+              "start": 60,
+              "end": 120,
+              "skills": [
+                "hand-sewing"
+              ],
+              "confirmed": true,
+              "status": "confirmed",
+              "revision": 1
+            },
+            {
+              "scope": "fiction-library",
+              "event": "FICTION-MENDING",
+              "fictional": true,
+              "commitment_ref": "FICTION-MENDING-C3",
+              "volunteer": "V2",
+              "room": "library-other-room",
+              "start": 60,
+              "end": 120,
+              "skills": [
+                "hand-sewing"
+              ],
+              "confirmed": true,
+              "status": "confirmed",
+              "revision": 1
+            }
+          ],
+          "room_lead_resolution": false
         },
         "step-04": {
-          "token": "FIXTURE-W087-original-step-04",
-          "scope": "fiction-a",
-          "version": "fixture-v1",
-          "claim": "Candidate evidence: Six numbered appointments with one volunteer and table each",
-          "guard_reviewed": true,
-          "fictional": true
+          "scope": "fiction-library",
+          "event": "FICTION-MENDING",
+          "fictional": true,
+          "revision": 1,
+          "roster": [
+            {
+              "scope": "fiction-library",
+              "event": "FICTION-MENDING",
+              "fictional": true,
+              "slot_ref": "FICTION-MENDING-S1",
+              "volunteer": "V1",
+              "table": "T1",
+              "room": "library-clinic",
+              "start": 0,
+              "end": 30,
+              "repair": "hand-sewing repair",
+              "revision": 1
+            },
+            {
+              "scope": "fiction-library",
+              "event": "FICTION-MENDING",
+              "fictional": true,
+              "slot_ref": "FICTION-MENDING-S2",
+              "volunteer": "V1",
+              "table": "T1",
+              "room": "library-clinic",
+              "start": 30,
+              "end": 60,
+              "repair": "hand-sewing repair",
+              "revision": 1
+            },
+            {
+              "scope": "fiction-library",
+              "event": "FICTION-MENDING",
+              "fictional": true,
+              "slot_ref": "FICTION-MENDING-S3",
+              "volunteer": "V1",
+              "table": "T1",
+              "room": "library-clinic",
+              "start": 60,
+              "end": 90,
+              "repair": "hand-sewing repair",
+              "revision": 1
+            },
+            {
+              "scope": "fiction-library",
+              "event": "FICTION-MENDING",
+              "fictional": true,
+              "slot_ref": "FICTION-MENDING-S4",
+              "volunteer": "V1",
+              "table": "T1",
+              "room": "library-clinic",
+              "start": 90,
+              "end": 120,
+              "repair": "hand-sewing repair",
+              "revision": 1
+            },
+            {
+              "scope": "fiction-library",
+              "event": "FICTION-MENDING",
+              "fictional": true,
+              "slot_ref": "FICTION-MENDING-S5",
+              "volunteer": "V2",
+              "table": "T2",
+              "room": "library-clinic",
+              "start": 60,
+              "end": 90,
+              "repair": "hand-sewing repair",
+              "revision": 1
+            },
+            {
+              "scope": "fiction-library",
+              "event": "FICTION-MENDING",
+              "fictional": true,
+              "slot_ref": "FICTION-MENDING-S6",
+              "volunteer": "V2",
+              "table": "T2",
+              "room": "library-clinic",
+              "start": 90,
+              "end": 120,
+              "repair": "hand-sewing repair",
+              "revision": 1
+            }
+          ],
+          "other_room_plan": [
+            {
+              "scope": "fiction-library",
+              "event": "FICTION-MENDING",
+              "fictional": true,
+              "slot_ref": "FICTION-MENDING-S90",
+              "volunteer": "V2",
+              "table": "T3",
+              "room": "library-other-room",
+              "start": 60,
+              "end": 90,
+              "repair": "hand-sewing repair",
+              "revision": 1
+            },
+            {
+              "scope": "fiction-library",
+              "event": "FICTION-MENDING",
+              "fictional": true,
+              "slot_ref": "FICTION-MENDING-S91",
+              "volunteer": "V2",
+              "table": "T3",
+              "room": "library-other-room",
+              "start": 90,
+              "end": 120,
+              "repair": "hand-sewing repair",
+              "revision": 1
+            }
+          ]
         },
         "step-05": {
-          "token": "FIXTURE-W087-original-step-05",
-          "scope": "fiction-a",
-          "version": "fixture-v1",
-          "claim": "Candidate evidence: Trial permits one concurrent booking first, then two",
-          "guard_reviewed": true,
-          "fictional": true
+          "scope": "fiction-library",
+          "event": "FICTION-MENDING",
+          "fictional": true,
+          "confirmed": true,
+          "roster_revision": 2,
+          "trial_concurrency": [
+            1,
+            1,
+            2,
+            2
+          ],
+          "first_window_limit": 1,
+          "last_window_limit": 2,
+          "tested_simultaneous": true,
+          "tested_overlimit_refusal": true,
+          "overlimit_trials": [
+            {
+              "scope": "fiction-library",
+              "event": "FICTION-MENDING",
+              "fictional": true,
+              "slot_ref": "FICTION-MENDING-S1-OVERLIMIT",
+              "volunteer": "V1",
+              "table": "T1",
+              "room": "library-clinic",
+              "start": 0,
+              "end": 30,
+              "repair": "hand-sewing repair",
+              "revision": 2
+            },
+            {
+              "scope": "fiction-library",
+              "event": "FICTION-MENDING",
+              "fictional": true,
+              "slot_ref": "FICTION-MENDING-S2-OVERLIMIT",
+              "volunteer": "V1",
+              "table": "T1",
+              "room": "library-clinic",
+              "start": 30,
+              "end": 60,
+              "repair": "hand-sewing repair",
+              "revision": 2
+            },
+            {
+              "scope": "fiction-library",
+              "event": "FICTION-MENDING",
+              "fictional": true,
+              "slot_ref": "FICTION-MENDING-S3-OVERLIMIT",
+              "volunteer": "V1",
+              "table": "T1",
+              "room": "library-clinic",
+              "start": 60,
+              "end": 90,
+              "repair": "hand-sewing repair",
+              "revision": 2
+            },
+            {
+              "scope": "fiction-library",
+              "event": "FICTION-MENDING",
+              "fictional": true,
+              "slot_ref": "FICTION-MENDING-S4-OVERLIMIT",
+              "volunteer": "V1",
+              "table": "T1",
+              "room": "library-clinic",
+              "start": 90,
+              "end": 120,
+              "repair": "hand-sewing repair",
+              "revision": 2
+            }
+          ]
         },
         "step-06": {
-          "token": "FIXTURE-W087-original-step-06",
-          "scope": "fiction-a",
-          "version": "fixture-v1",
-          "claim": "Candidate evidence: Six bookable slots match the roster without private details",
-          "guard_reviewed": true,
-          "fictional": true
+          "scope": "fiction-library",
+          "event": "FICTION-MENDING",
+          "fictional": true,
+          "confirmed": true,
+          "roster_revision": 2,
+          "public_candidate": [
+            {
+              "slot_ref": "FICTION-MENDING-S1",
+              "start": "2026-12-05T10:00:00-05:00",
+              "end": "2026-12-05T10:30:00-05:00",
+              "repair_type": "hand-sewing repair"
+            },
+            {
+              "slot_ref": "FICTION-MENDING-S2",
+              "start": "2026-12-05T10:30:00-05:00",
+              "end": "2026-12-05T11:00:00-05:00",
+              "repair_type": "hand-sewing repair"
+            },
+            {
+              "slot_ref": "FICTION-MENDING-S3",
+              "start": "2026-12-05T11:00:00-05:00",
+              "end": "2026-12-05T11:30:00-05:00",
+              "repair_type": "hand-sewing repair"
+            },
+            {
+              "slot_ref": "FICTION-MENDING-S4",
+              "start": "2026-12-05T11:30:00-05:00",
+              "end": "2026-12-05T12:00:00-05:00",
+              "repair_type": "hand-sewing repair"
+            },
+            {
+              "slot_ref": "FICTION-MENDING-S5",
+              "start": "2026-12-05T11:00:00-05:00",
+              "end": "2026-12-05T11:30:00-05:00",
+              "repair_type": "hand-sewing repair"
+            },
+            {
+              "slot_ref": "FICTION-MENDING-S6",
+              "start": "2026-12-05T11:30:00-05:00",
+              "end": "2026-12-05T12:00:00-05:00",
+              "repair_type": "hand-sewing repair"
+            }
+          ],
+          "route_checks": [
+            {
+              "scope": "fiction-library",
+              "event": "FICTION-MENDING",
+              "fictional": true,
+              "handle": "FICTION-MENDING-S1",
+              "target_slot_ref": "FICTION-MENDING-S1",
+              "revision": 2,
+              "start": "2026-12-05T10:00:00-05:00",
+              "end": "2026-12-05T10:30:00-05:00"
+            },
+            {
+              "scope": "fiction-library",
+              "event": "FICTION-MENDING",
+              "fictional": true,
+              "handle": "FICTION-MENDING-S2",
+              "target_slot_ref": "FICTION-MENDING-S2",
+              "revision": 2,
+              "start": "2026-12-05T10:30:00-05:00",
+              "end": "2026-12-05T11:00:00-05:00"
+            },
+            {
+              "scope": "fiction-library",
+              "event": "FICTION-MENDING",
+              "fictional": true,
+              "handle": "FICTION-MENDING-S3",
+              "target_slot_ref": "FICTION-MENDING-S3",
+              "revision": 2,
+              "start": "2026-12-05T11:00:00-05:00",
+              "end": "2026-12-05T11:30:00-05:00"
+            },
+            {
+              "scope": "fiction-library",
+              "event": "FICTION-MENDING",
+              "fictional": true,
+              "handle": "FICTION-MENDING-S4",
+              "target_slot_ref": "FICTION-MENDING-S4",
+              "revision": 2,
+              "start": "2026-12-05T11:30:00-05:00",
+              "end": "2026-12-05T12:00:00-05:00"
+            },
+            {
+              "scope": "fiction-library",
+              "event": "FICTION-MENDING",
+              "fictional": true,
+              "handle": "FICTION-MENDING-S5",
+              "target_slot_ref": "FICTION-MENDING-S5",
+              "revision": 2,
+              "start": "2026-12-05T11:00:00-05:00",
+              "end": "2026-12-05T11:30:00-05:00"
+            },
+            {
+              "scope": "fiction-library",
+              "event": "FICTION-MENDING",
+              "fictional": true,
+              "handle": "FICTION-MENDING-S6",
+              "target_slot_ref": "FICTION-MENDING-S6",
+              "revision": 2,
+              "start": "2026-12-05T11:30:00-05:00",
+              "end": "2026-12-05T12:00:00-05:00"
+            }
+          ],
+          "unlisted_handles": []
         }
       },
       "interruption": {
@@ -167,26 +545,225 @@
         "condition": "A volunteer offers the same hour twice",
         "recovery": "Keep the overlap unlisted until a replacement volunteer confirms the affected hour.",
         "proof": "One confirmed clinic hour and a separate plan for the other room",
-        "recovery_evidence": {
-          "token": "FIXTURE-W087-original-RECOVERY",
-          "scope": "fiction-a",
-          "version": "fixture-v2",
-          "claim": "One confirmed clinic hour and a separate plan for the other room",
-          "reviewed": true,
-          "fictional": true
+        "affected": [
+          "step-03",
+          "step-04"
+        ],
+        "replacements": {
+          "step-03": {
+            "scope": "fiction-library",
+            "event": "FICTION-MENDING",
+            "fictional": true,
+            "revision": 2,
+            "confirmed": true,
+            "commitments": [
+              {
+                "scope": "fiction-library",
+                "event": "FICTION-MENDING",
+                "fictional": true,
+                "commitment_ref": "FICTION-MENDING-C1",
+                "volunteer": "V1",
+                "room": "library-clinic",
+                "start": 0,
+                "end": 120,
+                "skills": [
+                  "hand-sewing"
+                ],
+                "confirmed": true,
+                "status": "confirmed",
+                "revision": 1
+              },
+              {
+                "scope": "fiction-library",
+                "event": "FICTION-MENDING",
+                "fictional": true,
+                "commitment_ref": "FICTION-MENDING-C2",
+                "volunteer": "V2",
+                "room": "library-clinic",
+                "start": 60,
+                "end": 120,
+                "skills": [
+                  "hand-sewing"
+                ],
+                "confirmed": false,
+                "status": "superseded",
+                "revision": 2
+              },
+              {
+                "scope": "fiction-library",
+                "event": "FICTION-MENDING",
+                "fictional": true,
+                "commitment_ref": "FICTION-MENDING-C3",
+                "volunteer": "V2",
+                "room": "library-other-room",
+                "start": 60,
+                "end": 120,
+                "skills": [
+                  "hand-sewing"
+                ],
+                "confirmed": true,
+                "status": "confirmed",
+                "revision": 1
+              },
+              {
+                "scope": "fiction-library",
+                "event": "FICTION-MENDING",
+                "fictional": true,
+                "commitment_ref": "FICTION-MENDING-C4",
+                "volunteer": "V3",
+                "room": "library-clinic",
+                "start": 60,
+                "end": 120,
+                "skills": [
+                  "hand-sewing"
+                ],
+                "confirmed": true,
+                "status": "confirmed",
+                "revision": 2
+              }
+            ],
+            "room_lead_resolution": true,
+            "resolution_ref": "FICTION-MENDING-ROOM-REVIEW-v2"
+          },
+          "step-04": {
+            "scope": "fiction-library",
+            "event": "FICTION-MENDING",
+            "fictional": true,
+            "revision": 2,
+            "roster": [
+              {
+                "scope": "fiction-library",
+                "event": "FICTION-MENDING",
+                "fictional": true,
+                "slot_ref": "FICTION-MENDING-S1",
+                "volunteer": "V1",
+                "table": "T1",
+                "room": "library-clinic",
+                "start": 0,
+                "end": 30,
+                "repair": "hand-sewing repair",
+                "revision": 2
+              },
+              {
+                "scope": "fiction-library",
+                "event": "FICTION-MENDING",
+                "fictional": true,
+                "slot_ref": "FICTION-MENDING-S2",
+                "volunteer": "V1",
+                "table": "T1",
+                "room": "library-clinic",
+                "start": 30,
+                "end": 60,
+                "repair": "hand-sewing repair",
+                "revision": 2
+              },
+              {
+                "scope": "fiction-library",
+                "event": "FICTION-MENDING",
+                "fictional": true,
+                "slot_ref": "FICTION-MENDING-S3",
+                "volunteer": "V1",
+                "table": "T1",
+                "room": "library-clinic",
+                "start": 60,
+                "end": 90,
+                "repair": "hand-sewing repair",
+                "revision": 2
+              },
+              {
+                "scope": "fiction-library",
+                "event": "FICTION-MENDING",
+                "fictional": true,
+                "slot_ref": "FICTION-MENDING-S4",
+                "volunteer": "V1",
+                "table": "T1",
+                "room": "library-clinic",
+                "start": 90,
+                "end": 120,
+                "repair": "hand-sewing repair",
+                "revision": 2
+              },
+              {
+                "scope": "fiction-library",
+                "event": "FICTION-MENDING",
+                "fictional": true,
+                "slot_ref": "FICTION-MENDING-S5",
+                "volunteer": "V3",
+                "table": "T2",
+                "room": "library-clinic",
+                "start": 60,
+                "end": 90,
+                "repair": "hand-sewing repair",
+                "revision": 2
+              },
+              {
+                "scope": "fiction-library",
+                "event": "FICTION-MENDING",
+                "fictional": true,
+                "slot_ref": "FICTION-MENDING-S6",
+                "volunteer": "V3",
+                "table": "T2",
+                "room": "library-clinic",
+                "start": 90,
+                "end": 120,
+                "repair": "hand-sewing repair",
+                "revision": 2
+              }
+            ],
+            "other_room_plan": [
+              {
+                "scope": "fiction-library",
+                "event": "FICTION-MENDING",
+                "fictional": true,
+                "slot_ref": "FICTION-MENDING-S90",
+                "volunteer": "V2",
+                "table": "T3",
+                "room": "library-other-room",
+                "start": 60,
+                "end": 90,
+                "repair": "hand-sewing repair",
+                "revision": 1
+              },
+              {
+                "scope": "fiction-library",
+                "event": "FICTION-MENDING",
+                "fictional": true,
+                "slot_ref": "FICTION-MENDING-S91",
+                "volunteer": "V2",
+                "table": "T3",
+                "room": "library-other-room",
+                "start": 90,
+                "end": 120,
+                "repair": "hand-sewing repair",
+                "revision": 1
+              }
+            ]
+          }
         }
       },
       "expected_before_recovery": {
         "blocked": [
+          "step-03",
           "step-04",
           "step-05",
           "step-06"
         ],
         "retained": [
           "step-01",
-          "step-02",
-          "step-03"
-        ]
+          "step-02"
+        ],
+        "unaffected_prepared_handles": [
+          "FICTION-MENDING-S1",
+          "FICTION-MENDING-S2",
+          "FICTION-MENDING-S3",
+          "FICTION-MENDING-S4"
+        ],
+        "held_handles": [
+          "FICTION-MENDING-S5",
+          "FICTION-MENDING-S6"
+        ],
+        "diagnostic_overlap_count": 4,
+        "public_calendar": []
       },
       "expected_after_recovery": {
         "completed": [
@@ -197,95 +774,518 @@
           "step-05",
           "step-06"
         ],
+        "booking_overlap_count": 0,
+        "clinic_slots": 6,
+        "trial_concurrency": [
+          1,
+          1,
+          2,
+          2
+        ],
         "native_effect": false
       },
-      "expected_negative_cases": [
-        "wrong_scope",
-        "missing_guard_evidence",
-        "missing_recovery",
-        "stale_version"
-      ]
+      "success_measure": "Count bookings that overlap another appointment for the same volunteer or table."
     },
     {
       "scenario": "transfer",
-      "trigger": "Determine available repair workshop slots while preserving volunteer commitments.",
-      "outcome": "A reviewed local candidate addresses this trigger with an equivalent evidence route. Measurement: elapsed minutes from alternative report to reviewed candidate; original measure remains Count bookings that overlap another appointment for the same volunteer or table.",
+      "classification": "fictional_simulation",
+      "initial": {
+        "scope": "fiction-theatre",
+        "event": "FICTION-COSTUMES",
+        "fictional": true,
+        "clinic_room": "theatre-help",
+        "other_room": "theatre-props",
+        "date": "2026-12-06",
+        "current_commitment_revision": 2,
+        "withdrawn_commitment_refs": [],
+        "expected_clinic_slots": 5,
+        "private_fields": [
+          "patron identity and contact",
+          "volunteer contact details",
+          "private roster and commitments"
+        ],
+        "private_contact_values_present": false,
+        "completed": [],
+        "native_effect": false
+      },
       "evidence": {
         "step-01": {
-          "token": "FIXTURE-W087-transfer-step-01",
-          "scope": "fiction-a",
-          "version": "fixture-v1",
-          "claim": "Candidate evidence: A slot requires a table and one confirmed volunteer",
-          "guard_reviewed": true,
-          "fictional": true
+          "scope": "fiction-theatre",
+          "event": "FICTION-COSTUMES",
+          "fictional": true,
+          "duration_minutes": 60,
+          "slot_minutes": 20,
+          "repair_type": "costume label or seam check",
+          "required_skill": "costume-check",
+          "one_volunteer_and_table": true,
+          "one_repair_per_slot": true
         },
         "step-02": {
-          "token": "FIXTURE-W087-transfer-step-02",
-          "scope": "fiction-a",
-          "version": "fixture-v1",
-          "claim": "Candidate evidence: Three table-hours on the branch calendar",
-          "guard_reviewed": true,
-          "fictional": true
+          "scope": "fiction-theatre",
+          "event": "FICTION-COSTUMES",
+          "fictional": true,
+          "revision": 1,
+          "reservations": [
+            {
+              "scope": "fiction-theatre",
+              "event": "FICTION-COSTUMES",
+              "fictional": true,
+              "table": "T1",
+              "room": "theatre-help",
+              "start": 0,
+              "end": 60,
+              "confirmed": true,
+              "revision": 1
+            },
+            {
+              "scope": "fiction-theatre",
+              "event": "FICTION-COSTUMES",
+              "fictional": true,
+              "table": "T2",
+              "room": "theatre-help",
+              "start": 20,
+              "end": 60,
+              "confirmed": true,
+              "revision": 1
+            }
+          ],
+          "confirmed": true,
+          "clinic_table_minutes": 100
         },
         "step-03": {
-          "token": "FIXTURE-W087-transfer-step-03",
-          "scope": "fiction-a",
-          "version": "fixture-v1",
-          "claim": "Candidate evidence: Two replies covering the first table and the extra hour",
-          "guard_reviewed": true,
-          "fictional": true
+          "scope": "fiction-theatre",
+          "event": "FICTION-COSTUMES",
+          "fictional": true,
+          "revision": 1,
+          "confirmed": true,
+          "commitments": [
+            {
+              "scope": "fiction-theatre",
+              "event": "FICTION-COSTUMES",
+              "fictional": true,
+              "commitment_ref": "FICTION-COSTUMES-C1",
+              "volunteer": "V1",
+              "room": "theatre-help",
+              "start": 0,
+              "end": 60,
+              "skills": [
+                "costume-check"
+              ],
+              "confirmed": true,
+              "status": "confirmed",
+              "revision": 1
+            },
+            {
+              "scope": "fiction-theatre",
+              "event": "FICTION-COSTUMES",
+              "fictional": true,
+              "commitment_ref": "FICTION-COSTUMES-C2",
+              "volunteer": "V2",
+              "room": "theatre-help",
+              "start": 20,
+              "end": 60,
+              "skills": [
+                "props-only"
+              ],
+              "confirmed": true,
+              "status": "confirmed",
+              "revision": 1
+            }
+          ],
+          "room_lead_resolution": false
         },
         "step-04": {
-          "token": "FIXTURE-W087-transfer-step-04",
-          "scope": "fiction-a",
-          "version": "fixture-v1",
-          "claim": "Candidate evidence: Six numbered appointments with one volunteer and table each; explicit item and revision match required.",
-          "guard_reviewed": true,
-          "fictional": true
+          "scope": "fiction-theatre",
+          "event": "FICTION-COSTUMES",
+          "fictional": true,
+          "revision": 1,
+          "roster": [
+            {
+              "scope": "fiction-theatre",
+              "event": "FICTION-COSTUMES",
+              "fictional": true,
+              "slot_ref": "FICTION-COSTUMES-S1",
+              "volunteer": "V1",
+              "table": "T1",
+              "room": "theatre-help",
+              "start": 0,
+              "end": 20,
+              "repair": "costume label or seam check",
+              "revision": 1
+            },
+            {
+              "scope": "fiction-theatre",
+              "event": "FICTION-COSTUMES",
+              "fictional": true,
+              "slot_ref": "FICTION-COSTUMES-S2",
+              "volunteer": "V1",
+              "table": "T1",
+              "room": "theatre-help",
+              "start": 20,
+              "end": 40,
+              "repair": "costume label or seam check",
+              "revision": 1
+            },
+            {
+              "scope": "fiction-theatre",
+              "event": "FICTION-COSTUMES",
+              "fictional": true,
+              "slot_ref": "FICTION-COSTUMES-S3",
+              "volunteer": "V1",
+              "table": "T1",
+              "room": "theatre-help",
+              "start": 40,
+              "end": 60,
+              "repair": "costume label or seam check",
+              "revision": 1
+            },
+            {
+              "scope": "fiction-theatre",
+              "event": "FICTION-COSTUMES",
+              "fictional": true,
+              "slot_ref": "FICTION-COSTUMES-S4",
+              "volunteer": "V2",
+              "table": "T2",
+              "room": "theatre-help",
+              "start": 20,
+              "end": 40,
+              "repair": "costume label or seam check",
+              "revision": 1
+            },
+            {
+              "scope": "fiction-theatre",
+              "event": "FICTION-COSTUMES",
+              "fictional": true,
+              "slot_ref": "FICTION-COSTUMES-S5",
+              "volunteer": "V2",
+              "table": "T2",
+              "room": "theatre-help",
+              "start": 40,
+              "end": 60,
+              "repair": "costume label or seam check",
+              "revision": 1
+            }
+          ],
+          "other_room_plan": []
         },
         "step-05": {
-          "token": "FIXTURE-W087-transfer-step-05",
-          "scope": "fiction-a",
-          "version": "fixture-v1",
-          "claim": "Candidate evidence: Trial permits one concurrent booking first, then two",
-          "guard_reviewed": true,
-          "fictional": true
+          "scope": "fiction-theatre",
+          "event": "FICTION-COSTUMES",
+          "fictional": true,
+          "confirmed": true,
+          "roster_revision": 2,
+          "trial_concurrency": [
+            1,
+            2,
+            2
+          ],
+          "first_window_limit": 1,
+          "last_window_limit": 2,
+          "tested_simultaneous": true,
+          "tested_overlimit_refusal": true,
+          "overlimit_trials": [
+            {
+              "scope": "fiction-theatre",
+              "event": "FICTION-COSTUMES",
+              "fictional": true,
+              "slot_ref": "FICTION-COSTUMES-S1-OVERLIMIT",
+              "volunteer": "V1",
+              "table": "T1",
+              "room": "theatre-help",
+              "start": 0,
+              "end": 20,
+              "repair": "costume label or seam check",
+              "revision": 2
+            },
+            {
+              "scope": "fiction-theatre",
+              "event": "FICTION-COSTUMES",
+              "fictional": true,
+              "slot_ref": "FICTION-COSTUMES-S2-OVERLIMIT",
+              "volunteer": "V1",
+              "table": "T1",
+              "room": "theatre-help",
+              "start": 20,
+              "end": 40,
+              "repair": "costume label or seam check",
+              "revision": 2
+            },
+            {
+              "scope": "fiction-theatre",
+              "event": "FICTION-COSTUMES",
+              "fictional": true,
+              "slot_ref": "FICTION-COSTUMES-S3-OVERLIMIT",
+              "volunteer": "V1",
+              "table": "T1",
+              "room": "theatre-help",
+              "start": 40,
+              "end": 60,
+              "repair": "costume label or seam check",
+              "revision": 2
+            }
+          ]
         },
         "step-06": {
-          "token": "FIXTURE-W087-transfer-step-06",
-          "scope": "fiction-a",
-          "version": "fixture-v1",
-          "claim": "Candidate evidence: Six bookable slots match the roster without private details",
-          "guard_reviewed": true,
-          "fictional": true
+          "scope": "fiction-theatre",
+          "event": "FICTION-COSTUMES",
+          "fictional": true,
+          "confirmed": true,
+          "roster_revision": 2,
+          "public_candidate": [
+            {
+              "slot_ref": "FICTION-COSTUMES-S1",
+              "start": "2026-12-06T10:00:00-05:00",
+              "end": "2026-12-06T10:20:00-05:00",
+              "repair_type": "costume label or seam check"
+            },
+            {
+              "slot_ref": "FICTION-COSTUMES-S2",
+              "start": "2026-12-06T10:20:00-05:00",
+              "end": "2026-12-06T10:40:00-05:00",
+              "repair_type": "costume label or seam check"
+            },
+            {
+              "slot_ref": "FICTION-COSTUMES-S3",
+              "start": "2026-12-06T10:40:00-05:00",
+              "end": "2026-12-06T11:00:00-05:00",
+              "repair_type": "costume label or seam check"
+            },
+            {
+              "slot_ref": "FICTION-COSTUMES-S4",
+              "start": "2026-12-06T10:20:00-05:00",
+              "end": "2026-12-06T10:40:00-05:00",
+              "repair_type": "costume label or seam check"
+            },
+            {
+              "slot_ref": "FICTION-COSTUMES-S5",
+              "start": "2026-12-06T10:40:00-05:00",
+              "end": "2026-12-06T11:00:00-05:00",
+              "repair_type": "costume label or seam check"
+            }
+          ],
+          "route_checks": [
+            {
+              "scope": "fiction-theatre",
+              "event": "FICTION-COSTUMES",
+              "fictional": true,
+              "handle": "FICTION-COSTUMES-S1",
+              "target_slot_ref": "FICTION-COSTUMES-S1",
+              "revision": 2,
+              "start": "2026-12-06T10:00:00-05:00",
+              "end": "2026-12-06T10:20:00-05:00"
+            },
+            {
+              "scope": "fiction-theatre",
+              "event": "FICTION-COSTUMES",
+              "fictional": true,
+              "handle": "FICTION-COSTUMES-S2",
+              "target_slot_ref": "FICTION-COSTUMES-S2",
+              "revision": 2,
+              "start": "2026-12-06T10:20:00-05:00",
+              "end": "2026-12-06T10:40:00-05:00"
+            },
+            {
+              "scope": "fiction-theatre",
+              "event": "FICTION-COSTUMES",
+              "fictional": true,
+              "handle": "FICTION-COSTUMES-S3",
+              "target_slot_ref": "FICTION-COSTUMES-S3",
+              "revision": 2,
+              "start": "2026-12-06T10:40:00-05:00",
+              "end": "2026-12-06T11:00:00-05:00"
+            },
+            {
+              "scope": "fiction-theatre",
+              "event": "FICTION-COSTUMES",
+              "fictional": true,
+              "handle": "FICTION-COSTUMES-S4",
+              "target_slot_ref": "FICTION-COSTUMES-S4",
+              "revision": 2,
+              "start": "2026-12-06T10:20:00-05:00",
+              "end": "2026-12-06T10:40:00-05:00"
+            },
+            {
+              "scope": "fiction-theatre",
+              "event": "FICTION-COSTUMES",
+              "fictional": true,
+              "handle": "FICTION-COSTUMES-S5",
+              "target_slot_ref": "FICTION-COSTUMES-S5",
+              "revision": 2,
+              "start": "2026-12-06T10:40:00-05:00",
+              "end": "2026-12-06T11:00:00-05:00"
+            }
+          ],
+          "unlisted_handles": []
         }
       },
       "interruption": {
         "before": "step-04",
         "owner": "volunteer-lead",
-        "condition": "The alternative record is not yet attributable to the correct item and revision. Determine available repair workshop slots while preserving volunteer commitments.",
-        "recovery": "Adapt the source exception review to the alternate item: Keep the overlap unlisted until a replacement volunteer confirms the affected hour. Require a locally reviewed evidence reference, never an actual owner approval.",
-        "proof": "Alternate context review note identifying item, scope and version; One confirmed clinic hour and a separate plan for the other room is the source analogy.",
-        "recovery_evidence": {
-          "token": "FIXTURE-W087-transfer-RECOVERY",
-          "scope": "fiction-a",
-          "version": "fixture-v2",
-          "claim": "Alternate context review note identifying item, scope and version; One confirmed clinic hour and a separate plan for the other room is the source analogy.",
-          "reviewed": true,
-          "fictional": true
+        "condition": "Extra helper confirms props support only; that does not qualify them for the listed costume check.",
+        "recovery": "Hold the second desk slots; obtain a new costume-check confirmation for that window and retain the first desk plan.",
+        "proof": "Separate eligible helper confirmation and five matching appointments.",
+        "affected": [
+          "step-03",
+          "step-04"
+        ],
+        "replacements": {
+          "step-03": {
+            "scope": "fiction-theatre",
+            "event": "FICTION-COSTUMES",
+            "fictional": true,
+            "revision": 2,
+            "confirmed": true,
+            "commitments": [
+              {
+                "scope": "fiction-theatre",
+                "event": "FICTION-COSTUMES",
+                "fictional": true,
+                "commitment_ref": "FICTION-COSTUMES-C1",
+                "volunteer": "V1",
+                "room": "theatre-help",
+                "start": 0,
+                "end": 60,
+                "skills": [
+                  "costume-check"
+                ],
+                "confirmed": true,
+                "status": "confirmed",
+                "revision": 1
+              },
+              {
+                "scope": "fiction-theatre",
+                "event": "FICTION-COSTUMES",
+                "fictional": true,
+                "commitment_ref": "FICTION-COSTUMES-C2",
+                "volunteer": "V2",
+                "room": "theatre-help",
+                "start": 20,
+                "end": 60,
+                "skills": [
+                  "props-only"
+                ],
+                "confirmed": false,
+                "status": "ineligible",
+                "revision": 2
+              },
+              {
+                "scope": "fiction-theatre",
+                "event": "FICTION-COSTUMES",
+                "fictional": true,
+                "commitment_ref": "FICTION-COSTUMES-C3",
+                "volunteer": "V3",
+                "room": "theatre-help",
+                "start": 20,
+                "end": 60,
+                "skills": [
+                  "costume-check"
+                ],
+                "confirmed": true,
+                "status": "confirmed",
+                "revision": 2
+              }
+            ],
+            "room_lead_resolution": true,
+            "resolution_ref": "FICTION-COSTUMES-ROOM-REVIEW-v2"
+          },
+          "step-04": {
+            "scope": "fiction-theatre",
+            "event": "FICTION-COSTUMES",
+            "fictional": true,
+            "revision": 2,
+            "roster": [
+              {
+                "scope": "fiction-theatre",
+                "event": "FICTION-COSTUMES",
+                "fictional": true,
+                "slot_ref": "FICTION-COSTUMES-S1",
+                "volunteer": "V1",
+                "table": "T1",
+                "room": "theatre-help",
+                "start": 0,
+                "end": 20,
+                "repair": "costume label or seam check",
+                "revision": 2
+              },
+              {
+                "scope": "fiction-theatre",
+                "event": "FICTION-COSTUMES",
+                "fictional": true,
+                "slot_ref": "FICTION-COSTUMES-S2",
+                "volunteer": "V1",
+                "table": "T1",
+                "room": "theatre-help",
+                "start": 20,
+                "end": 40,
+                "repair": "costume label or seam check",
+                "revision": 2
+              },
+              {
+                "scope": "fiction-theatre",
+                "event": "FICTION-COSTUMES",
+                "fictional": true,
+                "slot_ref": "FICTION-COSTUMES-S3",
+                "volunteer": "V1",
+                "table": "T1",
+                "room": "theatre-help",
+                "start": 40,
+                "end": 60,
+                "repair": "costume label or seam check",
+                "revision": 2
+              },
+              {
+                "scope": "fiction-theatre",
+                "event": "FICTION-COSTUMES",
+                "fictional": true,
+                "slot_ref": "FICTION-COSTUMES-S4",
+                "volunteer": "V3",
+                "table": "T2",
+                "room": "theatre-help",
+                "start": 20,
+                "end": 40,
+                "repair": "costume label or seam check",
+                "revision": 2
+              },
+              {
+                "scope": "fiction-theatre",
+                "event": "FICTION-COSTUMES",
+                "fictional": true,
+                "slot_ref": "FICTION-COSTUMES-S5",
+                "volunteer": "V3",
+                "table": "T2",
+                "room": "theatre-help",
+                "start": 40,
+                "end": 60,
+                "repair": "costume label or seam check",
+                "revision": 2
+              }
+            ],
+            "other_room_plan": []
+          }
         }
       },
       "expected_before_recovery": {
         "blocked": [
+          "step-03",
           "step-04",
           "step-05",
           "step-06"
         ],
         "retained": [
           "step-01",
-          "step-02",
-          "step-03"
-        ]
+          "step-02"
+        ],
+        "unaffected_prepared_handles": [
+          "FICTION-COSTUMES-S1",
+          "FICTION-COSTUMES-S2",
+          "FICTION-COSTUMES-S3"
+        ],
+        "held_handles": [
+          "FICTION-COSTUMES-S4",
+          "FICTION-COSTUMES-S5"
+        ],
+        "diagnostic_overlap_count": 0,
+        "public_calendar": []
       },
       "expected_after_recovery": {
         "completed": [
@@ -296,95 +1296,505 @@
           "step-05",
           "step-06"
         ],
+        "booking_overlap_count": 0,
+        "clinic_slots": 5,
+        "trial_concurrency": [
+          1,
+          2,
+          2
+        ],
         "native_effect": false
       },
-      "expected_negative_cases": [
-        "wrong_scope",
-        "missing_guard_evidence",
-        "missing_recovery",
-        "stale_version"
-      ]
+      "success_measure": "Count bookings that overlap another appointment for the same volunteer or table."
     },
     {
       "scenario": "correction",
-      "trigger": "A volunteer offers the identical slot twice; count one commitment and seek another confirmed slot.",
-      "outcome": "Affected candidate remains held until the revised evidence is verified. Unaffected completed checkpoints are retained. Measure: blocked decisions before/after review and time to revised evidence; source: Count bookings that overlap another appointment for the same volunteer or table.",
+      "classification": "fictional_simulation",
+      "initial": {
+        "scope": "fiction-community",
+        "event": "FICTION-COMMUNITY",
+        "fictional": true,
+        "clinic_room": "community-clinic",
+        "other_room": "community-other",
+        "date": "2026-12-12",
+        "current_commitment_revision": 2,
+        "withdrawn_commitment_refs": [
+          "FICTION-COMMUNITY-C2"
+        ],
+        "expected_clinic_slots": 4,
+        "private_fields": [
+          "patron identity and contact",
+          "volunteer contact details",
+          "private roster and commitments"
+        ],
+        "private_contact_values_present": false,
+        "completed": [],
+        "native_effect": false
+      },
       "evidence": {
         "step-01": {
-          "token": "FIXTURE-W087-correction-step-01",
-          "scope": "fiction-a",
-          "version": "fixture-v1",
-          "claim": "Candidate evidence: A slot requires a table and one confirmed volunteer",
-          "guard_reviewed": true,
-          "fictional": true
+          "scope": "fiction-community",
+          "event": "FICTION-COMMUNITY",
+          "fictional": true,
+          "duration_minutes": 120,
+          "slot_minutes": 30,
+          "repair_type": "small hand-sewing repair",
+          "required_skill": "hand-sewing",
+          "one_volunteer_and_table": true,
+          "one_repair_per_slot": true
         },
         "step-02": {
-          "token": "FIXTURE-W087-correction-step-02",
-          "scope": "fiction-a",
-          "version": "fixture-v1",
-          "claim": "Candidate evidence: Three table-hours on the branch calendar",
-          "guard_reviewed": true,
-          "fictional": true
+          "scope": "fiction-community",
+          "event": "FICTION-COMMUNITY",
+          "fictional": true,
+          "revision": 1,
+          "reservations": [
+            {
+              "scope": "fiction-community",
+              "event": "FICTION-COMMUNITY",
+              "fictional": true,
+              "table": "T1",
+              "room": "community-clinic",
+              "start": 0,
+              "end": 120,
+              "confirmed": true,
+              "revision": 1
+            },
+            {
+              "scope": "fiction-community",
+              "event": "FICTION-COMMUNITY",
+              "fictional": true,
+              "table": "T2",
+              "room": "community-clinic",
+              "start": 60,
+              "end": 120,
+              "confirmed": true,
+              "revision": 1
+            }
+          ],
+          "confirmed": true,
+          "clinic_table_minutes": 180
         },
         "step-03": {
-          "token": "FIXTURE-W087-correction-step-03",
-          "scope": "fiction-a",
-          "version": "fixture-v1",
-          "claim": "Candidate evidence: Two replies covering the first table and the extra hour",
-          "guard_reviewed": true,
-          "fictional": true
+          "scope": "fiction-community",
+          "event": "FICTION-COMMUNITY",
+          "fictional": true,
+          "revision": 1,
+          "confirmed": true,
+          "commitments": [
+            {
+              "scope": "fiction-community",
+              "event": "FICTION-COMMUNITY",
+              "fictional": true,
+              "commitment_ref": "FICTION-COMMUNITY-C1",
+              "volunteer": "V1",
+              "room": "community-clinic",
+              "start": 0,
+              "end": 120,
+              "skills": [
+                "hand-sewing"
+              ],
+              "confirmed": true,
+              "status": "confirmed",
+              "revision": 1
+            },
+            {
+              "scope": "fiction-community",
+              "event": "FICTION-COMMUNITY",
+              "fictional": true,
+              "commitment_ref": "FICTION-COMMUNITY-C2",
+              "volunteer": "V2",
+              "room": "community-clinic",
+              "start": 60,
+              "end": 120,
+              "skills": [
+                "hand-sewing"
+              ],
+              "confirmed": true,
+              "status": "confirmed",
+              "revision": 1
+            }
+          ],
+          "room_lead_resolution": false
         },
         "step-04": {
-          "token": "FIXTURE-W087-correction-step-04",
-          "scope": "fiction-a",
-          "version": "fixture-v1",
-          "claim": "Candidate evidence: Six numbered appointments with one volunteer and table each; explicit item and revision match required.",
-          "guard_reviewed": true,
-          "fictional": true
+          "scope": "fiction-community",
+          "event": "FICTION-COMMUNITY",
+          "fictional": true,
+          "revision": 1,
+          "roster": [
+            {
+              "scope": "fiction-community",
+              "event": "FICTION-COMMUNITY",
+              "fictional": true,
+              "slot_ref": "FICTION-COMMUNITY-S1",
+              "volunteer": "V1",
+              "table": "T1",
+              "room": "community-clinic",
+              "start": 0,
+              "end": 30,
+              "repair": "small hand-sewing repair",
+              "revision": 1
+            },
+            {
+              "scope": "fiction-community",
+              "event": "FICTION-COMMUNITY",
+              "fictional": true,
+              "slot_ref": "FICTION-COMMUNITY-S2",
+              "volunteer": "V1",
+              "table": "T1",
+              "room": "community-clinic",
+              "start": 30,
+              "end": 60,
+              "repair": "small hand-sewing repair",
+              "revision": 1
+            },
+            {
+              "scope": "fiction-community",
+              "event": "FICTION-COMMUNITY",
+              "fictional": true,
+              "slot_ref": "FICTION-COMMUNITY-S3",
+              "volunteer": "V1",
+              "table": "T1",
+              "room": "community-clinic",
+              "start": 60,
+              "end": 90,
+              "repair": "small hand-sewing repair",
+              "revision": 1
+            },
+            {
+              "scope": "fiction-community",
+              "event": "FICTION-COMMUNITY",
+              "fictional": true,
+              "slot_ref": "FICTION-COMMUNITY-S4",
+              "volunteer": "V1",
+              "table": "T1",
+              "room": "community-clinic",
+              "start": 90,
+              "end": 120,
+              "repair": "small hand-sewing repair",
+              "revision": 1
+            },
+            {
+              "scope": "fiction-community",
+              "event": "FICTION-COMMUNITY",
+              "fictional": true,
+              "slot_ref": "FICTION-COMMUNITY-S5",
+              "volunteer": "V2",
+              "table": "T2",
+              "room": "community-clinic",
+              "start": 60,
+              "end": 90,
+              "repair": "small hand-sewing repair",
+              "revision": 1
+            },
+            {
+              "scope": "fiction-community",
+              "event": "FICTION-COMMUNITY",
+              "fictional": true,
+              "slot_ref": "FICTION-COMMUNITY-S6",
+              "volunteer": "V2",
+              "table": "T2",
+              "room": "community-clinic",
+              "start": 90,
+              "end": 120,
+              "repair": "small hand-sewing repair",
+              "revision": 1
+            }
+          ],
+          "other_room_plan": []
         },
         "step-05": {
-          "token": "FIXTURE-W087-correction-step-05",
-          "scope": "fiction-a",
-          "version": "fixture-v1",
-          "claim": "Candidate evidence: Trial permits one concurrent booking first, then two",
-          "guard_reviewed": true,
-          "fictional": true
+          "scope": "fiction-community",
+          "event": "FICTION-COMMUNITY",
+          "fictional": true,
+          "confirmed": true,
+          "roster_revision": 2,
+          "trial_concurrency": [
+            1,
+            1,
+            1,
+            1
+          ],
+          "first_window_limit": 1,
+          "last_window_limit": 1,
+          "tested_simultaneous": true,
+          "tested_overlimit_refusal": true,
+          "overlimit_trials": [
+            {
+              "scope": "fiction-community",
+              "event": "FICTION-COMMUNITY",
+              "fictional": true,
+              "slot_ref": "FICTION-COMMUNITY-S1-OVERLIMIT",
+              "volunteer": "V1",
+              "table": "T1",
+              "room": "community-clinic",
+              "start": 0,
+              "end": 30,
+              "repair": "small hand-sewing repair",
+              "revision": 2
+            },
+            {
+              "scope": "fiction-community",
+              "event": "FICTION-COMMUNITY",
+              "fictional": true,
+              "slot_ref": "FICTION-COMMUNITY-S2-OVERLIMIT",
+              "volunteer": "V1",
+              "table": "T1",
+              "room": "community-clinic",
+              "start": 30,
+              "end": 60,
+              "repair": "small hand-sewing repair",
+              "revision": 2
+            },
+            {
+              "scope": "fiction-community",
+              "event": "FICTION-COMMUNITY",
+              "fictional": true,
+              "slot_ref": "FICTION-COMMUNITY-S3-OVERLIMIT",
+              "volunteer": "V1",
+              "table": "T1",
+              "room": "community-clinic",
+              "start": 60,
+              "end": 90,
+              "repair": "small hand-sewing repair",
+              "revision": 2
+            },
+            {
+              "scope": "fiction-community",
+              "event": "FICTION-COMMUNITY",
+              "fictional": true,
+              "slot_ref": "FICTION-COMMUNITY-S4-OVERLIMIT",
+              "volunteer": "V1",
+              "table": "T1",
+              "room": "community-clinic",
+              "start": 90,
+              "end": 120,
+              "repair": "small hand-sewing repair",
+              "revision": 2
+            }
+          ]
         },
         "step-06": {
-          "token": "FIXTURE-W087-correction-step-06",
-          "scope": "fiction-a",
-          "version": "fixture-v1",
-          "claim": "Candidate evidence: Six bookable slots match the roster without private details",
-          "guard_reviewed": true,
-          "fictional": true
+          "scope": "fiction-community",
+          "event": "FICTION-COMMUNITY",
+          "fictional": true,
+          "confirmed": true,
+          "roster_revision": 2,
+          "public_candidate": [
+            {
+              "slot_ref": "FICTION-COMMUNITY-S1",
+              "start": "2026-12-12T10:00:00-05:00",
+              "end": "2026-12-12T10:30:00-05:00",
+              "repair_type": "small hand-sewing repair"
+            },
+            {
+              "slot_ref": "FICTION-COMMUNITY-S2",
+              "start": "2026-12-12T10:30:00-05:00",
+              "end": "2026-12-12T11:00:00-05:00",
+              "repair_type": "small hand-sewing repair"
+            },
+            {
+              "slot_ref": "FICTION-COMMUNITY-S3",
+              "start": "2026-12-12T11:00:00-05:00",
+              "end": "2026-12-12T11:30:00-05:00",
+              "repair_type": "small hand-sewing repair"
+            },
+            {
+              "slot_ref": "FICTION-COMMUNITY-S4",
+              "start": "2026-12-12T11:30:00-05:00",
+              "end": "2026-12-12T12:00:00-05:00",
+              "repair_type": "small hand-sewing repair"
+            }
+          ],
+          "route_checks": [
+            {
+              "scope": "fiction-community",
+              "event": "FICTION-COMMUNITY",
+              "fictional": true,
+              "handle": "FICTION-COMMUNITY-S1",
+              "target_slot_ref": "FICTION-COMMUNITY-S1",
+              "revision": 2,
+              "start": "2026-12-12T10:00:00-05:00",
+              "end": "2026-12-12T10:30:00-05:00"
+            },
+            {
+              "scope": "fiction-community",
+              "event": "FICTION-COMMUNITY",
+              "fictional": true,
+              "handle": "FICTION-COMMUNITY-S2",
+              "target_slot_ref": "FICTION-COMMUNITY-S2",
+              "revision": 2,
+              "start": "2026-12-12T10:30:00-05:00",
+              "end": "2026-12-12T11:00:00-05:00"
+            },
+            {
+              "scope": "fiction-community",
+              "event": "FICTION-COMMUNITY",
+              "fictional": true,
+              "handle": "FICTION-COMMUNITY-S3",
+              "target_slot_ref": "FICTION-COMMUNITY-S3",
+              "revision": 2,
+              "start": "2026-12-12T11:00:00-05:00",
+              "end": "2026-12-12T11:30:00-05:00"
+            },
+            {
+              "scope": "fiction-community",
+              "event": "FICTION-COMMUNITY",
+              "fictional": true,
+              "handle": "FICTION-COMMUNITY-S4",
+              "target_slot_ref": "FICTION-COMMUNITY-S4",
+              "revision": 2,
+              "start": "2026-12-12T11:30:00-05:00",
+              "end": "2026-12-12T12:00:00-05:00"
+            }
+          ],
+          "unlisted_handles": [
+            "FICTION-COMMUNITY-S5",
+            "FICTION-COMMUNITY-S6"
+          ]
         }
       },
       "interruption": {
         "before": "step-04",
         "owner": "volunteer-lead",
-        "condition": "A volunteer offers the identical slot twice; count one commitment and seek another confirmed slot.",
-        "recovery": "Do not use withdrawn or ambiguous material; preserve permitted history and seek a current, correctly scoped owner-review proposal. Source analogue: Keep the overlap unlisted until a replacement volunteer confirms the affected hour.",
-        "proof": "Fictional replacement evidence token, source version and review note; original evidence type: One confirmed clinic hour and a separate plan for the other room",
-        "recovery_evidence": {
-          "token": "FIXTURE-W087-correction-RECOVERY",
-          "scope": "fiction-a",
-          "version": "fixture-v2",
-          "claim": "Fictional replacement evidence token, source version and review note; original evidence type: One confirmed clinic hour and a separate plan for the other room",
-          "reviewed": true,
-          "fictional": true
+        "condition": "Volunteer commitment for extra hour is withdrawn at the D04 roster checkpoint; no replacement confirmation exists.",
+        "recovery": "Record the withdrawal under a new current revision; explicitly reduce capacity, do not silently reassign. Leave second table unlisted.",
+        "proof": "Four staffed appointments and the two old slot references withheld; no phantom replacement.",
+        "affected": [
+          "step-03",
+          "step-04"
+        ],
+        "replacements": {
+          "step-03": {
+            "scope": "fiction-community",
+            "event": "FICTION-COMMUNITY",
+            "fictional": true,
+            "revision": 2,
+            "confirmed": true,
+            "commitments": [
+              {
+                "scope": "fiction-community",
+                "event": "FICTION-COMMUNITY",
+                "fictional": true,
+                "commitment_ref": "FICTION-COMMUNITY-C1",
+                "volunteer": "V1",
+                "room": "community-clinic",
+                "start": 0,
+                "end": 120,
+                "skills": [
+                  "hand-sewing"
+                ],
+                "confirmed": true,
+                "status": "confirmed",
+                "revision": 1
+              },
+              {
+                "scope": "fiction-community",
+                "event": "FICTION-COMMUNITY",
+                "fictional": true,
+                "commitment_ref": "FICTION-COMMUNITY-C2",
+                "volunteer": "V2",
+                "room": "community-clinic",
+                "start": 60,
+                "end": 120,
+                "skills": [
+                  "hand-sewing"
+                ],
+                "confirmed": false,
+                "status": "withdrawn",
+                "revision": 2
+              }
+            ],
+            "room_lead_resolution": true,
+            "resolution_ref": "FICTION-COMMUNITY-ROOM-REVIEW-v2"
+          },
+          "step-04": {
+            "scope": "fiction-community",
+            "event": "FICTION-COMMUNITY",
+            "fictional": true,
+            "revision": 2,
+            "roster": [
+              {
+                "scope": "fiction-community",
+                "event": "FICTION-COMMUNITY",
+                "fictional": true,
+                "slot_ref": "FICTION-COMMUNITY-S1",
+                "volunteer": "V1",
+                "table": "T1",
+                "room": "community-clinic",
+                "start": 0,
+                "end": 30,
+                "repair": "small hand-sewing repair",
+                "revision": 2
+              },
+              {
+                "scope": "fiction-community",
+                "event": "FICTION-COMMUNITY",
+                "fictional": true,
+                "slot_ref": "FICTION-COMMUNITY-S2",
+                "volunteer": "V1",
+                "table": "T1",
+                "room": "community-clinic",
+                "start": 30,
+                "end": 60,
+                "repair": "small hand-sewing repair",
+                "revision": 2
+              },
+              {
+                "scope": "fiction-community",
+                "event": "FICTION-COMMUNITY",
+                "fictional": true,
+                "slot_ref": "FICTION-COMMUNITY-S3",
+                "volunteer": "V1",
+                "table": "T1",
+                "room": "community-clinic",
+                "start": 60,
+                "end": 90,
+                "repair": "small hand-sewing repair",
+                "revision": 2
+              },
+              {
+                "scope": "fiction-community",
+                "event": "FICTION-COMMUNITY",
+                "fictional": true,
+                "slot_ref": "FICTION-COMMUNITY-S4",
+                "volunteer": "V1",
+                "table": "T1",
+                "room": "community-clinic",
+                "start": 90,
+                "end": 120,
+                "repair": "small hand-sewing repair",
+                "revision": 2
+              }
+            ],
+            "other_room_plan": []
+          }
         }
       },
       "expected_before_recovery": {
         "blocked": [
+          "step-03",
           "step-04",
           "step-05",
           "step-06"
         ],
         "retained": [
           "step-01",
-          "step-02",
-          "step-03"
-        ]
+          "step-02"
+        ],
+        "unaffected_prepared_handles": [
+          "FICTION-COMMUNITY-S1",
+          "FICTION-COMMUNITY-S2",
+          "FICTION-COMMUNITY-S3",
+          "FICTION-COMMUNITY-S4"
+        ],
+        "held_handles": [
+          "FICTION-COMMUNITY-S5",
+          "FICTION-COMMUNITY-S6"
+        ],
+        "diagnostic_overlap_count": 0,
+        "public_calendar": []
       },
       "expected_after_recovery": {
         "completed": [
@@ -395,14 +1805,46 @@
           "step-05",
           "step-06"
         ],
+        "booking_overlap_count": 0,
+        "clinic_slots": 4,
+        "trial_concurrency": [
+          1,
+          1,
+          1,
+          1
+        ],
         "native_effect": false
       },
-      "expected_negative_cases": [
-        "wrong_scope",
-        "missing_guard_evidence",
-        "missing_recovery",
-        "stale_version"
-      ]
+      "success_measure": "Count bookings that overlap another appointment for the same volunteer or table."
     }
-  ]
+  ],
+  "calendar_review": {
+    "classification": "fictional_simulation",
+    "candidate": {
+      "scope": "fiction-calendar-review",
+      "revision": 2,
+      "public_slot": {
+        "slot_ref": "FICTION-CAL-S1",
+        "start": "2026-12-12T10:00:00-05:00",
+        "end": "2026-12-12T10:30:00-05:00",
+        "repair_type": "hand-sewing repair"
+      }
+    },
+    "initial_receipt": {
+      "scope": "other-branch",
+      "revision": 1,
+      "slot_ref": "FICTION-CAL-S2",
+      "start": "2026-12-12T10:30:00-05:00",
+      "end": "2026-12-12T11:00:00-05:00",
+      "fictional": true
+    },
+    "replacement_receipt": {
+      "scope": "fiction-calendar-review",
+      "revision": 2,
+      "slot_ref": "FICTION-CAL-S1",
+      "start": "2026-12-12T10:00:00-05:00",
+      "end": "2026-12-12T10:30:00-05:00",
+      "fictional": true
+    }
+  }
 }

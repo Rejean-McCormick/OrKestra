@@ -1,55 +1,83 @@
-# W038: Cedar Room on the listing, Studio 3 at the door
+# R038 — Firefighter
 
-**Assignment R038 | role-w038@0.1.0 | Candidate design only**
+**Candidate design only · fictional simulation · version 0.1.0.**
 
-## Capability and roles
-The firefighter visiting the venue can show the host exactly where a first-time workshop attendee loses the trail. The role lab supports a bounded collaboration, not a native World per role. All participants are fictional. Each actor proposes or supplies checkpoint evidence; any real approval belongs to the designated owner.
+“Cedar Room on the listing, Studio 3 at the door” is a role-centred, reusable capability for ordinary workshop calendar-name reconciliation. Record dated evidence of the mismatch, verify the booking, give the host and manager a narrow calendar follow-up, compare the revised event listing and display, measure fictional wrong-room stops from reception, and ask the host to confirm the calendar correction. The role is a visiting participant who documents what a first-time workshop attendee might misunderstand. No firefighting operations, incident response, emergency routes, inspection or safety certification. No physical maps, real buildings, real visitors or actual public release.
 
-- **Firefighter** (firefighter): checkpoint proposals: Record the calendar’s Cedar Room label and the door’s Studio 3 sign on the visit sheet.; Link the mismatch to the calendar entry and agree on a review date with the host.; Compare the walkthrough with the sign and ask the host to confirm the fix before closing.. Receives prerequisite evidence for D03, D06. Source references: workflow:W038. No role title confers owner permissions.
-- **Centre manager** (centre-manager): checkpoint proposals: Check the booking record and confirm the current name for the workshop room.; Update the workshop listing to Studio 3 and send the revised public link to the visitor team.. Receives prerequisite evidence for D02, D04. Source references: workflow:W038. No role title confers owner permissions.
-- **Volunteer** (volunteer): checkpoint proposals: Start at reception and follow the revised listing, recording any wrong-room stops.. Receives prerequisite evidence for D05. Source references: workflow:W038. No role title confers owner permissions.
+## Models and recipes
 
-## Source-to-local coverage
-Native references identify the source graph, not native operations implemented here. Checkpoint labels and proof descriptions refer to the source pattern only.
+| Model | Functional boundary and roles | Scenarios | Dossiers | Recipes |
+|---|---|---|---|---|
+| `capability` | Private visit/booking reconciliation, calendar issue, candidate listing, display comparison, volunteer observation and host confirmation; firefighter, centre manager, volunteer, workshop host | original, transfer, correction | label-mismatch, booking-and-followup, display-cycle, transfer, booking-revision, walkthrough | focused, review-context |
+| `event-listing-review` | Exact minimized public-candidate event listing and separate owner-filtered volunteer preview; manager and volunteer | projection-review | listing-projection | review-context |
 
-| Decision | Pattern | Actor | Local step | Guard review | Source prerequisites |
-|---|---|---|---|---|---|
-| D01 | M17 | Firefighter | step-01 | False; normal fixture evidence still required | none |
-| D02 | M38 | Centre manager | step-02 | False; normal fixture evidence still required | D01 |
-| D03 | M22 | Firefighter | step-03 | False; normal fixture evidence still required | D02 |
-| D04 | M42 | Centre manager | step-04 | Requires fictional review evidence; not permission | D03 |
-| D05 | M19 | Volunteer | step-05 | False; normal fixture evidence still required | D04 |
-| D06 | M59 | Firefighter | step-06 | Requires fictional review evidence; not permission | D05 |
+Both recipes default to `lab` and take organization, territory and language parameters. Focused uses one multi-role laboratory, rather than a native World per role. Review-context adds `review` with candidate dependency and proposed publication-reference relations; these are neither permission nor transfer of private source data. Real work would remain in independently owned organizational contexts: private calendar issue/booking, host's event listing authority, and an authorized reader projection. No native cross-Universe relationship or shared records.
 
-Original exception before D05 (step-05), pattern M50, owner Centre manager: The lobby display still shows Cedar Room. Recovery: Replace the old feed link and watch a full cycle to confirm the updated slide. Proof: Lobby slide and public listing both show Studio 3.
+## Role scope and source associations
 
-Source success measure: **Count wrong-room stops when a volunteer follows the revised event listing from reception.** No numeric result is asserted from simulation.
+| Actor | Sees / receives | Owns or proposes in rehearsal | Acceptance boundary | Verified W references |
+|---|---|---|---|---|
+| Firefighter | Ordinary event listing, observed door label, booking confirmation and volunteer record | Records mismatch, proposes narrow calendar issue, compares final label and walkthrough and asks host to confirm | Manager reviews booking/listing and host accepts calendar fix; no authority over publication, room booking, safety or emergency work | W038 focal role |
+| Centre manager | Scoped booking and event-listing reference; assigned calendar issue and display candidate | Verify booking, review exact listing correction, replace stale versioned feed link and watch full cycle | Venue/event owner decides real publication and operational effects, not firefighter | W038 named collaborator; W085 Event coordinator is a venue/listing coordination analogy, not exact mandate |
+| Volunteer | Only own scoped revised listing candidate and ordinary room labels | Records reception-start walkthrough and each wrong-room stop; no private booking data | Firefighter and host review the observation, not a route or venue guarantee | W038 named collaborator; W010 Community volunteer is an analogy, not exact role identity |
+| Workshop host | Exact calendar issue, agreed review date, matched labels and scoped result | Agreement to review, independent confirmation of narrow fix and any residual confusion | Manager retains actual event-listing responsibility, organization owns acceptance and disclosure | Material W038 collaborator (not native decision actor); W089 Community activity leader is analogy, not a grant |
 
-## Rehearsal matrix
+No distinct exact focal role ID for the centre manager, generic volunteer or workshop host was present in the 100-role capture. W038 collaboration and host's acceptance are explicit. The W analogies do not invent IDs or transfer mandates; D03 and D06 remain firefighter decisions, with separate fictional host evidence.
 
-| Scenario | Trigger | Expected checkpoint result |
+## Verified native decision mapping
+
+W038 exact source `kOA-Workflow_Code_snapshot.zip / data/roles/W038.json`, SHA-256 `49453320a8d681e91b90b3205d0d9c5e7c85c3fdb14d2e32140875b449d5d704`. Native IDs are mapping references, not local executable IDs. `salle-a-configurer` is the existing Kontexte frame verified in pinned frame index and catalogue; analogy only, not an adopted mission. Source place names Orgo, Kristal, Konnaxion and Kor refer to candidate owner boundaries, not installed services.
+
+| Native decision | Pattern | Source actor | Local step / needs | Source guard and reviewed evidence |
+|---|---|---|---|---|
+| D01 | M17 | Firefighter | step-01 / none | false: dated Cedar Room calendar vs Studio 3 door and synthetic room number |
+| D02 | M38 | Centre manager | step-02 / step-01 | false: current dated booking exactly identifies event and room |
+| D03 | M22 | Firefighter | step-03 / step-02 | false: narrow calendar mismatch linked to record, manager assignment and agreed host review date |
+| D04 | M42 | Centre manager | step-04 / step-03 | true: revised minimized listing and exact candidate link/read request for visitor team; no release |
+| D05 | M19 | Volunteer | step-05 / step-04 | false: revised listing, matching surface, complete reception-start stop record ending at correct room |
+| D06 | M59 | Firefighter | step-06 / step-05 | true: final observed sign/listing comparison, host's independent calendar-fix confirmation with metric and retained residual issue if any |
+
+Original interruption **before D05, M50, Centre manager**: lobby display still shows Cedar Room. Replace the old feed link and watch a full cycle to confirm the updated slide. Proof: lobby slide and public listing both show Studio 3. Before recovery D01–D04 remain completed; D05/D06 held. The fictional feed reference remains stable while revision/link digest advances from stale listing v1 to current v2. Record old cycle and replacement cycle separately. Full cycle requires all three abstract fixture slots (welcome, workshop, reminder) and repeated first slot, exact ordered timestamps consistent with fixture durations (10/12/8 seconds), same feed digest, current workshop event/label and no unexpected fields. One current-looking slide, partial cycle or old version is not enough. No real display, feed connection, hardware, timing guarantee or deployment.
+
+## Rehearse the cases
+
+| Case | Trigger and interruption | Evidence and expected result | Synthetic metric |
+|---|---|---|---:|
+| original — Fictional Birch Community Centre, 2031-08-05 | Cedar Room listing vs Studio 3 door; lobby slide stale after candidate correction, before D05 | Retain visit, booking, issue and revised listing, replace version-specific feed link, compare one complete cycle, volunteer reaches Studio 3 and host confirms narrow calendar fix | 0 |
+| transfer — Fictional Cedar Library, 2031-09-09 | Willow Room listing vs Reading Studio; preview addressed to unrelated organization before D04 | Refuse wrong scope without returning payload, preserve booking and follow-up; current library candidate and bulletin comparison (not a live lobby feed). Volunteer mistakenly stops at similarly named Reading Studio Annex then reaches intended room. Host confirms label fix only and retains separate directions-clarity follow-up | 1 |
+| correction — Fictional Quarry Arts Hall, 2031-10-11 | Gallery Room calendar vs Art Studio sign; first booking snapshot superseded and names another room before D02 | Refuse old booking row as inapplicable; preserve original observation, obtain newer same-event current booking, compare corrected listing/display, volunteer reaches intended room and host confirms narrow calendar issue | 0 |
+| projection-review | Private note in public candidate; unrelated preview request | Reject excessive fields, wrong scope, stale version or wrong digest; compare exact eligible candidate only | No new walkthrough |
+
+**Source success measure: Count wrong-room stops when a volunteer follows the revised event listing from reception.**
+
+The fixture records an ordered, complete stop log with stable distinct stop IDs; first entry must be reception and later entries abstract room-stop observations. Count every occurrence whose room reference differs from the current verified target room; a different later stop at the same wrong room still counts. Reception excluded. The final stop must match exact target room identity and current door label. Duplicate stop IDs, missing reception, incomplete log, mismatched listing or target invalidates the local result (undefined). A completed walkthrough supports its measure even if the host refuses to confirm closure. The source does not specify a zero threshold: in transfer, one residual stop is preserved and followed up while the calendar name alone can be confirmed. The values 0/1/0 reflect only these fictional traces, not real visitor behaviour or actual facility directions.
+
+From the repository root:
+
+```sh
+python library/packs/role-w038/0.1.0/check_replay.py
+python -m orkestra preview library/packs/role-w038/0.1.0/composition.json
+python -m orkestra assembly library/packs/role-w038/0.1.0/assembly.json
+```
+
+Review replay.json decision_mapping, initial records, source-specific step evidence, interrupted/retained and final expectations. D01–D04 have concrete date, refs, digest, observed labels and role scope. Check original old/new feed objects, all observations of the full cycle, then matching walkthrough and separate host evidence. The other cases isolate scope refusal and stale booking revision. An unavailable current booking is unknown, not contradiction; explicit superseded evidence is retained privately, not treated as current. No actual maps, directions, venue coordinates, access paths, safety assessment, printer, poster or display. Abstract stop identifiers are synthetic observations only; this checker is a finite worksheet, not an independent workflow, publication, navigation or display engine.
+
+Authorized owner developers may inspect the source exercise with captured `kOA-Workflow-Studio.html`, 100 roles → W038 → Brief / role rehearsal → R1 interruption before D05. Compare native graph, guards and recovery. No native Studio run, executor, integration or proof of owner adoption provided.
+
+## Privacy and handoff
+
+| Scope | Eligible fictional projection | Restricted or excluded |
 |---|---|---|
-| Original | During a scheduled community centre visit, a firefighter finds that the public workshop calendar and the meeting room door use different names. | The centre confirms a consistent room name on the door and calendar. A volunteer finds the workshop from the updated listing. |
-| Alternative context | An event room listing uses a prior name; reconcile the venue signs and announcement. | Evidence reviewed specifically for the alternate organization, not inherited from the original. |
-| Correction/refusal | The lobby display remains stale after the schedule revision; keep the mismatch visible to the responsible organizer. | Hold the affected route, keep independent evidence, require revised source version and scoped recovery before local completion. |
+| Public-candidate ordinary event listing | Fictional label, listing reference/revision, event reference/title, venue label, current room label, candidate status | Private visit note, room ID/number, booking/ref/history, calendar issue, manager/workshop-host agreement, volunteer identity, wrong-room/stop log, source digests, display history and acceptance |
+| Owner-filtered volunteer preview | Same exact event listing candidate, same context/audience and exact revision/digest verified locally | Other organization's record, private booking and internal issues; no actual navigation or access |
+| Private operational/calendar review | Scoped visit, booking, assigned calendar issue and agreed date, display comparison, stop log, host confirmation; only material role evidence | Unrelated visitor details or premises information; no emergency or safety report |
 
-`replay.json` contains explicit fictional per-step evidence tokens and scope/version checks, interruption, retained/checkpoint-blocking expectations and final expected state. The alternative context replaces the subject but uses the same source graph as a pattern analogy, not a new verified workflow. The correction case uses explicit missing or withdrawn evidence; the original source exception is not silently discarded.
+Everything is fictional. Candidate publication and access remain false. A matching role, source label, translated name, context or digest does not confer authorization. Current real event data, authority, directory, actual publication and reader receipts are unavailable. No safety or emergency claims can be inferred from an ordinary calendar issue.
 
-To inspect native-source examples, authorized developers may open the supplied kOA-Workflow source's standalone Workflow Studio, select 100 roles, then W038, Brief and Rehearse the interruption. That native exercise is not executed here, and this pack offers no adapter. To check this pack locally: `python library/packs/role-w038/0.1.0/check_replay.py`, then `python -m orkestra preview library/packs/role-w038/0.1.0/composition.json` and `python -m orkestra assembly library/packs/role-w038/0.1.0/assembly.json`.
+## Binding plan and reuse
 
-## Model and recipe matrix
-| Model | Recipe | World keys | Boundary |
-|---|---|---|---|
-| capability | focused | lab (default) | Multi-actor local work context |
-| capability | review-context | lab (default), review | Independent contexts using the same reusable model; candidate reference to authorized publication receipt only. |
+`composition.json` previews focused pinned to exact pack bytes. `assembly.json` reuses the pack in two independent Birch Community Centre and Cedar Library scopes with two recipes and exact pack/overlay/ecosystem digests. Distinct world keys, both owner handoff states blocked; no permission, cross-scope access or native effect.
 
-All recipes carry organization, territory and language parameters. The second assembly fixture reuses the model in an independent fictional organization. No cross-Universe read, permission inheritance, native import or actual publication is proposed. A useful future combination is a reviewed role pack for an exact collaborating workflow (where reference matches); such reuse remains proposed.
+Workflow and Kontexte retain source definitions. Orgo retains actual work, assignment and case lifecycle; Konfid owner's app-local policy controls access and effects. Konnaxion's civic context is a candidate design reference for the owner-reviewed event surface, not finalized civic action or an assumed publication interface; venue owner retains actual listing authority. Kor projects only authorized owner surfaces, not independent navigation or shared inboxes. KeyFlow optional reference is local form preview only. Kristal Integration Pack optional private derived-read proposal requires exact graph, registry, reader and owner contract; no actual booking directory or authority was supplied. DaaT, IK, Worlds activation, native workflow and actual venue/publication effects are not invoked.
 
-## Privacy and scope
-Source-specific boundary: **The visit concerns event directions only. Record the name mismatch as a calendar issue in the fictional centre’s files.** The only data projected by the local checker is a fictional case reference and review state; all domain details remain private fixture evidence. The named allowed projection is a demonstration, not real authority to publish. Real editions must map permitted fields to owner policy and review before a publication receipt; no source permission is inferred from roles or translated labels.
-
-## Owner references and reuse
-Kontexte frame `salle-a-configurer` is an existing frame ID in the catalogue's pinned index. Candidate analogy only, not a mission created or adopted by the owner.
-Selected bindings: koa-workflow.role-rehearsal; kontexte.mission-frames; orgo.operational-work. The domain handoff is required for owner-native use but remains unresolved; references never imply grants. Source evidence dates are capture dates, not live status. Omitted alternatives: Konfid (konfid.policy-binding): no direct dependency required for local rehearsal; owner contract unresolved.; KeyFlow (keyflow.parameter-forms): no direct dependency required for local rehearsal; owner contract unresolved..
-
-See REVIEW.md for exact source pins, tests, and qualification gaps.
+Future composition candidates: R034 meeting-room accessibility documentation (not approval), R035 discrepancy reconciliation, R036 counter status, W085 event coordination and relevant institutional environments. References only; no sibling dependency, native edge or automatic data access. See REVIEW.md for exact source pins, tests and qualification gaps.

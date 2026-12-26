@@ -1,13 +1,13 @@
-# E016 — Candidate review
+# E016 — review candidate
+Checkpoint pack SHA-256: 2ed367ec46387041e9a91bc475bca2c18a5fbb662df6f80c164e0cf910481ff5
+Revised pack SHA-256: 91b82d6a5122ae4d7e4a90ff6355fe25381e694232398396411c6b334eb39dbb
+Checkpoint bindings SHA-256: ee47ce5dd1bab7410b9cae3e93f5b6461f43bc5fd390d8ccf8e2c75bf2e380d1
+Revised bindings SHA-256: 1cb0aa6a01a37a4ea7ba4a0fc103804536f93d735eea28b9174d616089f5b93b
 
-- Pack SHA-256: 2ed367ec46387041e9a91bc475bca2c18a5fbb662df6f80c164e0cf910481ff5
-- Binding SHA-256: ee47ce5dd1bab7410b9cae3e93f5b6461f43bc5fd390d8ccf8e2c75bf2e380d1
-- Model/scenario count: 4; dossier count: 5; recipes: 2; capability bindings: 13.
-- Source evidence: verified both frozen index pins, referenced workflow/World/pattern archive member hashes and listed catalogue owner archive/member hashes against the supplied SmartDump.
-- Scope/privacy: fictional items only; each model scoped record and multi-role decision DAG; no role-to-grant inference. Proposed cross-context receipts contain no private payload.
-- Rights/freshness: no reuse license or public validity inferred; no current-source verification. Native owner contracts and permissions unresolved, including role/frame mapping.
-- Executed checks: baseline schema and semantic pack check, exact binding pin validation, baseline composition preview, baseline two-scope assembly, required and optional unresolved paths, repeated assembly with reversed context ordering identical, no native effect/approval. Hashes and checks in validation.json.
-- Test environment: isolated E001–E040 stage with frozen planner/schemas/indexes. The original supplied baseline was also tested in an independent clean extraction: 42/42 Python unittest checks and 5/5 Node launchpad checks passed, without any contributed packs. Global combined tests are maintainer integration responsibility.
-- Limitations: rehearsal specifies design-time fixture cases, not executed role decisions, receipts, source refresh, withdrawals or actual authorization. Native owner behavior not tested. Actual mandates, source research, role/pattern applicability and frame reuse require human domain/owner review.
-- Gate: candidate local implementation and validation; not owner qualification or operational deployment.
+Audit: retained four functional boundaries and two recipes; replaced repetitive review steps with 22 model-specific steps and four distinct interruption/recovery paths, replaced generic dossiers with four fictional and four public-source candidates, corrected journalist authority and navigation/custody boundaries, added five capability bindings. The exact source references and model IDs remain candidate references, not native mandates. Source bytes: all 401 upstream references and 55 owner snapshots (62 evidence files) verified. Seven role files separately matched by hash; candidate role and pattern mappings are analogies only. Native frame and role IDs have not been adopted; Kontexte's pedagogical frames are not a government mission bank.
 
+Four authoritative documents reviewed via official public URLs. See README for observed dates and rights. No source text reproduced, no rights inferred, no day invented for partially dated sources; actual effective date is not applicable or unverified. Public records remain reference-only and historical; owner review of currency, scope, applicability and rights required before adoption.
+
+Evidence: baseline validation 143 packs and overlays, 42/42 common Python tests, 5/5 Node tests, 19/19 fictional local rule checks (external harness, not replay in any native workflow), exact preview four worlds, two independent assembly contexts with required and optional unresolved handoffs and reversed-order deterministic result. All 1769 unrelated checkpoint files unchanged byte for byte. Test logs and assembly outputs included. No native approval, grant, activation, production execution or publication.
+
+Gaps: no real institution, public office, ministry mandate, live data, owner-approved publication resolver or acceptance receipt. Required Orgo and Médiathèque handoffs block full planning; lean Orgo handoff also blocked. Optional owner references do not prevent independent reference planning. Role, mission-frame and native WorldRelease reuse remains a domain/owner review item; this pack does not implement a source or publication API, workflow engine or permission store. I002/I004 and maintainers must review version conflict and source applicability; changed candidate bytes are not an admitted revision.

@@ -1,0 +1,2044 @@
+{
+  "classification": "fictional_simulation",
+  "case_id": "C-013",
+  "primary_departments": [
+    "fixture-resident-services",
+    "fixture-infrastructure",
+    "fixture-administration (decision and independent publisher acceptance)"
+  ],
+  "reference_chain": [
+    {
+      "id": "I-013",
+      "version": 1,
+      "owner": "fixture-resident-services",
+      "scope": "section-A",
+      "accepted": true
+    },
+    {
+      "id": "E-013",
+      "version": 1,
+      "owner": "fixture-infrastructure",
+      "scope": "section-A",
+      "accepted": true
+    },
+    {
+      "id": "D-013",
+      "version": 1,
+      "owner": "fixture-administration-decision",
+      "scope": "section-A",
+      "accepted": true
+    },
+    {
+      "id": "N-013",
+      "version": 1,
+      "owner": "fixture-administration-publisher",
+      "scope": "section-A",
+      "accepted": true
+    }
+  ],
+  "correction_chain": [
+    {
+      "id": "E-013",
+      "version": 2,
+      "owner": "fixture-infrastructure",
+      "scope": "section-A-west",
+      "accepted": true
+    },
+    {
+      "id": "D-013",
+      "version": 2,
+      "owner": "fixture-administration-decision",
+      "scope": "section-A-west",
+      "accepted": true
+    },
+    {
+      "id": "N-013",
+      "version": 2,
+      "owner": "fixture-administration-publisher",
+      "scope": "section-A-west",
+      "accepted": true
+    }
+  ],
+  "rule_order": [
+    "Deny wrong context or unauthorized/revoked access without metadata",
+    "Reject wrong scope or restricted payload",
+    "Require exact intake and downstream acceptance; separately verify accepted evidence and recipient",
+    "Require separately accepted decision and publisher receipt; navigation cannot publish",
+    "When evidence narrows, invalidate former notice and require reviewed evidence, decision, notice and recipient successor; never widen scope",
+    "Require exact current notice version and independent follow-up acknowledgment; unaffected source remains unchanged"
+  ],
+  "cases": [
+    {
+      "id": "complete-three-department-dossier",
+      "input": {
+        "context": "municipal-demo-a",
+        "request_scope": "section-A",
+        "permission": "fixture_allow",
+        "revoked": false,
+        "private_payload": false,
+        "intake": {
+          "id": "I-013",
+          "version": 1,
+          "owner": "fixture-resident-services",
+          "scope": "section-A",
+          "accepted": true
+        },
+        "intake_recipient_accepts": true,
+        "evidence": {
+          "id": "E-013",
+          "version": 1,
+          "owner": "fixture-infrastructure",
+          "scope": "section-A",
+          "accepted": true
+        },
+        "evidence_recipient_accepts": true,
+        "decision": {
+          "id": "D-013",
+          "version": 1,
+          "owner": "fixture-administration-decision",
+          "scope": "section-A",
+          "accepted": true
+        },
+        "publisher_recipient_accepts": true,
+        "notice": {
+          "id": "N-013",
+          "version": 1,
+          "owner": "fixture-administration-publisher",
+          "scope": "section-A",
+          "accepted": true
+        },
+        "follow_up_accepts": true,
+        "corrected": false,
+        "correction_evidence": null,
+        "correction_decision": null,
+        "correction_notice": null,
+        "correction_recipient_accepts": false,
+        "requested_notice_version": 1
+      },
+      "expected": {
+        "stage": "follow-up-acknowledged",
+        "visible_notice_refs": [
+          "N-013/1:section-A"
+        ],
+        "follow_up": "acknowledged_fixture",
+        "owner_local_history": [],
+        "hold_reason": null,
+        "unrelated_reference_unchanged": true,
+        "native_effect": false,
+        "authorization_granted": false
+      },
+      "observed": {
+        "stage": "follow-up-acknowledged",
+        "visible_notice_refs": [
+          "N-013/1:section-A"
+        ],
+        "follow_up": "acknowledged_fixture",
+        "owner_local_history": [],
+        "hold_reason": null,
+        "unrelated_reference_unchanged": true,
+        "native_effect": false,
+        "authorization_granted": false
+      }
+    },
+    {
+      "id": "wrong-context",
+      "input": {
+        "context": "municipal-demo-b",
+        "request_scope": "section-A",
+        "permission": "fixture_allow",
+        "revoked": false,
+        "private_payload": false,
+        "intake": {
+          "id": "I-013",
+          "version": 1,
+          "owner": "fixture-resident-services",
+          "scope": "section-A",
+          "accepted": true
+        },
+        "intake_recipient_accepts": true,
+        "evidence": {
+          "id": "E-013",
+          "version": 1,
+          "owner": "fixture-infrastructure",
+          "scope": "section-A",
+          "accepted": true
+        },
+        "evidence_recipient_accepts": true,
+        "decision": {
+          "id": "D-013",
+          "version": 1,
+          "owner": "fixture-administration-decision",
+          "scope": "section-A",
+          "accepted": true
+        },
+        "publisher_recipient_accepts": true,
+        "notice": {
+          "id": "N-013",
+          "version": 1,
+          "owner": "fixture-administration-publisher",
+          "scope": "section-A",
+          "accepted": true
+        },
+        "follow_up_accepts": true,
+        "corrected": false,
+        "correction_evidence": null,
+        "correction_decision": null,
+        "correction_notice": null,
+        "correction_recipient_accepts": false,
+        "requested_notice_version": 1
+      },
+      "expected": {
+        "stage": "unavailable",
+        "visible_notice_refs": [],
+        "follow_up": null,
+        "owner_local_history": [],
+        "hold_reason": null,
+        "unrelated_reference_unchanged": true,
+        "native_effect": false,
+        "authorization_granted": false
+      },
+      "observed": {
+        "stage": "unavailable",
+        "visible_notice_refs": [],
+        "follow_up": null,
+        "owner_local_history": [],
+        "hold_reason": null,
+        "unrelated_reference_unchanged": true,
+        "native_effect": false,
+        "authorization_granted": false
+      }
+    },
+    {
+      "id": "denied",
+      "input": {
+        "context": "municipal-demo-a",
+        "request_scope": "section-A",
+        "permission": "fixture_deny",
+        "revoked": false,
+        "private_payload": false,
+        "intake": {
+          "id": "I-013",
+          "version": 1,
+          "owner": "fixture-resident-services",
+          "scope": "section-A",
+          "accepted": true
+        },
+        "intake_recipient_accepts": true,
+        "evidence": {
+          "id": "E-013",
+          "version": 1,
+          "owner": "fixture-infrastructure",
+          "scope": "section-A",
+          "accepted": true
+        },
+        "evidence_recipient_accepts": true,
+        "decision": {
+          "id": "D-013",
+          "version": 1,
+          "owner": "fixture-administration-decision",
+          "scope": "section-A",
+          "accepted": true
+        },
+        "publisher_recipient_accepts": true,
+        "notice": {
+          "id": "N-013",
+          "version": 1,
+          "owner": "fixture-administration-publisher",
+          "scope": "section-A",
+          "accepted": true
+        },
+        "follow_up_accepts": true,
+        "corrected": false,
+        "correction_evidence": null,
+        "correction_decision": null,
+        "correction_notice": null,
+        "correction_recipient_accepts": false,
+        "requested_notice_version": 1
+      },
+      "expected": {
+        "stage": "unavailable",
+        "visible_notice_refs": [],
+        "follow_up": null,
+        "owner_local_history": [],
+        "hold_reason": null,
+        "unrelated_reference_unchanged": true,
+        "native_effect": false,
+        "authorization_granted": false
+      },
+      "observed": {
+        "stage": "unavailable",
+        "visible_notice_refs": [],
+        "follow_up": null,
+        "owner_local_history": [],
+        "hold_reason": null,
+        "unrelated_reference_unchanged": true,
+        "native_effect": false,
+        "authorization_granted": false
+      }
+    },
+    {
+      "id": "unknown-permission",
+      "input": {
+        "context": "municipal-demo-a",
+        "request_scope": "section-A",
+        "permission": "unknown",
+        "revoked": false,
+        "private_payload": false,
+        "intake": {
+          "id": "I-013",
+          "version": 1,
+          "owner": "fixture-resident-services",
+          "scope": "section-A",
+          "accepted": true
+        },
+        "intake_recipient_accepts": true,
+        "evidence": {
+          "id": "E-013",
+          "version": 1,
+          "owner": "fixture-infrastructure",
+          "scope": "section-A",
+          "accepted": true
+        },
+        "evidence_recipient_accepts": true,
+        "decision": {
+          "id": "D-013",
+          "version": 1,
+          "owner": "fixture-administration-decision",
+          "scope": "section-A",
+          "accepted": true
+        },
+        "publisher_recipient_accepts": true,
+        "notice": {
+          "id": "N-013",
+          "version": 1,
+          "owner": "fixture-administration-publisher",
+          "scope": "section-A",
+          "accepted": true
+        },
+        "follow_up_accepts": true,
+        "corrected": false,
+        "correction_evidence": null,
+        "correction_decision": null,
+        "correction_notice": null,
+        "correction_recipient_accepts": false,
+        "requested_notice_version": 1
+      },
+      "expected": {
+        "stage": "unavailable",
+        "visible_notice_refs": [],
+        "follow_up": null,
+        "owner_local_history": [],
+        "hold_reason": null,
+        "unrelated_reference_unchanged": true,
+        "native_effect": false,
+        "authorization_granted": false
+      },
+      "observed": {
+        "stage": "unavailable",
+        "visible_notice_refs": [],
+        "follow_up": null,
+        "owner_local_history": [],
+        "hold_reason": null,
+        "unrelated_reference_unchanged": true,
+        "native_effect": false,
+        "authorization_granted": false
+      }
+    },
+    {
+      "id": "revoked",
+      "input": {
+        "context": "municipal-demo-a",
+        "request_scope": "section-A",
+        "permission": "fixture_allow",
+        "revoked": true,
+        "private_payload": false,
+        "intake": {
+          "id": "I-013",
+          "version": 1,
+          "owner": "fixture-resident-services",
+          "scope": "section-A",
+          "accepted": true
+        },
+        "intake_recipient_accepts": true,
+        "evidence": {
+          "id": "E-013",
+          "version": 1,
+          "owner": "fixture-infrastructure",
+          "scope": "section-A",
+          "accepted": true
+        },
+        "evidence_recipient_accepts": true,
+        "decision": {
+          "id": "D-013",
+          "version": 1,
+          "owner": "fixture-administration-decision",
+          "scope": "section-A",
+          "accepted": true
+        },
+        "publisher_recipient_accepts": true,
+        "notice": {
+          "id": "N-013",
+          "version": 1,
+          "owner": "fixture-administration-publisher",
+          "scope": "section-A",
+          "accepted": true
+        },
+        "follow_up_accepts": true,
+        "corrected": false,
+        "correction_evidence": null,
+        "correction_decision": null,
+        "correction_notice": null,
+        "correction_recipient_accepts": false,
+        "requested_notice_version": 1
+      },
+      "expected": {
+        "stage": "unavailable",
+        "visible_notice_refs": [],
+        "follow_up": null,
+        "owner_local_history": [],
+        "hold_reason": null,
+        "unrelated_reference_unchanged": true,
+        "native_effect": false,
+        "authorization_granted": false
+      },
+      "observed": {
+        "stage": "unavailable",
+        "visible_notice_refs": [],
+        "follow_up": null,
+        "owner_local_history": [],
+        "hold_reason": null,
+        "unrelated_reference_unchanged": true,
+        "native_effect": false,
+        "authorization_granted": false
+      }
+    },
+    {
+      "id": "wrong-section",
+      "input": {
+        "context": "municipal-demo-a",
+        "request_scope": "section-B",
+        "permission": "fixture_allow",
+        "revoked": false,
+        "private_payload": false,
+        "intake": {
+          "id": "I-013",
+          "version": 1,
+          "owner": "fixture-resident-services",
+          "scope": "section-A",
+          "accepted": true
+        },
+        "intake_recipient_accepts": true,
+        "evidence": {
+          "id": "E-013",
+          "version": 1,
+          "owner": "fixture-infrastructure",
+          "scope": "section-A",
+          "accepted": true
+        },
+        "evidence_recipient_accepts": true,
+        "decision": {
+          "id": "D-013",
+          "version": 1,
+          "owner": "fixture-administration-decision",
+          "scope": "section-A",
+          "accepted": true
+        },
+        "publisher_recipient_accepts": true,
+        "notice": {
+          "id": "N-013",
+          "version": 1,
+          "owner": "fixture-administration-publisher",
+          "scope": "section-A",
+          "accepted": true
+        },
+        "follow_up_accepts": true,
+        "corrected": false,
+        "correction_evidence": null,
+        "correction_decision": null,
+        "correction_notice": null,
+        "correction_recipient_accepts": false,
+        "requested_notice_version": 1
+      },
+      "expected": {
+        "stage": "scope-hold",
+        "visible_notice_refs": [],
+        "follow_up": null,
+        "owner_local_history": [],
+        "hold_reason": "scope mismatch",
+        "unrelated_reference_unchanged": true,
+        "native_effect": false,
+        "authorization_granted": false
+      },
+      "observed": {
+        "stage": "scope-hold",
+        "visible_notice_refs": [],
+        "follow_up": null,
+        "owner_local_history": [],
+        "hold_reason": "scope mismatch",
+        "unrelated_reference_unchanged": true,
+        "native_effect": false,
+        "authorization_granted": false
+      }
+    },
+    {
+      "id": "private-payload",
+      "input": {
+        "context": "municipal-demo-a",
+        "request_scope": "section-A",
+        "permission": "fixture_allow",
+        "revoked": false,
+        "private_payload": true,
+        "intake": {
+          "id": "I-013",
+          "version": 1,
+          "owner": "fixture-resident-services",
+          "scope": "section-A",
+          "accepted": true
+        },
+        "intake_recipient_accepts": true,
+        "evidence": {
+          "id": "E-013",
+          "version": 1,
+          "owner": "fixture-infrastructure",
+          "scope": "section-A",
+          "accepted": true
+        },
+        "evidence_recipient_accepts": true,
+        "decision": {
+          "id": "D-013",
+          "version": 1,
+          "owner": "fixture-administration-decision",
+          "scope": "section-A",
+          "accepted": true
+        },
+        "publisher_recipient_accepts": true,
+        "notice": {
+          "id": "N-013",
+          "version": 1,
+          "owner": "fixture-administration-publisher",
+          "scope": "section-A",
+          "accepted": true
+        },
+        "follow_up_accepts": true,
+        "corrected": false,
+        "correction_evidence": null,
+        "correction_decision": null,
+        "correction_notice": null,
+        "correction_recipient_accepts": false,
+        "requested_notice_version": 1
+      },
+      "expected": {
+        "stage": "privacy-hold",
+        "visible_notice_refs": [],
+        "follow_up": null,
+        "owner_local_history": [],
+        "hold_reason": "restricted fields",
+        "unrelated_reference_unchanged": true,
+        "native_effect": false,
+        "authorization_granted": false
+      },
+      "observed": {
+        "stage": "privacy-hold",
+        "visible_notice_refs": [],
+        "follow_up": null,
+        "owner_local_history": [],
+        "hold_reason": "restricted fields",
+        "unrelated_reference_unchanged": true,
+        "native_effect": false,
+        "authorization_granted": false
+      }
+    },
+    {
+      "id": "intake-missing",
+      "input": {
+        "context": "municipal-demo-a",
+        "request_scope": "section-A",
+        "permission": "fixture_allow",
+        "revoked": false,
+        "private_payload": false,
+        "intake": null,
+        "intake_recipient_accepts": true,
+        "evidence": {
+          "id": "E-013",
+          "version": 1,
+          "owner": "fixture-infrastructure",
+          "scope": "section-A",
+          "accepted": true
+        },
+        "evidence_recipient_accepts": true,
+        "decision": {
+          "id": "D-013",
+          "version": 1,
+          "owner": "fixture-administration-decision",
+          "scope": "section-A",
+          "accepted": true
+        },
+        "publisher_recipient_accepts": true,
+        "notice": {
+          "id": "N-013",
+          "version": 1,
+          "owner": "fixture-administration-publisher",
+          "scope": "section-A",
+          "accepted": true
+        },
+        "follow_up_accepts": true,
+        "corrected": false,
+        "correction_evidence": null,
+        "correction_decision": null,
+        "correction_notice": null,
+        "correction_recipient_accepts": false,
+        "requested_notice_version": 1
+      },
+      "expected": {
+        "stage": "intake-hold",
+        "visible_notice_refs": [],
+        "follow_up": null,
+        "owner_local_history": [],
+        "hold_reason": "intake receipt missing or mismatched",
+        "unrelated_reference_unchanged": true,
+        "native_effect": false,
+        "authorization_granted": false
+      },
+      "observed": {
+        "stage": "intake-hold",
+        "visible_notice_refs": [],
+        "follow_up": null,
+        "owner_local_history": [],
+        "hold_reason": "intake receipt missing or mismatched",
+        "unrelated_reference_unchanged": true,
+        "native_effect": false,
+        "authorization_granted": false
+      }
+    },
+    {
+      "id": "intake-recipient-pending",
+      "input": {
+        "context": "municipal-demo-a",
+        "request_scope": "section-A",
+        "permission": "fixture_allow",
+        "revoked": false,
+        "private_payload": false,
+        "intake": {
+          "id": "I-013",
+          "version": 1,
+          "owner": "fixture-resident-services",
+          "scope": "section-A",
+          "accepted": true
+        },
+        "intake_recipient_accepts": false,
+        "evidence": {
+          "id": "E-013",
+          "version": 1,
+          "owner": "fixture-infrastructure",
+          "scope": "section-A",
+          "accepted": true
+        },
+        "evidence_recipient_accepts": true,
+        "decision": {
+          "id": "D-013",
+          "version": 1,
+          "owner": "fixture-administration-decision",
+          "scope": "section-A",
+          "accepted": true
+        },
+        "publisher_recipient_accepts": true,
+        "notice": {
+          "id": "N-013",
+          "version": 1,
+          "owner": "fixture-administration-publisher",
+          "scope": "section-A",
+          "accepted": true
+        },
+        "follow_up_accepts": true,
+        "corrected": false,
+        "correction_evidence": null,
+        "correction_decision": null,
+        "correction_notice": null,
+        "correction_recipient_accepts": false,
+        "requested_notice_version": 1
+      },
+      "expected": {
+        "stage": "intake-hold",
+        "visible_notice_refs": [],
+        "follow_up": null,
+        "owner_local_history": [],
+        "hold_reason": "intake recipient acceptance pending",
+        "unrelated_reference_unchanged": true,
+        "native_effect": false,
+        "authorization_granted": false
+      },
+      "observed": {
+        "stage": "intake-hold",
+        "visible_notice_refs": [],
+        "follow_up": null,
+        "owner_local_history": [],
+        "hold_reason": "intake recipient acceptance pending",
+        "unrelated_reference_unchanged": true,
+        "native_effect": false,
+        "authorization_granted": false
+      }
+    },
+    {
+      "id": "evidence-missing",
+      "input": {
+        "context": "municipal-demo-a",
+        "request_scope": "section-A",
+        "permission": "fixture_allow",
+        "revoked": false,
+        "private_payload": false,
+        "intake": {
+          "id": "I-013",
+          "version": 1,
+          "owner": "fixture-resident-services",
+          "scope": "section-A",
+          "accepted": true
+        },
+        "intake_recipient_accepts": true,
+        "evidence": null,
+        "evidence_recipient_accepts": true,
+        "decision": {
+          "id": "D-013",
+          "version": 1,
+          "owner": "fixture-administration-decision",
+          "scope": "section-A",
+          "accepted": true
+        },
+        "publisher_recipient_accepts": true,
+        "notice": {
+          "id": "N-013",
+          "version": 1,
+          "owner": "fixture-administration-publisher",
+          "scope": "section-A",
+          "accepted": true
+        },
+        "follow_up_accepts": true,
+        "corrected": false,
+        "correction_evidence": null,
+        "correction_decision": null,
+        "correction_notice": null,
+        "correction_recipient_accepts": false,
+        "requested_notice_version": 1
+      },
+      "expected": {
+        "stage": "evidence-hold",
+        "visible_notice_refs": [],
+        "follow_up": null,
+        "owner_local_history": [],
+        "hold_reason": "evidence receipt missing or mismatched",
+        "unrelated_reference_unchanged": true,
+        "native_effect": false,
+        "authorization_granted": false
+      },
+      "observed": {
+        "stage": "evidence-hold",
+        "visible_notice_refs": [],
+        "follow_up": null,
+        "owner_local_history": [],
+        "hold_reason": "evidence receipt missing or mismatched",
+        "unrelated_reference_unchanged": true,
+        "native_effect": false,
+        "authorization_granted": false
+      }
+    },
+    {
+      "id": "evidence-wrong-scope",
+      "input": {
+        "context": "municipal-demo-a",
+        "request_scope": "section-A",
+        "permission": "fixture_allow",
+        "revoked": false,
+        "private_payload": false,
+        "intake": {
+          "id": "I-013",
+          "version": 1,
+          "owner": "fixture-resident-services",
+          "scope": "section-A",
+          "accepted": true
+        },
+        "intake_recipient_accepts": true,
+        "evidence": {
+          "id": "E-013",
+          "version": 1,
+          "owner": "fixture-infrastructure",
+          "scope": "section-B",
+          "accepted": true
+        },
+        "evidence_recipient_accepts": true,
+        "decision": {
+          "id": "D-013",
+          "version": 1,
+          "owner": "fixture-administration-decision",
+          "scope": "section-A",
+          "accepted": true
+        },
+        "publisher_recipient_accepts": true,
+        "notice": {
+          "id": "N-013",
+          "version": 1,
+          "owner": "fixture-administration-publisher",
+          "scope": "section-A",
+          "accepted": true
+        },
+        "follow_up_accepts": true,
+        "corrected": false,
+        "correction_evidence": null,
+        "correction_decision": null,
+        "correction_notice": null,
+        "correction_recipient_accepts": false,
+        "requested_notice_version": 1
+      },
+      "expected": {
+        "stage": "evidence-hold",
+        "visible_notice_refs": [],
+        "follow_up": null,
+        "owner_local_history": [],
+        "hold_reason": "evidence receipt missing or mismatched",
+        "unrelated_reference_unchanged": true,
+        "native_effect": false,
+        "authorization_granted": false
+      },
+      "observed": {
+        "stage": "evidence-hold",
+        "visible_notice_refs": [],
+        "follow_up": null,
+        "owner_local_history": [],
+        "hold_reason": "evidence receipt missing or mismatched",
+        "unrelated_reference_unchanged": true,
+        "native_effect": false,
+        "authorization_granted": false
+      }
+    },
+    {
+      "id": "evidence-wrong-version",
+      "input": {
+        "context": "municipal-demo-a",
+        "request_scope": "section-A",
+        "permission": "fixture_allow",
+        "revoked": false,
+        "private_payload": false,
+        "intake": {
+          "id": "I-013",
+          "version": 1,
+          "owner": "fixture-resident-services",
+          "scope": "section-A",
+          "accepted": true
+        },
+        "intake_recipient_accepts": true,
+        "evidence": {
+          "id": "E-013",
+          "version": 0,
+          "owner": "fixture-infrastructure",
+          "scope": "section-A",
+          "accepted": true
+        },
+        "evidence_recipient_accepts": true,
+        "decision": {
+          "id": "D-013",
+          "version": 1,
+          "owner": "fixture-administration-decision",
+          "scope": "section-A",
+          "accepted": true
+        },
+        "publisher_recipient_accepts": true,
+        "notice": {
+          "id": "N-013",
+          "version": 1,
+          "owner": "fixture-administration-publisher",
+          "scope": "section-A",
+          "accepted": true
+        },
+        "follow_up_accepts": true,
+        "corrected": false,
+        "correction_evidence": null,
+        "correction_decision": null,
+        "correction_notice": null,
+        "correction_recipient_accepts": false,
+        "requested_notice_version": 1
+      },
+      "expected": {
+        "stage": "evidence-hold",
+        "visible_notice_refs": [],
+        "follow_up": null,
+        "owner_local_history": [],
+        "hold_reason": "evidence receipt missing or mismatched",
+        "unrelated_reference_unchanged": true,
+        "native_effect": false,
+        "authorization_granted": false
+      },
+      "observed": {
+        "stage": "evidence-hold",
+        "visible_notice_refs": [],
+        "follow_up": null,
+        "owner_local_history": [],
+        "hold_reason": "evidence receipt missing or mismatched",
+        "unrelated_reference_unchanged": true,
+        "native_effect": false,
+        "authorization_granted": false
+      }
+    },
+    {
+      "id": "evidence-recipient-pending",
+      "input": {
+        "context": "municipal-demo-a",
+        "request_scope": "section-A",
+        "permission": "fixture_allow",
+        "revoked": false,
+        "private_payload": false,
+        "intake": {
+          "id": "I-013",
+          "version": 1,
+          "owner": "fixture-resident-services",
+          "scope": "section-A",
+          "accepted": true
+        },
+        "intake_recipient_accepts": true,
+        "evidence": {
+          "id": "E-013",
+          "version": 1,
+          "owner": "fixture-infrastructure",
+          "scope": "section-A",
+          "accepted": true
+        },
+        "evidence_recipient_accepts": false,
+        "decision": {
+          "id": "D-013",
+          "version": 1,
+          "owner": "fixture-administration-decision",
+          "scope": "section-A",
+          "accepted": true
+        },
+        "publisher_recipient_accepts": true,
+        "notice": {
+          "id": "N-013",
+          "version": 1,
+          "owner": "fixture-administration-publisher",
+          "scope": "section-A",
+          "accepted": true
+        },
+        "follow_up_accepts": true,
+        "corrected": false,
+        "correction_evidence": null,
+        "correction_decision": null,
+        "correction_notice": null,
+        "correction_recipient_accepts": false,
+        "requested_notice_version": 1
+      },
+      "expected": {
+        "stage": "evidence-hold",
+        "visible_notice_refs": [],
+        "follow_up": null,
+        "owner_local_history": [],
+        "hold_reason": "evidence recipient acceptance pending",
+        "unrelated_reference_unchanged": true,
+        "native_effect": false,
+        "authorization_granted": false
+      },
+      "observed": {
+        "stage": "evidence-hold",
+        "visible_notice_refs": [],
+        "follow_up": null,
+        "owner_local_history": [],
+        "hold_reason": "evidence recipient acceptance pending",
+        "unrelated_reference_unchanged": true,
+        "native_effect": false,
+        "authorization_granted": false
+      }
+    },
+    {
+      "id": "decision-missing",
+      "input": {
+        "context": "municipal-demo-a",
+        "request_scope": "section-A",
+        "permission": "fixture_allow",
+        "revoked": false,
+        "private_payload": false,
+        "intake": {
+          "id": "I-013",
+          "version": 1,
+          "owner": "fixture-resident-services",
+          "scope": "section-A",
+          "accepted": true
+        },
+        "intake_recipient_accepts": true,
+        "evidence": {
+          "id": "E-013",
+          "version": 1,
+          "owner": "fixture-infrastructure",
+          "scope": "section-A",
+          "accepted": true
+        },
+        "evidence_recipient_accepts": true,
+        "decision": null,
+        "publisher_recipient_accepts": true,
+        "notice": {
+          "id": "N-013",
+          "version": 1,
+          "owner": "fixture-administration-publisher",
+          "scope": "section-A",
+          "accepted": true
+        },
+        "follow_up_accepts": true,
+        "corrected": false,
+        "correction_evidence": null,
+        "correction_decision": null,
+        "correction_notice": null,
+        "correction_recipient_accepts": false,
+        "requested_notice_version": 1
+      },
+      "expected": {
+        "stage": "decision-hold",
+        "visible_notice_refs": [],
+        "follow_up": null,
+        "owner_local_history": [],
+        "hold_reason": "decision receipt missing or mismatched",
+        "unrelated_reference_unchanged": true,
+        "native_effect": false,
+        "authorization_granted": false
+      },
+      "observed": {
+        "stage": "decision-hold",
+        "visible_notice_refs": [],
+        "follow_up": null,
+        "owner_local_history": [],
+        "hold_reason": "decision receipt missing or mismatched",
+        "unrelated_reference_unchanged": true,
+        "native_effect": false,
+        "authorization_granted": false
+      }
+    },
+    {
+      "id": "wrong-decision-owner",
+      "input": {
+        "context": "municipal-demo-a",
+        "request_scope": "section-A",
+        "permission": "fixture_allow",
+        "revoked": false,
+        "private_payload": false,
+        "intake": {
+          "id": "I-013",
+          "version": 1,
+          "owner": "fixture-resident-services",
+          "scope": "section-A",
+          "accepted": true
+        },
+        "intake_recipient_accepts": true,
+        "evidence": {
+          "id": "E-013",
+          "version": 1,
+          "owner": "fixture-infrastructure",
+          "scope": "section-A",
+          "accepted": true
+        },
+        "evidence_recipient_accepts": true,
+        "decision": {
+          "id": "D-013",
+          "version": 1,
+          "owner": "fixture-infrastructure",
+          "scope": "section-A",
+          "accepted": true
+        },
+        "publisher_recipient_accepts": true,
+        "notice": {
+          "id": "N-013",
+          "version": 1,
+          "owner": "fixture-administration-publisher",
+          "scope": "section-A",
+          "accepted": true
+        },
+        "follow_up_accepts": true,
+        "corrected": false,
+        "correction_evidence": null,
+        "correction_decision": null,
+        "correction_notice": null,
+        "correction_recipient_accepts": false,
+        "requested_notice_version": 1
+      },
+      "expected": {
+        "stage": "decision-hold",
+        "visible_notice_refs": [],
+        "follow_up": null,
+        "owner_local_history": [],
+        "hold_reason": "decision receipt missing or mismatched",
+        "unrelated_reference_unchanged": true,
+        "native_effect": false,
+        "authorization_granted": false
+      },
+      "observed": {
+        "stage": "decision-hold",
+        "visible_notice_refs": [],
+        "follow_up": null,
+        "owner_local_history": [],
+        "hold_reason": "decision receipt missing or mismatched",
+        "unrelated_reference_unchanged": true,
+        "native_effect": false,
+        "authorization_granted": false
+      }
+    },
+    {
+      "id": "publisher-recipient-pending",
+      "input": {
+        "context": "municipal-demo-a",
+        "request_scope": "section-A",
+        "permission": "fixture_allow",
+        "revoked": false,
+        "private_payload": false,
+        "intake": {
+          "id": "I-013",
+          "version": 1,
+          "owner": "fixture-resident-services",
+          "scope": "section-A",
+          "accepted": true
+        },
+        "intake_recipient_accepts": true,
+        "evidence": {
+          "id": "E-013",
+          "version": 1,
+          "owner": "fixture-infrastructure",
+          "scope": "section-A",
+          "accepted": true
+        },
+        "evidence_recipient_accepts": true,
+        "decision": {
+          "id": "D-013",
+          "version": 1,
+          "owner": "fixture-administration-decision",
+          "scope": "section-A",
+          "accepted": true
+        },
+        "publisher_recipient_accepts": false,
+        "notice": {
+          "id": "N-013",
+          "version": 1,
+          "owner": "fixture-administration-publisher",
+          "scope": "section-A",
+          "accepted": true
+        },
+        "follow_up_accepts": true,
+        "corrected": false,
+        "correction_evidence": null,
+        "correction_decision": null,
+        "correction_notice": null,
+        "correction_recipient_accepts": false,
+        "requested_notice_version": 1
+      },
+      "expected": {
+        "stage": "publication-hold",
+        "visible_notice_refs": [],
+        "follow_up": null,
+        "owner_local_history": [],
+        "hold_reason": "publisher recipient acceptance pending",
+        "unrelated_reference_unchanged": true,
+        "native_effect": false,
+        "authorization_granted": false
+      },
+      "observed": {
+        "stage": "publication-hold",
+        "visible_notice_refs": [],
+        "follow_up": null,
+        "owner_local_history": [],
+        "hold_reason": "publisher recipient acceptance pending",
+        "unrelated_reference_unchanged": true,
+        "native_effect": false,
+        "authorization_granted": false
+      }
+    },
+    {
+      "id": "navigator-not-publisher",
+      "input": {
+        "context": "municipal-demo-a",
+        "request_scope": "section-A",
+        "permission": "fixture_allow",
+        "revoked": false,
+        "private_payload": false,
+        "intake": {
+          "id": "I-013",
+          "version": 1,
+          "owner": "fixture-resident-services",
+          "scope": "section-A",
+          "accepted": true
+        },
+        "intake_recipient_accepts": true,
+        "evidence": {
+          "id": "E-013",
+          "version": 1,
+          "owner": "fixture-infrastructure",
+          "scope": "section-A",
+          "accepted": true
+        },
+        "evidence_recipient_accepts": true,
+        "decision": {
+          "id": "D-013",
+          "version": 1,
+          "owner": "fixture-administration-decision",
+          "scope": "section-A",
+          "accepted": true
+        },
+        "publisher_recipient_accepts": true,
+        "notice": {
+          "id": "N-013",
+          "version": 1,
+          "owner": "fixture-navigation-host",
+          "scope": "section-A",
+          "accepted": true
+        },
+        "follow_up_accepts": true,
+        "corrected": false,
+        "correction_evidence": null,
+        "correction_decision": null,
+        "correction_notice": null,
+        "correction_recipient_accepts": false,
+        "requested_notice_version": 1
+      },
+      "expected": {
+        "stage": "publication-hold",
+        "visible_notice_refs": [],
+        "follow_up": null,
+        "owner_local_history": [],
+        "hold_reason": "publisher receipt missing or mismatched",
+        "unrelated_reference_unchanged": true,
+        "native_effect": false,
+        "authorization_granted": false
+      },
+      "observed": {
+        "stage": "publication-hold",
+        "visible_notice_refs": [],
+        "follow_up": null,
+        "owner_local_history": [],
+        "hold_reason": "publisher receipt missing or mismatched",
+        "unrelated_reference_unchanged": true,
+        "native_effect": false,
+        "authorization_granted": false
+      }
+    },
+    {
+      "id": "private-notice-unaccepted",
+      "input": {
+        "context": "municipal-demo-a",
+        "request_scope": "section-A",
+        "permission": "fixture_allow",
+        "revoked": false,
+        "private_payload": false,
+        "intake": {
+          "id": "I-013",
+          "version": 1,
+          "owner": "fixture-resident-services",
+          "scope": "section-A",
+          "accepted": true
+        },
+        "intake_recipient_accepts": true,
+        "evidence": {
+          "id": "E-013",
+          "version": 1,
+          "owner": "fixture-infrastructure",
+          "scope": "section-A",
+          "accepted": true
+        },
+        "evidence_recipient_accepts": true,
+        "decision": {
+          "id": "D-013",
+          "version": 1,
+          "owner": "fixture-administration-decision",
+          "scope": "section-A",
+          "accepted": true
+        },
+        "publisher_recipient_accepts": true,
+        "notice": {
+          "id": "N-013",
+          "version": 1,
+          "owner": "fixture-administration-publisher",
+          "scope": "section-A",
+          "accepted": false
+        },
+        "follow_up_accepts": true,
+        "corrected": false,
+        "correction_evidence": null,
+        "correction_decision": null,
+        "correction_notice": null,
+        "correction_recipient_accepts": false,
+        "requested_notice_version": 1
+      },
+      "expected": {
+        "stage": "publication-hold",
+        "visible_notice_refs": [],
+        "follow_up": null,
+        "owner_local_history": [],
+        "hold_reason": "publisher receipt missing or mismatched",
+        "unrelated_reference_unchanged": true,
+        "native_effect": false,
+        "authorization_granted": false
+      },
+      "observed": {
+        "stage": "publication-hold",
+        "visible_notice_refs": [],
+        "follow_up": null,
+        "owner_local_history": [],
+        "hold_reason": "publisher receipt missing or mismatched",
+        "unrelated_reference_unchanged": true,
+        "native_effect": false,
+        "authorization_granted": false
+      }
+    },
+    {
+      "id": "follow-up-pending",
+      "input": {
+        "context": "municipal-demo-a",
+        "request_scope": "section-A",
+        "permission": "fixture_allow",
+        "revoked": false,
+        "private_payload": false,
+        "intake": {
+          "id": "I-013",
+          "version": 1,
+          "owner": "fixture-resident-services",
+          "scope": "section-A",
+          "accepted": true
+        },
+        "intake_recipient_accepts": true,
+        "evidence": {
+          "id": "E-013",
+          "version": 1,
+          "owner": "fixture-infrastructure",
+          "scope": "section-A",
+          "accepted": true
+        },
+        "evidence_recipient_accepts": true,
+        "decision": {
+          "id": "D-013",
+          "version": 1,
+          "owner": "fixture-administration-decision",
+          "scope": "section-A",
+          "accepted": true
+        },
+        "publisher_recipient_accepts": true,
+        "notice": {
+          "id": "N-013",
+          "version": 1,
+          "owner": "fixture-administration-publisher",
+          "scope": "section-A",
+          "accepted": true
+        },
+        "follow_up_accepts": false,
+        "corrected": false,
+        "correction_evidence": null,
+        "correction_decision": null,
+        "correction_notice": null,
+        "correction_recipient_accepts": false,
+        "requested_notice_version": 1
+      },
+      "expected": {
+        "stage": "notice-candidate",
+        "visible_notice_refs": [
+          "N-013/1:section-A"
+        ],
+        "follow_up": "pending_fixture",
+        "owner_local_history": [],
+        "hold_reason": null,
+        "unrelated_reference_unchanged": true,
+        "native_effect": false,
+        "authorization_granted": false
+      },
+      "observed": {
+        "stage": "notice-candidate",
+        "visible_notice_refs": [
+          "N-013/1:section-A"
+        ],
+        "follow_up": "pending_fixture",
+        "owner_local_history": [],
+        "hold_reason": null,
+        "unrelated_reference_unchanged": true,
+        "native_effect": false,
+        "authorization_granted": false
+      }
+    },
+    {
+      "id": "corrected-without-successor",
+      "input": {
+        "context": "municipal-demo-a",
+        "request_scope": "section-A",
+        "permission": "fixture_allow",
+        "revoked": false,
+        "private_payload": false,
+        "intake": {
+          "id": "I-013",
+          "version": 1,
+          "owner": "fixture-resident-services",
+          "scope": "section-A",
+          "accepted": true
+        },
+        "intake_recipient_accepts": true,
+        "evidence": {
+          "id": "E-013",
+          "version": 1,
+          "owner": "fixture-infrastructure",
+          "scope": "section-A",
+          "accepted": true
+        },
+        "evidence_recipient_accepts": true,
+        "decision": {
+          "id": "D-013",
+          "version": 1,
+          "owner": "fixture-administration-decision",
+          "scope": "section-A",
+          "accepted": true
+        },
+        "publisher_recipient_accepts": true,
+        "notice": {
+          "id": "N-013",
+          "version": 1,
+          "owner": "fixture-administration-publisher",
+          "scope": "section-A",
+          "accepted": true
+        },
+        "follow_up_accepts": true,
+        "corrected": true,
+        "correction_evidence": null,
+        "correction_decision": null,
+        "correction_notice": null,
+        "correction_recipient_accepts": false,
+        "requested_notice_version": 2
+      },
+      "expected": {
+        "stage": "correction-hold",
+        "visible_notice_refs": [],
+        "follow_up": null,
+        "owner_local_history": [
+          "N-013/1"
+        ],
+        "hold_reason": "successor evidence missing or mismatched",
+        "unrelated_reference_unchanged": true,
+        "native_effect": false,
+        "authorization_granted": false
+      },
+      "observed": {
+        "stage": "correction-hold",
+        "visible_notice_refs": [],
+        "follow_up": null,
+        "owner_local_history": [
+          "N-013/1"
+        ],
+        "hold_reason": "successor evidence missing or mismatched",
+        "unrelated_reference_unchanged": true,
+        "native_effect": false,
+        "authorization_granted": false
+      }
+    },
+    {
+      "id": "corrected-without-decision",
+      "input": {
+        "context": "municipal-demo-a",
+        "request_scope": "section-A",
+        "permission": "fixture_allow",
+        "revoked": false,
+        "private_payload": false,
+        "intake": {
+          "id": "I-013",
+          "version": 1,
+          "owner": "fixture-resident-services",
+          "scope": "section-A",
+          "accepted": true
+        },
+        "intake_recipient_accepts": true,
+        "evidence": {
+          "id": "E-013",
+          "version": 1,
+          "owner": "fixture-infrastructure",
+          "scope": "section-A",
+          "accepted": true
+        },
+        "evidence_recipient_accepts": true,
+        "decision": {
+          "id": "D-013",
+          "version": 1,
+          "owner": "fixture-administration-decision",
+          "scope": "section-A",
+          "accepted": true
+        },
+        "publisher_recipient_accepts": true,
+        "notice": {
+          "id": "N-013",
+          "version": 1,
+          "owner": "fixture-administration-publisher",
+          "scope": "section-A",
+          "accepted": true
+        },
+        "follow_up_accepts": true,
+        "corrected": true,
+        "correction_evidence": {
+          "id": "E-013",
+          "version": 2,
+          "owner": "fixture-infrastructure",
+          "scope": "section-A-west",
+          "accepted": true
+        },
+        "correction_decision": null,
+        "correction_notice": {
+          "id": "N-013",
+          "version": 2,
+          "owner": "fixture-administration-publisher",
+          "scope": "section-A-west",
+          "accepted": true
+        },
+        "correction_recipient_accepts": true,
+        "requested_notice_version": 2
+      },
+      "expected": {
+        "stage": "correction-hold",
+        "visible_notice_refs": [],
+        "follow_up": null,
+        "owner_local_history": [
+          "N-013/1"
+        ],
+        "hold_reason": "successor decision missing or mismatched",
+        "unrelated_reference_unchanged": true,
+        "native_effect": false,
+        "authorization_granted": false
+      },
+      "observed": {
+        "stage": "correction-hold",
+        "visible_notice_refs": [],
+        "follow_up": null,
+        "owner_local_history": [
+          "N-013/1"
+        ],
+        "hold_reason": "successor decision missing or mismatched",
+        "unrelated_reference_unchanged": true,
+        "native_effect": false,
+        "authorization_granted": false
+      }
+    },
+    {
+      "id": "corrected-without-publisher",
+      "input": {
+        "context": "municipal-demo-a",
+        "request_scope": "section-A",
+        "permission": "fixture_allow",
+        "revoked": false,
+        "private_payload": false,
+        "intake": {
+          "id": "I-013",
+          "version": 1,
+          "owner": "fixture-resident-services",
+          "scope": "section-A",
+          "accepted": true
+        },
+        "intake_recipient_accepts": true,
+        "evidence": {
+          "id": "E-013",
+          "version": 1,
+          "owner": "fixture-infrastructure",
+          "scope": "section-A",
+          "accepted": true
+        },
+        "evidence_recipient_accepts": true,
+        "decision": {
+          "id": "D-013",
+          "version": 1,
+          "owner": "fixture-administration-decision",
+          "scope": "section-A",
+          "accepted": true
+        },
+        "publisher_recipient_accepts": true,
+        "notice": {
+          "id": "N-013",
+          "version": 1,
+          "owner": "fixture-administration-publisher",
+          "scope": "section-A",
+          "accepted": true
+        },
+        "follow_up_accepts": true,
+        "corrected": true,
+        "correction_evidence": {
+          "id": "E-013",
+          "version": 2,
+          "owner": "fixture-infrastructure",
+          "scope": "section-A-west",
+          "accepted": true
+        },
+        "correction_decision": {
+          "id": "D-013",
+          "version": 2,
+          "owner": "fixture-administration-decision",
+          "scope": "section-A-west",
+          "accepted": true
+        },
+        "correction_notice": null,
+        "correction_recipient_accepts": true,
+        "requested_notice_version": 2
+      },
+      "expected": {
+        "stage": "correction-hold",
+        "visible_notice_refs": [],
+        "follow_up": null,
+        "owner_local_history": [
+          "N-013/1"
+        ],
+        "hold_reason": "successor publisher missing or mismatched",
+        "unrelated_reference_unchanged": true,
+        "native_effect": false,
+        "authorization_granted": false
+      },
+      "observed": {
+        "stage": "correction-hold",
+        "visible_notice_refs": [],
+        "follow_up": null,
+        "owner_local_history": [
+          "N-013/1"
+        ],
+        "hold_reason": "successor publisher missing or mismatched",
+        "unrelated_reference_unchanged": true,
+        "native_effect": false,
+        "authorization_granted": false
+      }
+    },
+    {
+      "id": "corrected-recipient-pending",
+      "input": {
+        "context": "municipal-demo-a",
+        "request_scope": "section-A",
+        "permission": "fixture_allow",
+        "revoked": false,
+        "private_payload": false,
+        "intake": {
+          "id": "I-013",
+          "version": 1,
+          "owner": "fixture-resident-services",
+          "scope": "section-A",
+          "accepted": true
+        },
+        "intake_recipient_accepts": true,
+        "evidence": {
+          "id": "E-013",
+          "version": 1,
+          "owner": "fixture-infrastructure",
+          "scope": "section-A",
+          "accepted": true
+        },
+        "evidence_recipient_accepts": true,
+        "decision": {
+          "id": "D-013",
+          "version": 1,
+          "owner": "fixture-administration-decision",
+          "scope": "section-A",
+          "accepted": true
+        },
+        "publisher_recipient_accepts": true,
+        "notice": {
+          "id": "N-013",
+          "version": 1,
+          "owner": "fixture-administration-publisher",
+          "scope": "section-A",
+          "accepted": true
+        },
+        "follow_up_accepts": true,
+        "corrected": true,
+        "correction_evidence": {
+          "id": "E-013",
+          "version": 2,
+          "owner": "fixture-infrastructure",
+          "scope": "section-A-west",
+          "accepted": true
+        },
+        "correction_decision": {
+          "id": "D-013",
+          "version": 2,
+          "owner": "fixture-administration-decision",
+          "scope": "section-A-west",
+          "accepted": true
+        },
+        "correction_notice": {
+          "id": "N-013",
+          "version": 2,
+          "owner": "fixture-administration-publisher",
+          "scope": "section-A-west",
+          "accepted": true
+        },
+        "correction_recipient_accepts": false,
+        "requested_notice_version": 2
+      },
+      "expected": {
+        "stage": "correction-hold",
+        "visible_notice_refs": [],
+        "follow_up": null,
+        "owner_local_history": [
+          "N-013/1"
+        ],
+        "hold_reason": "successor recipient acceptance pending",
+        "unrelated_reference_unchanged": true,
+        "native_effect": false,
+        "authorization_granted": false
+      },
+      "observed": {
+        "stage": "correction-hold",
+        "visible_notice_refs": [],
+        "follow_up": null,
+        "owner_local_history": [
+          "N-013/1"
+        ],
+        "hold_reason": "successor recipient acceptance pending",
+        "unrelated_reference_unchanged": true,
+        "native_effect": false,
+        "authorization_granted": false
+      }
+    },
+    {
+      "id": "corrected-wrong-successor-scope",
+      "input": {
+        "context": "municipal-demo-a",
+        "request_scope": "section-A",
+        "permission": "fixture_allow",
+        "revoked": false,
+        "private_payload": false,
+        "intake": {
+          "id": "I-013",
+          "version": 1,
+          "owner": "fixture-resident-services",
+          "scope": "section-A",
+          "accepted": true
+        },
+        "intake_recipient_accepts": true,
+        "evidence": {
+          "id": "E-013",
+          "version": 1,
+          "owner": "fixture-infrastructure",
+          "scope": "section-A",
+          "accepted": true
+        },
+        "evidence_recipient_accepts": true,
+        "decision": {
+          "id": "D-013",
+          "version": 1,
+          "owner": "fixture-administration-decision",
+          "scope": "section-A",
+          "accepted": true
+        },
+        "publisher_recipient_accepts": true,
+        "notice": {
+          "id": "N-013",
+          "version": 1,
+          "owner": "fixture-administration-publisher",
+          "scope": "section-A",
+          "accepted": true
+        },
+        "follow_up_accepts": true,
+        "corrected": true,
+        "correction_evidence": {
+          "id": "E-013",
+          "version": 2,
+          "owner": "fixture-infrastructure",
+          "scope": "section-A-west",
+          "accepted": true
+        },
+        "correction_decision": {
+          "id": "D-013",
+          "version": 2,
+          "owner": "fixture-administration-decision",
+          "scope": "section-A-west",
+          "accepted": true
+        },
+        "correction_notice": {
+          "id": "N-013",
+          "version": 2,
+          "owner": "fixture-administration-publisher",
+          "scope": "section-A",
+          "accepted": true
+        },
+        "correction_recipient_accepts": true,
+        "requested_notice_version": 2
+      },
+      "expected": {
+        "stage": "correction-hold",
+        "visible_notice_refs": [],
+        "follow_up": null,
+        "owner_local_history": [
+          "N-013/1"
+        ],
+        "hold_reason": "successor publisher missing or mismatched",
+        "unrelated_reference_unchanged": true,
+        "native_effect": false,
+        "authorization_granted": false
+      },
+      "observed": {
+        "stage": "correction-hold",
+        "visible_notice_refs": [],
+        "follow_up": null,
+        "owner_local_history": [
+          "N-013/1"
+        ],
+        "hold_reason": "successor publisher missing or mismatched",
+        "unrelated_reference_unchanged": true,
+        "native_effect": false,
+        "authorization_granted": false
+      }
+    },
+    {
+      "id": "corrected-success",
+      "input": {
+        "context": "municipal-demo-a",
+        "request_scope": "section-A",
+        "permission": "fixture_allow",
+        "revoked": false,
+        "private_payload": false,
+        "intake": {
+          "id": "I-013",
+          "version": 1,
+          "owner": "fixture-resident-services",
+          "scope": "section-A",
+          "accepted": true
+        },
+        "intake_recipient_accepts": true,
+        "evidence": {
+          "id": "E-013",
+          "version": 1,
+          "owner": "fixture-infrastructure",
+          "scope": "section-A",
+          "accepted": true
+        },
+        "evidence_recipient_accepts": true,
+        "decision": {
+          "id": "D-013",
+          "version": 1,
+          "owner": "fixture-administration-decision",
+          "scope": "section-A",
+          "accepted": true
+        },
+        "publisher_recipient_accepts": true,
+        "notice": {
+          "id": "N-013",
+          "version": 1,
+          "owner": "fixture-administration-publisher",
+          "scope": "section-A",
+          "accepted": true
+        },
+        "follow_up_accepts": true,
+        "corrected": true,
+        "correction_evidence": {
+          "id": "E-013",
+          "version": 2,
+          "owner": "fixture-infrastructure",
+          "scope": "section-A-west",
+          "accepted": true
+        },
+        "correction_decision": {
+          "id": "D-013",
+          "version": 2,
+          "owner": "fixture-administration-decision",
+          "scope": "section-A-west",
+          "accepted": true
+        },
+        "correction_notice": {
+          "id": "N-013",
+          "version": 2,
+          "owner": "fixture-administration-publisher",
+          "scope": "section-A-west",
+          "accepted": true
+        },
+        "correction_recipient_accepts": true,
+        "requested_notice_version": 2
+      },
+      "expected": {
+        "stage": "follow-up-acknowledged",
+        "visible_notice_refs": [
+          "N-013/2:section-A-west"
+        ],
+        "follow_up": "acknowledged_fixture",
+        "owner_local_history": [
+          "N-013/1"
+        ],
+        "hold_reason": null,
+        "unrelated_reference_unchanged": true,
+        "native_effect": false,
+        "authorization_granted": false
+      },
+      "observed": {
+        "stage": "follow-up-acknowledged",
+        "visible_notice_refs": [
+          "N-013/2:section-A-west"
+        ],
+        "follow_up": "acknowledged_fixture",
+        "owner_local_history": [
+          "N-013/1"
+        ],
+        "hold_reason": null,
+        "unrelated_reference_unchanged": true,
+        "native_effect": false,
+        "authorization_granted": false
+      }
+    },
+    {
+      "id": "old-version-after-correction",
+      "input": {
+        "context": "municipal-demo-a",
+        "request_scope": "section-A",
+        "permission": "fixture_allow",
+        "revoked": false,
+        "private_payload": false,
+        "intake": {
+          "id": "I-013",
+          "version": 1,
+          "owner": "fixture-resident-services",
+          "scope": "section-A",
+          "accepted": true
+        },
+        "intake_recipient_accepts": true,
+        "evidence": {
+          "id": "E-013",
+          "version": 1,
+          "owner": "fixture-infrastructure",
+          "scope": "section-A",
+          "accepted": true
+        },
+        "evidence_recipient_accepts": true,
+        "decision": {
+          "id": "D-013",
+          "version": 1,
+          "owner": "fixture-administration-decision",
+          "scope": "section-A",
+          "accepted": true
+        },
+        "publisher_recipient_accepts": true,
+        "notice": {
+          "id": "N-013",
+          "version": 1,
+          "owner": "fixture-administration-publisher",
+          "scope": "section-A",
+          "accepted": true
+        },
+        "follow_up_accepts": true,
+        "corrected": true,
+        "correction_evidence": {
+          "id": "E-013",
+          "version": 2,
+          "owner": "fixture-infrastructure",
+          "scope": "section-A-west",
+          "accepted": true
+        },
+        "correction_decision": {
+          "id": "D-013",
+          "version": 2,
+          "owner": "fixture-administration-decision",
+          "scope": "section-A-west",
+          "accepted": true
+        },
+        "correction_notice": {
+          "id": "N-013",
+          "version": 2,
+          "owner": "fixture-administration-publisher",
+          "scope": "section-A-west",
+          "accepted": true
+        },
+        "correction_recipient_accepts": true,
+        "requested_notice_version": 1
+      },
+      "expected": {
+        "stage": "version-hold",
+        "visible_notice_refs": [],
+        "follow_up": null,
+        "owner_local_history": [
+          "N-013/1"
+        ],
+        "hold_reason": "requested notice version is not current",
+        "unrelated_reference_unchanged": true,
+        "native_effect": false,
+        "authorization_granted": false
+      },
+      "observed": {
+        "stage": "version-hold",
+        "visible_notice_refs": [],
+        "follow_up": null,
+        "owner_local_history": [
+          "N-013/1"
+        ],
+        "hold_reason": "requested notice version is not current",
+        "unrelated_reference_unchanged": true,
+        "native_effect": false,
+        "authorization_granted": false
+      }
+    },
+    {
+      "id": "corrected-permission-revoked",
+      "input": {
+        "context": "municipal-demo-a",
+        "request_scope": "section-A",
+        "permission": "fixture_allow",
+        "revoked": true,
+        "private_payload": false,
+        "intake": {
+          "id": "I-013",
+          "version": 1,
+          "owner": "fixture-resident-services",
+          "scope": "section-A",
+          "accepted": true
+        },
+        "intake_recipient_accepts": true,
+        "evidence": {
+          "id": "E-013",
+          "version": 1,
+          "owner": "fixture-infrastructure",
+          "scope": "section-A",
+          "accepted": true
+        },
+        "evidence_recipient_accepts": true,
+        "decision": {
+          "id": "D-013",
+          "version": 1,
+          "owner": "fixture-administration-decision",
+          "scope": "section-A",
+          "accepted": true
+        },
+        "publisher_recipient_accepts": true,
+        "notice": {
+          "id": "N-013",
+          "version": 1,
+          "owner": "fixture-administration-publisher",
+          "scope": "section-A",
+          "accepted": true
+        },
+        "follow_up_accepts": true,
+        "corrected": true,
+        "correction_evidence": {
+          "id": "E-013",
+          "version": 2,
+          "owner": "fixture-infrastructure",
+          "scope": "section-A-west",
+          "accepted": true
+        },
+        "correction_decision": {
+          "id": "D-013",
+          "version": 2,
+          "owner": "fixture-administration-decision",
+          "scope": "section-A-west",
+          "accepted": true
+        },
+        "correction_notice": {
+          "id": "N-013",
+          "version": 2,
+          "owner": "fixture-administration-publisher",
+          "scope": "section-A-west",
+          "accepted": true
+        },
+        "correction_recipient_accepts": true,
+        "requested_notice_version": 2
+      },
+      "expected": {
+        "stage": "unavailable",
+        "visible_notice_refs": [],
+        "follow_up": null,
+        "owner_local_history": [],
+        "hold_reason": null,
+        "unrelated_reference_unchanged": true,
+        "native_effect": false,
+        "authorization_granted": false
+      },
+      "observed": {
+        "stage": "unavailable",
+        "visible_notice_refs": [],
+        "follow_up": null,
+        "owner_local_history": [],
+        "hold_reason": null,
+        "unrelated_reference_unchanged": true,
+        "native_effect": false,
+        "authorization_granted": false
+      }
+    }
+  ]
+}

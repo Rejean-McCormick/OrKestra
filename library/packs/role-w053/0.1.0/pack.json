@@ -14,14 +14,16 @@
     "pattern:M23",
     "pattern:M33",
     "pattern:M41",
-    "pattern:M28"
+    "pattern:M28",
+    "workflow:W076",
+    "workflow:W060"
   ],
   "source_records": [],
   "models": [
     {
       "id": "capability",
       "title": "Bookkeeper capability: One carton, two invoice copies",
-      "summary": "Candidate local rehearsal boundary. The bookkeeper can connect two different submission routes to the same physical delivery. Use sample records for this exercise. The duplicate review leaves payments and accounting entries untouched.",
+      "summary": "Private duplicate-review capability: identify two submissions, one physical receipt and the exact content/representation distinction; preserve provenance and obtain independent review before linking a duplicate, or keep changed versions separate for fresh review. No payment or accounting mutation.",
       "facets": {
         "spheres": [
           "professional",
@@ -31,7 +33,10 @@
           "team"
         ],
         "domains": [
-          "office-labour"
+          "office-labour",
+          "bookkeeping",
+          "document-review",
+          "receiving"
         ],
         "capabilities": [
           "coordinate",
@@ -52,14 +57,24 @@
           "id": "receiving-clerk",
           "title": "Receiving clerk",
           "workflow_refs": [
-            "workflow:W053"
+            "workflow:W053",
+            "workflow:W076"
           ]
         },
         {
           "id": "review-lead",
           "title": "Review lead",
           "workflow_refs": [
-            "workflow:W053"
+            "workflow:W053",
+            "workflow:W060"
+          ]
+        },
+        {
+          "id": "issuer",
+          "title": "Supplier document issuer (revision explanation)",
+          "workflow_refs": [
+            "workflow:W053",
+            "workflow:W060"
           ]
         }
       ],
@@ -71,15 +86,17 @@
         "pattern:M23",
         "pattern:M33",
         "pattern:M41",
-        "pattern:M28"
+        "pattern:M28",
+        "workflow:W076",
+        "workflow:W060"
       ],
       "dossiers": [
         {
           "id": "intake",
-          "title": "Intake and context",
+          "title": "Source pair and single receiving record",
           "classification": "fictional",
-          "scope": "Original scenario only",
-          "question": "Two invoices for a carton of book cloth appear in the review queue. The bindery recalls a single delivery.",
+          "scope": "Fictional private review context; supplier aliases, invoice files, order lines, receiving proofs",
+          "question": "Are the two files tied to the same exact supplier, invoice/order line, quantity and signed receiving reference?",
           "source_refs": [
             "workflow:W053"
           ],
@@ -88,10 +105,10 @@
         },
         {
           "id": "review",
-          "title": "Exception evidence",
+          "title": "Issuer revision explanation and independent check",
           "classification": "fictional",
-          "scope": "Affected checkpoint only",
-          "question": "One file carries a revision mark — which reviewed evidence resolves this?",
+          "scope": "Fictional issuer clarification and independent review; preserve both originals",
+          "question": "Is differing representation merely a copy or does the invoice content differ; is an independently reviewed duplicate finding justified?",
           "source_refs": [
             "workflow:W053"
           ],
@@ -100,10 +117,10 @@
         },
         {
           "id": "revision",
-          "title": "Correction candidate",
+          "title": "Queue-only reconciliation and retained history",
           "classification": "fictional",
-          "scope": "Separate correction scenario",
-          "question": "One document is a revised version; archive both but count only the reviewed candidate once.",
+          "scope": "Fictional private review queue and independent receipt projection; payment/accounting sentinels unchanged",
+          "question": "How many active items remain for this invoice and receipt; are both source links and any changed versions preserved without affecting accounting?",
           "source_refs": [
             "workflow:W053"
           ],
@@ -116,17 +133,17 @@
           "id": "original",
           "title": "One carton, two invoice copies",
           "classification": "fictional_simulation",
-          "trigger": "Fictional source-pattern rehearsal: Two invoices for a carton of book cloth appear in the review queue. The bindery recalls a single delivery.",
-          "outcome": "Expected fictional finish: The reviewer can trace both invoice copies to one receipt and find a single item pending review. Measurement: Number of review items left for the same invoice and receiving reference.",
+          "trigger": "Two invoices for one carton of book cloth appear in a review queue through email and supplier portal; the bindery recalls one delivery. One file has a revision mark.",
+          "outcome": "Issuer clarifies that the mark is a regenerated copy with unchanged content; independent review retains one pending item and links the second file to it and the same signed receipt. Measure: Number of review items left for the same invoice and receiving reference.",
           "steps": [
             {
               "id": "step-01",
               "role": "bookkeeper",
               "pattern_ref": "pattern:M04",
               "needs": [],
-              "action": "Fictional checkpoint: Compare supplier names, invoice numbers and order lines on both files.",
-              "proof": "Candidate evidence: Two file references for the same order line",
-              "scope": "original-private-context"
+              "action": "Compare supplier identity/display label, invoice number and order line of both files without treating a similar name as identity.",
+              "proof": "Exact file IDs/content fingerprints and scoped supplier identity evidence.",
+              "scope": "fiction-a"
             },
             {
               "id": "step-02",
@@ -135,9 +152,9 @@
               "needs": [
                 "step-01"
               ],
-              "action": "Fictional checkpoint: Find the signed record for the carton and check for a second delivery.",
-              "proof": "Candidate evidence: One carton received under one receipt number",
-              "scope": "original-private-context"
+              "action": "Locate the signed receiving record, verify quantity and explicitly check for a second delivery.",
+              "proof": "Exactly one matching signed receipt in the fictional receiving log; independent of D03.",
+              "scope": "fiction-a"
             },
             {
               "id": "step-03",
@@ -146,9 +163,9 @@
               "needs": [
                 "step-01"
               ],
-              "action": "Fictional checkpoint: Trace each attachment to its source email or supplier portal submission.",
-              "proof": "Candidate evidence: Two submission routes carrying the same invoice",
-              "scope": "original-private-context"
+              "action": "Trace attachments to distinct email and supplier-portal submissions and original file fingerprints.",
+              "proof": "Both source references and their exact file bindings; independent of D02.",
+              "scope": "fiction-a"
             },
             {
               "id": "step-04",
@@ -158,9 +175,9 @@
                 "step-02",
                 "step-03"
               ],
-              "action": "Fictional checkpoint: Match both copies to the receipt by supplier, order line and quantity.",
-              "proof": "Candidate evidence: One documented match with both source files",
-              "scope": "original-private-context"
+              "action": "Match both documents to receipt by supplier, order line and carton quantity, preserving both originals.",
+              "proof": "A scoped match listing both file fingerprints; does not establish content equivalence.",
+              "scope": "fiction-a"
             },
             {
               "id": "step-05",
@@ -169,9 +186,9 @@
               "needs": [
                 "step-04"
               ],
-              "action": "Fictional checkpoint: Independently check the match and confirm which copy to retain in the queue.",
-              "proof": "Candidate evidence: Reviewed duplicate finding and selected file",
-              "scope": "original-private-context"
+              "action": "Independently check issuer explanation and exact content comparison before a duplicate finding; changed versions must be kept separate and sent for fresh review.",
+              "proof": "Explicit review lead fixture and exact revision/receipt/selected-file proof, or blocked duplicate path with separate fresh reviews.",
+              "scope": "fiction-a"
             },
             {
               "id": "step-06",
@@ -180,34 +197,34 @@
               "needs": [
                 "step-05"
               ],
-              "action": "Fictional checkpoint: Set the duplicate aside, preserve its link and count active review items.",
-              "proof": "Candidate evidence: One item awaiting review and one linked copy",
-              "scope": "original-private-context"
+              "action": "Only after a reviewed duplicate finding, link rather than delete the extra queue item; count pending review items for the exact invoice and receipt.",
+              "proof": "One pending item and linked copy; all source files and unrelated queue rows preserved; payment/accounting sentinels unchanged.",
+              "scope": "fiction-a"
             }
           ],
           "interruption": {
             "before": "step-05",
             "owner": "bookkeeper",
             "condition": "One file carries a revision mark",
-            "recovery": "If the content changed, separate the versions and send them for a fresh review before any duplicate finding.",
-            "proof": "Issuer’s written explanation of the revision"
+            "recovery": "Ask issuer for written explanation. If content changed, separate versions and send for fresh review before any duplicate finding; here the issuer confirms mark is representation only, then independent review is required.",
+            "proof": "Exact issuer explanation, both file fingerprints and compared unchanged content."
           }
         },
         {
           "id": "transfer",
-          "title": "Transfer to fictional volunteer finance desk",
+          "title": "Two cooperative aliases, one repair carton",
           "classification": "fictional_simulation",
-          "trigger": "Two invoice-like records refer to one fictional delivery; reconcile references without financial advice.",
-          "outcome": "A reviewed local candidate addresses this trigger with an equivalent evidence route. Measurement: elapsed minutes from alternative report to reviewed candidate; original measure remains Number of review items left for the same invoice and receiving reference.",
+          "trigger": "A library workshop receives one carton of repair fabric. An emailed scan uses the cooperative desk label and a portal export uses the registered label with a copy mark; apparent names differ.",
+          "outcome": "Scoped supplier alias evidence and written issuer clarification establish the same document content and one delivery; the reviewer links the two submission routes but preserves both file representations. Measure: Number of review items left for the same invoice and receiving reference.",
           "steps": [
             {
               "id": "step-01",
               "role": "bookkeeper",
               "pattern_ref": "pattern:M04",
               "needs": [],
-              "action": "Apply the analogous checkpoint in fictional volunteer finance desk: Compare supplier names, invoice numbers and order lines on both files.",
-              "proof": "Candidate evidence: Two file references for the same order line",
-              "scope": "alternate-private-context"
+              "action": "Compare supplier identity/display label, invoice number and order line of both files without treating a similar name as identity.",
+              "proof": "Exact file IDs/content fingerprints and scoped supplier identity evidence.",
+              "scope": "fiction-b"
             },
             {
               "id": "step-02",
@@ -216,9 +233,9 @@
               "needs": [
                 "step-01"
               ],
-              "action": "Apply the analogous checkpoint in fictional volunteer finance desk: Find the signed record for the carton and check for a second delivery.",
-              "proof": "Candidate evidence: One carton received under one receipt number",
-              "scope": "alternate-private-context"
+              "action": "Locate the signed receiving record, verify quantity and explicitly check for a second delivery.",
+              "proof": "Exactly one matching signed receipt in the fictional receiving log; independent of D03.",
+              "scope": "fiction-b"
             },
             {
               "id": "step-03",
@@ -227,9 +244,9 @@
               "needs": [
                 "step-01"
               ],
-              "action": "Apply the analogous checkpoint in fictional volunteer finance desk: Trace each attachment to its source email or supplier portal submission.",
-              "proof": "Candidate evidence: Two submission routes carrying the same invoice",
-              "scope": "alternate-private-context"
+              "action": "Trace attachments to distinct email and supplier-portal submissions and original file fingerprints.",
+              "proof": "Both source references and their exact file bindings; independent of D02.",
+              "scope": "fiction-b"
             },
             {
               "id": "step-04",
@@ -239,9 +256,9 @@
                 "step-02",
                 "step-03"
               ],
-              "action": "Apply the analogous checkpoint in fictional volunteer finance desk: Match both copies to the receipt by supplier, order line and quantity.",
-              "proof": "Candidate evidence: One documented match with both source files",
-              "scope": "alternate-private-context"
+              "action": "Match both documents to receipt by supplier, order line and carton quantity, preserving both originals.",
+              "proof": "A scoped match listing both file fingerprints; does not establish content equivalence.",
+              "scope": "fiction-b"
             },
             {
               "id": "step-05",
@@ -250,9 +267,9 @@
               "needs": [
                 "step-04"
               ],
-              "action": "Apply the analogous checkpoint in fictional volunteer finance desk: Independently check the match and confirm which copy to retain in the queue. Adapt the source item to the alternative trigger.",
-              "proof": "Candidate evidence: Reviewed duplicate finding and selected file; explicit item and revision match required.",
-              "scope": "alternate-private-context"
+              "action": "Independently check issuer explanation and exact content comparison before a duplicate finding; changed versions must be kept separate and sent for fresh review.",
+              "proof": "Explicit review lead fixture and exact revision/receipt/selected-file proof, or blocked duplicate path with separate fresh reviews.",
+              "scope": "fiction-b"
             },
             {
               "id": "step-06",
@@ -261,34 +278,34 @@
               "needs": [
                 "step-05"
               ],
-              "action": "Apply the analogous checkpoint in fictional volunteer finance desk: Set the duplicate aside, preserve its link and count active review items.",
-              "proof": "Candidate evidence: One item awaiting review and one linked copy",
-              "scope": "alternate-private-context"
+              "action": "Only after a reviewed duplicate finding, link rather than delete the extra queue item; count pending review items for the exact invoice and receipt.",
+              "proof": "One pending item and linked copy; all source files and unrelated queue rows preserved; payment/accounting sentinels unchanged.",
+              "scope": "fiction-b"
             }
           ],
           "interruption": {
             "before": "step-05",
             "owner": "bookkeeper",
-            "condition": "The alternative record is not yet attributable to the correct item and revision. Two invoice-like records refer to one fictional delivery; reconcile references without financial advice.",
-            "recovery": "Adapt the source exception review to the alternate item: If the content changed, separate the versions and send them for a fresh review before any duplicate finding. Require a locally reviewed evidence reference, never an actual owner approval.",
-            "proof": "Alternate context review note identifying item, scope and version; Issuer’s written explanation of the revision is the source analogy."
+            "condition": "Portal export bears a copy mark and the emailed scan displays a different registered supplier label.",
+            "recovery": "Obtain scoped alias registration evidence and issuer written explanation identifying the two file fingerprints and unchanged document content; return for independent review.",
+            "proof": "Verified fictional supplier alias fixture and issuer explanation linked to both exact representations."
           }
         },
         {
           "id": "correction",
-          "title": "Correction and evidence withdrawal",
+          "title": "Changed invoice revision stays separate",
           "classification": "fictional_simulation",
-          "trigger": "One document is a revised version; archive both but count only the reviewed candidate once.",
-          "outcome": "Affected candidate remains held until the revised evidence is verified. Unaffected completed checkpoints are retained. Measure: blocked decisions before/after review and time to revised evidence; source: Number of review items left for the same invoice and receiving reference.",
+          "trigger": "Two invoice records for one teaching-cloth carton share supplier, number, order and quantity. The second revision changes its fictional stated total, so same delivery does not establish duplicate content.",
+          "outcome": "The issuer confirms the changed field. Both versions stay separate and pending fresh review with their own request and lineage; no duplicate finding or queue suppression occurs. Measure: Number of review items left for the same invoice and receiving reference.",
           "steps": [
             {
               "id": "step-01",
               "role": "bookkeeper",
               "pattern_ref": "pattern:M04",
               "needs": [],
-              "action": "Re-review only the affected checkpoint: Compare supplier names, invoice numbers and order lines on both files.",
-              "proof": "Candidate evidence: Two file references for the same order line",
-              "scope": "correction-private-context"
+              "action": "Compare supplier identity/display label, invoice number and order line of both files without treating a similar name as identity.",
+              "proof": "Exact file IDs/content fingerprints and scoped supplier identity evidence.",
+              "scope": "fiction-c"
             },
             {
               "id": "step-02",
@@ -297,9 +314,9 @@
               "needs": [
                 "step-01"
               ],
-              "action": "Re-review only the affected checkpoint: Find the signed record for the carton and check for a second delivery.",
-              "proof": "Candidate evidence: One carton received under one receipt number",
-              "scope": "correction-private-context"
+              "action": "Locate the signed receiving record, verify quantity and explicitly check for a second delivery.",
+              "proof": "Exactly one matching signed receipt in the fictional receiving log; independent of D03.",
+              "scope": "fiction-c"
             },
             {
               "id": "step-03",
@@ -308,9 +325,9 @@
               "needs": [
                 "step-01"
               ],
-              "action": "Re-review only the affected checkpoint: Trace each attachment to its source email or supplier portal submission.",
-              "proof": "Candidate evidence: Two submission routes carrying the same invoice",
-              "scope": "correction-private-context"
+              "action": "Trace attachments to distinct email and supplier-portal submissions and original file fingerprints.",
+              "proof": "Both source references and their exact file bindings; independent of D02.",
+              "scope": "fiction-c"
             },
             {
               "id": "step-04",
@@ -320,9 +337,9 @@
                 "step-02",
                 "step-03"
               ],
-              "action": "Re-review only the affected checkpoint: Match both copies to the receipt by supplier, order line and quantity.",
-              "proof": "Candidate evidence: One documented match with both source files",
-              "scope": "correction-private-context"
+              "action": "Match both documents to receipt by supplier, order line and carton quantity, preserving both originals.",
+              "proof": "A scoped match listing both file fingerprints; does not establish content equivalence.",
+              "scope": "fiction-c"
             },
             {
               "id": "step-05",
@@ -331,9 +348,9 @@
               "needs": [
                 "step-04"
               ],
-              "action": "Re-review only the affected checkpoint: Independently check the match and confirm which copy to retain in the queue. Verify revised evidence before proposing the next action.",
-              "proof": "Candidate evidence: Reviewed duplicate finding and selected file; explicit item and revision match required.",
-              "scope": "correction-private-context"
+              "action": "Independently check issuer explanation and exact content comparison before a duplicate finding; changed versions must be kept separate and sent for fresh review.",
+              "proof": "Explicit review lead fixture and exact revision/receipt/selected-file proof, or blocked duplicate path with separate fresh reviews.",
+              "scope": "fiction-c"
             },
             {
               "id": "step-06",
@@ -342,17 +359,17 @@
               "needs": [
                 "step-05"
               ],
-              "action": "Re-review only the affected checkpoint: Set the duplicate aside, preserve its link and count active review items.",
-              "proof": "Candidate evidence: One item awaiting review and one linked copy",
-              "scope": "correction-private-context"
+              "action": "Only after a reviewed duplicate finding, link rather than delete the extra queue item; count pending review items for the exact invoice and receipt.",
+              "proof": "One pending item and linked copy; all source files and unrelated queue rows preserved; payment/accounting sentinels unchanged.",
+              "scope": "fiction-c"
             }
           ],
           "interruption": {
             "before": "step-05",
             "owner": "bookkeeper",
-            "condition": "One document is a revised version; archive both but count only the reviewed candidate once.",
-            "recovery": "Do not use withdrawn or ambiguous material; preserve permitted history and seek a current, correctly scoped owner-review proposal. Source analogue: If the content changed, separate the versions and send them for a fresh review before any duplicate finding.",
-            "proof": "Fictional replacement evidence token, source version and review note; original evidence type: Issuer’s written explanation of the revision"
+            "condition": "The r2 mark changes the stated fictional total while order, quantity and receipt still match.",
+            "recovery": "Keep both versions distinct; submit two scoped fresh-review proposals with exact fingerprints. Do not make duplicate finding or suppress either active row.",
+            "proof": "Issuer written explanation of changed field, distinct fresh-review requests, unchanged payment/accounting sentinels."
           }
         }
       ]
@@ -379,8 +396,8 @@
     },
     {
       "id": "review-context",
-      "title": "Laboratory and separate review context",
-      "summary": "Independent local contexts with no native grant or shared private state.",
+      "title": "Bookkeeping intake and independent evidence review",
+      "summary": "Reuse the multi-actor model in a separate review context only if authority/lifecycle demands it; reference authorized review receipt, not shared invoices, ledger or payment records.",
       "worlds": [
         {
           "key": "lab",
@@ -397,7 +414,7 @@
           "from": "review",
           "to": "lab",
           "type": "references",
-          "purpose": "Review may consume an owner-authorized publication receipt only; no private source access."
+          "purpose": "Candidate references an owner-authorized review outcome receipt only; no access to private supplier files, accounting or payment data inherited."
         }
       ],
       "parameters": [

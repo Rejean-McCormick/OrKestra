@@ -76,116 +76,418 @@
     }
   ],
   "source_exception": {
-    "before": "step-04",
     "native_before": "D04",
+    "before": "step-04",
     "pattern": "M23",
     "owner": "volunteer-coordinator",
     "condition": "A repair has two contributors",
+    "action": "Match the seam and the replacement handle to the people who worked on them.",
     "recovery": "Ask both contributors to check the revised note and omit any disputed claim.",
     "proof": "Separate credits for the seam and handle"
   },
   "success_measure": "Count skill claims in the submitted application that lack a matching work sample or witness note.",
   "privacy_boundary": "Use a fictional vacancy. Exclude patron names, unrelated volunteer shifts and photographs without permission.",
-  "initial": {
-    "scope": "fiction-a",
-    "completed": [],
-    "native_effect": false
-  },
   "projection": {
-    "private": {
-      "source_note": "SYNTHETIC-PRIVATE-W009",
-      "restricted_receipt": "SYNTHETIC-OWNER-REVIEW-ONLY"
-    },
-    "allowed_candidate_fields": [
-      "case_ref",
-      "review_status"
+    "private": [
+      "patron tags",
+      "unrelated shifts",
+      "raw shift logs",
+      "co-contributor checks",
+      "withdrawn samples"
     ],
-    "candidate": {
-      "case_ref": "FICTION-W009",
-      "review_status": "candidate only"
-    },
-    "public_release_authorized": false
+    "hiring": "only checked claims, permitted samples, sanitized witness summary, vacancy and receipt attachment metadata",
+    "public_fields": [],
+    "native_release_authorized": false
   },
   "scenarios": [
     {
       "scenario": "original",
-      "trigger": "Fictional source-pattern rehearsal: A library volunteer applying for a wardrobe assistant job wants to show three bag repairs from a mending session.",
-      "outcome": "Expected fictional finish: The applicant receives a submission receipt and can see exactly which repair evidence went with the application. Measurement: Count skill claims in the submitted application that lack a matching work sample or witness note.",
+      "scope": "fiction-library-mending",
+      "vacancy_ref": "FIC-WARDROBE-09",
+      "organization": "Fictional library mending table",
+      "trigger": "Fictional: A library volunteer applying for a wardrobe assistant job wants to show three bag repairs from a mending session.",
+      "outcome": "Expected fictional: The applicant receives a submission receipt and can see exactly which repair evidence went with the application.",
+      "initial_state": {
+        "completed": [],
+        "native_effect": false
+      },
+      "vacancy": {
+        "ref": "FIC-WARDROBE-09",
+        "recipient": "fictional-hiring:FIC-WARDROBE-09",
+        "title": "Wardrobe assistant",
+        "requested_skill": "hand stitching",
+        "fictional": true
+      },
       "evidence": {
         "step-01": {
-          "token": "FIXTURE-W009-original-step-01",
-          "scope": "fiction-a",
-          "version": "fixture-v1",
-          "claim": "Candidate evidence: Vacancy reference and three repair numbers",
+          "ref": "FIC-WARDROBE-09:step-01",
+          "scope": "fiction-library-mending",
+          "vacancy_ref": "FIC-WARDROBE-09",
+          "actor": "job-seeker",
+          "version": 1,
+          "fictional": true,
           "guard_reviewed": true,
-          "fictional": true
+          "payload": {
+            "vacancy_ref": "FIC-WARDROBE-09",
+            "skill": "hand stitching",
+            "repair_ids": [
+              "B101",
+              "B102",
+              "B103"
+            ]
+          }
         },
         "step-02": {
-          "token": "FIXTURE-W009-original-step-02",
-          "scope": "fiction-a",
-          "version": "fixture-v1",
-          "claim": "Candidate evidence: Witness note linked to all three repairs",
+          "ref": "FIC-WARDROBE-09:step-02",
+          "scope": "fiction-library-mending",
+          "vacancy_ref": "FIC-WARDROBE-09",
+          "actor": "volunteer-coordinator",
+          "version": 1,
+          "fictional": true,
           "guard_reviewed": true,
-          "fictional": true
+          "payload": {
+            "revision": 1,
+            "shift_ref": "FIC-WARDROBE-09:fictional-mending-shift",
+            "source_kind": "fictional-shift-log",
+            "entries": [
+              {
+                "repair": "B101",
+                "item": "bag lining",
+                "part": "lining hem",
+                "contributor": "applicant",
+                "credit": "confirmed",
+                "skill": "hand stitching"
+              },
+              {
+                "repair": "B102",
+                "item": "bag body",
+                "part": "side seam",
+                "contributor": "applicant",
+                "credit": "confirmed",
+                "skill": "hand stitching"
+              },
+              {
+                "repair": "B103",
+                "item": "bag pocket",
+                "part": "pocket patch",
+                "contributor": "applicant",
+                "credit": "confirmed",
+                "skill": "hand stitching"
+              },
+              {
+                "repair": "B102",
+                "item": "bag body",
+                "part": "replacement handle",
+                "contributor": "unresolved-shared",
+                "credit": "unreviewed",
+                "skill": "hand stitching"
+              }
+            ],
+            "private_unrelated_shift": "FICTIONAL-UNRELATED-SHIFT",
+            "private_patron_tags": [
+              "FICTIONAL-PRIVATE-TAG"
+            ]
+          }
         },
         "step-03": {
-          "token": "FIXTURE-W009-original-step-03",
-          "scope": "fiction-a",
-          "version": "fixture-v1",
-          "claim": "Candidate evidence: Three labelled samples with no patron details",
+          "ref": "FIC-WARDROBE-09:step-03",
+          "scope": "fiction-library-mending",
+          "vacancy_ref": "FIC-WARDROBE-09",
+          "actor": "job-seeker",
+          "version": 1,
+          "fictional": true,
           "guard_reviewed": true,
-          "fictional": true
+          "payload": {
+            "samples": [
+              {
+                "repair": "B101",
+                "part": "lining hem",
+                "skill": "hand stitching",
+                "file": "sample-original-b101.svg",
+                "sha256": "0bfa1b5055ffeb8552edb798c359c9429f7b85e83cd2484d0d2e88a311427c3e",
+                "kind": "fictional-close-up-diagram",
+                "permission": {
+                  "ref": "FIC-WARDROBE-09:permit-B101",
+                  "scope": "fiction-library-mending",
+                  "vacancy_ref": "FIC-WARDROBE-09",
+                  "recipient": "fictional-hiring:FIC-WARDROBE-09",
+                  "sha256": "0bfa1b5055ffeb8552edb798c359c9429f7b85e83cd2484d0d2e88a311427c3e",
+                  "state": "allowed",
+                  "fictional": true,
+                  "issuer": "fictional-sample-rights-holder",
+                  "revision": 1
+                },
+                "patron_details_removed": true
+              },
+              {
+                "repair": "B102",
+                "part": "side seam",
+                "skill": "hand stitching",
+                "file": "sample-original-b102.svg",
+                "sha256": "67e83eb592438e32618ca7aae0375d9c0f43f592cfa884a6cecd5cc2da74060a",
+                "kind": "fictional-close-up-diagram",
+                "permission": {
+                  "ref": "FIC-WARDROBE-09:permit-B102",
+                  "scope": "fiction-library-mending",
+                  "vacancy_ref": "FIC-WARDROBE-09",
+                  "recipient": "fictional-hiring:FIC-WARDROBE-09",
+                  "sha256": "67e83eb592438e32618ca7aae0375d9c0f43f592cfa884a6cecd5cc2da74060a",
+                  "state": "allowed",
+                  "fictional": true,
+                  "issuer": "fictional-sample-rights-holder",
+                  "revision": 1
+                },
+                "patron_details_removed": true
+              },
+              {
+                "repair": "B103",
+                "part": "pocket patch",
+                "skill": "hand stitching",
+                "file": "sample-original-b103.svg",
+                "sha256": "7e1d81c2c519d6f0ba3d11d73f5885911993ab8260edef6b43f2275679076ceb",
+                "kind": "fictional-close-up-diagram",
+                "permission": {
+                  "ref": "FIC-WARDROBE-09:permit-B103",
+                  "scope": "fiction-library-mending",
+                  "vacancy_ref": "FIC-WARDROBE-09",
+                  "recipient": "fictional-hiring:FIC-WARDROBE-09",
+                  "sha256": "7e1d81c2c519d6f0ba3d11d73f5885911993ab8260edef6b43f2275679076ceb",
+                  "state": "allowed",
+                  "fictional": true,
+                  "issuer": "fictional-sample-rights-holder",
+                  "revision": 1
+                },
+                "patron_details_removed": true
+              }
+            ],
+            "raw_private_tags": [
+              "FICTIONAL-PRIVATE-TAG"
+            ],
+            "projection_reviewed": true
+          }
         },
         "step-04": {
-          "token": "FIXTURE-W009-original-step-04",
-          "scope": "fiction-a",
-          "version": "fixture-v1",
-          "claim": "Candidate evidence: Application preview with three traceable examples",
+          "ref": "FIC-WARDROBE-09:step-04",
+          "scope": "fiction-library-mending",
+          "vacancy_ref": "FIC-WARDROBE-09",
+          "actor": "job-seeker",
+          "version": 1,
+          "fictional": true,
           "guard_reviewed": true,
-          "fictional": true
+          "payload": {
+            "packet_file": "packet-original.json",
+            "packet_sha256": "aeb2e7c680430385068f9728c8d5ac489ecb9d5820784e7466977e882f8de914",
+            "note_sha256": "4efb5af7788f16331208f900b80c396c50f5c80b9687289279e49bccd7764eae",
+            "claims": [
+              {
+                "id": "claim-b101",
+                "repair": "B101",
+                "part": "lining hem",
+                "skill": "hand stitching",
+                "contributor": "applicant"
+              },
+              {
+                "id": "claim-b102",
+                "repair": "B102",
+                "part": "side seam",
+                "skill": "hand stitching",
+                "contributor": "applicant"
+              },
+              {
+                "id": "claim-b103",
+                "repair": "B103",
+                "part": "pocket patch",
+                "skill": "hand stitching",
+                "contributor": "applicant"
+              }
+            ],
+            "omitted_claims": []
+          }
         },
         "step-05": {
-          "token": "FIXTURE-W009-original-step-05",
-          "scope": "fiction-a",
-          "version": "fixture-v1",
-          "claim": "Candidate evidence: Approved attachment list and submission reference",
+          "ref": "FIC-WARDROBE-09:step-05",
+          "scope": "fiction-library-mending",
+          "vacancy_ref": "FIC-WARDROBE-09",
+          "actor": "job-seeker",
+          "version": 1,
+          "fictional": true,
           "guard_reviewed": true,
-          "fictional": true
+          "payload": {
+            "recipient": "fictional-hiring:FIC-WARDROBE-09",
+            "vacancy_ref": "FIC-WARDROBE-09",
+            "packet_sha256": "aeb2e7c680430385068f9728c8d5ac489ecb9d5820784e7466977e882f8de914",
+            "attachments": [
+              {
+                "repair": "B101",
+                "part": "lining hem",
+                "file": "sample-original-b101.svg",
+                "sha256": "0bfa1b5055ffeb8552edb798c359c9429f7b85e83cd2484d0d2e88a311427c3e",
+                "kind": "fictional-close-up-diagram"
+              },
+              {
+                "repair": "B102",
+                "part": "side seam",
+                "file": "sample-original-b102.svg",
+                "sha256": "67e83eb592438e32618ca7aae0375d9c0f43f592cfa884a6cecd5cc2da74060a",
+                "kind": "fictional-close-up-diagram"
+              },
+              {
+                "repair": "B103",
+                "part": "pocket patch",
+                "file": "sample-original-b103.svg",
+                "sha256": "7e1d81c2c519d6f0ba3d11d73f5885911993ab8260edef6b43f2275679076ceb",
+                "kind": "fictional-close-up-diagram"
+              }
+            ],
+            "submission_ref": "FIC-WARDROBE-09:simulated-submission",
+            "fixture_access": "allow_this_fixture_only",
+            "mode": "simulation-only"
+          }
         },
         "step-06": {
-          "token": "FIXTURE-W009-original-step-06",
-          "scope": "fiction-a",
-          "version": "fixture-v1",
-          "claim": "Candidate evidence: Receipt visible in the applicant’s file",
+          "ref": "FIC-WARDROBE-09:step-06",
+          "scope": "fiction-library-mending",
+          "vacancy_ref": "FIC-WARDROBE-09",
+          "actor": "hiring-coordinator",
+          "version": 1,
+          "fictional": true,
           "guard_reviewed": true,
-          "fictional": true
+          "payload": {
+            "receipt_file": "receipt-original.json",
+            "receipt_sha256": "1acd8ac9422d2ccf3139594e404a062023183141293900f075222d7ba86563c9",
+            "submission_ref": "FIC-WARDROBE-09:simulated-submission",
+            "vacancy_ref": "FIC-WARDROBE-09",
+            "packet_sha256": "aeb2e7c680430385068f9728c8d5ac489ecb9d5820784e7466977e882f8de914",
+            "attachments": [
+              {
+                "repair": "B101",
+                "part": "lining hem",
+                "file": "sample-original-b101.svg",
+                "sha256": "0bfa1b5055ffeb8552edb798c359c9429f7b85e83cd2484d0d2e88a311427c3e",
+                "kind": "fictional-close-up-diagram"
+              },
+              {
+                "repair": "B102",
+                "part": "side seam",
+                "file": "sample-original-b102.svg",
+                "sha256": "67e83eb592438e32618ca7aae0375d9c0f43f592cfa884a6cecd5cc2da74060a",
+                "kind": "fictional-close-up-diagram"
+              },
+              {
+                "repair": "B103",
+                "part": "pocket patch",
+                "file": "sample-original-b103.svg",
+                "sha256": "7e1d81c2c519d6f0ba3d11d73f5885911993ab8260edef6b43f2275679076ceb",
+                "kind": "fictional-close-up-diagram"
+              }
+            ],
+            "visible_to": "applicant",
+            "receipt_kind": "receipt-only"
+          }
         }
       },
       "interruption": {
         "before": "step-04",
+        "pattern": "M23",
         "owner": "volunteer-coordinator",
-        "condition": "A repair has two contributors",
-        "recovery": "Ask both contributors to check the revised note and omit any disputed claim.",
-        "proof": "Separate credits for the seam and handle",
-        "recovery_evidence": {
-          "token": "FIXTURE-W009-original-RECOVERY",
-          "scope": "fiction-a",
-          "version": "fixture-v2",
-          "claim": "Separate credits for the seam and handle",
-          "reviewed": true,
-          "fictional": true
-        }
+        "shared_repair": "B102",
+        "condition": "Shared repair requires separate credits",
+        "revised_note": {
+          "ref": "FIC-WARDROBE-09:revised-note",
+          "scope": "fiction-library-mending",
+          "vacancy_ref": "FIC-WARDROBE-09",
+          "actor": "volunteer-coordinator",
+          "version": 2,
+          "fictional": true,
+          "guard_reviewed": true,
+          "payload": {
+            "note": {
+              "revision": 2,
+              "entries": [
+                {
+                  "repair": "B101",
+                  "item": "bag lining",
+                  "part": "lining hem",
+                  "contributor": "applicant",
+                  "credit": "confirmed",
+                  "skill": "hand stitching"
+                },
+                {
+                  "repair": "B102",
+                  "item": "bag body",
+                  "part": "side seam",
+                  "contributor": "applicant",
+                  "credit": "confirmed",
+                  "skill": "hand stitching"
+                },
+                {
+                  "repair": "B103",
+                  "item": "bag pocket",
+                  "part": "pocket patch",
+                  "contributor": "applicant",
+                  "credit": "confirmed",
+                  "skill": "hand stitching"
+                },
+                {
+                  "repair": "B102",
+                  "item": "bag body",
+                  "part": "replacement handle",
+                  "contributor": "co-contributor",
+                  "credit": "confirmed",
+                  "skill": "hand stitching"
+                }
+              ],
+              "omitted_disputed_parts": []
+            },
+            "note_sha256": "4efb5af7788f16331208f900b80c396c50f5c80b9687289279e49bccd7764eae",
+            "supersedes_revision": 1
+          }
+        },
+        "contributor_checks": [
+          {
+            "ref": "FIC-WARDROBE-09:check-applicant",
+            "scope": "fiction-library-mending",
+            "vacancy_ref": "FIC-WARDROBE-09",
+            "actor": "job-seeker",
+            "version": 2,
+            "fictional": true,
+            "guard_reviewed": true,
+            "payload": {
+              "note_sha256": "4efb5af7788f16331208f900b80c396c50f5c80b9687289279e49bccd7764eae",
+              "repair": "B102",
+              "acknowledged": true,
+              "disputed_parts": []
+            }
+          },
+          {
+            "ref": "FIC-WARDROBE-09:check-co-contributor",
+            "scope": "fiction-library-mending",
+            "vacancy_ref": "FIC-WARDROBE-09",
+            "actor": "co-contributor",
+            "version": 2,
+            "fictional": true,
+            "guard_reviewed": true,
+            "payload": {
+              "note_sha256": "4efb5af7788f16331208f900b80c396c50f5c80b9687289279e49bccd7764eae",
+              "repair": "B102",
+              "acknowledged": true,
+              "disputed_parts": []
+            }
+          }
+        ],
+        "permission_withdrawals": [],
+        "proof": "Separate credits and contributor review of same revised note; exclude disputed claims and withdrawn samples"
       },
       "expected_before_recovery": {
+        "completed": [
+          "step-01",
+          "step-02",
+          "step-03"
+        ],
         "blocked": [
           "step-04",
           "step-05",
           "step-06"
-        ],
-        "retained": [
-          "step-01",
-          "step-02",
-          "step-03"
         ]
       },
       "expected_after_recovery": {
@@ -197,94 +499,400 @@
           "step-05",
           "step-06"
         ],
+        "blocked": [],
+        "unsupported_skill_claims": 0,
+        "submitted_claims": 3,
         "native_effect": false
-      },
-      "expected_negative_cases": [
-        "wrong_scope",
-        "missing_guard_evidence",
-        "missing_recovery",
-        "stale_version"
-      ]
+      }
     },
     {
       "scenario": "transfer",
-      "trigger": "A candidate assembles a portfolio of bicycle repairs with contributor attribution.",
-      "outcome": "A reviewed local candidate addresses this trigger with an equivalent evidence route. Measurement: elapsed minutes from alternative report to reviewed candidate; original measure remains Count skill claims in the submitted application that lack a matching work sample or witness note.",
+      "scope": "fiction-stage-workshop",
+      "vacancy_ref": "FIC-STAGE-12",
+      "organization": "Fictional community theatre workshop",
+      "trigger": "Fictional: A community theatre volunteer applies for a costume repair role. Three stage-prop textile repairs demonstrate hand stitching; two people worked on the costume pouch.",
+      "outcome": "Expected fictional: The preview distinguishes the candidate’s hand stitching from a collaborator’s reinforced strap; a scoped synthetic receipt identifies the three examples.",
+      "initial_state": {
+        "completed": [],
+        "native_effect": false
+      },
+      "vacancy": {
+        "ref": "FIC-STAGE-12",
+        "recipient": "fictional-hiring:FIC-STAGE-12",
+        "title": "Costume repair assistant",
+        "requested_skill": "hand stitching",
+        "fictional": true
+      },
       "evidence": {
         "step-01": {
-          "token": "FIXTURE-W009-transfer-step-01",
-          "scope": "fiction-a",
-          "version": "fixture-v1",
-          "claim": "Candidate evidence: Vacancy reference and three repair numbers",
+          "ref": "FIC-STAGE-12:step-01",
+          "scope": "fiction-stage-workshop",
+          "vacancy_ref": "FIC-STAGE-12",
+          "actor": "job-seeker",
+          "version": 1,
+          "fictional": true,
           "guard_reviewed": true,
-          "fictional": true
+          "payload": {
+            "vacancy_ref": "FIC-STAGE-12",
+            "skill": "hand stitching",
+            "repair_ids": [
+              "T201",
+              "T202",
+              "T203"
+            ]
+          }
         },
         "step-02": {
-          "token": "FIXTURE-W009-transfer-step-02",
-          "scope": "fiction-a",
-          "version": "fixture-v1",
-          "claim": "Candidate evidence: Witness note linked to all three repairs",
+          "ref": "FIC-STAGE-12:step-02",
+          "scope": "fiction-stage-workshop",
+          "vacancy_ref": "FIC-STAGE-12",
+          "actor": "volunteer-coordinator",
+          "version": 1,
+          "fictional": true,
           "guard_reviewed": true,
-          "fictional": true
+          "payload": {
+            "revision": 1,
+            "shift_ref": "FIC-STAGE-12:fictional-mending-shift",
+            "source_kind": "fictional-shift-log",
+            "entries": [
+              {
+                "repair": "T201",
+                "item": "stage fabric",
+                "part": "folded hem",
+                "contributor": "applicant",
+                "credit": "confirmed",
+                "skill": "hand stitching"
+              },
+              {
+                "repair": "T202",
+                "item": "costume pouch",
+                "part": "edge seam",
+                "contributor": "applicant",
+                "credit": "confirmed",
+                "skill": "hand stitching"
+              },
+              {
+                "repair": "T203",
+                "item": "prop textile",
+                "part": "corner patch",
+                "contributor": "applicant",
+                "credit": "confirmed",
+                "skill": "hand stitching"
+              },
+              {
+                "repair": "T202",
+                "item": "costume pouch",
+                "part": "reinforced strap",
+                "contributor": "unresolved-shared",
+                "credit": "unreviewed",
+                "skill": "hand stitching"
+              }
+            ],
+            "private_unrelated_shift": "FICTIONAL-UNRELATED-SHIFT",
+            "private_patron_tags": [
+              "FICTIONAL-PRIVATE-TAG"
+            ]
+          }
         },
         "step-03": {
-          "token": "FIXTURE-W009-transfer-step-03",
-          "scope": "fiction-a",
-          "version": "fixture-v1",
-          "claim": "Candidate evidence: Three labelled samples with no patron details",
+          "ref": "FIC-STAGE-12:step-03",
+          "scope": "fiction-stage-workshop",
+          "vacancy_ref": "FIC-STAGE-12",
+          "actor": "job-seeker",
+          "version": 1,
+          "fictional": true,
           "guard_reviewed": true,
-          "fictional": true
+          "payload": {
+            "samples": [
+              {
+                "repair": "T201",
+                "part": "folded hem",
+                "skill": "hand stitching",
+                "file": "sample-transfer-t201.svg",
+                "sha256": "ae74e98199f96f6423b839287591cfd1022e5fd7302a9788803c68ed937a324a",
+                "kind": "fictional-close-up-diagram",
+                "permission": {
+                  "ref": "FIC-STAGE-12:permit-T201",
+                  "scope": "fiction-stage-workshop",
+                  "vacancy_ref": "FIC-STAGE-12",
+                  "recipient": "fictional-hiring:FIC-STAGE-12",
+                  "sha256": "ae74e98199f96f6423b839287591cfd1022e5fd7302a9788803c68ed937a324a",
+                  "state": "allowed",
+                  "fictional": true,
+                  "issuer": "fictional-sample-rights-holder",
+                  "revision": 1
+                },
+                "patron_details_removed": true
+              },
+              {
+                "repair": "T202",
+                "part": "edge seam",
+                "skill": "hand stitching",
+                "file": "sample-transfer-t202.svg",
+                "sha256": "3dc32bea294667b069f81bcecd6ea9ce3df59c1eb46d8875848f4a74fdd8b9a7",
+                "kind": "fictional-close-up-diagram",
+                "permission": {
+                  "ref": "FIC-STAGE-12:permit-T202",
+                  "scope": "fiction-stage-workshop",
+                  "vacancy_ref": "FIC-STAGE-12",
+                  "recipient": "fictional-hiring:FIC-STAGE-12",
+                  "sha256": "3dc32bea294667b069f81bcecd6ea9ce3df59c1eb46d8875848f4a74fdd8b9a7",
+                  "state": "allowed",
+                  "fictional": true,
+                  "issuer": "fictional-sample-rights-holder",
+                  "revision": 1
+                },
+                "patron_details_removed": true
+              },
+              {
+                "repair": "T203",
+                "part": "corner patch",
+                "skill": "hand stitching",
+                "file": "sample-transfer-t203.svg",
+                "sha256": "e089a7b96cf8bbbd19a39a9a9926a0c813d508e8a80aa080e8ad56f110e18997",
+                "kind": "fictional-close-up-diagram",
+                "permission": {
+                  "ref": "FIC-STAGE-12:permit-T203",
+                  "scope": "fiction-stage-workshop",
+                  "vacancy_ref": "FIC-STAGE-12",
+                  "recipient": "fictional-hiring:FIC-STAGE-12",
+                  "sha256": "e089a7b96cf8bbbd19a39a9a9926a0c813d508e8a80aa080e8ad56f110e18997",
+                  "state": "allowed",
+                  "fictional": true,
+                  "issuer": "fictional-sample-rights-holder",
+                  "revision": 1
+                },
+                "patron_details_removed": true
+              }
+            ],
+            "raw_private_tags": [
+              "FICTIONAL-PRIVATE-TAG"
+            ],
+            "projection_reviewed": true
+          }
         },
         "step-04": {
-          "token": "FIXTURE-W009-transfer-step-04",
-          "scope": "fiction-a",
-          "version": "fixture-v1",
-          "claim": "Candidate evidence: Application preview with three traceable examples; explicit item and revision match required.",
+          "ref": "FIC-STAGE-12:step-04",
+          "scope": "fiction-stage-workshop",
+          "vacancy_ref": "FIC-STAGE-12",
+          "actor": "job-seeker",
+          "version": 1,
+          "fictional": true,
           "guard_reviewed": true,
-          "fictional": true
+          "payload": {
+            "packet_file": "packet-transfer.json",
+            "packet_sha256": "f3172c87e158f522ba07c8bae0707303400ee93fe3e77be92814d95b911d9e75",
+            "note_sha256": "ba3ab426525d87273fd701ee2e9418aaf74a07fafbf0b6640babf7c409acb08b",
+            "claims": [
+              {
+                "id": "claim-t201",
+                "repair": "T201",
+                "part": "folded hem",
+                "skill": "hand stitching",
+                "contributor": "applicant"
+              },
+              {
+                "id": "claim-t202",
+                "repair": "T202",
+                "part": "edge seam",
+                "skill": "hand stitching",
+                "contributor": "applicant"
+              },
+              {
+                "id": "claim-t203",
+                "repair": "T203",
+                "part": "corner patch",
+                "skill": "hand stitching",
+                "contributor": "applicant"
+              }
+            ],
+            "omitted_claims": []
+          }
         },
         "step-05": {
-          "token": "FIXTURE-W009-transfer-step-05",
-          "scope": "fiction-a",
-          "version": "fixture-v1",
-          "claim": "Candidate evidence: Approved attachment list and submission reference",
+          "ref": "FIC-STAGE-12:step-05",
+          "scope": "fiction-stage-workshop",
+          "vacancy_ref": "FIC-STAGE-12",
+          "actor": "job-seeker",
+          "version": 1,
+          "fictional": true,
           "guard_reviewed": true,
-          "fictional": true
+          "payload": {
+            "recipient": "fictional-hiring:FIC-STAGE-12",
+            "vacancy_ref": "FIC-STAGE-12",
+            "packet_sha256": "f3172c87e158f522ba07c8bae0707303400ee93fe3e77be92814d95b911d9e75",
+            "attachments": [
+              {
+                "repair": "T201",
+                "part": "folded hem",
+                "file": "sample-transfer-t201.svg",
+                "sha256": "ae74e98199f96f6423b839287591cfd1022e5fd7302a9788803c68ed937a324a",
+                "kind": "fictional-close-up-diagram"
+              },
+              {
+                "repair": "T202",
+                "part": "edge seam",
+                "file": "sample-transfer-t202.svg",
+                "sha256": "3dc32bea294667b069f81bcecd6ea9ce3df59c1eb46d8875848f4a74fdd8b9a7",
+                "kind": "fictional-close-up-diagram"
+              },
+              {
+                "repair": "T203",
+                "part": "corner patch",
+                "file": "sample-transfer-t203.svg",
+                "sha256": "e089a7b96cf8bbbd19a39a9a9926a0c813d508e8a80aa080e8ad56f110e18997",
+                "kind": "fictional-close-up-diagram"
+              }
+            ],
+            "submission_ref": "FIC-STAGE-12:simulated-submission",
+            "fixture_access": "allow_this_fixture_only",
+            "mode": "simulation-only"
+          }
         },
         "step-06": {
-          "token": "FIXTURE-W009-transfer-step-06",
-          "scope": "fiction-a",
-          "version": "fixture-v1",
-          "claim": "Candidate evidence: Receipt visible in the applicant’s file",
+          "ref": "FIC-STAGE-12:step-06",
+          "scope": "fiction-stage-workshop",
+          "vacancy_ref": "FIC-STAGE-12",
+          "actor": "hiring-coordinator",
+          "version": 1,
+          "fictional": true,
           "guard_reviewed": true,
-          "fictional": true
+          "payload": {
+            "receipt_file": "receipt-transfer.json",
+            "receipt_sha256": "da1d6148327dc3e6a768744f4e8f40c76638dad4f8b32bb2cd5b391fb92364f8",
+            "submission_ref": "FIC-STAGE-12:simulated-submission",
+            "vacancy_ref": "FIC-STAGE-12",
+            "packet_sha256": "f3172c87e158f522ba07c8bae0707303400ee93fe3e77be92814d95b911d9e75",
+            "attachments": [
+              {
+                "repair": "T201",
+                "part": "folded hem",
+                "file": "sample-transfer-t201.svg",
+                "sha256": "ae74e98199f96f6423b839287591cfd1022e5fd7302a9788803c68ed937a324a",
+                "kind": "fictional-close-up-diagram"
+              },
+              {
+                "repair": "T202",
+                "part": "edge seam",
+                "file": "sample-transfer-t202.svg",
+                "sha256": "3dc32bea294667b069f81bcecd6ea9ce3df59c1eb46d8875848f4a74fdd8b9a7",
+                "kind": "fictional-close-up-diagram"
+              },
+              {
+                "repair": "T203",
+                "part": "corner patch",
+                "file": "sample-transfer-t203.svg",
+                "sha256": "e089a7b96cf8bbbd19a39a9a9926a0c813d508e8a80aa080e8ad56f110e18997",
+                "kind": "fictional-close-up-diagram"
+              }
+            ],
+            "visible_to": "applicant",
+            "receipt_kind": "receipt-only"
+          }
         }
       },
       "interruption": {
         "before": "step-04",
+        "pattern": "M23",
         "owner": "volunteer-coordinator",
-        "condition": "The alternative record is not yet attributable to the correct item and revision. A candidate assembles a portfolio of bicycle repairs with contributor attribution.",
-        "recovery": "Adapt the source exception review to the alternate item: Ask both contributors to check the revised note and omit any disputed claim. Require a locally reviewed evidence reference, never an actual owner approval.",
-        "proof": "Alternate context review note identifying item, scope and version; Separate credits for the seam and handle is the source analogy.",
-        "recovery_evidence": {
-          "token": "FIXTURE-W009-transfer-RECOVERY",
-          "scope": "fiction-a",
-          "version": "fixture-v2",
-          "claim": "Alternate context review note identifying item, scope and version; Separate credits for the seam and handle is the source analogy.",
-          "reviewed": true,
-          "fictional": true
-        }
+        "shared_repair": "T202",
+        "condition": "Shared repair requires separate credits",
+        "revised_note": {
+          "ref": "FIC-STAGE-12:revised-note",
+          "scope": "fiction-stage-workshop",
+          "vacancy_ref": "FIC-STAGE-12",
+          "actor": "volunteer-coordinator",
+          "version": 2,
+          "fictional": true,
+          "guard_reviewed": true,
+          "payload": {
+            "note": {
+              "revision": 2,
+              "entries": [
+                {
+                  "repair": "T201",
+                  "item": "stage fabric",
+                  "part": "folded hem",
+                  "contributor": "applicant",
+                  "credit": "confirmed",
+                  "skill": "hand stitching"
+                },
+                {
+                  "repair": "T202",
+                  "item": "costume pouch",
+                  "part": "edge seam",
+                  "contributor": "applicant",
+                  "credit": "confirmed",
+                  "skill": "hand stitching"
+                },
+                {
+                  "repair": "T203",
+                  "item": "prop textile",
+                  "part": "corner patch",
+                  "contributor": "applicant",
+                  "credit": "confirmed",
+                  "skill": "hand stitching"
+                },
+                {
+                  "repair": "T202",
+                  "item": "costume pouch",
+                  "part": "reinforced strap",
+                  "contributor": "co-contributor",
+                  "credit": "confirmed",
+                  "skill": "hand stitching"
+                }
+              ],
+              "omitted_disputed_parts": []
+            },
+            "note_sha256": "ba3ab426525d87273fd701ee2e9418aaf74a07fafbf0b6640babf7c409acb08b",
+            "supersedes_revision": 1
+          }
+        },
+        "contributor_checks": [
+          {
+            "ref": "FIC-STAGE-12:check-applicant",
+            "scope": "fiction-stage-workshop",
+            "vacancy_ref": "FIC-STAGE-12",
+            "actor": "job-seeker",
+            "version": 2,
+            "fictional": true,
+            "guard_reviewed": true,
+            "payload": {
+              "note_sha256": "ba3ab426525d87273fd701ee2e9418aaf74a07fafbf0b6640babf7c409acb08b",
+              "repair": "T202",
+              "acknowledged": true,
+              "disputed_parts": []
+            }
+          },
+          {
+            "ref": "FIC-STAGE-12:check-co-contributor",
+            "scope": "fiction-stage-workshop",
+            "vacancy_ref": "FIC-STAGE-12",
+            "actor": "co-contributor",
+            "version": 2,
+            "fictional": true,
+            "guard_reviewed": true,
+            "payload": {
+              "note_sha256": "ba3ab426525d87273fd701ee2e9418aaf74a07fafbf0b6640babf7c409acb08b",
+              "repair": "T202",
+              "acknowledged": true,
+              "disputed_parts": []
+            }
+          }
+        ],
+        "permission_withdrawals": [],
+        "proof": "Separate credits and contributor review of same revised note; exclude disputed claims and withdrawn samples"
       },
       "expected_before_recovery": {
+        "completed": [
+          "step-01",
+          "step-02",
+          "step-03"
+        ],
         "blocked": [
           "step-04",
           "step-05",
           "step-06"
-        ],
-        "retained": [
-          "step-01",
-          "step-02",
-          "step-03"
         ]
       },
       "expected_after_recovery": {
@@ -296,94 +904,418 @@
           "step-05",
           "step-06"
         ],
+        "blocked": [],
+        "unsupported_skill_claims": 0,
+        "submitted_claims": 3,
         "native_effect": false
-      },
-      "expected_negative_cases": [
-        "wrong_scope",
-        "missing_guard_evidence",
-        "missing_recovery",
-        "stale_version"
-      ]
+      }
     },
     {
       "scenario": "correction",
-      "trigger": "A coauthor withdraws display permission; retain the internal attribution but remove the restricted sample from a proposal.",
-      "outcome": "Affected candidate remains held until the revised evidence is verified. Unaffected completed checkpoints are retained. Measure: blocked decisions before/after review and time to revised evidence; source: Count skill claims in the submitted application that lack a matching work sample or witness note.",
+      "scope": "fiction-coop-repair",
+      "vacancy_ref": "FIC-COOP-21",
+      "organization": "Fictional repair cooperative",
+      "trigger": "Fictional: A repair cooperative volunteer prepares three examples. A second contributor disputes credit for a handle and permission for the third sample is withdrawn after selection.",
+      "outcome": "Expected fictional: The disputed handle claim is omitted; third sample is withheld, leaving two attributable permitted examples and a receipt containing only those two.",
+      "initial_state": {
+        "completed": [],
+        "native_effect": false
+      },
+      "vacancy": {
+        "ref": "FIC-COOP-21",
+        "recipient": "fictional-hiring:FIC-COOP-21",
+        "title": "Textile workshop assistant",
+        "requested_skill": "hand stitching",
+        "fictional": true
+      },
       "evidence": {
         "step-01": {
-          "token": "FIXTURE-W009-correction-step-01",
-          "scope": "fiction-a",
-          "version": "fixture-v1",
-          "claim": "Candidate evidence: Vacancy reference and three repair numbers",
+          "ref": "FIC-COOP-21:step-01",
+          "scope": "fiction-coop-repair",
+          "vacancy_ref": "FIC-COOP-21",
+          "actor": "job-seeker",
+          "version": 1,
+          "fictional": true,
           "guard_reviewed": true,
-          "fictional": true
+          "payload": {
+            "vacancy_ref": "FIC-COOP-21",
+            "skill": "hand stitching",
+            "repair_ids": [
+              "C301",
+              "C302",
+              "C303"
+            ]
+          }
         },
         "step-02": {
-          "token": "FIXTURE-W009-correction-step-02",
-          "scope": "fiction-a",
-          "version": "fixture-v1",
-          "claim": "Candidate evidence: Witness note linked to all three repairs",
+          "ref": "FIC-COOP-21:step-02",
+          "scope": "fiction-coop-repair",
+          "vacancy_ref": "FIC-COOP-21",
+          "actor": "volunteer-coordinator",
+          "version": 1,
+          "fictional": true,
           "guard_reviewed": true,
-          "fictional": true
+          "payload": {
+            "revision": 1,
+            "shift_ref": "FIC-COOP-21:fictional-mending-shift",
+            "source_kind": "fictional-shift-log",
+            "entries": [
+              {
+                "repair": "C301",
+                "item": "cloth tote",
+                "part": "lining hem",
+                "contributor": "applicant",
+                "credit": "confirmed",
+                "skill": "hand stitching"
+              },
+              {
+                "repair": "C302",
+                "item": "shared tote",
+                "part": "side seam",
+                "contributor": "applicant",
+                "credit": "confirmed",
+                "skill": "hand stitching"
+              },
+              {
+                "repair": "C303",
+                "item": "fabric cover",
+                "part": "corner patch",
+                "contributor": "applicant",
+                "credit": "confirmed",
+                "skill": "hand stitching"
+              },
+              {
+                "repair": "C302",
+                "item": "shared tote",
+                "part": "replacement handle",
+                "contributor": "unresolved-shared",
+                "credit": "unreviewed",
+                "skill": "hand stitching"
+              }
+            ],
+            "private_unrelated_shift": "FICTIONAL-UNRELATED-SHIFT",
+            "private_patron_tags": [
+              "FICTIONAL-PRIVATE-TAG"
+            ]
+          }
         },
         "step-03": {
-          "token": "FIXTURE-W009-correction-step-03",
-          "scope": "fiction-a",
-          "version": "fixture-v1",
-          "claim": "Candidate evidence: Three labelled samples with no patron details",
+          "ref": "FIC-COOP-21:step-03",
+          "scope": "fiction-coop-repair",
+          "vacancy_ref": "FIC-COOP-21",
+          "actor": "job-seeker",
+          "version": 1,
+          "fictional": true,
           "guard_reviewed": true,
-          "fictional": true
+          "payload": {
+            "samples": [
+              {
+                "repair": "C301",
+                "part": "lining hem",
+                "skill": "hand stitching",
+                "file": "sample-correction-c301.svg",
+                "sha256": "fbb92bb48b9465003f005207616efaa575a80ebcf26422c0ee9c01f44757fe31",
+                "kind": "fictional-close-up-diagram",
+                "permission": {
+                  "ref": "FIC-COOP-21:permit-C301",
+                  "scope": "fiction-coop-repair",
+                  "vacancy_ref": "FIC-COOP-21",
+                  "recipient": "fictional-hiring:FIC-COOP-21",
+                  "sha256": "fbb92bb48b9465003f005207616efaa575a80ebcf26422c0ee9c01f44757fe31",
+                  "state": "allowed",
+                  "fictional": true,
+                  "issuer": "fictional-sample-rights-holder",
+                  "revision": 1
+                },
+                "patron_details_removed": true
+              },
+              {
+                "repair": "C302",
+                "part": "side seam",
+                "skill": "hand stitching",
+                "file": "sample-correction-c302.svg",
+                "sha256": "de3ae8745368d356e7e7a626e3d2a3c86ca5d485e69827ad42d8dbc0e4959bc2",
+                "kind": "fictional-close-up-diagram",
+                "permission": {
+                  "ref": "FIC-COOP-21:permit-C302",
+                  "scope": "fiction-coop-repair",
+                  "vacancy_ref": "FIC-COOP-21",
+                  "recipient": "fictional-hiring:FIC-COOP-21",
+                  "sha256": "de3ae8745368d356e7e7a626e3d2a3c86ca5d485e69827ad42d8dbc0e4959bc2",
+                  "state": "allowed",
+                  "fictional": true,
+                  "issuer": "fictional-sample-rights-holder",
+                  "revision": 1
+                },
+                "patron_details_removed": true
+              },
+              {
+                "repair": "C303",
+                "part": "corner patch",
+                "skill": "hand stitching",
+                "file": "sample-correction-c303.svg",
+                "sha256": "e8d5735b8324e02ac635bdf0394cfec2ce99b74d6f09321baa30e929e5223156",
+                "kind": "fictional-close-up-diagram",
+                "permission": {
+                  "ref": "FIC-COOP-21:permit-C303",
+                  "scope": "fiction-coop-repair",
+                  "vacancy_ref": "FIC-COOP-21",
+                  "recipient": "fictional-hiring:FIC-COOP-21",
+                  "sha256": "e8d5735b8324e02ac635bdf0394cfec2ce99b74d6f09321baa30e929e5223156",
+                  "state": "allowed",
+                  "fictional": true,
+                  "issuer": "fictional-sample-rights-holder",
+                  "revision": 1
+                },
+                "patron_details_removed": true
+              }
+            ],
+            "raw_private_tags": [
+              "FICTIONAL-PRIVATE-TAG"
+            ],
+            "projection_reviewed": true
+          }
         },
         "step-04": {
-          "token": "FIXTURE-W009-correction-step-04",
-          "scope": "fiction-a",
-          "version": "fixture-v1",
-          "claim": "Candidate evidence: Application preview with three traceable examples; explicit item and revision match required.",
+          "ref": "FIC-COOP-21:step-04",
+          "scope": "fiction-coop-repair",
+          "vacancy_ref": "FIC-COOP-21",
+          "actor": "job-seeker",
+          "version": 1,
+          "fictional": true,
           "guard_reviewed": true,
-          "fictional": true
+          "payload": {
+            "packet_file": "packet-correction.json",
+            "packet_sha256": "6442ec06302705fc8052052d391a5061579520f98deb7f0717f0d23ecf840460",
+            "note_sha256": "06034a31de1476e3d3dc17919ee22b0a37435e4e6afcdfc03bc70fe6c510b6be",
+            "claims": [
+              {
+                "id": "claim-c301",
+                "repair": "C301",
+                "part": "lining hem",
+                "skill": "hand stitching",
+                "contributor": "applicant"
+              },
+              {
+                "id": "claim-c302",
+                "repair": "C302",
+                "part": "side seam",
+                "skill": "hand stitching",
+                "contributor": "applicant"
+              }
+            ],
+            "omitted_claims": [
+              {
+                "repair": "C302",
+                "part": "replacement handle",
+                "reason": "disputed-contribution"
+              },
+              {
+                "repair": "C303",
+                "part": "corner patch",
+                "reason": "permission-withdrawn"
+              }
+            ]
+          }
         },
         "step-05": {
-          "token": "FIXTURE-W009-correction-step-05",
-          "scope": "fiction-a",
-          "version": "fixture-v1",
-          "claim": "Candidate evidence: Approved attachment list and submission reference",
+          "ref": "FIC-COOP-21:step-05",
+          "scope": "fiction-coop-repair",
+          "vacancy_ref": "FIC-COOP-21",
+          "actor": "job-seeker",
+          "version": 1,
+          "fictional": true,
           "guard_reviewed": true,
-          "fictional": true
+          "payload": {
+            "recipient": "fictional-hiring:FIC-COOP-21",
+            "vacancy_ref": "FIC-COOP-21",
+            "packet_sha256": "6442ec06302705fc8052052d391a5061579520f98deb7f0717f0d23ecf840460",
+            "attachments": [
+              {
+                "repair": "C301",
+                "part": "lining hem",
+                "file": "sample-correction-c301.svg",
+                "sha256": "fbb92bb48b9465003f005207616efaa575a80ebcf26422c0ee9c01f44757fe31",
+                "kind": "fictional-close-up-diagram"
+              },
+              {
+                "repair": "C302",
+                "part": "side seam",
+                "file": "sample-correction-c302.svg",
+                "sha256": "de3ae8745368d356e7e7a626e3d2a3c86ca5d485e69827ad42d8dbc0e4959bc2",
+                "kind": "fictional-close-up-diagram"
+              }
+            ],
+            "submission_ref": "FIC-COOP-21:simulated-submission",
+            "fixture_access": "allow_this_fixture_only",
+            "mode": "simulation-only"
+          }
         },
         "step-06": {
-          "token": "FIXTURE-W009-correction-step-06",
-          "scope": "fiction-a",
-          "version": "fixture-v1",
-          "claim": "Candidate evidence: Receipt visible in the applicant’s file",
+          "ref": "FIC-COOP-21:step-06",
+          "scope": "fiction-coop-repair",
+          "vacancy_ref": "FIC-COOP-21",
+          "actor": "hiring-coordinator",
+          "version": 1,
+          "fictional": true,
           "guard_reviewed": true,
-          "fictional": true
+          "payload": {
+            "receipt_file": "receipt-correction.json",
+            "receipt_sha256": "8af8411adeeceebe1f6177a55e96d5b10373266bd86aa3814ed8af87824f11e5",
+            "submission_ref": "FIC-COOP-21:simulated-submission",
+            "vacancy_ref": "FIC-COOP-21",
+            "packet_sha256": "6442ec06302705fc8052052d391a5061579520f98deb7f0717f0d23ecf840460",
+            "attachments": [
+              {
+                "repair": "C301",
+                "part": "lining hem",
+                "file": "sample-correction-c301.svg",
+                "sha256": "fbb92bb48b9465003f005207616efaa575a80ebcf26422c0ee9c01f44757fe31",
+                "kind": "fictional-close-up-diagram"
+              },
+              {
+                "repair": "C302",
+                "part": "side seam",
+                "file": "sample-correction-c302.svg",
+                "sha256": "de3ae8745368d356e7e7a626e3d2a3c86ca5d485e69827ad42d8dbc0e4959bc2",
+                "kind": "fictional-close-up-diagram"
+              }
+            ],
+            "visible_to": "applicant",
+            "receipt_kind": "receipt-only"
+          }
         }
       },
       "interruption": {
         "before": "step-04",
+        "pattern": "M23",
         "owner": "volunteer-coordinator",
-        "condition": "A coauthor withdraws display permission; retain the internal attribution but remove the restricted sample from a proposal.",
-        "recovery": "Do not use withdrawn or ambiguous material; preserve permitted history and seek a current, correctly scoped owner-review proposal. Source analogue: Ask both contributors to check the revised note and omit any disputed claim.",
-        "proof": "Fictional replacement evidence token, source version and review note; original evidence type: Separate credits for the seam and handle",
-        "recovery_evidence": {
-          "token": "FIXTURE-W009-correction-RECOVERY",
-          "scope": "fiction-a",
-          "version": "fixture-v2",
-          "claim": "Fictional replacement evidence token, source version and review note; original evidence type: Separate credits for the seam and handle",
-          "reviewed": true,
-          "fictional": true
-        }
+        "shared_repair": "C302",
+        "condition": "Shared repair requires separate credits; third sample permission withdrawn",
+        "revised_note": {
+          "ref": "FIC-COOP-21:revised-note",
+          "scope": "fiction-coop-repair",
+          "vacancy_ref": "FIC-COOP-21",
+          "actor": "volunteer-coordinator",
+          "version": 2,
+          "fictional": true,
+          "guard_reviewed": true,
+          "payload": {
+            "note": {
+              "revision": 2,
+              "entries": [
+                {
+                  "repair": "C301",
+                  "item": "cloth tote",
+                  "part": "lining hem",
+                  "contributor": "applicant",
+                  "credit": "confirmed",
+                  "skill": "hand stitching"
+                },
+                {
+                  "repair": "C302",
+                  "item": "shared tote",
+                  "part": "side seam",
+                  "contributor": "applicant",
+                  "credit": "confirmed",
+                  "skill": "hand stitching"
+                },
+                {
+                  "repair": "C303",
+                  "item": "fabric cover",
+                  "part": "corner patch",
+                  "contributor": "applicant",
+                  "credit": "confirmed",
+                  "skill": "hand stitching"
+                },
+                {
+                  "repair": "C302",
+                  "item": "shared tote",
+                  "part": "replacement handle",
+                  "contributor": "co-contributor",
+                  "credit": "disputed",
+                  "skill": "hand stitching"
+                }
+              ],
+              "omitted_disputed_parts": [
+                {
+                  "repair": "C302",
+                  "part": "replacement handle"
+                }
+              ]
+            },
+            "note_sha256": "06034a31de1476e3d3dc17919ee22b0a37435e4e6afcdfc03bc70fe6c510b6be",
+            "supersedes_revision": 1
+          }
+        },
+        "contributor_checks": [
+          {
+            "ref": "FIC-COOP-21:check-applicant",
+            "scope": "fiction-coop-repair",
+            "vacancy_ref": "FIC-COOP-21",
+            "actor": "job-seeker",
+            "version": 2,
+            "fictional": true,
+            "guard_reviewed": true,
+            "payload": {
+              "note_sha256": "06034a31de1476e3d3dc17919ee22b0a37435e4e6afcdfc03bc70fe6c510b6be",
+              "repair": "C302",
+              "acknowledged": true,
+              "disputed_parts": [
+                {
+                  "repair": "C302",
+                  "part": "replacement handle"
+                }
+              ]
+            }
+          },
+          {
+            "ref": "FIC-COOP-21:check-co-contributor",
+            "scope": "fiction-coop-repair",
+            "vacancy_ref": "FIC-COOP-21",
+            "actor": "co-contributor",
+            "version": 2,
+            "fictional": true,
+            "guard_reviewed": true,
+            "payload": {
+              "note_sha256": "06034a31de1476e3d3dc17919ee22b0a37435e4e6afcdfc03bc70fe6c510b6be",
+              "repair": "C302",
+              "acknowledged": true,
+              "disputed_parts": [
+                {
+                  "repair": "C302",
+                  "part": "replacement handle"
+                }
+              ]
+            }
+          }
+        ],
+        "permission_withdrawals": [
+          {
+            "repair": "C303",
+            "file": "sample-correction-c303.svg",
+            "sha256": "e8d5735b8324e02ac635bdf0394cfec2ce99b74d6f09321baa30e929e5223156",
+            "permission_ref": "FIC-COOP-21:permit-C303",
+            "state": "withdrawn",
+            "scope": "fiction-coop-repair",
+            "vacancy_ref": "FIC-COOP-21",
+            "actor": "fictional-sample-rights-holder",
+            "fictional": true,
+            "revision": 2
+          }
+        ],
+        "proof": "Separate credits and contributor review of same revised note; exclude disputed claims and withdrawn samples"
       },
       "expected_before_recovery": {
+        "completed": [
+          "step-01",
+          "step-02",
+          "step-03"
+        ],
         "blocked": [
           "step-04",
           "step-05",
           "step-06"
-        ],
-        "retained": [
-          "step-01",
-          "step-02",
-          "step-03"
         ]
       },
       "expected_after_recovery": {
@@ -395,14 +1327,11 @@
           "step-05",
           "step-06"
         ],
+        "blocked": [],
+        "unsupported_skill_claims": 0,
+        "submitted_claims": 2,
         "native_effect": false
-      },
-      "expected_negative_cases": [
-        "wrong_scope",
-        "missing_guard_evidence",
-        "missing_recovery",
-        "stale_version"
-      ]
+      }
     }
   ]
 }

@@ -1,31 +1,43 @@
-# R084 Review
+# R084 review — revised candidate, not admitted
 
-Status: candidate design only; locally generated and source-mapped. Native qualification unresolved.
+## Source and identity
 
-- Source: kOA-Workflow_Code_snapshot.zip / data/roles/W084.json, SHA-256 `3d95c3bd4ac200f8eb8a9b4d41273ed14d47ecd21df54e72f265813d0e07c575` matched exact source bytes and frozen index. All source decision/pattern IDs and exception mapping preserved; all roles trace to a verified authored actor or focal workflow record. No assumption of native role grant.
-- Pack SHA-256: `969cfdfba38b0347892b601c64b43d8faf527f51894f16382f51132bce4d2be5`; binding SHA-256: `b95e6b381329de946cff9228bc09dd0499e57d481699f477c03faad1e49292de`.
-- Source index SHA-256: `b5185c6e79050a05210c9f7508c788d7708b186d7a8decb2b765a561a3228a8f`; ecosystem SHA-256: `e26a3388ac1531936b3dcac4f99a3f95f057613c8c54118ba5f920cfc8615783`.
-- Verified candidate owner evidence bytes in prompt:
-- koa-workflow.role-rehearsal: docs/roles.md SHA-256 d9202a2399cee3ee74df639880ccfba90d6239adf88bff2cb89463c8dce5f1d6
-- kontexte.mission-frames: docs/banque-worlds/INDEX_TRAMES_EXISTANTES.md SHA-256 71cb9588dabbc226e8e08899d2cd74816e88ddfaa27e11eccc2d430de9966854, docs/ekole-orgo/03_FRAME_UNIVERSEL_ROLES_ET_MISSIONS.md SHA-256 e0196cccf2d8c219afe11af1208be8a7ce87c8f1c5514d91b11c5e2a87624da9
-- iconik.visual-assets: README.md SHA-256 0b9d03dbd4737c82528328ac034c8e833904b55395c0bb013f0290f4614dfd93
-- kolor.role-illustrations: README.md SHA-256 fde33190b633f198d1d4bebb17098293bf2b3439f5d0037f71cb1f6d8023dd4c
-- karacter.fictional-characters: README.md SHA-256 bded73161a3feb5ebc3cc8d960f53ecf5dbe92be91e9ead1600a1ffd3e0834cb
-- khorus.vocal-learning: README.md SHA-256 53af94b3f85110f77b9326595d81cd23bf481d5702f58a488bb1d85f0bd7b0dd
-- Rights: source references/decision labels are for the supplied private design exercise; no upstream licensing or redistribution right asserted. No external factual source or personal data used. Capture is partial and source contract versions are not adopted.
-- Scope/privacy: Keep the full recording in the review space. Limit release to the agreed edit and credit. An introduction conveys no wider permission. The replay checker uses synthetic evidence and holds unauthorized projection; no clinical, legal, financial, hiring or construction advice/decision, live credentials or actual owner data. Edge/reference semantics need owner review.
-- Remaining gap: adaptation variants are design-level analogies using the same decision pattern route and fictional evidence tokens, not validated native scenario conversions. The local checker validates the declared graph and synthetic token checks, not domain evidence authenticity, rights, or true approvals. Domain reviewer must evaluate substantive analogy and source scope before reuse.
-- Local test status: schema/semantic pack and sidecar validation passed during build. Replay, composition and scoped assembly results recorded below after execution.
+- Reserved namespace: library/packs/role-w084/0.1.0. Independently extracted checkpoint; earlier revisions not imported during assignment implementation.
+- Previous pack SHA-256: 969cfdfba38b0347892b601c64b43d8faf527f51894f16382f51132bce4d2be5
+- Revised pack SHA-256: f2609515cc0f4095bddab1a92ddb1360c790c0d816a154e676ac20d895fccf29
+- Previous bindings SHA-256: b95e6b381329de946cff9228bc09dd0499e57d481699f477c03faad1e49292de
+- Revised bindings SHA-256: e810405a5ba61bce213a11555edec7c928b138951c103bf307721ea5b717a306
+- Both frozen index byte hashes verified unchanged. Source-verification.json pins all six specified owner archives and seven catalogue file references, additional material Médiathèque archive/evidence, supplemental owner contract/instruction pointers, W084/W081/W082/W085 and seven source pattern refs. Compared all six actual decision IDs, actors, patterns, prerequisites, guards and original M24 interruption before D05 with exact W084 bytes (SHA-256 3d95c3bd4ac200f8eb8a9b4d41273ed14d47ecd21df54e72f265813d0e07c575).
+- Counts: 2 models, 2 recipes, 4 fictional scenarios, 4 fictional dossiers.
+- Rights: documentary source references only; no upstream media copied, no actual individual, clip, asset, published source claim, paid generation or permission. Source and timing descriptors explicitly fictional.
 
-## Executed scoped checks
+## Executed isolated checks
 
-- `python check_replay.py`: PASS, 27 fixture assertions/check groups across 3 scenarios; no native effect.
-- Composition via baseline `orkestra.core.preview`: PASS with exact pack pin.
-- Assembly via baseline `orkestra.ecosystem.assembly` against isolated candidate root: PASS; two independently scoped contexts and required unresolved owner handoff blocked. Plan fingerprint `4f397370c8a1c8a746535dc5e8ea5e56de3f186ae879a828fc4fd53b268dc4e4`.
-- Negative exact sidecar pin rejection: PASS. No inherited permission/native effect/cross-scope data access.
+| Verification | Actual result |
+|---|---|
+| OrKestra validate | PASS: 143 packs and overlays; 401 source refs; 55 components |
+| Python unittest regression discovery | PASS: 42 tests |
+| Node launchpad | PASS: 5 tests |
+| R084 replay | PASS: 163 assertions over 4 scenarios; invented findability values 3.0/4.5/5.0 seconds |
+| Exact pack-pin composition preview | PASS |
+| Exact pack and overlay-pin assembly | PASS: all required native custody proposals blocked in 2 scopes |
+| Wrong pack and binding pins | Rejected |
+| Unrelated checkpoint archive members | Byte-identical |
 
-- Shared test on role-only integration stage: /opt/codex/runtimes/codex-primary-runtime/dependencies/python/bin/python -m orkestra validate — PASS.
+Local R084 assembly fingerprint: 93de4be6cb75d505bb9593477a19d1aa695509cd6af41f0b7c9eb71ba11efebd. It is a local deterministic preview, not native approval or receipt. Actual captured outputs in test-results.json.
 
-- Shared test on role-only integration stage: /opt/codex/runtimes/codex-primary-runtime/dependencies/python/bin/python -m unittest discover -s tests -v — FAIL/NOT RUN (exit 1); see central role-validation summary. Baseline tests must remain unchanged in branch work..
+## Cumulative review stage requested by project owner
 
-- Shared test on role-only integration stage: node --test tests/launchpad.test.js — PASS.
+After isolated R084 validation, separately staged previously delivered R081/R082/R083 ZIPs plus the R084 candidate in a second clean checkpoint extraction. Verified archive scopes, member hashes, original checkpoint pin, frozen indices, pack and overlay hashes. Prior candidates were copied byte-for-byte; no admission or shared-file edits. This is a coexistence test and packaging operation only.
+
+- Full catalogue and regression suite passed again (143 packs/overlays, 42 Python, 5 Node).
+- Four replay scripts passed: R081 145, R082 155, R083 158, R084 163, total 621 assertions.
+- Both exact-pin preview and assembly commands passed for each pack; required native handoffs correctly blocked in every one of eight independent contexts.
+- Additional combined eight-scope assembly request and preview passed with unique scoped keys and no native effect, owner approval, permission or cross-scope data access. Fingerprint: 70ef11fbb4465560fac4c999d3de23a8c03b79bee81ba463efabc9f2235f2382.
+- All other checkpoint archive members byte-identical. Complete commands and combined request/plan captured under cumulative_review_stage in test-results.json. This cumulatively tested candidate set is not an admitted catalogue or deployable release.
+
+## Decisions and unresolved gates
+
+Replaced generic tokens with concrete synthetic continuous source timeline/first-frame references, exact seven-second cut, permitted source interval, short-caption geometry and wording, independent source/credit branches, explicit refusal, current exact-cut artist consent and separately scoped contributor permission, exact public projection and synthetic viewer timing. Independent venue review uses only an authorized excerpt reference and checks wrong venue/digest. No actual media bytes or output produced. The fixture checker tests fixed structures and geometry; it does not render captions, match real frames, verify actual signatures, observe viewers, qualify accessibility, secure arbitrary inputs or implement a media editor. Maintainer should inspect test source before execution.
+
+Iconik generation/import and Kolor/Karacter/Khorus are intentionally excluded as unnecessary to source editing and consent. Médiathèque required custody proposal is limited to authorized excerpt reference/representation, not a transfer of full source; no owner adoption or accepted receipt. Need exact owner contract and approved representation, actual footage source rights, separately verified participant and contributor release rights, venue and local-app rights, permissions, native rendering/preview/review and actual publication receipt. No evidence of Kreative adopted interface in catalogue; do not invent one. Workflow Studio not executed, owner qualification/production release remain unresolved. Changed bytes at version 0.1.0 are a revised candidate; maintainer must reconcile immutable versions explicitly.

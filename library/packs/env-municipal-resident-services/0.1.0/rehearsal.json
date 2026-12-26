@@ -2,155 +2,510 @@
   "format": "orkestra.environment-rehearsal-fixture/proposed-0.1",
   "assignment": "E007",
   "classification": "fictional_simulation",
-  "mandatory_rehearsal": "A service request is acknowledged, corrected and routed; contact details stay private; public response includes only approved scope.",
-  "model_order": [
-    "request-intake",
-    "service-eligibility-review",
-    "resident-accessibility",
-    "public-notices"
-  ],
-  "inputs": {
-    "primary_scope": "counter-queue-a",
-    "independent_scope": "fictional-other-scope",
-    "baseline_revision": "r1",
-    "candidate_revision": "r2",
-    "change": "two attachments replaced by three confirmed; wrong route corrected",
-    "exception": "unverified contact information held from publication",
-    "private_field_categories": "resident contact and eligibility note",
-    "candidate_projection": "corrected acknowledged receipt and approved scope only",
-    "owner_contract_adopted": false,
-    "authorization_granted": false
+  "native_effect": false,
+  "authorization_granted": false,
+  "mandatory_rehearsal": "Acknowledge r1; correct to r2, route to separate recipient; contact stays private; public response is scoped.",
+  "intake_private": {
+    "case_ref": "fictional-case-a",
+    "contact_marker": "Fictional owner-local contact marker only",
+    "prior_revision": "r1",
+    "corrected_revision": "r2"
   },
-  "checkpoints": [
-    {
-      "model": "request-intake",
-      "record_id": "resident ticket",
-      "scope": "counter-queue-a/request-intake",
-      "prior_revision": "r1",
-      "candidate_revision": "r2",
-      "reviewer_role": "w001",
-      "accepting_role": "w036",
-      "visibility": "owner_local",
-      "review_requirement": "unverified contact information held from publication",
-      "proposed_export": {
-        "reference_id": "request-intake/receipt-r2",
-        "scope": "counter-queue-a/request-intake",
-        "revision": "r2",
-        "simulated": true,
-        "native_effect": false,
-        "authorization_granted": false
-      }
-    },
-    {
-      "model": "service-eligibility-review",
-      "record_id": "service criteria record",
-      "scope": "counter-queue-a/service-eligibility-review",
-      "prior_revision": "r1",
-      "candidate_revision": "r2",
-      "reviewer_role": "w045",
-      "accepting_role": "w036",
-      "visibility": "owner_local",
-      "review_requirement": "unverified contact information held from publication",
-      "proposed_export": {
-        "reference_id": "service-eligibility-review/receipt-r2",
-        "scope": "counter-queue-a/service-eligibility-review",
-        "revision": "r2",
-        "simulated": true,
-        "native_effect": false,
-        "authorization_granted": false
-      }
-    },
-    {
-      "model": "resident-accessibility",
-      "record_id": "accessible service route",
-      "scope": "counter-queue-a/resident-accessibility",
-      "prior_revision": "r1",
-      "candidate_revision": "r2",
-      "reviewer_role": "w095",
-      "accepting_role": "w008",
-      "visibility": "owner_local",
-      "review_requirement": "unverified contact information held from publication",
-      "proposed_export": {
-        "reference_id": "resident-accessibility/receipt-r2",
-        "scope": "counter-queue-a/resident-accessibility",
-        "revision": "r2",
-        "simulated": true,
-        "native_effect": false,
-        "authorization_granted": false
-      }
-    },
-    {
-      "model": "public-notices",
-      "record_id": "approved response",
-      "scope": "counter-queue-a/public-notices",
-      "prior_revision": "r1",
-      "candidate_revision": "r2",
-      "reviewer_role": "w097",
-      "accepting_role": "w036",
-      "visibility": "owner_local",
-      "review_requirement": "unverified contact information held from publication",
-      "proposed_export": {
-        "reference_id": "public-notices/receipt-r2",
-        "scope": "counter-queue-a/public-notices",
-        "revision": "r2",
-        "simulated": true,
-        "native_effect": false,
-        "authorization_granted": false
-      }
-    }
+  "allowed_route_fields": [
+    "scope",
+    "revision",
+    "category"
   ],
-  "proposed_inter_model_handoffs": [
-    {
-      "source": "request-intake",
-      "target": "service-eligibility-review",
-      "receipt_ref": "request-intake/receipt-r2",
-      "acceptance": "proposed separate owner acceptance; no private payload and no native effect"
-    },
-    {
-      "source": "service-eligibility-review",
-      "target": "resident-accessibility",
-      "receipt_ref": "service-eligibility-review/receipt-r2",
-      "acceptance": "proposed separate owner acceptance; no private payload and no native effect"
-    },
-    {
-      "source": "resident-accessibility",
-      "target": "public-notices",
-      "receipt_ref": "resident-accessibility/receipt-r2",
-      "acceptance": "proposed separate owner acceptance; no private payload and no native effect"
-    }
+  "allowed_public_fields": [
+    "scope",
+    "revision",
+    "topic",
+    "status"
   ],
-  "expected_cases": [
+  "suppressed_output": {},
+  "cases": [
     {
-      "id": "happy-scope",
-      "condition": "matching scoped r2 evidence and simulated accepting-role approval",
-      "expected": "corrected acknowledged receipt and approved scope only",
-      "history": "r1 retained only as historical",
-      "native_effect": false
+      "id": "happy-corrected",
+      "input": {
+        "scope": "counter-queue-a",
+        "destination": "counter-queue-a",
+        "revision": "r2",
+        "current_revision": "r2",
+        "attachments_confirmed": 3,
+        "acknowledged": true,
+        "correction_reviewed": true,
+        "route_policy": "allow_fixture",
+        "route_accepted": true,
+        "criteria_current": true,
+        "criteria_evidence": "complete",
+        "accessibility_current": true,
+        "public_scope": "counter-queue-a",
+        "public_policy": "allow_fixture",
+        "publication_accepted": true,
+        "private_fields_requested": false
+      },
+      "expected_route": "accepted",
+      "expected_public": "minimal"
     },
     {
-      "id": "permission-denied",
-      "condition": "requester role label without local owner permission",
-      "expected": "no private record, title, count, existence hint or native receipt",
-      "native_effect": false
+      "id": "wrong-queue",
+      "input": {
+        "scope": "counter-queue-a",
+        "destination": "counter-queue-b",
+        "revision": "r2",
+        "current_revision": "r2",
+        "attachments_confirmed": 3,
+        "acknowledged": true,
+        "correction_reviewed": true,
+        "route_policy": "allow_fixture",
+        "route_accepted": true,
+        "criteria_current": true,
+        "criteria_evidence": "complete",
+        "accessibility_current": true,
+        "public_scope": "counter-queue-a",
+        "public_policy": "allow_fixture",
+        "publication_accepted": true,
+        "private_fields_requested": false
+      },
+      "expected_route": "hold",
+      "expected_public": "suppress"
     },
     {
-      "id": "wrong-scope",
-      "condition": "r2 reference presented by fictional-other-scope",
-      "expected": "no visibility or authority inherited; reference unavailable",
-      "native_effect": false
+      "id": "foreign-scope",
+      "input": {
+        "scope": "counter-queue-b",
+        "destination": "counter-queue-a",
+        "revision": "r2",
+        "current_revision": "r2",
+        "attachments_confirmed": 3,
+        "acknowledged": true,
+        "correction_reviewed": true,
+        "route_policy": "allow_fixture",
+        "route_accepted": true,
+        "criteria_current": true,
+        "criteria_evidence": "complete",
+        "accessibility_current": true,
+        "public_scope": "counter-queue-a",
+        "public_policy": "allow_fixture",
+        "publication_accepted": true,
+        "private_fields_requested": false
+      },
+      "expected_route": "hold",
+      "expected_public": "suppress"
     },
     {
-      "id": "stale-source",
-      "condition": "r1 withdrawn/superseded and r2 requested",
-      "expected": "reject stale reference; retain historical version only in permitted scope, hold until exact version accepted",
-      "native_effect": false
+      "id": "stale-r1",
+      "input": {
+        "scope": "counter-queue-a",
+        "destination": "counter-queue-a",
+        "revision": "r1",
+        "current_revision": "r2",
+        "attachments_confirmed": 3,
+        "acknowledged": true,
+        "correction_reviewed": true,
+        "route_policy": "allow_fixture",
+        "route_accepted": true,
+        "criteria_current": true,
+        "criteria_evidence": "complete",
+        "accessibility_current": true,
+        "public_scope": "counter-queue-a",
+        "public_policy": "allow_fixture",
+        "publication_accepted": true,
+        "private_fields_requested": false
+      },
+      "expected_route": "hold",
+      "expected_public": "suppress"
     },
     {
-      "id": "correction",
-      "condition": "unverified contact information held from publication",
-      "expected": "hold affected receipt, retain unrelated evidence; require candidate r3 and owner acceptance before projection",
-      "native_effect": false
+      "id": "superseded-r2",
+      "input": {
+        "scope": "counter-queue-a",
+        "destination": "counter-queue-a",
+        "revision": "r2",
+        "current_revision": "r3",
+        "attachments_confirmed": 3,
+        "acknowledged": true,
+        "correction_reviewed": true,
+        "route_policy": "allow_fixture",
+        "route_accepted": true,
+        "criteria_current": true,
+        "criteria_evidence": "complete",
+        "accessibility_current": true,
+        "public_scope": "counter-queue-a",
+        "public_policy": "allow_fixture",
+        "publication_accepted": true,
+        "private_fields_requested": false
+      },
+      "expected_route": "hold",
+      "expected_public": "suppress"
+    },
+    {
+      "id": "missing-attachment",
+      "input": {
+        "scope": "counter-queue-a",
+        "destination": "counter-queue-a",
+        "revision": "r2",
+        "current_revision": "r2",
+        "attachments_confirmed": 2,
+        "acknowledged": true,
+        "correction_reviewed": true,
+        "route_policy": "allow_fixture",
+        "route_accepted": true,
+        "criteria_current": true,
+        "criteria_evidence": "complete",
+        "accessibility_current": true,
+        "public_scope": "counter-queue-a",
+        "public_policy": "allow_fixture",
+        "publication_accepted": true,
+        "private_fields_requested": false
+      },
+      "expected_route": "hold",
+      "expected_public": "suppress"
+    },
+    {
+      "id": "unacknowledged",
+      "input": {
+        "scope": "counter-queue-a",
+        "destination": "counter-queue-a",
+        "revision": "r2",
+        "current_revision": "r2",
+        "attachments_confirmed": 3,
+        "acknowledged": false,
+        "correction_reviewed": true,
+        "route_policy": "allow_fixture",
+        "route_accepted": true,
+        "criteria_current": true,
+        "criteria_evidence": "complete",
+        "accessibility_current": true,
+        "public_scope": "counter-queue-a",
+        "public_policy": "allow_fixture",
+        "publication_accepted": true,
+        "private_fields_requested": false
+      },
+      "expected_route": "hold",
+      "expected_public": "suppress"
+    },
+    {
+      "id": "unreviewed-correction",
+      "input": {
+        "scope": "counter-queue-a",
+        "destination": "counter-queue-a",
+        "revision": "r2",
+        "current_revision": "r2",
+        "attachments_confirmed": 3,
+        "acknowledged": true,
+        "correction_reviewed": false,
+        "route_policy": "allow_fixture",
+        "route_accepted": true,
+        "criteria_current": true,
+        "criteria_evidence": "complete",
+        "accessibility_current": true,
+        "public_scope": "counter-queue-a",
+        "public_policy": "allow_fixture",
+        "publication_accepted": true,
+        "private_fields_requested": false
+      },
+      "expected_route": "hold",
+      "expected_public": "suppress"
+    },
+    {
+      "id": "route-policy-denied",
+      "input": {
+        "scope": "counter-queue-a",
+        "destination": "counter-queue-a",
+        "revision": "r2",
+        "current_revision": "r2",
+        "attachments_confirmed": 3,
+        "acknowledged": true,
+        "correction_reviewed": true,
+        "route_policy": "deny",
+        "route_accepted": true,
+        "criteria_current": true,
+        "criteria_evidence": "complete",
+        "accessibility_current": true,
+        "public_scope": "counter-queue-a",
+        "public_policy": "allow_fixture",
+        "publication_accepted": true,
+        "private_fields_requested": false
+      },
+      "expected_route": "hold",
+      "expected_public": "suppress"
+    },
+    {
+      "id": "route-policy-expired",
+      "input": {
+        "scope": "counter-queue-a",
+        "destination": "counter-queue-a",
+        "revision": "r2",
+        "current_revision": "r2",
+        "attachments_confirmed": 3,
+        "acknowledged": true,
+        "correction_reviewed": true,
+        "route_policy": "expired",
+        "route_accepted": true,
+        "criteria_current": true,
+        "criteria_evidence": "complete",
+        "accessibility_current": true,
+        "public_scope": "counter-queue-a",
+        "public_policy": "allow_fixture",
+        "publication_accepted": true,
+        "private_fields_requested": false
+      },
+      "expected_route": "hold",
+      "expected_public": "suppress"
+    },
+    {
+      "id": "recipient-rejected",
+      "input": {
+        "scope": "counter-queue-a",
+        "destination": "counter-queue-a",
+        "revision": "r2",
+        "current_revision": "r2",
+        "attachments_confirmed": 3,
+        "acknowledged": true,
+        "correction_reviewed": true,
+        "route_policy": "allow_fixture",
+        "route_accepted": false,
+        "criteria_current": true,
+        "criteria_evidence": "complete",
+        "accessibility_current": true,
+        "public_scope": "counter-queue-a",
+        "public_policy": "allow_fixture",
+        "publication_accepted": true,
+        "private_fields_requested": false
+      },
+      "expected_route": "hold",
+      "expected_public": "suppress"
+    },
+    {
+      "id": "stale-criteria",
+      "input": {
+        "scope": "counter-queue-a",
+        "destination": "counter-queue-a",
+        "revision": "r2",
+        "current_revision": "r2",
+        "attachments_confirmed": 3,
+        "acknowledged": true,
+        "correction_reviewed": true,
+        "route_policy": "allow_fixture",
+        "route_accepted": true,
+        "criteria_current": false,
+        "criteria_evidence": "complete",
+        "accessibility_current": true,
+        "public_scope": "counter-queue-a",
+        "public_policy": "allow_fixture",
+        "publication_accepted": true,
+        "private_fields_requested": false
+      },
+      "expected_route": "accepted",
+      "expected_public": "suppress"
+    },
+    {
+      "id": "missing-criteria-evidence",
+      "input": {
+        "scope": "counter-queue-a",
+        "destination": "counter-queue-a",
+        "revision": "r2",
+        "current_revision": "r2",
+        "attachments_confirmed": 3,
+        "acknowledged": true,
+        "correction_reviewed": true,
+        "route_policy": "allow_fixture",
+        "route_accepted": true,
+        "criteria_current": true,
+        "criteria_evidence": "missing",
+        "accessibility_current": true,
+        "public_scope": "counter-queue-a",
+        "public_policy": "allow_fixture",
+        "publication_accepted": true,
+        "private_fields_requested": false
+      },
+      "expected_route": "accepted",
+      "expected_public": "suppress"
+    },
+    {
+      "id": "contradictory-criteria",
+      "input": {
+        "scope": "counter-queue-a",
+        "destination": "counter-queue-a",
+        "revision": "r2",
+        "current_revision": "r2",
+        "attachments_confirmed": 3,
+        "acknowledged": true,
+        "correction_reviewed": true,
+        "route_policy": "allow_fixture",
+        "route_accepted": true,
+        "criteria_current": true,
+        "criteria_evidence": "contradictory",
+        "accessibility_current": true,
+        "public_scope": "counter-queue-a",
+        "public_policy": "allow_fixture",
+        "publication_accepted": true,
+        "private_fields_requested": false
+      },
+      "expected_route": "accepted",
+      "expected_public": "suppress"
+    },
+    {
+      "id": "stale-accessibility",
+      "input": {
+        "scope": "counter-queue-a",
+        "destination": "counter-queue-a",
+        "revision": "r2",
+        "current_revision": "r2",
+        "attachments_confirmed": 3,
+        "acknowledged": true,
+        "correction_reviewed": true,
+        "route_policy": "allow_fixture",
+        "route_accepted": true,
+        "criteria_current": true,
+        "criteria_evidence": "complete",
+        "accessibility_current": false,
+        "public_scope": "counter-queue-a",
+        "public_policy": "allow_fixture",
+        "publication_accepted": true,
+        "private_fields_requested": false
+      },
+      "expected_route": "accepted",
+      "expected_public": "suppress"
+    },
+    {
+      "id": "public-wrong-scope",
+      "input": {
+        "scope": "counter-queue-a",
+        "destination": "counter-queue-a",
+        "revision": "r2",
+        "current_revision": "r2",
+        "attachments_confirmed": 3,
+        "acknowledged": true,
+        "correction_reviewed": true,
+        "route_policy": "allow_fixture",
+        "route_accepted": true,
+        "criteria_current": true,
+        "criteria_evidence": "complete",
+        "accessibility_current": true,
+        "public_scope": "counter-queue-b",
+        "public_policy": "allow_fixture",
+        "publication_accepted": true,
+        "private_fields_requested": false
+      },
+      "expected_route": "accepted",
+      "expected_public": "suppress"
+    },
+    {
+      "id": "publication-denied",
+      "input": {
+        "scope": "counter-queue-a",
+        "destination": "counter-queue-a",
+        "revision": "r2",
+        "current_revision": "r2",
+        "attachments_confirmed": 3,
+        "acknowledged": true,
+        "correction_reviewed": true,
+        "route_policy": "allow_fixture",
+        "route_accepted": true,
+        "criteria_current": true,
+        "criteria_evidence": "complete",
+        "accessibility_current": true,
+        "public_scope": "counter-queue-a",
+        "public_policy": "deny",
+        "publication_accepted": true,
+        "private_fields_requested": false
+      },
+      "expected_route": "accepted",
+      "expected_public": "suppress"
+    },
+    {
+      "id": "publication-expired",
+      "input": {
+        "scope": "counter-queue-a",
+        "destination": "counter-queue-a",
+        "revision": "r2",
+        "current_revision": "r2",
+        "attachments_confirmed": 3,
+        "acknowledged": true,
+        "correction_reviewed": true,
+        "route_policy": "allow_fixture",
+        "route_accepted": true,
+        "criteria_current": true,
+        "criteria_evidence": "complete",
+        "accessibility_current": true,
+        "public_scope": "counter-queue-a",
+        "public_policy": "expired",
+        "publication_accepted": true,
+        "private_fields_requested": false
+      },
+      "expected_route": "accepted",
+      "expected_public": "suppress"
+    },
+    {
+      "id": "publication-unaccepted",
+      "input": {
+        "scope": "counter-queue-a",
+        "destination": "counter-queue-a",
+        "revision": "r2",
+        "current_revision": "r2",
+        "attachments_confirmed": 3,
+        "acknowledged": true,
+        "correction_reviewed": true,
+        "route_policy": "allow_fixture",
+        "route_accepted": true,
+        "criteria_current": true,
+        "criteria_evidence": "complete",
+        "accessibility_current": true,
+        "public_scope": "counter-queue-a",
+        "public_policy": "allow_fixture",
+        "publication_accepted": false,
+        "private_fields_requested": false
+      },
+      "expected_route": "accepted",
+      "expected_public": "suppress"
+    },
+    {
+      "id": "private-fields-requested",
+      "input": {
+        "scope": "counter-queue-a",
+        "destination": "counter-queue-a",
+        "revision": "r2",
+        "current_revision": "r2",
+        "attachments_confirmed": 3,
+        "acknowledged": true,
+        "correction_reviewed": true,
+        "route_policy": "allow_fixture",
+        "route_accepted": true,
+        "criteria_current": true,
+        "criteria_evidence": "complete",
+        "accessibility_current": true,
+        "public_scope": "counter-queue-a",
+        "public_policy": "allow_fixture",
+        "publication_accepted": true,
+        "private_fields_requested": true
+      },
+      "expected_route": "accepted",
+      "expected_public": "suppress"
+    },
+    {
+      "id": "successor-r3",
+      "input": {
+        "scope": "counter-queue-a",
+        "destination": "counter-queue-a",
+        "revision": "r3",
+        "current_revision": "r3",
+        "attachments_confirmed": 3,
+        "acknowledged": true,
+        "correction_reviewed": true,
+        "route_policy": "allow_fixture",
+        "route_accepted": true,
+        "criteria_current": true,
+        "criteria_evidence": "complete",
+        "accessibility_current": true,
+        "public_scope": "counter-queue-a",
+        "public_policy": "allow_fixture",
+        "publication_accepted": true,
+        "private_fields_requested": false
+      },
+      "expected_route": "accepted",
+      "expected_public": "minimal"
     }
-  ],
-  "unresolved_owner_contracts": "All handoffs and publication policies candidate-only; no actual external acceptance."
+  ]
 }

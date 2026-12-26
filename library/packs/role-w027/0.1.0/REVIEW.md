@@ -1,31 +1,41 @@
-# R027 Review
+# R027 candidate review
 
-Status: candidate design only; locally generated and source-mapped. Native qualification unresolved.
+## Disposition
+Revised design candidate for role-w027@0.1.0, not admitted immutable bytes. Generic checkpoint scenario and proof descriptions audited against exact source. Replaced with concrete notification-only receipt and counter evidence, queue records, exact same-event correlation, batch and stale preview, individual suppression, private clarification, bounded observation and acknowledgment artifacts. Earlier contributions neither modified nor merged. Maintainer review required before replacement.
 
-- Source: kOA-Workflow_Code_snapshot.zip / data/roles/W027.json, SHA-256 `9bca99b987c7f4164426f6e29f1318a60c9dc0cd6ef6e91256fb549b59faa90b` matched exact source bytes and frozen index. All source decision/pattern IDs and exception mapping preserved; all roles trace to a verified authored actor or focal workflow record. No assumption of native role grant.
-- Pack SHA-256: `57b25a992145451cb98924a51edcb8d4cf0fa139959cafe28f797e5dac4db231`; binding SHA-256: `6035a2c05e9e1076920ddc92ba5ec58b8526505a18d0baba3f649e9b622e3dda`.
-- Source index SHA-256: `b5185c6e79050a05210c9f7508c788d7708b186d7a8decb2b765a561a3228a8f`; ecosystem SHA-256: `e26a3388ac1531936b3dcac4f99a3f95f057613c8c54118ba5f920cfc8615783`.
-- Verified candidate owner evidence bytes in prompt:
-- koa-workflow.role-rehearsal: docs/roles.md SHA-256 d9202a2399cee3ee74df639880ccfba90d6239adf88bff2cb89463c8dce5f1d6
-- kontexte.mission-frames: docs/banque-worlds/INDEX_TRAMES_EXISTANTES.md SHA-256 71cb9588dabbc226e8e08899d2cd74816e88ddfaa27e11eccc2d430de9966854, docs/ekole-orgo/03_FRAME_UNIVERSEL_ROLES_ET_MISSIONS.md SHA-256 e0196cccf2d8c219afe11af1208be8a7ce87c8f1c5514d91b11c5e2a87624da9
-- klinik.clinical-simulation: docs/PATHOS_INTEGRATION.md SHA-256 e3b5c5e0bd20b833b8c083020d253141a082532beb72fcd9cb4c0306a7632d69
-- pathos.pathology-reference: README.md SHA-256 013d2b3c67c2fa53fbf043d57f28903d91b8d882fdcaed5bf1c3e8bff87ad93c
-- konfid.policy-binding: docs/BRANCH08_POLICY_BRIDGE.md SHA-256 c1d599a6fa5874a5b205e61b88618c422abe859e5ce9d4e8439c35647d636825
-- mediatheque.evidence-custody: README.md SHA-256 985c98fae169eb68d6788958501435ade478cebb2b2645298bd79c8fc72a8990
-- Rights: source references/decision labels are for the supplied private design exercise; no upstream licensing or redistribution right asserted. No external factual source or personal data used. Capture is partial and source contract versions are not adopted.
-- Scope/privacy: This exercise concerns notification records only. Keep product names and personal details out of the reminder log. The replay checker uses synthetic evidence and holds unauthorized projection; no clinical, legal, financial, hiring or construction advice/decision, live credentials or actual owner data. Edge/reference semantics need owner review.
-- Remaining gap: adaptation variants are design-level analogies using the same decision pattern route and fictional evidence tokens, not validated native scenario conversions. The local checker validates the declared graph and synthetic token checks, not domain evidence authenticity, rights, or true approvals. Domain reviewer must evaluate substantive analogy and source scope before reuse.
-- Local test status: schema/semantic pack and sidecar validation passed during build. Replay, composition and scoped assembly results recorded below after execution.
+## Sources and rights
+- W027 source member exact hash 9bca99b987c7f4164426f6e29f1318a60c9dc0cd6ef6e91256fb549b59faa90b; six native decisions/seven distinct pattern IDs including M14, source guards and dependencies verified. W036/W076/W058/W007 role references are explicit analogies.
+- Both frozen indices preserved and verified. 401 upstream refs (196 unique archive members); all 55 observed owners and 62 selected evidence files verified against expanded SmartDump. All catalogue evidence for eight relevant owners consulted and matched; Orgo and Kor included because source stations name them. Source-verification.json contains exact archive/member hashes and supplementary docs; no adopted contracts.
+- No actual public-source claims, external source records, owner source redistribution, product names, clinical or customer data. All concrete artifacts newly authored fictional data. Byte verification establishes identity of references only; rights, authority, current facts and clinical/operational applicability unqualified.
 
-## Executed scoped checks
+## Executed tests
+| Check | Actual result |
+|---|---|
+| python -m orkestra validate | PASS; 143 packs and 143 overlays, 401 refs, 55 components |
+| python -m unittest discover -s tests -v | PASS; 42/42 |
+| node --test tests/launchpad.test.js | PASS; 5/5 |
+| python tools/verify_upstream.py SMARTDUMP | PASS; 401 refs, 196 unique files, no mismatches |
+| python tools/verify_ecosystem.py SMARTDUMP | PASS; 55 owners, 62 evidence files, no mismatches |
+| python library/packs/role-w027/0.1.0/check_replay.py | PASS; 3 positive scenarios, 90 deliberate rejection checks; zero additional same-collection alerts per 15–30 simulated observation window, one unrelated delivery and one acknowledged fictional private clarification per case |
+| python -m orkestra preview library/packs/role-w027/0.1.0/composition.json | PASS; candidate-only, not native-importable |
+| python -m orkestra assembly library/packs/role-w027/0.1.0/assembly.json | PASS as offline preview; 2 independent scopes BLOCKED by required Orgo proposal; optional Kor proposal unresolved, no owner approval/native effect/cross-scope access |
+| Modified pack / overlay digest | PASS; each rejected with CLI exit 2 |
+| Scope | PASS; 1,769 baseline files outside reserved directory unchanged; both frozen indices preserved |
 
-- `python check_replay.py`: PASS, 24 fixture assertions/check groups across 3 scenarios; no native effect.
-- Composition via baseline `orkestra.core.preview`: PASS with exact pack pin.
-- Assembly via baseline `orkestra.ecosystem.assembly` against isolated candidate root: PASS; two independently scoped contexts and required unresolved owner handoff blocked. Plan fingerprint `01d195c4d0a2505df6f560cbf3e8bc0eaf7f1333be319193265a5f1422c5910b`.
-- Negative exact sidecar pin rejection: PASS. No inherited permission/native effect/cross-scope data access.
+Full observed outputs in test-results.json. Native Workflow Studio and actual notification/clinical owners not executed. Checker is a static fictional evidence inspector, not a live queue, messaging, policy, identity, workflow or pharmacy engine. Actual service behavior, delivery telemetry, clinical safety/validity, long-term post-correction observation and owner qualification not tested.
 
-- Shared test on role-only integration stage: /opt/codex/runtimes/codex-primary-runtime/dependencies/python/bin/python -m orkestra validate — PASS.
+## Raw-byte digest comparison
+| Artifact | Checkpoint SHA-256 | Revised SHA-256 |
+|---|---|---|
+| pack.json | 57b25a992145451cb98924a51edcb8d4cf0fa139959cafe28f797e5dac4db231 | 26027babdd27d29c56c132f6ee078153c1978cfa43719a3694035583e7242ccc |
+| bindings.json | 6035a2c05e9e1076920ddc92ba5ec58b8526505a18d0baba3f649e9b622e3dda | 8c9a93bc5106f85a28af2495e378ee2027eddf63214659545e5c50c03bf87e7e |
+| replay.json | ffdee9a2ce04b0de1ee81ecb0820814e1689f480a30a0709743aaa0c857c713d | c2aa29bb5b0859d31a7f54021fc0519129f6ee3f7a0bd905de8dd9c9dac50068 |
 
-- Shared test on role-only integration stage: /opt/codex/runtimes/codex-primary-runtime/dependencies/python/bin/python -m unittest discover -s tests -v — FAIL/NOT RUN (exit 1); see central role-validation summary. Baseline tests must remain unchanged in branch work..
+Complete file-level changes in digest-changes.json (manifest excludes itself). Revised pack and binding pins in composition and assembly.
 
-- Shared test on role-only integration stage: node --test tests/launchpad.test.js — PASS.
+## Authority / privacy gaps
+- Required Orgo notification-review proposal unresolved: exact owner interface and adoption, scope-aware identity/local policy, event correlation and current queue revision, individual suppression semantics, runtime concurrency/freshness and receipt verification remain unqualified. No state or queue change, actual customer send or real collection.
+- Kor optional customer-filtered surface remains blocked/unqualified, Konfid app-local policy authoritative and production bridge unresolved. Klinik and Pathos intentionally omitted as dependencies because this is notification-only, no clinical data. Mediatheque evidence custody reviewed but unnecessary and unqualified. No actual publication, cross-Universe connection, IK adoption or DaaT.
+- Original and unrelated receipt/raw-alert references remain unchanged; earlier stale proof retained as history; only repeated alert updated in synthetic queue. A different same-collection alert ID or repeated delivery occurrence is counted in negative observation tests. One unrelated delivery in the authored log shows intended selective semantics, not proof of operational reliability.
+- Reminder log accepts only scoped notification record fields; customer view only own receipt/status with explicit same-scope fixture permission. No product or personal information. Fixture principals, acceptance flags and hashes are not live authentication or receipt authority. All packaged files are fictional engineering review data, not deployed segregation. Scope reuse with same P83 label tested.
+- Cross-pack combinations remain proposals; no earlier pack admission or owner agreement assumed. No shared schema/core changes.

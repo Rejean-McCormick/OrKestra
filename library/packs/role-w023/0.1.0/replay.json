@@ -1,20 +1,18 @@
 {
-  "classification": "fictional_simulation",
-  "assignment": "R023",
-  "workflow_ref": "workflow:W023",
-  "workflow_sha256": "f623c42a0708eb478477e9f297b8c7314c940b18f2fd3923e8b3f93b0f871b83",
-  "source_frame": {
-    "id": "notice-ambigue",
-    "evidence_locator": "docs/banque-worlds/INDEX_TRAMES_EXISTANTES.md",
-    "relationship": "candidate analogy only"
+  "classification": "fictional_document_routing_only",
+  "native_effect": false,
+  "initial": {
+    "completed": [],
+    "permission_granted": false
   },
+  "measure": "Minutes between the revised signature and acknowledgement of that exact version.",
   "decision_mapping": [
     {
       "native_decision": "D01",
       "local_step": "step-01",
       "pattern": "M01",
       "actor": "Specialist physician",
-      "scope_place_reference": "Klinik · Signed reports → S14",
+      "station": "Klinik · Signed reports → S14",
       "source_guard": false,
       "needs": []
     },
@@ -23,7 +21,7 @@
       "local_step": "step-02",
       "pattern": "M38",
       "actor": "Referral clerk",
-      "scope_place_reference": "Orgo · Routing directory → Clinic codes",
+      "station": "Orgo · Routing directory → Clinic codes",
       "source_guard": true,
       "needs": [
         "step-01"
@@ -34,7 +32,7 @@
       "local_step": "step-03",
       "pattern": "M42",
       "actor": "Specialist physician",
-      "scope_place_reference": "Klinik · S14 → Revision S14B",
+      "station": "Klinik · S14 → Revision S14B",
       "source_guard": false,
       "needs": [
         "step-02"
@@ -45,7 +43,7 @@
       "local_step": "step-04",
       "pattern": "M35",
       "actor": "Specialist physician",
-      "scope_place_reference": "Klinik · S14B → Signature",
+      "station": "Klinik · S14B → Signature",
       "source_guard": true,
       "needs": [
         "step-03"
@@ -56,7 +54,7 @@
       "local_step": "step-05",
       "pattern": "M26",
       "actor": "Referring physician",
-      "scope_place_reference": "Klinik · Incoming reports → S14B",
+      "station": "Klinik · Incoming reports → S14B",
       "source_guard": true,
       "needs": [
         "step-04"
@@ -64,110 +62,118 @@
     }
   ],
   "source_exception": {
-    "before": "step-04",
-    "native_before": "D04",
+    "native_decision_before": "D04",
     "pattern": "M32",
-    "owner": "specialist-physician",
-    "condition": "The preview still shows the old footer",
+    "actor": "Specialist physician",
+    "station": "Klinik · S14B → Print preview",
+    "action": "Check the office code on each page of the release preview.",
     "recovery": "Regenerate the preview from S14B and compare every page before signing.",
     "proof": "Cover and footer carry the same current code"
   },
-  "success_measure": "Minutes between the revised signature and acknowledgement of that exact version.",
-  "privacy_boundary": "Use fictional report references. Only the cover sheet routing changes. Keep report content inside Klinik.",
-  "initial": {
-    "scope": "fiction-a",
-    "completed": [],
-    "native_effect": false
-  },
-  "projection": {
-    "private": {
-      "source_note": "SYNTHETIC-PRIVATE-W023",
-      "restricted_receipt": "SYNTHETIC-OWNER-REVIEW-ONLY"
-    },
-    "allowed_candidate_fields": [
-      "case_ref",
-      "review_status"
-    ],
-    "candidate": {
-      "case_ref": "FICTION-W023",
-      "review_status": "candidate only"
-    },
-    "public_release_authorized": false
-  },
   "scenarios": [
     {
-      "scenario": "original",
-      "trigger": "Fictional source-pattern rehearsal: The referring office spots its old clinic code on the cover of signed report S14. The specialist receives a correction request.",
-      "outcome": "Expected fictional finish: The referring office acknowledges signed revision S14B and can distinguish it from the archived S14. Measurement: Minutes between the revised signature and acknowledgement of that exact version.",
-      "evidence": {
-        "step-01": {
-          "token": "FIXTURE-W023-original-step-01",
-          "scope": "fiction-a",
-          "version": "fixture-v1",
-          "claim": "Candidate evidence: Dated request limited to the cover sheet",
-          "guard_reviewed": true,
-          "fictional": true
-        },
-        "step-02": {
-          "token": "FIXTURE-W023-original-step-02",
-          "scope": "fiction-a",
-          "version": "fixture-v1",
-          "claim": "Candidate evidence: Dated directory entry for the receiving office",
-          "guard_reviewed": true,
-          "fictional": true
-        },
-        "step-03": {
-          "token": "FIXTURE-W023-original-step-03",
-          "scope": "fiction-a",
-          "version": "fixture-v1",
-          "claim": "Candidate evidence: S14B draft with the changed code highlighted",
-          "guard_reviewed": true,
-          "fictional": true
-        },
-        "step-04": {
-          "token": "FIXTURE-W023-original-step-04",
-          "scope": "fiction-a",
-          "version": "fixture-v1",
-          "claim": "Candidate evidence: Signed revision with the office code and release time",
-          "guard_reviewed": true,
-          "fictional": true
-        },
-        "step-05": {
-          "token": "FIXTURE-W023-original-step-05",
-          "scope": "fiction-a",
-          "version": "fixture-v1",
-          "claim": "Candidate evidence: Receipt for S14B with S14 listed as superseded",
-          "guard_reviewed": true,
-          "fictional": true
-        }
+      "id": "original",
+      "scope": "fiction-s14-a",
+      "case_ref": "S14",
+      "revision": "S14B",
+      "principals": {
+        "referring-physician": "fiction-s14-a:referring-physician",
+        "specialist-physician": "fiction-s14-a:specialist-physician",
+        "referral-clerk": "fiction-s14-a:referral-clerk"
       },
+      "initial": {
+        "archive": {
+          "path": "fixtures/original-archive.json",
+          "sha256": "111876633a08f98417e9df3c638ba4407f0e4afab432d86032f2c74e0cf701a9"
+        },
+        "completed": [],
+        "expected_office": "mock-referring-office-a",
+        "old_code": "MOCK-OLD-A",
+        "new_code": "MOCK-CURRENT-A",
+        "expected_pages": 3,
+        "no_native_effect": true
+      },
+      "evidence": [
+        {
+          "step": "step-01",
+          "scope": "fiction-s14-a",
+          "principal": "fiction-s14-a:specialist-physician",
+          "role": "specialist-physician",
+          "source_guard": false,
+          "artifact": {
+            "path": "fixtures/original-request.json",
+            "sha256": "b9c3541cc7ed9e8e37e96fa16368cf413211693fab23c44b81fe8bb88465ca08"
+          }
+        },
+        {
+          "step": "step-02",
+          "scope": "fiction-s14-a",
+          "principal": "fiction-s14-a:referral-clerk",
+          "role": "referral-clerk",
+          "source_guard": true,
+          "artifact": {
+            "path": "fixtures/original-directory.json",
+            "sha256": "c91d418435220c7829b82b8a2aee383cf89a46e80a4c8b227ac73063b296972c"
+          }
+        },
+        {
+          "step": "step-03",
+          "scope": "fiction-s14-a",
+          "principal": "fiction-s14-a:specialist-physician",
+          "role": "specialist-physician",
+          "source_guard": false,
+          "artifact": {
+            "path": "fixtures/original-draft.json",
+            "sha256": "ef7203546af1c28de229283a47a5fd99d8319ec7ad73143bdf21ed31982524ed"
+          }
+        },
+        {
+          "step": "step-04",
+          "scope": "fiction-s14-a",
+          "principal": "fiction-s14-a:specialist-physician",
+          "role": "specialist-physician",
+          "source_guard": true,
+          "artifact": {
+            "path": "fixtures/original-release.json",
+            "sha256": "769eae240415e26781a07124317b0671f27b36ff91b99346c4017b6bbf6ff2c9"
+          }
+        },
+        {
+          "step": "step-05",
+          "scope": "fiction-s14-a",
+          "principal": "fiction-s14-a:referring-physician",
+          "role": "referring-physician",
+          "source_guard": true,
+          "artifact": {
+            "path": "fixtures/original-ack-current.json",
+            "sha256": "25700af2e882f5eb2a36101409478c65c0a790d19884d58144bf60a6dcd08ee1"
+          }
+        }
+      ],
       "interruption": {
         "before": "step-04",
         "owner": "specialist-physician",
-        "condition": "The preview still shows the old footer",
-        "recovery": "Regenerate the preview from S14B and compare every page before signing.",
-        "proof": "Cover and footer carry the same current code",
-        "recovery_evidence": {
-          "token": "FIXTURE-W023-original-RECOVERY",
-          "scope": "fiction-a",
-          "version": "fixture-v2",
-          "claim": "Cover and footer carry the same current code",
-          "reviewed": true,
-          "fictional": true
-        }
-      },
-      "expected_before_recovery": {
-        "blocked": [
-          "step-04",
-          "step-05"
-        ],
+        "condition": "Page 2 of the release preview retains the old footer.",
+        "rejected_artifact": {
+          "path": "fixtures/original-preview-rejected.json",
+          "sha256": "af18f8c7bd6f6854bcb79de7b613e8211019fffcfc5bcf4dc79041dbc1946bc0"
+        },
+        "recovery_artifact": {
+          "path": "fixtures/original-preview-current.json",
+          "sha256": "5f77a22949fbc5ef54e41faf7e97633e89412f10b62060615ec2cf6eac48a7a4"
+        },
+        "recovery": "Regenerate the preview from S14B; compare the cover and all three numbered pages, including body markers, before the mock signature.",
         "retained": [
           "step-01",
           "step-02",
           "step-03"
+        ],
+        "blocked": [
+          "step-04",
+          "step-05"
         ]
       },
-      "expected_after_recovery": {
+      "expected": {
         "completed": [
           "step-01",
           "step-02",
@@ -175,88 +181,120 @@
           "step-04",
           "step-05"
         ],
-        "native_effect": false
-      },
-      "expected_negative_cases": [
-        "wrong_scope",
-        "missing_guard_evidence",
-        "missing_recovery",
-        "stale_version"
-      ]
+        "archive": {
+          "path": "fixtures/original-archive.json",
+          "sha256": "111876633a08f98417e9df3c638ba4407f0e4afab432d86032f2c74e0cf701a9"
+        },
+        "acknowledged_revision": "S14B",
+        "superseded_archive_preserved": true,
+        "minutes_from_signature": 13,
+        "public_fields": {},
+        "no_native_effect": true
+      }
     },
     {
-      "scenario": "transfer",
-      "trigger": "A revised document cover sheet changes the reference code; verify recipient acknowledgement only.",
-      "outcome": "A reviewed local candidate addresses this trigger with an equivalent evidence route. Measurement: elapsed minutes from alternative report to reviewed candidate; original measure remains Minutes between the revised signature and acknowledgement of that exact version.",
-      "evidence": {
-        "step-01": {
-          "token": "FIXTURE-W023-transfer-step-01",
-          "scope": "fiction-a",
-          "version": "fixture-v1",
-          "claim": "Candidate evidence: Dated request limited to the cover sheet",
-          "guard_reviewed": true,
-          "fictional": true
-        },
-        "step-02": {
-          "token": "FIXTURE-W023-transfer-step-02",
-          "scope": "fiction-a",
-          "version": "fixture-v1",
-          "claim": "Candidate evidence: Dated directory entry for the receiving office",
-          "guard_reviewed": true,
-          "fictional": true
-        },
-        "step-03": {
-          "token": "FIXTURE-W023-transfer-step-03",
-          "scope": "fiction-a",
-          "version": "fixture-v1",
-          "claim": "Candidate evidence: S14B draft with the changed code highlighted",
-          "guard_reviewed": true,
-          "fictional": true
-        },
-        "step-04": {
-          "token": "FIXTURE-W023-transfer-step-04",
-          "scope": "fiction-a",
-          "version": "fixture-v1",
-          "claim": "Candidate evidence: Signed revision with the office code and release time; explicit item and revision match required.",
-          "guard_reviewed": true,
-          "fictional": true
-        },
-        "step-05": {
-          "token": "FIXTURE-W023-transfer-step-05",
-          "scope": "fiction-a",
-          "version": "fixture-v1",
-          "claim": "Candidate evidence: Receipt for S14B with S14 listed as superseded",
-          "guard_reviewed": true,
-          "fictional": true
-        }
+      "id": "alternative-context",
+      "scope": "fiction-inspection-b",
+      "case_ref": "Q09",
+      "revision": "Q09R",
+      "principals": {
+        "referring-physician": "fiction-inspection-b:referring-physician",
+        "specialist-physician": "fiction-inspection-b:specialist-physician",
+        "referral-clerk": "fiction-inspection-b:referral-clerk"
       },
+      "initial": {
+        "archive": {
+          "path": "fixtures/alternative-context-archive.json",
+          "sha256": "24db97b1470945a138cddd89703771cdc1ed72dbd143be8102a21db3bad4c5ea"
+        },
+        "completed": [],
+        "expected_office": "mock-equipment-desk-b",
+        "old_code": "MOCK-SHOP-X",
+        "new_code": "MOCK-SHOP-Y",
+        "expected_pages": 4,
+        "no_native_effect": true
+      },
+      "evidence": [
+        {
+          "step": "step-01",
+          "scope": "fiction-inspection-b",
+          "principal": "fiction-inspection-b:specialist-physician",
+          "role": "specialist-physician",
+          "source_guard": false,
+          "artifact": {
+            "path": "fixtures/alternative-context-request.json",
+            "sha256": "37f766dd78466fcfb8aab7c8fa10889dc187174d727ea79b2b6d86a3b682c486"
+          }
+        },
+        {
+          "step": "step-02",
+          "scope": "fiction-inspection-b",
+          "principal": "fiction-inspection-b:referral-clerk",
+          "role": "referral-clerk",
+          "source_guard": true,
+          "artifact": {
+            "path": "fixtures/alternative-context-directory.json",
+            "sha256": "621117efb8012a7223360043c99e83bf348841ae043e5bdf773caf7961d0dd03"
+          }
+        },
+        {
+          "step": "step-03",
+          "scope": "fiction-inspection-b",
+          "principal": "fiction-inspection-b:specialist-physician",
+          "role": "specialist-physician",
+          "source_guard": false,
+          "artifact": {
+            "path": "fixtures/alternative-context-draft.json",
+            "sha256": "0d9de5ad10079d10bcb47b5e73c540f1d19c57334ed63eecb789e9e6868d22b4"
+          }
+        },
+        {
+          "step": "step-04",
+          "scope": "fiction-inspection-b",
+          "principal": "fiction-inspection-b:specialist-physician",
+          "role": "specialist-physician",
+          "source_guard": true,
+          "artifact": {
+            "path": "fixtures/alternative-context-release.json",
+            "sha256": "7c50f6f90ee0f23d658acf492082ba68165188d72e10196e1e8dfb4b2a8c8613"
+          }
+        },
+        {
+          "step": "step-05",
+          "scope": "fiction-inspection-b",
+          "principal": "fiction-inspection-b:referring-physician",
+          "role": "referring-physician",
+          "source_guard": true,
+          "artifact": {
+            "path": "fixtures/alternative-context-ack-current.json",
+            "sha256": "82feab1f797ab1e5b44bb58464bfa28dd8449c0b4b1d532bb8019aacf148fc24"
+          }
+        }
+      ],
       "interruption": {
         "before": "step-04",
         "owner": "specialist-physician",
-        "condition": "The alternative record is not yet attributable to the correct item and revision. A revised document cover sheet changes the reference code; verify recipient acknowledgement only.",
-        "recovery": "Adapt the source exception review to the alternate item: Regenerate the preview from S14B and compare every page before signing. Require a locally reviewed evidence reference, never an actual owner approval.",
-        "proof": "Alternate context review note identifying item, scope and version; Cover and footer carry the same current code is the source analogy.",
-        "recovery_evidence": {
-          "token": "FIXTURE-W023-transfer-RECOVERY",
-          "scope": "fiction-a",
-          "version": "fixture-v2",
-          "claim": "Alternate context review note identifying item, scope and version; Cover and footer carry the same current code is the source analogy.",
-          "reviewed": true,
-          "fictional": true
-        }
-      },
-      "expected_before_recovery": {
-        "blocked": [
-          "step-04",
-          "step-05"
-        ],
+        "condition": "A preview exporter omits the final page despite correct routing codes on the other pages.",
+        "rejected_artifact": {
+          "path": "fixtures/alternative-context-preview-rejected.json",
+          "sha256": "1987e4bbbc8957106ae040a3f6df67689be7de67f64de6e6199fe974b7424331"
+        },
+        "recovery_artifact": {
+          "path": "fixtures/alternative-context-preview-current.json",
+          "sha256": "79a447d15e3507111a29c43941bf95be786912fe30fe086b3d45fdf550c738d8"
+        },
+        "recovery": "Keep the original and request/directory/draft; regenerate and compare all four pages in order. No actual inspection or technical safety claim.",
         "retained": [
           "step-01",
           "step-02",
           "step-03"
+        ],
+        "blocked": [
+          "step-04",
+          "step-05"
         ]
       },
-      "expected_after_recovery": {
+      "expected": {
         "completed": [
           "step-01",
           "step-02",
@@ -264,88 +302,120 @@
           "step-04",
           "step-05"
         ],
-        "native_effect": false
-      },
-      "expected_negative_cases": [
-        "wrong_scope",
-        "missing_guard_evidence",
-        "missing_recovery",
-        "stale_version"
-      ]
+        "archive": {
+          "path": "fixtures/alternative-context-archive.json",
+          "sha256": "24db97b1470945a138cddd89703771cdc1ed72dbd143be8102a21db3bad4c5ea"
+        },
+        "acknowledged_revision": "Q09R",
+        "superseded_archive_preserved": true,
+        "minutes_from_signature": 19,
+        "public_fields": {},
+        "no_native_effect": true
+      }
     },
     {
-      "scenario": "correction",
-      "trigger": "A cached print preview carries the prior code; withhold the print proposal until its version matches.",
-      "outcome": "Affected candidate remains held until the revised evidence is verified. Unaffected completed checkpoints are retained. Measure: blocked decisions before/after review and time to revised evidence; source: Minutes between the revised signature and acknowledgement of that exact version.",
-      "evidence": {
-        "step-01": {
-          "token": "FIXTURE-W023-correction-step-01",
-          "scope": "fiction-a",
-          "version": "fixture-v1",
-          "claim": "Candidate evidence: Dated request limited to the cover sheet",
-          "guard_reviewed": true,
-          "fictional": true
-        },
-        "step-02": {
-          "token": "FIXTURE-W023-correction-step-02",
-          "scope": "fiction-a",
-          "version": "fixture-v1",
-          "claim": "Candidate evidence: Dated directory entry for the receiving office",
-          "guard_reviewed": true,
-          "fictional": true
-        },
-        "step-03": {
-          "token": "FIXTURE-W023-correction-step-03",
-          "scope": "fiction-a",
-          "version": "fixture-v1",
-          "claim": "Candidate evidence: S14B draft with the changed code highlighted",
-          "guard_reviewed": true,
-          "fictional": true
-        },
-        "step-04": {
-          "token": "FIXTURE-W023-correction-step-04",
-          "scope": "fiction-a",
-          "version": "fixture-v1",
-          "claim": "Candidate evidence: Signed revision with the office code and release time; explicit item and revision match required.",
-          "guard_reviewed": true,
-          "fictional": true
-        },
-        "step-05": {
-          "token": "FIXTURE-W023-correction-step-05",
-          "scope": "fiction-a",
-          "version": "fixture-v1",
-          "claim": "Candidate evidence: Receipt for S14B with S14 listed as superseded",
-          "guard_reviewed": true,
-          "fictional": true
-        }
+      "id": "correction",
+      "scope": "fiction-s14-c",
+      "case_ref": "S14",
+      "revision": "S14B",
+      "principals": {
+        "referring-physician": "fiction-s14-c:referring-physician",
+        "specialist-physician": "fiction-s14-c:specialist-physician",
+        "referral-clerk": "fiction-s14-c:referral-clerk"
       },
+      "initial": {
+        "archive": {
+          "path": "fixtures/correction-archive.json",
+          "sha256": "dece4e6aa28df98d15ddb391e826bff264140b9e71d2c41fbb17b2c01868835b"
+        },
+        "completed": [],
+        "expected_office": "mock-referring-office-c",
+        "old_code": "MOCK-OLD-C",
+        "new_code": "MOCK-CURRENT-C",
+        "expected_pages": 2,
+        "no_native_effect": true
+      },
+      "evidence": [
+        {
+          "step": "step-01",
+          "scope": "fiction-s14-c",
+          "principal": "fiction-s14-c:specialist-physician",
+          "role": "specialist-physician",
+          "source_guard": false,
+          "artifact": {
+            "path": "fixtures/correction-request.json",
+            "sha256": "2c994fff2177738f264b2afb3d54d42aad53e331aea0c2f5b918486a8fe81a95"
+          }
+        },
+        {
+          "step": "step-02",
+          "scope": "fiction-s14-c",
+          "principal": "fiction-s14-c:referral-clerk",
+          "role": "referral-clerk",
+          "source_guard": true,
+          "artifact": {
+            "path": "fixtures/correction-directory.json",
+            "sha256": "da85585b191902451c42e52fba46c4fb1156bf7744929f11fc91423248c8b18b"
+          }
+        },
+        {
+          "step": "step-03",
+          "scope": "fiction-s14-c",
+          "principal": "fiction-s14-c:specialist-physician",
+          "role": "specialist-physician",
+          "source_guard": false,
+          "artifact": {
+            "path": "fixtures/correction-draft.json",
+            "sha256": "41fc360c8b720f1abe747a435d9b2a3edc92f641552fe042599fbb1e9bb6f3b1"
+          }
+        },
+        {
+          "step": "step-04",
+          "scope": "fiction-s14-c",
+          "principal": "fiction-s14-c:specialist-physician",
+          "role": "specialist-physician",
+          "source_guard": true,
+          "artifact": {
+            "path": "fixtures/correction-release.json",
+            "sha256": "7eec5425a846c23ea53fe8330be11199a521a391c09736b4a33b53fdb8b4c717"
+          }
+        },
+        {
+          "step": "step-05",
+          "scope": "fiction-s14-c",
+          "principal": "fiction-s14-c:referring-physician",
+          "role": "referring-physician",
+          "source_guard": true,
+          "artifact": {
+            "path": "fixtures/correction-ack-current.json",
+            "sha256": "8ff1ebe9a36d492b679b229c7dbbff4a067bfedd0fe4ab804ae924f240936521"
+          }
+        }
+      ],
       "interruption": {
-        "before": "step-04",
-        "owner": "specialist-physician",
-        "condition": "A cached print preview carries the prior code; withhold the print proposal until its version matches.",
-        "recovery": "Do not use withdrawn or ambiguous material; preserve permitted history and seek a current, correctly scoped owner-review proposal. Source analogue: Regenerate the preview from S14B and compare every page before signing.",
-        "proof": "Fictional replacement evidence token, source version and review note; original evidence type: Cover and footer carry the same current code",
-        "recovery_evidence": {
-          "token": "FIXTURE-W023-correction-RECOVERY",
-          "scope": "fiction-a",
-          "version": "fixture-v2",
-          "claim": "Fictional replacement evidence token, source version and review note; original evidence type: Cover and footer carry the same current code",
-          "reviewed": true,
-          "fictional": true
-        }
-      },
-      "expected_before_recovery": {
-        "blocked": [
-          "step-04",
-          "step-05"
-        ],
+        "before": "step-05",
+        "owner": "referring-physician",
+        "condition": "The receipt names archived S14 instead of S14B.",
+        "rejected_artifact": {
+          "path": "fixtures/correction-ack-rejected.json",
+          "sha256": "a2a0cdeaf0b657f724bddcade1af4ff28c261c55c9082dfe63a5f3ac405890ba"
+        },
+        "recovery_artifact": {
+          "path": "fixtures/correction-ack-current.json",
+          "sha256": "8ff1ebe9a36d492b679b229c7dbbff4a067bfedd0fe4ab804ae924f240936521"
+        },
+        "recovery": "Retain D01–D04 and the refused receipt; ask the same scoped recipient to acknowledge the exact revision and mock release digest, with superseded archive reference.",
         "retained": [
           "step-01",
           "step-02",
-          "step-03"
+          "step-03",
+          "step-04"
+        ],
+        "blocked": [
+          "step-05"
         ]
       },
-      "expected_after_recovery": {
+      "expected": {
         "completed": [
           "step-01",
           "step-02",
@@ -353,14 +423,16 @@
           "step-04",
           "step-05"
         ],
-        "native_effect": false
-      },
-      "expected_negative_cases": [
-        "wrong_scope",
-        "missing_guard_evidence",
-        "missing_recovery",
-        "stale_version"
-      ]
+        "archive": {
+          "path": "fixtures/correction-archive.json",
+          "sha256": "dece4e6aa28df98d15ddb391e826bff264140b9e71d2c41fbb17b2c01868835b"
+        },
+        "acknowledged_revision": "S14B",
+        "superseded_archive_preserved": true,
+        "minutes_from_signature": 26,
+        "public_fields": {},
+        "no_native_effect": true
+      }
     }
   ]
 }

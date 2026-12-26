@@ -1,13 +1,11 @@
 # E019 — Candidate review
 
-- Pack SHA-256: 37322ba95b5da4d75e6285d109b1dc25111ec38d7f6c67f070e426c5ee428fbb
-- Binding SHA-256: 3678ea10d64b401e51b5960d0c26523de34de9697647c30b4e240e316eb1f85f
-- Model/scenario count: 4; dossier count: 5; recipes: 2; capability bindings: 13.
-- Source evidence: verified both frozen index pins, referenced workflow/World/pattern archive member hashes and listed catalogue owner archive/member hashes against the supplied SmartDump.
-- Scope/privacy: fictional items only; each model scoped record and multi-role decision DAG; no role-to-grant inference. Proposed cross-context receipts contain no private payload.
-- Rights/freshness: no reuse license or public validity inferred; no current-source verification. Native owner contracts and permissions unresolved, including role/frame mapping.
-- Executed checks: baseline schema and semantic pack check, exact binding pin validation, baseline composition preview, baseline two-scope assembly, required and optional unresolved paths, repeated assembly with reversed context ordering identical, no native effect/approval. Hashes and checks in validation.json.
-- Test environment: isolated E001–E040 stage with frozen planner/schemas/indexes. The original supplied baseline was also tested in an independent clean extraction: 42/42 Python unittest checks and 5/5 Node launchpad checks passed, without any contributed packs. Global combined tests are maintainer integration responsibility.
-- Limitations: rehearsal specifies design-time fixture cases, not executed role decisions, receipts, source refresh, withdrawals or actual authorization. Native owner behavior not tested. Actual mandates, source research, role/pattern applicability and frame reuse require human domain/owner review.
-- Gate: candidate local implementation and validation; not owner qualification or operational deployment.
-
+- Checkpoint pack SHA-256: 37322ba95b5da4d75e6285d109b1dc25111ec38d7f6c67f070e426c5ee428fbb
+- Revised pack SHA-256: 33709efe3ca786fae7730028e3d4866c89f502042c249e12cd6566bed9e826e5
+- Checkpoint bindings SHA-256: 3678ea10d64b401e51b5960d0c26523de34de9697647c30b4e240e316eb1f85f
+- Revised bindings SHA-256: 1b0f9265155dc9f8db11f704bf89c567a7e2ce6cf82851267491781a80efadd1
+- Four models, four distinct scenarios, 20 steps, 8 dossiers, 2 recipes, 15 capability bindings, 4 public source records. Original stable model, scenario, dossier, role and recipe IDs retained; updated exact bytes remain a competing review candidate until maintainer decision.
+- Audit: original scenarios repeated generic revision handling; tenant/homeowner roles could appear to approve another household's request; programme decision and municipal execution were not distinct enough; no public-source records or executed fixture cases. Distinct scoped DAGs, independent household checkpoints, exact dated provincial decision, separate municipal receipt and correction rules now included. Removed unnecessary evidence-to-housing reference.
+- Both frozen pins and SmartDump verified: 401 upstream entries/196 unique files; 55 ecosystem components/62 evidence files. Native role/frame/contract adoption not inferred; 4 dated official announcements located, no content redistribution or current legal applicability certified. Primary source research checklist in source-review.json.
+- Offline validate succeeded, 42/42 Python shared tests, 5/5 Node tests, pinned composition preview and independent-context assembly passed. Required owner proposals blocked both contexts; optional unresolved paths reported separately. 22/22 fictional programme rule cases matched expected outputs in a local review-only evaluator; no actual owner workflow was exercised and no executable payload distributed.
+- All 1769 unrelated checkpoint files preserved. No shared core/schema/index change. No real private data or effects. Actual programme, jurisdiction, owners, legal status, privacy policies, native execution/receipt contracts and qualification remain unresolved. Owner and maintainer review mandatory before admission.

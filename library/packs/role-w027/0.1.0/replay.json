@@ -1,20 +1,14 @@
 {
-  "classification": "fictional_simulation",
-  "assignment": "R027",
-  "workflow_ref": "workflow:W027",
-  "workflow_sha256": "9bca99b987c7f4164426f6e29f1318a60c9dc0cd6ef6e91256fb549b59faa90b",
-  "source_frame": {
-    "id": "colis-egare",
-    "evidence_locator": "docs/banque-worlds/INDEX_TRAMES_EXISTANTES.md",
-    "relationship": "candidate analogy only"
-  },
+  "classification": "fictional_notification_record_review_only",
+  "native_effect": false,
+  "measure": "Count additional alerts for the same collection after the reminder queue is corrected.",
   "decision_mapping": [
     {
       "native_decision": "D01",
       "local_step": "step-01",
       "pattern": "M01",
       "actor": "Pharmacist",
-      "scope_place_reference": "Orgo · Pharmacy counter → Alert review",
+      "station": "Orgo · Pharmacy counter → Alert review",
       "source_guard": false,
       "needs": []
     },
@@ -23,7 +17,7 @@
       "local_step": "step-02",
       "pattern": "M38",
       "actor": "Counter clerk",
-      "scope_place_reference": "Orgo · Collection log → P83",
+      "station": "Orgo · Collection log → P83",
       "source_guard": false,
       "needs": [
         "step-01"
@@ -34,7 +28,7 @@
       "local_step": "step-03",
       "pattern": "M23",
       "actor": "Notification coordinator",
-      "scope_place_reference": "Orgo · Reminder queue → Delivery log",
+      "station": "Orgo · Reminder queue → Delivery log",
       "source_guard": false,
       "needs": [
         "step-01"
@@ -45,7 +39,7 @@
       "local_step": "step-04",
       "pattern": "M41",
       "actor": "Pharmacist",
-      "scope_place_reference": "Orgo · Alert review → Duplicate hold",
+      "station": "Orgo · Alert review → Duplicate hold",
       "source_guard": true,
       "needs": [
         "step-02",
@@ -57,7 +51,7 @@
       "local_step": "step-05",
       "pattern": "M52",
       "actor": "Pharmacist",
-      "scope_place_reference": "Orgo · P83 → Private reply",
+      "station": "Orgo · P83 → Private reply",
       "source_guard": false,
       "needs": [
         "step-04"
@@ -68,7 +62,7 @@
       "local_step": "step-06",
       "pattern": "M26",
       "actor": "Customer",
-      "scope_place_reference": "Kor · My messages → P83",
+      "station": "Kor · My messages → P83",
       "source_guard": true,
       "needs": [
         "step-05"
@@ -76,119 +70,155 @@
     }
   ],
   "source_exception": {
-    "before": "step-04",
-    "native_before": "D04",
+    "before": "D04",
     "pattern": "M14",
-    "owner": "notification-coordinator",
-    "condition": "Another collection shares the reminder batch",
+    "actor": "Notification coordinator",
+    "station": "Orgo · Reminder queue → Batch preview",
+    "action": "Preview the affected alert IDs before applying the hold.",
     "recovery": "Remove the batch selection and rebuild the hold from the individual alert ID.",
     "proof": "Only the repeated alert for P83 is selected"
   },
-  "success_measure": "Count additional alerts for the same collection after the reminder queue is corrected.",
-  "privacy_boundary": "This exercise concerns notification records only. Keep product names and personal details out of the reminder log.",
-  "initial": {
-    "scope": "fiction-a",
-    "completed": [],
-    "native_effect": false
-  },
-  "projection": {
-    "private": {
-      "source_note": "SYNTHETIC-PRIVATE-W027",
-      "restricted_receipt": "SYNTHETIC-OWNER-REVIEW-ONLY"
-    },
-    "allowed_candidate_fields": [
-      "case_ref",
-      "review_status"
-    ],
-    "candidate": {
-      "case_ref": "FICTION-W027",
-      "review_status": "candidate only"
-    },
-    "public_release_authorized": false
-  },
   "scenarios": [
     {
-      "scenario": "original",
-      "trigger": "Fictional source-pattern rehearsal: A customer shows two pickup alerts for one collection already signed out at the pharmacy counter.",
-      "outcome": "Expected fictional finish: The customer receives one clarification. The duplicate reminder is suppressed and the original collection receipt remains available. Measurement: Count additional alerts for the same collection after the reminder queue is corrected.",
-      "evidence": {
-        "step-01": {
-          "token": "FIXTURE-W027-original-step-01",
-          "scope": "fiction-a",
-          "version": "fixture-v1",
-          "claim": "Candidate evidence: Review ticket containing two alerts and receipt P83",
-          "guard_reviewed": true,
-          "fictional": true
-        },
-        "step-02": {
-          "token": "FIXTURE-W027-original-step-02",
-          "scope": "fiction-a",
-          "version": "fixture-v1",
-          "claim": "Candidate evidence: One dated collection with a receipt reference",
-          "guard_reviewed": true,
-          "fictional": true
-        },
-        "step-03": {
-          "token": "FIXTURE-W027-original-step-03",
-          "scope": "fiction-a",
-          "version": "fixture-v1",
-          "claim": "Candidate evidence: Two alert identifiers linked to the same event",
-          "guard_reviewed": true,
-          "fictional": true
-        },
-        "step-04": {
-          "token": "FIXTURE-W027-original-step-04",
-          "scope": "fiction-a",
-          "version": "fixture-v1",
-          "claim": "Candidate evidence: Duplicate stopped and original receipt retained",
-          "guard_reviewed": true,
-          "fictional": true
-        },
-        "step-05": {
-          "token": "FIXTURE-W027-original-step-05",
-          "scope": "fiction-a",
-          "version": "fixture-v1",
-          "claim": "Candidate evidence: One private clarification citing the collection receipt",
-          "guard_reviewed": true,
-          "fictional": true
-        },
-        "step-06": {
-          "token": "FIXTURE-W027-original-step-06",
-          "scope": "fiction-a",
-          "version": "fixture-v1",
-          "claim": "Candidate evidence: Customer acknowledgement with no repeat alert outstanding",
-          "guard_reviewed": true,
-          "fictional": true
-        }
+      "id": "original",
+      "scope": "fiction-pharmacy-a",
+      "case_ref": "P83",
+      "principals": {
+        "notification-coordinator": "fiction-pharmacy-a:notification-coordinator",
+        "customer": "fiction-pharmacy-a:customer",
+        "counter-clerk": "fiction-pharmacy-a:counter-clerk",
+        "pharmacist": "fiction-pharmacy-a:pharmacist"
       },
+      "initial": {
+        "receipt": {
+          "path": "fixtures/original-collection-receipt.json",
+          "sha256": "3bc6d8a00b064e94eccdab94e51ab8e7ce084c256174b514481a50b6bfcada7f"
+        },
+        "other_receipt": {
+          "path": "fixtures/original-other-collection-receipt.json",
+          "sha256": "3f21d811b2430f664b10a0ea589a5819d67d47017ba12e2ba1bbaef6823afedc"
+        },
+        "first_alert": {
+          "path": "fixtures/original-alert-original.json",
+          "sha256": "91c891acf5485e0ac873cb9367f7d13b747ed23215f046a3189bf6199406dc52"
+        },
+        "repeat_alert": {
+          "path": "fixtures/original-alert-repeat-r1.json",
+          "sha256": "acb4c3d891523b05df442659bf6c34b7d2424f62b62b3f1728e3736e88722012"
+        },
+        "other_alert": {
+          "path": "fixtures/original-alert-unrelated.json",
+          "sha256": "5564c4827afc382b8b267c9acc411fd1fc966f704af0be67ab691382f869f3c9"
+        },
+        "current_queue": {
+          "path": "fixtures/original-queue-original.json",
+          "sha256": "b88711a2f1bf90a0482fbaf4a4b07e8f1b021b819c12ceb51e157230ef9b1313"
+        },
+        "alert_ids": [
+          "P83-ALERT-1",
+          "P83-ALERT-2"
+        ],
+        "other_receipt_ref": "P84",
+        "completed": [],
+        "native_effect": false
+      },
+      "evidence": [
+        {
+          "step": "step-01",
+          "role": "pharmacist",
+          "principal": "fiction-pharmacy-a:pharmacist",
+          "scope": "fiction-pharmacy-a",
+          "source_guard": false,
+          "artifact": {
+            "path": "fixtures/original-review-ticket.json",
+            "sha256": "3237834dc9e804d6fcaaa2be09c18616076c5f1472b48eb5856d46cbe72509e9"
+          }
+        },
+        {
+          "step": "step-02",
+          "role": "counter-clerk",
+          "principal": "fiction-pharmacy-a:counter-clerk",
+          "scope": "fiction-pharmacy-a",
+          "source_guard": false,
+          "artifact": {
+            "path": "fixtures/original-counter-trace.json",
+            "sha256": "a9a58018b255d15ca0cf3b140e13c9a9d5a4d94275cd18d7a82d9495845e63ef"
+          }
+        },
+        {
+          "step": "step-03",
+          "role": "notification-coordinator",
+          "principal": "fiction-pharmacy-a:notification-coordinator",
+          "scope": "fiction-pharmacy-a",
+          "source_guard": false,
+          "artifact": {
+            "path": "fixtures/original-match-current.json",
+            "sha256": "8d32a12d077b1a647341b2b35e5f24f96d9cb09916cf1e829e031c6e710016c6"
+          }
+        },
+        {
+          "step": "step-04",
+          "role": "pharmacist",
+          "principal": "fiction-pharmacy-a:pharmacist",
+          "scope": "fiction-pharmacy-a",
+          "source_guard": true,
+          "artifact": {
+            "path": "fixtures/original-suppression-receipt.json",
+            "sha256": "ed898b204ffacd845fc0db7ddee8870e7c664539e03c1a447805513bc29e4b9a"
+          }
+        },
+        {
+          "step": "step-05",
+          "role": "pharmacist",
+          "principal": "fiction-pharmacy-a:pharmacist",
+          "scope": "fiction-pharmacy-a",
+          "source_guard": false,
+          "artifact": {
+            "path": "fixtures/original-private-clarification.json",
+            "sha256": "1bd0c6269d86f00d53575e7b2ae010e26fd13a39dd2da5c136ec2a2ef761c14d"
+          }
+        },
+        {
+          "step": "step-06",
+          "role": "customer",
+          "principal": "fiction-pharmacy-a:customer",
+          "scope": "fiction-pharmacy-a",
+          "source_guard": true,
+          "artifact": {
+            "path": "fixtures/original-acknowledgment.json",
+            "sha256": "d7868589c8bc83235fecb998383791188d23b8b3f1b53f2e2952fa9a71ca06b9"
+          }
+        }
+      ],
       "interruption": {
+        "kind": "batch",
         "before": "step-04",
         "owner": "notification-coordinator",
-        "condition": "Another collection shares the reminder batch",
-        "recovery": "Remove the batch selection and rebuild the hold from the individual alert ID.",
-        "proof": "Only the repeated alert for P83 is selected",
-        "recovery_evidence": {
-          "token": "FIXTURE-W027-original-RECOVERY",
-          "scope": "fiction-a",
-          "version": "fixture-v2",
-          "claim": "Only the repeated alert for P83 is selected",
-          "reviewed": true,
-          "fictional": true
-        }
-      },
-      "expected_before_recovery": {
+        "condition": "Proposed hold previews the full reminder batch, including unrelated P84.",
+        "rejected_artifact": {
+          "path": "fixtures/original-preview-batch.json",
+          "sha256": "5dc19fe8d30159f4f1522b19d3dbc5de62655b1bec76e84b3981024e4e32dc96"
+        },
+        "prior_match": null,
+        "prior_queue": null,
+        "recovery_artifact": {
+          "path": "fixtures/original-preview-current.json",
+          "sha256": "0ef4001fdf17563b9f93fd6c373f5471a37abfe6f5395e9c0bf46d88429c8c82"
+        },
+        "retained": [
+          "step-01",
+          "step-02",
+          "step-03"
+        ],
+        "invalidated": [],
         "blocked": [
           "step-04",
           "step-05",
           "step-06"
         ],
-        "retained": [
-          "step-01",
-          "step-02",
-          "step-03"
-        ]
+        "recovery": "Remove batch selection and rebuild individual hold from exact repeated alert ID and current queue. Retain D01–D03."
       },
-      "expected_after_recovery": {
+      "expected": {
         "completed": [
           "step-01",
           "step-02",
@@ -197,97 +227,160 @@
           "step-05",
           "step-06"
         ],
+        "additional_alerts_after_correction": 0,
+        "unrelated_deliveries_after_correction": 1,
+        "clarifications": 1,
+        "original_receipt_unchanged": true,
+        "other_receipt_unchanged": true,
+        "other_alert_unchanged": true,
+        "customer_projection": {
+          "receipt_ref": "P83",
+          "status": "clarification-acknowledged"
+        },
+        "public_or_foreign_projection": {},
         "native_effect": false
-      },
-      "expected_negative_cases": [
-        "wrong_scope",
-        "missing_guard_evidence",
-        "missing_recovery",
-        "stale_version"
-      ]
+      }
     },
     {
-      "scenario": "transfer",
-      "trigger": "One anonymous parcel collection generates two reminders; reconcile administrative notifications only.",
-      "outcome": "A reviewed local candidate addresses this trigger with an equivalent evidence route. Measurement: elapsed minutes from alternative report to reviewed candidate; original measure remains Count additional alerts for the same collection after the reminder queue is corrected.",
-      "evidence": {
-        "step-01": {
-          "token": "FIXTURE-W027-transfer-step-01",
-          "scope": "fiction-a",
-          "version": "fixture-v1",
-          "claim": "Candidate evidence: Review ticket containing two alerts and receipt P83",
-          "guard_reviewed": true,
-          "fictional": true
-        },
-        "step-02": {
-          "token": "FIXTURE-W027-transfer-step-02",
-          "scope": "fiction-a",
-          "version": "fixture-v1",
-          "claim": "Candidate evidence: One dated collection with a receipt reference",
-          "guard_reviewed": true,
-          "fictional": true
-        },
-        "step-03": {
-          "token": "FIXTURE-W027-transfer-step-03",
-          "scope": "fiction-a",
-          "version": "fixture-v1",
-          "claim": "Candidate evidence: Two alert identifiers linked to the same event",
-          "guard_reviewed": true,
-          "fictional": true
-        },
-        "step-04": {
-          "token": "FIXTURE-W027-transfer-step-04",
-          "scope": "fiction-a",
-          "version": "fixture-v1",
-          "claim": "Candidate evidence: Duplicate stopped and original receipt retained; explicit item and revision match required.",
-          "guard_reviewed": true,
-          "fictional": true
-        },
-        "step-05": {
-          "token": "FIXTURE-W027-transfer-step-05",
-          "scope": "fiction-a",
-          "version": "fixture-v1",
-          "claim": "Candidate evidence: One private clarification citing the collection receipt",
-          "guard_reviewed": true,
-          "fictional": true
-        },
-        "step-06": {
-          "token": "FIXTURE-W027-transfer-step-06",
-          "scope": "fiction-a",
-          "version": "fixture-v1",
-          "claim": "Candidate evidence: Customer acknowledgement with no repeat alert outstanding",
-          "guard_reviewed": true,
-          "fictional": true
-        }
+      "id": "alternative-context",
+      "scope": "fiction-library-b",
+      "case_ref": "L17",
+      "principals": {
+        "notification-coordinator": "fiction-library-b:notification-coordinator",
+        "customer": "fiction-library-b:customer",
+        "counter-clerk": "fiction-library-b:counter-clerk",
+        "pharmacist": "fiction-library-b:pharmacist"
       },
+      "initial": {
+        "receipt": {
+          "path": "fixtures/alternative-context-collection-receipt.json",
+          "sha256": "e0421ce1cc351e64835abfd127bd19a3c3874e0102830738c1cf9c520da87719"
+        },
+        "other_receipt": {
+          "path": "fixtures/alternative-context-other-collection-receipt.json",
+          "sha256": "15805090a15bcca114c4001a45070b0f122b6f02a70167de5247012803819f7f"
+        },
+        "first_alert": {
+          "path": "fixtures/alternative-context-alert-original.json",
+          "sha256": "f0ed662d2e1ff8349d51c45676edf16ab8b5dee5de8735c7731449b63bb78cd7"
+        },
+        "repeat_alert": {
+          "path": "fixtures/alternative-context-alert-repeat-r1.json",
+          "sha256": "793634dfb8c8d3877c0b0ec83b1bdb2a02ccca15c6fcc44938e80d221fed8ae3"
+        },
+        "other_alert": {
+          "path": "fixtures/alternative-context-alert-unrelated.json",
+          "sha256": "03af2add4850107b785dc8693855d5633d6e3d89bcf90451e0957f485bd7183e"
+        },
+        "current_queue": {
+          "path": "fixtures/alternative-context-queue-original.json",
+          "sha256": "430a60f087ac98242137392297bb2cd5bfc1309ec0ee42e0be91d11113e6d601"
+        },
+        "alert_ids": [
+          "L17-ALERT-1",
+          "L17-ALERT-2"
+        ],
+        "other_receipt_ref": "L18",
+        "completed": [],
+        "native_effect": false
+      },
+      "evidence": [
+        {
+          "step": "step-01",
+          "role": "pharmacist",
+          "principal": "fiction-library-b:pharmacist",
+          "scope": "fiction-library-b",
+          "source_guard": false,
+          "artifact": {
+            "path": "fixtures/alternative-context-review-ticket.json",
+            "sha256": "1680a7250a36e33716288a57c499fc3f72ce56d5b537bb18066e22fc9471fe0a"
+          }
+        },
+        {
+          "step": "step-02",
+          "role": "counter-clerk",
+          "principal": "fiction-library-b:counter-clerk",
+          "scope": "fiction-library-b",
+          "source_guard": false,
+          "artifact": {
+            "path": "fixtures/alternative-context-counter-trace.json",
+            "sha256": "faa230de8440205e0576f0d4947dcf542ce6cb832eb626074dd265e4d2b2e54b"
+          }
+        },
+        {
+          "step": "step-03",
+          "role": "notification-coordinator",
+          "principal": "fiction-library-b:notification-coordinator",
+          "scope": "fiction-library-b",
+          "source_guard": false,
+          "artifact": {
+            "path": "fixtures/alternative-context-match-current.json",
+            "sha256": "8c2cadf29d48d67315ee32800e4cf1eeae6933fce18977f85db2325df66f2a45"
+          }
+        },
+        {
+          "step": "step-04",
+          "role": "pharmacist",
+          "principal": "fiction-library-b:pharmacist",
+          "scope": "fiction-library-b",
+          "source_guard": true,
+          "artifact": {
+            "path": "fixtures/alternative-context-suppression-receipt.json",
+            "sha256": "b0175db87f109bbb6e51b7fbd03a8aad543db9a920cf1c21f4ef045fdef706ec"
+          }
+        },
+        {
+          "step": "step-05",
+          "role": "pharmacist",
+          "principal": "fiction-library-b:pharmacist",
+          "scope": "fiction-library-b",
+          "source_guard": false,
+          "artifact": {
+            "path": "fixtures/alternative-context-private-clarification.json",
+            "sha256": "8ab32f0190907cb1c82edb74e1cd9d33fcf63e7182ad1bd8da27d9c59feb4d01"
+          }
+        },
+        {
+          "step": "step-06",
+          "role": "customer",
+          "principal": "fiction-library-b:customer",
+          "scope": "fiction-library-b",
+          "source_guard": true,
+          "artifact": {
+            "path": "fixtures/alternative-context-acknowledgment.json",
+            "sha256": "821c2bdff51926a1f17c031e2cc116cc867960102c1f3d01183261d70059a820"
+          }
+        }
+      ],
       "interruption": {
-        "before": "step-04",
+        "kind": "missing-link",
+        "before": "step-03",
         "owner": "notification-coordinator",
-        "condition": "The alternative record is not yet attributable to the correct item and revision. One anonymous parcel collection generates two reminders; reconcile administrative notifications only.",
-        "recovery": "Adapt the source exception review to the alternate item: Remove the batch selection and rebuild the hold from the individual alert ID. Require a locally reviewed evidence reference, never an actual owner approval.",
-        "proof": "Alternate context review note identifying item, scope and version; Only the repeated alert for P83 is selected is the source analogy.",
-        "recovery_evidence": {
-          "token": "FIXTURE-W027-transfer-RECOVERY",
-          "scope": "fiction-a",
-          "version": "fixture-v2",
-          "claim": "Alternate context review note identifying item, scope and version; Only the repeated alert for P83 is selected is the source analogy.",
-          "reviewed": true,
-          "fictional": true
-        }
-      },
-      "expected_before_recovery": {
+        "condition": "D03 evidence lacks a second matching alert/event link.",
+        "rejected_artifact": {
+          "path": "fixtures/alternative-context-match-incomplete.json",
+          "sha256": "fde9827577b68106938aa58efa104dab1286fca07d0b85a631ae310017a236a0"
+        },
+        "prior_match": null,
+        "prior_queue": null,
+        "recovery_artifact": {
+          "path": "fixtures/alternative-context-match-current.json",
+          "sha256": "8c2cadf29d48d67315ee32800e4cf1eeae6933fce18977f85db2325df66f2a45"
+        },
+        "retained": [
+          "step-01",
+          "step-02"
+        ],
+        "invalidated": [],
         "blocked": [
+          "step-03",
           "step-04",
           "step-05",
           "step-06"
         ],
-        "retained": [
-          "step-01",
-          "step-02",
-          "step-03"
-        ]
+        "recovery": "Retain receipt trace and review ticket, obtain complete queue-match evidence for both exact IDs; hold D04–D06 until correlation is verified. No batch suppression."
       },
-      "expected_after_recovery": {
+      "expected": {
         "completed": [
           "step-01",
           "step-02",
@@ -296,97 +389,167 @@
           "step-05",
           "step-06"
         ],
+        "additional_alerts_after_correction": 0,
+        "unrelated_deliveries_after_correction": 1,
+        "clarifications": 1,
+        "original_receipt_unchanged": true,
+        "other_receipt_unchanged": true,
+        "other_alert_unchanged": true,
+        "customer_projection": {
+          "receipt_ref": "L17",
+          "status": "clarification-acknowledged"
+        },
+        "public_or_foreign_projection": {},
         "native_effect": false
-      },
-      "expected_negative_cases": [
-        "wrong_scope",
-        "missing_guard_evidence",
-        "missing_recovery",
-        "stale_version"
-      ]
+      }
     },
     {
-      "scenario": "correction",
-      "trigger": "A reminder bundle contains an unrelated collection; suspend the affected bundle and preserve the other receipt.",
-      "outcome": "Affected candidate remains held until the revised evidence is verified. Unaffected completed checkpoints are retained. Measure: blocked decisions before/after review and time to revised evidence; source: Count additional alerts for the same collection after the reminder queue is corrected.",
-      "evidence": {
-        "step-01": {
-          "token": "FIXTURE-W027-correction-step-01",
-          "scope": "fiction-a",
-          "version": "fixture-v1",
-          "claim": "Candidate evidence: Review ticket containing two alerts and receipt P83",
-          "guard_reviewed": true,
-          "fictional": true
-        },
-        "step-02": {
-          "token": "FIXTURE-W027-correction-step-02",
-          "scope": "fiction-a",
-          "version": "fixture-v1",
-          "claim": "Candidate evidence: One dated collection with a receipt reference",
-          "guard_reviewed": true,
-          "fictional": true
-        },
-        "step-03": {
-          "token": "FIXTURE-W027-correction-step-03",
-          "scope": "fiction-a",
-          "version": "fixture-v1",
-          "claim": "Candidate evidence: Two alert identifiers linked to the same event",
-          "guard_reviewed": true,
-          "fictional": true
-        },
-        "step-04": {
-          "token": "FIXTURE-W027-correction-step-04",
-          "scope": "fiction-a",
-          "version": "fixture-v1",
-          "claim": "Candidate evidence: Duplicate stopped and original receipt retained; explicit item and revision match required.",
-          "guard_reviewed": true,
-          "fictional": true
-        },
-        "step-05": {
-          "token": "FIXTURE-W027-correction-step-05",
-          "scope": "fiction-a",
-          "version": "fixture-v1",
-          "claim": "Candidate evidence: One private clarification citing the collection receipt",
-          "guard_reviewed": true,
-          "fictional": true
-        },
-        "step-06": {
-          "token": "FIXTURE-W027-correction-step-06",
-          "scope": "fiction-a",
-          "version": "fixture-v1",
-          "claim": "Candidate evidence: Customer acknowledgement with no repeat alert outstanding",
-          "guard_reviewed": true,
-          "fictional": true
-        }
+      "id": "correction",
+      "scope": "fiction-pharmacy-c",
+      "case_ref": "P83",
+      "principals": {
+        "notification-coordinator": "fiction-pharmacy-c:notification-coordinator",
+        "customer": "fiction-pharmacy-c:customer",
+        "counter-clerk": "fiction-pharmacy-c:counter-clerk",
+        "pharmacist": "fiction-pharmacy-c:pharmacist"
       },
+      "initial": {
+        "receipt": {
+          "path": "fixtures/correction-collection-receipt.json",
+          "sha256": "b4206a96f6a2025f14ffdeb3b80a45c877089ec27dfba349047bf2b6f5f838c4"
+        },
+        "other_receipt": {
+          "path": "fixtures/correction-other-collection-receipt.json",
+          "sha256": "d461aeca6247ed80688be3c8bdc683a6759e3aa1e0f96a37e46a92b15196c539"
+        },
+        "first_alert": {
+          "path": "fixtures/correction-alert-original.json",
+          "sha256": "fc291271f4d385d769afced534a55c40e848780ee6552a581a8d03805a36b463"
+        },
+        "repeat_alert": {
+          "path": "fixtures/correction-alert-repeat-r2.json",
+          "sha256": "97db072084ef0763abec341aa578c815654384392ac4cfed88b4f58896f9daf3"
+        },
+        "other_alert": {
+          "path": "fixtures/correction-alert-unrelated.json",
+          "sha256": "3afe4be65ba203d8f80a3ef59b046d41889ca8c41c68af11fedff11813b295a1"
+        },
+        "current_queue": {
+          "path": "fixtures/correction-queue-current.json",
+          "sha256": "9cb858ca39d8a78a6a6e43e533237456c1a340d8870ab35c9d648b97a59fe02f"
+        },
+        "alert_ids": [
+          "P83-ALERT-1",
+          "P83-ALERT-2"
+        ],
+        "other_receipt_ref": "P84",
+        "completed": [],
+        "native_effect": false
+      },
+      "evidence": [
+        {
+          "step": "step-01",
+          "role": "pharmacist",
+          "principal": "fiction-pharmacy-c:pharmacist",
+          "scope": "fiction-pharmacy-c",
+          "source_guard": false,
+          "artifact": {
+            "path": "fixtures/correction-review-ticket.json",
+            "sha256": "37ba368d9697fb2424058157d2158050018873ce42842a48dbad2aee51857e4a"
+          }
+        },
+        {
+          "step": "step-02",
+          "role": "counter-clerk",
+          "principal": "fiction-pharmacy-c:counter-clerk",
+          "scope": "fiction-pharmacy-c",
+          "source_guard": false,
+          "artifact": {
+            "path": "fixtures/correction-counter-trace.json",
+            "sha256": "54b6469ce9aedd8ec5575bc379e27c06dcb4c3efb9f2a286c48537d086a973b1"
+          }
+        },
+        {
+          "step": "step-03",
+          "role": "notification-coordinator",
+          "principal": "fiction-pharmacy-c:notification-coordinator",
+          "scope": "fiction-pharmacy-c",
+          "source_guard": false,
+          "artifact": {
+            "path": "fixtures/correction-match-current.json",
+            "sha256": "dfdccf008bfcfa831a2cb1647e4f5633fcaad106d3fbc301d4b03a3191518b89"
+          }
+        },
+        {
+          "step": "step-04",
+          "role": "pharmacist",
+          "principal": "fiction-pharmacy-c:pharmacist",
+          "scope": "fiction-pharmacy-c",
+          "source_guard": true,
+          "artifact": {
+            "path": "fixtures/correction-suppression-receipt.json",
+            "sha256": "e9390de17312b4a63c9664d21edf66645db93562005d742cf6a938f9555665ee"
+          }
+        },
+        {
+          "step": "step-05",
+          "role": "pharmacist",
+          "principal": "fiction-pharmacy-c:pharmacist",
+          "scope": "fiction-pharmacy-c",
+          "source_guard": false,
+          "artifact": {
+            "path": "fixtures/correction-private-clarification.json",
+            "sha256": "cde6070964c3555f534079fc467275552f7fb7f540ea2e09621a2b31615b2552"
+          }
+        },
+        {
+          "step": "step-06",
+          "role": "customer",
+          "principal": "fiction-pharmacy-c:customer",
+          "scope": "fiction-pharmacy-c",
+          "source_guard": true,
+          "artifact": {
+            "path": "fixtures/correction-acknowledgment.json",
+            "sha256": "d7657501e09a655f092daddf48ccfcc48d8d325ea221190c6bba34b3b4d75413"
+          }
+        }
+      ],
       "interruption": {
+        "kind": "stale-queue",
         "before": "step-04",
         "owner": "notification-coordinator",
-        "condition": "A reminder bundle contains an unrelated collection; suspend the affected bundle and preserve the other receipt.",
-        "recovery": "Do not use withdrawn or ambiguous material; preserve permitted history and seek a current, correctly scoped owner-review proposal. Source analogue: Remove the batch selection and rebuild the hold from the individual alert ID.",
-        "proof": "Fictional replacement evidence token, source version and review note; original evidence type: Only the repeated alert for P83 is selected",
-        "recovery_evidence": {
-          "token": "FIXTURE-W027-correction-RECOVERY",
-          "scope": "fiction-a",
-          "version": "fixture-v2",
-          "claim": "Fictional replacement evidence token, source version and review note; original evidence type: Only the repeated alert for P83 is selected",
-          "reviewed": true,
-          "fictional": true
-        }
-      },
-      "expected_before_recovery": {
+        "condition": "Queue snapshot and repeat-alert revision changed; old selection is not current.",
+        "rejected_artifact": {
+          "path": "fixtures/correction-preview-stale.json",
+          "sha256": "df29e52613db5b698f2602f14403d9c895e94c6e13f5c15a2b41fa6b29c04ab6"
+        },
+        "prior_match": {
+          "path": "fixtures/correction-match-prior.json",
+          "sha256": "d8c5d9af3bca0509b4c74f524fd0b732e669f340e94cc205d9cda105865a37f4"
+        },
+        "prior_queue": {
+          "path": "fixtures/correction-queue-original.json",
+          "sha256": "29abe2af66c9fe275fb93b742e627a7e54fdb7c131760ae617b371289046f8ae"
+        },
+        "recovery_artifact": {
+          "path": "fixtures/correction-preview-current.json",
+          "sha256": "8a6cebbf8cb47ade47990e31e9a299494b335eadacc7cd1007c2271040cbee20"
+        },
+        "retained": [
+          "step-01",
+          "step-02"
+        ],
+        "invalidated": [
+          "step-03"
+        ],
         "blocked": [
           "step-04",
           "step-05",
           "step-06"
         ],
-        "retained": [
-          "step-01",
-          "step-02",
-          "step-03"
-        ]
+        "recovery": "Preserve D01/D02 and unchanged original/other alerts, invalidate D03, replace with exact latest queue match and individual selection before D04."
       },
-      "expected_after_recovery": {
+      "expected": {
         "completed": [
           "step-01",
           "step-02",
@@ -395,14 +558,19 @@
           "step-05",
           "step-06"
         ],
+        "additional_alerts_after_correction": 0,
+        "unrelated_deliveries_after_correction": 1,
+        "clarifications": 1,
+        "original_receipt_unchanged": true,
+        "other_receipt_unchanged": true,
+        "other_alert_unchanged": true,
+        "customer_projection": {
+          "receipt_ref": "P83",
+          "status": "clarification-acknowledged"
+        },
+        "public_or_foreign_projection": {},
         "native_effect": false
-      },
-      "expected_negative_cases": [
-        "wrong_scope",
-        "missing_guard_evidence",
-        "missing_recovery",
-        "stale_version"
-      ]
+      }
     }
   ]
 }

@@ -1,31 +1,40 @@
-# R085 Review
+# R085 review — revised candidate, not admitted
 
-Status: candidate design only; locally generated and source-mapped. Native qualification unresolved.
+Audit of the consolidated checkpoint (2026-12-23). The original candidate had one model, three generic scenarios and three dossiers; the second recipe reused the same model, its replay asserted generic tokens, and the success measure was not calculated. Replaced these weak points with concrete event-specific comparisons, two distinct variants, a separate receipt-review model and fixed local tests. All data are fictional. Maintainer review is mandatory before replacing version 0.1.0.
 
-- Source: kOA-Workflow_Code_snapshot.zip / data/roles/W085.json, SHA-256 `76411b3fcf4feff8d1f4ae12c3eb35a913db9b730c67cce354ebebaf175a89ca` matched exact source bytes and frozen index. All source decision/pattern IDs and exception mapping preserved; all roles trace to a verified authored actor or focal workflow record. No assumption of native role grant.
-- Pack SHA-256: `5541dda6e33339d00da774a301f39a154ca348e4757972548edf03f2bcd50941`; binding SHA-256: `3ecdf59e4aeefe545a30658b895d63a956800ab5831b090fa40e67892266e00c`.
-- Source index SHA-256: `b5185c6e79050a05210c9f7508c788d7708b186d7a8decb2b765a561a3228a8f`; ecosystem SHA-256: `e26a3388ac1531936b3dcac4f99a3f95f057613c8c54118ba5f920cfc8615783`.
-- Verified candidate owner evidence bytes in prompt:
-- koa-workflow.role-rehearsal: docs/roles.md SHA-256 d9202a2399cee3ee74df639880ccfba90d6239adf88bff2cb89463c8dce5f1d6
-- kontexte.mission-frames: docs/banque-worlds/INDEX_TRAMES_EXISTANTES.md SHA-256 71cb9588dabbc226e8e08899d2cd74816e88ddfaa27e11eccc2d430de9966854, docs/ekole-orgo/03_FRAME_UNIVERSEL_ROLES_ET_MISSIONS.md SHA-256 e0196cccf2d8c219afe11af1208be8a7ce87c8f1c5514d91b11c5e2a87624da9
-- orgo.operational-work: README.md SHA-256 43b5050baa59d0a1068a43843bfa0e7e5065eded22b2158d142739ab37cc80cc
-- konnaxion.civic-context: README.md SHA-256 a0638151b1ae8073e6ebccc16b0edad2e3eeb94b1255e961b4d62587423b966a
-- keyflow.parameter-forms: README.md SHA-256 0d1442e3e0de42a36d7951e96424be25d7ee1bb3f48844f807ba7bd529c806fe
-- iconik.visual-assets: README.md SHA-256 0b9d03dbd4737c82528328ac034c8e833904b55395c0bb013f0290f4614dfd93
-- Rights: source references/decision labels are for the supplied private design exercise; no upstream licensing or redistribution right asserted. No external factual source or personal data used. Capture is partial and source contract versions are not adopted.
-- Scope/privacy: Keep ticket holder details in the booking system. Announce the new location only after the hall and performers confirm the change. The replay checker uses synthetic evidence and holds unauthorized projection; no clinical, legal, financial, hiring or construction advice/decision, live credentials or actual owner data. Edge/reference semantics need owner review.
-- Remaining gap: adaptation variants are design-level analogies using the same decision pattern route and fictional evidence tokens, not validated native scenario conversions. The local checker validates the declared graph and synthetic token checks, not domain evidence authenticity, rights, or true approvals. Domain reviewer must evaluate substantive analogy and source scope before reuse.
-- Local test status: schema/semantic pack and sidecar validation passed during build. Replay, composition and scoped assembly results recorded below after execution.
+## Source and rights
 
-## Executed scoped checks
+- W085 source bytes matched 76411b3fcf4feff8d1f4ae12c3eb35a913db9b730c67cce354ebebaf175a89ca. Exact seven native decisions, actors, prerequisites and guards verified against source; M41 interruption before D07, recovery and proof matched. All eight M refs and five W refs verified against frozen index and actual archive bytes.
+- Both frozen indices matched exact required raw hashes. Six proposed owner archives and all seven catalogue evidence file pins matched; supplemental owner documentation paths and bytes are pinned in source-verification.json. Kontexte spectacle-imprevu is indexed as neutral frame, not deployed mission. W069, W084, W052 and W082 are explicitly analogies, not new source mandates.
+- Only reference rights assumed; no reproduction of upstream assets or publication, no external public-source candidates, real event, identifiable personal records, credentials, or booking owner data. Source byte integrity is not source authority, correctness, rights, qualification or any owner consent.
+- Owner boundaries consulted: Workflow role and session contract; Kontexte frame rules and index; Orgo work contract including organization scope and owner effects; Konnaxion civic and Worlds boundary, IK qualification pending in snapshot; KeyFlow local preview; Iconik local asset workflow. No supported/adopted event booking or publication profile evidenced in this capture. Optional civic handoff unresolved, KeyFlow and Iconik not bound.
 
-- `python check_replay.py`: PASS, 30 fixture assertions/check groups across 3 scenarios; no native effect.
-- Composition via baseline `orkestra.core.preview`: PASS with exact pack pin.
-- Assembly via baseline `orkestra.ecosystem.assembly` against isolated candidate root: PASS; two independently scoped contexts and required unresolved owner handoff blocked. Plan fingerprint `cafc3fb4e297109d414249af797e0115c7d698bafd4b245517e71a49d49be6c0`.
-- Negative exact sidecar pin rejection: PASS. No inherited permission/native effect/cross-scope data access.
+## Scope and acceptance
 
-- Shared test on role-only integration stage: /opt/codex/runtimes/codex-primary-runtime/dependencies/python/bin/python -m orkestra validate — PASS.
+- Two models, two recipes, four fictional scenarios, four fictional dossiers. Original D01–D07 plus M41 recovery verified. Original and transfer retain D05 when D06 route validity is held; correction retains D06 when D05 receipt is refused; D07 blocked until recovery. Room-confirmation-to-final-sign/message elapsed times: 16, 19 and 24 fictional minutes (not final walk time); independent notice review 6 fictional minutes.
+- No holder details in any public candidate, no public projection before both confirmations and move-plan review. No permission, publication, roster access, actual dispatch or native mutation. Fixture check treats aggregate access and room layout as reported fictional data, not actual certification.
+- Real owner reservation, staffing, performer consent, route permission, booking/communication receipts, source license, multilingual content, native World release and scope-specific policy remain unqualified. No actual public statement or operational deployment. Actual Workflow Studio is referenced with offline instructions but not executed; fixtures are not native sessions. Local checker is deliberately fixed to W085, not a generic engine. Owner review is required to assess variants' domain fit and operational receipt contracts.
 
-- Shared test on role-only integration stage: /opt/codex/runtimes/codex-primary-runtime/dependencies/python/bin/python -m unittest discover -s tests -v — FAIL/NOT RUN (exit 1); see central role-validation summary. Baseline tests must remain unchanged in branch work..
+## Executed local verification
 
-- Shared test on role-only integration stage: node --test tests/launchpad.test.js — PASS.
+| Check | Result |
+|---|---|
+| python -m orkestra validate | PASS (143 packs, 143 overlays, 401 upstream references, 55 owners) |
+| python -m unittest discover -s tests -v | PASS (42 tests) |
+| node --test tests/launchpad.test.js | PASS (5 tests) |
+| check_replay.py | PASS (97 fixture checks, four scenarios) |
+| CLI exact-pin composition preview | PASS (two candidate models, native_importable=false) |
+| CLI exact-pin assembly | PASS (fiction-a and fiction-b each blocked for required unresolved owner handoffs; native_effect=false; cross_scope_data_access=false; owner_approval=false) |
+| Wrong pack and wrong overlay digest | PASS (both rejected) |
+| Unrelated checkpoint members | PASS (1769 files byte-identical, including frozen indices) |
+
+Assembly plan fingerprint: 29f862cf274930ddc9b7f1db2e87fe77e31a9ee67a19ad384c913c6862fd093d. Composition preview fingerprint: 9efb90cc6957f95c1a9c2317f72c0e1a58bc9e8f601aa59b0071fb790a624bc9. Full command outputs and scoped review results are in test-results.json. The successful local tests are not owner qualification.
+
+## Digest changes and handoff
+
+| Artifact | Checkpoint SHA-256 | Revised SHA-256 |
+|---|---|---|
+| pack.json | 5541dda6e33339d00da774a301f39a154ca348e4757972548edf03f2bcd50941 | f4f47cd3f3e8a928b934cfb43d52ded3a1610c2538275b9a17c75087cff92aa8 |
+| bindings.json | 3ecdf59e4aeefe545a30658b895d63a956800ab5831b090fa40e67892266e00c | 6f5623f2fce02cf4e2bc4bfc84fd7f79391d79cae4e47fdf57c5401d95821b3a |
+
+The candidate bytes differ from the checkpoint, so this is not a previously admitted immutable version. See checkpoint-digests.json for the individual previous/revised file pins. ZIP contains only library/packs/role-w085/0.1.0/. No earlier branch imported or merged, no shared schema/index/core change. Maintainer must accept or reject before any replacement.

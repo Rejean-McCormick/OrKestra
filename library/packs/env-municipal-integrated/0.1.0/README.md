@@ -1,34 +1,42 @@
 # E013 — Municipality — integrated Lévis-inspired scenario
 
-Complete reusable municipality blueprint with distinct administrative owners and coordination hub. Local fictional composition base, not deployed software or a statement of institutional authority.
+Fictional reusable municipal coordination base, anchored to actual source World keys but not a copy of the City of Lévis, not a deployed Universe and not a statement of actual mandates.
 
-## Scope and reuse
-Primary work scope: municipal-demo-a. Each model is a distinct data/work boundary within a candidate assembly; participating roles have proposed responsibilities only, subject to local owner permission checks. A second organization/territory uses a separate scope even when selecting the same recipe. Role IDs are never grants. Existing apps own their source records and lifecycle; OrKestra owns recipe metadata, design plans and references.
+## Model and authority map
 
-| Model ID | Dossier/work record | Role analogies | Proposed owner | Local scope |
-|---|---|---|---|---|
-| general-administration | administrative dossier | W033, W035, W034 | konnaxion.civic-context | municipal-demo-a/general-administration |
-| resident-services | intake record | W036, W001, W061 | konnaxion.civic-context | municipal-demo-a/resident-services |
-| infrastructure-and-planning | scoped inspection | W063, W064 | orgo.operational-work | municipal-demo-a/infrastructure-and-planning |
-| finances-and-resources | resource review | W054, W059 | mediatheque.evidence-custody | municipal-demo-a/finances-and-resources |
-| community-and-communications | publication and follow-up | W085, W096 | koa-wormhole.context-navigation | municipal-demo-a/community-and-communications |
+| Local model | Frozen source World inspiration (prefix world:levis/) | Owner boundary / proposed responsibilities |
+|---|---|---|
+| general-administration | levis-direction-generale; levis-affaires-juridiques-greffe | Administrative decision record owner; W035 coordinates, W034 records issues, W033 rehearses decision review subject to separate competent owner acceptance. |
+| resident-services | levis-communications-citoyens | Resident intake owner; W001 owns own request, W036 reviews minimal receipt; W061 submits independent section observation, never receives private ticket. |
+| infrastructure-and-planning | levis-genie; levis-entretien-infrastructures; levis-urbanisme | Independent works evidence owner; W063 reviews, W064 documents; no safety or actual task execution. |
+| finances-and-resources | levis-finances; levis-approvisionnement-immobilier | Resource documentation owner; W054 reviews, W059 records dependencies; custody is not financial authority. |
+| community-and-communications | levis-communications-citoyens; levis-vie-communautaire | Separate publisher and communication record owner; W085 drafts, W096 checks scope and correction; navigation and host never authorize publication. |
 
-## Recipes
-- Lean starter: general-administration + resident-services; default general-administration, bounded entry and review.
-- Full environment: general-administration + resident-services + infrastructure-and-planning + finances-and-resources + community-and-communications; default general-administration; typed references carry proposed scoped version references, not data.
-- Variant: independent organization/territory B uses the lean recipe; configure actual mandates, scope, language and owner policy separately. Assembly fixture selects A/full and B/lean. The French parameter is a locale request, not a translated dataset.
+The frozen universe:levis capture and historical legacy:levis-civic-simulation-2026 inspire these boundaries, not actual city competencies. Actual native bytes are pinned in upstream/index.json. Worlds source paths correspond to universes/levis/worlds/<world-key>/world.yaml; each observed version 0.5.0. Local IDs do not replace or copy native Worlds. A role or shared provider cannot grant access.
 
-## End-to-end fictional scenario
-Run a three-department fictional dossier from intake to evidence, decision, publication, scoped correction and follow-up.
+| Model | Dossier IDs and titles | Scenario |
+|---|---|---|
+| general-administration | work-record: Scoped decision dossier; desjardins-consultation-2025: Consultation and decision-request provenance | Review a scoped administrative decision |
+| resident-services | work-record: Restricted intake ticket | Register a resident ticket without exposing identity |
+| infrastructure-and-planning | work-record: Scoped technical evidence | Review scoped inspection evidence |
+| finances-and-resources | work-record: Resource documentation question; budget-proposal-2026: Preliminary budget proposal provenance | Review a separate resource documentation question |
+| community-and-communications | work-record: Versioned candidate notice and follow-up; exception-review: Community and communications: correction and exception record | Draft, correct and follow a scoped notice |
 
-Entry: candidate revision r2 in municipal-demo-a with r1 historical baseline. Input: intake a1 to inspection a2 to decision a3 to notice a4; correction a5 narrows scope.
-Each model scopes its relevant artifact, records evidence and checks source identity in parallel, reviews evidence and acknowledges exact scoped revision. The next owner may consume at most a proposed candidate receipt, not private data. Expected candidate projection after scope/version match and explicit simulated review: **a5 supersedes a4; three departments retain original records**.
-Measure: one accepted or held receipt per affected model, zero unaccepted native effects, no restricted field in any proposed cross-context handoff. Scope and revision explicit.
+## Recipes and context variant
+Lean starter uses administration + resident services; full environment adds infrastructure, resources and communication, with administration as default in both. Typed local reference and coordination edges keep the exact receipt scope, never raw private data. The full recipe avoids a compulsory private chain, and resource documentation does not feed public notice content. Variant: an independent small municipality selects lean with its own organization, territory and locale; adapt real mandates through owner review. Assembly contains two independent E013 contexts and one existing original-checkpoint starter-personal comparison context; the personal starter is not a dependency, selection or native edge in either E013 recipe. All contexts are simulation-only and individually blocked for unresolved required native owner handoffs.
 
-Exception: second department scope remains awaiting acceptance. Affected review stays held until independently reviewed correction; unrelated evidence unchanged and history retained. Private owner-local: resident ticket contact and internal budget notes. No publication or transfer authorized. The rehearsal fixture specifies receipt references and expected positive/negative cases, not an executed native replay.
+## Mandatory three-department rehearsal
+1. Entry: C-013 concerns fictional section-A. Resident services W001/W036 records I-013/r1; W061 independently reports only a section observation. Minimal intake receipt must be accepted by infrastructure; resident contact stays private.
+2. Infrastructure W063/W064 reviews E-013/r1 scope and evidence, with separate custody reference; administrative recipient must accept exact version. No safety/physical reopening conclusion.
+3. Administration W033/W034/W035 reviews D-013/r1. A separate competent decision owner must accept the decision reference, independently from evidence custody. The communications function (within the fictional administrative department for this example but with distinct publisher authority) W085/W096 drafts N-013/r1 and requires an independent accepted publisher receipt. Navigation and host cannot publish. Parallel resource review F-013/r1 W054/W059 remains a separate support function; no spending or private budget note shared.
+4. A separate personal context may resolve a candidate publication reference, not a native cross-Universe relation. Exact origin (Universe, World, Release, publication, revision) and recipient policy rechecked. Separate provincial context provides only an independent fictional public reference; it neither grants city access nor proves execution.
+5. Scoped correction: E-013/r2 narrows to section-A-west; hold affected notice, retain E-013/r1 and D-013/r1 owner-locally, obtain D-013/r2 and N-013/r2 with independent owner and recipient acceptance. N-013/r1 remains unavailable in personal view. Unaffected provincial notice stays visible if separately permitted. No silent auto-merge, scope expansion or transfer.
+6. Exit: one scoped candidate N-013/r2 and acknowledged follow-up after separate acceptance; all 3 primary departmental source records retained in their own scope, zero native effects. If correction or permission is pending, affected publication remains unavailable. No actual publication, approval, opening or task execution.
+
+Exact fictional receipts, 27 local rule cases and observed results: dossier-replay-cases.json. Review-only rule evaluator was executed outside the data-only pack; not native role execution. Four actual original-checkpoint view CLI fixtures and outputs are included as personal-view-evidence.json. Baseline view checks exact origins, rights fixtures and revocation only; it does not perform native routing, permission or source refresh. Proposed return point carries personal context/id and pending follow-up only; native owner resolver must recheck origin and permissions upon return. The rehearsal contains no actual personal data.
 
 ## Role and pattern mapping
-Native source IDs are consulted as analogies. Local scenarios use M03 scope, M38 source verification, M22 documentation, M33 second review and M26 acknowledgement. These are fresh local design scenarios, not verbatim native workflow runs.
+Native source IDs are consulted as analogies. Local steps retain explicit M references, including M03, M04, M09, M22, M23, M26, M29, M33, M36, M38 and M48. They are design analogies; some steps deliberately reuse a familiar pattern from a different role and are not verified native mappings. These are fresh local design scenarios, not verbatim native workflow runs.
 
 | Model | Source role | Source locator | Observed native decision/pattern IDs | Mapping |
 |---|---|---|---|---|
@@ -47,6 +55,9 @@ Native source IDs are consulted as analogies. Local scenarios use M03 scope, M38
 
 World/dossier references: universe:levis, legacy:levis-civic-simulation-2026, world:levis/levis-direction-generale, world:levis/levis-genie, world:levis/levis-communications-citoyens. Kontexte frames and source Worlds are candidate reuse, not installed dependencies. Role labs R001, R033, R034, R035, R036, R054, R059, R061, R063, R064, R085, R096 may be considered after I001, never assumed now.
 
+
+Kontexte frame candidates (educational analogies only): carte-incomplete for missing scope, message-fragmente for evidence gaps, bulletin-local for reviewed notice, vote-projet-commun for decision-discussion patterns without actual voting. Consult docs/banque-worlds/INDEX_TRAMES_EXISTANTES.md; no adopted mission.
+
 ## Binding matrix
 | Model | Binding | Need | Mode | Capability |
 |---|---|---|---|---|
@@ -56,18 +67,23 @@ World/dossier references: universe:levis, legacy:levis-civic-simulation-2026, wo
 | general-administration | general-administration-optional | optional | handoff_proposal | konnaxion-worlds.world-pack |
 | resident-services | resident-services-patterns | required | reference | koa-workflow.role-rehearsal |
 | resident-services | resident-services-frames | optional | reference | kontexte.mission-frames |
-| resident-services | resident-services-owner | optional | handoff_proposal | konnaxion.civic-context |
+| resident-services | resident-services-owner | required | handoff_proposal | konnaxion.civic-context |
 | infrastructure-and-planning | infrastructure-and-planning-patterns | required | reference | koa-workflow.role-rehearsal |
 | infrastructure-and-planning | infrastructure-and-planning-frames | optional | reference | kontexte.mission-frames |
-| infrastructure-and-planning | infrastructure-and-planning-owner | optional | handoff_proposal | orgo.operational-work |
+| infrastructure-and-planning | infrastructure-and-planning-owner | required | handoff_proposal | orgo.operational-work |
 | finances-and-resources | finances-and-resources-patterns | required | reference | koa-workflow.role-rehearsal |
 | finances-and-resources | finances-and-resources-frames | optional | reference | kontexte.mission-frames |
 | finances-and-resources | finances-and-resources-owner | optional | handoff_proposal | mediatheque.evidence-custody |
 | community-and-communications | community-and-communications-patterns | required | reference | koa-workflow.role-rehearsal |
 | community-and-communications | community-and-communications-frames | optional | reference | kontexte.mission-frames |
 | community-and-communications | community-and-communications-owner | optional | handoff_proposal | koa-wormhole.context-navigation |
-
-All owner handoff proposals unresolved; no endpoint, actual data access, adopted contract or native receipt inferred. Proposed receipt fields are owner identity, scoped immutable revision, operation, separate consent/policy decision, correlation. Native contract must be owner-qualified.
+| general-administration | general-administration-world-review | optional | handoff_proposal | konnaxion-universe-worlds-manager.world-review |
+| resident-services | resident-services-case | optional | handoff_proposal | orgo.operational-work |
+| infrastructure-and-planning | infrastructure-and-planning-evidence | required | handoff_proposal | mediatheque.evidence-custody |
+| infrastructure-and-planning | infrastructure-and-planning-discovery | optional | handoff_proposal | skope.source-discovery |
+| community-and-communications | community-and-communications-notice | required | handoff_proposal | konnaxion.civic-context |
+| community-and-communications | community-and-communications-host | optional | handoff_proposal | koali-spaces.host-surfaces |
+| community-and-communications | community-and-communications-registry | optional | reference | kristal-manager.federation-registry |
 
 | Capability | Evidence pointer | SHA-256 | Boundary |
 |---|---|---|---|
@@ -86,12 +102,20 @@ All owner handoff proposals unresolved; no endpoint, actual data access, adopted
 | kristal-manager.federation-registry | Kristal-Manager_Code_snapshot.zip / docs/FEDERATION_CURRENT_R9.md | f3363ff691271fbaf2bfb96756359fe976af46cc439ad2e0ac2753ef04371636 | Private pinned federation; no canon copy; comparison is candidate. |
 | kristal-manager.federation-registry | Kristal-Manager_Code_snapshot.zip / docs/SEMANTIC_RECONCILIATION_V515.md | c4f9fefb12fce6636f3f010f263f76558d2705f0553ac4dd54082e27ff3117f0 | Private pinned federation; no canon copy; comparison is candidate. |
 
-## Provenance and rights
-Fictional inputs and receipt expectations. Source hashes verify identity, not rights or current factual accuracy. Actual mandates, responsible office, policy, data definitions, source freshness/issuer, retention and access require context-specific owner review. No current primary-source candidate added.
 
-## Reproduction
-From repository root:
+Potential receipt expectations (proposals only): exact owner, subject/record identifier, local scope, version/digest, operation, intended recipient, independent policy and acceptance, correlation, expiry, withdrawal and successor. C0, Worlds, Manager, Orgo, civic state, publisher, source custody, host and navigation remain separate. No native contract or adopted network interface inferred. The Kristal federation pointer is reference-only; no knowledge copy or truth adjudication.
+
+## Source and freshness
+Three dated official Lévis documents were located and inspected: consultation presentation, decision-request form and preliminary budget proposal. They are reference-only; actual website publication timestamps were unavailable and recorded as null, document dates and retrieval/review dates recorded separately. Do not infer adoption, effective date, current regulation, final budget, implementation or partnerships. Review rights, scope and current authoritative decision/notice before any reuse. All case data, receipts, actors and follow-up examples are fictional. See source-review.json.
+
+## Reproduction from repository root
+    python -m orkestra validate
     python -m orkestra preview library/packs/env-municipal-integrated/0.1.0/composition-request.json
     python -m orkestra assembly library/packs/env-municipal-integrated/0.1.0/assembly-request.json
-
-Inspect no native effect, no native import, independently scoped plans and both required and optional unresolved owner paths. Review.md describes results and limits.
+    python -m orkestra view library/packs/env-municipal-integrated/0.1.0/personal-corrected-view.json
+    python -m orkestra view library/packs/env-municipal-integrated/0.1.0/personal-revoked-view.json
+    python -m orkestra view library/packs/env-municipal-integrated/0.1.0/personal-old-version-view.json
+    python -m orkestra view library/packs/env-municipal-integrated/0.1.0/personal-wrong-subject-view.json
+    python -m unittest discover -s tests -v
+    node --test tests/launchpad.test.js
+See REVIEW.md and validation.json.

@@ -1,33 +1,35 @@
 # E019 — Quebec territory, housing and environment
 
-Housing and planning, climate/energy topics, regulatory scope and local implementation. Local fictional composition base, not deployed software or a statement of institutional authority.
+Candidate design base, not a real government organization or legal eligibility decision. Province, municipality, households, evidence sources and consultation each retain independent authority and membership. Do not treat territorial hierarchy as parent-database membership.
 
-## Scope and reuse
-Primary work scope: programme-region-a. Each model is a distinct data/work boundary within a candidate assembly; participating roles have proposed responsibilities only, subject to local owner permission checks. A second organization/territory uses a separate scope even when selecting the same recipe. Role IDs are never grants. Existing apps own their source records and lifecycle; OrKestra owns recipe metadata, design plans and references.
+| Model | Candidate owner boundary | Responsibility |
+|---|---|---|
+| territorial-planning | Provincial decision record owner | W031 scopes decision; W032 receives questions and acknowledges exact reference. No municipal authorization. |
+| housing-coordination | Separate household owners, competent intake owner | W004 and W005 document only their own questions; no mutual access, approval or eligibility determination. |
+| energy-environment-evidence | Independent evidence/source owners | W096 checks version and methods; W091 documents own observation; no merged truth claim. |
+| consultation | Municipality-owned project and consultation records | W035 tracks project; W063 reviews evidence; no execution from an announcement, no actual publication. |
 
-| Model ID | Dossier/work record | Role analogies | Proposed owner | Local scope |
-|---|---|---|---|---|
-| territorial-planning | territory proposal | W031, W032 | konnaxion.civic-context | programme-region-a/territorial-planning |
-| housing-coordination | housing request scope | W004, W005 | konnaxion.civic-context | programme-region-a/housing-coordination |
-| energy-environment-evidence | energy/environment evidence | W091, W096 | mediatheque.evidence-custody | programme-region-a/energy-environment-evidence |
-| consultation | consultation plan | W035, W063 | konnaxion.civic-context | programme-region-a/consultation |
+| Model | Dossier IDs and scope | Scenario |
+|---|---|---|
+| territorial-planning | work-record: Scoped provincial programme decision; ogat-2024: Planning instrument scope | Scope a fictional provincial decision |
+| housing-coordination | work-record: Independent household questions; housing-strategy-2024: Housing strategy measure scope | Coordinate separate household questions |
+| energy-environment-evidence | work-record: Regional climate and farm observation pair; green-plan-2026: Climate programme and water-area proposal evidence | Compare regional climate evidence |
+| consultation | work-record: Municipal consultation and project status; exception-review: Consultation: correction and exception record | Distinguish municipal consultation from project execution |
 
-## Recipes
-- Lean starter: territorial-planning + housing-coordination; default territorial-planning, bounded entry and review.
-- Full environment: territorial-planning + housing-coordination + energy-environment-evidence + consultation; default territorial-planning; typed references carry proposed scoped version references, not data.
-- Variant: independent organization/territory B uses the lean recipe; configure actual mandates, scope, language and owner policy separately. Assembly fixture selects A/full and B/lean. The French parameter is a locale request, not a translated dataset.
+## Recipes and variant
+Lean starter: territory and housing models, default territorial-planning. Full environment: four models with typed references/coordination; municipal consultation references decision and evidence separately, and the evidence model never reads private housing requests. Select only local models. An independent regional planning body variant uses lean under distinct organization, territory and locale; adapt mandates through owner review. The two-context assembly fixture expresses separate scope IDs, not cross-Universe membership. No native edge or implicit grant.
 
-## End-to-end fictional scenario
-A new fictional programme concerns one region and date; distinguish provincial decision from municipal project execution.
-
-Entry: candidate revision r2 in programme-region-a with r1 historical baseline. Input: fictional programme effective Day B in region A.
-Each model scopes its relevant artifact, records evidence and checks source identity in parallel, reviews evidence and acknowledges exact scoped revision. The next owner may consume at most a proposed candidate receipt, not private data. Expected candidate projection after scope/version match and explicit simulated review: **region A programme scope and implementation unknown**.
-Measure: one accepted or held receipt per affected model, zero unaccepted native effects, no restricted field in any proposed cross-context handoff. Scope and revision explicit.
-
-Exception: municipal project still not executed. Affected review stays held until independently reviewed correction; unrelated evidence unchanged and history retained. Private owner-local: private housing request. No publication or transfer authorized. The rehearsal fixture specifies receipt references and expected positive/negative cases, not an executed native replay.
+## Mandatory end-to-end rehearsal
+- Entry: fictional P-019/r2 is a reviewed province-owned decision reference for Region-A, effective 2027-04-01, evaluated 2027-04-02. M-019/r1 is independently municipality-owned, with no accepted execution evidence.
+- Territorial planning records region/date/source version. W032 acknowledges receipt; this is not a decision or an execution receipt.
+- Housing records only independent local applicability questions H-T/r1 and H-O/r1. Neither actor reviews the other's record. Owner-local permission and competent intake review are unresolved.
+- Evidence preserves distinct E-01/r1 and F-01/r2, differing scopes and periods. Comparison remains unresolved; no aggregation from noncomparable evidence.
+- Municipal consultation M-019/r1 records questions and technical evidence separately. W035 acknowledges reviewed documentation only. Municipal execution remains unknown even after P-019 accepted. Exact separate municipality-owned accepted execution evidence for the current project and programme version would allow the fictional documentation state only.
+- Correction: withdraw affected projection on revocation, supersession or changed effective date. Retain historic source only owner-locally; require exact successor and renewed acceptance. Unrelated source records unchanged.
+- Exit measure: one scoped decision reference, municipal status unknown absent receipt; no claimed eligibility, effect or access. Denied/wrong-scope requests have no private metadata; private submissions, household details and farm evidence remain with owners. Rehearsal.json and programme-replay-cases.json specify exact checkpoints, inputs and observed local rule outputs.
 
 ## Role and pattern mapping
-Native source IDs are consulted as analogies. Local scenarios use M03 scope, M38 source verification, M22 documentation, M33 second review and M26 acknowledgement. These are fresh local design scenarios, not verbatim native workflow runs.
+Native source IDs are consulted as analogies. Local scenarios use M03, M38, M22, M23, M33, M52 and M26 as candidate analogies; each step retains its precise source pattern ID. Analogy may cross role-source patterns and is not an adopted mandate. These are fresh local design scenarios, not verbatim native workflow runs.
 
 | Model | Source role | Source locator | Observed native decision/pattern IDs | Mapping |
 |---|---|---|---|---|
@@ -42,6 +44,9 @@ Native source IDs are consulted as analogies. Local scenarios use M03 scope, M38
 
 World/dossier references: legacy:canada-quebec-public-debates-2026, dossier:clean_energy_climate, dossier:regulatory_delays. Kontexte frames and source Worlds are candidate reuse, not installed dependencies. Role labs R004, R005, R031, R032, R035, R063, R091, R096 may be considered after I001, never assumed now.
 
+
+Kontexte frame candidates: carte-incomplete (scope gaps), reserve-eau (evidence questions), bulletin-local (summary), vote-projet-commun (deliberation analogy only). Refer to docs/banque-worlds/INDEX_TRAMES_EXISTANTES.md; no adopted frame/mission or actual vote.
+
 ## Binding matrix
 | Model | Binding | Need | Mode | Capability |
 |---|---|---|---|---|
@@ -54,12 +59,12 @@ World/dossier references: legacy:canada-quebec-public-debates-2026, dossier:clea
 | housing-coordination | housing-coordination-owner | optional | handoff_proposal | konnaxion.civic-context |
 | energy-environment-evidence | energy-environment-evidence-patterns | required | reference | koa-workflow.role-rehearsal |
 | energy-environment-evidence | energy-environment-evidence-frames | optional | reference | kontexte.mission-frames |
-| energy-environment-evidence | energy-environment-evidence-owner | optional | handoff_proposal | mediatheque.evidence-custody |
+| energy-environment-evidence | energy-environment-evidence-owner | required | handoff_proposal | mediatheque.evidence-custody |
 | consultation | consultation-patterns | required | reference | koa-workflow.role-rehearsal |
 | consultation | consultation-frames | optional | reference | kontexte.mission-frames |
-| consultation | consultation-owner | optional | handoff_proposal | konnaxion.civic-context |
-
-All owner handoff proposals unresolved; no endpoint, actual data access, adopted contract or native receipt inferred. Proposed receipt fields are owner identity, scoped immutable revision, operation, separate consent/policy decision, correlation. Native contract must be owner-qualified.
+| consultation | consultation-owner | required | handoff_proposal | konnaxion.civic-context |
+| energy-environment-evidence | energy-environment-evidence-research | optional | handoff_proposal | katalyse.research-return |
+| energy-environment-evidence | energy-environment-evidence-registry | optional | reference | kristal-manager.federation-registry |
 
 | Capability | Evidence pointer | SHA-256 | Boundary |
 |---|---|---|---|
@@ -73,12 +78,16 @@ All owner handoff proposals unresolved; no endpoint, actual data access, adopted
 | kristal-manager.federation-registry | Kristal-Manager_Code_snapshot.zip / docs/FEDERATION_CURRENT_R9.md | f3363ff691271fbaf2bfb96756359fe976af46cc439ad2e0ac2753ef04371636 | Private pinned federation; no canon copy; comparison is candidate. |
 | kristal-manager.federation-registry | Kristal-Manager_Code_snapshot.zip / docs/SEMANTIC_RECONCILIATION_V515.md | c4f9fefb12fce6636f3f010f263f76558d2705f0553ac4dd54082e27ff3117f0 | Private pinned federation; no canon copy; comparison is candidate. |
 
-## Provenance and rights
-Fictional inputs and receipt expectations. Source hashes verify identity, not rights or current factual accuracy. Actual mandates, responsible office, policy, data definitions, source freshness/issuer, retention and access require context-specific owner review. No current primary-source candidate added.
 
-## Reproduction
-From repository root:
+Proposed receipt fields: exact owner and subject/project identity, scope, version/digest, operation, permitted recipient and independently reviewed policy/acceptance, correlation and expiry, withdrawal/supersession. These are design expectations, not native contracts. Katalyse and Kristal Manager optional candidates imply no research run, canon copy or access. Actual execution remains owner-local; Orgo/Worlds may be considered only with separate reviewed contracts, not adopted here.
+
+## Source and freshness
+Four dated official Quebec announcement references in pack.json and source-review.json remain reference-only candidates. Review actual instruments, measure effective dates, geographic applicability, issuer, rights and later corrections before use. Historical legacy public-debate references do not establish current positions. All rehearsal requests, evidence, owners and receipts are fictional. No actual policy, eligibility, approval, deployment or publication.
+
+## Reproduction (repository root)
+    python -m orkestra validate
     python -m orkestra preview library/packs/env-province-quebec-territory/0.1.0/composition-request.json
     python -m orkestra assembly library/packs/env-province-quebec-territory/0.1.0/assembly-request.json
-
-Inspect no native effect, no native import, independently scoped plans and both required and optional unresolved owner paths. Review.md describes results and limits.
+    python -m unittest discover -s tests -v
+    node --test tests/launchpad.test.js
+See REVIEW.md and validation.json. The programme fixture rule evaluator was run locally for evidence; the pack is data-only.

@@ -1,55 +1,78 @@
-# W006: Two places on the wharf road
+# R006 — Driver: Two places on the wharf road
 
-**Assignment R006 | role-w006@0.1.0 | Candidate design only**
+Candidate design only. This reusable multi-actor capability rehearses language access and record correction, not an investigation, legal decision, navigation route, or standalone native World. All encounter data, persons, notes and receipts are fictional. Q17 is the original source's fictional encounter. The paper artifacts use Spanish as requested by W006; repository prose and code are English.
 
-## Capability and roles
-The driver can identify which bend was visible from the approach and explain the difference in their own words. The role lab supports a bounded collaboration, not a native World per role. All participants are fictional. Each actor proposes or supplies checkpoint evidence; any real approval belongs to the designated owner.
+## Roles and responsibility
 
-- **Driver** (driver): checkpoint proposals: Request a paper copy in Spanish and mark the two locations that need separate labels.; Describe the sign beyond the bend and the meeting point by the wharf gate.; Read both labels on paper and acknowledge receipt of the checked revision.. Receives prerequisite evidence for D02, D06. Source references: workflow:W006. No role title confers owner permissions.
-- **Records clerk** (records-clerk): checkpoint proposals: Find the dated location note and identify who recorded the meeting point.; Label each location by source and retain the earlier wording in the history.. Receives prerequisite evidence for D03, D04. Source references: workflow:W006. No role title confers owner permissions.
-- **Language reviewer** (language-reviewer): checkpoint proposals: Check that the two Spanish labels preserve the source and location of each entry.. Receives prerequisite evidence for D05. Source references: workflow:W006. No role title confers owner permissions.
-
-## Source-to-local coverage
-Native references identify the source graph, not native operations implemented here. Checkpoint labels and proof descriptions refer to the source pattern only.
-
-| Decision | Pattern | Actor | Local step | Guard review | Source prerequisites |
-|---|---|---|---|---|---|
-| D01 | M01 | Driver | step-01 | False; normal fixture evidence still required | none |
-| D02 | M17 | Driver | step-02 | False; normal fixture evidence still required | D01 |
-| D03 | M38 | Records clerk | step-03 | Requires fictional review evidence; not permission | D01 |
-| D04 | M42 | Records clerk | step-04 | False; normal fixture evidence still required | D02, D03 |
-| D05 | M32 | Language reviewer | step-05 | Requires fictional review evidence; not permission | D04 |
-| D06 | M26 | Driver | step-06 | Requires fictional review evidence; not permission | D05 |
-
-Original exception before D06 (step-06), pattern M24, owner Records clerk: The printer drops the map key. Recovery: Print the key on a second page bearing the same revision and deliver both pages together. Proof: Preview with both pins and their key.
-
-Source success measure: **Count requests the driver makes before both locations are labelled correctly on the copy.** No numeric result is asserted from simulation.
-
-## Rehearsal matrix
-
-| Scenario | Trigger | Expected checkpoint result |
+| Local actor | Verified workflow references | Sees/receives; owns/proposes; accepts/hands off |
 |---|---|---|
-| Original | After a mock roadside conversation, the driver requests a Spanish copy. The record places the sign at the meeting point. | The driver can distinguish the meeting point from the reported sign location on the revised Spanish copy. |
-| Alternative context | Two pickup locations share a translated waterfront label; reconcile their distinct map keys. | Evidence reviewed specifically for the alternate organization, not inherited from the original. |
-| Correction/refusal | A translation loses the discriminator; hide the ambiguous map excerpt until a revised legend is accepted. | Hold the affected route, keep independent evidence, require revised source version and scoped recovery before local completion. |
+| driver | W006 (focal) | Own example account and private request; receives checked Spanish paper copy; describes distinct landmarks and requests separation; acknowledges receipt of both pages, never establishes incident truth or approves a legal finding. Hands request to clerk. |
+| records-clerk | W006 exact collaborator; W097 Records officer analogy | Receives the request and participant account and reviews dated original note with its fictional author. Proposes attributed revision while retaining history; accepts language-review evidence for the packet and hands checked paper to driver; only actual records owner can authorize real amendments or release. |
+| language-reviewer | W006 exact collaborator; W030 Interpreter analogy | Receives minimal two-entry current revision and attributed labels (no contact or private unrelated note history). Proposes and reviews Spanish key preserving source and location; hands review back to clerk. Does not authorize release or determine truth. |
 
-`replay.json` contains explicit fictional per-step evidence tokens and scope/version checks, interruption, retained/checkpoint-blocking expectations and final expected state. The alternative context replaces the subject but uses the same source graph as a pattern analogy, not a new verified workflow. The correction case uses explicit missing or withdrawn evidence; the original source exception is not silently discarded.
+W097 and W030 are role analogies, not equivalent mandates or independently verified mappings of the W006 collaborators to other native workflows. W071 Truck driver is a possible adjacent role, not an extra actor here. No actual identity, permission, translation certification or participant claim is inferred.
 
-To inspect native-source examples, authorized developers may open the supplied kOA-Workflow source's standalone Workflow Studio, select 100 roles, then W006, Brief and Rehearse the interruption. That native exercise is not executed here, and this pack offers no adapter. To check this pack locally: `python library/packs/role-w006/0.1.0/check_replay.py`, then `python -m orkestra preview library/packs/role-w006/0.1.0/composition.json` and `python -m orkestra assembly library/packs/role-w006/0.1.0/assembly.json`.
+## Source-to-local decision coverage
+
+Source W006, data/roles/W006.json, SHA-256 c4549c19b9e7f01fe4e828d9e09a49c6a66ea887b395e1ba36f41148e6f7fbca. Local stable identifiers are distinct from source IDs.
+
+| Native decision / pattern | Native actor | Local evidence in each replay scenario | Prerequisites | Source guard and local review |
+|---|---|---|---|---|
+| D01 / M01 | Driver | step-01: Spanish paper request; two landmarks | None | false; valid scoped request |
+| D02 / M17 | Driver | step-02: pins A/B with distinct account locations | D01 | false; report not corroborated fact |
+| D03 / M38 | Records clerk | step-03: dated original note, author and gate | D01 | true; require fictional guard review plus dated attribution |
+| D04 / M42 | Records clerk | step-04: revision with both sources and prior wording | D02, D03 | false; enforce both sources and retain history |
+| D05 / M32 | Language reviewer | step-05: current Spanish key with two distinct labels and source links | D04 | true; reviewed key must match current revision |
+| D06 / M26 | Driver | step-06: acknowledgement of checked paper revision and both labels | D05 | true; require actual valid two-page fixture, scoped recovery and receipt-only acknowledgement |
+
+Native places from source are recorded in replay.json as source narrative references (Kor, PoliceOps, diK). These are not discovered runtime endpoints or an owner contract. W006 interruption M24 before D06, Records clerk: printer drops the key; print the key on page two with the same revision; deliver both pages together; proof is preview with both pins and their key. D01–D05 survive the print failure. D02 and D03 can independently remain complete if the other fails.
+
+**Source success measure:** Count requests the driver makes before both locations are labelled correctly on the copy. Count discrete driver request events, including initial request, not the number of topics in one request. Do not count receipt or clerk activity. The fixture checker computes counts only after successful paper receipt; incomplete branches provide no final measure. These three counts are synthetic examples, not observed outcome statistics.
+
+## Rehearsal and scoped variants
+
+| Local scenario / context | Trigger | Failed evidence and recovery | Expected result / requests |
+|---|---|---|---|
+| original / q17-mock-roadside | Q17 driver asks for Spanish paper: note conflates wharf gate meeting and sign beyond bend | Q17-R2 page 1 missing key; print page 2 of Q17-R2 with source-attributed labels and hand both together | Driver distinguishes the two source-attributed locations; 2 |
+| transfer / waterfront-shuttle | Fictional shuttle passenger pickup driver needs a Spanish kiosk copy; meeting booth confused with reported luggage pickup at shelter | PICKUP9-R2 kiosk export omits key; offline paper fallback with matching page 2 | Independent transport organization's driver reads booth and shelter separately; 1 |
+| correction / depot-record-review | Fictional depot driver refuses a stale, conflated key about receiving desk and reported loading sign at service bay | DEPOT3-R2 map plus DEPOT3-R1 key; refuse acknowledgment, preserve reviewed R2 and earlier internal wording, replace key with matching R2 | Current paper has two separate source-attributed entries and explicit receipt; 3 |
+
+These variants apply the same W006-specific concern as analogies, not new native workflows or records from other people. Each has distinct scope, case, revision, account, dated note, key, request events, failed copy, recovery and receipt. Missing evidence is unavailable; incompatible revision, conflated location or wrong attribution is contradictory. Neither constitutes a finding. All keep contact, author identity, record history, internal request/receipt events private. No cross-case recovery.
+
+The six `preview-*.pdf` files are actual printable local fixture artifacts, not screenshots or native outputs: separate marker diagram and Spanish source key. `*-incomplete.pdf` deliberately demonstrates each fault; `*-complete.pdf` shows the recovery. Page numbers and revision identifiers are visible; the map is abstract and not geographically actionable. The synthetic receipt pins the exact complete PDF, records both labels and confirms delivery together. The PDF itself carries no real receipt signature. Actual Spanish terminology needs qualified human review for any real use.
+
+From repository root (Python with pypdf 6.21.4; ReportLab 4.4.10 only for regeneration):
+
+```sh
+python library/packs/role-w006/0.1.0/check_replay.py
+python -m orkestra preview library/packs/role-w006/0.1.0/composition.json
+python -m orkestra assembly library/packs/role-w006/0.1.0/assembly.json
+# Optional deterministic fixture regeneration:
+python library/packs/role-w006/0.1.0/render_copies.py
+```
+
+Inspect the original source via the supplied kOA-Workflow standalone Workflow Studio, select 100 roles, W006, Brief and Rehearse. Use its interruption exercise if owner-qualified; no native execution or integration was performed. The local checker is a fixed regression fixture, not a Workflow Studio executor, general authorization engine or proof of linguistic correctness.
 
 ## Model and recipe matrix
-| Model | Recipe | World keys | Boundary |
+
+| Model | Recipe | Context keys | Boundary |
 |---|---|---|---|
-| capability | focused | lab (default) | Multi-actor local work context |
-| capability | review-context | lab (default), review | Independent contexts using the same reusable model; candidate reference to authorized publication receipt only. |
+| capability | focused | lab (default) | Multi-role capability in one scoped local lab |
+| capability | review-context | lab (default), review | Two independent instances; typed references relation proposes a permitted minimal receipt reference only, no private record read |
 
-All recipes carry organization, territory and language parameters. The second assembly fixture reuses the model in an independent fictional organization. No cross-Universe read, permission inheritance, native import or actual publication is proposed. A useful future combination is a reviewed role pack for an exact collaborating workflow (where reference matches); such reuse remains proposed.
+Parameters: organization, territory, language (Spanish in the paper fixture). Composition pins pack bytes. Assembly reuses the local model across independent fictional contexts, pins overlay bytes, and retains blocked required handoffs. In real compositions separate participant identity and request context, records owner's private case and history context, and qualified language review context. Only a minimal scoped revision/key may be proposed for review; only the records owner can release a copy, and receipt is not publication approval. Candidate reuse: W001 (separating locations where appropriate), W030 (language), W097 (records), W071 (transport); later reviewed packs only, no sibling dependencies or native connections. No global records, shared Universe access, or inherited rights.
 
-## Privacy and scope
-Source-specific boundary: **Use fictional encounter Q17. Limit the exercise to language access and record correction. Leave any legal finding open.** The only data projected by the local checker is a fictional case reference and review state; all domain details remain private fixture evidence. The named allowed projection is a demonstration, not real authority to publish. Real editions must map permitted fields to owner policy and review before a publication receipt; no source permission is inferred from roles or translated labels.
+## Privacy projection and authority
 
-## Owner references and reuse
-Kontexte frame `carte-incomplete` is an existing frame ID in the catalogue's pinned index. Candidate analogy only, not a mission created or adopted by the owner.
-Selected bindings: koa-workflow.role-rehearsal; kontexte.mission-frames; kor.mobile-projection. The domain handoff is required for owner-native use but remains unresolved; references never imply grants. Source evidence dates are capture dates, not live status. Omitted alternatives: Orgo (orgo.operational-work): no direct dependency required for local rehearsal; owner contract unresolved.; KeyFlow (keyflow.parameter-forms): no direct dependency required for local rehearsal; owner contract unresolved..
+| Field category | Fixture audience |
+|---|---|
+| contact, raw participant account, author reference, original note and prior wording, internal evidence refs, request events, receipt | Private case/appropriate actor only; review receives minimal attribution without internal identity |
+| case ref, current revision, Spanish language, marker ID, current location label, source label | Simulated same-case driver with explicit fixture marker after complete verified packet |
+| Public | None; no publication |
+| Legal finding | Open throughout; no finding or acceptance implied |
 
-See REVIEW.md for exact source pins, tests, and qualification gaps.
+Foreign scope/case, public audience, missing marker, incomplete recovery, stale/wrong receipt and wrong owner all fail local projection or completion. Fictional scope checks are not real policy, rights or authorization.
+
+## Owner binding rationale
+
+Workflow required reference verifies W/M graph, does not recreate it. Kontexte optional reference to existing frame `carte-incomplete` (analogy only, not native mission). Required Orgo handoff proposal is scoped operational work coordination, subject to owner adoption; it is not incident record authority. Optional Kor owner-filtered request/receipt projection with paper fallback; not global inbox, policy authority or source of case records. KeyFlow not selected: one fixed request fixture does not justify a form engine or owner coupling. diK and PoliceOps narrative place labels are evidence only, not integration or adjudication contracts. No qualified language service, actual records owner contract, release receipt, grant or deployed endpoint was established. See REVIEW.md and validation-evidence.json.

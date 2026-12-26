@@ -1,30 +1,49 @@
-# R059 Review
+# R059 reviewer record — revised candidate
 
-Status: candidate design only; locally generated and source-mapped. Native qualification unresolved.
+Date: 2026-12-23. Status: local fictional implementation and checks passed; maintainer admission, domain review, source rights and native qualification remain unresolved.
 
-- Source: kOA-Workflow_Code_snapshot.zip / data/roles/W059.json, SHA-256 `14111bcab529616741fe671db433e5d35002642e7e8383b1c58e2355900d3bdd` matched exact source bytes and frozen index. All source decision/pattern IDs and exception mapping preserved; all roles trace to a verified authored actor or focal workflow record. No assumption of native role grant.
-- Pack SHA-256: `15ddc1e6a06894acb87f1afe6210a14224e1403f017af55574e42486471341db`; binding SHA-256: `7f1500209c1bba3643707c093b735e97c3a5d9ef604bfdc05f3462ea5984332d`.
-- Source index SHA-256: `b5185c6e79050a05210c9f7508c788d7708b186d7a8decb2b765a561a3228a8f`; ecosystem SHA-256: `e26a3388ac1531936b3dcac4f99a3f95f057613c8c54118ba5f920cfc8615783`.
-- Verified candidate owner evidence bytes in prompt:
-- koa-workflow.role-rehearsal: docs/roles.md SHA-256 d9202a2399cee3ee74df639880ccfba90d6239adf88bff2cb89463c8dce5f1d6
-- kontexte.mission-frames: docs/banque-worlds/INDEX_TRAMES_EXISTANTES.md SHA-256 71cb9588dabbc226e8e08899d2cd74816e88ddfaa27e11eccc2d430de9966854, docs/ekole-orgo/03_FRAME_UNIVERSEL_ROLES_ET_MISSIONS.md SHA-256 e0196cccf2d8c219afe11af1208be8a7ce87c8f1c5514d91b11c5e2a87624da9
-- orgo.operational-work: README.md SHA-256 43b5050baa59d0a1068a43843bfa0e7e5065eded22b2158d142739ab37cc80cc
-- konductor.agent-run: docs/architecture/01_DECISIONS_ARCHITECTURE.md SHA-256 8c634700a159f2a07c6425c09214e49fe8c521669239e54ddc1b7b036fa762a4, contracts/KONDUCTOR_ABI.schema.json SHA-256 7faddf8aa566f85d552637b48ad2ef500cdc88a1f8cf843344181d987e4bd06b
-- katalyse.research-return: README.md SHA-256 7b700aadb5272e4606faafdadd00976236c9c6e479cf6add775d7a5d5be6175a
-- Rights: source references/decision labels are for the supplied private design exercise; no upstream licensing or redistribution right asserted. No external factual source or personal data used. Capture is partial and source contract versions are not adopted.
-- Scope/privacy: Share approved milestone dates across teams. Keep contractor discussions and draft estimates in the project workspace. The replay checker uses synthetic evidence and holds unauthorized projection; no clinical, legal, financial, hiring or construction advice/decision, live credentials or actual owner data. Edge/reference semantics need owner review.
-- Remaining gap: adaptation variants are design-level analogies using the same decision pattern route and fictional evidence tokens, not validated native scenario conversions. The local checker validates the declared graph and synthetic token checks, not domain evidence authenticity, rights, or true approvals. Domain reviewer must evaluate substantive analogy and source scope before reuse.
-- Local test status: schema/semantic pack and sidecar validation passed during build. Replay, composition and scoped assembly results recorded below after execution.
+## Changes from consolidated checkpoint
 
-## Executed scoped checks
+The checkpoint already included the W059 source graph, three template-like scenarios, two recipes, binding overlay, scope token checker and a fixture. This branch retains its reserved version and decisions, but replaces generic claims with scenario-specific dated handovers, distinct task lists, confirmed crew/production slots, plan versions/digests, team acceptance and a calculated stale-task count. It separates the three scopes, checks a genuinely withdrawn reservation and performs a milestone-only projection from a fixture receipt. The fuller recipe now specifies two independent project teams; Kontexte is optional instead of a prerequisite for Orgo. No unrelated namespace, shared schema, core or catalogue is changed.
 
-- `python check_replay.py`: PASS, 27 fixture assertions/check groups across 3 scenarios; no native effect.
-- Composition via baseline `orkestra.core.preview`: PASS with exact pack pin.
-- Assembly via baseline `orkestra.ecosystem.assembly` against isolated candidate root: PASS; two independently scoped contexts and required unresolved owner handoff blocked. Plan fingerprint `ebd1746cc69a67d134fb70b387bb949d98b9c94e4cecaece055c45a281fdc7c9`.
-- Negative exact sidecar pin rejection: PASS. No inherited permission/native effect/cross-scope data access.
+| Object | Checkpoint SHA-256 | Revised SHA-256 |
+|---|---|---|
+| pack.json | `15ddc1e6a06894acb87f1afe6210a14224e1403f017af55574e42486471341db` | `9a5659bd4df56ea2861205bb818d66ae2c05cc3e9ceb8ef98c405d7897e92d3d` |
+| bindings.json | `7f1500209c1bba3643707c093b735e97c3a5d9ef604bfdc05f3462ea5984332d` | `b1771be16d5b3021c0fc853199a728c17bc3d86276f78e2ca8764011bd6850bb` |
 
-- Shared test on role-only integration stage: /opt/codex/runtimes/codex-primary-runtime/dependencies/python/bin/python -m orkestra validate — PASS.
+Changed bytes are not the previous immutable candidate. Keep both identities traceable and require maintainer review before replacing the existing pack. If the checkpoint's version is already admitted, issue a separately reviewed successor rather than overwriting it. The assembly and composition digests reflect the proposed revised pack only.
 
-- Shared test on role-only integration stage: /opt/codex/runtimes/codex-primary-runtime/dependencies/python/bin/python -m unittest discover -s tests -v — FAIL/NOT RUN (exit 1); see central role-validation summary. Baseline tests must remain unchanged in branch work..
+## Source evidence and rights
 
-- Shared test on role-only integration stage: node --test tests/launchpad.test.js — PASS.
+- W059 SHA-256 `14111bcab529616741fe671db433e5d35002642e7e8383b1c58e2355900d3bdd` matched the actual Workflow snapshot member and frozen index. The six source decision IDs, patterns, guards, actor roles, prerequisite graph, scope place references, exception and source measure/privacy boundary were compared directly with the source.
+- Exact pinned upstream SHA-256 `b5185c6e79050a05210c9f7508c788d7708b186d7a8decb2b765a561a3228a8f`; exact ecosystem SHA-256 `e26a3388ac1531936b3dcac4f99a3f95f057613c8c54118ba5f920cfc8615783`. Both were preserved.
+- `validation/source-mapping.json` records all exact W/M and candidate owner archive/evidence SHA-256s, including both Kontexte evidence members and both Konductor members; every catalogue evidence entry for the five candidate owners was checked. Both collaborators appear as authored W059 actors. W062, W079 and W085 source records were verified and are analogy-only; no invented native focal role ID.
+- Reviewed captured owner documentation and available owner AGENTS guidance. The supplied catalogue records no adopted contracts for these capabilities. No native service or owner repository was changed, contacted or executed. Evidence bytes do not establish current fact, rights, permissions or adoption.
+- Source use is reference-only for the supplied private design exercise; no license or redistribution rights are asserted, and no upstream file is mirrored. Everything newly supplied (dates, names, tasks, quotes, records and receipts) is fictional; all four dossier seeds are fictional/not_applicable. No external public-source candidate, real personal information or private owner data.
+
+## Validation actually executed
+
+From checkpoint repository root, with the revised R059 in place:
+
+| Command / check | Observed result |
+|---|---|
+| python tools/verify_upstream.py SMARTDUMP.zip | PASS: all 401 entries, 196 unique member files; zero mismatch |
+| python tools/verify_ecosystem.py SMARTDUMP.zip | PASS: all 55 components, 62 evidence files; zero mismatch |
+| python -m orkestra validate | PASS: 143 packs, 143 overlays; schema and semantic checks only |
+| python -m unittest discover -s tests -v | PASS: 42 tests, zero failures |
+| node --test tests/launchpad.test.js | PASS: 5 tests, zero failures |
+| python library/packs/role-w059/0.1.0/check_replay.py | PASS: 149 assertion/check groups over three scenarios (including negative cases) |
+| python -m orkestra preview library/packs/role-w059/0.1.0/composition.json | PASS; native-importable remains false |
+| python -m orkestra assembly library/packs/role-w059/0.1.0/assembly.json | PASS; two scope plans independently blocked on required owner-handoff, no permission/native effect |
+| In-memory negative assembly requests | PASS: tampered pack pin, tampered overlay pin, duplicate scope rejected |
+
+Logs and exact CLI outputs in `validation/`; replay output in `replay-result.json`. Assembly plan fingerprint: `b3225b0b148992e83b764366585681de4ed6a51ac0e1618587dae5a48afea8e8`. It is an OrKestra local plan digest, not an owner receipt. This record supersedes the checkpoint's role-only intermediate failed regression note: the full consolidated test suite was actually executed and passed for this revised candidate.
+
+## Limitations and maintainer checks
+
+- All date comparisons are fictional local timestamps; no real scheduling, time-zone/holiday logic, capacity optimizer or source verification service. The static checker demonstrates the exact scenario constraints, not a general runtime or permission service.
+- Project manager, installation lead and label designer have no actual mandate. The date-only allowlist and fixture receipt logic are a testable privacy specification, not security enforcement for an owner app. Actual rights, policy, scope, permitted recipients and source retention require owner/domain review. A denied projection yields no payload, not a fabricated denial receipt.
+- Workflow Studio owner replay and native scenario conversion were not executed. No authoritative native operation contract, approved profile, identity/grant, owner acceptance, native serialization or qualification receipt was available. Orgo handoff remains blocked. No deployment, activation, publication or effect.
+- Candidate alternative context and correction are analogies requiring domain/rights review. Cross-pack reuse proposals are nonbinding. No shared changes proposed at this stage.
+
+For admission, independently inspect this ZIP and exact changed bytes, reconcile immutable version with the ledger and review actual domain/rights suitability; then rerun the recorded commands. A passing local fixture is not production qualification.

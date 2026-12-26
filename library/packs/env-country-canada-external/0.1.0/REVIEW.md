@@ -1,13 +1,11 @@
 # E024 — Candidate review
 
-- Pack SHA-256: 8c471640cb5d8f9631cc943a84e1155a65d35cc846b8d4a833e198ba791bb56b
-- Binding SHA-256: a4355bc0927ae4811a2c6eb0a3e8ada363382e137047e03d17c546d3ef820a77
-- Model/scenario count: 4; dossier count: 5; recipes: 2; capability bindings: 13.
-- Source evidence: verified both frozen index pins, referenced workflow/World/pattern archive member hashes and listed catalogue owner archive/member hashes against the supplied SmartDump.
-- Scope/privacy: fictional items only; each model scoped record and multi-role decision DAG; no role-to-grant inference. Proposed cross-context receipts contain no private payload.
-- Rights/freshness: no reuse license or public validity inferred; no current-source verification. Native owner contracts and permissions unresolved, including role/frame mapping.
-- Executed checks: baseline schema and semantic pack check, exact binding pin validation, baseline composition preview, baseline two-scope assembly, required and optional unresolved paths, repeated assembly with reversed context ordering identical, no native effect/approval. Hashes and checks in validation.json.
-- Test environment: isolated E001–E040 stage with frozen planner/schemas/indexes. The original supplied baseline was also tested in an independent clean extraction: 42/42 Python unittest checks and 5/5 Node launchpad checks passed, without any contributed packs. Global combined tests are maintainer integration responsibility.
-- Limitations: rehearsal specifies design-time fixture cases, not executed role decisions, receipts, source refresh, withdrawals or actual authorization. Native owner behavior not tested. Actual mandates, source research, role/pattern applicability and frame reuse require human domain/owner review.
-- Gate: candidate local implementation and validation; not owner qualification or operational deployment.
-
+- Checkpoint pack SHA-256: 8c471640cb5d8f9631cc943a84e1155a65d35cc846b8d4a833e198ba791bb56b
+- Revised pack SHA-256: 4c5f83a78b8abfa81c97c41f918e8e66a61431c24ff0a4ebbc9b82e2fb3fc01f
+- Binding SHA-256: d25fc718117e289f2fec43fe8b4505fa16b805b7512382c43041a8afd284a252
+- 4 World models, 4 distinct scenarios / 20 steps, 8 dossiers (4 public-source candidates), 2 recipes, 17 capability bindings.
+- Initial candidate used generic repeat scenarios and lacked dated source candidates and a precise comparison/correction replay. Revised to separate attributed source claims, contexts, evidence custody, editorial review and correction. DaaT is optional only, external, zero active connections declared in the dated capture.
+- Validation: 143 packs/overlays valid, 42/42 shared Python tests, 5/5 Node tests, 26/26 offline fixture decision-table assertions, 401/401 upstream references and 55/55 ecosystem components verified. Deterministic preview, independent full/lean assembly and reversed scope order passed. Required handoffs remain blocked; optional gaps distinct. 1769 unrelated checkpoint files byte-identical. No native effect, import or access.
+- Source metadata verified on official Canadian pages 2026-12-24. All public source records reference_only/review_required. Source identity does not establish truth, rights, current position, implementation or current applicability. See source-review.md and owner-contracts.md.
+- Limits: fictional tested decision table uses injected permission/qualification/review evidence. It does not test real authority, editorial interpretation, native permissions, external provider behavior or live policy. Unresolved owner profiles, authorization, rights, source freshness, frame mappings and actual corrections remain gates. No actual institutional partnership, publication or operational deployment.
+- Gate: local reviewed design candidate only; immutable version replacement and admission require maintainer review. No other contributions merged.

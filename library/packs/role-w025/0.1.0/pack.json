@@ -8,6 +8,11 @@
   "upstream_sha256": "b5185c6e79050a05210c9f7508c788d7708b186d7a8decb2b765a561a3228a8f",
   "source_refs": [
     "workflow:W025",
+    "workflow:W085",
+    "workflow:W074",
+    "workflow:W026",
+    "workflow:W052",
+    "workflow:W007",
     "pattern:M12",
     "pattern:M10",
     "pattern:M30",
@@ -20,17 +25,21 @@
     {
       "id": "capability",
       "title": "Hospital administrator capability: The afternoon clinic moves upstairs",
-      "summary": "Candidate local rehearsal boundary. The administrator can bring room capacity and transport commitments together before a new time is announced. Share booking codes and time windows with transport. Keep individual contact details with the booking desk.",
+      "summary": "Fictional room and return-seat coordination, independent reservation branches, alias evidence, capacity and time matching, exact current notice delivery and reply reconciliation. Only code and time windows projected to transport. Not a scheduling engine, patient system or contact service.",
       "facets": {
         "spheres": [
           "institutional",
-          "personal"
+          "professional",
+          "community"
         ],
         "scales": [
-          "team"
+          "team",
+          "organization"
         ],
         "domains": [
-          "health-support-administration"
+          "administrative-booking",
+          "room-and-return-coordination",
+          "privacy"
         ],
         "capabilities": [
           "coordinate",
@@ -51,26 +60,50 @@
           "id": "room-scheduler",
           "title": "Room scheduler",
           "workflow_refs": [
-            "workflow:W025"
+            "workflow:W025",
+            "workflow:W085"
           ]
         },
         {
           "id": "transport-coordinator",
           "title": "Transport coordinator",
           "workflow_refs": [
-            "workflow:W025"
+            "workflow:W025",
+            "workflow:W074"
           ]
         },
         {
           "id": "booking-clerk",
           "title": "Booking clerk",
           "workflow_refs": [
-            "workflow:W025"
+            "workflow:W025",
+            "workflow:W026"
+          ]
+        },
+        {
+          "id": "floor-desk",
+          "title": "Floor desk (supporting evidence participant)",
+          "workflow_refs": [
+            "workflow:W025",
+            "workflow:W052"
+          ]
+        },
+        {
+          "id": "booked-person",
+          "title": "Affected booked person (reply participant)",
+          "workflow_refs": [
+            "workflow:W025",
+            "workflow:W007"
           ]
         }
       ],
       "source_refs": [
         "workflow:W025",
+        "workflow:W085",
+        "workflow:W074",
+        "workflow:W026",
+        "workflow:W052",
+        "workflow:W007",
         "pattern:M12",
         "pattern:M10",
         "pattern:M30",
@@ -81,10 +114,10 @@
       "dossiers": [
         {
           "id": "intake",
-          "title": "Intake and context",
+          "title": "Temporary room alias",
           "classification": "fictional",
-          "scope": "Original scenario only",
-          "question": "A delayed clinic needs a room for six bookings after its ground-floor reservation ends. The last community van leaves at 5 pm.",
+          "scope": "fiction-clinic-a",
+          "question": "Which permanent door and floor cross-reference confirms all six room slots, and which ride commitments remain valid?",
           "source_refs": [
             "workflow:W025"
           ],
@@ -93,10 +126,10 @@
         },
         {
           "id": "review",
-          "title": "Exception evidence",
+          "title": "Absent return commitment",
           "classification": "fictional",
-          "scope": "Affected checkpoint only",
-          "question": "The room calendar uses a temporary alias — which reviewed evidence resolves this?",
+          "scope": "fiction-community-b",
+          "question": "Which code has no later return seat, and does missing evidence stop notice release?",
           "source_refs": [
             "workflow:W025"
           ],
@@ -105,10 +138,10 @@
         },
         {
           "id": "revision",
-          "title": "Correction candidate",
+          "title": "Withdrawn seat and stale plan",
           "classification": "fictional",
-          "scope": "Separate correction scenario",
-          "question": "A room alias conflicts with a different booking; retain unaffected slots and hold the ambiguous ones.",
+          "scope": "fiction-clinic-c",
+          "question": "Which ride commitment is contradicted by the withdrawal and which unaffected rows survive?",
           "source_refs": [
             "workflow:W025"
           ],
@@ -121,17 +154,17 @@
           "id": "original",
           "title": "The afternoon clinic moves upstairs",
           "classification": "fictional_simulation",
-          "trigger": "Fictional source-pattern rehearsal: A delayed clinic needs a room for six bookings after its ground-floor reservation ends. The last community van leaves at 5 pm.",
-          "outcome": "Expected fictional finish: All six bookings have a confirmed room and return plan. Each affected person has received the change. Measurement: Count bookings still missing either a room or a ride when the revised notices go out.",
+          "trigger": "Six fictional clinic booking windows move after the original reservation ends; regular van leaves at 17:00.",
+          "outcome": "All six have exact room U2 and individual return-seat commitments including a later seat; six notices and replies match; zero missing room or ride at dispatch. Source measure: Count bookings still missing either a room or a ride when the revised notices go out.",
           "steps": [
             {
               "id": "step-01",
               "role": "hospital-administrator",
               "pattern_ref": "pattern:M12",
               "needs": [],
-              "action": "Fictional checkpoint: List the six bookings, expected end times and the last van departure.",
-              "proof": "Candidate evidence: C6 timing sheet with six booking codes",
-              "scope": "original-private-context"
+              "action": "Document six scoped codes, exact windows and last regular van, no personal details.",
+              "proof": "Fictional raw-byte-pinned artifact: fixtures/original-timing.json.",
+              "scope": "fiction-clinic-a"
             },
             {
               "id": "step-02",
@@ -140,9 +173,9 @@
               "needs": [
                 "step-01"
               ],
-              "action": "Fictional checkpoint: Reserve an upstairs room for the revised clinic window and confirm its capacity.",
-              "proof": "Candidate evidence: Room U2 reserved for all six bookings",
-              "scope": "original-private-context"
+              "action": "Check room reservation window, capacity and exact door/floor cross-reference for all code slots.",
+              "proof": "Fictional raw-byte-pinned artifact: fixtures/original-room-current.json.",
+              "scope": "fiction-clinic-a"
             },
             {
               "id": "step-03",
@@ -151,9 +184,9 @@
               "needs": [
                 "step-01"
               ],
-              "action": "Fictional checkpoint: Compare return windows with the last van and reserve later seats where needed.",
-              "proof": "Candidate evidence: Return seat and pickup window for each code",
-              "scope": "original-private-context"
+              "action": "Confirm pickup window, seat and run capacity per code; use later fictional return commitments where required.",
+              "proof": "Fictional raw-byte-pinned artifact: fixtures/original-rides-current.json.",
+              "scope": "fiction-clinic-a"
             },
             {
               "id": "step-04",
@@ -163,9 +196,9 @@
                 "step-02",
                 "step-03"
               ],
-              "action": "Fictional checkpoint: Match each room slot to a return seat and clear any overlapping times.",
-              "proof": "Candidate evidence: Six matched room and ride entries",
-              "scope": "original-private-context"
+              "action": "Compare exact room and ride pins and match each unique code; no overlapping time or unmatched booking.",
+              "proof": "Fictional raw-byte-pinned artifact: fixtures/original-plan-current.json.",
+              "scope": "fiction-clinic-a"
             },
             {
               "id": "step-05",
@@ -174,9 +207,9 @@
               "needs": [
                 "step-04"
               ],
-              "action": "Fictional checkpoint: Send each person their revised room, time and pickup point and collect replies.",
-              "proof": "Candidate evidence: Six individual delivery records with replies",
-              "scope": "original-private-context"
+              "action": "Inspect booking-desk-only contact tokens, mock individual notices and exact-plan replies; expose only contact-free reply metadata for administrator review.",
+              "proof": "Fictional raw-byte-pinned artifact: fixtures/original-notice-replies.json.",
+              "scope": "fiction-clinic-a"
             },
             {
               "id": "step-06",
@@ -185,34 +218,34 @@
               "needs": [
                 "step-05"
               ],
-              "action": "Fictional checkpoint: Check the six replies against the revised schedule before closing the room change.",
-              "proof": "Candidate evidence: Six confirmations and no unmatched bookings",
-              "scope": "original-private-context"
+              "action": "Compare all six contact-free replies against current exact matched plan before fictional closure.",
+              "proof": "Fictional raw-byte-pinned artifact: fixtures/original-closure.json.",
+              "scope": "fiction-clinic-a"
             }
           ],
           "interruption": {
             "before": "step-04",
             "owner": "room-scheduler",
-            "condition": "The room calendar uses a temporary alias",
-            "recovery": "Ask the floor desk to confirm the door label and correct the room reservation.",
-            "proof": "Verified cross-reference for both room labels"
+            "condition": "The room calendar identifies the reservation by a temporary alias with no verified door mapping.",
+            "recovery": "Floor desk verifies the temporary label and permanent U2 door and floor; scheduler issues corrected reservation for same slots. Preserve confirmed transport evidence.",
+            "proof": "Exact recovery artifact fixtures/original-room-current.json; retain independent evidence step-01, step-03."
           }
         },
         {
-          "id": "transfer",
-          "title": "Transfer to fictional community appointment center",
+          "id": "alternative-context",
+          "title": "Community workshop: incomplete shuttle allocation",
           "classification": "fictional_simulation",
-          "trigger": "Six anonymous appointment slots move to another room; verify updated administrative notices.",
-          "outcome": "A reviewed local candidate addresses this trigger with an equivalent evidence route. Measurement: elapsed minutes from alternative report to reviewed candidate; original measure remains Count bookings still missing either a room or a ride when the revised notices go out.",
+          "trigger": "Six fictional community workshop registration windows move to a community room; the initial later shuttle list lacks the sixth booking.",
+          "outcome": "Room confirmation survives the incomplete transport proposal; sixth booking receives a later confirmed seat, then all six notices and replies match, zero missing at dispatch. Source measure: Count bookings still missing either a room or a ride when the revised notices go out.",
           "steps": [
             {
               "id": "step-01",
               "role": "hospital-administrator",
               "pattern_ref": "pattern:M12",
               "needs": [],
-              "action": "Apply the analogous checkpoint in fictional community appointment center: List the six bookings, expected end times and the last van departure.",
-              "proof": "Candidate evidence: C6 timing sheet with six booking codes",
-              "scope": "alternate-private-context"
+              "action": "Document six scoped codes, exact windows and last regular van, no personal details.",
+              "proof": "Fictional raw-byte-pinned artifact: fixtures/alternative-context-timing.json.",
+              "scope": "fiction-community-b"
             },
             {
               "id": "step-02",
@@ -221,9 +254,9 @@
               "needs": [
                 "step-01"
               ],
-              "action": "Apply the analogous checkpoint in fictional community appointment center: Reserve an upstairs room for the revised clinic window and confirm its capacity.",
-              "proof": "Candidate evidence: Room U2 reserved for all six bookings",
-              "scope": "alternate-private-context"
+              "action": "Check room reservation window, capacity and exact door/floor cross-reference for all code slots.",
+              "proof": "Fictional raw-byte-pinned artifact: fixtures/alternative-context-room-current.json.",
+              "scope": "fiction-community-b"
             },
             {
               "id": "step-03",
@@ -232,9 +265,9 @@
               "needs": [
                 "step-01"
               ],
-              "action": "Apply the analogous checkpoint in fictional community appointment center: Compare return windows with the last van and reserve later seats where needed.",
-              "proof": "Candidate evidence: Return seat and pickup window for each code",
-              "scope": "alternate-private-context"
+              "action": "Confirm pickup window, seat and run capacity per code; use later fictional return commitments where required.",
+              "proof": "Fictional raw-byte-pinned artifact: fixtures/alternative-context-rides-current.json.",
+              "scope": "fiction-community-b"
             },
             {
               "id": "step-04",
@@ -244,9 +277,9 @@
                 "step-02",
                 "step-03"
               ],
-              "action": "Apply the analogous checkpoint in fictional community appointment center: Match each room slot to a return seat and clear any overlapping times. Adapt the source item to the alternative trigger.",
-              "proof": "Candidate evidence: Six matched room and ride entries; explicit item and revision match required.",
-              "scope": "alternate-private-context"
+              "action": "Compare exact room and ride pins and match each unique code; no overlapping time or unmatched booking.",
+              "proof": "Fictional raw-byte-pinned artifact: fixtures/alternative-context-plan-current.json.",
+              "scope": "fiction-community-b"
             },
             {
               "id": "step-05",
@@ -255,9 +288,9 @@
               "needs": [
                 "step-04"
               ],
-              "action": "Apply the analogous checkpoint in fictional community appointment center: Send each person their revised room, time and pickup point and collect replies.",
-              "proof": "Candidate evidence: Six individual delivery records with replies",
-              "scope": "alternate-private-context"
+              "action": "Inspect booking-desk-only contact tokens, mock individual notices and exact-plan replies; expose only contact-free reply metadata for administrator review.",
+              "proof": "Fictional raw-byte-pinned artifact: fixtures/alternative-context-notice-replies.json.",
+              "scope": "fiction-community-b"
             },
             {
               "id": "step-06",
@@ -266,34 +299,34 @@
               "needs": [
                 "step-05"
               ],
-              "action": "Apply the analogous checkpoint in fictional community appointment center: Check the six replies against the revised schedule before closing the room change.",
-              "proof": "Candidate evidence: Six confirmations and no unmatched bookings",
-              "scope": "alternate-private-context"
+              "action": "Compare all six contact-free replies against current exact matched plan before fictional closure.",
+              "proof": "Fictional raw-byte-pinned artifact: fixtures/alternative-context-closure.json.",
+              "scope": "fiction-community-b"
             }
           ],
           "interruption": {
-            "before": "step-04",
-            "owner": "room-scheduler",
-            "condition": "The alternative record is not yet attributable to the correct item and revision. Six anonymous appointment slots move to another room; verify updated administrative notices.",
-            "recovery": "Adapt the source exception review to the alternate item: Ask the floor desk to confirm the door label and correct the room reservation. Require a locally reviewed evidence reference, never an actual owner approval.",
-            "proof": "Alternate context review note identifying item, scope and version; Verified cross-reference for both room labels is the source analogy."
+            "before": "step-03",
+            "owner": "transport-coordinator",
+            "condition": "Initial transport proposal has no seat for the sixth code; missing evidence must not be treated as approval.",
+            "recovery": "Retain D01 and D02, request exact missing ride commitment for same code; validate capacity and windows; hold notices until all six match.",
+            "proof": "Exact recovery artifact fixtures/alternative-context-rides-current.json; retain independent evidence step-01, step-02."
           }
         },
         {
           "id": "correction",
-          "title": "Correction and evidence withdrawal",
+          "title": "Withdrawn last seat before notice dispatch",
           "classification": "fictional_simulation",
-          "trigger": "A room alias conflicts with a different booking; retain unaffected slots and hold the ambiguous ones.",
-          "outcome": "Affected candidate remains held until the revised evidence is verified. Unaffected completed checkpoints are retained. Measure: blocked decisions before/after review and time to revised evidence; source: Count bookings still missing either a room or a ride when the revised notices go out.",
+          "trigger": "An independent fictional clinic uses the same C6 codes. After a six-row match, the last code’s later seat commitment is withdrawn before notices.",
+          "outcome": "No notices on stale plan; retain room and five unaffected ride commitments, replace sixth ride and rematch. Six exact revised replies, zero missing room or ride at dispatch. Source measure: Count bookings still missing either a room or a ride when the revised notices go out.",
           "steps": [
             {
               "id": "step-01",
               "role": "hospital-administrator",
               "pattern_ref": "pattern:M12",
               "needs": [],
-              "action": "Re-review only the affected checkpoint: List the six bookings, expected end times and the last van departure.",
-              "proof": "Candidate evidence: C6 timing sheet with six booking codes",
-              "scope": "correction-private-context"
+              "action": "Document six scoped codes, exact windows and last regular van, no personal details.",
+              "proof": "Fictional raw-byte-pinned artifact: fixtures/correction-timing.json.",
+              "scope": "fiction-clinic-c"
             },
             {
               "id": "step-02",
@@ -302,9 +335,9 @@
               "needs": [
                 "step-01"
               ],
-              "action": "Re-review only the affected checkpoint: Reserve an upstairs room for the revised clinic window and confirm its capacity.",
-              "proof": "Candidate evidence: Room U2 reserved for all six bookings",
-              "scope": "correction-private-context"
+              "action": "Check room reservation window, capacity and exact door/floor cross-reference for all code slots.",
+              "proof": "Fictional raw-byte-pinned artifact: fixtures/correction-room-current.json.",
+              "scope": "fiction-clinic-c"
             },
             {
               "id": "step-03",
@@ -313,9 +346,9 @@
               "needs": [
                 "step-01"
               ],
-              "action": "Re-review only the affected checkpoint: Compare return windows with the last van and reserve later seats where needed.",
-              "proof": "Candidate evidence: Return seat and pickup window for each code",
-              "scope": "correction-private-context"
+              "action": "Confirm pickup window, seat and run capacity per code; use later fictional return commitments where required.",
+              "proof": "Fictional raw-byte-pinned artifact: fixtures/correction-rides-current.json.",
+              "scope": "fiction-clinic-c"
             },
             {
               "id": "step-04",
@@ -325,9 +358,9 @@
                 "step-02",
                 "step-03"
               ],
-              "action": "Re-review only the affected checkpoint: Match each room slot to a return seat and clear any overlapping times. Verify revised evidence before proposing the next action.",
-              "proof": "Candidate evidence: Six matched room and ride entries; explicit item and revision match required.",
-              "scope": "correction-private-context"
+              "action": "Compare exact room and ride pins and match each unique code; no overlapping time or unmatched booking.",
+              "proof": "Fictional raw-byte-pinned artifact: fixtures/correction-plan-current.json.",
+              "scope": "fiction-clinic-c"
             },
             {
               "id": "step-05",
@@ -336,9 +369,9 @@
               "needs": [
                 "step-04"
               ],
-              "action": "Re-review only the affected checkpoint: Send each person their revised room, time and pickup point and collect replies.",
-              "proof": "Candidate evidence: Six individual delivery records with replies",
-              "scope": "correction-private-context"
+              "action": "Inspect booking-desk-only contact tokens, mock individual notices and exact-plan replies; expose only contact-free reply metadata for administrator review.",
+              "proof": "Fictional raw-byte-pinned artifact: fixtures/correction-notice-replies.json.",
+              "scope": "fiction-clinic-c"
             },
             {
               "id": "step-06",
@@ -347,17 +380,17 @@
               "needs": [
                 "step-05"
               ],
-              "action": "Re-review only the affected checkpoint: Check the six replies against the revised schedule before closing the room change.",
-              "proof": "Candidate evidence: Six confirmations and no unmatched bookings",
-              "scope": "correction-private-context"
+              "action": "Compare all six contact-free replies against current exact matched plan before fictional closure.",
+              "proof": "Fictional raw-byte-pinned artifact: fixtures/correction-closure.json.",
+              "scope": "fiction-clinic-c"
             }
           ],
           "interruption": {
-            "before": "step-04",
-            "owner": "room-scheduler",
-            "condition": "A room alias conflicts with a different booking; retain unaffected slots and hold the ambiguous ones.",
-            "recovery": "Do not use withdrawn or ambiguous material; preserve permitted history and seek a current, correctly scoped owner-review proposal. Source analogue: Ask the floor desk to confirm the door label and correct the room reservation.",
-            "proof": "Fictional replacement evidence token, source version and review note; original evidence type: Verified cross-reference for both room labels"
+            "before": "step-05",
+            "owner": "booking-clerk",
+            "condition": "The previously matched sixth ride is withdrawn; stale matching plan no longer qualifies for private notices.",
+            "recovery": "Keep D01/D02 and five unchanged ride rows, invalidate D03/D04, verify withdrawal and replacement seat, then recompute exact matching before any individual notices.",
+            "proof": "Exact recovery artifact fixtures/correction-plan-current.json; retain independent evidence step-01, step-02."
           }
         }
       ]
@@ -366,8 +399,8 @@
   "recipes": [
     {
       "id": "focused",
-      "title": "Focused role laboratory",
-      "summary": "Focused multi-actor laboratory in one bounded candidate model.",
+      "title": "One bounded room and return-plan rehearsal",
+      "summary": "Administrative coordination among booking desk, room, transport, floor desk and affected people; no clinical data.",
       "worlds": [
         {
           "key": "lab",
@@ -384,8 +417,8 @@
     },
     {
       "id": "review-context",
-      "title": "Laboratory and separate review context",
-      "summary": "Independent local contexts with no native grant or shared private state.",
+      "title": "Independent booking coordination and receipt review",
+      "summary": "Independent model instances; proposed owner-authorized minimized confirmation status only, not shared contacts or plans.",
       "worlds": [
         {
           "key": "lab",
@@ -402,7 +435,7 @@
           "from": "review",
           "to": "lab",
           "type": "references",
-          "purpose": "Review may consume an owner-authorized publication receipt only; no private source access."
+          "purpose": "Candidate owner-authorized minimum status receipt only; no booking code, contact, room/ride data or scope inheritance."
         }
       ],
       "parameters": [

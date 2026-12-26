@@ -1,0 +1,12 @@
+# Public source review — 2026-12-24
+
+Verified title, issuer and adoption date against the official UNESCO Legal Affairs pages via web retrieval on 2026-12-24. The pack's published_on field denotes the displayed adoption date, not a separately verified web publication date. All records are reference_only, no license assumed; reviewed here for locator and metadata only, not admitted. No real institutional partnership, current local policy or legal applicability is claimed. Scope-specific rights and applicability require owner review before any reuse.
+
+| Document | Adoption | Effective / observed status | Applicability question |
+|---|---|---|---|
+| [Recommendation on Education for Peace and Human Rights, International Understanding, Cooperation, Fundamental Freedoms, Global Citizenship and Sustainable Development](https://www.unesco.org/en/legal-affairs/recommendation-education-peace-and-human-rights-international-understanding-cooperation-fundamental?hub=66921) | 2023-11-20 | Recommendation; no separate effective date verified | Which local authority, if any, has adopted relevant guidance? |
+| [Convention for the Safeguarding of the Intangible Cultural Heritage](https://www.unesco.org/en/legal-affairs/convention-safeguarding-intangible-cultural-heritage) | 2003-10-17 | Convention; official page states entry into force 2006-04-20 | Verify relevant State/territory applicability, current status, community permissions and permitted custody. |
+| [Recommendation on Open Educational Resources (OER)](https://www.unesco.org/en/legal-affairs/recommendation-open-educational-resources-oer?hub=422) | 2019-11-25 | Recommendation; no separate effective date verified | Check each material license, local curriculum and access constraints. |
+| [Recommendation concerning the Promotion and Use of Multilingualism and Universal Access to Cyberspace](https://www.unesco.org/en/legal-affairs/recommendation-concerning-promotion-and-use-multilingualism-and-universal-access-cyberspace?hub=68184) | 2003-10-15 | Recommendation; no separate effective date verified | Check source version and authoritative languages, rights, independent bilingual review and local authority. |
+
+Before use: confirm unchanged authoritative version and exact publication/effective dates; record access date, rights and scope, applicability, correction/withdrawal owner and approved local language projection. Unknown evidence is not contradiction. Source authenticity does not prove claim truth or permission.

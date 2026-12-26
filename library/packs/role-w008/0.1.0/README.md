@@ -1,54 +1,86 @@
-# W008: An empty bay at the interchange
+# R008 — Public transit rider: An empty bay at the interchange
 
-**Assignment R008 | role-w008@0.1.0 | Candidate design only**
+Candidate design only. A reusable multi-actor accessible-transfer evidence laboratory, not a journey planner, transport schedule, live dispatch service, accessibility certification or deployed World. All numbers, times, stops, services, people, access confirmations and acknowledgements in the examples are fictional. They must not be used to plan an actual trip.
 
-## Capability and roles
-The rider can account for the time spent waiting for the lift between platforms. The role lab supports a bounded collaboration, not a native World per role. All participants are fictional. Each actor proposes or supplies checkpoint evidence; any real approval belongs to the designated owner.
+## Roles and responsibility
 
-- **Public transit rider** (public-transit-rider): checkpoint proposals: Report the two bus numbers and the arrival time at the empty bay.; Record the time off bus 6, the lift wait and the time at the second bay.; Check the bay against the notice and confirm boarding the replacement bus.. Receives prerequisite evidence for D03, D04. Source references: workflow:W008. No role title confers owner permissions.
-- **Transit dispatcher** (transit-dispatcher): checkpoint proposals: Confirm accessible space on the next service and send the rider the bay number.. Receives prerequisite evidence for D02. Source references: workflow:W008. No role title confers owner permissions.
-- **Service planner** (service-planner): checkpoint proposals: Match the observed transfer and replacement boarding to the scheduled connection.. Receives prerequisite evidence for D05. Source references: workflow:W008. No role title confers owner permissions.
+| Actor | Verified W references | Receives, supplies, proposes, approves or hands off |
+|---|---|---|
+| Public transit rider | W008 focal | Sees own trip and current scoped dispatcher notice. Supplies missed connection report, off-bus/lift/bay observations, own reachability review and boarding acknowledgement. Hands observations to the planner through a minimized permitted note; never certifies service accessibility or authorizes an actual departure. |
+| Transit dispatcher | W008 exact collaborating actor; W074 Transport dispatcher analogy | Receives scoped missed-transfer request and fixture schedule. Proposes accessible space, step-free path confirmation, departure and bay notice; checks changed bay and issues replacement notice. Accepts rider's acknowledgement of current notice. Actual transport owner, not OrKestra or a role label, authorizes the dispatch. |
+| Service planner | W008 exact collaborating actor; W096 Data analyst analogy | Receives relevant stop numbers/trip times and validated transfer and boarding evidence. Matches scheduled connection, checks comparison, proposes planning note. Accepts the fictional comparison, not a timetable change. No contact or unrelated history. |
 
-## Source-to-local coverage
-Native references identify the source graph, not native operations implemented here. Checkpoint labels and proof descriptions refer to the source pattern only.
+W074 is a verified focal-role analogy for rescheduling a return shuttle. W096 is a verified focal-role analogy for reconciling transport observations. Neither proves a collaborator is the same role or has any native permission. No precise independent W focal role called Service planner exists; W096 is the nearest relevant analytical analogy. W073 Bus driver is an adjacent reusable reference only.
 
-| Decision | Pattern | Actor | Local step | Guard review | Source prerequisites |
-|---|---|---|---|---|---|
-| D01 | M40 | Public transit rider | step-01 | False; normal fixture evidence still required | none |
-| D02 | M10 | Transit dispatcher | step-02 | Requires fictional review evidence; not permission | D01 |
-| D03 | M17 | Public transit rider | step-03 | False; normal fixture evidence still required | D01 |
-| D04 | M26 | Public transit rider | step-04 | Requires fictional review evidence; not permission | D02 |
-| D05 | M23 | Service planner | step-05 | Requires fictional review evidence; not permission | D03, D04 |
+## Source mapping and source guard review
 
-Original exception before D04 (step-04), pattern M47, owner Transit dispatcher: The connecting bus changes bays. Recovery: If the rider cannot reach the new bay in time, confirm another departure together. Proof: Current bay notice acknowledged by the rider.
+W008 source: kOA-Workflow_Code_snapshot.zip / data/roles/W008.json, SHA-256 `d137bdcb68550ae3690be2aa495ac85934fe56e22cd1d5df0f3510ca80a54d9c`. Native decision identifiers are mapped to local step IDs, never executed as native commands.
 
-Source success measure: **Compare the scheduled transfer allowance with the rider’s elapsed time between the two bays.** No numeric result is asserted from simulation.
+| Native decision / pattern | Actor | Local step / proof | Prerequisites | Source guard and review |
+|---|---|---|---|---|
+| D01 / M40 | Public transit rider | step-01: two route numbers, two stop numbers, report and missed bay arrival linked to one schedule | None | false; verify scoped report, actual missed connection |
+| D02 / M10 | Transit dispatcher | step-02: versioned replacement trip, bay, departure, confirmed accessible space and path | D01 | true; dispatcher review, schedule linkage |
+| D03 / M17 | Public transit rider | step-03: time off inbound bus, lift wait and time at original missed bay | D01 | false; ordered observations and consistent scope |
+| D04 / M26 | Public transit rider | step-04: exact current notice acknowledged, replacement bus trip/bay/boarding time | D02 | true; current review, rider accepts reachable replacement and confirms boarding |
+| D05 / M23 | Service planner | step-05: matched schedule, original observations, replacement boarding and minimized note with allowed/observed minutes | D03, D04 | true; independently recalculate and require scoped note review |
+
+M47 before D04, Transit dispatcher. Source condition: The connecting bus changes bays. Source action: Confirm the step-free path to the new bay and issue a replacement notice. Source recovery: If the rider cannot reach the new bay in time, confirm another departure together. Source proof: Current bay notice acknowledged by the rider. Preserve D01–D03; block D04/D05 until the current accessible notice and rider acknowledgement. D03 may complete independently of D02, and D04 independently of D03 (but D05 needs both branches). Source place labels (Kor and Orgo) are retained in replay mapping, not endpoints.
+
+**Source success measure:** Compare the scheduled transfer allowance with the rider’s elapsed time between the two bays.
+
+The local fixture uses integer minutes since midnight on a single fictional service day. Allowed minutes = scheduled connecting departure minus scheduled inbound arrival. Observed minutes = actual time at the **original missed bay** minus actual time off the inbound bus. Lift wait is part of this elapsed interval, not added a second time. Difference = observed minus allowed. Replacement boarding or waiting time must not be included in that difference. A zero difference does not prove that the original connection was reachable: late inbound service can also cause a miss.
 
 ## Rehearsal matrix
 
-| Scenario | Trigger | Expected checkpoint result |
-|---|---|---|
-| Original | A rider follows the step-free transfer route from bus 6. Bus 18 has left by the time the rider reaches its bay. | The rider completes the next accessible connection and the planner receives the observed transfer time. |
-| Alternative context | A platform change affects an accessible transfer; reconcile the route card and signs. | Evidence reviewed specifically for the alternate organization, not inherited from the original. |
-| Correction/refusal | The alternate platform changes again; preserve earlier observations but hold the transfer card for a new review. | Hold the affected route, keep independent evidence, require revised source version and scoped recovery before local completion. |
+| Scenario / context | Trigger and original observation | Interruption and recovery | Expected comparison (allowed / observed / difference) |
+|---|---|---|---|
+| original / fiction-city-interchange | Routes 6 and 18, stops 610/182; scheduled 08:00–08:06, off bus 08:01, lift wait 4 min, at empty bay 08:09 | Initial 08:16 trip changes to bay 188 at 08:12; remaining path 7 min, too late. Withdraw notice; jointly confirm 08:28 departure, acknowledge at 08:14, board 08:24. | 6 / 8 / +2 min |
+| transfer / fiction-campus-shuttle | Routes 3 and 41, stops 310/411; scheduled 12:00–12:10; off bus 12:00, lift wait 1 min, at bay 12:12 after long concourse | 12:22 trip changes to bay 414 at 12:15, 3 min estimated path; rider acknowledges 12:16 and boards 12:20. Same trip retained after reviewed reachable notice. | 10 / 12 / +2 min |
+| correction / fiction-evening-feeder | Routes 9 and 27, stops 910/272; scheduled 16:00–16:08; inbound late, off bus 16:04, lift wait 2 min, original bay 16:12 | Bay 278 notice withdrawn: step-free path/access not confirmed. Rider does not accept stale notice; current 16:35 trip at bay 275 confirmed, acknowledged 16:18, boards 16:30. | 8 / 8 / 0 min |
 
-`replay.json` contains explicit fictional per-step evidence tokens and scope/version checks, interruption, retained/checkpoint-blocking expectations and final expected state. The alternative context replaces the subject but uses the same source graph as a pattern analogy, not a new verified workflow. The correction case uses explicit missing or withdrawn evidence; the original source exception is not silently discarded.
+Different transfer contexts and recovery strategies, not verified new native workflows. All scenarios use the same source-specific measure. A missing confirmation is unavailable evidence, a stale or wrong notice is contradictory evidence; neither permits actual boarding or accessibility assertions. Estimates and confirmations are manually populated fictional evidence, not inferred from a map, measured walking speed, device location or external API.
 
-To inspect native-source examples, authorized developers may open the supplied kOA-Workflow source's standalone Workflow Studio, select 100 roles, then W008, Brief and Rehearse the interruption. That native exercise is not executed here, and this pack offers no adapter. To check this pack locally: `python library/packs/role-w008/0.1.0/check_replay.py`, then `python -m orkestra preview library/packs/role-w008/0.1.0/composition.json` and `python -m orkestra assembly library/packs/role-w008/0.1.0/assembly.json`.
+### Inspect and replay
+
+`replay.json` contains the original source mapping, initial state, schedule, report, notice, independent observations, interruption, withdrawn/superseding notices, acknowledgement, boarding and planning evidence for each scope. Inspect the before/after result using `check_replay.py`. The checker requires exact scope, actor, revision, schedule/route/service-day linkage, guard review, chronological consistency, confirmed accessible space and path, reachable time interval, exact receipt and recalculated note. It is a fixed offline evidence regression fixture, not a generic workflow executor or actual field safety check.
+
+From repository root:
+
+```sh
+python library/packs/role-w008/0.1.0/check_replay.py
+python -m orkestra preview library/packs/role-w008/0.1.0/composition.json
+python -m orkestra assembly library/packs/role-w008/0.1.0/assembly.json
+```
+
+For actual source inspection, authorized developers can open the supplied kOA-Workflow standalone Workflow Studio, select 100 roles, W008, Brief and Rehearse the interruption. Do not import this JSON into the owner tool as a native format. No native execution or qualification was attempted.
 
 ## Model and recipe matrix
-| Model | Recipe | World keys | Boundary |
+
+| Model | Recipe | Context keys | Boundary |
 |---|---|---|---|
-| capability | focused | lab (default) | Multi-actor local work context |
-| capability | review-context | lab (default), review | Independent contexts using the same reusable model; candidate reference to authorized publication receipt only. |
+| capability | focused | lab (default) | Rider, dispatcher and planner multi-actor exercise within one scoped context |
+| capability | review-context | lab (default), review | Independent review instance; typed references relation proposes a future minimal planning-note receipt, not access to the lab |
 
-All recipes carry organization, territory and language parameters. The second assembly fixture reuses the model in an independent fictional organization. No cross-Universe read, permission inheritance, native import or actual publication is proposed. A useful future combination is a reviewed role pack for an exact collaborating workflow (where reference matches); such reuse remains proposed.
+Organization, territory and language are explicit parameters. Composition pins the pack bytes. Assembly reuses the same local model in two separate fictional scopes with distinct organization and territory parameters, exact overlay digest and blocked native handoffs. A real deployment would separate participant's personal travel context, transport operator's operational dispatch context, and authorized service planner context; publication/receipt is owned by the transport data owner and reviewed for disclosure risk. Candidate reuse only: W073 bus driver, W074 transport dispatcher, W096 data analyst, W001 resident; no sibling dependency, cross-Universe read, native context grant or global records.
 
-## Privacy and scope
-Source-specific boundary: **Use stop numbers and trip times in the planning note. Keep the rider’s contact details and travel history private.** The only data projected by the local checker is a fictional case reference and review state; all domain details remain private fixture evidence. The named allowed projection is a demonstration, not real authority to publish. Real editions must map permitted fields to owner policy and review before a publication receipt; no source permission is inferred from roles or translated labels.
+## Privacy projection
 
-## Owner references and reuse
-Kontexte frame `itineraire-sur` is an existing frame ID in the catalogue's pinned index. Candidate analogy only, not a mission created or adopted by the owner.
-Selected bindings: koa-workflow.role-rehearsal; kontexte.mission-frames; kor.mobile-projection. The domain handoff is required for owner-native use but remains unresolved; references never imply grants. Source evidence dates are capture dates, not live status. Omitted alternatives: Konnaxion (konnaxion.civic-context): no direct dependency required for local rehearsal; owner contract unresolved.; kOA-Wormhole (koa-wormhole.context-navigation): no direct dependency required for local rehearsal; owner contract unresolved..
+Source boundary: **Use stop numbers and trip times in the planning note. Keep the rider’s contact details and travel history private.**
 
-See REVIEW.md for exact source pins, tests, and qualification gaps.
+| Data | Local fixture audience |
+|---|---|
+| Private contact, unrelated travel history, participant identifiers, internal event/case refs, raw reachability and acknowledgment evidence | Scoped rider and necessary authorized operator only; no planning/public projection |
+| Two original stop numbers, replacement bay, scheduled and observed times, lift wait, replacement departure and boarding times, numerical comparison | Same-scope service planner only after validated local note and explicit fixture marker |
+| Public | None |
+
+Call `planner_projection` with same scope, transfer, planner audience and explicit fixture marker after successful replay. Any denial, foreign scope/case, other audience or incomplete result returns empty. Real trip times and stop numbers may themselves be identifying; transport owner must review data minimization, aggregation and applicable permissions before actual release. The local allowlist is not native enforcement or anonymization.
+
+## Owner bindings and authority gaps
+
+- kOA-Workflow required reference verifies W/M mapping; Kontexte optional reference to existing `itineraire-sur` frame (safe itinerary analogy only, not native mission).
+- Orgo required handoff proposal covers operational coordination of replacement notices, acknowledgements and planner tasks. Native source W008 explicitly names Orgo for dispatch and planner places. No actual service schedule, accessible seat, path or transport status owned by this pack or Orgo by inference.
+- Kor optional mobile projection: owner-filtered report and notice acknowledgement, locally cached stale notices do not establish current availability. No cross-tenant inbox or grant.
+- Konnaxion omitted: no civic decision or public planning action required by this local capability. Wormhole omitted: context navigation is not physical route navigation, and no owner-approved link is necessary. Neither could confer access.
+- Authoritative transport operator's exact schedule, dispatch/availability contract, accessible-path source, consent/permissions, freshness/revocation and independently verifiable receipt unresolved. No current data, contract adoption, network, release, real receipt or native effect.
+
+See REVIEW.md, checkpoint-digests.json and validation-evidence.json.

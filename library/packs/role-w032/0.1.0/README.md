@@ -1,55 +1,87 @@
-# W032: The unanswered transit pass enquiry
+# R032 · W032 · Member of the National Assembly — The unanswered transit pass enquiry
 
-**Assignment R032 | role-w032@0.1.0 | Candidate design only**
+**Candidate design only | role-w032@0.1.0 | fictional private status enquiry.**
 
-## Capability and roles
-The member can get a service office to own an overdue reply while leaving the underlying decision with that office. The role lab supports a bounded collaboration, not a native World per role. All participants are fictional. Each actor proposes or supplies checkpoint evidence; any real approval belongs to the designated owner.
+This role laboratory rehearses getting a service office to identify who owns an overdue reply and when to expect it. It does not decide eligibility, issue a pass, promise a service result, adjudicate a case, provide legal advice, or exercise political authority. All organizations, aliases, receipts, dates, desk indexes, consent records, channels and replies in replay.json are invented demonstration data. The source title is retained; there is no live transit connection.
 
-- **Member of the National Assembly** (member-of-the-national-assembly): checkpoint proposals: Record the receipt number, missed update date and the question the constituent wants answered.; Ask the transit liaison to name the reply owner and provide a revised update date.; Relay the desk’s commitment and set a reminder to check for a reply on that date.. Receives prerequisite evidence for D03, D05. Source references: workflow:W032. No role title confers owner permissions.
-- **Constituent** (constituent): checkpoint proposals: Approve a status enquiry using only the receipt reference and missed date.; Confirm the contact and next update date and check that the service enquiry remains open.. Receives prerequisite evidence for D02, D06. Source references: workflow:W032. No role title confers owner permissions.
-- **Service liaison** (service-liaison): checkpoint proposals: Match the receipt to the open enquiry and return a contact and next update date.. Receives prerequisite evidence for D04. Source references: workflow:W032. No role title confers owner permissions.
+## Functional boundary and collaborating roles
 
-## Source-to-local coverage
-Native references identify the source graph, not native operations implemented here. Checkpoint labels and proof descriptions refer to the source pattern only.
-
-| Decision | Pattern | Actor | Local step | Guard review | Source prerequisites |
-|---|---|---|---|---|---|
-| D01 | M01 | Member of the National Assembly | step-01 | False; normal fixture evidence still required | none |
-| D02 | M07 | Constituent | step-02 | Requires fictional review evidence; not permission | D01 |
-| D03 | M44 | Member of the National Assembly | step-03 | False; normal fixture evidence still required | D02 |
-| D04 | M26 | Service liaison | step-04 | False; normal fixture evidence still required | D03 |
-| D05 | M52 | Member of the National Assembly | step-05 | False; normal fixture evidence still required | D04 |
-| D06 | M26 | Constituent | step-06 | Requires fictional review evidence; not permission | D05 |
-
-Original exception before D04 (step-04), pattern M04, owner Service liaison: Two service desks use the same receipt prefix. Recovery: Ask the constituent office for the receipt header and repeat the lookup with the desk code. Proof: One matching desk and submission date.
-
-Source success measure: **Working days from permission to follow up to the desk’s first dated commitment.** No numeric result is asserted from simulation.
-
-## Rehearsal matrix
-
-| Scenario | Trigger | Expected checkpoint result |
-|---|---|---|
-| Original | A constituent’s transit pass enquiry has a receipt and no reply. The first promised update date has passed. | The service desk has a named contact and next update date. The constituent confirms receipt of both and knows the enquiry is still open. |
-| Alternative context | A membership travel-pass enquiry needs a documented service response, not a promise. | Evidence reviewed specifically for the alternate organization, not inherited from the original. |
-| Correction/refusal | Two desks assign the same receipt prefix; correlate using full independent identifiers before following up. | Hold the affected route, keep independent evidence, require revised source version and scoped recovery before local completion. |
-
-`replay.json` contains explicit fictional per-step evidence tokens and scope/version checks, interruption, retained/checkpoint-blocking expectations and final expected state. The alternative context replaces the subject but uses the same source graph as a pattern analogy, not a new verified workflow. The correction case uses explicit missing or withdrawn evidence; the original source exception is not silently discarded.
-
-To inspect native-source examples, authorized developers may open the supplied kOA-Workflow source's standalone Workflow Studio, select 100 roles, then W032, Brief and Rehearse the interruption. That native exercise is not executed here, and this pack offers no adapter. To check this pack locally: `python library/packs/role-w032/0.1.0/check_replay.py`, then `python -m orkestra preview library/packs/role-w032/0.1.0/composition.json` and `python -m orkestra assembly library/packs/role-w032/0.1.0/assembly.json`.
-
-## Model and recipe matrix
-| Model | Recipe | World keys | Boundary |
+| Actor | Verified source references | Receives / sees | Owns, proposes, approves or hands off in the rehearsal |
 |---|---|---|---|
-| capability | focused | lab (default) | Multi-actor local work context |
-| capability | review-context | lab (default), review | Independent contexts using the same reusable model; candidate reference to authorized publication receipt only. |
+| Member of the National Assembly | workflow:W032 exact focal role | Constituent's minimal overdue receipt and private status question, narrow permission, desk commitment | D01 records follow-up; D03 prepares status-only request to named liaison; D05 relays exact commitment and prepares reminder. Never grants a pass or changes underlying decision |
+| Constituent | workflow:W032 named collaborator; workflow:W001 Resident analogue | Own receipt, intended contact and permission scope; private update | D02 explicitly grants fictional narrow status-only consent; may refuse or revoke. If lookup collision needs header, separately consents to desk code/date only. D06 confirms receipt and open state, not service approval |
+| Service liaison | workflow:W032 named collaborator; workflow:W036 Public service counter clerk and workflow:W045 Customer service representative analogues | Authorized minimal receipt and missed date, internal fixture desk metadata; supplemental header only if separately consented | D04 correlates exact open receipt and returns own designated contact alias and next date; M04 verifies origin after ambiguity. Desk remains authoritative for underlying service decision; member only receives status |
+| Independent private reviewers | Same W032/W001/W036/W045 source roles and analogies | Own separately invented private update only; no foreign record | Refuse foreign recipient, channel, scope or public audience. Check own minimal field set; no actual permission or disclosure |
 
-All recipes carry organization, territory and language parameters. The second assembly fixture reuses the model in an independent fictional organization. No cross-Universe read, permission inheritance, native import or actual publication is proposed. A useful future combination is a reviewed role pack for an exact collaborating workflow (where reference matches); such reuse remains proposed.
+W001 “The crossing by the book return” provides analogy for resident reporting with protected contact details; W036 “A receipt for two of three attachments” for receipt-specific service communication; W045 “Two messages about one broken handle” for private-channel correlation. These are not exact independent focal constituent or liaison IDs or proof of authority. W032 explicitly names both collaborators. Any real mapping and role assignment needs owner review.
 
-## Privacy and scope
-Source-specific boundary: **This fictional office tracks response dates only. Restrict correspondence to the constituent and the designated service contact.** The only data projected by the local checker is a fictional case reference and review state; all domain details remain private fixture evidence. The named allowed projection is a demonstration, not real authority to publish. Real editions must map permitted fields to owner policy and review before a publication receipt; no source permission is inferred from roles or translated labels.
+## Source-to-local decision coverage
 
-## Owner references and reuse
-Kontexte frame `message-fragmente` is an existing frame ID in the catalogue's pinned index. Candidate analogy only, not a mission created or adopted by the owner.
-Selected bindings: koa-workflow.role-rehearsal; kontexte.mission-frames; konnaxion.civic-context. The domain handoff is required for owner-native use but remains unresolved; references never imply grants. Source evidence dates are capture dates, not live status. Omitted alternatives: Skope (skope.source-discovery): no direct dependency required for local rehearsal; owner contract unresolved.; Mediatheque (mediatheque.evidence-custody): no direct dependency required for local rehearsal; owner contract unresolved.; Spek (spek.editorial-recipes): no direct dependency required for local rehearsal; owner contract unresolved..
+Local step IDs below map to authored source decision IDs, not native execution identifiers. Source guards are fictional review checkpoints, not app permission.
 
-See REVIEW.md for exact source pins, tests, and qualification gaps.
+| Decision | Pattern | Actor | Local step / evidence | Source needs | Guard review |
+|---|---|---|---|---|---|
+| D01 | M01 | Member of the National Assembly | step-01: T64 receipt, missed date, minimal private question, follow-up ticket and source digest | — | false; exact open receipt and overdue date |
+| D02 | M07 | Constituent | step-02: explicitly scoped status permission digest, exact two fields, intended contact and channel | D01 | true; same scope, status only, no actual or revoked permission |
+| D03 | M44 | Member of the National Assembly | step-03: fictional status request containing only receipt_reference and missed_update_date; ask for reply owner/date | D02 | false; same-scope designated contact, exact permission, no actual send |
+| D04 | M26 | Service liaison | step-04: lookup candidates and earliest complete dated commitment, unique exact receipt/desk/submission date | D03 | false; refusal on ambiguity or undated/wrong-scope response, exact scoped acknowledgement |
+| D05 | M52 | Member of the National Assembly | step-05: private update linked to exact first commitment and unscheduled reminder on next date | D04 | false; intended constituent only, no decision or reminder activation |
+| D06 | M26 | Constituent | step-06: private acknowledgement of contact/date and underlying enquiry still open | D05 | true; exact same recipient and update, open state, no claim of service result |
+
+Original interruption **before D04, M04, Service liaison:** two service desks use the same receipt prefix. Recovery: ask the constituent office for the receipt header and repeat lookup with the desk code. Proof: one matching desk and submission date. In the original fiction, two minimal desk-index rows share the same symbolic T64 reference. The initial lookup is ambiguous and D04 is withheld. The constituent's initial D02 permission allows only reference and missed date, so this pack deliberately requires a separate explicit fictional supplemental permission for the two-field header (issuing desk code and submission date) to the same designated contact/channel. The member sends only that header candidate; a repeated lookup must match both origin and date. No broadening of consent or copying either desk's private case. D01–D03 remain complete. All source steps are sequential; the interruption holds descendants only.
+
+## Scenarios and working-day metric
+
+**Working days from permission to follow up to the desk’s first dated commitment.** Use UTC offsets in these fixtures and a declared fictional calendar of Monday–Friday with explicit invented exclusions; exclude permission date, include commitment date if a working day. Same-day = 0. No assumption about actual Quebec holidays or desk service calendars. The measured endpoint is the first valid dated reply *received* (not the future due date, latest reply, reminder or constituent acknowledgement). Invalid/undated replies don't count. Until there is a valid scoped unique match and first commitment, the metric is undefined. Subsequent acknowledgement does not change it.
+
+| Case | Trigger / distinct concern | Held checkpoints and recovery | Synthetic result |
+|---|---|---|---|
+| Original — fiction-transit | T64 transit pass enquiry overdue; two desks use duplicate prefix/reference | D01–D03 retained, D04–D06 held. Narrow header consent and repeat lookup select unique issuing desk and submission date | Permission Friday 2031-05-02; first valid commitment Tuesday 2031-05-06; next date 2031-05-09. **2 working days**, exact private update and acknowledgement, underlying enquiry open |
+| Transfer — fiction-library | Fictional library member card enquiry F-L22 overdue; proposed permission targets foreign contact and seeks internal question | D01 retained, D02–D06 held. Refuse without payload; obtain explicit narrow consent for own receipt/date and designated liaison only | Permission and first complete commitment 2031-05-05, next date 2031-05-08. **0 working days**, open status, no membership decision |
+| Correction — fiction-community | Fictional community centre room booking enquiry F-Q83 overdue; first reply lacks next update date | D01–D03 retained, D04–D06 held. Keep incomplete evidence privately; select first valid dated acknowledgement, not later reply | Permission 2031-05-08, fictional excluded date 2031-05-09, first complete commitment Monday 2031-05-12, next date 2031-05-15. **1 working day**, open status, no booking decision |
+| Recipient review — fiction-private-review | Foreign scope/recipient and public audience ask for private status update | Inspect/confirm blocked without payload; then check own independently authored update | Private-only four-field update; no service timing case |
+
+All scenarios and timestamps are synthetic. Transfer and correction use the same graph as pattern analogies, not native workflow maps. The fixture includes actual structured candidate records, narrow authorization evidence, deduplication/correlation inputs, private recipient proofs, per-step statuses, exact digests, accepted and rejected replies, earliest valid selection and reminder linked to first commitment. The source pattern is preserved without creating an operational engine.
+
+From repository root:
+
+    python library/packs/role-w032/0.1.0/check_replay.py
+    python -m orkestra preview library/packs/role-w032/0.1.0/composition.json
+    python -m orkestra assembly library/packs/role-w032/0.1.0/assembly.json
+
+The finite checker verifies local data and chronological constraints, status-only projection, supplemental permission, unique lookup, first valid response, calendar interval, exact private relay and reminder, guard review and no closure. It tests refusal and retained checkpoints. It cannot authenticate real people, authorize transport, make requests, schedule actual reminders, decide applications or guarantee real working-day deadlines.
+
+Native inspection if separately authorized: docs/roles.md directs opening supplied kOA-Workflow-Studio.html, choosing **100 roles**, then W032 to inspect the source graph and rehearse the interruption. docs/contract.md distinguishes source workshop patterns and native tasks. This fixture is not a Studio-native import or adapter; the owner UI was not run.
+
+## Models, recipes and context reuse
+
+| Model | Recipe | Candidate keys | Work boundary |
+|---|---|---|---|
+| capability | focused (default lab) | lab | One coherent collaboration with constituent, office and designated service liaison |
+| capability + private-review | review-context (default lab) | lab, review | Separate recipient-bound review context; typed references relation proposes only explicit owner-authorized private receipt |
+
+Both recipes accept organization, territory and language. Example assembly plans two isolated contexts and three distinct preview keys; no global records or native cross-Universe access. Real Worlds should follow independently authorized constituency/member support and service desk operational boundaries. A constituent receives a private filtered owner projection; no role grants another context's records. R036 (counter-service receipt), R039 (private document handling), R033/R034 (civic context) and related environment compositions could be considered by the maintainer. These are candidate combinations, not dependencies or previously admitted contracts.
+
+## Privacy and projection
+
+| Data | Boundary |
+|---|---|
+| Receipt reference and missed update date | Only the exact status-only enquiry to the same designated liaison after fictional permission; no private question or other content |
+| Issuing desk code and submission date | Supplemental separately consented header only in the collision case; same designated recipient/channel |
+| Receipt reference, contact alias, next update date, open state | Exact four-field private relay to intended constituent, no public projection |
+| Internal question, ticket link, consent and header proof, lookup candidates, reply history, reminder | Restricted synthetic work/review evidence; no shared queue or public payload |
+| Actual eligibility or service result, other person's details | Outside scope and unobserved; never infer decision, rejection, approval or closure from status reply |
+| Foreign scope, recipient, channel, public audience, denied/revoked assent | No candidate payload; no real access, transfer, task, publication or reminder |
+
+Desk index fixture contains only symbolic origin metadata; it is not shared between organizations or exposed to the constituent. Names are invented opaque aliases, not personal data. No actual public source used; unavailable source/rights/policy evidence remains unresolved, not contradiction or consent. Receipt identity and integrity are not proof of authenticity or permission.
+
+## Owner bindings and unresolved authority
+
+- kOA-Workflow owns exact W/M source and native rehearsal. Kontexte existing frame message-fragmente (incomplete message / fragmented invitation) is a reference analogue, no new mission bank.
+- Orgo owns operational follow-up tasks and service work effects. Exact receipt lookup, service desk response, reminder and underlying service decision interfaces are not qualified for this composition.
+- Kor owns authorized personal projections of Orgo/Konnaxion surfaces and offline attention experience; W032 names Kor for D02/D06. No parallel navigation, IK profile adoption, recipient transport or action grant inferred.
+- Konfid/app-local owners own authorization, narrow purpose and recipient rights. No inherited identity or permission.
+- Konnaxion civic context is optional design reference only; no finalized civic decision, public work or native state write.
+- Skope source discovery candidate boundary only, no unsanctioned scan; Médiathèque candidate evidence custody, no truth/permission; Spek existing editorial recipes/review are reference-only (not a new template engine, publication plan, language or truth authority).
+
+Required handoffs remain blocked, including the independently reviewed private projection. All effects would require qualified scope, policy, versioned contracts and owner receipts. See REVIEW.md for source verification, actual tests, exact digest changes and limitations.

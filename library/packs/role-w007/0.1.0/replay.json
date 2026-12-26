@@ -82,111 +82,434 @@
     "owner": "patient",
     "condition": "The phone still plays the first recording",
     "recovery": "Ask the travel coordinator to resend the checked recording and try it offline again.",
-    "proof": "Saved recording bearing the current trip reference"
+    "proof": "Saved recording bearing the current trip reference",
+    "source_action": "Compare the saved trip reference with the revised card and refresh the audio."
   },
   "success_measure": "Time the patient’s first successful lookup of the new door and departure without a connection.",
   "privacy_boundary": "Ask the patient to choose the language. Share trip details with the travel team and keep clinical information out of the itinerary.",
   "initial": {
-    "scope": "fiction-a",
     "completed": [],
-    "native_effect": false
-  },
-  "projection": {
-    "private": {
-      "source_note": "SYNTHETIC-PRIVATE-W007",
-      "restricted_receipt": "SYNTHETIC-OWNER-REVIEW-ONLY"
-    },
-    "allowed_candidate_fields": [
-      "case_ref",
-      "review_status"
-    ],
-    "candidate": {
-      "case_ref": "FICTION-W007",
-      "review_status": "candidate only"
-    },
-    "public_release_authorized": false
+    "native_effect": false,
+    "permission_granted": false
   },
   "scenarios": [
     {
       "scenario": "original",
-      "trigger": "Fictional source-pattern rehearsal: An Innu patient on trip V26 learns the three o’clock shuttle will leave before the visit ends.",
-      "outcome": "Expected fictional finish: The patient can find the new pickup time and door in the chosen language with the phone offline. Measurement: Time the patient’s first successful lookup of the new door and departure without a connection.",
-      "evidence": {
+      "classification": "fictional_simulation",
+      "scope": "fiction-v26-a",
+      "trip_ref": "V26",
+      "principals": {
+        "patient": "fiction-v26-a:patient",
+        "travel-coordinator": "fiction-v26-a:travel-coordinator",
+        "interpreter": "fiction-v26-a:interpreter"
+      },
+      "initial": {
+        "completed": [],
+        "prior_booking": {
+          "scope": "fiction-v26-a",
+          "trip_ref": "V26",
+          "itinerary_revision": 1,
+          "departure": "15:00",
+          "door": "East Pavilion E2"
+        },
+        "language_choice": "Innu-aimun",
+        "backup_format": "pocket-card",
+        "native_effect": false,
+        "prior_audio": {
+          "path": "fixtures/original-previous-audio.json",
+          "sha256": "e2876455fa039c53c04788a06629f4bb32d87acbdf9828692748330e0cddfee9"
+        }
+      },
+      "trigger": "Fictional W007 trigger: the 15:00 shuttle leaves before the visit ends. The patient chooses Innu-aimun audio and a printed backup.",
+      "outcome": "After one stale-copy lookup, the fictional patient finds the revised 17:00 departure and West Pavilion O1 offline, 12.5 seconds after the start of the final lookup exercise.",
+      "evidence_before_interruption": {
         "step-01": {
-          "token": "FIXTURE-W007-original-step-01",
-          "scope": "fiction-a",
-          "version": "fixture-v1",
-          "claim": "Candidate evidence: V26 request with language and format preferences",
-          "guard_reviewed": true,
-          "fictional": true
+          "fictional": true,
+          "scope": "fiction-v26-a",
+          "trip_ref": "V26",
+          "principal": "fiction-v26-a:patient",
+          "role": "patient",
+          "evidence_revision": 1,
+          "confirmed": false,
+          "payload": {
+            "language_choice": "Innu-aimun",
+            "audio_requested": true,
+            "backup_format": "pocket-card",
+            "chosen_by": "fiction-v26-a:patient",
+            "request_ref": "V26-request"
+          }
         },
         "step-02": {
-          "token": "FIXTURE-W007-original-step-02",
-          "scope": "fiction-a",
-          "version": "fixture-v1",
-          "claim": "Candidate evidence: Booking with the new time and door",
-          "guard_reviewed": true,
-          "fictional": true
+          "fictional": true,
+          "scope": "fiction-v26-a",
+          "trip_ref": "V26",
+          "principal": "fiction-v26-a:travel-coordinator",
+          "role": "travel-coordinator",
+          "evidence_revision": 1,
+          "confirmed": true,
+          "payload": {
+            "booking": {
+              "scope": "fiction-v26-a",
+              "trip_ref": "V26",
+              "itinerary_revision": 2,
+              "departure": "17:00",
+              "door": "West Pavilion O1"
+            },
+            "booking_receipt": "V26-synthetic-booking-r2",
+            "seat_confirmed_fixture": true
+          }
         },
         "step-03": {
-          "token": "FIXTURE-W007-original-step-03",
-          "scope": "fiction-a",
-          "version": "fixture-v1",
-          "claim": "Candidate evidence: Audio linked to the revised booking",
-          "guard_reviewed": true,
-          "fictional": true
+          "fictional": true,
+          "scope": "fiction-v26-a",
+          "trip_ref": "V26",
+          "principal": "fiction-v26-a:interpreter",
+          "role": "interpreter",
+          "evidence_revision": 1,
+          "confirmed": true,
+          "payload": {
+            "artifact": {
+              "path": "fixtures/original-checked-audio.json",
+              "sha256": "4446178d807fede2fb98f4110dadc0e363b6f8b80bce8cfd4ad7df083ab52d6e"
+            },
+            "checked_booking": {
+              "scope": "fiction-v26-a",
+              "trip_ref": "V26",
+              "itinerary_revision": 2,
+              "departure": "17:00",
+              "door": "West Pavilion O1"
+            },
+            "language_choice": "Innu-aimun",
+            "door_name_reviewed_fixture": true,
+            "withdrawn": false
+          }
         },
         "step-04": {
-          "token": "FIXTURE-W007-original-step-04",
-          "scope": "fiction-a",
-          "version": "fixture-v1",
-          "claim": "Candidate evidence: Dated card bearing the revised trip reference",
-          "guard_reviewed": true,
-          "fictional": true
-        },
-        "step-05": {
-          "token": "FIXTURE-W007-original-step-05",
-          "scope": "fiction-a",
-          "version": "fixture-v1",
-          "claim": "Candidate evidence: Matching pickup details identified by the patient",
-          "guard_reviewed": true,
-          "fictional": true
-        },
-        "step-06": {
-          "token": "FIXTURE-W007-original-step-06",
-          "scope": "fiction-a",
-          "version": "fixture-v1",
-          "claim": "Candidate evidence: Successful offline replay and pickup check",
-          "guard_reviewed": true,
-          "fictional": true
+          "fictional": true,
+          "scope": "fiction-v26-a",
+          "trip_ref": "V26",
+          "principal": "fiction-v26-a:travel-coordinator",
+          "role": "travel-coordinator",
+          "evidence_revision": 1,
+          "confirmed": false,
+          "payload": {
+            "artifact": {
+              "path": "fixtures/original-card.json",
+              "sha256": "7da5d0db350925d524e3ec97c4311b4320a2f07e06c871041418d833f9c201c9"
+            },
+            "checked_booking": {
+              "scope": "fiction-v26-a",
+              "trip_ref": "V26",
+              "itinerary_revision": 2,
+              "departure": "17:00",
+              "door": "West Pavilion O1"
+            },
+            "format": "pocket-card",
+            "dated_fixture": true
+          }
         }
       },
       "interruption": {
         "before": "step-05",
+        "pattern": "M45",
         "owner": "patient",
-        "condition": "The phone still plays the first recording",
-        "recovery": "Ask the travel coordinator to resend the checked recording and try it offline again.",
-        "proof": "Saved recording bearing the current trip reference",
-        "recovery_evidence": {
-          "token": "FIXTURE-W007-original-RECOVERY",
-          "scope": "fiction-a",
-          "version": "fixture-v2",
-          "claim": "Saved recording bearing the current trip reference",
-          "reviewed": true,
-          "fictional": true
-        }
-      },
-      "expected_before_recovery": {
-        "blocked": [
-          "step-05",
-          "step-06"
-        ],
-        "retained": [
+        "condition": "The phone still plays the first recording linked to the superseded 15:00 itinerary.",
+        "recovery": "Compare trip reference and revision with the dated card; the travel coordinator resends the checked current recording; patient saves that exact copy, verifies matching details and retries without a connection.",
+        "observed_attempt": {
+          "connection": "offline",
+          "elapsed_ms": 2500,
+          "artifact": {
+            "path": "fixtures/original-previous-audio.json",
+            "sha256": "e2876455fa039c53c04788a06629f4bb32d87acbdf9828692748330e0cddfee9"
+          },
+          "saved_local": true,
+          "patient_report": {
+            "departure": "15:00",
+            "door": "East Pavilion E2"
+          },
+          "language_report": "Innu-aimun",
+          "disposition": "failed"
+        },
+        "held_evidence": {
+          "step-01": {
+            "fictional": true,
+            "scope": "fiction-v26-a",
+            "trip_ref": "V26",
+            "principal": "fiction-v26-a:patient",
+            "role": "patient",
+            "evidence_revision": 1,
+            "confirmed": false,
+            "payload": {
+              "language_choice": "Innu-aimun",
+              "audio_requested": true,
+              "backup_format": "pocket-card",
+              "chosen_by": "fiction-v26-a:patient",
+              "request_ref": "V26-request"
+            }
+          },
+          "step-02": {
+            "fictional": true,
+            "scope": "fiction-v26-a",
+            "trip_ref": "V26",
+            "principal": "fiction-v26-a:travel-coordinator",
+            "role": "travel-coordinator",
+            "evidence_revision": 1,
+            "confirmed": true,
+            "payload": {
+              "booking": {
+                "scope": "fiction-v26-a",
+                "trip_ref": "V26",
+                "itinerary_revision": 2,
+                "departure": "17:00",
+                "door": "West Pavilion O1"
+              },
+              "booking_receipt": "V26-synthetic-booking-r2",
+              "seat_confirmed_fixture": true
+            }
+          },
+          "step-03": {
+            "fictional": true,
+            "scope": "fiction-v26-a",
+            "trip_ref": "V26",
+            "principal": "fiction-v26-a:interpreter",
+            "role": "interpreter",
+            "evidence_revision": 1,
+            "confirmed": true,
+            "payload": {
+              "artifact": {
+                "path": "fixtures/original-checked-audio.json",
+                "sha256": "4446178d807fede2fb98f4110dadc0e363b6f8b80bce8cfd4ad7df083ab52d6e"
+              },
+              "checked_booking": {
+                "scope": "fiction-v26-a",
+                "trip_ref": "V26",
+                "itinerary_revision": 2,
+                "departure": "17:00",
+                "door": "West Pavilion O1"
+              },
+              "language_choice": "Innu-aimun",
+              "door_name_reviewed_fixture": true,
+              "withdrawn": false
+            }
+          },
+          "step-04": {
+            "fictional": true,
+            "scope": "fiction-v26-a",
+            "trip_ref": "V26",
+            "principal": "fiction-v26-a:travel-coordinator",
+            "role": "travel-coordinator",
+            "evidence_revision": 1,
+            "confirmed": false,
+            "payload": {
+              "artifact": {
+                "path": "fixtures/original-card.json",
+                "sha256": "7da5d0db350925d524e3ec97c4311b4320a2f07e06c871041418d833f9c201c9"
+              },
+              "checked_booking": {
+                "scope": "fiction-v26-a",
+                "trip_ref": "V26",
+                "itinerary_revision": 2,
+                "departure": "17:00",
+                "door": "West Pavilion O1"
+              },
+              "format": "pocket-card",
+              "dated_fixture": true
+            }
+          }
+        },
+        "expected_historical": [
           "step-01",
           "step-02",
           "step-03",
           "step-04"
+        ],
+        "expected_current": [
+          "step-01",
+          "step-02",
+          "step-03",
+          "step-04"
+        ],
+        "expected_blocked": [
+          "step-05",
+          "step-06"
         ]
+      },
+      "recovery": {
+        "receipt": {
+          "classification": "fictional_resend_receipt",
+          "scope": "fiction-v26-a",
+          "trip_ref": "V26",
+          "itinerary_revision": 2,
+          "sender": "fiction-v26-a:travel-coordinator",
+          "recipient": "fiction-v26-a:patient",
+          "artifact": {
+            "path": "fixtures/original-checked-audio.json",
+            "sha256": "4446178d807fede2fb98f4110dadc0e363b6f8b80bce8cfd4ad7df083ab52d6e"
+          },
+          "local_saved_fixture": true,
+          "previous_copy_superseded_fixture": true
+        },
+        "expected_audio_content_revision": 1,
+        "expected_audio_evidence_revision": 1,
+        "patient_refusal_preserved": false
+      },
+      "evidence": {
+        "step-01": {
+          "fictional": true,
+          "scope": "fiction-v26-a",
+          "trip_ref": "V26",
+          "principal": "fiction-v26-a:patient",
+          "role": "patient",
+          "evidence_revision": 1,
+          "confirmed": false,
+          "payload": {
+            "language_choice": "Innu-aimun",
+            "audio_requested": true,
+            "backup_format": "pocket-card",
+            "chosen_by": "fiction-v26-a:patient",
+            "request_ref": "V26-request"
+          }
+        },
+        "step-02": {
+          "fictional": true,
+          "scope": "fiction-v26-a",
+          "trip_ref": "V26",
+          "principal": "fiction-v26-a:travel-coordinator",
+          "role": "travel-coordinator",
+          "evidence_revision": 1,
+          "confirmed": true,
+          "payload": {
+            "booking": {
+              "scope": "fiction-v26-a",
+              "trip_ref": "V26",
+              "itinerary_revision": 2,
+              "departure": "17:00",
+              "door": "West Pavilion O1"
+            },
+            "booking_receipt": "V26-synthetic-booking-r2",
+            "seat_confirmed_fixture": true
+          }
+        },
+        "step-03": {
+          "fictional": true,
+          "scope": "fiction-v26-a",
+          "trip_ref": "V26",
+          "principal": "fiction-v26-a:interpreter",
+          "role": "interpreter",
+          "evidence_revision": 1,
+          "confirmed": true,
+          "payload": {
+            "artifact": {
+              "path": "fixtures/original-checked-audio.json",
+              "sha256": "4446178d807fede2fb98f4110dadc0e363b6f8b80bce8cfd4ad7df083ab52d6e"
+            },
+            "checked_booking": {
+              "scope": "fiction-v26-a",
+              "trip_ref": "V26",
+              "itinerary_revision": 2,
+              "departure": "17:00",
+              "door": "West Pavilion O1"
+            },
+            "language_choice": "Innu-aimun",
+            "door_name_reviewed_fixture": true,
+            "withdrawn": false
+          }
+        },
+        "step-04": {
+          "fictional": true,
+          "scope": "fiction-v26-a",
+          "trip_ref": "V26",
+          "principal": "fiction-v26-a:travel-coordinator",
+          "role": "travel-coordinator",
+          "evidence_revision": 1,
+          "confirmed": false,
+          "payload": {
+            "artifact": {
+              "path": "fixtures/original-card.json",
+              "sha256": "7da5d0db350925d524e3ec97c4311b4320a2f07e06c871041418d833f9c201c9"
+            },
+            "checked_booking": {
+              "scope": "fiction-v26-a",
+              "trip_ref": "V26",
+              "itinerary_revision": 2,
+              "departure": "17:00",
+              "door": "West Pavilion O1"
+            },
+            "format": "pocket-card",
+            "dated_fixture": true
+          }
+        },
+        "step-05": {
+          "fictional": true,
+          "scope": "fiction-v26-a",
+          "trip_ref": "V26",
+          "principal": "fiction-v26-a:patient",
+          "role": "patient",
+          "evidence_revision": 1,
+          "confirmed": true,
+          "payload": {
+            "audio": {
+              "path": "fixtures/original-checked-audio.json",
+              "sha256": "4446178d807fede2fb98f4110dadc0e363b6f8b80bce8cfd4ad7df083ab52d6e"
+            },
+            "card": {
+              "path": "fixtures/original-card.json",
+              "sha256": "7da5d0db350925d524e3ec97c4311b4320a2f07e06c871041418d833f9c201c9"
+            },
+            "patient_report": {
+              "departure": "17:00",
+              "door": "West Pavilion O1"
+            },
+            "language_report": "Innu-aimun",
+            "patient_accepts_fixture": true
+          }
+        },
+        "step-06": {
+          "fictional": true,
+          "scope": "fiction-v26-a",
+          "trip_ref": "V26",
+          "principal": "fiction-v26-a:patient",
+          "role": "patient",
+          "evidence_revision": 1,
+          "confirmed": true,
+          "payload": {
+            "start_elapsed_ms": 0,
+            "attempts": [
+              {
+                "connection": "offline",
+                "elapsed_ms": 1900,
+                "artifact": {
+                  "path": "fixtures/original-checked-audio.json",
+                  "sha256": "4446178d807fede2fb98f4110dadc0e363b6f8b80bce8cfd4ad7df083ab52d6e"
+                },
+                "saved_local": true,
+                "patient_report": {
+                  "departure": "17:00",
+                  "door": "unmatched fictional door label"
+                },
+                "language_report": "Innu-aimun",
+                "disposition": "failed"
+              },
+              {
+                "connection": "offline",
+                "elapsed_ms": 12500,
+                "artifact": {
+                  "path": "fixtures/original-checked-audio.json",
+                  "sha256": "4446178d807fede2fb98f4110dadc0e363b6f8b80bce8cfd4ad7df083ab52d6e"
+                },
+                "saved_local": true,
+                "patient_report": {
+                  "departure": "17:00",
+                  "door": "West Pavilion O1"
+                },
+                "language_report": "Innu-aimun",
+                "disposition": "matched"
+              }
+            ],
+            "expected_first_success_ms": 12500,
+            "timer_basis": "Synthetic elapsed times from start of post-recovery offline-only lookup; no real stopwatch or human playback."
+          }
+        }
       },
       "expected_after_recovery": {
         "completed": [
@@ -197,95 +520,466 @@
           "step-05",
           "step-06"
         ],
+        "first_offline_lookup_ms": 12500,
+        "departure": "17:00",
+        "door": "West Pavilion O1",
         "native_effect": false
       },
-      "expected_negative_cases": [
-        "wrong_scope",
-        "missing_guard_evidence",
-        "missing_recovery",
-        "stale_version"
-      ]
+      "private_record": {
+        "scope": "fiction-v26-a",
+        "trip_ref": "V26",
+        "itinerary_revision": 2,
+        "departure": "17:00",
+        "door": "West Pavilion O1",
+        "language_choice": "Innu-aimun",
+        "backup_format": "pocket-card",
+        "clinical_note_canary": "SYNTHETIC-PRIVATE-EXCLUDED-MARKER-NOT-A-CLINICAL-NOTE",
+        "trip_purpose_canary": "SYNTHETIC-PRIVATE-EXCLUDED-PURPOSE-MARKER",
+        "refusal_note": "none"
+      },
+      "fixture_policy": {
+        "scope": "fiction-v26-a",
+        "trip_ref": "V26",
+        "itinerary_revision": 2,
+        "grants": [
+          {
+            "principal": "fiction-v26-a:patient",
+            "allowed": true,
+            "fields": [
+              "trip_ref",
+              "itinerary_revision",
+              "departure",
+              "door",
+              "language_choice",
+              "backup_format"
+            ]
+          },
+          {
+            "principal": "fiction-v26-a:travel-coordinator",
+            "allowed": true,
+            "fields": [
+              "trip_ref",
+              "itinerary_revision",
+              "departure",
+              "door",
+              "language_choice",
+              "backup_format"
+            ]
+          },
+          {
+            "principal": "fiction-v26-a:interpreter",
+            "allowed": true,
+            "fields": [
+              "trip_ref",
+              "itinerary_revision",
+              "departure",
+              "door",
+              "language_choice"
+            ]
+          }
+        ],
+        "public_authorized": false
+      }
     },
     {
       "scenario": "transfer",
-      "trigger": "A return shuttle after an event changes time; inspect the offline information copy.",
-      "outcome": "A reviewed local candidate addresses this trigger with an equivalent evidence route. Measurement: elapsed minutes from alternative report to reviewed candidate; original measure remains Time the patient’s first successful lookup of the new door and departure without a connection.",
-      "evidence": {
+      "classification": "fictional_simulation",
+      "scope": "fiction-recreation-b",
+      "trip_ref": "REC-B07",
+      "principals": {
+        "patient": "fiction-recreation-b:patient",
+        "travel-coordinator": "fiction-recreation-b:travel-coordinator",
+        "interpreter": "fiction-recreation-b:interpreter"
+      },
+      "initial": {
+        "completed": [],
+        "prior_booking": {
+          "scope": "fiction-recreation-b",
+          "trip_ref": "REC-B07",
+          "itinerary_revision": 1,
+          "departure": "16:10",
+          "door": "Hall A"
+        },
+        "language_choice": "English",
+        "backup_format": "large-print-card",
+        "native_effect": false,
+        "prior_audio": {
+          "path": "fixtures/transfer-previous-audio.json",
+          "sha256": "c1f46dcb8785eceea105802168f956f521eecf51a3e03a1736448e270adb9ceb"
+        }
+      },
+      "trigger": "A community recreation participant learns that an event-return shuttle has moved. Unlike the clinic-related exercise, they choose English audio and a large-print pocket card because the travel information must work without reception.",
+      "outcome": "The fictional participant retrieves 18:20 and Hall R in 8.3 simulated seconds without a connection after the missing-copy failure. No clinical context is introduced.",
+      "evidence_before_interruption": {
         "step-01": {
-          "token": "FIXTURE-W007-transfer-step-01",
-          "scope": "fiction-a",
-          "version": "fixture-v1",
-          "claim": "Candidate evidence: V26 request with language and format preferences",
-          "guard_reviewed": true,
-          "fictional": true
+          "fictional": true,
+          "scope": "fiction-recreation-b",
+          "trip_ref": "REC-B07",
+          "principal": "fiction-recreation-b:patient",
+          "role": "patient",
+          "evidence_revision": 1,
+          "confirmed": false,
+          "payload": {
+            "language_choice": "English",
+            "audio_requested": true,
+            "backup_format": "large-print-card",
+            "chosen_by": "fiction-recreation-b:patient",
+            "request_ref": "REC-B07-request"
+          }
         },
         "step-02": {
-          "token": "FIXTURE-W007-transfer-step-02",
-          "scope": "fiction-a",
-          "version": "fixture-v1",
-          "claim": "Candidate evidence: Booking with the new time and door",
-          "guard_reviewed": true,
-          "fictional": true
+          "fictional": true,
+          "scope": "fiction-recreation-b",
+          "trip_ref": "REC-B07",
+          "principal": "fiction-recreation-b:travel-coordinator",
+          "role": "travel-coordinator",
+          "evidence_revision": 1,
+          "confirmed": true,
+          "payload": {
+            "booking": {
+              "scope": "fiction-recreation-b",
+              "trip_ref": "REC-B07",
+              "itinerary_revision": 2,
+              "departure": "18:20",
+              "door": "Hall R"
+            },
+            "booking_receipt": "REC-B07-synthetic-booking-r2",
+            "seat_confirmed_fixture": true
+          }
         },
         "step-03": {
-          "token": "FIXTURE-W007-transfer-step-03",
-          "scope": "fiction-a",
-          "version": "fixture-v1",
-          "claim": "Candidate evidence: Audio linked to the revised booking",
-          "guard_reviewed": true,
-          "fictional": true
+          "fictional": true,
+          "scope": "fiction-recreation-b",
+          "trip_ref": "REC-B07",
+          "principal": "fiction-recreation-b:interpreter",
+          "role": "interpreter",
+          "evidence_revision": 1,
+          "confirmed": true,
+          "payload": {
+            "artifact": {
+              "path": "fixtures/transfer-checked-audio.json",
+              "sha256": "87658276d384fb3dbe5e577e16e3b66eb473ebe437681cae77e65dcd8e94bcc2"
+            },
+            "checked_booking": {
+              "scope": "fiction-recreation-b",
+              "trip_ref": "REC-B07",
+              "itinerary_revision": 2,
+              "departure": "18:20",
+              "door": "Hall R"
+            },
+            "language_choice": "English",
+            "door_name_reviewed_fixture": true,
+            "withdrawn": false
+          }
         },
         "step-04": {
-          "token": "FIXTURE-W007-transfer-step-04",
-          "scope": "fiction-a",
-          "version": "fixture-v1",
-          "claim": "Candidate evidence: Dated card bearing the revised trip reference",
-          "guard_reviewed": true,
-          "fictional": true
-        },
-        "step-05": {
-          "token": "FIXTURE-W007-transfer-step-05",
-          "scope": "fiction-a",
-          "version": "fixture-v1",
-          "claim": "Candidate evidence: Matching pickup details identified by the patient; explicit item and revision match required.",
-          "guard_reviewed": true,
-          "fictional": true
-        },
-        "step-06": {
-          "token": "FIXTURE-W007-transfer-step-06",
-          "scope": "fiction-a",
-          "version": "fixture-v1",
-          "claim": "Candidate evidence: Successful offline replay and pickup check",
-          "guard_reviewed": true,
-          "fictional": true
+          "fictional": true,
+          "scope": "fiction-recreation-b",
+          "trip_ref": "REC-B07",
+          "principal": "fiction-recreation-b:travel-coordinator",
+          "role": "travel-coordinator",
+          "evidence_revision": 1,
+          "confirmed": false,
+          "payload": {
+            "artifact": {
+              "path": "fixtures/transfer-card.json",
+              "sha256": "c3c834a3a78ab80f9787b471d65be98ae47100f22a3f5e73fa429a3852acc5c6"
+            },
+            "checked_booking": {
+              "scope": "fiction-recreation-b",
+              "trip_ref": "REC-B07",
+              "itinerary_revision": 2,
+              "departure": "18:20",
+              "door": "Hall R"
+            },
+            "format": "large-print-card",
+            "dated_fixture": true
+          }
         }
       },
       "interruption": {
         "before": "step-05",
+        "pattern": "M45",
         "owner": "patient",
-        "condition": "The alternative record is not yet attributable to the correct item and revision. A return shuttle after an event changes time; inspect the offline information copy.",
-        "recovery": "Adapt the source exception review to the alternate item: Ask the travel coordinator to resend the checked recording and try it offline again. Require a locally reviewed evidence reference, never an actual owner approval.",
-        "proof": "Alternate context review note identifying item, scope and version; Saved recording bearing the current trip reference is the source analogy.",
-        "recovery_evidence": {
-          "token": "FIXTURE-W007-transfer-RECOVERY",
-          "scope": "fiction-a",
-          "version": "fixture-v2",
-          "claim": "Alternate context review note identifying item, scope and version; Saved recording bearing the current trip reference is the source analogy.",
-          "reviewed": true,
-          "fictional": true
-        }
-      },
-      "expected_before_recovery": {
-        "blocked": [
-          "step-05",
-          "step-06"
-        ],
-        "retained": [
+        "condition": "The revised audio exists at the travel team but the phone holds only an online pointer; no playable local copy. The printed card is correct.",
+        "recovery": "Keep the confirmed booking and large-print card. Ask the coordinator for the checked recording again, explicitly save it before losing reception, verify the scoped reference and try again offline.",
+        "observed_attempt": {
+          "connection": "offline",
+          "elapsed_ms": 2500,
+          "artifact": null,
+          "saved_local": false,
+          "patient_report": {
+            "departure": null,
+            "door": null
+          },
+          "language_report": "English",
+          "disposition": "failed"
+        },
+        "held_evidence": {
+          "step-01": {
+            "fictional": true,
+            "scope": "fiction-recreation-b",
+            "trip_ref": "REC-B07",
+            "principal": "fiction-recreation-b:patient",
+            "role": "patient",
+            "evidence_revision": 1,
+            "confirmed": false,
+            "payload": {
+              "language_choice": "English",
+              "audio_requested": true,
+              "backup_format": "large-print-card",
+              "chosen_by": "fiction-recreation-b:patient",
+              "request_ref": "REC-B07-request"
+            }
+          },
+          "step-02": {
+            "fictional": true,
+            "scope": "fiction-recreation-b",
+            "trip_ref": "REC-B07",
+            "principal": "fiction-recreation-b:travel-coordinator",
+            "role": "travel-coordinator",
+            "evidence_revision": 1,
+            "confirmed": true,
+            "payload": {
+              "booking": {
+                "scope": "fiction-recreation-b",
+                "trip_ref": "REC-B07",
+                "itinerary_revision": 2,
+                "departure": "18:20",
+                "door": "Hall R"
+              },
+              "booking_receipt": "REC-B07-synthetic-booking-r2",
+              "seat_confirmed_fixture": true
+            }
+          },
+          "step-03": {
+            "fictional": true,
+            "scope": "fiction-recreation-b",
+            "trip_ref": "REC-B07",
+            "principal": "fiction-recreation-b:interpreter",
+            "role": "interpreter",
+            "evidence_revision": 1,
+            "confirmed": true,
+            "payload": {
+              "artifact": {
+                "path": "fixtures/transfer-checked-audio.json",
+                "sha256": "87658276d384fb3dbe5e577e16e3b66eb473ebe437681cae77e65dcd8e94bcc2"
+              },
+              "checked_booking": {
+                "scope": "fiction-recreation-b",
+                "trip_ref": "REC-B07",
+                "itinerary_revision": 2,
+                "departure": "18:20",
+                "door": "Hall R"
+              },
+              "language_choice": "English",
+              "door_name_reviewed_fixture": true,
+              "withdrawn": false
+            }
+          },
+          "step-04": {
+            "fictional": true,
+            "scope": "fiction-recreation-b",
+            "trip_ref": "REC-B07",
+            "principal": "fiction-recreation-b:travel-coordinator",
+            "role": "travel-coordinator",
+            "evidence_revision": 1,
+            "confirmed": false,
+            "payload": {
+              "artifact": {
+                "path": "fixtures/transfer-card.json",
+                "sha256": "c3c834a3a78ab80f9787b471d65be98ae47100f22a3f5e73fa429a3852acc5c6"
+              },
+              "checked_booking": {
+                "scope": "fiction-recreation-b",
+                "trip_ref": "REC-B07",
+                "itinerary_revision": 2,
+                "departure": "18:20",
+                "door": "Hall R"
+              },
+              "format": "large-print-card",
+              "dated_fixture": true
+            }
+          }
+        },
+        "expected_historical": [
           "step-01",
           "step-02",
           "step-03",
           "step-04"
+        ],
+        "expected_current": [
+          "step-01",
+          "step-02",
+          "step-03",
+          "step-04"
+        ],
+        "expected_blocked": [
+          "step-05",
+          "step-06"
         ]
+      },
+      "recovery": {
+        "receipt": {
+          "classification": "fictional_resend_receipt",
+          "scope": "fiction-recreation-b",
+          "trip_ref": "REC-B07",
+          "itinerary_revision": 2,
+          "sender": "fiction-recreation-b:travel-coordinator",
+          "recipient": "fiction-recreation-b:patient",
+          "artifact": {
+            "path": "fixtures/transfer-checked-audio.json",
+            "sha256": "87658276d384fb3dbe5e577e16e3b66eb473ebe437681cae77e65dcd8e94bcc2"
+          },
+          "local_saved_fixture": true,
+          "previous_copy_superseded_fixture": true
+        },
+        "expected_audio_content_revision": 1,
+        "expected_audio_evidence_revision": 1,
+        "patient_refusal_preserved": false
+      },
+      "evidence": {
+        "step-01": {
+          "fictional": true,
+          "scope": "fiction-recreation-b",
+          "trip_ref": "REC-B07",
+          "principal": "fiction-recreation-b:patient",
+          "role": "patient",
+          "evidence_revision": 1,
+          "confirmed": false,
+          "payload": {
+            "language_choice": "English",
+            "audio_requested": true,
+            "backup_format": "large-print-card",
+            "chosen_by": "fiction-recreation-b:patient",
+            "request_ref": "REC-B07-request"
+          }
+        },
+        "step-02": {
+          "fictional": true,
+          "scope": "fiction-recreation-b",
+          "trip_ref": "REC-B07",
+          "principal": "fiction-recreation-b:travel-coordinator",
+          "role": "travel-coordinator",
+          "evidence_revision": 1,
+          "confirmed": true,
+          "payload": {
+            "booking": {
+              "scope": "fiction-recreation-b",
+              "trip_ref": "REC-B07",
+              "itinerary_revision": 2,
+              "departure": "18:20",
+              "door": "Hall R"
+            },
+            "booking_receipt": "REC-B07-synthetic-booking-r2",
+            "seat_confirmed_fixture": true
+          }
+        },
+        "step-03": {
+          "fictional": true,
+          "scope": "fiction-recreation-b",
+          "trip_ref": "REC-B07",
+          "principal": "fiction-recreation-b:interpreter",
+          "role": "interpreter",
+          "evidence_revision": 1,
+          "confirmed": true,
+          "payload": {
+            "artifact": {
+              "path": "fixtures/transfer-checked-audio.json",
+              "sha256": "87658276d384fb3dbe5e577e16e3b66eb473ebe437681cae77e65dcd8e94bcc2"
+            },
+            "checked_booking": {
+              "scope": "fiction-recreation-b",
+              "trip_ref": "REC-B07",
+              "itinerary_revision": 2,
+              "departure": "18:20",
+              "door": "Hall R"
+            },
+            "language_choice": "English",
+            "door_name_reviewed_fixture": true,
+            "withdrawn": false
+          }
+        },
+        "step-04": {
+          "fictional": true,
+          "scope": "fiction-recreation-b",
+          "trip_ref": "REC-B07",
+          "principal": "fiction-recreation-b:travel-coordinator",
+          "role": "travel-coordinator",
+          "evidence_revision": 1,
+          "confirmed": false,
+          "payload": {
+            "artifact": {
+              "path": "fixtures/transfer-card.json",
+              "sha256": "c3c834a3a78ab80f9787b471d65be98ae47100f22a3f5e73fa429a3852acc5c6"
+            },
+            "checked_booking": {
+              "scope": "fiction-recreation-b",
+              "trip_ref": "REC-B07",
+              "itinerary_revision": 2,
+              "departure": "18:20",
+              "door": "Hall R"
+            },
+            "format": "large-print-card",
+            "dated_fixture": true
+          }
+        },
+        "step-05": {
+          "fictional": true,
+          "scope": "fiction-recreation-b",
+          "trip_ref": "REC-B07",
+          "principal": "fiction-recreation-b:patient",
+          "role": "patient",
+          "evidence_revision": 1,
+          "confirmed": true,
+          "payload": {
+            "audio": {
+              "path": "fixtures/transfer-checked-audio.json",
+              "sha256": "87658276d384fb3dbe5e577e16e3b66eb473ebe437681cae77e65dcd8e94bcc2"
+            },
+            "card": {
+              "path": "fixtures/transfer-card.json",
+              "sha256": "c3c834a3a78ab80f9787b471d65be98ae47100f22a3f5e73fa429a3852acc5c6"
+            },
+            "patient_report": {
+              "departure": "18:20",
+              "door": "Hall R"
+            },
+            "language_report": "English",
+            "patient_accepts_fixture": true
+          }
+        },
+        "step-06": {
+          "fictional": true,
+          "scope": "fiction-recreation-b",
+          "trip_ref": "REC-B07",
+          "principal": "fiction-recreation-b:patient",
+          "role": "patient",
+          "evidence_revision": 1,
+          "confirmed": true,
+          "payload": {
+            "start_elapsed_ms": 0,
+            "attempts": [
+              {
+                "connection": "offline",
+                "elapsed_ms": 8300,
+                "artifact": {
+                  "path": "fixtures/transfer-checked-audio.json",
+                  "sha256": "87658276d384fb3dbe5e577e16e3b66eb473ebe437681cae77e65dcd8e94bcc2"
+                },
+                "saved_local": true,
+                "patient_report": {
+                  "departure": "18:20",
+                  "door": "Hall R"
+                },
+                "language_report": "English",
+                "disposition": "matched"
+              }
+            ],
+            "expected_first_success_ms": 8300,
+            "timer_basis": "Synthetic elapsed times from start of post-recovery offline-only lookup; no real stopwatch or human playback."
+          }
+        }
       },
       "expected_after_recovery": {
         "completed": [
@@ -296,95 +990,484 @@
           "step-05",
           "step-06"
         ],
+        "first_offline_lookup_ms": 8300,
+        "departure": "18:20",
+        "door": "Hall R",
         "native_effect": false
       },
-      "expected_negative_cases": [
-        "wrong_scope",
-        "missing_guard_evidence",
-        "missing_recovery",
-        "stale_version"
-      ]
+      "private_record": {
+        "scope": "fiction-recreation-b",
+        "trip_ref": "REC-B07",
+        "itinerary_revision": 2,
+        "departure": "18:20",
+        "door": "Hall R",
+        "language_choice": "English",
+        "backup_format": "large-print-card",
+        "clinical_note_canary": "SYNTHETIC-PRIVATE-EXCLUDED-MARKER-NOT-A-CLINICAL-NOTE",
+        "trip_purpose_canary": "SYNTHETIC-PRIVATE-EXCLUDED-PURPOSE-MARKER",
+        "refusal_note": "none"
+      },
+      "fixture_policy": {
+        "scope": "fiction-recreation-b",
+        "trip_ref": "REC-B07",
+        "itinerary_revision": 2,
+        "grants": [
+          {
+            "principal": "fiction-recreation-b:patient",
+            "allowed": true,
+            "fields": [
+              "trip_ref",
+              "itinerary_revision",
+              "departure",
+              "door",
+              "language_choice",
+              "backup_format"
+            ]
+          },
+          {
+            "principal": "fiction-recreation-b:travel-coordinator",
+            "allowed": true,
+            "fields": [
+              "trip_ref",
+              "itinerary_revision",
+              "departure",
+              "door",
+              "language_choice",
+              "backup_format"
+            ]
+          },
+          {
+            "principal": "fiction-recreation-b:interpreter",
+            "allowed": true,
+            "fields": [
+              "trip_ref",
+              "itinerary_revision",
+              "departure",
+              "door",
+              "language_choice"
+            ]
+          }
+        ],
+        "public_authorized": false
+      }
     },
     {
       "scenario": "correction",
-      "trigger": "The paper copy is current but an audio copy is stale; stop reliance on the stale projection.",
-      "outcome": "Affected candidate remains held until the revised evidence is verified. Unaffected completed checkpoints are retained. Measure: blocked decisions before/after review and time to revised evidence; source: Time the patient’s first successful lookup of the new door and departure without a connection.",
-      "evidence": {
+      "classification": "fictional_simulation",
+      "scope": "fiction-trip-c",
+      "trip_ref": "TRIP-C07",
+      "principals": {
+        "patient": "fiction-trip-c:patient",
+        "travel-coordinator": "fiction-trip-c:travel-coordinator",
+        "interpreter": "fiction-trip-c:interpreter"
+      },
+      "initial": {
+        "completed": [],
+        "prior_booking": {
+          "scope": "fiction-trip-c",
+          "trip_ref": "TRIP-C07",
+          "itinerary_revision": 1,
+          "departure": "14:00",
+          "door": "Door C1"
+        },
+        "language_choice": "French",
+        "backup_format": "pocket-card",
+        "native_effect": false,
+        "prior_audio": {
+          "path": "fixtures/correction-previous-audio.json",
+          "sha256": "ec76b529a37eb847787bba92d5bdaf0120d8de1368c4d725bbbabb786a6f8982"
+        }
+      },
+      "trigger": "A fictional traveler requests French audio and a printed backup for a changed return ride. The interpreter originally checked a recording, but the traveler later refuses it because it uses another language variety; the itinerary itself remains correct.",
+      "outcome": "The refusal stays on record; only a newly checked French-language mock artifact can complete the fixture. The fictional first correct offline lookup is 18.6 seconds.",
+      "evidence_before_interruption": {
         "step-01": {
-          "token": "FIXTURE-W007-correction-step-01",
-          "scope": "fiction-a",
-          "version": "fixture-v1",
-          "claim": "Candidate evidence: V26 request with language and format preferences",
-          "guard_reviewed": true,
-          "fictional": true
+          "fictional": true,
+          "scope": "fiction-trip-c",
+          "trip_ref": "TRIP-C07",
+          "principal": "fiction-trip-c:patient",
+          "role": "patient",
+          "evidence_revision": 1,
+          "confirmed": false,
+          "payload": {
+            "language_choice": "French",
+            "audio_requested": true,
+            "backup_format": "pocket-card",
+            "chosen_by": "fiction-trip-c:patient",
+            "request_ref": "TRIP-C07-request"
+          }
         },
         "step-02": {
-          "token": "FIXTURE-W007-correction-step-02",
-          "scope": "fiction-a",
-          "version": "fixture-v1",
-          "claim": "Candidate evidence: Booking with the new time and door",
-          "guard_reviewed": true,
-          "fictional": true
+          "fictional": true,
+          "scope": "fiction-trip-c",
+          "trip_ref": "TRIP-C07",
+          "principal": "fiction-trip-c:travel-coordinator",
+          "role": "travel-coordinator",
+          "evidence_revision": 1,
+          "confirmed": true,
+          "payload": {
+            "booking": {
+              "scope": "fiction-trip-c",
+              "trip_ref": "TRIP-C07",
+              "itinerary_revision": 2,
+              "departure": "16:40",
+              "door": "Door C4"
+            },
+            "booking_receipt": "TRIP-C07-synthetic-booking-r2",
+            "seat_confirmed_fixture": true
+          }
         },
         "step-03": {
-          "token": "FIXTURE-W007-correction-step-03",
-          "scope": "fiction-a",
-          "version": "fixture-v1",
-          "claim": "Candidate evidence: Audio linked to the revised booking",
-          "guard_reviewed": true,
-          "fictional": true
+          "fictional": true,
+          "scope": "fiction-trip-c",
+          "trip_ref": "TRIP-C07",
+          "principal": "fiction-trip-c:interpreter",
+          "role": "interpreter",
+          "evidence_revision": 1,
+          "confirmed": true,
+          "payload": {
+            "artifact": {
+              "path": "fixtures/correction-checked-audio.json",
+              "sha256": "0e669d8dda52367c420d6b8630fc498d9640cec4acdd7da40d695243ec84d6ad"
+            },
+            "checked_booking": {
+              "scope": "fiction-trip-c",
+              "trip_ref": "TRIP-C07",
+              "itinerary_revision": 2,
+              "departure": "16:40",
+              "door": "Door C4"
+            },
+            "language_choice": "French",
+            "door_name_reviewed_fixture": true,
+            "withdrawn": false
+          }
         },
         "step-04": {
-          "token": "FIXTURE-W007-correction-step-04",
-          "scope": "fiction-a",
-          "version": "fixture-v1",
-          "claim": "Candidate evidence: Dated card bearing the revised trip reference",
-          "guard_reviewed": true,
-          "fictional": true
-        },
-        "step-05": {
-          "token": "FIXTURE-W007-correction-step-05",
-          "scope": "fiction-a",
-          "version": "fixture-v1",
-          "claim": "Candidate evidence: Matching pickup details identified by the patient; explicit item and revision match required.",
-          "guard_reviewed": true,
-          "fictional": true
-        },
-        "step-06": {
-          "token": "FIXTURE-W007-correction-step-06",
-          "scope": "fiction-a",
-          "version": "fixture-v1",
-          "claim": "Candidate evidence: Successful offline replay and pickup check",
-          "guard_reviewed": true,
-          "fictional": true
+          "fictional": true,
+          "scope": "fiction-trip-c",
+          "trip_ref": "TRIP-C07",
+          "principal": "fiction-trip-c:travel-coordinator",
+          "role": "travel-coordinator",
+          "evidence_revision": 1,
+          "confirmed": false,
+          "payload": {
+            "artifact": {
+              "path": "fixtures/correction-card.json",
+              "sha256": "a84ed071cbf3ff044a5d9b0d1b379484cfa422c9031be9b8b1bb034928702564"
+            },
+            "checked_booking": {
+              "scope": "fiction-trip-c",
+              "trip_ref": "TRIP-C07",
+              "itinerary_revision": 2,
+              "departure": "16:40",
+              "door": "Door C4"
+            },
+            "format": "pocket-card",
+            "dated_fixture": true
+          }
         }
       },
       "interruption": {
         "before": "step-05",
+        "pattern": "M45",
         "owner": "patient",
-        "condition": "The paper copy is current but an audio copy is stale; stop reliance on the stale projection.",
-        "recovery": "Do not use withdrawn or ambiguous material; preserve permitted history and seek a current, correctly scoped owner-review proposal. Source analogue: Ask the travel coordinator to resend the checked recording and try it offline again.",
-        "proof": "Fictional replacement evidence token, source version and review note; original evidence type: Saved recording bearing the current trip reference",
-        "recovery_evidence": {
-          "token": "FIXTURE-W007-correction-RECOVERY",
-          "scope": "fiction-a",
-          "version": "fixture-v2",
-          "claim": "Fictional replacement evidence token, source version and review note; original evidence type: Saved recording bearing the current trip reference",
-          "reviewed": true,
-          "fictional": true
-        }
-      },
-      "expected_before_recovery": {
-        "blocked": [
-          "step-05",
-          "step-06"
-        ],
-        "retained": [
+        "condition": "Patient refuses the saved audio after discovering the language mismatch. Withdraw the audio evidence only; the current paper card and booking remain valid.",
+        "recovery": "Hold D03 and its dependent D05/D06; preserve the checked booking and independent printed card. Obtain the new interpreter review for the chosen language, resend the distinct current media revision, save and compare offline. Do not silently substitute a language.",
+        "observed_attempt": {
+          "connection": "offline",
+          "elapsed_ms": 2500,
+          "artifact": {
+            "path": "fixtures/correction-wrong-language-audio.json",
+            "sha256": "77416f45cd27462c74dcf29d86518bc2889f7f17a61198c207f6b8c3e51bd66c"
+          },
+          "saved_local": true,
+          "patient_report": {
+            "departure": "16:40",
+            "door": "Door C4"
+          },
+          "language_report": "English",
+          "disposition": "refused"
+        },
+        "held_evidence": {
+          "step-01": {
+            "fictional": true,
+            "scope": "fiction-trip-c",
+            "trip_ref": "TRIP-C07",
+            "principal": "fiction-trip-c:patient",
+            "role": "patient",
+            "evidence_revision": 1,
+            "confirmed": false,
+            "payload": {
+              "language_choice": "French",
+              "audio_requested": true,
+              "backup_format": "pocket-card",
+              "chosen_by": "fiction-trip-c:patient",
+              "request_ref": "TRIP-C07-request"
+            }
+          },
+          "step-02": {
+            "fictional": true,
+            "scope": "fiction-trip-c",
+            "trip_ref": "TRIP-C07",
+            "principal": "fiction-trip-c:travel-coordinator",
+            "role": "travel-coordinator",
+            "evidence_revision": 1,
+            "confirmed": true,
+            "payload": {
+              "booking": {
+                "scope": "fiction-trip-c",
+                "trip_ref": "TRIP-C07",
+                "itinerary_revision": 2,
+                "departure": "16:40",
+                "door": "Door C4"
+              },
+              "booking_receipt": "TRIP-C07-synthetic-booking-r2",
+              "seat_confirmed_fixture": true
+            }
+          },
+          "step-03": {
+            "fictional": true,
+            "scope": "fiction-trip-c",
+            "trip_ref": "TRIP-C07",
+            "principal": "fiction-trip-c:interpreter",
+            "role": "interpreter",
+            "evidence_revision": 1,
+            "confirmed": true,
+            "payload": {
+              "artifact": {
+                "path": "fixtures/correction-checked-audio.json",
+                "sha256": "0e669d8dda52367c420d6b8630fc498d9640cec4acdd7da40d695243ec84d6ad"
+              },
+              "checked_booking": {
+                "scope": "fiction-trip-c",
+                "trip_ref": "TRIP-C07",
+                "itinerary_revision": 2,
+                "departure": "16:40",
+                "door": "Door C4"
+              },
+              "language_choice": "French",
+              "door_name_reviewed_fixture": true,
+              "withdrawn": true
+            }
+          },
+          "step-04": {
+            "fictional": true,
+            "scope": "fiction-trip-c",
+            "trip_ref": "TRIP-C07",
+            "principal": "fiction-trip-c:travel-coordinator",
+            "role": "travel-coordinator",
+            "evidence_revision": 1,
+            "confirmed": false,
+            "payload": {
+              "artifact": {
+                "path": "fixtures/correction-card.json",
+                "sha256": "a84ed071cbf3ff044a5d9b0d1b379484cfa422c9031be9b8b1bb034928702564"
+              },
+              "checked_booking": {
+                "scope": "fiction-trip-c",
+                "trip_ref": "TRIP-C07",
+                "itinerary_revision": 2,
+                "departure": "16:40",
+                "door": "Door C4"
+              },
+              "format": "pocket-card",
+              "dated_fixture": true
+            }
+          }
+        },
+        "expected_historical": [
           "step-01",
           "step-02",
           "step-03",
           "step-04"
+        ],
+        "expected_current": [
+          "step-01",
+          "step-02",
+          "step-04"
+        ],
+        "expected_blocked": [
+          "step-03",
+          "step-05",
+          "step-06"
         ]
+      },
+      "recovery": {
+        "receipt": {
+          "classification": "fictional_resend_receipt",
+          "scope": "fiction-trip-c",
+          "trip_ref": "TRIP-C07",
+          "itinerary_revision": 2,
+          "sender": "fiction-trip-c:travel-coordinator",
+          "recipient": "fiction-trip-c:patient",
+          "artifact": {
+            "path": "fixtures/correction-rechecked-audio.json",
+            "sha256": "5afeebc51d97c67a45b714dbfe70003f82adcca7910020adf860cdac1ad45cb9"
+          },
+          "local_saved_fixture": true,
+          "previous_copy_superseded_fixture": true
+        },
+        "expected_audio_content_revision": 2,
+        "expected_audio_evidence_revision": 2,
+        "patient_refusal_preserved": true
+      },
+      "evidence": {
+        "step-01": {
+          "fictional": true,
+          "scope": "fiction-trip-c",
+          "trip_ref": "TRIP-C07",
+          "principal": "fiction-trip-c:patient",
+          "role": "patient",
+          "evidence_revision": 1,
+          "confirmed": false,
+          "payload": {
+            "language_choice": "French",
+            "audio_requested": true,
+            "backup_format": "pocket-card",
+            "chosen_by": "fiction-trip-c:patient",
+            "request_ref": "TRIP-C07-request"
+          }
+        },
+        "step-02": {
+          "fictional": true,
+          "scope": "fiction-trip-c",
+          "trip_ref": "TRIP-C07",
+          "principal": "fiction-trip-c:travel-coordinator",
+          "role": "travel-coordinator",
+          "evidence_revision": 1,
+          "confirmed": true,
+          "payload": {
+            "booking": {
+              "scope": "fiction-trip-c",
+              "trip_ref": "TRIP-C07",
+              "itinerary_revision": 2,
+              "departure": "16:40",
+              "door": "Door C4"
+            },
+            "booking_receipt": "TRIP-C07-synthetic-booking-r2",
+            "seat_confirmed_fixture": true
+          }
+        },
+        "step-03": {
+          "fictional": true,
+          "scope": "fiction-trip-c",
+          "trip_ref": "TRIP-C07",
+          "principal": "fiction-trip-c:interpreter",
+          "role": "interpreter",
+          "evidence_revision": 2,
+          "confirmed": true,
+          "payload": {
+            "artifact": {
+              "path": "fixtures/correction-rechecked-audio.json",
+              "sha256": "5afeebc51d97c67a45b714dbfe70003f82adcca7910020adf860cdac1ad45cb9"
+            },
+            "checked_booking": {
+              "scope": "fiction-trip-c",
+              "trip_ref": "TRIP-C07",
+              "itinerary_revision": 2,
+              "departure": "16:40",
+              "door": "Door C4"
+            },
+            "language_choice": "French",
+            "door_name_reviewed_fixture": true,
+            "withdrawn": false
+          }
+        },
+        "step-04": {
+          "fictional": true,
+          "scope": "fiction-trip-c",
+          "trip_ref": "TRIP-C07",
+          "principal": "fiction-trip-c:travel-coordinator",
+          "role": "travel-coordinator",
+          "evidence_revision": 1,
+          "confirmed": false,
+          "payload": {
+            "artifact": {
+              "path": "fixtures/correction-card.json",
+              "sha256": "a84ed071cbf3ff044a5d9b0d1b379484cfa422c9031be9b8b1bb034928702564"
+            },
+            "checked_booking": {
+              "scope": "fiction-trip-c",
+              "trip_ref": "TRIP-C07",
+              "itinerary_revision": 2,
+              "departure": "16:40",
+              "door": "Door C4"
+            },
+            "format": "pocket-card",
+            "dated_fixture": true
+          }
+        },
+        "step-05": {
+          "fictional": true,
+          "scope": "fiction-trip-c",
+          "trip_ref": "TRIP-C07",
+          "principal": "fiction-trip-c:patient",
+          "role": "patient",
+          "evidence_revision": 1,
+          "confirmed": true,
+          "payload": {
+            "audio": {
+              "path": "fixtures/correction-rechecked-audio.json",
+              "sha256": "5afeebc51d97c67a45b714dbfe70003f82adcca7910020adf860cdac1ad45cb9"
+            },
+            "card": {
+              "path": "fixtures/correction-card.json",
+              "sha256": "a84ed071cbf3ff044a5d9b0d1b379484cfa422c9031be9b8b1bb034928702564"
+            },
+            "patient_report": {
+              "departure": "16:40",
+              "door": "Door C4"
+            },
+            "language_report": "French",
+            "patient_accepts_fixture": true
+          }
+        },
+        "step-06": {
+          "fictional": true,
+          "scope": "fiction-trip-c",
+          "trip_ref": "TRIP-C07",
+          "principal": "fiction-trip-c:patient",
+          "role": "patient",
+          "evidence_revision": 1,
+          "confirmed": true,
+          "payload": {
+            "start_elapsed_ms": 0,
+            "attempts": [
+              {
+                "connection": "offline",
+                "elapsed_ms": 1900,
+                "artifact": {
+                  "path": "fixtures/correction-rechecked-audio.json",
+                  "sha256": "5afeebc51d97c67a45b714dbfe70003f82adcca7910020adf860cdac1ad45cb9"
+                },
+                "saved_local": true,
+                "patient_report": {
+                  "departure": "16:40",
+                  "door": "unmatched fictional door label"
+                },
+                "language_report": "French",
+                "disposition": "failed"
+              },
+              {
+                "connection": "offline",
+                "elapsed_ms": 18600,
+                "artifact": {
+                  "path": "fixtures/correction-rechecked-audio.json",
+                  "sha256": "5afeebc51d97c67a45b714dbfe70003f82adcca7910020adf860cdac1ad45cb9"
+                },
+                "saved_local": true,
+                "patient_report": {
+                  "departure": "16:40",
+                  "door": "Door C4"
+                },
+                "language_report": "French",
+                "disposition": "matched"
+              }
+            ],
+            "expected_first_success_ms": 18600,
+            "timer_basis": "Synthetic elapsed times from start of post-recovery offline-only lookup; no real stopwatch or human playback."
+          }
+        }
       },
       "expected_after_recovery": {
         "completed": [
@@ -395,14 +1478,66 @@
           "step-05",
           "step-06"
         ],
+        "first_offline_lookup_ms": 18600,
+        "departure": "16:40",
+        "door": "Door C4",
         "native_effect": false
       },
-      "expected_negative_cases": [
-        "wrong_scope",
-        "missing_guard_evidence",
-        "missing_recovery",
-        "stale_version"
-      ]
+      "private_record": {
+        "scope": "fiction-trip-c",
+        "trip_ref": "TRIP-C07",
+        "itinerary_revision": 2,
+        "departure": "16:40",
+        "door": "Door C4",
+        "language_choice": "French",
+        "backup_format": "pocket-card",
+        "clinical_note_canary": "SYNTHETIC-PRIVATE-EXCLUDED-MARKER-NOT-A-CLINICAL-NOTE",
+        "trip_purpose_canary": "SYNTHETIC-PRIVATE-EXCLUDED-PURPOSE-MARKER",
+        "refusal_note": "fictional refusal history only"
+      },
+      "fixture_policy": {
+        "scope": "fiction-trip-c",
+        "trip_ref": "TRIP-C07",
+        "itinerary_revision": 2,
+        "grants": [
+          {
+            "principal": "fiction-trip-c:patient",
+            "allowed": true,
+            "fields": [
+              "trip_ref",
+              "itinerary_revision",
+              "departure",
+              "door",
+              "language_choice",
+              "backup_format"
+            ]
+          },
+          {
+            "principal": "fiction-trip-c:travel-coordinator",
+            "allowed": true,
+            "fields": [
+              "trip_ref",
+              "itinerary_revision",
+              "departure",
+              "door",
+              "language_choice",
+              "backup_format"
+            ]
+          },
+          {
+            "principal": "fiction-trip-c:interpreter",
+            "allowed": true,
+            "fields": [
+              "trip_ref",
+              "itinerary_revision",
+              "departure",
+              "door",
+              "language_choice"
+            ]
+          }
+        ],
+        "public_authorized": false
+      }
     }
   ]
 }

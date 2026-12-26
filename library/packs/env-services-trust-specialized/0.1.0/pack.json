@@ -25,14 +25,26 @@
     "pattern:M42",
     "pattern:M39",
     "pattern:M14",
-    "pattern:M58"
+    "pattern:M58",
+    "pattern:M01",
+    "pattern:M32",
+    "pattern:M41",
+    "pattern:M09",
+    "pattern:M53",
+    "pattern:M43",
+    "pattern:M10",
+    "pattern:M07",
+    "pattern:M13",
+    "pattern:M17",
+    "pattern:M23",
+    "pattern:M04"
   ],
   "source_records": [],
   "models": [
     {
       "id": "professional-intake",
       "title": "Professional intake",
-      "summary": "Independent work boundary for professional request. Review a fictional scoped change; private source content stays with its owner. D1 link rejected; old booking revoked.",
+      "summary": "Local intake owner owns request routing. W098 and W100 are alternative role analogies for intake/review duties in one fictional office, not actual bank-broker cooperation or shared client files.",
       "facets": {
         "spheres": [
           "professional",
@@ -82,7 +94,9 @@
         "pattern:M42",
         "pattern:M39",
         "pattern:M14",
-        "pattern:M58"
+        "pattern:M58",
+        "pattern:M01",
+        "pattern:M32"
       ],
       "dossiers": [
         {
@@ -90,7 +104,7 @@
           "title": "Professional request",
           "classification": "fictional",
           "scope": "client-case-a/professional-intake",
-          "question": "What does the revision change in the professional request, who may accept its scoped outcome, and what remains private?",
+          "question": "Fictional service-office A receives case CASE-A, private document d1 referenced, visit v1 Day A. A source correction notice is received. Which local scope, revision and independent authorization evidence permit the documentary candidate review?",
           "source_refs": [],
           "freshness": "not_applicable",
           "review_on": null
@@ -98,73 +112,71 @@
       ],
       "scenarios": [
         {
-          "id": "revision-rehearsal",
-          "title": "Review and revise professional request",
+          "id": "request-intake",
+          "title": "Register a minimal private documentation request",
           "classification": "fictional_simulation",
-          "trigger": "Fictional revision notification: private document d2 supersedes d1; visit moves Day B.",
-          "outcome": "One candidate receipt for professional request revision r2 is accepted within client-case-a/professional-intake after review or remains explicitly held. Revision r1 is historical; no native effect.",
+          "trigger": "Fictional service-office A receives case CASE-A, private document d1 referenced, visit v1 Day A. A source correction notice is received.",
+          "outcome": "INT-r2 records request reference and exact correction notice, restricted to its own owner; no review of legal, financial, insurance or property merits.",
           "steps": [
             {
-              "id": "scope-record",
+              "id": "capture-request",
               "role": "w098",
+              "pattern_ref": "pattern:M01",
+              "needs": [],
+              "action": "Record opaque CASE-A and intended service category, private document reference and contact preference; collect no real identifiers or financial/legal details.",
+              "proof": "INT-request-r1: case reference, minimal fields, scope",
+              "scope": "client-case-a/professional-intake"
+            },
+            {
+              "id": "check-purpose",
+              "role": "w100",
               "pattern_ref": "pattern:M03",
               "needs": [],
-              "action": "Specify the professional request for client-case-a, baseline revision r1, audience and accepting role. Require local owner mandate check.",
-              "proof": "professional-intake/scope-r1: artifact=professional request, owner-role=w098, audience=client-case-a, revision=r1",
+              "action": "Independently review intended recipient and authorized purpose under fictional local policy; no role-based access.",
+              "proof": "INT-scope: organization, purpose, recipient, no credential data",
               "scope": "client-case-a/professional-intake"
             },
             {
-              "id": "review-source",
-              "role": "w100",
-              "pattern_ref": "pattern:M38",
-              "needs": [
-                "scope-record"
-              ],
-              "action": "Compare candidate revision r2 (private document d2 supersedes d1; visit moves Day B) with the r1 scope and source identity; preserve unresolved uncertainties.",
-              "proof": "professional-intake/source-check-r2: scope match or hold; source version r2; reviewer=w100",
-              "scope": "client-case-a/professional-intake"
-            },
-            {
-              "id": "record-impact",
+              "id": "record-correction",
               "role": "w098",
               "pattern_ref": "pattern:M22",
               "needs": [
-                "scope-record"
+                "capture-request"
               ],
-              "action": "Record what changes in professional request and which other records it affects. Restrict all client records and drafts to the local record owner.",
-              "proof": "professional-intake/impact-r2: change, dependency impact, r1 history, restricted fields excluded from transfer",
+              "action": "Register owner correction notice d2 supersedes d1 and proposed visit move Day B; do not open private document or confirm booking.",
+              "proof": "INT-notice-r2: exact source revision notice, pending review",
               "scope": "client-case-a/professional-intake"
             },
             {
-              "id": "review-decision",
+              "id": "review-intake",
               "role": "w100",
-              "pattern_ref": "pattern:M33",
+              "pattern_ref": "pattern:M32",
               "needs": [
-                "review-source",
-                "record-impact"
+                "check-purpose",
+                "record-correction"
               ],
-              "action": "Review the combined professional request evidence. If uncertainty persists, record the hold: d1 link rejected; old booking revoked. Do not silently authorize.",
-              "proof": "professional-intake/review-r2: candidate accepted for scoped planning or held; reviewer role and reason",
+              "action": "Review completeness and separate fixture permission; deny unsupported scope with no private metadata.",
+              "proof": "INT-review-r2: candidate routing or unavailable",
               "scope": "client-case-a/professional-intake"
             },
             {
-              "id": "accept-receipt",
+              "id": "acknowledge-routing",
               "role": "w098",
               "pattern_ref": "pattern:M26",
               "needs": [
-                "review-decision"
+                "review-intake"
               ],
-              "action": "If locally accepted, acknowledge exact professional request revision r2. Proposed handoff excludes all client records and drafts. Otherwise leave pending until correction and explicit acceptance.",
-              "proof": "professional-intake/receipt-r2: simulation scope, revision, review and status; not native approval",
+              "action": "Acknowledge minimal candidate request routed to local evidence reviewer only with exact recipient acceptance; no service admission or advice.",
+              "proof": "INT-r2: candidate receipt; no actual case creation",
               "scope": "client-case-a/professional-intake"
             }
           ],
           "interruption": {
-            "before": "review-decision",
+            "before": "review-intake",
             "owner": "w100",
-            "condition": "d1 link rejected; old booking revoked",
-            "recovery": "Hold professional request in the affected scope; request the owner check, correct with a successor version if needed, and require new review and acceptance. Other scopes remain unchanged.",
-            "proof": "professional-intake/exception: scope, prior/revised version, discrepancy, correction evidence and review status"
+            "condition": "No scope/recipient policy match, or required correction reference missing.",
+            "recovery": "Hold intake; suppress denied metadata; obtain separate owner decision and exact successor reference, repeat review.",
+            "proof": "professional-intake/hold: affected scope and revision, reason, corrected successor and independent review"
           }
         }
       ]
@@ -172,7 +184,7 @@
     {
       "id": "evidence-and-review",
       "title": "Evidence and review",
-      "summary": "Independent work boundary for document revision and review. Review a fictional scoped change; private source content stays with its owner. D1 link rejected; old booking revoked.",
+      "summary": "Local document owner retains private originals and drafts; W039 and W099 are analogies for document isolation, source verification and independent completeness review, never shared lawyer/insurer mandates.",
       "facets": {
         "spheres": [
           "professional",
@@ -222,7 +234,11 @@
         "pattern:M42",
         "pattern:M39",
         "pattern:M14",
-        "pattern:M58"
+        "pattern:M58",
+        "pattern:M41",
+        "pattern:M09",
+        "pattern:M32",
+        "pattern:M53"
       ],
       "dossiers": [
         {
@@ -230,7 +246,7 @@
           "title": "Document revision and review",
           "classification": "fictional",
           "scope": "client-case-a/evidence-and-review",
-          "question": "What does the revision change in the document revision and review, who may accept its scoped outcome, and what remains private?",
+          "question": "Fictional d1 is superseded by d2 with explicit owner withdrawal of old reader link. The content remains private. Which local scope, revision and independent authorization evidence permit the documentary candidate review?",
           "source_refs": [],
           "freshness": "not_applicable",
           "review_on": null
@@ -238,73 +254,71 @@
       ],
       "scenarios": [
         {
-          "id": "revision-rehearsal",
-          "title": "Review and revise document revision and review",
+          "id": "review-supersession",
+          "title": "Review private document supersession and provenance",
           "classification": "fictional_simulation",
-          "trigger": "Fictional revision notification: private document d2 supersedes d1; visit moves Day B.",
-          "outcome": "One candidate receipt for document revision and review revision r2 is accepted within client-case-a/evidence-and-review after review or remains explicitly held. Revision r1 is historical; no native effect.",
+          "trigger": "Fictional d1 is superseded by d2 with explicit owner withdrawal of old reader link. The content remains private.",
+          "outcome": "EVD-r2 records exact d2 version and candidate documentary completeness. Old d1 is unavailable to readers even if replacement is not yet accepted. No truth, claim, coverage or legal determination.",
           "steps": [
             {
-              "id": "scope-record",
+              "id": "isolate-old-link",
               "role": "w039",
-              "pattern_ref": "pattern:M03",
+              "pattern_ref": "pattern:M41",
               "needs": [],
-              "action": "Specify the document revision and review for client-case-a, baseline revision r1, audience and accepting role. Require local owner mandate check.",
-              "proof": "evidence-and-review/scope-r1: artifact=document revision and review, owner-role=w039, audience=client-case-a, revision=r1",
+              "action": "Flag superseded d1 reader reference as withdrawn in the fictional review record. Retain owner-local history only under separate policy.",
+              "proof": "EVD-withdrawal: d1, exact old reference, no reader visibility",
               "scope": "client-case-a/evidence-and-review"
             },
             {
-              "id": "review-source",
+              "id": "verify-new-version",
               "role": "w099",
               "pattern_ref": "pattern:M38",
-              "needs": [
-                "scope-record"
-              ],
-              "action": "Compare candidate revision r2 (private document d2 supersedes d1; visit moves Day B) with the r1 scope and source identity; preserve unresolved uncertainties.",
-              "proof": "evidence-and-review/source-check-r2: scope match or hold; source version r2; reviewer=w099",
+              "needs": [],
+              "action": "Check d2 source identity, revision/digest and its parent d1 against explicitly authorized fixture evidence; no content or facts from role labels.",
+              "proof": "EVD-source-r2: d2, parent d1, provenance review",
               "scope": "client-case-a/evidence-and-review"
             },
             {
-              "id": "record-impact",
+              "id": "review-completeness",
               "role": "w039",
-              "pattern_ref": "pattern:M22",
+              "pattern_ref": "pattern:M09",
               "needs": [
-                "scope-record"
+                "isolate-old-link",
+                "verify-new-version"
               ],
-              "action": "Record what changes in document revision and review and which other records it affects. Restrict all client records and drafts to the local record owner.",
-              "proof": "evidence-and-review/impact-r2: change, dependency impact, r1 history, restricted fields excluded from transfer",
+              "action": "Check documentary scope, required reference fields and unresolved source availability without interpreting regulated content.",
+              "proof": "EVD-check-r2: complete or hold; no verdict",
               "scope": "client-case-a/evidence-and-review"
             },
             {
-              "id": "review-decision",
+              "id": "review-replacement",
               "role": "w099",
-              "pattern_ref": "pattern:M33",
+              "pattern_ref": "pattern:M32",
               "needs": [
-                "review-source",
-                "record-impact"
+                "review-completeness"
               ],
-              "action": "Review the combined document revision and review evidence. If uncertainty persists, record the hold: d1 link rejected; old booking revoked. Do not silently authorize.",
-              "proof": "evidence-and-review/review-r2: candidate accepted for scoped planning or held; reviewer role and reason",
+              "action": "Review distinct custody receipt and exact replacement version; integrity does not approve legal evidence or insurance eligibility.",
+              "proof": "EVD-review-r2: candidate document review only",
               "scope": "client-case-a/evidence-and-review"
             },
             {
-              "id": "accept-receipt",
+              "id": "acknowledge-current",
               "role": "w039",
-              "pattern_ref": "pattern:M26",
+              "pattern_ref": "pattern:M53",
               "needs": [
-                "review-decision"
+                "review-replacement"
               ],
-              "action": "If locally accepted, acknowledge exact document revision and review revision r2. Proposed handoff excludes all client records and drafts. Otherwise leave pending until correction and explicit acceptance.",
-              "proof": "evidence-and-review/receipt-r2: simulation scope, revision, review and status; not native approval",
+              "action": "Acknowledge receipt of d2 reference only for the intended local review purpose; no publication or other professional access.",
+              "proof": "EVD-r2: accepted candidate or held; d1 remains revoked",
               "scope": "client-case-a/evidence-and-review"
             }
           ],
           "interruption": {
-            "before": "review-decision",
+            "before": "review-replacement",
             "owner": "w099",
-            "condition": "d1 link rejected; old booking revoked",
-            "recovery": "Hold document revision and review in the affected scope; request the owner check, correct with a successor version if needed, and require new review and acceptance. Other scopes remain unchanged.",
-            "proof": "evidence-and-review/exception: scope, prior/revised version, discrepancy, correction evidence and review status"
+            "condition": "d2 not available, source digest differs, or independent review/permission absent.",
+            "recovery": "Keep d1 withdrawn; hold d2 visibility until new owner-reviewed successor; do not silently restore, forward or infer document contents.",
+            "proof": "evidence-and-review/hold: affected scope and revision, reason, corrected successor and independent review"
           }
         }
       ]
@@ -312,7 +326,7 @@
     {
       "id": "client-coordination",
       "title": "Client coordination",
-      "summary": "Independent work boundary for rescheduled visit. Review a fictional scoped change; private source content stays with its owner. D1 link rejected; old booking revoked.",
+      "summary": "Scheduling owner owns appointment proposal and withdrawal. W100 models visit coordination; W098 models receipt checks. No actual bank or broker access to another provider; no property address, transaction, advice or client information.",
       "facets": {
         "spheres": [
           "professional",
@@ -323,6 +337,148 @@
         ],
         "domains": [
           "client-coordination",
+          "services-trust-specialized"
+        ],
+        "capabilities": [
+          "coordinate",
+          "verify",
+          "correct",
+          "follow"
+        ]
+      },
+      "roles": [
+        {
+          "id": "w100",
+          "title": "Real estate broker",
+          "workflow_refs": [
+            "workflow:W100"
+          ]
+        },
+        {
+          "id": "w098",
+          "title": "Bank customer adviser",
+          "workflow_refs": [
+            "workflow:W098"
+          ]
+        }
+      ],
+      "source_refs": [
+        "world:konvergence-koali/desjardins",
+        "world:levis/levis-affaires-juridiques-greffe",
+        "world:levis/levis-approvisionnement-immobilier",
+        "pattern:M03",
+        "pattern:M22",
+        "pattern:M38",
+        "pattern:M33",
+        "pattern:M26",
+        "pattern:M42",
+        "pattern:M39",
+        "pattern:M14",
+        "pattern:M58",
+        "workflow:W100",
+        "workflow:W098",
+        "pattern:M43",
+        "pattern:M10",
+        "pattern:M07",
+        "pattern:M13"
+      ],
+      "dossiers": [
+        {
+          "id": "work-record",
+          "title": "Rescheduled visit",
+          "classification": "fictional",
+          "scope": "client-case-a/client-coordination",
+          "question": "Fictional visit v1 Day A withdrawn; a new proposal v2 Day B awaits separate recipient acknowledgment. Document correction is a separate review. Which local scope, revision and independent authorization evidence permit the documentary candidate review?",
+          "source_refs": [],
+          "freshness": "not_applicable",
+          "review_on": null
+        }
+      ],
+      "scenarios": [
+        {
+          "id": "reschedule-visit",
+          "title": "Reschedule a private visit and obtain exact acknowledgment",
+          "classification": "fictional_simulation",
+          "trigger": "Fictional visit v1 Day A withdrawn; a new proposal v2 Day B awaits separate recipient acknowledgment. Document correction is a separate review.",
+          "outcome": "VIS-r2 is a minimal authorized confirmation of Day B only after exact revision accepted; v1 is unavailable. Without acknowledgment Day B remains a proposal, not a confirmed booking.",
+          "steps": [
+            {
+              "id": "withdraw-old-slot",
+              "role": "w100",
+              "pattern_ref": "pattern:M43",
+              "needs": [],
+              "action": "Record v1 Day A withdrawal, retain private scheduler history. Do not expose old visit to readers.",
+              "proof": "VIS-withdrawal: v1 old reader reference revoked",
+              "scope": "client-case-a/client-coordination"
+            },
+            {
+              "id": "propose-new-slot",
+              "role": "w100",
+              "pattern_ref": "pattern:M10",
+              "needs": [
+                "withdraw-old-slot"
+              ],
+              "action": "Prepare fictional Day B proposal v2, exact appointment reference. No calendar write, notification or confirmation.",
+              "proof": "VIS-proposal-r2: v2 Day B, awaiting acceptance",
+              "scope": "client-case-a/client-coordination"
+            },
+            {
+              "id": "check-recipient",
+              "role": "w098",
+              "pattern_ref": "pattern:M07",
+              "needs": [],
+              "action": "Check separate recipient-specific fixture authorization and availability for notice; no implicit document read.",
+              "proof": "VIS-recipient: intended fictional client; policy decision independent of document",
+              "scope": "client-case-a/client-coordination"
+            },
+            {
+              "id": "check-preconditions",
+              "role": "w098",
+              "pattern_ref": "pattern:M13",
+              "needs": [
+                "propose-new-slot",
+                "check-recipient"
+              ],
+              "action": "Check only minimal documentary checkpoint if required for visit; use reviewed EVD-r2 reference, never actual document or decision.",
+              "proof": "VIS-check-r2: correct reference or hold, no merits",
+              "scope": "client-case-a/client-coordination"
+            },
+            {
+              "id": "acknowledge-slot",
+              "role": "w100",
+              "pattern_ref": "pattern:M26",
+              "needs": [
+                "check-preconditions"
+              ],
+              "action": "Record explicit exact-v2 fictional recipient confirmation; if missing or refused keep proposed/held. No actual schedule or delivery.",
+              "proof": "VIS-r2: authenticated-for-fixture acknowledgment only",
+              "scope": "client-case-a/client-coordination"
+            }
+          ],
+          "interruption": {
+            "before": "acknowledge-slot",
+            "owner": "w100",
+            "condition": "Recipient declines or acknowledges v1, appointment version changes, or notice policy revoked.",
+            "recovery": "Do not confirm Day B; keep v1 withdrawn, request reviewed successor v3 and exact acknowledgment; unaffected document review remains private and unchanged.",
+            "proof": "client-coordination/hold: affected scope and revision, reason, corrected successor and independent review"
+          }
+        }
+      ]
+    },
+    {
+      "id": "record-continuity",
+      "title": "Record continuity",
+      "summary": "Local continuity custodian owns its version index/log, not other institutions. W053 and W054 inspire reconciliation and second review of opaque revision receipts; real bookkeeping/accounting documents remain separate.",
+      "facets": {
+        "spheres": [
+          "professional",
+          "institutional"
+        ],
+        "scales": [
+          "organization"
+        ],
+        "domains": [
+          "record-continuity",
           "services-trust-specialized"
         ],
         "capabilities": [
@@ -352,157 +508,20 @@
         "world:konvergence-koali/desjardins",
         "world:levis/levis-affaires-juridiques-greffe",
         "world:levis/levis-approvisionnement-immobilier",
+        "pattern:M03",
+        "pattern:M22",
+        "pattern:M38",
+        "pattern:M33",
+        "pattern:M26",
+        "pattern:M42",
+        "pattern:M39",
+        "pattern:M14",
+        "pattern:M58",
         "workflow:W053",
         "workflow:W054",
-        "pattern:M03",
-        "pattern:M22",
-        "pattern:M38",
-        "pattern:M33",
-        "pattern:M26",
-        "pattern:M42",
-        "pattern:M39",
-        "pattern:M14",
-        "pattern:M58"
-      ],
-      "dossiers": [
-        {
-          "id": "work-record",
-          "title": "Rescheduled visit",
-          "classification": "fictional",
-          "scope": "client-case-a/client-coordination",
-          "question": "What does the revision change in the rescheduled visit, who may accept its scoped outcome, and what remains private?",
-          "source_refs": [],
-          "freshness": "not_applicable",
-          "review_on": null
-        }
-      ],
-      "scenarios": [
-        {
-          "id": "revision-rehearsal",
-          "title": "Review and revise rescheduled visit",
-          "classification": "fictional_simulation",
-          "trigger": "Fictional revision notification: private document d2 supersedes d1; visit moves Day B.",
-          "outcome": "One candidate receipt for rescheduled visit revision r2 is accepted within client-case-a/client-coordination after review or remains explicitly held. Revision r1 is historical; no native effect.",
-          "steps": [
-            {
-              "id": "scope-record",
-              "role": "w053",
-              "pattern_ref": "pattern:M03",
-              "needs": [],
-              "action": "Specify the rescheduled visit for client-case-a, baseline revision r1, audience and accepting role. Require local owner mandate check.",
-              "proof": "client-coordination/scope-r1: artifact=rescheduled visit, owner-role=w053, audience=client-case-a, revision=r1",
-              "scope": "client-case-a/client-coordination"
-            },
-            {
-              "id": "review-source",
-              "role": "w054",
-              "pattern_ref": "pattern:M38",
-              "needs": [
-                "scope-record"
-              ],
-              "action": "Compare candidate revision r2 (private document d2 supersedes d1; visit moves Day B) with the r1 scope and source identity; preserve unresolved uncertainties.",
-              "proof": "client-coordination/source-check-r2: scope match or hold; source version r2; reviewer=w054",
-              "scope": "client-case-a/client-coordination"
-            },
-            {
-              "id": "record-impact",
-              "role": "w053",
-              "pattern_ref": "pattern:M22",
-              "needs": [
-                "scope-record"
-              ],
-              "action": "Record what changes in rescheduled visit and which other records it affects. Restrict all client records and drafts to the local record owner.",
-              "proof": "client-coordination/impact-r2: change, dependency impact, r1 history, restricted fields excluded from transfer",
-              "scope": "client-case-a/client-coordination"
-            },
-            {
-              "id": "review-decision",
-              "role": "w054",
-              "pattern_ref": "pattern:M33",
-              "needs": [
-                "review-source",
-                "record-impact"
-              ],
-              "action": "Review the combined rescheduled visit evidence. If uncertainty persists, record the hold: d1 link rejected; old booking revoked. Do not silently authorize.",
-              "proof": "client-coordination/review-r2: candidate accepted for scoped planning or held; reviewer role and reason",
-              "scope": "client-case-a/client-coordination"
-            },
-            {
-              "id": "accept-receipt",
-              "role": "w053",
-              "pattern_ref": "pattern:M26",
-              "needs": [
-                "review-decision"
-              ],
-              "action": "If locally accepted, acknowledge exact rescheduled visit revision r2. Proposed handoff excludes all client records and drafts. Otherwise leave pending until correction and explicit acceptance.",
-              "proof": "client-coordination/receipt-r2: simulation scope, revision, review and status; not native approval",
-              "scope": "client-case-a/client-coordination"
-            }
-          ],
-          "interruption": {
-            "before": "review-decision",
-            "owner": "w054",
-            "condition": "d1 link rejected; old booking revoked",
-            "recovery": "Hold rescheduled visit in the affected scope; request the owner check, correct with a successor version if needed, and require new review and acceptance. Other scopes remain unchanged.",
-            "proof": "client-coordination/exception: scope, prior/revised version, discrepancy, correction evidence and review status"
-          }
-        }
-      ]
-    },
-    {
-      "id": "record-continuity",
-      "title": "Record continuity",
-      "summary": "Independent work boundary for record continuity. Review a fictional scoped change; private source content stays with its owner. D1 link rejected; old booking revoked.",
-      "facets": {
-        "spheres": [
-          "professional",
-          "institutional"
-        ],
-        "scales": [
-          "organization"
-        ],
-        "domains": [
-          "record-continuity",
-          "services-trust-specialized"
-        ],
-        "capabilities": [
-          "coordinate",
-          "verify",
-          "correct",
-          "follow"
-        ]
-      },
-      "roles": [
-        {
-          "id": "w040",
-          "title": "Judge",
-          "workflow_refs": [
-            "workflow:W040"
-          ]
-        },
-        {
-          "id": "w098",
-          "title": "Bank customer adviser",
-          "workflow_refs": [
-            "workflow:W098"
-          ]
-        }
-      ],
-      "source_refs": [
-        "world:konvergence-koali/desjardins",
-        "world:levis/levis-affaires-juridiques-greffe",
-        "world:levis/levis-approvisionnement-immobilier",
-        "workflow:W040",
-        "workflow:W098",
-        "pattern:M03",
-        "pattern:M22",
-        "pattern:M38",
-        "pattern:M33",
-        "pattern:M26",
-        "pattern:M42",
-        "pattern:M39",
-        "pattern:M14",
-        "pattern:M58"
+        "pattern:M17",
+        "pattern:M23",
+        "pattern:M41"
       ],
       "dossiers": [
         {
@@ -510,7 +529,7 @@
           "title": "Record continuity",
           "classification": "fictional",
           "scope": "client-case-a/record-continuity",
-          "question": "What does the revision change in the record continuity, who may accept its scoped outcome, and what remains private?",
+          "question": "Fictional owner has INT-r2, EVD-r2 and VIS-r2 evidence references; record continuity checkpoint must distinguish current, held and revoked. Which local scope, revision and independent authorization evidence permit the documentary candidate review?",
           "source_refs": [],
           "freshness": "not_applicable",
           "review_on": null
@@ -520,7 +539,7 @@
           "title": "Record continuity: correction and exception record",
           "classification": "fictional",
           "scope": "client-case-a/record-continuity",
-          "question": "What evidence permits recovery from this hold: d1 link rejected; old booking revoked? Which prior version stays historical?",
+          "question": "Which exact link and version were withdrawn, which recipient-specific document/visit confirmation remains valid, and how is history held without leaking metadata?",
           "source_refs": [],
           "freshness": "not_applicable",
           "review_on": null
@@ -528,73 +547,212 @@
       ],
       "scenarios": [
         {
-          "id": "revision-rehearsal",
-          "title": "Review and revise record continuity",
+          "id": "record-continuity-rehearsal",
+          "title": "Reconcile scoped revision history without exposing prior records",
           "classification": "fictional_simulation",
-          "trigger": "Fictional revision notification: private document d2 supersedes d1; visit moves Day B.",
-          "outcome": "One candidate receipt for record continuity revision r2 is accepted within client-case-a/record-continuity after review or remains explicitly held. Revision r1 is historical; no native effect.",
+          "trigger": "Fictional owner has INT-r2, EVD-r2 and VIS-r2 evidence references; record continuity checkpoint must distinguish current, held and revoked.",
+          "outcome": "REC-r2 records links to current reviewed document and visit references only, or explicit holds; d1 and v1 withheld from reader projection, historical audit only under independent policy. No financial or legal decision.",
           "steps": [
             {
-              "id": "scope-record",
-              "role": "w040",
-              "pattern_ref": "pattern:M03",
+              "id": "record-baseline",
+              "role": "w053",
+              "pattern_ref": "pattern:M17",
               "needs": [],
-              "action": "Specify the record continuity for client-case-a, baseline revision r1, audience and accepting role. Require local owner mandate check.",
-              "proof": "record-continuity/scope-r1: artifact=record continuity, owner-role=w040, audience=client-case-a, revision=r1",
+              "action": "Record owner-local opaque old d1/v1 and current candidate d2/v2 references, lifecycle flags and exact predecessor versions. No client facts in report.",
+              "proof": "REC-history: private historical references and revision status",
               "scope": "client-case-a/record-continuity"
             },
             {
-              "id": "review-source",
-              "role": "w098",
+              "id": "verify-lineage",
+              "role": "w054",
               "pattern_ref": "pattern:M38",
-              "needs": [
-                "scope-record"
-              ],
-              "action": "Compare candidate revision r2 (private document d2 supersedes d1; visit moves Day B) with the r1 scope and source identity; preserve unresolved uncertainties.",
-              "proof": "record-continuity/source-check-r2: scope match or hold; source version r2; reviewer=w098",
+              "needs": [],
+              "action": "Independently check exact owner, scope and lineage evidence; no access by matching display label or locale.",
+              "proof": "REC-lineage-r2: exact current refs or unavailable",
               "scope": "client-case-a/record-continuity"
             },
             {
-              "id": "record-impact",
-              "role": "w040",
-              "pattern_ref": "pattern:M22",
+              "id": "reconcile-status",
+              "role": "w053",
+              "pattern_ref": "pattern:M23",
               "needs": [
-                "scope-record"
+                "record-baseline",
+                "verify-lineage"
               ],
-              "action": "Record what changes in record continuity and which other records it affects. Restrict all client records and drafts to the local record owner.",
-              "proof": "record-continuity/impact-r2: change, dependency impact, r1 history, restricted fields excluded from transfer",
+              "action": "Separate document review from booking acknowledgment; either may be held separately, old links never restored.",
+              "proof": "REC-status-r2: separate reviewed/held statuses",
               "scope": "client-case-a/record-continuity"
             },
             {
-              "id": "review-decision",
-              "role": "w098",
+              "id": "review-projection",
+              "role": "w054",
               "pattern_ref": "pattern:M33",
               "needs": [
-                "review-source",
-                "record-impact"
+                "reconcile-status"
               ],
-              "action": "Review the combined record continuity evidence. If uncertainty persists, record the hold: d1 link rejected; old booking revoked. Do not silently authorize.",
-              "proof": "record-continuity/review-r2: candidate accepted for scoped planning or held; reviewer role and reason",
+              "action": "Review minimal allowed confirmation: no private dossier title, content, amount, address or existence hint for denied items.",
+              "proof": "REC-review-r2: recipient-specific permitted fields only",
               "scope": "client-case-a/record-continuity"
             },
             {
-              "id": "accept-receipt",
-              "role": "w040",
-              "pattern_ref": "pattern:M26",
+              "id": "close-review",
+              "role": "w053",
+              "pattern_ref": "pattern:M41",
               "needs": [
-                "review-decision"
+                "review-projection"
               ],
-              "action": "If locally accepted, acknowledge exact record continuity revision r2. Proposed handoff excludes all client records and drafts. Otherwise leave pending until correction and explicit acceptance.",
-              "proof": "record-continuity/receipt-r2: simulation scope, revision, review and status; not native approval",
+              "action": "Isolate withdrawn references; repeat review for successor correction and acknowledge only current allowed confirmation. No audit erasure.",
+              "proof": "REC-r2: withdrawn d1/v1 and current d2/v2, no publication",
               "scope": "client-case-a/record-continuity"
             }
           ],
           "interruption": {
-            "before": "review-decision",
-            "owner": "w098",
-            "condition": "d1 link rejected; old booking revoked",
-            "recovery": "Hold record continuity in the affected scope; request the owner check, correct with a successor version if needed, and require new review and acceptance. Other scopes remain unchanged.",
-            "proof": "record-continuity/exception: scope, prior/revised version, discrepancy, correction evidence and review status"
+            "before": "review-projection",
+            "owner": "w054",
+            "condition": "Stale link, contradictory grant, wrong owner scope or correction invalidates receipt.",
+            "recovery": "Suppress affected output and retain unrelated local evidence. Require separately reviewed successor, revoke old projections, recheck authorization without sharing history.",
+            "proof": "record-continuity/hold: affected scope and revision, reason, corrected successor and independent review"
+          }
+        }
+      ]
+    },
+    {
+      "id": "judicial-record-review",
+      "title": "Independent judicial record review",
+      "summary": "Court-local institution owns its own documents and review authority. W039 and W040 are source analogies in a confined independent rehearsal; never actors in commercial services or joint client file.",
+      "facets": {
+        "spheres": [
+          "professional",
+          "institutional"
+        ],
+        "scales": [
+          "organization"
+        ],
+        "domains": [
+          "document-review",
+          "justice"
+        ],
+        "capabilities": [
+          "verify",
+          "correct",
+          "coordinate"
+        ]
+      },
+      "roles": [
+        {
+          "id": "w039",
+          "title": "Lawyer",
+          "workflow_refs": [
+            "workflow:W039"
+          ]
+        },
+        {
+          "id": "w040",
+          "title": "Judge",
+          "workflow_refs": [
+            "workflow:W040"
+          ]
+        }
+      ],
+      "source_refs": [
+        "world:konvergence-koali/desjardins",
+        "world:levis/levis-affaires-juridiques-greffe",
+        "world:levis/levis-approvisionnement-immobilier",
+        "pattern:M03",
+        "pattern:M22",
+        "pattern:M38",
+        "pattern:M33",
+        "pattern:M26",
+        "pattern:M42",
+        "pattern:M39",
+        "pattern:M14",
+        "pattern:M58",
+        "workflow:W039",
+        "workflow:W040",
+        "pattern:M09",
+        "pattern:M04",
+        "pattern:M32",
+        "pattern:M53"
+      ],
+      "dossiers": [
+        {
+          "id": "independent-record",
+          "title": "Independent fictional judicial document version review",
+          "classification": "fictional",
+          "scope": "fictional-court-c/judicial-record-review",
+          "question": "Separate fictional court C has its own opaque record JC-1 and successor JC-2; no shared case or data with service-office A/B. Which local scope, revision and independent authorization evidence permit the documentary candidate review?",
+          "source_refs": [],
+          "freshness": "not_applicable",
+          "review_on": null
+        }
+      ],
+      "scenarios": [
+        {
+          "id": "independent-document-review",
+          "title": "Review an independent fictional judicial record revision",
+          "classification": "fictional_simulation",
+          "trigger": "Separate fictional court C has its own opaque record JC-1 and successor JC-2; no shared case or data with service-office A/B.",
+          "outcome": "Independent candidate review records JC-2 documentary completeness or holds it, with JC-1 historical owner-local only. No case adjudication, procedural guidance, publication or real judicial mandate.",
+          "steps": [
+            {
+              "id": "submit-reference",
+              "role": "w039",
+              "pattern_ref": "pattern:M09",
+              "needs": [],
+              "action": "Prepare opaque fictional court-local reference JC-2 and predecessor JC-1 only; do not provide argument, evidence content or real case data.",
+              "proof": "JC-intake: scope C, exact revision",
+              "scope": "fictional-court-c/judicial-record-review"
+            },
+            {
+              "id": "check-scope",
+              "role": "w040",
+              "pattern_ref": "pattern:M04",
+              "needs": [],
+              "action": "Verify independent fictional court scope and role review purpose; reject commercial case references.",
+              "proof": "JC-scope: independent court C; no other membership",
+              "scope": "fictional-court-c/judicial-record-review"
+            },
+            {
+              "id": "verify-correction",
+              "role": "w039",
+              "pattern_ref": "pattern:M38",
+              "needs": [
+                "submit-reference",
+                "check-scope"
+              ],
+              "action": "Verify successor identity and predecessor status under fixture access.",
+              "proof": "JC-source-r2: lineage, no factual claim",
+              "scope": "fictional-court-c/judicial-record-review"
+            },
+            {
+              "id": "review-document",
+              "role": "w040",
+              "pattern_ref": "pattern:M32",
+              "needs": [
+                "verify-correction"
+              ],
+              "action": "Review documentary evidence checklist only and hold if scope or revision mismatch; no adjudication authority inferred.",
+              "proof": "JC-review-r2: completeness status, not ruling",
+              "scope": "fictional-court-c/judicial-record-review"
+            },
+            {
+              "id": "acknowledge-review",
+              "role": "w039",
+              "pattern_ref": "pattern:M53",
+              "needs": [
+                "review-document"
+              ],
+              "action": "Receive local candidate review receipt; do not transmit to commercial contexts.",
+              "proof": "JC-r2: independent content-free receipt only",
+              "scope": "fictional-court-c/judicial-record-review"
+            }
+          ],
+          "interruption": {
+            "before": "review-document",
+            "owner": "w040",
+            "condition": "Other institution reference, denied actor, missing successor or superseded version.",
+            "recovery": "No visibility or decision; keep local history separate and request independently authorized corrected reference. No commercial handoff.",
+            "proof": "judicial-record-review/hold: affected scope and revision, reason, corrected successor and independent review"
           }
         }
       ]
@@ -604,7 +762,7 @@
     {
       "id": "lean-starter",
       "title": "Lean starter — entry and review",
-      "summary": "Fictional local work composition; roles, owners and scope remain distinct; no access granted.",
+      "summary": "Independent provider intake and documentary review only; no appointment or judicial functionality selected.",
       "worlds": [
         {
           "key": "professional-intake",
@@ -633,7 +791,7 @@
     {
       "id": "full-environment",
       "title": "Full multi-role environment",
-      "summary": "Fictional local work composition; roles, owners and scope remain distinct; no access granted.",
+      "summary": "Full local professional-service documentary and visit continuity; no judicial or other institutional membership.",
       "worlds": [
         {
           "key": "professional-intake",
@@ -658,21 +816,51 @@
           "from": "evidence-and-review",
           "to": "professional-intake",
           "type": "references",
-          "purpose": "Evidence and review refers to a proposed version-pinned Professional intake output after separate owner review; not a read grant."
+          "purpose": "Only exact reviewed request/correction reference, not private client record."
         },
         {
           "from": "client-coordination",
           "to": "evidence-and-review",
           "type": "references",
-          "purpose": "Client coordination refers to a proposed version-pinned Evidence and review output after separate owner review; not a read grant."
+          "purpose": "Minimal prerequisite status, not document content or legal/financial merit."
         },
         {
           "from": "record-continuity",
           "to": "client-coordination",
           "type": "references",
-          "purpose": "Record continuity refers to a proposed version-pinned Client coordination output after separate owner review; not a read grant."
+          "purpose": "Exact authorized visit acknowledgment and withdrawal status."
+        },
+        {
+          "from": "record-continuity",
+          "to": "evidence-and-review",
+          "type": "references",
+          "purpose": "Separate document version and custody status, not access grant."
+        },
+        {
+          "from": "client-coordination",
+          "to": "professional-intake",
+          "type": "coordinates",
+          "purpose": "Coordinate recipient-specific visit proposal and intake scope, no actual schedule."
         }
       ],
+      "parameters": [
+        "organization",
+        "territory",
+        "language"
+      ]
+    },
+    {
+      "id": "independent-judicial-review",
+      "title": "Independent judicial-document review variant",
+      "summary": "Separate fictional judicial institution, no edge or access to commercial scopes.",
+      "worlds": [
+        {
+          "key": "judicial-record-review",
+          "model": "judicial-record-review"
+        }
+      ],
+      "default_world": "judicial-record-review",
+      "relations": [],
       "parameters": [
         "organization",
         "territory",

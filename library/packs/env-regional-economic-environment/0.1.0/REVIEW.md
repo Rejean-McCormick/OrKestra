@@ -1,13 +1,13 @@
-# E015 — Candidate review
+# E015 — Revised review candidate
 
-- Pack SHA-256: e16cc80591da10743865e402fe1da9c49f896eab65f208cf2efee8a1d1588bc2
-- Binding SHA-256: ebdec98ce845e705aad076e446a0fab591d83e4941ed9f88b3dddb515995b902
-- Model/scenario count: 4; dossier count: 5; recipes: 2; capability bindings: 13.
-- Source evidence: verified both frozen index pins, referenced workflow/World/pattern archive member hashes and listed catalogue owner archive/member hashes against the supplied SmartDump.
-- Scope/privacy: fictional items only; each model scoped record and multi-role decision DAG; no role-to-grant inference. Proposed cross-context receipts contain no private payload.
-- Rights/freshness: no reuse license or public validity inferred; no current-source verification. Native owner contracts and permissions unresolved, including role/frame mapping.
-- Executed checks: baseline schema and semantic pack check, exact binding pin validation, baseline composition preview, baseline two-scope assembly, required and optional unresolved paths, repeated assembly with reversed context ordering identical, no native effect/approval. Hashes and checks in validation.json.
-- Test environment: isolated E001–E040 stage with frozen planner/schemas/indexes. The original supplied baseline was also tested in an independent clean extraction: 42/42 Python unittest checks and 5/5 Node launchpad checks passed, without any contributed packs. Global combined tests are maintainer integration responsibility.
-- Limitations: rehearsal specifies design-time fixture cases, not executed role decisions, receipts, source refresh, withdrawals or actual authorization. Native owner behavior not tested. Actual mandates, source research, role/pattern applicability and frame reuse require human domain/owner review.
-- Gate: candidate local implementation and validation; not owner qualification or operational deployment.
-
+- Checkpoint pack SHA-256: e16cc80591da10743865e402fe1da9c49f896eab65f208cf2efee8a1d1588bc2
+- Revised pack SHA-256: fff1ca676595480fd7c0d50c9d9858823fe65b88fa31b964cf35109723205792
+- Checkpoint bindings SHA-256: ebdec98ce845e705aad076e446a0fab591d83e4941ed9f88b3dddb515995b902
+- Revised bindings SHA-256: c3e9fb7f08797e319de29465f4ee2a3b8a86b6f0f310909e4b91468d54e78705
+- Four models, four distinct scenario DAGs, 21 steps, eight dossiers (five fictional and three official public-source candidates), two recipes, 15 capability bindings. Changed bytes require maintainer review; this is not an admitted immutable version.
+- Audit: generic checkpoint scenario text replaced by domain-specific decision/evidence pathways, local recipient review, two independent sampled populations and explicit version correction. Workforce records are not civic-context owner state; learner acknowledgment is not provider approval. Environmental custody required for full recipe and remains blocked. Added optional Katalyse research proposal and reference-only Manager context mapping. No owner contract adopted.
+- Both frozen indices exactly match prompt SHA-256. Expanded 55-repository snapshot matches catalogue SHA-256 d3ed7545efe9d3caf6f46755e1acaa8d8bb6f474fc60beefcd333f1b0d73f526. Source tools verified 401 upstream entries and 55 owners / 62 catalogue evidence files. All 1769 unrelated checkpoint files preserved byte-for-byte. Owner evidence paths and observed W/M IDs retained as analogies.
+- Actual runs on isolated original checkpoint plus E015: OrKestra validate (143 packs and overlays), Python 42/42, Node 5/5, source checks, pinned preview, two independent scopes with reversed-context deterministic assembly, six compare/view fixtures checked against expected results. Full recipe and lean recipe blocked for required unresolved civic planning handoff; full recipe additionally blocked on required environment custody. Optional handoffs separately unresolved. No cross-scope access, permissions or native effects. See validation.json for exact results.
+- Public sources: dated official release notices and a historical announcement inspected 2026-12-24. Reference-only, no source reuse rights or verified effective dates. Owner review of source versions, sampling definitions, authority, rights, retention and currency still necessary; source facts are not fixture inputs.
+- Limitations: documentary role handoff cases not executed in native Workflow Studio or owner applications. The local compare CLI identifies candidate conflict between same-context revisions but does not resolve lifecycle or choose truth; view fixture applies synthetic explicit grants and revocation only. No real authorization, enrollment, publication, environment management or regional decision. Actual data acquisition and release/receipt contracts remain unresolved.
+- Proposed integration review: exact owner instance and version, grants, scope, receipt verification, knowledge/custody semantics, publication expiry/revocation and independent correction must be resolved at owner gates. R-labs and all other assignments are candidate reuse only; no sibling dependency wired. No shared schema or core changes.

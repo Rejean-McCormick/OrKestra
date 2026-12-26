@@ -1,13 +1,12 @@
-# E040 — Candidate review
+# E040 — Revised review candidate
 
-- Pack SHA-256: fe54ae3404c1704cc59d9a9269d5a18cbbe62331f10cc15c336f7f86c5403228
-- Binding SHA-256: 1d851d91436e8514412e96ad74240071cb095d3fa6845932e6ad9e8e69957db0
-- Model/scenario count: 4; dossier count: 5; recipes: 2; capability bindings: 13.
-- Source evidence: verified both frozen index pins, referenced workflow/World/pattern archive member hashes and listed catalogue owner archive/member hashes against the supplied SmartDump.
-- Scope/privacy: fictional items only; each model scoped record and multi-role decision DAG; no role-to-grant inference. Proposed cross-context receipts contain no private payload.
-- Rights/freshness: no reuse license or public validity inferred; no current-source verification. Native owner contracts and permissions unresolved, including role/frame mapping.
-- Executed checks: baseline schema and semantic pack check, exact binding pin validation, baseline composition preview, baseline two-scope assembly, required and optional unresolved paths, repeated assembly with reversed context ordering identical, no native effect/approval. Hashes and checks in validation.json.
-- Test environment: isolated E001–E040 stage with frozen planner/schemas/indexes. The original supplied baseline was also tested in an independent clean extraction: 42/42 Python unittest checks and 5/5 Node launchpad checks passed, without any contributed packs. Global combined tests are maintainer integration responsibility.
-- Limitations: rehearsal specifies design-time fixture cases, not executed role decisions, receipts, source refresh, withdrawals or actual authorization. Native owner behavior not tested. Actual mandates, source research, role/pattern applicability and frame reuse require human domain/owner review.
-- Gate: candidate local implementation and validation; not owner qualification or operational deployment.
-
+- Checkpoint pack SHA-256: fe54ae3404c1704cc59d9a9269d5a18cbbe62331f10cc15c336f7f86c5403228
+- Revised pack SHA-256: d18a1d47fc80b4bc6700a7da31d1989aca96649dc2e4c170fc0312eb511f0dc3
+- Checkpoint bindings SHA-256: 1d851d91436e8514412e96ad74240071cb095d3fa6845932e6ad9e8e69957db0
+- Revised bindings SHA-256: af15701e21009c40cca1007a1b4a66482ca7dedce2f5c7a66b5795d5c66624d5
+- 5 models, 5 distinct scenarios, 25 steps, 6 fictional dossiers, 3 recipes and 20 capability bindings. Maintainer review required; changed bytes at reserved version are not admitted immutable data.
+- Audit: replaced generic repeated revision scenarios by intake, document supersession, visit acknowledgment and continuity; moved W040 into independent judicial review with separate recipe and context, W053/W054 into opaque record continuity, W100/W098 visit coordination. All seven focal W source refs retained; no actual role/professional mandate inferred. Added required Konfid policy proposals and distinguished KeyFlow form preview, Orgo Work, Mediatheque custody, optional Skope discovery. No bridge, owner role or native state adopted.
+- Source pins: both frozen indices match prompt; expanded SmartDump SHA-256 matches catalogue d3ed7545efe9d3caf6f46755e1acaa8d8bb6f474fc60beefcd333f1b0d73f526. 401 upstream entries and 55 owners/62 selected evidence files verified. All 1769 unrelated checkpoint files preserved byte-for-byte. Actual public references optional and not included: fictional symbolic case and visit, no factual/rights claims. Owner contracts remain source references; Konfid production transport explicitly unresolved in observed branch 08.
+- Actual runs: validate 143 packs and overlays, Python 42/42, Node 5/5, source tools, pinned full composition preview, three independent assembly scopes and reversed order identical, 23 local documentary assertions/replay checks (temporary data checker), seven baseline CLI view projections checked against expected. All scopes correctly blocked for required unresolved handoffs, optional paths separately reported in service contexts; court context has no relation to A/B. No native import, effect, permission or cross-scope access.
+- Scope and privacy: no identifying, legal, financial, medical, address, private document content or actual appointment. Only abstract version-confirmation and symbolic day allowed in fixture; no denied metadata. Separate policy and recipient acceptance; old references remain withdrawn even if successor held. Court record never enters commercial scope. No source history exported; independent real retention policy needed.
+- Limitations: local assertions and view fixtures are not native Workflow Studio, Orgo, Konfid, custody, scheduling or authorization execution. Owner contracts/rights, exact actual identities, scope, proof, permissions, expiration/revocation and correction remain unresolved. No substantive professional advice, actual outcome, approval, publication or real effect. No sibling pack assumed or shared file edits.

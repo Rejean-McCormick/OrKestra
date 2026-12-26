@@ -4,7 +4,7 @@
   "version": "0.1.0",
   "status": "candidate_design_only",
   "title": "Small business owner — The first Friday with a new supplier",
-  "description": "Role laboratory for workflow:W050. Design-time candidate only; original roles, decision evidence, patterns and authority remain with their owners. The owner can line up the last old delivery, the first new delivery and the customer’s print deadline.",
+  "description": "Reusable fictional multi-actor supplier transition and private handoff laboratory; source W050, written coverage, receiving and print review, one active next-Friday order. No procurement authority or runtime.",
   "upstream_sha256": "b5185c6e79050a05210c9f7508c788d7708b186d7a8decb2b765a561a3228a8f",
   "source_refs": [
     "workflow:W050",
@@ -14,14 +14,19 @@
     "pattern:M12",
     "pattern:M32",
     "pattern:M29",
-    "pattern:M44"
+    "pattern:M44",
+    "workflow:W051",
+    "workflow:W060",
+    "workflow:W091",
+    "workflow:W079",
+    "workflow:W080"
   ],
   "source_records": [],
   "models": [
     {
       "id": "capability",
       "title": "Small business owner capability: The first Friday with a new supplier",
-      "summary": "Candidate local rehearsal boundary. The owner can line up the last old delivery, the first new delivery and the customer’s print deadline. Give suppliers the paper specification and delivery terms. Keep customer artwork and the other supplier’s correspondence private.",
+      "summary": "Private supplier transition and receiving rehearsal: reconcile independently confirmed delivery schedules, obtain explicit written gap coverage, check a first shipment against private approved artwork and confirm only one future weekly order. All decisions are fictional.",
       "facets": {
         "spheres": [
           "professional",
@@ -53,21 +58,34 @@
           "id": "office-coordinator",
           "title": "Office coordinator",
           "workflow_refs": [
-            "workflow:W050"
+            "workflow:W050",
+            "workflow:W051",
+            "workflow:W060"
           ]
         },
         {
           "id": "new-supplier",
           "title": "New supplier",
           "workflow_refs": [
-            "workflow:W050"
+            "workflow:W050",
+            "workflow:W091"
           ]
         },
         {
           "id": "press-operator",
           "title": "Press operator",
           "workflow_refs": [
-            "workflow:W050"
+            "workflow:W050",
+            "workflow:W079",
+            "workflow:W080"
+          ]
+        },
+        {
+          "id": "outgoing-supplier",
+          "title": "Outgoing supplier (written confirmation counterpart)",
+          "workflow_refs": [
+            "workflow:W050",
+            "workflow:W091"
           ]
         }
       ],
@@ -79,41 +97,51 @@
         "pattern:M12",
         "pattern:M32",
         "pattern:M29",
-        "pattern:M44"
+        "pattern:M44",
+        "workflow:W051",
+        "workflow:W060",
+        "workflow:W091",
+        "workflow:W079",
+        "workflow:W080"
       ],
       "dossiers": [
         {
-          "id": "intake",
-          "title": "Intake and context",
+          "id": "delivery-criteria",
+          "title": "Requirements and private artwork revision",
           "classification": "fictional",
-          "scope": "Original scenario only",
-          "question": "A small print shop must change its weekly paper supplier without missing a Friday run of café menus.",
+          "scope": "One print context; no artwork in supplier request",
+          "question": "Which paper, count and receiving deadline must each shipment satisfy?",
           "source_refs": [
-            "workflow:W050"
+            "workflow:W050",
+            "pattern:M08"
           ],
           "freshness": "not_applicable",
           "review_on": null
         },
         {
-          "id": "review",
-          "title": "Exception evidence",
+          "id": "weekly-coverage",
+          "title": "Written availability and gap recovery",
           "classification": "fictional",
-          "scope": "Affected checkpoint only",
-          "question": "The suppliers leave a Friday uncovered — which reviewed evidence resolves this?",
+          "scope": "One transition calendar; counterpart correspondence separate",
+          "question": "Which Fridays lack a written full-quantity on-time commitment, and which offers were superseded or declined?",
           "source_refs": [
-            "workflow:W050"
+            "workflow:W050",
+            "pattern:M44",
+            "pattern:M13"
           ],
           "freshness": "not_applicable",
           "review_on": null
         },
         {
-          "id": "revision",
-          "title": "Correction candidate",
+          "id": "sample-and-series",
+          "title": "Receiving and series acceptance",
           "classification": "fictional",
-          "scope": "Separate correction scenario",
-          "question": "One supplier cannot cover a date; decline that slot proposal, preserve other availability records.",
+          "scope": "Internal sample review and next-Friday list only",
+          "question": "Does current stock match the approved print reference, and is exactly one weekly order active?",
           "source_refs": [
-            "workflow:W050"
+            "workflow:W050",
+            "pattern:M32",
+            "pattern:M29"
           ],
           "freshness": "not_applicable",
           "review_on": null
@@ -122,19 +150,19 @@
       "scenarios": [
         {
           "id": "original",
-          "title": "The first Friday with a new supplier",
+          "title": "Cafe menu print run",
           "classification": "fictional_simulation",
-          "trigger": "Fictional source-pattern rehearsal: A small print shop must change its weekly paper supplier without missing a Friday run of café menus.",
-          "outcome": "Expected fictional finish: The first new shipment passes a sample print and only the new supplier has next Friday’s order. Measurement: Number of missed or overlapping deliveries during the supplier change.",
+          "trigger": "A fictional shop must cover every Friday while switching paper suppliers.",
+          "outcome": "Old supplier gives one extra written shipment; new trial sample passes; only the new supplier has next Friday’s order. Source measure: Number of missed or overlapping deliveries during the supplier change. Fixture: zero observed through trial; future next Friday is plan only.",
           "steps": [
             {
               "id": "step-01",
               "role": "small-business-owner",
               "pattern_ref": "pattern:M08",
               "needs": [],
-              "action": "Fictional checkpoint: Record the sheet size, finish, weekly quantity and latest delivery time.",
-              "proof": "Candidate evidence: Agreed receiving and sample print criteria",
-              "scope": "original-private-context"
+              "action": "Agree A4 matte paper, 500 sheets, receiving by minute 630, sample by 660 and printing by 720.",
+              "proof": "replay.json / original / evidence / step-01; willow-print-requirements",
+              "scope": "willow-print"
             },
             {
               "id": "step-02",
@@ -143,9 +171,9 @@
               "needs": [
                 "step-01"
               ],
-              "action": "Fictional checkpoint: Obtain the outgoing supplier’s last confirmed delivery date.",
-              "proof": "Candidate evidence: Final shipment notice for the existing order",
-              "scope": "original-private-context"
+              "action": "Preserve the confirmed final original delivery on 2031-05-02.",
+              "proof": "replay.json / original / evidence / step-02; willow-print-old-initial",
+              "scope": "willow-print"
             },
             {
               "id": "step-03",
@@ -154,9 +182,9 @@
               "needs": [
                 "step-01"
               ],
-              "action": "Fictional checkpoint: Confirm the stock specification and the first Friday available for delivery.",
-              "proof": "Candidate evidence: Written offer with stock code, quantity and date",
-              "scope": "original-private-context"
+              "action": "Review current written offer willow-print-new-offer-current revision 1 for 2031-05-16.",
+              "proof": "replay.json / original / evidence / step-03; willow-print-new-offer-current",
+              "scope": "willow-print"
             },
             {
               "id": "step-04",
@@ -166,9 +194,9 @@
                 "step-02",
                 "step-03"
               ],
-              "action": "Fictional checkpoint: Set the first order after the last old delivery and reserve a sample print slot.",
-              "proof": "Candidate evidence: Dated trial order with no overlapping delivery",
-              "scope": "original-private-context"
+              "action": "Obtain written coverage for 2031-05-09; recalculate final old and issue trial for 2031-05-16 with sample slot.",
+              "proof": "replay.json / original / evidence / step-04; willow-print-trial",
+              "scope": "willow-print"
             },
             {
               "id": "step-05",
@@ -177,9 +205,9 @@
               "needs": [
                 "step-04"
               ],
-              "action": "Fictional checkpoint: Check the first shipment and compare a sample print with the approved menu.",
-              "proof": "Candidate evidence: Receiving count and accepted print sample",
-              "scope": "original-private-context"
+              "action": "Count 500 sheets, match lot and current private approved print reference, then accept the fictional sample.",
+              "proof": "replay.json / original / evidence / step-05; receiving receipt and accepted sample",
+              "scope": "willow-print"
             },
             {
               "id": "step-06",
@@ -188,34 +216,34 @@
               "needs": [
                 "step-05"
               ],
-              "action": "Fictional checkpoint: Confirm the series with the new supplier and check next Friday’s order list.",
-              "proof": "Candidate evidence: One active weekly order and a supplier receipt",
-              "scope": "original-private-context"
+              "action": "Confirm the new series with a written receipt and check that only willow-print-new is active on 2031-05-23.",
+              "proof": "replay.json / original / evidence / step-06; willow-print-series-confirmation",
+              "scope": "willow-print"
             }
           ],
           "interruption": {
             "before": "step-04",
             "owner": "small-business-owner",
-            "condition": "The suppliers leave a Friday uncovered",
-            "recovery": "Move the final old date to cover the gap and recalculate the first new delivery.",
-            "proof": "Written confirmation of the extra shipment"
+            "condition": "A Friday is uncovered; obtain extra shipment in writing before scheduling the trial.",
+            "recovery": "Retain D01/D02 and current D03; obtain full written old extra coverage, discard declined or superseded proposals for planning, revise final old date and recalculate trial.",
+            "proof": "replay.json / original / interruption / extra_confirmations and revised_final_notice"
           }
         },
         {
           "id": "transfer",
-          "title": "Transfer to small arts cooperative",
+          "title": "Cooperative library programme cards",
           "classification": "fictional_simulation",
-          "trigger": "Compare two suppliers' availability for a Friday workshop based on documented delivery schedules.",
-          "outcome": "A reviewed local candidate addresses this trigger with an equivalent evidence route. Measurement: elapsed minutes from alternative report to reviewed candidate; original measure remains Number of missed or overlapping deliveries during the supplier change.",
+          "trigger": "A fictional volunteer print cooperative must meet an earlier receiving cutoff for programme cards; old supplier offers only a partial extra shipment.",
+          "outcome": "Decline partial quantity; obtain full confirmed coverage and validate card sample before committing weekly series. Source measure: Number of missed or overlapping deliveries during the supplier change. Fixture: zero observed through trial; future next Friday is plan only.",
           "steps": [
             {
               "id": "step-01",
               "role": "small-business-owner",
               "pattern_ref": "pattern:M08",
               "needs": [],
-              "action": "Apply the analogous checkpoint in small arts cooperative: Record the sheet size, finish, weekly quantity and latest delivery time.",
-              "proof": "Candidate evidence: Agreed receiving and sample print criteria",
-              "scope": "alternate-private-context"
+              "action": "Agree A5 uncoated paper, 240 sheets, receiving by minute 540, sample by 570 and printing by 630.",
+              "proof": "replay.json / transfer / evidence / step-01; community-press-requirements",
+              "scope": "community-press"
             },
             {
               "id": "step-02",
@@ -224,9 +252,9 @@
               "needs": [
                 "step-01"
               ],
-              "action": "Apply the analogous checkpoint in small arts cooperative: Obtain the outgoing supplier’s last confirmed delivery date.",
-              "proof": "Candidate evidence: Final shipment notice for the existing order",
-              "scope": "alternate-private-context"
+              "action": "Preserve the confirmed final original delivery on 2031-05-02.",
+              "proof": "replay.json / transfer / evidence / step-02; community-press-old-initial",
+              "scope": "community-press"
             },
             {
               "id": "step-03",
@@ -235,9 +263,9 @@
               "needs": [
                 "step-01"
               ],
-              "action": "Apply the analogous checkpoint in small arts cooperative: Confirm the stock specification and the first Friday available for delivery.",
-              "proof": "Candidate evidence: Written offer with stock code, quantity and date",
-              "scope": "alternate-private-context"
+              "action": "Review current written offer community-press-new-offer-current revision 1 for 2031-05-16.",
+              "proof": "replay.json / transfer / evidence / step-03; community-press-new-offer-current",
+              "scope": "community-press"
             },
             {
               "id": "step-04",
@@ -247,9 +275,9 @@
                 "step-02",
                 "step-03"
               ],
-              "action": "Apply the analogous checkpoint in small arts cooperative: Set the first order after the last old delivery and reserve a sample print slot. Adapt the source item to the alternative trigger.",
-              "proof": "Candidate evidence: Dated trial order with no overlapping delivery; explicit item and revision match required.",
-              "scope": "alternate-private-context"
+              "action": "Obtain written coverage for 2031-05-09; recalculate final old and issue trial for 2031-05-16 with sample slot.",
+              "proof": "replay.json / transfer / evidence / step-04; community-press-trial",
+              "scope": "community-press"
             },
             {
               "id": "step-05",
@@ -258,9 +286,9 @@
               "needs": [
                 "step-04"
               ],
-              "action": "Apply the analogous checkpoint in small arts cooperative: Check the first shipment and compare a sample print with the approved menu.",
-              "proof": "Candidate evidence: Receiving count and accepted print sample",
-              "scope": "alternate-private-context"
+              "action": "Count 240 sheets, match lot and current private approved print reference, then accept the fictional sample.",
+              "proof": "replay.json / transfer / evidence / step-05; receiving receipt and accepted sample",
+              "scope": "community-press"
             },
             {
               "id": "step-06",
@@ -269,34 +297,34 @@
               "needs": [
                 "step-05"
               ],
-              "action": "Apply the analogous checkpoint in small arts cooperative: Confirm the series with the new supplier and check next Friday’s order list.",
-              "proof": "Candidate evidence: One active weekly order and a supplier receipt",
-              "scope": "alternate-private-context"
+              "action": "Confirm the new series with a written receipt and check that only community-press-new is active on 2031-05-23.",
+              "proof": "replay.json / transfer / evidence / step-06; community-press-series-confirmation",
+              "scope": "community-press"
             }
           ],
           "interruption": {
             "before": "step-04",
             "owner": "small-business-owner",
-            "condition": "The alternative record is not yet attributable to the correct item and revision. Compare two suppliers' availability for a Friday workshop based on documented delivery schedules.",
-            "recovery": "Adapt the source exception review to the alternate item: Move the final old date to cover the gap and recalculate the first new delivery. Require a locally reviewed evidence reference, never an actual owner approval.",
-            "proof": "Alternate context review note identifying item, scope and version; Written confirmation of the extra shipment is the source analogy."
+            "condition": "Partial extra shipment cannot cover the required quantity; seek corrected confirmation.",
+            "recovery": "Retain D01/D02 and current D03; obtain full written old extra coverage, discard declined or superseded proposals for planning, revise final old date and recalculate trial.",
+            "proof": "replay.json / transfer / interruption / extra_confirmations and revised_final_notice"
           }
         },
         {
           "id": "correction",
-          "title": "Correction and evidence withdrawal",
+          "title": "Revised supplier offer for event flyers",
           "classification": "fictional_simulation",
-          "trigger": "One supplier cannot cover a date; decline that slot proposal, preserve other availability records.",
-          "outcome": "Affected candidate remains held until the revised evidence is verified. Unaffected completed checkpoints are retained. Measure: blocked decisions before/after review and time to revised evidence; source: Number of missed or overlapping deliveries during the supplier change.",
+          "trigger": "A fictional print shop receives a new offer revision postponing the first available Friday; two Fridays become uncovered.",
+          "outcome": "Preserve completed old delivery and withdrawn offer history; obtain two extra written confirmations; clear stale next-week standing order after sample acceptance. Source measure: Number of missed or overlapping deliveries during the supplier change. Fixture: zero observed through trial; future next Friday is plan only.",
           "steps": [
             {
               "id": "step-01",
               "role": "small-business-owner",
               "pattern_ref": "pattern:M08",
               "needs": [],
-              "action": "Re-review only the affected checkpoint: Record the sheet size, finish, weekly quantity and latest delivery time.",
-              "proof": "Candidate evidence: Agreed receiving and sample print criteria",
-              "scope": "correction-private-context"
+              "action": "Agree A3 satin paper, 800 sheets, receiving by minute 600, sample by 630 and printing by 690.",
+              "proof": "replay.json / correction / evidence / step-01; harbor-print-requirements",
+              "scope": "harbor-print"
             },
             {
               "id": "step-02",
@@ -305,9 +333,9 @@
               "needs": [
                 "step-01"
               ],
-              "action": "Re-review only the affected checkpoint: Obtain the outgoing supplier’s last confirmed delivery date.",
-              "proof": "Candidate evidence: Final shipment notice for the existing order",
-              "scope": "correction-private-context"
+              "action": "Preserve the confirmed final original delivery on 2031-05-02.",
+              "proof": "replay.json / correction / evidence / step-02; harbor-print-old-initial",
+              "scope": "harbor-print"
             },
             {
               "id": "step-03",
@@ -316,9 +344,9 @@
               "needs": [
                 "step-01"
               ],
-              "action": "Re-review only the affected checkpoint: Confirm the stock specification and the first Friday available for delivery.",
-              "proof": "Candidate evidence: Written offer with stock code, quantity and date",
-              "scope": "correction-private-context"
+              "action": "Review current written offer harbor-print-new-offer-current revision 2 for 2031-05-23.",
+              "proof": "replay.json / correction / evidence / step-03; harbor-print-new-offer-current",
+              "scope": "harbor-print"
             },
             {
               "id": "step-04",
@@ -328,9 +356,9 @@
                 "step-02",
                 "step-03"
               ],
-              "action": "Re-review only the affected checkpoint: Set the first order after the last old delivery and reserve a sample print slot. Verify revised evidence before proposing the next action.",
-              "proof": "Candidate evidence: Dated trial order with no overlapping delivery; explicit item and revision match required.",
-              "scope": "correction-private-context"
+              "action": "Obtain written coverage for 2031-05-09, 2031-05-16; recalculate final old and issue trial for 2031-05-23 with sample slot.",
+              "proof": "replay.json / correction / evidence / step-04; harbor-print-trial",
+              "scope": "harbor-print"
             },
             {
               "id": "step-05",
@@ -339,9 +367,9 @@
               "needs": [
                 "step-04"
               ],
-              "action": "Re-review only the affected checkpoint: Check the first shipment and compare a sample print with the approved menu.",
-              "proof": "Candidate evidence: Receiving count and accepted print sample",
-              "scope": "correction-private-context"
+              "action": "Count 800 sheets, match lot and current private approved print reference, then accept the fictional sample.",
+              "proof": "replay.json / correction / evidence / step-05; receiving receipt and accepted sample",
+              "scope": "harbor-print"
             },
             {
               "id": "step-06",
@@ -350,17 +378,152 @@
               "needs": [
                 "step-05"
               ],
-              "action": "Re-review only the affected checkpoint: Confirm the series with the new supplier and check next Friday’s order list.",
-              "proof": "Candidate evidence: One active weekly order and a supplier receipt",
-              "scope": "correction-private-context"
+              "action": "Confirm the new series with a written receipt and check that only harbor-print-new is active on 2031-05-30.",
+              "proof": "replay.json / correction / evidence / step-06; harbor-print-series-confirmation",
+              "scope": "harbor-print"
             }
           ],
           "interruption": {
             "before": "step-04",
             "owner": "small-business-owner",
-            "condition": "One supplier cannot cover a date; decline that slot proposal, preserve other availability records.",
-            "recovery": "Do not use withdrawn or ambiguous material; preserve permitted history and seek a current, correctly scoped owner-review proposal. Source analogue: Move the final old date to cover the gap and recalculate the first new delivery.",
-            "proof": "Fictional replacement evidence token, source version and review note; original evidence type: Written confirmation of the extra shipment"
+            "condition": "Superseded offer cannot support the trial; confirm both intervening Fridays on current terms.",
+            "recovery": "Retain D01/D02 and current D03; obtain full written old extra coverage, discard declined or superseded proposals for planning, revise final old date and recalculate trial.",
+            "proof": "replay.json / correction / interruption / extra_confirmations and revised_final_notice"
+          }
+        }
+      ]
+    },
+    {
+      "id": "supplier-handoff",
+      "title": "Supplier-specific delivery and series handoff",
+      "summary": "Separate review boundary for an owner-approved candidate projection of only paper specification and recipient-specific delivery terms. No shared artwork or counterpart correspondence, no native state mutation.",
+      "facets": {
+        "spheres": [
+          "professional",
+          "social"
+        ],
+        "scales": [
+          "organization",
+          "team"
+        ],
+        "domains": [
+          "retail-hospitality"
+        ],
+        "capabilities": [
+          "coordinate",
+          "verify",
+          "correct",
+          "follow"
+        ]
+      },
+      "roles": [
+        {
+          "id": "small-business-owner",
+          "title": "Small business owner",
+          "workflow_refs": [
+            "workflow:W050"
+          ]
+        },
+        {
+          "id": "office-coordinator",
+          "title": "Office coordinator",
+          "workflow_refs": [
+            "workflow:W050",
+            "workflow:W051",
+            "workflow:W060"
+          ]
+        },
+        {
+          "id": "new-supplier",
+          "title": "New supplier",
+          "workflow_refs": [
+            "workflow:W050",
+            "workflow:W091"
+          ]
+        },
+        {
+          "id": "press-operator",
+          "title": "Press operator",
+          "workflow_refs": [
+            "workflow:W050",
+            "workflow:W079",
+            "workflow:W080"
+          ]
+        },
+        {
+          "id": "outgoing-supplier",
+          "title": "Outgoing supplier (written confirmation counterpart)",
+          "workflow_refs": [
+            "workflow:W050",
+            "workflow:W091"
+          ]
+        }
+      ],
+      "source_refs": [
+        "workflow:W050",
+        "pattern:M08",
+        "pattern:M38",
+        "pattern:M13",
+        "pattern:M12",
+        "pattern:M32",
+        "pattern:M29",
+        "pattern:M44",
+        "workflow:W051",
+        "workflow:W060",
+        "workflow:W091",
+        "workflow:W079",
+        "workflow:W080"
+      ],
+      "dossiers": [
+        {
+          "id": "recipient-projection",
+          "title": "Supplier release review",
+          "classification": "fictional",
+          "scope": "Recipient-specific private delivery terms; never public",
+          "question": "Which terms concern this supplier alone, and has the owner reviewed the proposed recipient scope?",
+          "source_refs": [
+            "workflow:W050",
+            "pattern:M29"
+          ],
+          "freshness": "not_applicable",
+          "review_on": null
+        }
+      ],
+      "scenarios": [
+        {
+          "id": "recipient-review",
+          "title": "Recipient-specific review of a written offer",
+          "classification": "fictional_simulation",
+          "trigger": "A separate fictional review context receives an explicitly prepared local candidate for the new supplier, with no private source records.",
+          "outcome": "A recipient-scoped fictional paper specification and delivery terms candidate is reviewable; no native transmission or permission.",
+          "steps": [
+            {
+              "id": "review-intake",
+              "role": "small-business-owner",
+              "pattern_ref": "pattern:M08",
+              "needs": [],
+              "action": "Inspect the prepared paper specification and recipient-specific terms, without access to source context.",
+              "proof": "replay.json / handoff_review / candidate",
+              "scope": "willow-print-review"
+            },
+            {
+              "id": "review-offer",
+              "role": "new-supplier",
+              "pattern_ref": "pattern:M13",
+              "needs": [
+                "review-intake"
+              ],
+              "action": "Check that candidate carries only own paper and delivery terms with exact local recipient and review scope.",
+              "proof": "replay.json / handoff_review / expected_reviewed_projection",
+              "scope": "willow-print-review"
+            }
+          ],
+          "interruption": {
+            "before": "review-offer",
+            "owner": "small-business-owner",
+            "condition": "Recipient scope is not yet reviewed; no terms may be released.",
+            "recovery": "Inspect explicitly prepared fictional projection, validate exact review scope and recipient, withhold real transmission.",
+            "proof": "replay.json / handoff_review / expected_reviewed_projection; fixture only"
           }
         }
       ]
@@ -369,8 +532,8 @@
   "recipes": [
     {
       "id": "focused",
-      "title": "Focused role laboratory",
-      "summary": "Focused multi-actor laboratory in one bounded candidate model.",
+      "title": "Focused supplier transition laboratory",
+      "summary": "One private multi-role model, standalone offline fixtures.",
       "worlds": [
         {
           "key": "lab",
@@ -387,8 +550,8 @@
     },
     {
       "id": "review-context",
-      "title": "Laboratory and separate review context",
-      "summary": "Independent local contexts with no native grant or shared private state.",
+      "title": "Transition and supplier-specific review",
+      "summary": "Two bounded model previews, no shared private records.",
       "worlds": [
         {
           "key": "lab",
@@ -396,7 +559,7 @@
         },
         {
           "key": "review",
-          "model": "capability"
+          "model": "supplier-handoff"
         }
       ],
       "default_world": "lab",
@@ -405,7 +568,7 @@
           "from": "review",
           "to": "lab",
           "type": "references",
-          "purpose": "Review may consume an owner-authorized publication receipt only; no private source access."
+          "purpose": "Candidate owner-reviewed supplier-specific terms reference only; no native edge, artwork, correspondence, sharing or authorization."
         }
       ],
       "parameters": [

@@ -4,7 +4,7 @@
   "version": "0.1.0",
   "status": "candidate_design_only",
   "title": "Food processing worker — The wrong run on the carton",
-  "description": "Role laboratory for workflow:W092. Design-time candidate only; original roles, decision evidence, patterns and authority remain with their owners. The worker at the station can identify which cart received the disputed cartons before it moves to the next team.",
+  "description": "Reusable fictional packing-run discrepancy, active hold, independent scoped evidence, named quality acknowledgment and incoming shift review. No release, product disposition or operational integration.",
   "upstream_sha256": "b5185c6e79050a05210c9f7508c788d7708b186d7a8decb2b765a561a3228a8f",
   "source_refs": [
     "workflow:W092",
@@ -15,14 +15,20 @@
     "pattern:M09",
     "pattern:M26",
     "pattern:M25",
-    "pattern:M44"
+    "pattern:M44",
+    "workflow:W062",
+    "workflow:W097",
+    "workflow:W076",
+    "workflow:W080",
+    "workflow:W069",
+    "workflow:W079"
   ],
   "source_records": [],
   "models": [
     {
       "id": "capability",
       "title": "Food processing worker capability: The wrong run on the carton",
-      "summary": "Candidate local rehearsal boundary. The worker at the station can identify which cart received the disputed cartons before it moves to the next team. Simulate records and handoffs only. Quality staff decide the scope and disposition under site procedures. This exercise grants no release.",
+      "summary": "Private simulated packing discrepancy, active hold record and transfer references, independent observation and issued order retrieval, preserved evidence packet, named quality acknowledgment and incoming shift handoff. No product disposition or release.",
       "facets": {
         "spheres": [
           "professional",
@@ -54,21 +60,50 @@
           "id": "shift-lead",
           "title": "Shift lead",
           "workflow_refs": [
-            "workflow:W092"
+            "workflow:W092",
+            "workflow:W062"
           ]
         },
         {
           "id": "order-clerk",
           "title": "Order clerk",
           "workflow_refs": [
-            "workflow:W092"
+            "workflow:W092",
+            "workflow:W097",
+            "workflow:W076"
           ]
         },
         {
           "id": "quality-reviewer",
           "title": "Quality reviewer",
           "workflow_refs": [
-            "workflow:W092"
+            "workflow:W092",
+            "workflow:W080"
+          ]
+        },
+        {
+          "id": "site-lead",
+          "title": "Site lead (assignment counterpart)",
+          "workflow_refs": [
+            "workflow:W092",
+            "workflow:W062",
+            "workflow:W069"
+          ]
+        },
+        {
+          "id": "duty-contact",
+          "title": "Duty contact (confirmation counterpart)",
+          "workflow_refs": [
+            "workflow:W092",
+            "workflow:W062"
+          ]
+        },
+        {
+          "id": "incoming-lead",
+          "title": "Incoming shift lead",
+          "workflow_refs": [
+            "workflow:W092",
+            "workflow:W062"
           ]
         }
       ],
@@ -81,41 +116,56 @@
         "pattern:M09",
         "pattern:M26",
         "pattern:M25",
-        "pattern:M44"
+        "pattern:M44",
+        "workflow:W062",
+        "workflow:W097",
+        "workflow:W076",
+        "workflow:W080",
+        "workflow:W069",
+        "workflow:W079"
       ],
       "dossiers": [
         {
-          "id": "intake",
-          "title": "Intake and context",
+          "id": "cart-hold",
+          "title": "Discrepancy and hold scope",
           "classification": "fictional",
-          "scope": "Original scenario only",
-          "question": "At a simulated packing station, a carton reads P8 while the work order shows P9. Several cartons are already on the transfer cart.",
+          "scope": "One simulated cart and related transfer records",
+          "question": "Which carton reference differs from the issued order, and where is the active hold visible?",
           "source_refs": [
-            "workflow:W092"
+            "workflow:W092",
+            "pattern:M40",
+            "pattern:M39",
+            "pattern:M17"
           ],
           "freshness": "not_applicable",
           "review_on": null
         },
         {
-          "id": "review",
-          "title": "Exception evidence",
+          "id": "source-packet",
+          "title": "Independent issued record and observation",
           "classification": "fictional",
-          "scope": "Affected checkpoint only",
-          "question": "The quality queue has no assignee — which reviewed evidence resolves this?",
+          "scope": "Restricted observation, issued order, source-label examples",
+          "question": "Does the issued label example match the current order while the packet preserves the mismatching visible carton references?",
           "source_refs": [
-            "workflow:W092"
+            "workflow:W092",
+            "pattern:M17",
+            "pattern:M38",
+            "pattern:M09"
           ],
           "freshness": "not_applicable",
           "review_on": null
         },
         {
-          "id": "revision",
-          "title": "Correction candidate",
+          "id": "queue-and-ack",
+          "title": "Review and shift continuity",
           "classification": "fictional",
-          "scope": "Separate correction scenario",
-          "question": "The review queue lacks a responsible owner; block disposition until it is explicitly assigned.",
+          "scope": "One scoped queue, assignment confirmation, private review owner and handoff",
+          "question": "Who is named by the site lead and confirmed by duty contact, when did they accept, and is the hold still active?",
           "source_refs": [
-            "workflow:W092"
+            "workflow:W092",
+            "pattern:M44",
+            "pattern:M26",
+            "pattern:M25"
           ],
           "freshness": "not_applicable",
           "review_on": null
@@ -124,19 +174,19 @@
       "scenarios": [
         {
           "id": "original",
-          "title": "The wrong run on the carton",
+          "title": "Simulated P8/P9 packing discrepancy",
           "classification": "fictional_simulation",
-          "trigger": "Fictional source-pattern rehearsal: At a simulated packing station, a carton reads P8 while the work order shows P9. Several cartons are already on the transfer cart.",
-          "outcome": "Expected fictional finish: The affected cartons remain on hold. Quality staff acknowledge the discrepancy and the next shift can locate the review record. Measurement: Minutes from the first mismatch to a named quality reviewer accepting the hold record.",
+          "trigger": "A carton reads P8 against issued order P9 at a simulated packing station; four cartons are recorded on the affected transfer cart.",
+          "outcome": "Cart and related entries stay on hold; named quality reviewer acknowledges the preserved packet and incoming lead confirms visibility. First mismatch to named reviewer acknowledgment: 25 fictional minutes; private packet and contact restricted; no release.",
           "steps": [
             {
               "id": "step-01",
               "role": "food-processing-worker",
               "pattern_ref": "pattern:M40",
               "needs": [],
-              "action": "Fictional checkpoint: Flag the P8 carton against order P9 and alert the shift lead with the cart number.",
-              "proof": "Candidate evidence: A dated mismatch report identifies both references and the cart",
-              "scope": "original-private-context"
+              "action": "Record observed P8 against issued order P9, cart C17, first mismatch minute 480; alert shift lead.",
+              "proof": "replay.json / original / evidence / step-01",
+              "scope": "training-station-p9"
             },
             {
               "id": "step-02",
@@ -145,9 +195,9 @@
               "needs": [
                 "step-01"
               ],
-              "action": "Fictional checkpoint: Mark the cart and related transfer entries on hold for a quality review.",
-              "proof": "Candidate evidence: The hold reference appears on the cart record and transfer list",
-              "scope": "original-private-context"
+              "action": "Record active hold on the cart and all 4 related transfer records; unrelated record untouched.",
+              "proof": "replay.json / original / evidence / step-02",
+              "scope": "training-station-p9"
             },
             {
               "id": "step-03",
@@ -156,9 +206,9 @@
               "needs": [
                 "step-02"
               ],
-              "action": "Fictional checkpoint: Record the visible carton labels, count and location against the hold reference.",
-              "proof": "Candidate evidence: An observation sheet links the marked cartons to the cart",
-              "scope": "original-private-context"
+              "action": "Record all 4 visible carton labels, exact count and simulated location without changing the observed run.",
+              "proof": "replay.json / original / evidence / step-03",
+              "scope": "training-station-p9"
             },
             {
               "id": "step-04",
@@ -167,9 +217,9 @@
               "needs": [
                 "step-02"
               ],
-              "action": "Fictional checkpoint: Retrieve the issued P9 order and identify the label example supplied for that run.",
-              "proof": "Candidate evidence: The dated work order and label example share a run reference",
-              "scope": "original-private-context"
+              "action": "Retrieve current issued P9 order and label example with matching revision.",
+              "proof": "replay.json / original / evidence / step-04",
+              "scope": "training-station-p9"
             },
             {
               "id": "step-05",
@@ -179,9 +229,9 @@
                 "step-03",
                 "step-04"
               ],
-              "action": "Fictional checkpoint: Attach the observations and issued label example without changing either reference.",
-              "proof": "Candidate evidence: The packet preserves P8 on the carton and P9 on the order",
-              "scope": "original-private-context"
+              "action": "Attach original observation/order/example refs and exact local evidence hashes; preserve both conflicting run references.",
+              "proof": "replay.json / original / evidence / step-05",
+              "scope": "training-station-p9"
             },
             {
               "id": "step-06",
@@ -190,9 +240,9 @@
               "needs": [
                 "step-05"
               ],
-              "action": "Fictional checkpoint: Accept the review, record the follow-up contact and leave the hold active.",
-              "proof": "Candidate evidence: A named reviewer acknowledges the packet with no release recorded",
-              "scope": "original-private-context"
+              "action": "Keep active hold; shift lead requests site lead assignment and duty contact confirms exact named reviewer. Obtain acknowledgment for review only.",
+              "proof": "replay.json / original / evidence / step-06",
+              "scope": "training-station-p9"
             },
             {
               "id": "step-07",
@@ -201,34 +251,34 @@
               "needs": [
                 "step-06"
               ],
-              "action": "Fictional checkpoint: Show the incoming lead the cart reference and get confirmation that the hold is visible.",
-              "proof": "Candidate evidence: Incoming shift confirms the cart, active hold and review owner",
-              "scope": "original-private-context"
+              "action": "Record incoming lead confirmation of same cart, active hold, review owner and packet reference; no release or disposition.",
+              "proof": "replay.json / original / evidence / step-07",
+              "scope": "training-station-p9"
             }
           ],
           "interruption": {
             "before": "step-06",
             "owner": "shift-lead",
-            "condition": "The quality queue has no assignee",
-            "recovery": "Keep the hold active and request an assigned reviewer from the site lead before handoff.",
-            "proof": "A duty contact confirms who will receive the packet"
+            "condition": "Quality queue has no assignee; hold remains active.",
+            "recovery": "Shift lead refers unassigned packet to designated duty contact and requests named site lead assignment; retain D01–D05, confirm exact current receiver before quality acceptance and handoff.",
+            "proof": "replay.json / original / interruption / assignment_request, current_assignment, duty_confirmation"
           }
         },
         {
           "id": "transfer",
-          "title": "Transfer to fictional craft packing exercise",
+          "title": "Cooperative training-site record transfer",
           "classification": "fictional_simulation",
-          "trigger": "A carton carries a wrong mock production-run label; reconcile lot IDs without production procedures.",
-          "outcome": "A reviewed local candidate addresses this trigger with an equivalent evidence route. Measurement: elapsed minutes from alternative report to reviewed candidate; original measure remains Minutes from the first mismatch to a named quality reviewer accepting the hold record.",
+          "trigger": "A fictional cooperative training exercise has Q3 on a carton against Q4; five cartons on a cart appear in two transfer lists. The first draft hold misses one linked entry.",
+          "outcome": "The lead corrects the incomplete proposed hold scope using the fixture register; separate cart evidence is preserved, quality assignment confirmed, incoming lead can locate the same active hold. First mismatch to named reviewer acknowledgment: 35 fictional minutes; private packet and contact restricted; no release.",
           "steps": [
             {
               "id": "step-01",
               "role": "food-processing-worker",
               "pattern_ref": "pattern:M40",
               "needs": [],
-              "action": "Apply the analogous checkpoint in fictional craft packing exercise: Flag the P8 carton against order P9 and alert the shift lead with the cart number.",
-              "proof": "Candidate evidence: A dated mismatch report identifies both references and the cart",
-              "scope": "alternate-private-context"
+              "action": "Record observed Q3 against issued order Q4, cart C26, first mismatch minute 600; alert shift lead.",
+              "proof": "replay.json / transfer / evidence / step-01",
+              "scope": "cooperative-training-q4"
             },
             {
               "id": "step-02",
@@ -237,9 +287,9 @@
               "needs": [
                 "step-01"
               ],
-              "action": "Apply the analogous checkpoint in fictional craft packing exercise: Mark the cart and related transfer entries on hold for a quality review.",
-              "proof": "Candidate evidence: The hold reference appears on the cart record and transfer list",
-              "scope": "alternate-private-context"
+              "action": "Record active hold on the cart and all 5 related transfer records; unrelated record untouched. Reject incomplete draft and obtain matched revised hold record.",
+              "proof": "replay.json / transfer / evidence / step-02",
+              "scope": "cooperative-training-q4"
             },
             {
               "id": "step-03",
@@ -248,9 +298,9 @@
               "needs": [
                 "step-02"
               ],
-              "action": "Apply the analogous checkpoint in fictional craft packing exercise: Record the visible carton labels, count and location against the hold reference.",
-              "proof": "Candidate evidence: An observation sheet links the marked cartons to the cart",
-              "scope": "alternate-private-context"
+              "action": "Record all 5 visible carton labels, exact count and simulated location without changing the observed run.",
+              "proof": "replay.json / transfer / evidence / step-03",
+              "scope": "cooperative-training-q4"
             },
             {
               "id": "step-04",
@@ -259,9 +309,9 @@
               "needs": [
                 "step-02"
               ],
-              "action": "Apply the analogous checkpoint in fictional craft packing exercise: Retrieve the issued P9 order and identify the label example supplied for that run.",
-              "proof": "Candidate evidence: The dated work order and label example share a run reference",
-              "scope": "alternate-private-context"
+              "action": "Retrieve current issued Q4 order and label example with matching revision.",
+              "proof": "replay.json / transfer / evidence / step-04",
+              "scope": "cooperative-training-q4"
             },
             {
               "id": "step-05",
@@ -271,9 +321,9 @@
                 "step-03",
                 "step-04"
               ],
-              "action": "Apply the analogous checkpoint in fictional craft packing exercise: Attach the observations and issued label example without changing either reference.",
-              "proof": "Candidate evidence: The packet preserves P8 on the carton and P9 on the order",
-              "scope": "alternate-private-context"
+              "action": "Attach original observation/order/example refs and exact local evidence hashes; preserve both conflicting run references.",
+              "proof": "replay.json / transfer / evidence / step-05",
+              "scope": "cooperative-training-q4"
             },
             {
               "id": "step-06",
@@ -282,9 +332,9 @@
               "needs": [
                 "step-05"
               ],
-              "action": "Apply the analogous checkpoint in fictional craft packing exercise: Accept the review, record the follow-up contact and leave the hold active. Adapt the source item to the alternative trigger.",
-              "proof": "Candidate evidence: A named reviewer acknowledges the packet with no release recorded; explicit item and revision match required.",
-              "scope": "alternate-private-context"
+              "action": "Keep active hold; shift lead requests site lead assignment and duty contact confirms exact named reviewer. Obtain acknowledgment for review only.",
+              "proof": "replay.json / transfer / evidence / step-06",
+              "scope": "cooperative-training-q4"
             },
             {
               "id": "step-07",
@@ -293,34 +343,34 @@
               "needs": [
                 "step-06"
               ],
-              "action": "Apply the analogous checkpoint in fictional craft packing exercise: Show the incoming lead the cart reference and get confirmation that the hold is visible.",
-              "proof": "Candidate evidence: Incoming shift confirms the cart, active hold and review owner",
-              "scope": "alternate-private-context"
+              "action": "Record incoming lead confirmation of same cart, active hold, review owner and packet reference; no release or disposition.",
+              "proof": "replay.json / transfer / evidence / step-07",
+              "scope": "cooperative-training-q4"
             }
           ],
           "interruption": {
             "before": "step-06",
             "owner": "shift-lead",
-            "condition": "The alternative record is not yet attributable to the correct item and revision. A carton carries a wrong mock production-run label; reconcile lot IDs without production procedures.",
-            "recovery": "Adapt the source exception review to the alternate item: Keep the hold active and request an assigned reviewer from the site lead before handoff. Require a locally reviewed evidence reference, never an actual owner approval.",
-            "proof": "Alternate context review note identifying item, scope and version; A duty contact confirms who will receive the packet is the source analogy."
+            "condition": "Quality queue has no assignee; hold remains active.",
+            "recovery": "Shift lead refers unassigned packet to designated duty contact and requests named site lead assignment; retain D01–D05, confirm exact current receiver before quality acceptance and handoff.",
+            "proof": "replay.json / transfer / interruption / assignment_request, current_assignment, duty_confirmation"
           }
         },
         {
           "id": "correction",
-          "title": "Correction and evidence withdrawal",
+          "title": "Issued example correction and reviewer reassignment",
           "classification": "fictional_simulation",
-          "trigger": "The review queue lacks a responsible owner; block disposition until it is explicitly assigned.",
-          "outcome": "Affected candidate remains held until the revised evidence is verified. Unaffected completed checkpoints are retained. Measure: blocked decisions before/after review and time to revised evidence; source: Minutes from the first mismatch to a named quality reviewer accepting the hold record.",
+          "trigger": "A fictional evening exercise records R8 against R9; the clerk first retrieves a mismatching superseded label example, and the first proposed quality receiver declines the assignment.",
+          "outcome": "Preserve observations, replace only the issued-example reference with the correct version, retain superseded example and declined assignment history, and obtain current named reviewer acknowledgment. Hold remains active at handoff. First mismatch to named reviewer acknowledgment: 40 fictional minutes; private packet and contact restricted; no release.",
           "steps": [
             {
               "id": "step-01",
               "role": "food-processing-worker",
               "pattern_ref": "pattern:M40",
               "needs": [],
-              "action": "Re-review only the affected checkpoint: Flag the P8 carton against order P9 and alert the shift lead with the cart number.",
-              "proof": "Candidate evidence: A dated mismatch report identifies both references and the cart",
-              "scope": "correction-private-context"
+              "action": "Record observed R8 against issued order R9, cart C39, first mismatch minute 700; alert shift lead.",
+              "proof": "replay.json / correction / evidence / step-01",
+              "scope": "training-station-r9"
             },
             {
               "id": "step-02",
@@ -329,9 +379,9 @@
               "needs": [
                 "step-01"
               ],
-              "action": "Re-review only the affected checkpoint: Mark the cart and related transfer entries on hold for a quality review.",
-              "proof": "Candidate evidence: The hold reference appears on the cart record and transfer list",
-              "scope": "correction-private-context"
+              "action": "Record active hold on the cart and all 3 related transfer records; unrelated record untouched.",
+              "proof": "replay.json / correction / evidence / step-02",
+              "scope": "training-station-r9"
             },
             {
               "id": "step-03",
@@ -340,9 +390,9 @@
               "needs": [
                 "step-02"
               ],
-              "action": "Re-review only the affected checkpoint: Record the visible carton labels, count and location against the hold reference.",
-              "proof": "Candidate evidence: An observation sheet links the marked cartons to the cart",
-              "scope": "correction-private-context"
+              "action": "Record all 3 visible carton labels, exact count and simulated location without changing the observed run.",
+              "proof": "replay.json / correction / evidence / step-03",
+              "scope": "training-station-r9"
             },
             {
               "id": "step-04",
@@ -351,9 +401,9 @@
               "needs": [
                 "step-02"
               ],
-              "action": "Re-review only the affected checkpoint: Retrieve the issued P9 order and identify the label example supplied for that run.",
-              "proof": "Candidate evidence: The dated work order and label example share a run reference",
-              "scope": "correction-private-context"
+              "action": "Retrieve current issued R9 order and label example with matching revision. Preserve superseded mismatching example, keep observations intact.",
+              "proof": "replay.json / correction / evidence / step-04",
+              "scope": "training-station-r9"
             },
             {
               "id": "step-05",
@@ -363,9 +413,9 @@
                 "step-03",
                 "step-04"
               ],
-              "action": "Re-review only the affected checkpoint: Attach the observations and issued label example without changing either reference.",
-              "proof": "Candidate evidence: The packet preserves P8 on the carton and P9 on the order",
-              "scope": "correction-private-context"
+              "action": "Attach original observation/order/example refs and exact local evidence hashes; preserve both conflicting run references.",
+              "proof": "replay.json / correction / evidence / step-05",
+              "scope": "training-station-r9"
             },
             {
               "id": "step-06",
@@ -374,9 +424,9 @@
               "needs": [
                 "step-05"
               ],
-              "action": "Re-review only the affected checkpoint: Accept the review, record the follow-up contact and leave the hold active. Verify revised evidence before proposing the next action.",
-              "proof": "Candidate evidence: A named reviewer acknowledges the packet with no release recorded; explicit item and revision match required.",
-              "scope": "correction-private-context"
+              "action": "Keep active hold; shift lead requests site lead assignment and duty contact confirms exact named reviewer. Obtain acknowledgment for review only. Preserve declined prior reviewer and use current confirmed assignment.",
+              "proof": "replay.json / correction / evidence / step-06",
+              "scope": "training-station-r9"
             },
             {
               "id": "step-07",
@@ -385,17 +435,171 @@
               "needs": [
                 "step-06"
               ],
-              "action": "Re-review only the affected checkpoint: Show the incoming lead the cart reference and get confirmation that the hold is visible.",
-              "proof": "Candidate evidence: Incoming shift confirms the cart, active hold and review owner",
-              "scope": "correction-private-context"
+              "action": "Record incoming lead confirmation of same cart, active hold, review owner and packet reference; no release or disposition.",
+              "proof": "replay.json / correction / evidence / step-07",
+              "scope": "training-station-r9"
             }
           ],
           "interruption": {
             "before": "step-06",
             "owner": "shift-lead",
-            "condition": "The review queue lacks a responsible owner; block disposition until it is explicitly assigned.",
-            "recovery": "Do not use withdrawn or ambiguous material; preserve permitted history and seek a current, correctly scoped owner-review proposal. Source analogue: Keep the hold active and request an assigned reviewer from the site lead before handoff.",
-            "proof": "Fictional replacement evidence token, source version and review note; original evidence type: A duty contact confirms who will receive the packet"
+            "condition": "Quality queue has no assignee; hold remains active.",
+            "recovery": "Shift lead refers unassigned packet to designated duty contact and requests named site lead assignment; retain D01–D05, confirm exact current receiver before quality acceptance and handoff.",
+            "proof": "replay.json / correction / interruption / assignment_request, current_assignment, duty_confirmation"
+          }
+        }
+      ]
+    },
+    {
+      "id": "shift-handoff",
+      "title": "Incoming shift active-hold review",
+      "summary": "Separate scope for explicitly prepared minimal active-hold and review-owner projection to incoming shift; no private source access, real permission, quality authority or release.",
+      "facets": {
+        "spheres": [
+          "professional",
+          "knowledge"
+        ],
+        "scales": [
+          "organization",
+          "team"
+        ],
+        "domains": [
+          "specialist-services"
+        ],
+        "capabilities": [
+          "coordinate",
+          "verify",
+          "correct",
+          "follow"
+        ]
+      },
+      "roles": [
+        {
+          "id": "food-processing-worker",
+          "title": "Food processing worker",
+          "workflow_refs": [
+            "workflow:W092"
+          ]
+        },
+        {
+          "id": "shift-lead",
+          "title": "Shift lead",
+          "workflow_refs": [
+            "workflow:W092",
+            "workflow:W062"
+          ]
+        },
+        {
+          "id": "order-clerk",
+          "title": "Order clerk",
+          "workflow_refs": [
+            "workflow:W092",
+            "workflow:W097",
+            "workflow:W076"
+          ]
+        },
+        {
+          "id": "quality-reviewer",
+          "title": "Quality reviewer",
+          "workflow_refs": [
+            "workflow:W092",
+            "workflow:W080"
+          ]
+        },
+        {
+          "id": "site-lead",
+          "title": "Site lead (assignment counterpart)",
+          "workflow_refs": [
+            "workflow:W092",
+            "workflow:W062",
+            "workflow:W069"
+          ]
+        },
+        {
+          "id": "duty-contact",
+          "title": "Duty contact (confirmation counterpart)",
+          "workflow_refs": [
+            "workflow:W092",
+            "workflow:W062"
+          ]
+        },
+        {
+          "id": "incoming-lead",
+          "title": "Incoming shift lead",
+          "workflow_refs": [
+            "workflow:W092",
+            "workflow:W062"
+          ]
+        }
+      ],
+      "source_refs": [
+        "workflow:W092",
+        "pattern:M40",
+        "pattern:M39",
+        "pattern:M17",
+        "pattern:M38",
+        "pattern:M09",
+        "pattern:M26",
+        "pattern:M25",
+        "pattern:M44",
+        "workflow:W062",
+        "workflow:W097",
+        "workflow:W076",
+        "workflow:W080",
+        "workflow:W069",
+        "workflow:W079"
+      ],
+      "dossiers": [
+        {
+          "id": "handoff-projection",
+          "title": "Incoming shift visibility",
+          "classification": "fictional",
+          "scope": "Prepared recipient-scoped review reference; no raw observation packet",
+          "question": "Are the cart, active hold, review owner and acknowledgment reference the same current record?",
+          "source_refs": [
+            "workflow:W092",
+            "pattern:M26",
+            "pattern:M25"
+          ],
+          "freshness": "not_applicable",
+          "review_on": null
+        }
+      ],
+      "scenarios": [
+        {
+          "id": "shift-review",
+          "title": "Incoming shift reviews active hold reference",
+          "classification": "fictional_simulation",
+          "trigger": "Separate fictional shift review receives an explicitly prepared active-hold reference.",
+          "outcome": "Only current cart, hold, reviewer and packet references visible after explicit scope review. No public release, actual access or disposition.",
+          "steps": [
+            {
+              "id": "review-ack",
+              "role": "quality-reviewer",
+              "pattern_ref": "pattern:M26",
+              "needs": [],
+              "action": "Inspect prepared named reviewer acknowledgment and active hold reference, not underlying private packet.",
+              "proof": "replay.json / handoff_review / candidate",
+              "scope": "training-station-p9-review"
+            },
+            {
+              "id": "review-visibility",
+              "role": "incoming-lead",
+              "pattern_ref": "pattern:M25",
+              "needs": [
+                "review-ack"
+              ],
+              "action": "Confirm exact reviewed recipient and scope of already prepared active hold reference; no real transmission.",
+              "proof": "replay.json / handoff_review / expected_after_review",
+              "scope": "training-station-p9-review"
+            }
+          ],
+          "interruption": {
+            "before": "review-visibility",
+            "owner": "incoming-lead",
+            "condition": "Incoming recipient scope not reviewed.",
+            "recovery": "Review exact recipient and scope, withhold private packet and any release authority.",
+            "proof": "replay.json / handoff_review"
           }
         }
       ]
@@ -404,8 +608,8 @@
   "recipes": [
     {
       "id": "focused",
-      "title": "Focused role laboratory",
-      "summary": "Focused multi-actor laboratory in one bounded candidate model.",
+      "title": "Focused simulated packing hold",
+      "summary": "One private multi-role rehearsal of discrepancy and active hold.",
       "worlds": [
         {
           "key": "lab",
@@ -422,8 +626,8 @@
     },
     {
       "id": "review-context",
-      "title": "Laboratory and separate review context",
-      "summary": "Independent local contexts with no native grant or shared private state.",
+      "title": "Packing hold and incoming shift review",
+      "summary": "Separate bounded model previews and prepared active-hold reference.",
       "worlds": [
         {
           "key": "lab",
@@ -431,7 +635,7 @@
         },
         {
           "key": "review",
-          "model": "capability"
+          "model": "shift-handoff"
         }
       ],
       "default_world": "lab",
@@ -440,7 +644,7 @@
           "from": "review",
           "to": "lab",
           "type": "references",
-          "purpose": "Review may consume an owner-authorized publication receipt only; no private source access."
+          "purpose": "Candidate owner-reviewed active-hold reference only, no native edge, shared private records, authorization or release."
         }
       ],
       "parameters": [

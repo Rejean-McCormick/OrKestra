@@ -1,55 +1,95 @@
-# W003: Saturday at the kitchen table
+# R003 — Saturday at the kitchen table
 
-**Assignment R003 | role-w003@0.1.0 | Candidate design only**
+**role-w003@0.1.0 · revised candidate design only · fictional non-clinical coordination**
 
-## Capability and roles
-The caregiver sees where a gap between two generous offers would cut the break short. The role lab supports a bounded collaboration, not a native World per role. All participants are fictional. Each actor proposes or supplies checkpoint evidence; any real approval belongs to the designated owner.
+A caregiver wants time away while a host chooses two invited visitors and activities. The reusable capability is a bounded multi-actor conversation around availability, overlap, host consent, a handoff and actual covered minutes. It is neither a clinical care plan nor a native workflow or World deployment. The host remains the person whose choices matter; a caregiver is not automatically their representative.
 
-- **Family caregiver** (family-caregiver): checkpoint proposals: Ask the host which relatives may visit and agree on a two-hour break.; Check the overlap and read the two names and times back to the host.; Ask the host how the visit went and compare the actual break with the plan.. Receives prerequisite evidence for D04, D06. Source references: workflow:W003. No role title confers owner permissions.
-- **First visitor** (first-visitor): checkpoint proposals: Reserve the first hour and allow ten minutes for the handoff.. Receives prerequisite evidence for D02. Source references: workflow:W003. No role title confers owner permissions.
-- **Second visitor** (second-visitor): checkpoint proposals: Confirm the arrival time and availability through the end of the break.; Confirm arrival with the host before the first visitor leaves.. Receives prerequisite evidence for D03, D05. Source references: workflow:W003. No role title confers owner permissions.
+## Role and acceptance boundary
 
-## Source-to-local coverage
-Native references identify the source graph, not native operations implemented here. Checkpoint labels and proof descriptions refer to the source pattern only.
+| Local role | Source mapping | Sees / receives | Owns or proposes | Acceptance boundary |
+|---|---|---|---|---|
+| family-caregiver | W003 focal actor D01/D04/D06, exception M29 | Host choice, only invited commitments, actual handoff and private feedback | Proposes requested and revised break; compares actual minutes; never approves for the host | Host accepts choice and plan; both visitors acknowledge their own availability and handoff |
+| host | W003 trigger/finish/boundary, D01/D04/D05/D06 evidence participant; **not** a separately authored W role or decision actor | Own choices, invited names, proposed times and feedback | Chooses visitors, activities and revised break; may refuse a substitute or withdraw consent | Caregiver receives explicit local evidence; cannot infer permission from kinship |
+| first-visitor | W003 authored D02 actor; W010 community-volunteer and W029 home-support-worker are limited handoff analogies only | Own slot plus necessary invited handoff information | Confirms early availability; acknowledges actual handoff | Host chooses visitor; second visitor confirms arrival; no task reassignment |
+| second-visitor | W003 authored D03/D05 actor; W010/W029 as above | Own slot and necessary invited handoff information | Confirms late availability, reports change, acknowledges arrival | Host accepts revised choice; first visitor confirms handoff |
+ 
+No separate native W ID exists in the captured role list for the host or the two visitor labels. W003 is the verified route containing all four participants; W010 and W029 are distinct lead roles, not evidence of professional authority or an identity mapping. The visitor analogies apply only to scoped coordination and handoff. W029 involves a missed home support visit; this laboratory does not reproduce that professional workflow. Review any adapter with its owner.
 
-| Decision | Pattern | Actor | Local step | Guard review | Source prerequisites |
+## Source-to-local decision coverage
+
+Source file: kOA-Workflow snapshot, data/roles/W003.json. Native decision IDs are exercise-local references only, not OrKestra steps or API operations. Source guards mean explicit manual confirmation in Workflow Studio, not ACLs. All local records require evidence; guarded steps require an additional fictional confirmation. The original outcomes are source descriptions, not claims about a real person.
+
+| Source | Pattern | Actor | Local fixture reference (each scenario) | Source prerequisites | Guard |
 |---|---|---|---|---|---|
-| D01 | M07 | Family caregiver | step-01 | Requires fictional review evidence; not permission | none |
-| D02 | M10 | First visitor | step-02 | False; normal fixture evidence still required | D01 |
-| D03 | M10 | Second visitor | step-03 | False; normal fixture evidence still required | D01 |
-| D04 | M30 | Family caregiver | step-04 | Requires fictional review evidence; not permission | D02, D03 |
-| D05 | M27 | Second visitor | step-05 | Requires fictional review evidence; not permission | D04 |
-| D06 | M55 | Family caregiver | step-06 | Requires fictional review evidence; not permission | D05 |
+| D01 | M07 | Family caregiver | step-01: host's invitee, activity and requested window choice | none | true: named host choice |
+| D02 | M10 | First visitor | step-02: early slot and overlap | D01 | false: specific time commitment still required |
+| D03 | M10 | Second visitor | step-03: current late slot, prior withdrawn record preserved | D01 | false: current evidence still required |
+| D04 | M30 | Family caregiver | step-04: agreed revision, overlap, three acknowledgments | D02, D03 | true: host and visitor acceptance |
+| D05 | M27 | Second visitor | step-05: arrival, departure and common handoff minute | D04 | true: host and both visitors acknowledge |
+| D06 | M55 | Family caregiver | step-06: host feedback and union of actual coverage | D05 | true: host feedback confirmed |
+| Exception before D04 | M29 | Family caregiver | interruption, held_evidence, recovery | D02/D03 review | source recovery requires revised overlap accepted by host and visitors |
 
-Original exception before D04 (step-04), pattern M29, owner Family caregiver: The second visitor’s bus is delayed. Recovery: Shorten the break to the confirmed interval and ask the host to approve the new plan. Proof: Revised overlap accepted by the host and visitors.
+The source names Kor stations; they are historical design references, not live routes. Original interruption: delayed second visitor bus. Original recovery: shorten to the confirmed interval and ask the host to approve the new plan. The fixture adds a narrower second-visitor end time and a confirmed ten-minute overlap so the shortened plan is concrete. D01 and D02 survive; withdrawn D03 is preserved as history, not current evidence. D04 and descendants stay held until current D03 and scope/revision-correct acceptance of the revised plan.
 
-Source success measure: **Compare the agreed break with the minutes actually covered by visitors.** No numeric result is asserted from simulation.
+Kontexte's pinned index includes frame `coup-de-main` (also referenced by `grand-menage-chez-mamie.json`). It is an optional analogy for reciprocal help in the community variant, not a verified W003 conversion or an adopted mission.
 
 ## Rehearsal matrix
 
-| Scenario | Trigger | Expected checkpoint result |
-|---|---|---|
-| Original | A family caregiver wants a Saturday break. Two relatives can each visit for part of the afternoon. | The person hosting the visit confirms who will stay for each hour and the caregiver has an uninterrupted break. |
-| Alternative context | Two volunteers cover a household break during a community event; reconcile handoff times. | Evidence reviewed specifically for the alternate organization, not inherited from the original. |
-| Correction/refusal | One helper cancels; preserve the other accepted slot and seek an explicit replacement receipt. | Hold the affected route, keep independent evidence, require revised source version and scoped recovery before local completion. |
+All minutes are offsets on a fictional clock, half-open intervals. The values are invented test cases and not actual visits.
 
-`replay.json` contains explicit fictional per-step evidence tokens and scope/version checks, interruption, retained/checkpoint-blocking expectations and final expected state. The alternative context replaces the subject but uses the same source graph as a pattern analogy, not a new verified workflow. The correction case uses explicit missing or withdrawn evidence; the original source exception is not silently discarded.
+| Scenario and scope | Initially asked | Interruption and distinct recovery | Agreed after revision | Actually covered | Shortfall vs revised / initial |
+|---|---:|---|---:|---:|---:|
+| original / fiction-family-a | 120 | Early 0–70; late originally 50–120; delayed arrival 60, confirmed end 110. Preserve early slot; ask host and visitors to accept 0–110. | 110 | 110 | 0 / 10 |
+| transfer / fiction-circle-b | 90 | Early 0–55 and late 45–90 already confirmed. Reject wrong-household approval; obtain this household's current acknowledgments. Second visitor actually leaves at 88. | 90 | 88 | 2 / 2 |
+| correction / fiction-family-c | 120 | Early 0–70; late 60–120 withdrawn; host refuses substitute. Same invited visitor later offers 60–95. Fresh acceptance, never silently reassign. | 95 | 95 | 0 / 25 |
 
-To inspect native-source examples, authorized developers may open the supplied kOA-Workflow source's standalone Workflow Studio, select 100 roles, then W003, Brief and Rehearse the interruption. That native exercise is not executed here, and this pack offers no adapter. To check this pack locally: `python library/packs/role-w003/0.1.0/check_replay.py`, then `python -m orkestra preview library/packs/role-w003/0.1.0/composition.json` and `python -m orkestra assembly library/packs/role-w003/0.1.0/assembly.json`.
+**Source success measure:** compare the agreed break with the minutes actually covered by visitors. The checker clips intervals to the agreed window, merges overlap, and reports uncovered minutes rather than adding both visitor durations. The transfer outcome records the shortfall, not a fully uninterrupted break. The correction remains held in the refusal phase with no uninvited visitor access. Each case reports the initial request separately so a shortened plan cannot conceal lost minutes.
+
+### Local reproduction
+
+From repository root, run:
+
+```sh
+python library/packs/role-w003/0.1.0/check_replay.py
+python -m orkestra validate
+python -m orkestra preview library/packs/role-w003/0.1.0/composition.json
+python -m orkestra assembly library/packs/role-w003/0.1.0/assembly.json
+python -m unittest discover -s tests -v
+node --test tests/launchpad.test.js
+```
+
+Read replay.json in order: initial state; initial step-specific evidence; interrupted/held state (including historical evidence and rejected reply); recovery acceptance; revised evidence for D04–D06; expected counts. The inherited check_replay.py is a manually invoked local fixture test, not a new native executor or pack runtime. It verifies the graph, actual interval arithmetic and local counterexamples: stale scope/revision, wrong actor, missing guard, withdrawn offer, refused consent, gap, failed handoff and denied projections. It does not execute owner effects or verify human identities. No automatic executable pack payload is introduced.
+
+For owner-native inspection only, the verified snapshot includes `kOA-Workflow-Studio.html`, `docs/studio.md` and `docs/contract.md`. An authorized reviewer may open the offline Studio, choose **100 roles**, select W003, inspect Brief, then **Rehearse the interruption** (R1), record fictional evidence with explicit confirmation, inspect Layout and History. The snapshot also supports W003 via CLI plan/session per the owner contract. No native Studio session/import was executed here; the OrKestra fixture is not represented as its native session format.
 
 ## Model and recipe matrix
-| Model | Recipe | World keys | Boundary |
+
+| Model | Recipe | Candidate World keys | Appropriate boundary |
 |---|---|---|---|
-| capability | focused | lab (default) | Multi-actor local work context |
-| capability | review-context | lab (default), review | Independent contexts using the same reusable model; candidate reference to authorized publication receipt only. |
+| capability | focused | lab (default) | One household invitation and handoff context; all four roles cooperate inside one scope |
+| capability | review-context | lab (default), review | Two independent instances of the same design: household rehearsal and separate support-circle review of its own synthetic case; only a proposed status-receipt reference |
 
-All recipes carry organization, territory and language parameters. The second assembly fixture reuses the model in an independent fictional organization. No cross-Universe read, permission inheritance, native import or actual publication is proposed. A useful future combination is a reviewed role pack for an exact collaborating workflow (where reference matches); such reuse remains proposed.
+Both recipes accept organization, territory and language. A household's case/guest list is not the community group's record. If the same household merely changes who participates, do not create a World for each role. Use independent native Worlds only if owner-approved data/lifecycle boundaries justify them. In the supplied assembly, the family and circle scopes reuse identical design bytes yet have distinct parameters and no cross-scope access. The reviewer instance is never granted access by the recipe relation.
 
-## Privacy and scope
-Source-specific boundary: **Let the host choose the visitors and activities. Keep the address and private arrangements within the invited group.** The only data projected by the local checker is a fictional case reference and review state; all domain details remain private fixture evidence. The named allowed projection is a demonstration, not real authority to publish. Real editions must map permitted fields to owner policy and review before a publication receipt; no source permission is inferred from roles or translated labels.
+Candidate later reuse: role-w010 (community volunteer handoff, only if organizational scope matches), role-w029 (missed visit and scoped replacement review, not clinical duties), starter-personal/personal-followup (owner-authorized status pointer), R007 (patient transport coordination only when relevant). These are suggested review targets, not required sibling dependencies. Independently review E038/E018 before any shared recipe or interface decision.
 
-## Owner references and reuse
-Kontexte frame `coup-de-main` is an existing frame ID in the catalogue's pinned index. Candidate analogy only, not a mission created or adopted by the owner.
-Selected bindings: koa-workflow.role-rehearsal; kontexte.mission-frames; kor.mobile-projection. The domain handoff is required for owner-native use but remains unresolved; references never imply grants. Source evidence dates are capture dates, not live status. Omitted alternatives: Orgo (orgo.operational-work): no direct dependency required for local rehearsal; owner contract unresolved.; KeyFlow (keyflow.parameter-forms): no direct dependency required for local rehearsal; owner contract unresolved.; Konfid (konfid.policy-binding): no direct dependency required for local rehearsal; owner contract unresolved..
+## Privacy projection and owner boundaries
 
-See REVIEW.md for exact source pins, tests, and qualification gaps.
+| Field group | Synthetic invited group | Host/caregiver | Independent reviewer | Public |
+|---|---|---|---|---|
+| Address token, invitees, activity, schedule, case reference | Only within matching invited scope and current revision; minimal necessary information | Yes | No | No |
+| Feedback and interruption reason | No | Private host/caregiver review only | No | No |
+| Case reference plus review status | No separate cross-context publication | Candidate status | Only if explicitly authorized for the specific scope/revision by the owner; fixture defaults to denied | No |
+
+A refusal does not create a record for the refused person. An invitee from a different household or stale revision has no fields; default external/public result is empty, not even hidden names/counts. In the local counterfactual reviewer test only, explicit fictional authorization reveals two status fields. An actual owner would still need identity, versioned policy, minimized fields and scoped publication/withdrawal receipts. No grants travel with a role title or language.
+
+| Selected owner capability | Need / mode | Reason and gap |
+|---|---|---|
+| koa-workflow.role-rehearsal | required reference | W003 route and guards; no Studio reconstruction; owner import/fixture qualification missing |
+| kontexte.mission-frames | optional reference | coup-de-main analogy for support-circle transfer; no adopted mission |
+| konfid.policy-binding | required reference | scope/identity authority remains with application and policy owner; bridge decision not adopted; no grants |
+| kor.mobile-projection | required handoff proposal | Required only for the proposed native invitation/status delivery; owner-filtered source, exact schema, admission and receipt unresolved; blocked |
+| Orgo | not selected | Operational Case/Task authority not needed for local family scheduling; later collaboration requires owner contract |
+| KeyFlow | not selected | No form engine needed to demonstrate an interval and acknowledgment; future approved form may reuse native definitions |
+
+No source evidence asserts current owner availability. No new Konnaxion World, Orgo state, Kor surface, Konfid decision or Kontexte mission was created. Read REVIEW.md and source-verification.json for exact pins and limits.

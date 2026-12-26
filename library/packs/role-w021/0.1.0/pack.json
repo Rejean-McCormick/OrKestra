@@ -8,6 +8,9 @@
   "upstream_sha256": "b5185c6e79050a05210c9f7508c788d7708b186d7a8decb2b765a561a3228a8f",
   "source_refs": [
     "workflow:W021",
+    "workflow:W026",
+    "workflow:W097",
+    "workflow:W036",
     "pattern:M40",
     "pattern:M38",
     "pattern:M23",
@@ -19,17 +22,20 @@
     {
       "id": "capability",
       "title": "Registered nurse capability: Two times on the shift board",
-      "summary": "Candidate local rehearsal boundary. The nurse knows which timestamp the next shift will use to reconstruct the visit. Keep visit details in Klinik. The shared shift board shows the correction owner and review status only.",
+      "summary": "Private fictional documentation reconciliation: identify what each clock records, verify independent original receipts, create a revision-pinned label-only amendment, verify current assignment and acknowledge the handoff; shared shift board shows correction owner and review status only. No care decisions, actual patient data or clinical use.",
       "facets": {
         "spheres": [
-          "institutional",
-          "personal"
+          "professional",
+          "institutional"
         ],
         "scales": [
-          "team"
+          "team",
+          "organization"
         ],
         "domains": [
-          "health-support-administration"
+          "documentation",
+          "work-coordination",
+          "records-provenance"
         ],
         "capabilities": [
           "coordinate",
@@ -50,14 +56,17 @@
           "id": "registration-clerk",
           "title": "Registration clerk",
           "workflow_refs": [
-            "workflow:W021"
+            "workflow:W021",
+            "workflow:W026",
+            "workflow:W036"
           ]
         },
         {
           "id": "records-clerk",
           "title": "Records clerk",
           "workflow_refs": [
-            "workflow:W021"
+            "workflow:W021",
+            "workflow:W097"
           ]
         },
         {
@@ -70,6 +79,9 @@
       ],
       "source_refs": [
         "workflow:W021",
+        "workflow:W026",
+        "workflow:W097",
+        "workflow:W036",
         "pattern:M40",
         "pattern:M38",
         "pattern:M23",
@@ -79,10 +91,10 @@
       "dossiers": [
         {
           "id": "intake",
-          "title": "Intake and context",
+          "title": "Two clock meanings",
           "classification": "fictional",
-          "scope": "Original scenario only",
-          "question": "At shift change, Klinik shows a check-in at 7.40 am and a second entry at 8.05 am for visit K81.",
+          "scope": "fiction-k81-a only",
+          "question": "Which receipt labels the arrival, which labels upload, and is the assignment current?",
           "source_refs": [
             "workflow:W021"
           ],
@@ -91,10 +103,10 @@
         },
         {
           "id": "review",
-          "title": "Exception evidence",
+          "title": "Administrative indexing evidence",
           "classification": "fictional",
-          "scope": "Affected checkpoint only",
-          "question": "The bookmark opens yesterday’s shift — which reviewed evidence resolves this?",
+          "scope": "fiction-counter-b only",
+          "question": "Which received stamp is verified? Is the archive evidence missing rather than contradictory?",
           "source_refs": [
             "workflow:W021"
           ],
@@ -103,10 +115,10 @@
         },
         {
           "id": "revision",
-          "title": "Correction candidate",
+          "title": "Withdrawn batch receipt",
           "classification": "fictional",
-          "scope": "Separate correction scenario",
-          "question": "A saved link opens an expired shift; reject the stale copy and request current administrative notes.",
+          "scope": "fiction-k81-c only",
+          "question": "Which entry and receipt remain current, which amendment is superseded and does the current incoming shift acknowledge only the revised evidence?",
           "source_refs": [
             "workflow:W021"
           ],
@@ -119,17 +131,17 @@
           "id": "original",
           "title": "Two times on the shift board",
           "classification": "fictional_simulation",
-          "trigger": "Fictional source-pattern rehearsal: At shift change, Klinik shows a check-in at 7.40 am and a second entry at 8.05 am for visit K81.",
-          "outcome": "Expected fictional finish: The incoming nurse can explain both times and find the original entries from the corrected handoff. Measurement: Count shifts that request a second explanation after receiving the corrected handoff.",
+          "trigger": "Fictional W021: at shift change, Klinik shows 07:40 check-in and 08:05 second entry for K81; identify what each clock records.",
+          "outcome": "The incoming nurse explains 07:40 as arrival and 08:05 as upload, locates both original receipts and requests no second explanation in the closed fictional observation window. Source measure: Count shifts that request a second explanation after receiving the corrected handoff.",
           "steps": [
             {
               "id": "step-01",
               "role": "registered-nurse",
               "pattern_ref": "pattern:M40",
               "needs": [],
-              "action": "Fictional checkpoint: Flag both entries and ask what each clock records before passing on a time.",
-              "proof": "Candidate evidence: Review ticket linking both entries to K81",
-              "scope": "original-private-context"
+              "action": "Flag both entries and ask what each clock records before passing on a time. Flag both observed entries without assuming that they represent the same event or passing on a provisional time.",
+              "proof": "Flagged original entry references and unlabelled values 07:40, 08:05; no provisional time shared.",
+              "scope": "fiction-k81-a"
             },
             {
               "id": "step-02",
@@ -138,9 +150,9 @@
               "needs": [
                 "step-01"
               ],
-              "action": "Fictional checkpoint: Check the desk receipt against the visit number and date.",
-              "proof": "Candidate evidence: Desk receipt showing arrival at 7.40 am",
-              "scope": "original-private-context"
+              "action": "Check the desk receipt against the visit number and date. Match the dated desk receipt to the same scoped visit and original entry; read its exact label and clock value.",
+              "proof": "Checked desk receipt fixtures/original-desk-r1.json, arrival=07:40.",
+              "scope": "fiction-k81-a"
             },
             {
               "id": "step-03",
@@ -149,9 +161,9 @@
               "needs": [
                 "step-01"
               ],
-              "action": "Fictional checkpoint: Find the import event for K81 and read the timestamp label.",
-              "proof": "Candidate evidence: Batch receipt showing upload at 8.05 am",
-              "scope": "original-private-context"
+              "action": "Find the import event for K81 and read the timestamp label. Verify batch receipt identity, date, original entry, timestamp label and current revision; keep a withdrawn receipt as history only.",
+              "proof": "Checked batch receipt fixtures/original-batch-r1.json, upload=08:05; current revision 1.",
+              "scope": "fiction-k81-a"
             },
             {
               "id": "step-04",
@@ -161,9 +173,9 @@
                 "step-02",
                 "step-03"
               ],
-              "action": "Fictional checkpoint: Label arrival and upload separately and link both receipts to the amended note.",
-              "proof": "Candidate evidence: Two labelled times with links to the original entries",
-              "scope": "original-private-context"
+              "action": "Label arrival and upload separately and link both receipts to the amended note. Create the explicit label-only fictional amendment linking both independent receipt digests; retain source entries and superseded note, without altering them.",
+              "proof": "Private amendment rev 1, exact digest, original entry and receipt references, two distinct clock labels.",
+              "scope": "fiction-k81-a"
             },
             {
               "id": "step-05",
@@ -172,34 +184,34 @@
               "needs": [
                 "step-04"
               ],
-              "action": "Fictional checkpoint: Open the amendment in Klinik and repeat which time records arrival.",
-              "proof": "Candidate evidence: Handoff acknowledgement citing the amendment and 7.40 am",
-              "scope": "original-private-context"
+              "action": "Open the amendment in Klinik and repeat which time records arrival. Resolve the current private assignment and bookmark to the exact amendment; incoming worker explains both labelled times and acknowledges. Count follow-up shifts only after acknowledgment.",
+              "proof": "Scope, visit, date, shift and current amendment verified; incoming worker acknowledges arrival=07:40, upload=08:05; closed fictional count 0.",
+              "scope": "fiction-k81-a"
             }
           ],
           "interruption": {
             "before": "step-05",
             "owner": "incoming-nurse",
-            "condition": "The bookmark opens yesterday’s shift",
-            "recovery": "Open K81 from the current assignment and replace the outdated bookmark.",
-            "proof": "Bookmark verified for the current K81 handoff"
+            "condition": "The bookmark opens the previous fictional shift (2030-01-01), not the current assignment.",
+            "recovery": "Compare the private visit identifier, visit date, shift assignment and amendment digest. Open K81 from the current fictional assignment and replace the outdated bookmark; preserve both receipts and amendment.",
+            "proof": "Verified current private assignment and exact amendment bookmark, both pinned original receipts, explicit incoming acknowledgment. No visit detail on board."
           }
         },
         {
           "id": "transfer",
-          "title": "Transfer to fictional service desk",
+          "title": "Community service counter: receipt versus indexing",
           "classification": "fictional_simulation",
-          "trigger": "Two administrative shift-board times differ; reconcile version and acknowledgement without clinical data.",
-          "outcome": "A reviewed local candidate addresses this trigger with an equivalent evidence route. Measurement: elapsed minutes from alternative report to reviewed candidate; original measure remains Count shifts that request a second explanation after receiving the corrected handoff.",
+          "trigger": "A non-clinical community service counter has a 09:12 received stamp and 10:05 archive indexing stamp. Its incoming administrative shift must distinguish receipt from indexing without revealing request contents.",
+          "outcome": "The incoming administrative worker explains 09:12 received and 10:05 indexed; the fictional shift requests a second explanation twice, counted once. Source measure: Count shifts that request a second explanation after receiving the corrected handoff.",
           "steps": [
             {
               "id": "step-01",
               "role": "registered-nurse",
               "pattern_ref": "pattern:M40",
               "needs": [],
-              "action": "Apply the analogous checkpoint in fictional service desk: Flag both entries and ask what each clock records before passing on a time.",
-              "proof": "Candidate evidence: Review ticket linking both entries to K81",
-              "scope": "alternate-private-context"
+              "action": "Flag both observed entries without assuming that they represent the same event or passing on a provisional time.",
+              "proof": "Flagged original entry references and unlabelled values 09:12, 10:05; no provisional time shared.",
+              "scope": "fiction-counter-b"
             },
             {
               "id": "step-02",
@@ -208,9 +220,9 @@
               "needs": [
                 "step-01"
               ],
-              "action": "Apply the analogous checkpoint in fictional service desk: Check the desk receipt against the visit number and date.",
-              "proof": "Candidate evidence: Desk receipt showing arrival at 7.40 am",
-              "scope": "alternate-private-context"
+              "action": "Match the dated desk receipt to the same scoped visit and original entry; read its exact label and clock value.",
+              "proof": "Checked desk receipt fixtures/transfer-desk-r1.json, counter-received=09:12.",
+              "scope": "fiction-counter-b"
             },
             {
               "id": "step-03",
@@ -219,9 +231,9 @@
               "needs": [
                 "step-01"
               ],
-              "action": "Apply the analogous checkpoint in fictional service desk: Find the import event for K81 and read the timestamp label.",
-              "proof": "Candidate evidence: Batch receipt showing upload at 8.05 am",
-              "scope": "alternate-private-context"
+              "action": "Verify batch receipt identity, date, original entry, timestamp label and current revision; keep a withdrawn receipt as history only.",
+              "proof": "Checked batch receipt fixtures/transfer-batch-r1.json, archive-indexed=10:05; current revision 1.",
+              "scope": "fiction-counter-b"
             },
             {
               "id": "step-04",
@@ -231,9 +243,9 @@
                 "step-02",
                 "step-03"
               ],
-              "action": "Apply the analogous checkpoint in fictional service desk: Label arrival and upload separately and link both receipts to the amended note.",
-              "proof": "Candidate evidence: Two labelled times with links to the original entries",
-              "scope": "alternate-private-context"
+              "action": "Create the explicit label-only fictional amendment linking both independent receipt digests; retain source entries and superseded note, without altering them.",
+              "proof": "Private amendment rev 1, exact digest, original entry and receipt references, two distinct clock labels.",
+              "scope": "fiction-counter-b"
             },
             {
               "id": "step-05",
@@ -242,34 +254,34 @@
               "needs": [
                 "step-04"
               ],
-              "action": "Apply the analogous checkpoint in fictional service desk: Open the amendment in Klinik and repeat which time records arrival. Adapt the source item to the alternative trigger.",
-              "proof": "Candidate evidence: Handoff acknowledgement citing the amendment and 7.40 am; explicit item and revision match required.",
-              "scope": "alternate-private-context"
+              "action": "Resolve the current private assignment and bookmark to the exact amendment; incoming worker explains both labelled times and acknowledges. Count follow-up shifts only after acknowledgment.",
+              "proof": "Scope, visit, date, shift and current amendment verified; incoming worker acknowledges counter-received=09:12, archive-indexed=10:05; closed fictional count 1.",
+              "scope": "fiction-counter-b"
             }
           ],
           "interruption": {
             "before": "step-05",
             "owner": "incoming-nurse",
-            "condition": "The alternative record is not yet attributable to the correct item and revision. Two administrative shift-board times differ; reconcile version and acknowledgement without clinical data.",
-            "recovery": "Adapt the source exception review to the alternate item: Open K81 from the current assignment and replace the outdated bookmark. Require a locally reviewed evidence reference, never an actual owner approval.",
-            "proof": "Alternate context review note identifying item, scope and version; Bookmark verified for the current K81 handoff is the source analogy."
+            "condition": "The archive index receipt is unavailable when the handoff is prepared. The counter receipt is independently verified, but the index time cannot yet be labelled from evidence.",
+            "recovery": "Hold D03, D04 and D05 without guessing. Obtain the missing current archive receipt from the assigned fictional records clerk; retain D02, create a scoped amendment, resolve from the current assignment and acknowledge both labels.",
+            "proof": "Verified current private assignment and exact amendment bookmark, both pinned original receipts, explicit incoming acknowledgment. No visit detail on board."
           }
         },
         {
           "id": "correction",
-          "title": "Correction and evidence withdrawal",
+          "title": "Withdrawn import receipt and superseded amendment",
           "classification": "fictional_simulation",
-          "trigger": "A saved link opens an expired shift; reject the stale copy and request current administrative notes.",
-          "outcome": "Affected candidate remains held until the revised evidence is verified. Unaffected completed checkpoints are retained. Measure: blocked decisions before/after review and time to revised evidence; source: Count shifts that request a second explanation after receiving the corrected handoff.",
+          "trigger": "A distinct fictional organization uses the same visit label K81. Its 06:50 arrival receipt and initially reviewed 07:10 upload receipt were used in amendment revision 1. The records clerk withdraws the import receipt after discovering an incorrect receipt revision.",
+          "outcome": "The incoming nurse explains 06:50 arrival and corrected 07:22 upload; the earlier 07:10 receipt and amendment remain separate historical evidence. The fictional shift requests one second explanation. Source measure: Count shifts that request a second explanation after receiving the corrected handoff.",
           "steps": [
             {
               "id": "step-01",
               "role": "registered-nurse",
               "pattern_ref": "pattern:M40",
               "needs": [],
-              "action": "Re-review only the affected checkpoint: Flag both entries and ask what each clock records before passing on a time.",
-              "proof": "Candidate evidence: Review ticket linking both entries to K81",
-              "scope": "correction-private-context"
+              "action": "Flag both observed entries without assuming that they represent the same event or passing on a provisional time.",
+              "proof": "Flagged original entry references and unlabelled values 06:50, 07:10; no provisional time shared.",
+              "scope": "fiction-k81-c"
             },
             {
               "id": "step-02",
@@ -278,9 +290,9 @@
               "needs": [
                 "step-01"
               ],
-              "action": "Re-review only the affected checkpoint: Check the desk receipt against the visit number and date.",
-              "proof": "Candidate evidence: Desk receipt showing arrival at 7.40 am",
-              "scope": "correction-private-context"
+              "action": "Match the dated desk receipt to the same scoped visit and original entry; read its exact label and clock value.",
+              "proof": "Checked desk receipt fixtures/correction-desk-r1.json, arrival=06:50.",
+              "scope": "fiction-k81-c"
             },
             {
               "id": "step-03",
@@ -289,9 +301,9 @@
               "needs": [
                 "step-01"
               ],
-              "action": "Re-review only the affected checkpoint: Find the import event for K81 and read the timestamp label.",
-              "proof": "Candidate evidence: Batch receipt showing upload at 8.05 am",
-              "scope": "correction-private-context"
+              "action": "Verify batch receipt identity, date, original entry, timestamp label and current revision; keep a withdrawn receipt as history only.",
+              "proof": "Checked batch receipt fixtures/correction-batch-r2.json, upload=07:22; current revision 2.",
+              "scope": "fiction-k81-c"
             },
             {
               "id": "step-04",
@@ -301,9 +313,9 @@
                 "step-02",
                 "step-03"
               ],
-              "action": "Re-review only the affected checkpoint: Label arrival and upload separately and link both receipts to the amended note.",
-              "proof": "Candidate evidence: Two labelled times with links to the original entries",
-              "scope": "correction-private-context"
+              "action": "Create the explicit label-only fictional amendment linking both independent receipt digests; retain source entries and superseded note, without altering them.",
+              "proof": "Private amendment rev 2, exact digest, original entry and receipt references, two distinct clock labels.",
+              "scope": "fiction-k81-c"
             },
             {
               "id": "step-05",
@@ -312,17 +324,17 @@
               "needs": [
                 "step-04"
               ],
-              "action": "Re-review only the affected checkpoint: Open the amendment in Klinik and repeat which time records arrival. Verify revised evidence before proposing the next action.",
-              "proof": "Candidate evidence: Handoff acknowledgement citing the amendment and 7.40 am; explicit item and revision match required.",
-              "scope": "correction-private-context"
+              "action": "Resolve the current private assignment and bookmark to the exact amendment; incoming worker explains both labelled times and acknowledges. Count follow-up shifts only after acknowledgment.",
+              "proof": "Scope, visit, date, shift and current amendment verified; incoming worker acknowledges arrival=06:50, upload=07:22; closed fictional count 1.",
+              "scope": "fiction-k81-c"
             }
           ],
           "interruption": {
             "before": "step-05",
             "owner": "incoming-nurse",
-            "condition": "A saved link opens an expired shift; reject the stale copy and request current administrative notes.",
-            "recovery": "Do not use withdrawn or ambiguous material; preserve permitted history and seek a current, correctly scoped owner-review proposal. Source analogue: Open K81 from the current assignment and replace the outdated bookmark.",
-            "proof": "Fictional replacement evidence token, source version and review note; original evidence type: Bookmark verified for the current K81 handoff"
+            "condition": "Before D05 the batch owner withdraws receipt revision 1 and the linked amended note becomes superseded. The current shift bookmark still points to that old amendment.",
+            "recovery": "Preserve the arrival receipt and prior note as history; block the withdrawn upload and dependent amendment/acknowledgment. Obtain the corrected upload receipt revision 2 (07:22), explicitly label and relink both originals in amendment revision 2, replace the stale bookmark, and acknowledge only the current amendment.",
+            "proof": "Verified current private assignment and exact amendment bookmark, both pinned original receipts, explicit incoming acknowledgment. No visit detail on board."
           }
         }
       ]
@@ -331,8 +343,8 @@
   "recipes": [
     {
       "id": "focused",
-      "title": "Focused role laboratory",
-      "summary": "Focused multi-actor laboratory in one bounded candidate model.",
+      "title": "One scoped documentation handoff rehearsal",
+      "summary": "All four collaborating roles in one bounded fictional handoff; no native World per role.",
       "worlds": [
         {
           "key": "lab",
@@ -349,8 +361,8 @@
     },
     {
       "id": "review-context",
-      "title": "Laboratory and separate review context",
-      "summary": "Independent local contexts with no native grant or shared private state.",
+      "title": "Independent documentation and shift-board review rehearsal",
+      "summary": "Two independent instances of the design; no shared private source records. Review uses its own evidence and may only propose a separately authorized owner/status receipt.",
       "worlds": [
         {
           "key": "lab",
@@ -367,7 +379,7 @@
           "from": "review",
           "to": "lab",
           "type": "references",
-          "purpose": "Review may consume an owner-authorized publication receipt only; no private source access."
+          "purpose": "Candidate two-field status receipt: correction owner and review status only, subject to owner authorization. No visit reference, date, time, bookmark, original receipt or clinical note crosses the relation."
         }
       ],
       "parameters": [

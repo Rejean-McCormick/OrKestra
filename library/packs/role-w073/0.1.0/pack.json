@@ -4,7 +4,7 @@
   "version": "0.1.0",
   "status": "candidate_design_only",
   "title": "Bus driver — Which stop serves the community centre?",
-  "description": "Role laboratory for workflow:W073. Design-time candidate only; original roles, decision evidence, patterns and authority remain with their owners. The bus driver can spot the difference between a route bulletin and the stop a connecting service expects to use.",
+  "description": "W073 multi-role step-free connection rehearsal with expiring approved bulletin, independently held window, verified replacement, matching shuttle confirmation, rider reply, dated handoff and minimized fictional route notice.",
   "upstream_sha256": "b5185c6e79050a05210c9f7508c788d7708b186d7a8decb2b765a561a3228a8f",
   "source_refs": [
     "workflow:W073",
@@ -13,30 +13,36 @@
     "pattern:M10",
     "pattern:M29",
     "pattern:M37",
-    "pattern:M26"
+    "pattern:M26",
+    "workflow:W074",
+    "workflow:W008"
   ],
   "source_records": [],
   "models": [
     {
       "id": "capability",
       "title": "Bus driver capability: Which stop serves the community centre?",
-      "summary": "Candidate local rehearsal boundary. The bus driver can spot the difference between a route bulletin and the stop a connecting service expects to use. Use only approved stop information in this simulation. Keep the rider’s contact details out of route notices.",
+      "summary": "Reconcile an expiring temporary-stop bulletin and a held connecting-shuttle window for a step-free transfer. Require current approved stop and access evidence, two-service agreement, rider confirmation and dated handoff. No actual transit direction, owner operation or route publication.",
       "facets": {
         "spheres": [
           "professional",
-          "civic"
+          "civic",
+          "associative"
         ],
         "scales": [
-          "organization",
-          "team"
+          "team",
+          "organization"
         ],
         "domains": [
-          "transport-production"
+          "mobility",
+          "transit",
+          "accessibility"
         ],
         "capabilities": [
           "coordinate",
           "verify",
           "correct",
+          "inform",
           "follow"
         ]
       },
@@ -52,13 +58,23 @@
           "id": "transit-dispatcher",
           "title": "Transit dispatcher",
           "workflow_refs": [
-            "workflow:W073"
+            "workflow:W073",
+            "workflow:W074"
           ]
         },
         {
           "id": "shuttle-attendant",
           "title": "Shuttle attendant",
           "workflow_refs": [
+            "workflow:W073",
+            "workflow:W074"
+          ]
+        },
+        {
+          "id": "transit-rider",
+          "title": "Transit rider (supporting participant)",
+          "workflow_refs": [
+            "workflow:W008",
             "workflow:W073"
           ]
         }
@@ -70,41 +86,60 @@
         "pattern:M10",
         "pattern:M29",
         "pattern:M37",
-        "pattern:M26"
+        "pattern:M26",
+        "workflow:W074",
+        "workflow:W008"
       ],
       "dossiers": [
         {
           "id": "intake",
-          "title": "Intake and context",
+          "title": "Step-free transfer request",
           "classification": "fictional",
-          "scope": "Original scenario only",
-          "question": "The trip sheet lists a temporary bus stop. A rider needs to meet the community centre shuttle at a step-free stop.",
+          "scope": "Original trip and requested transfer; private rider contact withheld",
+          "question": "Which trip and connection does the rider request, and which access requirement must the approved stop record meet?",
           "source_refs": [
-            "workflow:W073"
+            "workflow:W073",
+            "pattern:M01"
           ],
           "freshness": "not_applicable",
           "review_on": null
         },
         {
-          "id": "review",
-          "title": "Exception evidence",
+          "id": "bulletin",
+          "title": "Approved stop evidence and validity",
           "classification": "fictional",
-          "scope": "Affected checkpoint only",
-          "question": "The bulletin expires before the trip — which reviewed evidence resolves this?",
+          "scope": "Stop bulletin and access entry effective range; missing approval differs from an explicit inaccessible entry",
+          "question": "Does the versioned approved bulletin cover the entire reserved transfer window, including the required step-free feature?",
           "source_refs": [
-            "workflow:W073"
+            "workflow:W073",
+            "pattern:M38"
+          ],
+          "freshness": "not_applicable",
+          "review_on": null
+        },
+        {
+          "id": "transfer",
+          "title": "Community event independent transfer",
+          "classification": "fictional",
+          "scope": "Independent volunteer shuttle service, separate requests and reservations",
+          "question": "Can one expired stop reference be reconciled while preserving a second unaffected shuttle reservation?",
+          "source_refs": [
+            "workflow:W073",
+            "pattern:M10"
           ],
           "freshness": "not_applicable",
           "review_on": null
         },
         {
           "id": "revision",
-          "title": "Correction candidate",
+          "title": "Refused access entry and reviewed replacement",
           "classification": "fictional",
-          "scope": "Separate correction scenario",
-          "question": "The candidate notice expires before the event; report unavailable current evidence rather than promising transport.",
+          "scope": "Correction context; unfit or unapproved access evidence must not reach rider/route notice",
+          "question": "Which replacement was denied and which approved revision covers the window and is agreed by both services?",
           "source_refs": [
-            "workflow:W073"
+            "workflow:W073",
+            "pattern:M29",
+            "pattern:M37"
           ],
           "freshness": "not_applicable",
           "review_on": null
@@ -115,17 +150,17 @@
           "id": "original",
           "title": "Which stop serves the community centre?",
           "classification": "fictional_simulation",
-          "trigger": "Fictional source-pattern rehearsal: The trip sheet lists a temporary bus stop. A rider needs to meet the community centre shuttle at a step-free stop.",
-          "outcome": "Expected fictional finish: The rider confirms the temporary stop and the shuttle attendant acknowledges the agreed transfer. Measurement: Minutes from the rider’s transfer request to confirmation by the connecting shuttle.",
+          "trigger": "Fictional Route 8 trip sheet lists temporary T8; one rider requests a step-free connection to the community centre shuttle.",
+          "outcome": "Fictional rider confirms T8 and Centre shuttle; attendant acknowledges the same transfer. Request-to-shuttle-confirmation is 34 minutes. No public service or access assertion.",
           "steps": [
             {
               "id": "step-01",
               "role": "bus-driver",
               "pattern_ref": "pattern:M01",
               "needs": [],
-              "action": "Fictional checkpoint: Record the requested connection and the need for a step-free meeting point.",
-              "proof": "Candidate evidence: Trip reference and requested transfer time",
-              "scope": "original-private-context"
+              "action": "Record the fictional rider request REQ-73 for Route 8 connection to Centre shuttle and required step-free access.",
+              "proof": "Request REQ-73 at 2030-04-12T09:55:00, original trip and requested step-free window.",
+              "scope": "fiction-a-transfer-private"
             },
             {
               "id": "step-02",
@@ -134,9 +169,9 @@
               "needs": [
                 "step-01"
               ],
-              "action": "Fictional checkpoint: Verify the temporary stop code, effective dates and recorded access features.",
-              "proof": "Candidate evidence: Active bulletin lists stop T8 and step-free access",
-              "scope": "original-private-context"
+              "action": "Verify the initially approved bulletin revision 1 for T8, recorded step-free feature and effective range.",
+              "proof": "Approved historical revision 1 verified at 2030-04-12T10:04:00; expires 2030-04-12T10:20:00 before transfer.",
+              "scope": "fiction-a-transfer-private"
             },
             {
               "id": "step-03",
@@ -145,9 +180,9 @@
               "needs": [
                 "step-01"
               ],
-              "action": "Fictional checkpoint: Reserve a transfer window for the requested trip pending the confirmed stop code.",
-              "proof": "Candidate evidence: Transfer window held for the Route 8 connection",
-              "scope": "original-private-context"
+              "action": "Hold a transfer window 2030-04-12T11:00:00–2030-04-12T11:15:00 pending the confirmed stop; preserve independent reservations.",
+              "proof": "Independent hold REQ-73-held, exact scope/trip/window and pending stop.",
+              "scope": "fiction-a-transfer-private"
             },
             {
               "id": "step-04",
@@ -157,9 +192,9 @@
                 "step-02",
                 "step-03"
               ],
-              "action": "Fictional checkpoint: Match T8 to the transfer window and obtain the attendant’s agreement to meet there.",
-              "proof": "Candidate evidence: Both services confirm the same stop code and time",
-              "scope": "original-private-context"
+              "action": "Use replacement bulletin revision 2 and obtain separate confirmations for T8, same meeting point and window.",
+              "proof": "Revision 2 digest, approved full-window validity, two matching service confirmations; shuttle at 2030-04-12T10:29:00.",
+              "scope": "fiction-a-transfer-private"
             },
             {
               "id": "step-05",
@@ -168,9 +203,9 @@
               "needs": [
                 "step-04"
               ],
-              "action": "Fictional checkpoint: Explain the confirmed stop change and ask the rider to identify the meeting point.",
-              "proof": "Candidate evidence: Rider confirms T8 and the community centre shuttle",
-              "scope": "original-private-context"
+              "action": "Explain only the confirmed approved stop record, then collect rider readback bound to request, stop and shuttle.",
+              "proof": "Rider reply confirms exact replacement code, meeting point and shuttle; private contact not projected.",
+              "scope": "fiction-a-transfer-private"
             },
             {
               "id": "step-06",
@@ -179,34 +214,34 @@
               "needs": [
                 "step-05"
               ],
-              "action": "Fictional checkpoint: Acknowledge the transfer to the driver and record the actual meeting time.",
-              "proof": "Candidate evidence: Dated T8 handoff linked to the original request",
-              "scope": "original-private-context"
+              "action": "Record fictional dated actual meeting and attendant acknowledgement linked to REQ-73, no real transport.",
+              "proof": "Actual fictional meeting 2030-04-12T11:08:00, acknowledgement 2030-04-12T11:10:00 on same request and reservation.",
+              "scope": "fiction-a-transfer-private"
             }
           ],
           "interruption": {
             "before": "step-04",
             "owner": "transit-dispatcher",
-            "condition": "The bulletin expires before the trip",
-            "recovery": "Obtain the replacement bulletin and confirm a new meeting point with the shuttle before notifying the rider.",
-            "proof": "Stop and access entry valid throughout the transfer"
+            "condition": "Bulletin revision 1 expires at 10:20 before the 11:00–11:15 held transfer.",
+            "recovery": "Dispatcher obtains approved revision 2 valid through the window, with the reviewed T8 meeting B entry; both services agree before the rider receives fictional information.",
+            "proof": "Approved replacement revision 2, stop T8, access feature and validity covering the transfer; both services agree before rider notice."
           }
         },
         {
           "id": "transfer",
-          "title": "Transfer to fictional festival shuttle planning",
+          "title": "Accessible event shuttle with independent reservation",
           "classification": "fictional_simulation",
-          "trigger": "A community event stop differs between sign and service schedule; correlate its stop ID.",
-          "outcome": "A reviewed local candidate addresses this trigger with an equivalent evidence route. Measurement: elapsed minutes from alternative report to reviewed candidate; original measure remains Minutes from the rider’s transfer request to confirmation by the connecting shuttle.",
+          "trigger": "For a fictional community event, the temporary event-loop bulletin names E2 while a volunteer shuttle has a held window. A second independent request E18 remains unaffected.",
+          "outcome": "Fictional rider confirms E4 and Hall volunteer shuttle; attendant acknowledges the same transfer. Request-to-shuttle-confirmation is 28 minutes. No public service or access assertion.",
           "steps": [
             {
               "id": "step-01",
               "role": "bus-driver",
               "pattern_ref": "pattern:M01",
               "needs": [],
-              "action": "Apply the analogous checkpoint in fictional festival shuttle planning: Record the requested connection and the need for a step-free meeting point.",
-              "proof": "Candidate evidence: Trip reference and requested transfer time",
-              "scope": "alternate-private-context"
+              "action": "Record the fictional rider request REQ-E17 for Event loop E connection to Hall volunteer shuttle and required step-free access.",
+              "proof": "Request REQ-E17 at 2030-06-08T13:00:00, original trip and requested step-free window.",
+              "scope": "fiction-b-transfer-private"
             },
             {
               "id": "step-02",
@@ -215,9 +250,9 @@
               "needs": [
                 "step-01"
               ],
-              "action": "Apply the analogous checkpoint in fictional festival shuttle planning: Verify the temporary stop code, effective dates and recorded access features.",
-              "proof": "Candidate evidence: Active bulletin lists stop T8 and step-free access",
-              "scope": "alternate-private-context"
+              "action": "Verify the initially approved bulletin revision 1 for E2, recorded step-free feature and effective range.",
+              "proof": "Approved historical revision 1 verified at 2030-06-08T13:04:00; expires 2030-06-08T13:15:00 before transfer.",
+              "scope": "fiction-b-transfer-private"
             },
             {
               "id": "step-03",
@@ -226,9 +261,9 @@
               "needs": [
                 "step-01"
               ],
-              "action": "Apply the analogous checkpoint in fictional festival shuttle planning: Reserve a transfer window for the requested trip pending the confirmed stop code.",
-              "proof": "Candidate evidence: Transfer window held for the Route 8 connection",
-              "scope": "alternate-private-context"
+              "action": "Hold a transfer window 2030-06-08T14:00:00–2030-06-08T14:20:00 pending the confirmed stop; preserve independent reservations.",
+              "proof": "Independent hold REQ-E17-held, exact scope/trip/window and pending stop.",
+              "scope": "fiction-b-transfer-private"
             },
             {
               "id": "step-04",
@@ -238,9 +273,9 @@
                 "step-02",
                 "step-03"
               ],
-              "action": "Apply the analogous checkpoint in fictional festival shuttle planning: Match T8 to the transfer window and obtain the attendant’s agreement to meet there. Adapt the source item to the alternative trigger.",
-              "proof": "Candidate evidence: Both services confirm the same stop code and time; explicit item and revision match required.",
-              "scope": "alternate-private-context"
+              "action": "Use replacement bulletin revision 2 and obtain separate confirmations for E4, same meeting point and window.",
+              "proof": "Revision 2 digest, approved full-window validity, two matching service confirmations; shuttle at 2030-06-08T13:28:00.",
+              "scope": "fiction-b-transfer-private"
             },
             {
               "id": "step-05",
@@ -249,9 +284,9 @@
               "needs": [
                 "step-04"
               ],
-              "action": "Apply the analogous checkpoint in fictional festival shuttle planning: Explain the confirmed stop change and ask the rider to identify the meeting point.",
-              "proof": "Candidate evidence: Rider confirms T8 and the community centre shuttle",
-              "scope": "alternate-private-context"
+              "action": "Explain only the confirmed approved stop record, then collect rider readback bound to request, stop and shuttle.",
+              "proof": "Rider reply confirms exact replacement code, meeting point and shuttle; private contact not projected.",
+              "scope": "fiction-b-transfer-private"
             },
             {
               "id": "step-06",
@@ -260,34 +295,34 @@
               "needs": [
                 "step-05"
               ],
-              "action": "Apply the analogous checkpoint in fictional festival shuttle planning: Acknowledge the transfer to the driver and record the actual meeting time.",
-              "proof": "Candidate evidence: Dated T8 handoff linked to the original request",
-              "scope": "alternate-private-context"
+              "action": "Record fictional dated actual meeting and attendant acknowledgement linked to REQ-E17, no real transport.",
+              "proof": "Actual fictional meeting 2030-06-08T14:12:00, acknowledgement 2030-06-08T14:14:00 on same request and reservation.",
+              "scope": "fiction-b-transfer-private"
             }
           ],
           "interruption": {
             "before": "step-04",
             "owner": "transit-dispatcher",
-            "condition": "The alternative record is not yet attributable to the correct item and revision. A community event stop differs between sign and service schedule; correlate its stop ID.",
-            "recovery": "Adapt the source exception review to the alternate item: Obtain the replacement bulletin and confirm a new meeting point with the shuttle before notifying the rider. Require a locally reviewed evidence reference, never an actual owner approval.",
-            "proof": "Alternate context review note identifying item, scope and version; Stop and access entry valid throughout the transfer is the source analogy."
+            "condition": "E2 bulletin expires; the separate E18 reservation must remain intact.",
+            "recovery": "Review new approved E4 record for E17 only, confirm both services and retain the separately held E18 window.",
+            "proof": "Approved replacement revision 2, stop E4, access feature and validity covering the transfer; both services agree before rider notice."
           }
         },
         {
           "id": "correction",
-          "title": "Correction and evidence withdrawal",
+          "title": "Denied access entry and corrected approved bulletin",
           "classification": "fictional_simulation",
-          "trigger": "The candidate notice expires before the event; report unavailable current evidence rather than promising transport.",
-          "outcome": "Affected candidate remains held until the revised evidence is verified. Unaffected completed checkpoints are retained. Measure: blocked decisions before/after review and time to revised evidence; source: Minutes from the rider’s transfer request to confirmation by the connecting shuttle.",
+          "trigger": "A temporary bulletin expires before a fictional step-free library shuttle connection. A draft replacement C2 records non-step-free access and is explicitly refused.",
+          "outcome": "Fictional rider confirms C3 and Library shuttle; attendant acknowledges the same transfer. Request-to-shuttle-confirmation is 40 minutes. No public service or access assertion.",
           "steps": [
             {
               "id": "step-01",
               "role": "bus-driver",
               "pattern_ref": "pattern:M01",
               "needs": [],
-              "action": "Re-review only the affected checkpoint: Record the requested connection and the need for a step-free meeting point.",
-              "proof": "Candidate evidence: Trip reference and requested transfer time",
-              "scope": "correction-private-context"
+              "action": "Record the fictional rider request REQ-C32 for Route C connection to Library shuttle and required step-free access.",
+              "proof": "Request REQ-C32 at 2030-09-03T08:50:00, original trip and requested step-free window.",
+              "scope": "fiction-c-transfer-private"
             },
             {
               "id": "step-02",
@@ -296,9 +331,9 @@
               "needs": [
                 "step-01"
               ],
-              "action": "Re-review only the affected checkpoint: Verify the temporary stop code, effective dates and recorded access features.",
-              "proof": "Candidate evidence: Active bulletin lists stop T8 and step-free access",
-              "scope": "correction-private-context"
+              "action": "Verify the initially approved bulletin revision 1 for C1, recorded step-free feature and effective range.",
+              "proof": "Approved historical revision 1 verified at 2030-09-03T08:56:00; expires 2030-09-03T09:10:00 before transfer.",
+              "scope": "fiction-c-transfer-private"
             },
             {
               "id": "step-03",
@@ -307,9 +342,9 @@
               "needs": [
                 "step-01"
               ],
-              "action": "Re-review only the affected checkpoint: Reserve a transfer window for the requested trip pending the confirmed stop code.",
-              "proof": "Candidate evidence: Transfer window held for the Route 8 connection",
-              "scope": "correction-private-context"
+              "action": "Hold a transfer window 2030-09-03T10:00:00–2030-09-03T10:15:00 pending the confirmed stop; preserve independent reservations.",
+              "proof": "Independent hold REQ-C32-held, exact scope/trip/window and pending stop.",
+              "scope": "fiction-c-transfer-private"
             },
             {
               "id": "step-04",
@@ -319,9 +354,9 @@
                 "step-02",
                 "step-03"
               ],
-              "action": "Re-review only the affected checkpoint: Match T8 to the transfer window and obtain the attendant’s agreement to meet there. Verify revised evidence before proposing the next action.",
-              "proof": "Candidate evidence: Both services confirm the same stop code and time; explicit item and revision match required.",
-              "scope": "correction-private-context"
+              "action": "Use replacement bulletin revision 3 and obtain separate confirmations for C3, same meeting point and window.",
+              "proof": "Revision 3 digest, approved full-window validity, two matching service confirmations; shuttle at 2030-09-03T09:30:00.",
+              "scope": "fiction-c-transfer-private"
             },
             {
               "id": "step-05",
@@ -330,9 +365,9 @@
               "needs": [
                 "step-04"
               ],
-              "action": "Re-review only the affected checkpoint: Explain the confirmed stop change and ask the rider to identify the meeting point.",
-              "proof": "Candidate evidence: Rider confirms T8 and the community centre shuttle",
-              "scope": "correction-private-context"
+              "action": "Explain only the confirmed approved stop record, then collect rider readback bound to request, stop and shuttle.",
+              "proof": "Rider reply confirms exact replacement code, meeting point and shuttle; private contact not projected.",
+              "scope": "fiction-c-transfer-private"
             },
             {
               "id": "step-06",
@@ -341,17 +376,17 @@
               "needs": [
                 "step-05"
               ],
-              "action": "Re-review only the affected checkpoint: Acknowledge the transfer to the driver and record the actual meeting time.",
-              "proof": "Candidate evidence: Dated T8 handoff linked to the original request",
-              "scope": "correction-private-context"
+              "action": "Record fictional dated actual meeting and attendant acknowledgement linked to REQ-C32, no real transport.",
+              "proof": "Actual fictional meeting 2030-09-03T10:09:00, acknowledgement 2030-09-03T10:11:00 on same request and reservation.",
+              "scope": "fiction-c-transfer-private"
             }
           ],
           "interruption": {
             "before": "step-04",
             "owner": "transit-dispatcher",
-            "condition": "The candidate notice expires before the event; report unavailable current evidence rather than promising transport.",
-            "recovery": "Do not use withdrawn or ambiguous material; preserve permitted history and seek a current, correctly scoped owner-review proposal. Source analogue: Obtain the replacement bulletin and confirm a new meeting point with the shuttle before notifying the rider.",
-            "proof": "Fictional replacement evidence token, source version and review note; original evidence type: Stop and access entry valid throughout the transfer"
+            "condition": "Revision 1 expires; draft revision 2 is denied because the access entry does not meet the request. No notice may use the draft.",
+            "recovery": "Record the refused version, obtain approved revision 3 for C3 with step-free entry covering the entire held window, and reconfirm both services.",
+            "proof": "Approved replacement revision 3, stop C3, access feature and validity covering the transfer; both services agree before rider notice."
           }
         }
       ]
@@ -360,8 +395,8 @@
   "recipes": [
     {
       "id": "focused",
-      "title": "Focused role laboratory",
-      "summary": "Focused multi-actor laboratory in one bounded candidate model.",
+      "title": "Single step-free connection laboratory",
+      "summary": "One bounded trip collaboration with driver, dispatcher, shuttle attendant and rider roles.",
       "worlds": [
         {
           "key": "lab",
@@ -378,25 +413,25 @@
     },
     {
       "id": "review-context",
-      "title": "Laboratory and separate review context",
-      "summary": "Independent local contexts with no native grant or shared private state.",
+      "title": "Independent transit and shuttle collaboration laboratories",
+      "summary": "Separate transit/shuttle contexts reuse the same capability; only a reviewed approved route notice reference crosses proposed design boundary.",
       "worlds": [
         {
           "key": "lab",
           "model": "capability"
         },
         {
-          "key": "review",
+          "key": "partner",
           "model": "capability"
         }
       ],
       "default_world": "lab",
       "relations": [
         {
-          "from": "review",
+          "from": "partner",
           "to": "lab",
           "type": "references",
-          "purpose": "Review may consume an owner-authorized publication receipt only; no private source access."
+          "purpose": "Candidate reference to approved stop notice only, never personal rider contact, trip request or reservation records."
         }
       ],
       "parameters": [

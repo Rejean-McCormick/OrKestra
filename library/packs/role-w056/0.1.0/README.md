@@ -1,55 +1,90 @@
-# W056: A quieter place for the morning brief
+# W056 — A quieter place for the morning brief
 
-**Assignment R056 | role-w056@0.1.0 | Candidate design only**
+Assignment R056 | role-w056@0.1.0 | Revised candidate, design only; maintainer review required.
 
-## Capability and roles
-The adviser can translate an individual request into a practical booking while keeping the explanation private. The role lab supports a bounded collaboration, not a native World per role. All participants are fictional. Each actor proposes or supplies checkpoint evidence; any real approval belongs to the designated owner.
+## Capability and authority boundary
 
-- **Human resources adviser** (human-resources-adviser): checkpoint proposals: Ask what would help during the briefing and record the employee’s preferred setup.; Send only the agreed room features, time and duration to the coordinator.; Check the employee’s response and verify what colleagues can see on the calendar.. Receives prerequisite evidence for D03, D06. Source references: workflow:W056. No role title confers owner permissions.
-- **Employee** (employee): checkpoint proposals: Review the proposed room request and agree on the wording and recipients.; Try the room during the brief and report privately whether it meets the request.. Receives prerequisite evidence for D02, D05. Source references: workflow:W056. No role title confers owner permissions.
-- **Room coordinator** (room-coordinator): checkpoint proposals: Reserve a quiet room with a connection to the team briefing for the trial.. Receives prerequisite evidence for D04. Source references: workflow:W056. No role title confers owner permissions.
+A reusable collaborative work boundary for confidential intake, employee-controlled scheduling wording and recipients, a neutral trial-room booking, private follow-up and audience visibility review. This is coordination of a fictional trial, not a clinical assessment, employment decision, accommodation ruling, general calendar application or permission engine. The requester need not disclose a diagnosis or any real personal details. No outward publication or native effect is authorized.
 
-## Source-to-local coverage
-Native references identify the source graph, not native operations implemented here. Checkpoint labels and proof descriptions refer to the source pattern only.
+| Actor | Source reference and mapping | Receives/sees | Owns or proposes in the rehearsal | Accepts/handoff |
+|---|---|---|---|---|
+| Human resources adviser | W056 focal actor, exact | Private request, employee permission, neutral booking receipt, private feedback and restricted review evidence | Proposes practical room setup, scoped excerpt, containment and follow-up; checks exact audience view | Employee agrees to wording and recipients; room coordinator receives only agreed scheduling excerpt; adviser reviews trial, not an employment or legal determination |
+| Employee | W056 exact authored actor D02/M07 and D05/M55, not a separate focal W role | Own request, proposed excerpt, trial booking and private assessment | May agree, refuse, withdraw or narrow message; reports whether trial meets request | Adviser receives exact permission and restricted assessment; no role label grants access |
+| Room coordinator | W056 exact authored actor D04/M10; W051 also names room coordinator at D02/M10 as a verified booking analogy | Approved features, time, duration; neutral booking, not reason, feedback or incident | Proposes confirmation of a room capable of joining the briefing | Adviser and employee receive fictional booking receipt; actual calendar/room authority external |
+| Colleagues / guest | Fictional passive audience, not a decision actor; no W role invented | Neutral calendar booking only | No review, consent or permission authority | No private handoff |
 
-| Decision | Pattern | Actor | Local step | Guard review | Source prerequisites |
-|---|---|---|---|---|---|
-| D01 | M01 | Human resources adviser | step-01 | False; normal fixture evidence still required | none |
-| D02 | M07 | Employee | step-02 | Requires fictional review evidence; not permission | D01 |
-| D03 | M14 | Human resources adviser | step-03 | Requires fictional review evidence; not permission | D02 |
-| D04 | M10 | Room coordinator | step-04 | False; normal fixture evidence still required | D03 |
-| D05 | M55 | Employee | step-05 | False; normal fixture evidence still required | D04 |
-| D06 | M54 | Human resources adviser | step-06 | Requires fictional review evidence; not permission | D05 |
+W056 is the exact source for all material decision actors. W051 is a supporting booking analogy only, not a separately adopted coordinator mandate. No grant is derived from role, title, translation, source place or pattern. Actual designated review group would be defined under owner policy and employee-approved scope; this fixture nominates only employee and adviser.
 
-Original exception before D05 (step-05), pattern M40, owner Human resources adviser: The calendar copied a private note. Recovery: Restrict the event, replace the copied note with the agreed title and follow up on any prior exposure. Proof: Clean team preview and a restricted incident record.
+## Source-to-local decision coverage
 
-Source success measure: **Number of people outside the designated review group who can see the reason for the request.** No numeric result is asserted from simulation.
+Source file: kOA-Workflow_Code_snapshot.zip / data/roles/W056.json, SHA-256 480a53fa80f2b7eb55f8d4a63296c7a36e457ab20db169d1a73a722732c42311. Original native decision IDs retained in replay.json mapping only; local IDs are independent. W/M references are pinned to the frozen source registry. Source place references (Orgo/Kor) are documentary cues, not interfaces.
 
-## Rehearsal matrix
+| Source | Pattern | Native actor | Local step and replay evidence | Guard review and prerequisites |
+|---|---|---|---|---|
+| D01 | M01 | Human resources adviser | step-01 — restricted request and designated review group | false; no predecessor; private intake still required |
+| D02 | M07 | Employee | step-02 — dated agreement to exact proposal fingerprint, version and recipients | true; D01; current, unrevoked employee permission, never actual authorization |
+| D03 | M14 | Human resources adviser | step-03 — exact approved features, start, duration and recipients, linked permission | true; D02; reject refused/stale version, extra recipients, or reason |
+| D04 | M10 | Room coordinator | step-04 — scoped room booking confirmation and neutral title | false; D03; same approved proposal and case |
+| D05 | M55 | Employee | step-05 — private assessment after the actual fictional trial time, same booking | false; D04; source interruption must be resolved before trial; no invented acceptance |
+| D06 | M54 | Human resources adviser | step-06 — private assessment, clean team preview and restricted incident fingerprints | true; D05; current audience visibility and historical exposure reviewed separately |
 
-| Scenario | Trigger | Expected checkpoint result |
-|---|---|---|
-| Original | An employee asks privately for a quieter place to join the morning team briefing. | The employee confirms the trial arrangement works and the team calendar reveals only the room booking. |
-| Alternative context | A private request for a quieter meeting location requires a scoped calendar change. | Evidence reviewed specifically for the alternate organization, not inherited from the original. |
-| Correction/refusal | A shared calendar includes the private reason; hide the reason and keep only the permitted room change candidate. | Hold the affected route, keep independent evidence, require revised source version and scoped recovery before local completion. |
+Original interruption: **before D05**, M40, Human resources adviser. The calendar copied a private note. Restrict event, replace copied note with agreed title, follow up on prior exposure. Proof: clean team preview and restricted incident record. D01–D04 remain completed; the booking confirmation is retained while visibility is corrected, not repeated. A refusal/withdrawal before D03 in the correction variant instead invalidates the old D02 permission while preserving D01; only the replacement may proceed. Variant interruption is a local adaptation, not a second native M40 route.
 
-`replay.json` contains explicit fictional per-step evidence tokens and scope/version checks, interruption, retained/checkpoint-blocking expectations and final expected state. The alternative context replaces the subject but uses the same source graph as a pattern analogy, not a new verified workflow. The correction case uses explicit missing or withdrawn evidence; the original source exception is not silently discarded.
+Source success measure: **Number of people outside the designated review group who can see the reason for the request.**
 
-To inspect native-source examples, authorized developers may open the supplied kOA-Workflow source's standalone Workflow Studio, select 100 roles, then W056, Brief and Rehearse the interruption. That native exercise is not executed here, and this pack offers no adapter. To check this pack locally: `python library/packs/role-w056/0.1.0/check_replay.py`, then `python -m orkestra preview library/packs/role-w056/0.1.0/composition.json` and `python -m orkestra assembly library/packs/role-w056/0.1.0/assembly.json`.
+## Rehearsal and variants
 
-## Model and recipe matrix
-| Model | Recipe | World keys | Boundary |
+All identifiers, organizations, times, messages, evidence and readings below are fictional. Both observable potential visibility and separately stated confirmed viewing are not claims about an actual person. No private/identifiable data supplied.
+
+| Scenario | Trigger and distinct exception | Expected outcome | Current visible outside group before → after | Historical potential / confirmed |
+|---|---|---|---|---|
+| original, fiction-a | Archive office daily briefing; calendar description copied private note, one duplicate notification | Restrict affected representations, neutral Room A1 booking, private trial response and incident follow-up | 3 → 0 | 3 / 1, two viewers unknown |
+| transfer, fiction-b | Distributed community workshop hybrid briefing; neutral calendar but stale forwarded invitation copy exposes reason to external facilitator | Contain retained invitation channel, preserve connected Room B2 booking, verify clean team view | 1 → 0 | 1 / 0 confirmed, actual viewing unknown |
+| correction, fiction-c | Service desk employee withdraws earlier scheduling permission naming an extra recipient before any send | Hold D02/D03; obtain narrower v2 approval, send to coordinator only, neutral Room C3, private trial | 0 → 0 | 0 / 0 in defined fixture |
+
+The measure counts distinct outside readers across the provided fixture view channels, not the number of copies, calendar events or confirmed actual readers. Coordinator counts outside the designated private review group. It is calculated from the scoped roster and exact fictional reason in the exposed views; unknown audiences are rejected, not silently counted as zero. A neutral title alone does not establish absence of leakage. Current clean visibility does not erase possible past exposure; confirmed viewing is recorded separately and unobserved viewing remains unknown. No general text-classification, DLP, monitoring, external delivery, data revocation or real access enforcement is implemented.
+
+### Inspect or run
+
+From repository root:
+
+    python library/packs/role-w056/0.1.0/check_replay.py
+    python -m orkestra preview library/packs/role-w056/0.1.0/composition.json
+    python -m orkestra assembly library/packs/role-w056/0.1.0/assembly.json
+
+Read replay.json decision_mapping and source_exception; then each scenario's initial, evidence, exposure_views, recovery and expected_before/after. The initial state has no completed work or outgoing message. Evidence entries contain fictional flag, case, scope, scoped actor, timestamp and concrete payload. D02 fingerprints the exact proposed wording, time, duration and recipient list; D03 matches both proposal and permission; D04 matches proposal; D05 links booking and private review group; D06 checks the assessment, incident and preview fingerprints. For original/transfer, before recovery step-05 and step-06 are blocked, D01–D04 retained; after verified containment and follow-up all six are locally complete. In correction, check the withdrawn v1 and replacement current v2; before recovery only intake is retained. The checker rejects cross-scope actor/evidence, revoked or mismatched approval, extra recipients, copied note in clean view, missing follow-up and altered assessment/fingerprint. All checks operate on fixed local fixtures, not a workflow executor or production access-control system.
+
+Owner-native inspection: with authorized access to the supplied kOA-Workflow snapshot, docs/studio.md (English edition 1.2) directs opening kOA-Workflow-Studio.html in an offline desktop browser. Select **100 roles**, search **W056**, open **Brief**, then **Open** and **Rehearse the interruption**. Review R1 before D05, sample evidence and scoped sign-off; inspect History for consequences. Use only fictional examples. Native owner tool was not executed or qualified here; no adapter or import format fabricated. The local checker is not a substitute for those owner semantics.
+
+## Privacy projection and boundaries
+
+| Data | Private review group (employee and adviser) | Coordinator | Team calendar / guest |
 |---|---|---|---|
-| capability | focused | lab (default) | Multi-actor local work context |
-| capability | review-context | lab (default), review | Independent contexts using the same reusable model; candidate reference to authorized publication receipt only. |
+| Reason, personal context, preferred setup notes | Restricted request | No reason or notes | Never |
+| Consent record, version, named recipients, withdrawal | Restricted review | Only exact approved scheduling excerpt to coordinator; no private consent log | Never |
+| Room features, start and duration | Exact approved proposal | Allowed scoped excerpt only | Start/duration as booking, no reason/features explanation |
+| Room, neutral title, time, duration | Booking confirmation | Booking confirmation | Only authorized neutral booking fields |
+| Employee assessment and trial outcome | Restricted feedback | No assessment | Never |
+| Incident, reader exposure/history and follow-up | Restricted reviewer evidence | No incident access inferred | Never |
 
-All recipes carry organization, territory and language parameters. The second assembly fixture reuses the model in an independent fictional organization. No cross-Universe read, permission inheritance, native import or actual publication is proposed. A useful future combination is a reviewed role pack for an exact collaborating workflow (where reference matches); such reuse remains proposed.
+Private logs do not belong in calendar metadata, descriptions, attendee notes or copied invitations. No public release is authorized. Fictional D02 agreement covers exact candidate scheduling message, not publication, private-record transfer or clinical disclosure. Separate actual owner authorization, retention and consent/revocation rules required; missing evidence is not proof of zero visibility. Distinct contexts never inherit recipients or private evidence.
 
-## Privacy and scope
-Source-specific boundary: **Simulate coordination of a trial arrangement only. The employee reviews the wording before the adviser shares any scheduling request.** The only data projected by the local checker is a fictional case reference and review state; all domain details remain private fixture evidence. The named allowed projection is a demonstration, not real authority to publish. Real editions must map permitted fields to owner policy and review before a publication receipt; no source permission is inferred from roles or translated labels.
+## Model / recipe matrix
 
-## Owner references and reuse
-Kontexte frame `photo-ou-pas` is an existing frame ID in the catalogue's pinned index. Candidate analogy only, not a mission created or adopted by the owner.
-Selected bindings: koa-workflow.role-rehearsal; kontexte.mission-frames; orgo.operational-work. The domain handoff is required for owner-native use but remains unresolved; references never imply grants. Source evidence dates are capture dates, not live status. Omitted alternatives: Konfid (konfid.policy-binding): no direct dependency required for local rehearsal; owner contract unresolved.; KeyFlow (keyflow.parameter-forms): no direct dependency required for local rehearsal; owner contract unresolved..
+| Model | Recipe | Local keys | Reuse and boundary |
+|---|---|---|---|
+| capability | focused | lab (default) | One multi-role confidential trial coordination context; all three actors with scoped projections |
+| capability | review-context | lab (default), review | Same model reused in independent candidate work boundaries; typed references edge may point only to a separately authorized neutral booking/review receipt, not private evidence |
 
-See REVIEW.md for exact source pins, tests, and qualification gaps.
+Parameters: organization, territory, language. Example composition.json selects focused using exact pack bytes, fictional archive office; assembly.json additionally selects review-context for independent fictional workshop. Distinct scope keys protect independent organizations; shared blueprint ID is not shared record access. In a real environment the designated confidential review group and owner-administered room/calendar workspace may be distinct World/application contexts. A native World must be admitted by the Worlds owner based on real context and authority boundaries, not automatically built one per role. Multi-role reuse proposals only: W051 administrative assistant for calendar corrections, W052 office receptionist for neutral reception/room communication where materially applicable, W058 team supervisor for neutral briefing coordination; no sibling import, dependency or access grant. Private employee review must not be delegated to those roles. Example neutral receipt linkage would be reviewed by the scheduling owner; no actual receipt or publication claimed.
+
+## Owner bindings
+
+- kOA-Workflow koa-workflow.role-rehearsal: required documentary reference, exact W056/D/M graph and roles; no Studio duplication or adopted native converter.
+- Kontexte kontexte.mission-frames: optional existing index frame photo-ou-pas (La photo et le choix — publishing or protecting a creation) as limited analogy for deliberate choice before disclosure. Not an HR mission bank, policy or native mapping; retain frame ID and catalogue file pointer.
+- Orgo orgo.operational-work: required handoff proposal after documentary workflow reference. Owner owns cases, tasks and effects. Exact private request, approved scheduling excerpt, room/calendar operation, receipts, identity binding, supported version and adopted contract are unresolved. Both assembly contexts block. No state write.
+- Konfid konfid.policy-binding: optional reference for scope, containment, revocation and app-local policy. Branch 08 is not a native universal grant or adopted production transport. Apps must enforce authorization; employee agreement is not an application credential.
+- KeyFlow keyflow.parameter-forms: inspected, excluded because a fixed scoped scheduling excerpt and versioned approval are sufficient for this rehearsal. Future local forms require pinned owner definition and explicit grants; no independent form engine.
+- Kor/Spaces/Wormhole, Worlds Manager, other ecosystem applications: source places or possible later composition only. No live connector, cross-Universe edge, publication authority, DaaT/IK activation or implicit grant.
+
+REVIEW.md includes source hashes, check evidence and authority gaps. changes.json identifies the prior and revised candidate bytes; maintainer must review any replacement.

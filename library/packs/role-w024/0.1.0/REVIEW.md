@@ -1,30 +1,41 @@
-# R024 Review
+# R024 candidate review
 
-Status: candidate design only; locally generated and source-mapped. Native qualification unresolved.
+## Disposition
+Revised local design candidate for role-w024@0.1.0, not admitted immutable bytes. Generic checkpoint prompts were audited against the exact source. This revision supplies concrete raw-byte-pinned fictional artifacts, separately checked destination and cover branches, actual duplicate history reconciliation, refusal and revision evidence, final receipt and board allowlist checks. Earlier contributions were neither modified nor merged. Maintainer review is required before replacement.
 
-- Source: kOA-Workflow_Code_snapshot.zip / data/roles/W024.json, SHA-256 `3edf156c4a0a953fcf0f855d8367ab9de93a6f8aaa8077db57e2b555edd13ba4` matched exact source bytes and frozen index. All source decision/pattern IDs and exception mapping preserved; all roles trace to a verified authored actor or focal workflow record. No assumption of native role grant.
-- Pack SHA-256: `9302d319cd78a776972c94c6109402beb29bcf394865f5fcc37771a9d28e85d7`; binding SHA-256: `02498e29935bc1309c870ea73a0b0cfeba52c0c5786ea9be4863a54976f4a009`.
-- Source index SHA-256: `b5185c6e79050a05210c9f7508c788d7708b186d7a8decb2b765a561a3228a8f`; ecosystem SHA-256: `e26a3388ac1531936b3dcac4f99a3f95f057613c8c54118ba5f920cfc8615783`.
-- Verified candidate owner evidence bytes in prompt:
-- koa-workflow.role-rehearsal: docs/roles.md SHA-256 d9202a2399cee3ee74df639880ccfba90d6239adf88bff2cb89463c8dce5f1d6
-- kontexte.mission-frames: docs/banque-worlds/INDEX_TRAMES_EXISTANTES.md SHA-256 71cb9588dabbc226e8e08899d2cd74816e88ddfaa27e11eccc2d430de9966854, docs/ekole-orgo/03_FRAME_UNIVERSEL_ROLES_ET_MISSIONS.md SHA-256 e0196cccf2d8c219afe11af1208be8a7ce87c8f1c5514d91b11c5e2a87624da9
-- orgo.operational-work: README.md SHA-256 43b5050baa59d0a1068a43843bfa0e7e5065eded22b2158d142739ab37cc80cc
-- kor.mobile-projection: README.md SHA-256 e9f5d638665360c81a18385f550b9a5806588f1a2736f906fde351c92323761f
-- konfid.policy-binding: docs/BRANCH08_POLICY_BRIDGE.md SHA-256 c1d599a6fa5874a5b205e61b88618c422abe859e5ce9d4e8439c35647d636825
-- Rights: source references/decision labels are for the supplied private design exercise; no upstream licensing or redistribution right asserted. No external factual source or personal data used. Capture is partial and source contract versions are not adopted.
-- Scope/privacy: Rehearse the handoff in a fictional building. Limit the transport board to the trip reference, location and status. The replay checker uses synthetic evidence and holds unauthorized projection; no clinical, legal, financial, hiring or construction advice/decision, live credentials or actual owner data. Edge/reference semantics need owner review.
-- Remaining gap: adaptation variants are design-level analogies using the same decision pattern route and fictional evidence tokens, not validated native scenario conversions. The local checker validates the declared graph and synthetic token checks, not domain evidence authenticity, rights, or true approvals. Domain reviewer must evaluate substantive analogy and source scope before reuse.
-- Local test status: schema/semantic pack and sidecar validation passed during build. Replay, composition and scoped assembly results recorded below after execution.
+## Sources and rights
+- Exact W024 source file hash 3edf156c4a0a953fcf0f855d8367ab9de93a6f8aaa8077db57e2b555edd13ba4. Six decisions and seven M refs including M41 verified with source guards and dependencies; W036/W052/W058/W085 role refs are explicit analogies.
+- Both frozen indices match supplied pins; 401 upstream refs (196 unique source files), 55 owners and 62 selected evidence files verified against the expanded SmartDump. All catalogue evidence for five referenced owners was consulted and byte-checked. Source-verification.json records exact owner/member pins, supplementary source docs and existing Kontexte frame. No adopted contracts.
+- Orgo's contract surface describes native task/case boundaries, but does not establish a bilateral supported HospitalOps or OrKestra escort profile. HospitalOps is the original source workshop station, not a separately identified capability in the frozen catalogue. No Klinik/Pathos mapping inferred.
+- No public-source candidates or third-party content beyond source references and minimal mapping descriptions. All concrete data are fictional, no source files or private records copied. Byte identity does not establish permissions, license, current facts or qualification; any reuse of owner content or actual data requires owner review.
 
-## Executed scoped checks
+## Executed validation
+| Check | Actual result |
+|---|---|
+| python -m orkestra validate | PASS; 143 packs, 143 overlays, 401 refs, 55 components |
+| python -m unittest discover -s tests -v | PASS; 42/42 |
+| node --test tests/launchpad.test.js | PASS; 5/5 |
+| python tools/verify_upstream.py SMARTDUMP | PASS; 401 refs, 196 unique files, no mismatches |
+| python tools/verify_ecosystem.py SMARTDUMP | PASS; 55 owners, 62 evidence files, no mismatches |
+| python library/packs/role-w024/0.1.0/check_replay.py | PASS; 3 positive scenarios and 74 deliberate rejection checks; created duplicates 1/0/0, active duplicates 0/0/0, completed originals 1/1/1 |
+| python -m orkestra preview library/packs/role-w024/0.1.0/composition.json | PASS; candidate-only, not native-importable |
+| python -m orkestra assembly library/packs/role-w024/0.1.0/assembly.json | PASS as local preview; 2 independent scopes BLOCKED by required Orgo handoff, optional Kor proposal unresolved, no owner approval/native effect/cross-scope access |
+| Modified pack / overlay SHA-256 | PASS; each rejected with CLI exit 2 |
+| Scope | PASS; all 1,769 checkpoint files outside reserved path unchanged, both indices preserved |
 
-- `python check_replay.py`: PASS, 27 fixture assertions/check groups across 3 scenarios; no native effect.
-- Composition via baseline `orkestra.core.preview`: PASS with exact pack pin.
-- Assembly via baseline `orkestra.ecosystem.assembly` against isolated candidate root: PASS; two independently scoped contexts and required unresolved owner handoff blocked. Plan fingerprint `2efc93c7a338e35fbd3bbd3fae4df681103114e007c2a6bd6688b9a45bd5afbd`.
-- Negative exact sidecar pin rejection: PASS. No inherited permission/native effect/cross-scope data access.
+Full machine-readable observed outputs are in test-results.json. The fixture checker is not an owner runtime, live transport board, physical escort, workflow engine, staffing/identity service or security enforcement. Owner Studio replay, operational qualification, real receipt validation and deployment were not run.
 
-- Shared test on role-only integration stage: /opt/codex/runtimes/codex-primary-runtime/dependencies/python/bin/python -m orkestra validate — PASS.
+## Raw-byte digest comparison
+| Artifact | Checkpoint SHA-256 | Revised SHA-256 |
+|---|---|---|
+| pack.json | 9302d319cd78a776972c94c6109402beb29bcf394865f5fcc37771a9d28e85d7 | 3baf864b585a8b7ff736c8d5c4dfe9d85de77b84f5a6e1df8bdcaa0341bbcefb |
+| bindings.json | 02498e29935bc1309c870ea73a0b0cfeba52c0c5786ea9be4863a54976f4a009 | f2020b9b61a715cd9e4a6de87a90b6f692e8ec6e7591b8696fa3ec5627a507a5 |
+| replay.json | ea6a7a76ab605a171549851c9f4ae056f40a266d69625a218548f47a1cc09463 | 9f8efa2692487e9145e3baeb6cb6c60c976076b04a52264cc18d356fe6290e68 |
 
-- Shared test on role-only integration stage: /opt/codex/runtimes/codex-primary-runtime/dependencies/python/bin/python -m unittest discover -s tests -v — FAIL/NOT RUN (exit 1); see central role-validation summary. Baseline tests must remain unchanged in branch work..
+See digest-changes.json for full file-level changes (manifest excludes its own digest), and digest-pinned composition and assembly requests.
 
-- Shared test on role-only integration stage: node --test tests/launchpad.test.js — PASS.
+## Remaining authority and scope gaps
+- Native Orgo roster/handoff, duplicate reconciliation and actual receipt contract need exact supported version/digest, bilateral adoption, app-local identity/policy, authorization and verifiable receipt. The original HospitalOps place has no identified separate owner binding in this catalogue and the assignment does not assert an alternative owner.
+- Kor optional mobile projection requires owner-filtered data, same scope, adopted profile and separate permission; Konfid's production policy bridge is unresolved. No shared records, cross-Universe edge, DaaT or IK adoption.
+- No owner clinical or patient data is used. Source role labels and fictional principal tokens imply no real permission; receipts and acceptance flags are test evidence, not authentic owner records. Only trip reference, location and status can appear on authorized same-scope fixture board. Public and foreign scopes receive nothing.
+- Scope-specific independent cover remains verified when room evidence changes. Receipt/confirmation absence differs from a withdrawn confirmation. Counts are deterministic fictional test results, not actual escort metrics. No sibling pack dependency or admissions assumed and no shared-schema/core changes proposed.

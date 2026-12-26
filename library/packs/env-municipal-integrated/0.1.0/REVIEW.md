@@ -1,13 +1,12 @@
 # E013 — Candidate review
 
-- Pack SHA-256: a024a24954489e9ad6a9cf2e1ba3ad10b4f3a64a0aaa1374af3296fa979f3408
-- Binding SHA-256: 94012e7ac60c09b5f5afe582a40d37c029f5a80d88fa0d5c3a8b088af467fbb0
-- Model/scenario count: 5; dossier count: 6; recipes: 2; capability bindings: 16.
-- Source evidence: verified both frozen index pins, referenced workflow/World/pattern archive member hashes and listed catalogue owner archive/member hashes against the supplied SmartDump.
-- Scope/privacy: fictional items only; each model scoped record and multi-role decision DAG; no role-to-grant inference. Proposed cross-context receipts contain no private payload.
-- Rights/freshness: no reuse license or public validity inferred; no current-source verification. Native owner contracts and permissions unresolved, including role/frame mapping.
-- Executed checks: baseline schema and semantic pack check, exact binding pin validation, baseline composition preview, baseline two-scope assembly, required and optional unresolved paths, repeated assembly with reversed context ordering identical, no native effect/approval. Hashes and checks in validation.json.
-- Test environment: isolated E001–E040 stage with frozen planner/schemas/indexes. The original supplied baseline was also tested in an independent clean extraction: 42/42 Python unittest checks and 5/5 Node launchpad checks passed, without any contributed packs. Global combined tests are maintainer integration responsibility.
-- Limitations: rehearsal specifies design-time fixture cases, not executed role decisions, receipts, source refresh, withdrawals or actual authorization. Native owner behavior not tested. Actual mandates, source research, role/pattern applicability and frame reuse require human domain/owner review.
-- Gate: candidate local implementation and validation; not owner qualification or operational deployment.
-
+- Checkpoint pack SHA-256: a024a24954489e9ad6a9cf2e1ba3ad10b4f3a64a0aaa1374af3296fa979f3408
+- Revised pack SHA-256: 99df1aa9ad18d2e5e371dce50fb923a8ccc1a4dc9799093f64d6325a13c276a1
+- Checkpoint bindings SHA-256: 94012e7ac60c09b5f5afe582a40d37c029f5a80d88fa0d5c3a8b088af467fbb0
+- Revised bindings SHA-256: 04aa56533ca89bb3f44f7153f16a4ec8ae49b4f02bdc6dcb6a1e9a95cc3da589
+- 5 models, 5 distinct scenarios, 26 steps, 8 dossiers, 2 recipes, 23 capability bindings, 3 public-source candidates. Existing stable model, role, scenario, dossier and recipe IDs preserved; immutable version admission remains maintainer responsibility.
+- Audit: repeated generic scenario steps; resident intake, actual evidence, competent decision, publication and navigation were inadequately separated; no public-source candidates or executed scope/correction fixtures. Updated departmental workflows and minimal receipts; added source World pins and distinct publisher proposal. Resources remain owner-local support, not publication input. Personal starter comparison is an existing baseline reference, not an E013 dependency.
+- Both pins verified, SmartDump evidence 401 upstream refs/196 unique files and 55 ecosystem components/62 evidence files. Owner source documents, role analogies and observed World anchors are documentary only. Exact native versions, authority, data permissions, publisher and resolver interfaces not adopted or qualified.
+- Three actual dated municipal documents are reference-only candidates; document dates verified, web publication timestamps unavailable, current status, effective dates and rights/applicability unknown. Source research checklist provided.
+- OrKestra offline validate passed, Python tests 42/42, Node 5/5, pinned composition preview and 3 independently scoped assembly contexts passed. Required handoffs blocked all contexts, with optional paths reported. 27/27 fictional dossier rule cases matched expected outputs in temporary local evaluator (no executable pack payload); 4/4 actual baseline view CLI checks matched expected permitted origins and excluded denied, old and revoked content. No native role execution or live navigation.
+- All 1769 unrelated checkpoint file bytes preserved. No shared index/schema/core edits, private records, actual approval, real publication, deployment, native activation or qualification. Domain, legal/rights applicability, permission, owner contract and maintainer review remain unresolved.
